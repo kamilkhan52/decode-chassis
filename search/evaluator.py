@@ -48,7 +48,7 @@ SEARCH = [("deepseek_v3", "fp4", 35), ("qwen3_235b", "fp8", 35), ("llama31_70b",
 HELDOUT = [("kimi_k2", "int4", 35), ("qwen35_397b", "fp4", 35), ("gpt_oss_120b", "mxfp4", 35),
            ("deepseek_v3", "fp4", 20), ("deepseek_v3", "fp4", 75)]
 SETTING = ("mid", 53, 1.0, 0.62)          # reference: cost scenario, us per layer, collective factor, memory eff.
-CACHE = ROOT / "results" / "S1" / "gpu_ref.json"
+CACHE = ROOT / "results" / "S1" / "gpu_ref_v2.json"   # v2: corrected measured frontier (EXP06)
 MAX_SRC_BYTES = 20_000
 FORBIDDEN = re.compile(r"\b(import\s+(os|sys|subprocess|socket|shutil|pathlib|requests|urllib|ctypes|importlib)|"
                        r"from\s+(os|sys|subprocess|socket|shutil|pathlib|requests|urllib|ctypes|importlib)\b|"
@@ -174,8 +174,11 @@ def gpu_reference(model: str, prec: str, u: int, scen: str = "mid") -> dict:
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     if key in cache:
         return cache[key]
+    import calibrate_gpu as C
     import run_exp03 as R
     from run_exp02 import GPU_PRICE
+    C.set_lengths("measured")          # EXP06 data correction: mean lengths, whole-request Little's law
+    R.measured_frontier.__dict__.pop("pts", None)
     from model.gpu_baseline import fitted_params
     g = R.gpu_side(model, prec, u, fitted_params())
     tok = g["gpu_tok_s"]

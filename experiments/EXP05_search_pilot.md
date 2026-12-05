@@ -41,3 +41,15 @@ edges.
 
 ## Cost
 About 120 proposals of 2–4k output tokens each (roughly 0.4M output tokens), 2 Mac CPU cores for up to 3 h. No GPU.
+
+## Amendment before the run (2026-12-05 00:54, session 5)
+Two inputs changed between this preregistration and the launch; both were decided by other experiments, not by looking at
+any search result:
+* The GPU reference now uses EXP06's corrected B300 measurement (mean lengths, whole-request Little's law; 45,281
+  instead of 48,193 tok/s per server at 35 tok/s per user), and the GDDR7 PHY area is the verified 6.4/7.7/9 mm².
+  Seed scores at launch: custom DRAM die on UCIe-S 0.87, custom die on an interposer 0.60, GDDR7 0.53, LPDDR5X 0.11. The
+  "search adds value" threshold is therefore ≥ 1.10 × 0.87 = **0.95**.
+* The evaluator times the chassis with the step model as fitted (EXP06's "as fitted" reading). If Plan 3.8 shows the
+  B300's large-batch speed-up is shared, every score scales up by about the same factor. The ranking of chassis
+  designs, which is what the pilot tests, should change much less.
+Launched detached in tmux session `exp05` with OE_HOURS=3 and 120 iterations.

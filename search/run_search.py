@@ -35,8 +35,10 @@ Or a custom memory die: memory "custom_dram" with a "device" dict instead of pin
            "bandwidth_per_die_gbs": up to the die's column-path limit, set by its density: 150 at <= 0.198 Gb/mm2
            (HBM-class datapath), 120 at <= 0.25 (GDDR7-class), 51.2 above (DDR5-class),
            "d2d_tbps_per_mm": link edge density inside the package class's sourced range (standard 0.224-1.79,
-           advanced 1.3-10.5)}
-  units_per_chip then counts DRAM dies per chip (max 64; the package area limits it further). The die-to-die link must
+           advanced 1.3-3.2: the DRAM side of the link is on a DRAM process, whose transistors limit it to about
+           HBM3E's 9.8 Gb/s per pin)}
+  units_per_chip then counts DRAM dies per chip (max 64; the package area limits it further; the dies sit in rings
+  around the chip within the link's reach, and the first ring cannot use the chip edge taken by SerDes lanes). The die-to-die link must
   fit on one edge of the DRAM die, and the evaluator prices the die by its area at the 2026 DRAM price per Gb with a
   custom-die premium.
 Optionally, each chip may carry a second, different commodity memory type that holds the KV cache, while the first
@@ -56,7 +58,8 @@ The evaluator derives die area (compute, PHYs, SerDes, and die edge for every in
 the best parallel layout and the decode step time; you cannot set them. Designs over 14 kW, over 800 mm2 of die or
 over the board area of 10 rack units score 0, and so do designs that would exceed 14 kW if every energy input (pJ per
 FLOP, pJ per bit of memory and SerDes, switch and host watts) took its unfavourable sourced value (the provisioning
-rule: roughly, keep the mid-input power below about 11 kW). The score is the geometric mean, over four workloads, of the
+rule: roughly, keep the mid-input power below about 11 kW); under the same unfavourable inputs one chip package may
+draw at most 1,400 W (the most a shipping cooled device takes). The score is the geometric mean, over four workloads, of the
 chassis's decode tokens per second per dollar of four-year cost divided by HGX B300's, at 35 tokens/s per user, under
 the reference overhead assumptions (53 us per layer, memory efficiency 0.62): DeepSeek-R1, Qwen3-235B and
 Llama-3.3-70B at 8k input context, and DeepSeek-V3.2 (sparse attention) at 128k input context, where capacity for

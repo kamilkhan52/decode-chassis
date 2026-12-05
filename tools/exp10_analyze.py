@@ -1,4 +1,4 @@
-"""EXP10 / EXP11 analysis (experiments/EXP10_search_s2_run1.md, EXP11_search_s2_run2_two_memories.md).
+"""Analyze a completed OpenEvolve checkpoint and evaluate the preregistered comparisons.
 
 * every program of the last checkpoint -> distinct designs, memory family of each;
 * the top five distinct designs, the best design of each memory family and every seed are re-scored with
@@ -10,14 +10,16 @@
 * edge-of-envelope flags (exploit hunt) and proposal failures from llm_calls.jsonl.
 
 Usage: nice python3 -B tools/exp10_analyze.py results/EXP10 [SEED.py ...]   -> <run>/analysis.json and a printed table.
+Use --rescore under a changed evaluator to re-rank every distinct design and record rejected programs.
 Seeds default to search/seeds/*.py (EXP10's islands). Runs serially (one process): it shares the Mac's 4-worker cap.
 """
 from __future__ import annotations
 
+import argparse
 import json
-import math
 import os
 import pathlib
+import subprocess
 import sys
 import tempfile
 from collections import Counter
@@ -40,13 +42,13 @@ def family(d: dict) -> str:
     return f
 
 
-def design_from_code(code: str) -> dict | None:
+def design_from_code(code: str) -> dict:
     with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as f:
         f.write(code)
     try:
         return E.validate(E.load_design(f.name))
-    except Exception:  # noqa: BLE001
-        return None
+    finally:
+        os.unlink(f.name)
 
 
 def edges(d: dict) -> list[str]:
@@ -93,29 +95,44 @@ def rescore(name: str, kind: str, d: dict, extra: dict | None = None) -> dict:
              power_kw=s.get("power_kw"), power_kw_provisioned=s.get("power_kw_provisioned"),
              capacity_tb=s.get("capacity_tb"), bandwidth_tbs=s.get("bandwidth_tbs"), cost=cost_lines(d), edges=edges(d),
              **(extra or {}))
+    if "dram_pre2025" in h:
+        r["dram_pre2025"] = h["dram_pre2025"]["combined_score"]
     ld = " ".join(f"{v:.3f}" for v in r["launch_day"].values())
     print(f"{kind:6s} {name[:26]:26s} {r['family'][:30]:30s} search {r['search']:.3f} held-out {r['heldout_workloads']:.3f} "
           f"low {r['prices_low']:.3f} high {r['prices_high']:.3f} shock {r['dram_shock']:.3f} launch {ld}", flush=True)
     return r
 
 
-def analyze(run: pathlib.Path, seed_files: list[pathlib.Path]):
+def analyze(run: pathlib.Path, seed_files: list[pathlib.Path], rerank: bool = False, output: str = "analysis.json"):
     ck = sorted((run / "openevolve" / "checkpoints").glob("checkpoint_*"), key=lambda p: int(p.name.split("_")[1]))
     progs = []
-    for f in (ck[-1] / "programs").glob("*.json"):
+    for f in sorted((ck[-1] / "programs").glob("*.json")):
         p = json.loads(f.read_text())
         progs.append(dict(score=p.get("metrics", {}).get("combined_score", 0) or 0, code=p["code"],
                           island=p.get("metadata", {}).get("island"), iteration=p.get("iteration_found"), id=p.get("id")))
     progs.sort(key=lambda p: -p["score"])
-    distinct, seen = [], set()
+    distinct, rejected, seen = [], [], set()
     for p in progs:
         if p["score"] <= 0:
             continue
-        d = design_from_code(p["code"])
-        if d is None or key(d) in seen:
+        saved = dict(id=p["id"], iteration=p["iteration"], as_run_score=p["score"])
+        try:
+            d = design_from_code(p["code"])
+        except (KeyError, TypeError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
+            rejected.append(dict(saved, error=str(exc)))
+            continue
+        if key(d) in seen:
             continue
         seen.add(key(d))
-        distinct.append(dict(p, design=d, family=family(d)))
+        score = p["score"]
+        if rerank:
+            result = E.score(d)
+            score = result["combined_score"]
+            if score <= 0:
+                rejected.append(dict(saved, family=family(d), design=d, error=result.get("error") or "zero score"))
+                continue
+        distinct.append(dict(saved, score=score, island=p["island"], design=d, family=family(d)))
+    distinct.sort(key=lambda p: -p["score"])
     fam_counts = Counter(x["family"] for x in distinct)
     top10_fams = sorted({x["family"] for x in distinct[:10]})
     best_of_family = {}
@@ -125,7 +142,10 @@ def analyze(run: pathlib.Path, seed_files: list[pathlib.Path]):
     print("families (distinct designs):", dict(fam_counts))
     rows = []
     for s in seed_files:
-        rows.append(rescore(s.stem, "seed", E.validate(E.load_design(str(s)))))
+        try:
+            rows.append(rescore(s.stem, "seed", E.validate(E.load_design(str(s)))))
+        except (KeyError, TypeError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
+            rejected.append(dict(seed=str(s), error=str(exc)))
     picked = {key(x["design"]) for x in distinct[:5]}
     for i, x in enumerate(distinct[:5]):
         rows.append(rescore(f"top{i + 1} it{x['iteration']} isl{x['island']}", "top", x["design"],
@@ -134,7 +154,7 @@ def analyze(run: pathlib.Path, seed_files: list[pathlib.Path]):
         if key(x["design"]) not in picked:
             rows.append(rescore(f"family best it{x['iteration']}", "family", x["design"],
                                 dict(iteration=x["iteration"], island=x["island"], program_id=x["id"])))
-    seed_best = max((r for r in rows if r["kind"] == "seed"), key=lambda r: r["search"])
+    seed_best = max((r for r in rows if r["kind"] == "seed" and r["search"] > 0), key=lambda r: r["search"])
     best = max((r for r in rows if r["kind"] == "top"), key=lambda r: r["search"])
     s_ratio = best["search"] / seed_best["search"]
     h_ratio = best["heldout_workloads"] / seed_best["heldout_workloads"] if seed_best["heldout_workloads"] else None
@@ -165,14 +185,17 @@ def analyze(run: pathlib.Path, seed_files: list[pathlib.Path]):
                    top10_memory_types=sorted({x["design"]["memory"] for x in distinct[:10]}),
                    n_programs=len(progs), n_distinct=len(distinct), family_counts=dict(fam_counts),
                    proposals=proposal_stats(run))
-    (run / os.environ.get("ANALYSIS_NAME", "analysis.json")).write_text(json.dumps(dict(verdict=verdict, rows=rows,
-                                                       top10=[dict(score=x["score"], family=x["family"], design=x["design"],
-                                                                   iteration=x["iteration"], island=x["island"])
-                                                              for x in distinct[:10]]), indent=1, default=str))
+    (run / output).write_text(json.dumps(dict(verdict=verdict, rows=rows, top10=distinct[:10],
+                                             reranked=rerank, rejected=rejected), indent=1, default=str))
     print(json.dumps(verdict, indent=1, default=str))
 
 
 if __name__ == "__main__":
-    run = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "results" / "EXP10")
-    seeds = [pathlib.Path(s) for s in sys.argv[2:]] or sorted((ROOT / "search" / "seeds").glob("*.py"))
-    analyze(run, seeds)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=pathlib.Path, nargs="?", default=ROOT / "results" / "EXP10")
+    parser.add_argument("seeds", type=pathlib.Path, nargs="*")
+    parser.add_argument("--rescore", action="store_true")
+    parser.add_argument("--output", default=os.environ.get("ANALYSIS_NAME", "analysis.json"))
+    args = parser.parse_args()
+    seeds = args.seeds or sorted((ROOT / "search" / "seeds").glob("*.py"))
+    analyze(args.run, seeds, args.rescore, args.output)

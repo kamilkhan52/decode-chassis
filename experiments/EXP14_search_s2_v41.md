@@ -40,5 +40,13 @@ Best 0.68–0.75 from the custom-die family (the S3 grid found 0.68 as searched 
 GDDR7 to about 0.6; no parity; a second memory does not pay (chip-level cost per GB/s, Plan 2.5). If the search finds
 something far above 0.75, suspect another evaluator gap first.
 
+## Follow-up feasibility audit (registered after the search, before the new re-scoring)
+The as-run leader crossed 0.9, which triggers the S3 checks in the method. Preserve the as-run scores and original seeds at
+`e08e069`. Re-score every distinct positive-score program from the last saved population on the candidate v4.2 evaluator
+and re-rank using the new score. Keep geometry failures, and report the best surviving single- and two-memory candidates
+on both search and held-out workloads. Check the final winner with each review correction enabled in isolation, under
+typical standard-package link density, and with the existing S3 package cost and non-recurring engineering sensitivities.
+Use only evaluated points from the existing search and already-running fixed sensitivity grid.
+
 ## Result
-(running)
+(analysis in progress)

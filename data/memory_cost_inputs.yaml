@@ -32,13 +32,13 @@ memories:
     unit_gbs: 153.6
   rdimm_16gb:
     label: "DDR5-6400 RDIMM, 16 GB, one per channel"
-    usd_per_gb: {low: 22, mid: 39, high: 52, tag: contract_and_retail,
-                 src: "prices.csv: contract ~$19-25/GB (Counterpoint, TrendForce, Citi); retail ~$38-40/GB (Dec 2 tracker); spot ~$51/GB"}
+    usd_per_gb: {low: 22, mid: 24, high: 52, tag: contract_and_retail,
+                 src: "mid = contract (prices_notes.md: $22-25); prices.csv: contract ~$19-25/GB (Counterpoint, TrendForce, Citi); retail ~$38-40/GB (Dec 2 tracker); spot ~$51/GB"}
     unit_gb: 16
     unit_gbs: 51.2
   rdimm_64gb:
     label: "DDR5-6400 RDIMM, 64 GB, one per channel"
-    usd_per_gb: {low: 22, mid: 39, high: 52, tag: contract_and_retail, src: "as above"}
+    usd_per_gb: {low: 22, mid: 24, high: 52, tag: contract_and_retail, src: "as above"}
     unit_gb: 64
     unit_gbs: 51.2
   mrdimm_64gb:
@@ -49,6 +49,6 @@ memories:
     unit_gbs: 70.4
   rdimm_128gb_2dpc:
     label: "DDR5 RDIMM, 2 × 128 GB per channel, 4000 MT/s"
-    usd_per_gb: {low: 22, mid: 39, high: 52, tag: contract_and_retail, src: "as above; 2DPC speed from Gigabyte spec (prices.csv notes)"}
+    usd_per_gb: {low: 22, mid: 24, high: 52, tag: contract_and_retail, src: "as above; 2DPC speed from Gigabyte spec (prices.csv notes)"}
     unit_gb: 256
     unit_gbs: 32.0

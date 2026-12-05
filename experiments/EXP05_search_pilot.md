@@ -97,3 +97,10 @@ envelope bound). Four evaluator problems were found; each must be fixed before S
 
 **Budget for S2.** One proposal plus evaluation takes about 12 s of wall time with 2 evaluation workers, so 1,000 iterations
 is about 3–4 h and about 2.2M output tokens. Nothing from this pilot goes into the deck as a finding.
+
+**Evaluator fixes made after the analysis (2026-12-05, session 6; for S2, not applied retroactively to the pilot's search):**
+`heldout()` now has price-only low and high vectors (every cost input, the margin and the yield move; technology stays at
+mid; the GPU price moves with them) and keeps the old whole-scenario checks as `all_favourable` / `all_unfavourable`.
+`score()` reports `feasible_unfavourable`. The proposer prompt names the reference setting. Re-scored with the price-only
+vectors, the best design keeps its lead: prices high 0.705 vs the seed's 0.637 (+11 %), prices low 1.432 vs 1.167 (+23 %).
+Under the whole unfavourable scenario both are infeasible (seed 14.8 kW, best 17.5 kW against the 14 kW cap).

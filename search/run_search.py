@@ -33,8 +33,8 @@ design() must return a dict with exactly these keys:
 The evaluator derives die area (compute, PHYs, SerDes, and die edge for every interface), cost, power, board area,
 the best parallel layout and the decode step time; you cannot set them. Designs over 14 kW, over 800 mm2 of die or
 over the board area of 10 rack units score 0. The score is the geometric mean, over three models, of the chassis's
-decode tokens per second per dollar of four-year cost divided by HGX B300's, at 35 tokens/s per user, under sober
-overhead assumptions. Higher is better; 1.0 is parity with the GPU. The program must not import modules, open files
+decode tokens per second per dollar of four-year cost divided by HGX B300's, at 35 tokens/s per user, under the
+reference overhead assumptions (53 us per layer, memory efficiency 0.62). Higher is better; 1.0 is parity with the GPU. The program must not import modules, open files
 or call eval/exec. Answer with SEARCH/REPLACE diffs only."""
 
 

@@ -137,8 +137,23 @@ def _validate_common(d: dict, out: dict) -> dict:
     return out
 
 
-def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0):
-    """Build with v3 inputs, the candidate's pin rate and (held-out) a DRAM price multiplier. None if infeasible."""
+PRICE_KEYS = re.compile(r"usd|oem_margin|defect_per_cm2")
+
+
+def _set_prices(node, scen: str, price_scen: str):
+    """Replace every cost-only input (prices, margin, yield) at `scen` by its `price_scen` value, in place. Technology
+    inputs (energy, areas, rates) stay at `scen`. EXP05 found that the old "high prices" check also moved energy."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if isinstance(v, dict) and "mid" in v and PRICE_KEYS.search(str(k)):
+                v[scen] = v[price_scen]
+            else:
+                _set_prices(v, scen, price_scen)
+
+
+def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_scen: str | None = None):
+    """Build with v3 inputs, the candidate's pin rate and (held-out) a DRAM price multiplier or a price-only scenario.
+    None if infeasible."""
     import model.chassis as Ch
     I = copy.deepcopy(Ch.load_inputs(3))
     if d["memory"] == "custom_dram":
@@ -155,6 +170,8 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0):
         M["unit_gbs"] = MEM[d["memory"]]["bits"] * d["pin_rate_gbps"] / 8
     if price_shock != 1.0:
         M["usd_per_gb"] = {k: (v * price_shock if k in ("low", "mid", "high") else v) for k, v in M["usd_per_gb"].items()}
+    if price_scen and price_scen != scen:
+        _set_prices(I, scen, price_scen)
     lanes = d["serdes_lanes"]
     D = Ch.Design(d["memory"], d["units_per_chip"], d["capacity_gb_per_unit"], d["flop_per_byte"], lanes, d["chips"])
     b = Ch.build(D, scen, I)
@@ -239,22 +256,26 @@ def _why_infeasible(d: dict, I: dict, scen: str) -> str:
     return "; ".join(why) or "unknown"
 
 
-def score(d: dict, cases=SEARCH, scen: str = "mid", price_shock: float = 1.0) -> dict:
+def score(d: dict, cases=SEARCH, scen: str = "mid", price_shock: float = 1.0, price_scen: str | None = None) -> dict:
     from model.chassis import chassis_params
-    b, I = build_design(d, scen, price_shock)
+    b, I = build_design(d, scen, price_shock, price_scen)
     if b is None:
         return dict(combined_score=0.0, error=f"infeasible: {_why_infeasible(d, I, scen)}", capacity_bin=0.0, cost_bw_bin=0.0)
     _, tau, cf, em = SETTING
     P = chassis_params(scen, tau_layer_us=tau, coll_factor=cf, eta_mem=em, I=I)
     per, logs = {}, []
     for model, prec, u in cases:
-        r, ev = _ratio(b, model, prec, u, P, scen)
+        r, ev = _ratio(b, model, prec, u, P, price_scen or scen)
         per[f"{model}_{u}"] = round(r, 4)
         logs.append(math.log(max(r, 1e-6)))
     gm = math.exp(sum(logs) / len(logs)) if all(v > 0 for v in per.values()) else 0.0
     cap_tb = b["mem_gb_total"] / 1e3
     usd_per_gbs = b["price_usd"] / (b["bw_total_tbs"] * 1e3)
+    # Still feasible (power, area) under the unfavourable technology inputs? Reported, not scored: EXP05's winners sat
+    # at 98 % of the power cap and all failed it.
+    b_hi, _ = build_design(d, "high", price_shock, "mid") if scen != "high" else (b, I)
     return dict(combined_score=round(gm, 4), **{f"ratio_{k}": v for k, v in per.items()},
+                feasible_unfavourable=b_hi is not None,
                 capacity_tb=round(cap_tb, 3), bandwidth_tbs=round(b["bw_total_tbs"], 2), price_usd=round(b["price_usd"]),
                 power_kw=round(b["power_w"] / 1e3, 2), die_mm2=round(b["die_mm2"], 1), usd_per_gbs=round(usd_per_gbs, 2),
                 # MAP-Elites features in [0, 1]: capacity 0.1-10 TB and $/(GB/s) 0.3-30, both on log scales
@@ -279,8 +300,9 @@ def heldout(d: dict) -> dict:
     """S3 re-scoring: held-out workloads and speeds, plus the low and high price vectors and a +50 % DRAM price shock
     on the search workloads. Never called by the search."""
     d = validate(d)
-    return dict(heldout_workloads=score(d, HELDOUT), prices_low=score(d, SEARCH, "low"),
-                prices_high=score(d, SEARCH, "high"), dram_shock_1p5=score(d, SEARCH, "mid", 1.5))
+    return dict(heldout_workloads=score(d, HELDOUT), prices_low=score(d, SEARCH, "mid", price_scen="low"),
+                prices_high=score(d, SEARCH, "mid", price_scen="high"), dram_shock_1p5=score(d, SEARCH, "mid", 1.5),
+                all_favourable=score(d, SEARCH, "low"), all_unfavourable=score(d, SEARCH, "high"))
 
 
 if __name__ == "__main__":

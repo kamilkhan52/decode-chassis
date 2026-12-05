@@ -1,6 +1,6 @@
 # EXP07: how much MLA decode-attention speed does a new chip lose to kernel immaturity?
 
-Preregistered 2026-12-05 01:10 PT (Claude Opus 5.5, session 6), before any GPU job. Plan items 3.8 and 6.2.
+Preregistered 2026-12-05 01:06 PT (Claude Opus 5.5, session 6), before any GPU job. Plan items 3.8 and 6.2.
 
 ## Why
 EXP06 left the DeepSeek-R1 answer hanging on one unexplained effect. The B300 runs at batch 1–2k and 8k context are
@@ -29,7 +29,7 @@ mostly on TensorRT-LLM Blackwell runs, so the chassis is already credited with n
 `tools/run_exp07_eta.py` reruns EXP06's DeepSeek-R1 35 tok/s per user case (full chassis design search, GPU side
 unchanged) with the chassis's eta_attn set to 0.10, 0.15, 0.18, 0.25, 0.318, 0.40, 0.50, 0.60 and 0.80, in the
 GPU-equal-overheads and reference settings. At 0.318 it must reproduce EXP06 (1.01× and 0.89×); that is the check that
-the override works. **Deviation, stated now:** Part A was launched at 01:03, about seven minutes before this note was
+the override works. **Deviation, stated now:** Part A was launched at 01:02, about four minutes before this note was
 written. It is a deterministic sweep over a grid fixed in the script; no choice in it depends on its output.
 
 ## Part B (GPU measurement)
@@ -106,7 +106,7 @@ Best-kernel BF16 efficiency on H100 at the headline cells ≈ 0.5–0.65, consis
 - The generic kernel is ours. It is frozen before measurement and deliberately plain; a better generic kernel would
   raise R. Its source is in the repo for anyone to improve.
 
-## Amendments before any GPU job ran (2026-12-05 01:15–01:22, session 6)
+## Amendments before any GPU job ran (2026-12-05 01:08–01:13, session 6)
 All are environment or resource changes; none changes a shape, a kernel's code, the timing method or the analysis.
 1. **bench.sbatch resources:** 4 cores and 40 GB host memory instead of 8 and 64 (the only free GPU slot, on barnes-gpu1,
    had 4 free cores).
@@ -122,7 +122,7 @@ All are environment or resource changes; none changes a shape, a kernel's code, 
 6. The generic Triton kernel was checked on CPU with Triton's interpreter (`calib/gpu/test_interp.py`, fp32, three
    shapes including four KV splits): maximum absolute error ≤ 1.2e-7 against the reference. The kernel code is unchanged.
 New hashes: bench.sbatch b265a443…50b9, env_build.sbatch 7e889962…5ad56. Jobs 839556 (coe_gpu, H100 NVL) and 839557
-(all, barnes/chiu Ada) submitted 01:22.
+(all, barnes/chiu Ada) submitted 01:13; 839557 started on barnes-gpu1 (L40S) at once, 839556 waits for engineering-gpu1 (free about 02:25).
 
 ## Results
 (to be filled in after the runs)

@@ -1,0 +1,32 @@
+traffic:
+  source:
+    type: "synthetic"
+    input_tokens: 14006
+    output_tokens: 352
+  load:
+    type: "concurrency"
+    concurrency: 272
+  stop:
+    requests: 2720
+engine:
+  model: "Qwen/Qwen3-235B-A22B-FP8"
+  hardware: "b300_sxm"
+  backend: "trtllm"
+  backend_version: "1.4.0rc2"
+  mode: "disaggregated"
+  kv_transfer:
+    bytes_per_token: 96256
+    bandwidth_gb_per_second: 400
+  workers:
+    prefill:
+      parallelism:
+        tensor: 8
+        moe_expert: 8
+        replicas: 32
+    decode:
+      parallelism:
+        attention_data: 8
+        moe_expert: 8
+        replicas: 1
+      scheduler:
+        max_sequences: 272

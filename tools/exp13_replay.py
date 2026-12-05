@@ -55,6 +55,8 @@ def chassis_decode(table_path: pathlib.Path, t: dict, max_seq: int) -> dict:
 
 
 def gpu_decode(max_seq: int) -> dict:
+    if os.environ.get("GPU_LAYOUT") == "tp8":      # EXP17 diagnostic: tensor-parallel attention, no attention-DP imbalance
+        return dict(parallelism=dict(tensor=8, moe_expert=8, replicas=1), scheduler=dict(max_sequences=max_seq))
     return dict(parallelism=dict(attention_data=8, moe_expert=8, replicas=1),
                 scheduler=dict(max_sequences=max_seq))
 

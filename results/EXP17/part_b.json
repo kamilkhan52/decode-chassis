@@ -1,0 +1,122 @@
+{
+ "conv": {
+  "factors": {
+   "gpu": 0.7566,
+   "gddr7_qwen3": 0.9517,
+   "custom_qwen3": 0.9529
+  },
+  "adjusted": {
+   "gddr7_qwen3": 1.2579,
+   "custom_qwen3": 1.2595
+  },
+  "conc": {
+   "gpu": [
+    264,
+    199
+   ],
+   "gddr7_qwen3": [
+    153,
+    145
+   ],
+   "custom_qwen3": [
+    268,
+    256
+   ]
+  },
+  "gpu_tp8_factor": 0.9664,
+  "adjusted_vs_tp8": {
+   "gddr7_qwen3": 0.9848,
+   "custom_qwen3": 0.9861
+  }
+ },
+ "tool": {
+  "factors": {
+   "gpu": 0.6074,
+   "gddr7_qwen3": 0.8324,
+   "custom_qwen3": 0.7661
+  },
+  "adjusted": {
+   "gddr7_qwen3": 1.3705,
+   "custom_qwen3": 1.2612
+  },
+  "conc": {
+   "gpu": [
+    336,
+    199
+   ],
+   "gddr7_qwen3": [
+    195,
+    161
+   ],
+   "custom_qwen3": [
+    376,
+    288
+   ]
+  },
+  "gpu_tp8_factor": 0.8688,
+  "adjusted_vs_tp8": {
+   "gddr7_qwen3": 0.9581,
+   "custom_qwen3": 0.8818
+  }
+ },
+ "bltraceA": {
+  "factors": {
+   "gpu": 0.9035,
+   "gddr7_qwen3": 0.9309,
+   "custom_qwen3": 0.9708
+  },
+  "adjusted": {
+   "gddr7_qwen3": 1.0303,
+   "custom_qwen3": 1.0745
+  },
+  "conc": {
+   "gpu": [
+    565,
+    505
+   ],
+   "gddr7_qwen3": [
+    328,
+    301
+   ],
+   "custom_qwen3": [
+    849,
+    806
+   ]
+  },
+  "gpu_tp8_factor": 0.9121,
+  "adjusted_vs_tp8": {
+   "gddr7_qwen3": 1.0207,
+   "custom_qwen3": 1.0644
+  }
+ },
+ "blcoder": {
+  "factors": {
+   "gpu": 0.9404,
+   "gddr7_qwen3": 1.0094,
+   "custom_qwen3": 1.0858
+  },
+  "adjusted": {
+   "gddr7_qwen3": 1.0733,
+   "custom_qwen3": 1.1545
+  },
+  "conc": {
+   "gpu": [
+    403,
+    368
+   ],
+   "gddr7_qwen3": [
+    237,
+    237
+   ],
+   "custom_qwen3": [
+    494,
+    522
+   ]
+  },
+  "gpu_tp8_factor": 1.0279,
+  "adjusted_vs_tp8": {
+   "gddr7_qwen3": 0.982,
+   "custom_qwen3": 1.0563
+  }
+ }
+}

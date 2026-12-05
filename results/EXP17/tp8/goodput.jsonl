@@ -1,0 +1,8 @@
+{"target": "gpu", "trace": "conv", "mean": true, "concurrency": 188, "output_tok_s": 6381.97113590722, "median_tpot_ms": 28.473815136752165, "p90_tpot_ms": 28.489580150997213, "n_runs": 7}
+{"target": "gpu", "trace": "conv", "mean": false, "concurrency": 180, "output_tok_s": 6167.329417085175, "median_tpot_ms": 28.278024255813765, "p90_tpot_ms": 28.984716120535463, "n_runs": 6}
+{"target": "gpu", "trace": "tool", "mean": true, "concurrency": 228, "output_tok_s": 7674.841984583166, "median_tpot_ms": 28.41081139010966, "p90_tpot_ms": 28.43657789010967, "n_runs": 6}
+{"target": "gpu", "trace": "tool", "mean": false, "concurrency": 196, "output_tok_s": 6667.760141336476, "median_tpot_ms": 28.54219966244093, "p90_tpot_ms": 29.754590055555227, "n_runs": 7}
+{"target": "gpu", "trace": "bltraceA", "mean": true, "concurrency": 433, "output_tok_s": 15042.090821067482, "median_tpot_ms": 28.537482872972916, "p90_tpot_ms": 28.54209567567567, "n_runs": 7}
+{"target": "gpu", "trace": "bltraceA", "mean": false, "concurrency": 385, "output_tok_s": 13719.338058752171, "median_tpot_ms": 28.481863774636498, "p90_tpot_ms": 28.746761384816818, "n_runs": 8}
+{"target": "gpu", "trace": "blcoder", "mean": true, "concurrency": 272, "output_tok_s": 9534.15768874203, "median_tpot_ms": 28.343046829787454, "p90_tpot_ms": 28.345894962175297, "n_runs": 6}
+{"target": "gpu", "trace": "blcoder", "mean": false, "concurrency": 272, "output_tok_s": 9800.545149729292, "median_tpot_ms": 28.292316844311173, "p90_tpot_ms": 28.880798414540642, "n_runs": 6}

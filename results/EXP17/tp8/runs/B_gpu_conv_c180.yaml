@@ -1,0 +1,33 @@
+traffic:
+  source:
+    type: "trace"
+    format: "mooncake"
+    paths: ["/Users/kamil/vidur-rl-aisim/data/Conv_0_2000_s4.8.jsonl"]
+    block_size: 64
+  load:
+    type: "concurrency"
+    concurrency: 180
+  stop:
+    max_virtual_time_seconds: 1000000.0
+engine:
+  model: "Qwen/Qwen3-235B-A22B-FP8"
+  hardware: "b300_sxm"
+  backend: "trtllm"
+  backend_version: "1.4.0rc2"
+  mode: "disaggregated"
+  kv_transfer:
+    bytes_per_token: 96256
+    bandwidth_gb_per_second: 400
+  workers:
+    prefill:
+      parallelism:
+        tensor: 8
+        moe_expert: 8
+        replicas: 32
+    decode:
+      parallelism:
+        tensor: 8
+        moe_expert: 8
+        replicas: 1
+      scheduler:
+        max_sequences: 180

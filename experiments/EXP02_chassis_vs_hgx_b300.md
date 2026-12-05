@@ -38,3 +38,67 @@ deliver at least the B300's decode tokens/s at the same per-user speed, for less
 
 ## Cost
 CPU only, minutes on the Mac. No GPU time.
+
+---
+
+## Results (2026-12-04, session 3) `[model]` model/chassis.py, model/gpu_step.py; GPU `[benchmark]` + `[model]`
+
+Run 2 (after independent review 1, `results/EXP02/review_1.md`): 6 models × 3 speeds × 9 settings = 162 cases, about
+6,000–9,000 feasible designs each. Files: `results/EXP02/analysis.csv` (headline columns), `summary.csv`, `cases/*.json`.
+Run 1 (before the review) is kept in `results/EXP02/run1_before_review/`.
+
+**Changes made after review 1** (recorded in Decode_Chassis_Decisions): a pipeline-parallel KV-capacity bug fixed
+(it overstated capacity by the number of stages; it did not affect DeepSeek); busiest-chip expert load uses ceil(E/ep);
+GPU price mid $425k (volume new price) instead of $500k; the measured B300 frontier interpolated linearly (higher than
+log-linear); headline ratio is the **GPU-favourable** one (model-only GPU cases multiplied by DeepSeek's measured ÷
+model factor, 1.27 / 1.65 / 1.94 at 20 / 35 / 50 tok/s per user); added four-year cost (energy at $0.08/kWh, PUE
+1.2, facility $11k/kW over 15 years: $6.3k per kW over 4 years `[estimate]`) and a design/NRE line ($250M
+`[estimate]` spread over 2,000 or 10,000 chassis); added two sober settings ("reference": 53 µs per layer, memory
+efficiency 0.62; "sober": the same with 1.5× collective latency). The "symmetric" ratio was dropped as unjustified.
+
+### Primary case: DeepSeek-R1 FP4, 35 tok/s per user (capital ratio chassis ÷ B300, tokens/s per dollar)
+
+| Optimistic overheads | Design case (20 µs) | GPU-equal (53 µs) | Reference | Sober | Slow fabric | Cheap parts | Dear parts | As measured on RTX PRO 6000 |
+|---|---|---|---|---|---|---|---|---|
+| 1.39 | 0.88 | **0.72** | 0.55 | 0.33 | 0.43 | 2.03 | 0.32 | 0.22 |
+
+Design case: 64 chips × 12 GDDR7 devices of 2 GB (1.5 TB, 98 TB/s), 291 mm² dies, about $171k and 12.5 kW, giving 11,150 tok/s against the B300's 31,600. Its
+throughput is **0.35× the B300 box** and its tokens/s per kW **0.39×**. Four-year cost ratio 0.73; with $250M NRE over
+10,000 chassis 0.66, over 2,000 chassis 0.48.
+
+**Verdict against the preregistered criteria: conditional, leaning refute for DeepSeek-R1.** Support needed ≥ 1.5× at
+GPU-equal overheads and ≥ 0.5× throughput: 0.72× and 0.35×, so not supported. Refutation needed < 1.0× even with
+optimistic overheads: 1.39×, so not refuted. The surviving condition is narrow: per-layer overhead well below
+NVIDIA's (5 µs), collective latency at half of NVLink's on an Ethernet fabric, GDDR7 at HBM-like efficiency, high
+volume, and capital (not power or space) as the binding constraint. Every realistic correction (GPU-equal overheads,
+GDDR7 efficiency as measured, energy and facility cost, NRE) pushes it below 1.
+
+### Other models (GPU-favourable capital ratio, design case → reference → as measured on RTX PRO 6000; 35 tok/s per user)
+
+| Model | Design case | Reference | RTX-measured | Throughput ÷ B300 | Notes |
+|---|---|---|---|---|---|
+| Kimi K2 (INT4) | 1.07 | 0.62 | 0.24 | 0.94 | MLA, like DeepSeek |
+| Qwen3-235B (FP8) | 1.69 | 0.79 | 0.21 | 1.33 | grouped-query MoE |
+| Qwen3.5-397B (FP4) | 2.32 | 1.61 | 0.46 | 1.82 | hybrid linear attention |
+| gpt-oss-120b (MXFP4) | 2.01 | 1.64 | 0.85 | 1.00 | small active size |
+| Llama-3.3-70B (FP8) | 1.24 | 0.79 | 0.42 | 0.97 | dense |
+
+The GPU side of these five is model-only (no measured decode-only B300 run), multiplied by DeepSeek's correction.
+They are **unverified**: the advantage is mostly aggregate memory bandwidth per dollar (about 98–130 TB/s of GDDR7 for
+$130–230k against 64 TB/s of HBM for $425k), and it scales with the attained GDDR7 efficiency, which the only measured
+GDDR7 part puts at 0.49.
+
+### Other answers the preregistration asked for
+* **Memory type:** GDDR7 wins every case. For DeepSeek at 35 tok/s per user the best LPDDR5X design reaches 0.41× the GPU (GDDR7: 0.88×), SOCAMM2 0.13×, DDR5 RDIMM 0.05×; across run 1 the best LPDDR5X design reached 0.5–0.85× of the best GDDR7 design's ratio
+  (run 1); SOCAMM2 and DDR5 RDIMM designs stayed far below GDDR7 in every case. DDR5 RDIMMs are out as a bandwidth tier.
+* **Largest cost items** of the winning designs: the scale-up fabric (switch ports and cables, $36–107k), the chips
+  ($21–42k at a 50 % merchant margin), and GDDR7 ($23–31k). The fabric, not the memory, is the biggest single item.
+* **Speed ceiling:** not yet computed (only 20, 35, 50 tok/s per user were run). Next run adds 75 and 100.
+
+### Not yet done (from review 1)
+* Speculative decoding (multi-token prediction): measured B300 runs with it reach about 48k tok/s at 35 tok/s per user
+  (1.6× the non-MTP frontier). The reviewer's rough model of MTP on both sides moves DeepSeek at 35 from 1.08 to about 1.4
+  (run 1 numbers) but helps the GPU more at 50. Needs a proper `step_time` extension.
+* One fixed chassis design evaluated across all models (per-case optimisation flatters by up to 29 %, median ~9 %).
+* Checking the grouped-query models against measured decode-only runs (InferenceX has GB200 disaggregated gpt-oss).
+* All measured B300 DeepSeek runs are dated 2026-01-28 (older software).

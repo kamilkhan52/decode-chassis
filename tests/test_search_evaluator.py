@@ -130,3 +130,13 @@ def test_column_path_limit_v4():
         ev.validate(dict(memory="custom_dram", device=dict(package="standard", die_capacity_gbit=32,
                          bit_density_gbit_mm2=0.565, bandwidth_per_die_gbs=281.1, d2d_tbps_per_mm=1.79),
                          units_per_chip=35, flop_per_byte=197, serdes_lanes=24, chips=12))
+
+
+def test_floorplan_reach_v41():
+    """Evaluator v4.1: DRAM dies must sit within the link's reach (UCIe-S 25 mm, UCIe-A 2 mm) in rings around the chip."""
+    from search.device import floorplan
+    ok = floorplan(500, 32, 130, "standard", 2.1)
+    assert ok["ok"] and ok["rings"] == 2 and ok["side_mm"] < 100
+    assert not floorplan(583, 48, 129, "standard", 2.1)["ok"]          # a third ring would sit beyond 25 mm
+    assert not floorplan(207, 32, 57, "advanced", 0.5)["ok"]           # an interposer reaches only the first ring
+    assert floorplan(800, 8, 60, "advanced", 0.5)["ok"]

@@ -254,9 +254,11 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
                   mem2=mem2)
     b = Ch.build(D, scen, I)
     if b is not None and d["memory"] == "custom_dram":
-        pkg_mm2 = 1.2 * (b["die_mm2"] + d["units_per_chip"] * x["dram_die_mm2"][scen])
-        b["package_mm2"] = pkg_mm2
-        if pkg_mm2 > x["package_area_limit"]:
+        from search.device import floorplan
+        fp = floorplan(b["die_mm2"], d["units_per_chip"], x["dram_die_mm2"][scen], d["device"]["package"], x["edge_mm"])
+        pkg_mm2 = max(1.2 * (b["die_mm2"] + d["units_per_chip"] * x["dram_die_mm2"][scen]), fp["area_mm2"] or 0.0)
+        b["package_mm2"], b["floorplan"] = pkg_mm2, fp           # v4.1: ring placement within the link's reach
+        if not fp["ok"] or pkg_mm2 > x["package_area_limit"]:
             b = None
     return b, I
 
@@ -337,7 +339,11 @@ def _why_infeasible(d: dict, I: dict, scen: str) -> str:
                            d["serdes_lanes"], d["chips"], mem2=mem2), scen, J)
     why = []
     if d["memory"] == "custom_dram":
-        pkg_mm2 = 1.2 * (b["die_mm2"] + d["units_per_chip"] * x["dram_die_mm2"][scen])
+        from search.device import floorplan
+        fp = floorplan(b["die_mm2"], d["units_per_chip"], x["dram_die_mm2"][scen], d["device"]["package"], x["edge_mm"])
+        if not fp["ok"]:
+            why.append(fp["why"])
+        pkg_mm2 = max(1.2 * (b["die_mm2"] + d["units_per_chip"] * x["dram_die_mm2"][scen]), fp["area_mm2"] or 0.0)
         if pkg_mm2 > x["package_area_limit"]:
             why.append(f"package area {pkg_mm2:.0f} mm2 > {x['package_area_limit']} mm2 ({d['device']['package']})")
     if b["die_mm2"] > I["silicon"]["max_die_mm2"]:

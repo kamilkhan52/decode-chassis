@@ -1,0 +1,313 @@
+{
+ "n_feasible": 474,
+ "best": {
+  "as searched": {
+   "score": 0.6764,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32,
+     "bit_density_gbit_mm2": 0.198,
+     "bandwidth_per_die_gbs": 150.0,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "units_per_chip": 32,
+    "flop_per_byte": 320,
+    "serdes_lanes": 24,
+    "chips": 16
+   },
+   "die_mm2": 497.9,
+   "power_kw_provisioned": 13.36,
+   "price_usd": 259285,
+   "capacity_tb": 2.048,
+   "bandwidth_tbs": 76.8,
+   "feasible_unfavourable": false,
+   "adders": {
+    "base": 0.6764,
+    "low": {
+     "package_yield": 0.968,
+     "price_adder_usd": 5327,
+     "background_w": 26,
+     "factor": 0.9735,
+     "score": 0.6585,
+     "within_provisioning": true,
+     "provisioned_kw_with_background": 13.38
+    },
+    "mid": {
+     "package_yield": 0.908,
+     "price_adder_usd": 16524,
+     "background_w": 51,
+     "factor": 0.9316,
+     "score": 0.6302,
+     "within_provisioning": true,
+     "provisioned_kw_with_background": 13.41
+    },
+    "high": {
+     "package_yield": 0.725,
+     "price_adder_usd": 62114,
+     "background_w": 102,
+     "factor": 0.796,
+     "score": 0.5384,
+     "within_provisioning": true,
+     "provisioned_kw_with_background": 13.46
+    },
+    "premium_2x": 0.5316,
+    "premium_3x": 0.4135
+   },
+   "top5": [
+    [
+     0.6764,
+     "standard|1.79|32|0.198|150.0|32|320|16"
+    ],
+    [
+     0.6504,
+     "standard|1.79|32|0.25|120.0|32|320|20"
+    ],
+    [
+     0.644,
+     "standard|0.9|32|0.25|120.0|32|320|20"
+    ],
+    [
+     0.6109,
+     "standard|1.79|32|0.198|150.0|32|320|14"
+    ],
+    [
+     0.6073,
+     "standard|1.79|32|0.25|120.0|32|320|16"
+    ]
+   ]
+  },
+  "typical edge": {
+   "score": 0.644,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.9
+    },
+    "units_per_chip": 32,
+    "flop_per_byte": 320,
+    "serdes_lanes": 24,
+    "chips": 20
+   },
+   "die_mm2": 502.1,
+   "power_kw_provisioned": 13.63,
+   "price_usd": 278551,
+   "capacity_tb": 2.56,
+   "bandwidth_tbs": 76.8,
+   "feasible_unfavourable": true,
+   "adders": {
+    "base": 0.644,
+    "low": {
+     "package_yield": 0.968,
+     "price_adder_usd": 5458,
+     "background_w": 32,
+     "factor": 0.974,
+     "score": 0.6273,
+     "within_provisioning": true,
+     "provisioned_kw_with_background": 13.66
+    },
+    "mid": {
+     "package_yield": 0.908,
+     "price_adder_usd": 16929,
+     "background_w": 64,
+     "factor": 0.9331,
+     "score": 0.6009,
+     "within_provisioning": true,
+     "provisioned_kw_with_background": 13.7
+    },
+    "high": {
+     "package_yield": 0.725,
+     "price_adder_usd": 63636,
+     "background_w": 128,
+     "factor": 0.8004,
+     "score": 0.5154,
+     "within_provisioning": true,
+     "provisioned_kw_with_background": 13.76
+    },
+    "premium_2x": 0.5128,
+    "premium_3x": 0.4032
+   },
+   "top5": [
+    [
+     0.644,
+     "standard|0.9|32|0.25|120.0|32|320|20"
+    ],
+    [
+     0.6015,
+     "standard|0.9|32|0.25|120.0|32|320|16"
+    ],
+    [
+     0.6001,
+     "standard|0.9|32|0.213|120.0|32|320|20"
+    ],
+    [
+     0.5811,
+     "standard|0.9|32|0.565|51.2|64|320|20"
+    ],
+    [
+     0.5614,
+     "standard|0.9|32|0.213|120.0|32|320|16"
+    ]
+   ]
+  },
+  "robust": {
+   "score": 0.6504,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "units_per_chip": 32,
+    "flop_per_byte": 320,
+    "serdes_lanes": 24,
+    "chips": 20
+   },
+   "die_mm2": 412.6,
+   "power_kw_provisioned": 13.8,
+   "price_usd": 274099,
+   "capacity_tb": 2.56,
+   "bandwidth_tbs": 76.8,
+   "feasible_unfavourable": true,
+   "adders": {
+    "base": 0.6504,
+    "low": {
+     "package_yield": 0.968,
+     "price_adder_usd": 5311,
+     "background_w": 32,
+     "factor": 0.9743,
+     "score": 0.6337,
+     "within_provisioning": true,
+     "provisioned_kw_with_background": 13.83
+    },
+    "mid": {
+     "package_yield": 0.908,
+     "price_adder_usd": 16473,
+     "background_w": 64,
+     "factor": 0.9338,
+     "score": 0.6074,
+     "within_provisioning": true,
+     "provisioned_kw_with_background": 13.86
+    },
+    "high": {
+     "package_yield": 0.725,
+     "price_adder_usd": 61921,
+     "background_w": 128,
+     "factor": 0.8025,
+     "score": 0.5219,
+     "within_provisioning": true,
+     "provisioned_kw_with_background": 13.93
+    },
+    "premium_2x": 0.5177,
+    "premium_3x": 0.407
+   },
+   "top5": [
+    [
+     0.6504,
+     "standard|1.79|32|0.25|120.0|32|320|20"
+    ],
+    [
+     0.644,
+     "standard|0.9|32|0.25|120.0|32|320|20"
+    ],
+    [
+     0.6073,
+     "standard|1.79|32|0.25|120.0|32|320|16"
+    ],
+    [
+     0.6015,
+     "standard|0.9|32|0.25|120.0|32|320|16"
+    ],
+    [
+     0.5828,
+     "standard|1.79|32|0.565|51.2|64|320|20"
+    ]
+   ]
+  },
+  "robust + typical edge": {
+   "score": 0.644,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.9
+    },
+    "units_per_chip": 32,
+    "flop_per_byte": 320,
+    "serdes_lanes": 24,
+    "chips": 20
+   },
+   "die_mm2": 502.1,
+   "power_kw_provisioned": 13.63,
+   "price_usd": 278551,
+   "capacity_tb": 2.56,
+   "bandwidth_tbs": 76.8,
+   "feasible_unfavourable": true,
+   "adders": {
+    "base": 0.644,
+    "low": {
+     "package_yield": 0.968,
+     "price_adder_usd": 5458,
+     "background_w": 32,
+     "factor": 0.974,
+     "score": 0.6273,
+     "within_provisioning": true,
+     "provisioned_kw_with_background": 13.66
+    },
+    "mid": {
+     "package_yield": 0.908,
+     "price_adder_usd": 16929,
+     "background_w": 64,
+     "factor": 0.9331,
+     "score": 0.6009,
+     "within_provisioning": true,
+     "provisioned_kw_with_background": 13.7
+    },
+    "high": {
+     "package_yield": 0.725,
+     "price_adder_usd": 63636,
+     "background_w": 128,
+     "factor": 0.8004,
+     "score": 0.5154,
+     "within_provisioning": true,
+     "provisioned_kw_with_background": 13.76
+    },
+    "premium_2x": 0.5128,
+    "premium_3x": 0.4032
+   },
+   "top5": [
+    [
+     0.644,
+     "standard|0.9|32|0.25|120.0|32|320|20"
+    ],
+    [
+     0.6015,
+     "standard|0.9|32|0.25|120.0|32|320|16"
+    ],
+    [
+     0.5811,
+     "standard|0.9|32|0.565|51.2|64|320|20"
+    ],
+    [
+     0.5513,
+     "standard|0.9|32|0.25|120.0|32|150|24"
+    ],
+    [
+     0.5358,
+     "standard|0.9|32|0.565|51.2|64|320|16"
+    ]
+   ]
+  }
+ }
+}

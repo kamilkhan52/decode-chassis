@@ -129,3 +129,43 @@ def memory_entry(dev: dict, E: dict) -> dict:
         area_limit = E["interposer_area_2p5d"]["low"]          # CoWoS-S; CoWoS-L (high) only in a stretch scenario
     return dict(memory=m, dram_die_mm2=die, link_pj=link_pj, edge_mm=edge,
                 pkg_usd_fixed=pkg_usd, attach_usd=ATTACH_USD, package_area_limit=area_limit)
+
+
+# Evaluator v4.1 (2026-12-05, session 9): package floorplan and link reach (S3 review, open point 4). The DRAM dies sit
+# in rings around the logic die, each with its link edge facing the logic die; a die in ring k has its PHY edge
+# GAP + k x (radial depth + GAP) from the logic die's edge, which must be within the link's reach (envelope notes:
+# UCIe-S <= 25 mm on organic substrate, UCIe-A <= 2 mm on an interposer or bridge). Dies may be rectangular, with the short
+# side (which must still hold the link edge) along the ring; aspect 1-3 is tried [estimate: commodity DRAM dies are
+# 1.3-2.5:1]. Corners of each ring are left empty (conservative). Routing of outer rings under inner dies is assumed
+# possible on an organic substrate [estimate]; on an interposer only ring 0 is within reach anyway.
+REACH_MM = {"standard": 25.0, "advanced": 2.0}
+GAP_MM = 1.0
+ASPECTS = (1.0, 1.5, 2.0, 2.5, 3.0)
+
+
+def floorplan(logic_mm2: float, units: int, dram_mm2: float, package: str, link_edge_mm: float) -> dict:
+    """Best ring placement of `units` DRAM dies around a square logic die. Returns dict(ok, rings, side_mm,
+    area_mm2, aspect, why)."""
+    a = math.sqrt(logic_mm2)
+    best = None
+    for r in ASPECTS:
+        w, L = math.sqrt(dram_mm2 / r), math.sqrt(dram_mm2 * r)
+        if w + 1e-9 < link_edge_mm:
+            continue
+        placed, k = 0, 0
+        while placed < units:
+            if GAP_MM + k * (L + GAP_MM) > REACH_MM[package] + 1e-9:
+                break
+            side = a + 2 * k * (L + GAP_MM)
+            placed += 4 * int(side // (w + GAP_MM))
+            k += 1
+        if placed >= units:
+            outer = a + 2 * k * (L + GAP_MM)
+            cand = dict(ok=True, rings=k, side_mm=outer, area_mm2=outer ** 2, aspect=r, why="")
+            if best is None or cand["area_mm2"] < best["area_mm2"]:
+                best = cand
+    if best is None:
+        return dict(ok=False, rings=None, side_mm=None, area_mm2=None, aspect=None,
+                    why=f"{units} DRAM dies of {dram_mm2:.0f} mm2 do not fit within the {REACH_MM[package]:g} mm link reach "
+                        f"around a {logic_mm2:.0f} mm2 chip ({package} package)")
+    return best

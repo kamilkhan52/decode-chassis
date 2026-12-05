@@ -216,6 +216,11 @@ TSVs, so taking HBM density for it errs against the chassis [estimate]. `COLUMN_
 2.8 TB/s on 12-high, GDDR7 at 32 Gb/s, tCCD_L 4 ns) exists for S3 sensitivity only. Prices follow automatically: the
 device's $/GB scales with 0.431 / density, so an HBM-class die costs 2.3× per bit before the premium.
 
-**Not yet checked (review, open):** the package floorplan and UCIe-S reach (≤ 25 mm) for 30–60 dies around one logic die;
-the package-area rule is 1.2 × the sum of die areas. Edge density at the envelope top (1.79 Tb/s/mm) is the UCIe-S spec
+**v4.1, package floorplan and reach (same session).** `search/device.py floorplan`: DRAM dies sit in rings around the
+square logic die, link edge facing inward; a die in ring k has its PHY edge 1 mm + k × (radial depth + 1 mm) from the logic
+edge, which must be within the link's reach (UCIe-S ≤ 25 mm, UCIe-A ≤ 2 mm, envelope notes). Die aspect 1–3 is tried, with
+the short side (which must hold the link edge) along the ring; ring corners stay empty. The package area is the larger of
+the old 1.2 × summed die area and the outer square of the rings. Effect: an interposer package holds only one ring (≈ 8–16
+dies); an organic substrate holds two rings of 2:1 dies (≈ 30–40 dies of ~130 mm²) around a 500 mm² chip, on a ~91 mm
+substrate. Routing outer rings under inner dies is assumed possible [estimate]. Edge density at the envelope top (1.79 Tb/s/mm) is the UCIe-S spec
 maximum, not a demonstrated value (0.448 and 0.896 measured); S3 reports scores at 0.9.

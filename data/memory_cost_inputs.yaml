@@ -1,0 +1,54 @@
+# Inputs for model/memory_cost.py: memory price per GB (Dec 2026) and the smallest practical
+# capacity per unit of bandwidth for each memory type.
+# Prices: vault assets/prices.csv (built 2026-12-04 by the price subagents; rows cited by item name).
+# $/(GB/s) = $/GB x (GB per GB/s) = $/GB x "sweep time" (seconds to read the whole device once).
+# Memory-device cost only: PHY, controller, compute, package, board and power are NOT included here.
+meta: {created: 2026-12-04, price_date: 2026-12}
+
+memories:
+  hbm3e_12h:
+    label: "HBM3e 12-high stack (B300 class)"
+    usd_per_gb: {low: 12, mid: 15, high: 18, tag: analyst_estimate,
+                 src: "prices.csv: BofA $15.27/GB Blackwell Ultra; Fubon $17-18; DigiTimes $1.5-1.6/Gb"}
+    unit_gb: 36            # 288 GB / 8 stacks [derived from vendor spec]
+    unit_gbs: 1000         # 8 TB/s / 8 stacks [derived]
+    note: "Long-term-agreement price; spot HBM3e ~$58/GB (prices.csv) would quadruple this"
+  gddr7_32gbps:
+    label: "GDDR7 device, 32 Gb/s, 2 GB (16 Gb)"
+    usd_per_gb: {low: 20, mid: 30, high: 45, tag: estimate,
+                 src: "no public GDDR7 price; assume DDR5 contract $/GB x1.0-1.5 (TrendForce 4Q26: GDDR7 supply tight, prices rising)"}
+    unit_gb: 2
+    unit_gbs: 128
+  lpddr5x_x16_die:
+    label: "LPDDR5X, one 2 GB die per 16-bit channel"
+    usd_per_gb: {low: 13, mid: 17, high: 21, tag: analyst_estimate,
+                 src: "prices.csv: LPDDR5X/SOCAMM2 ~$13/GB at NVIDIA scale (BofA/UBS Aug 2026); $19-21 mid-2026 contract/LTA"}
+    unit_gb: 2
+    unit_gbs: 19.2
+  socamm2_192:
+    label: "SOCAMM2 module, 192 GB, 9600 MT/s"
+    usd_per_gb: {low: 13, mid: 17, high: 21, tag: analyst_estimate, src: "as LPDDR5X"}
+    unit_gb: 192
+    unit_gbs: 153.6
+  rdimm_16gb:
+    label: "DDR5-6400 RDIMM, 16 GB, one per channel"
+    usd_per_gb: {low: 22, mid: 39, high: 52, tag: contract_and_retail,
+                 src: "prices.csv: contract ~$19-25/GB (Counterpoint, TrendForce, Citi); retail ~$38-40/GB (Dec 2 tracker); spot ~$51/GB"}
+    unit_gb: 16
+    unit_gbs: 51.2
+  rdimm_64gb:
+    label: "DDR5-6400 RDIMM, 64 GB, one per channel"
+    usd_per_gb: {low: 22, mid: 39, high: 52, tag: contract_and_retail, src: "as above"}
+    unit_gb: 64
+    unit_gbs: 51.2
+  mrdimm_64gb:
+    label: "MRDIMM-8800, 64 GB, one per channel"
+    usd_per_gb: {low: 37.5, mid: 46.9, high: 54.7, tag: retail_listing,
+                 src: "prices.csv: MRDIMM-8800 64 GB ~$2,400-3,500 per module"}
+    unit_gb: 64
+    unit_gbs: 70.4
+  rdimm_128gb_2dpc:
+    label: "DDR5 RDIMM, 2 × 128 GB per channel, 4000 MT/s"
+    usd_per_gb: {low: 22, mid: 39, high: 52, tag: contract_and_retail, src: "as above; 2DPC speed from Gigabyte spec (prices.csv notes)"}
+    unit_gb: 256
+    unit_gbs: 32.0

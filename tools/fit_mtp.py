@@ -26,6 +26,12 @@ from model.gpu_baseline import fitted_params  # noqa: E402
 from model.gpu_step import step_time  # noqa: E402
 
 OUT = ROOT / "results" / "EXP03"
+if "--exp06" in sys.argv:     # measured lengths and the EXP06 refit (pass the fit file after --exp06)
+    import model.gpu_baseline as GB
+    C.set_lengths("measured")
+    _fit = pathlib.Path(sys.argv[sys.argv.index("--exp06") + 1]).resolve()
+    OUT = _fit.parent                       # mtp_fit.json is written next to the fit it belongs to
+    GB.use_calibration(_fit, OUT / "mtp_fit.json")
 DRAFTS = (1, 2, 3)
 
 

@@ -19,6 +19,17 @@ from model.gpu_step import HW, MODEL_KEY, Params, max_batch, step_time  # noqa: 
 
 RAW = ROOT / "data" / "external" / "inferencex_2026-12-04"
 OUT = ROOT / "results" / "EXP01"
+# EXP06: "measured" uses the mean lengths implied by the latencies and a whole-request Little's law for the decode
+# batch (review of EXP03, findings 4-5). "nominal" reproduces EXP01-EXP04.
+LENGTHS = "nominal"
+if "--measured-lengths" in sys.argv:
+    LENGTHS, OUT = "measured", ROOT / "results" / "EXP06"
+
+
+def set_lengths(mode: str) -> None:
+    global LENGTHS
+    assert mode in ("nominal", "measured")
+    LENGTHS = mode
 NVIDIA = set(HW)
 FIT_NAMES = ["eta_mem", "eta_gemm", "eta_attn", "eta_attn_hopper", "eta_prefill", "eta_link", "tau_layer", "tau_coll",
              "tau_a2a"]
@@ -47,26 +58,38 @@ def load_points(spec: str = "none") -> list[dict]:
             r = dict(hw=x["hardware"], framework=x["framework"], model=mk, prec=x["precision"], disagg=x["disagg"],
                      tp=x["decode_tp"], ep=x["decode_ep"], dpattn=bool(x["decode_dp_attention"]), workers=workers,
                      conc=x["conc"], isl=x["isl"], osl=x["osl"], tpot=met["median_tpot"], ttft=met["median_ttft"],
-                     tput_gpu=met.get("output_tput_per_gpu"), date=x.get("date", ""), spec=spec)
+                     tput_gpu=met.get("output_tput_per_gpu"), date=x.get("date", ""), spec=spec,
+                     mean_tpot=met.get("mean_tpot"), mean_ttft=met.get("mean_ttft"), mean_e2el=met.get("mean_e2el"))
             if key not in rows or r["date"] > rows[key]["date"]:
                 rows[key] = r
     pts = list(rows.values())
     for r in pts:
-        # Little's law: of the conc requests in flight, the fraction in the decode phase is the share of time
-        # each request spends decoding. Then cap by what fits in HBM.
-        dec = r["osl"] * r["tpot"]
-        frac = dec / (dec + r["ttft"])
-        b = r["conc"] / r["workers"] * frac
-        bmax = max_batch(r["hw"], r["model"], r["prec"], r["tp"], r["dpattn"], r["isl"] + r["osl"])
+        measured = (LENGTHS == "measured" and r["mean_tpot"] and r["mean_e2el"] and r["mean_ttft"] is not None
+                    and r["mean_e2el"] > r["mean_ttft"])
+        if measured:
+            # Mean output length from the latencies; input scaled by the same sampling ratio (EXP06).
+            n_out = min((r["mean_e2el"] - r["mean_ttft"]) / r["mean_tpot"] + 1, r["osl"])
+            r["osl_eff"] = n_out
+            r["isl_eff"] = r["isl"] * n_out / r["osl"]
+            # Little's law over the whole request: decode sequences in flight = conc x decode time / e2e latency.
+            b = r["conc"] / r["workers"] * (n_out - 1) * r["mean_tpot"] / r["mean_e2el"]
+        else:
+            r["osl_eff"], r["isl_eff"] = r["osl"], r["isl"]
+            # Little's law: of the conc requests in flight, the fraction in the decode phase is the share of time
+            # each request spends decoding. Then cap by what fits in HBM.
+            dec = r["osl"] * r["tpot"]
+            frac = dec / (dec + r["ttft"])
+            b = r["conc"] / r["workers"] * frac
+        bmax = max_batch(r["hw"], r["model"], r["prec"], r["tp"], r["dpattn"], round(r["isl_eff"] + r["osl_eff"]))
         r["batch"] = min(b, bmax) if bmax > 0 else b
         r["kv_capped"] = bmax > 0 and b > bmax
-        r["ctx"] = r["isl"] + r["osl"] / 2
+        r["ctx"] = r["isl_eff"] + r["osl_eff"] / 2
     return pts
 
 
 def predict(r: dict, P: Params):
     return step_time(r["hw"], r["model"], r["prec"], r["tp"], r["ep"], r["dpattn"], r["batch"], r["ctx"], P,
-                     agg=not r["disagg"], isl=r["isl"], osl=r["osl"])
+                     agg=not r["disagg"], isl=round(r["isl_eff"]), osl=round(r["osl_eff"]))
 
 
 def to_params(v) -> Params:
@@ -77,6 +100,8 @@ def to_params(v) -> Params:
         d["eta_attn_hopper"] = d["eta_attn"]
     if "tau_a2a" not in d:
         d["tau_a2a"] = d["tau_coll"]
+    if LENGTHS == "measured":    # EXP06 prereg: keep EXP03's hidden-size overhead exponent fixed during the refit
+        d["tau_hidden_exp"] = json.loads((ROOT / "results" / "EXP03" / "tau_scaling.json").read_text())["tau_hidden_exp"]
     return Params(**d)
 
 
@@ -118,6 +143,8 @@ def err_stats(res):
 
 def main():
     pts = load_points()
+    if "--decode-only" in sys.argv:          # EXP06 fallback 1: disaggregated (decode-only) runs only
+        pts = [r for r in pts if r["disagg"]]
     train = [r for r in pts if is_holdout(r) == "train"]
     v0 = np.log([getattr(Params(), k) for k in FIT_NAMES])
     bounds = dict(eta_mem=(0.05, 1.0), eta_gemm=(0.05, 1.0), eta_attn=(0.05, 1.0), eta_attn_hopper=(0.05, 1.0), tau_a2a=(1e-7, 1e-3), eta_prefill=(0.05, 1.0),
@@ -127,7 +154,7 @@ def main():
     fit = least_squares(residuals, v0, args=(train, group_weights(train)), bounds=(lo, hi), loss="soft_l1", f_scale=0.2)
     P = to_params(fit.x)
     OUT.mkdir(parents=True, exist_ok=True)
-    tag = (("" if TIE else "_free_prefill") + ("_prereg" if "--prereg" in sys.argv else "")
+    tag = (("_decode_only" if "--decode-only" in sys.argv else "") + ("" if TIE else "_free_prefill") + ("_prereg" if "--prereg" in sys.argv else "")
            + ("_unweighted" if "--unweighted" in sys.argv else ""))
     groups = {}
     with open(OUT / f"points{tag}.csv", "w", newline="") as fh:

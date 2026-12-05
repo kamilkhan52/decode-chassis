@@ -1,3 +1,8 @@
 change,per_usd,throughput,design
 v2,0.966,0.268,"32 chips x 16 gddr7 x 2 GB, 500 FLOP/B, 8 lanes"
+compute_energy,0.954,0.268,"32 chips x 16 gddr7 x 2 GB, 500 FLOP/B, 8 lanes"
+gddr7_30,0.918,0.254,"32 chips x 16 gddr7 x 2 GB, 500 FLOP/B, 8 lanes"
+serdes,0.976,0.268,"32 chips x 16 gddr7 x 2 GB, 500 FLOP/B, 8 lanes"
+lpddr_shoreline,0.966,0.268,"32 chips x 16 gddr7 x 2 GB, 500 FLOP/B, 8 lanes"
+grid,1.195,0.484,"32 chips x 16 gddr7 x 3 GB, 750 FLOP/B, 16 lanes"
 v3 (all changes),0.963,0.309,"24 chips x 16 gddr7 x 3 GB, 750 FLOP/B, 16 lanes"

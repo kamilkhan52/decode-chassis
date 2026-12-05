@@ -34,7 +34,7 @@ memory:
     unit_gbs: 120                      # v3: 32 bits x 30 Gb/s / 8. 30 Gb/s = fastest shipping (RTX 5080); 28 is mainstream (RTX PRO 6000, RTX 5090); 32 only sampling (envelope gddr7_pin_rate, TrendForce 2026-04-21). v2 used 32.
     cap_gb_options: [2, 3, 4, 6]       # 16/24 Gb devices; 4 and 6 = clamshell (two devices share the x32 channel)
     usd_per_gb: {low: 10, mid: 15, high: 23, tag: press_report, src: "assets/prices_additions_2026-12-04b{.csv,_notes.md}: 2 GB part ~$20, 3 GB $60-70 (mid-2026 supply-chain reports); GDDR6 spot $12.56/GB 2026-11-23"}
-    phy_mm2: {low: 4.0, mid: 6.0, high: 9.0, tag: estimate, note: "controller + PHY per x32, by subtraction from the AMD Navi 31 memory die (assets/prices_additions_2026-12-04b{.csv,_notes.md}); +-50 %"}
+    phy_mm2: {low: 6.4, mid: 7.7, high: 9.0, tag: estimate, note: "controller + PHY per x32. v3 (after EXP04, envelope verification 2026-12-04): Navi 31 subtraction gives 7.3-10.3 mm2 at N6, scaled to N4 (docs/envelope_verification_2026-12-04.md); EXP04 ran with 4/6/9, which moves its winner's price +1 %"}
     shoreline_mm: {low: 3.5, mid: 4.5, high: 5.5, tag: estimate, note: "die edge per x32 device, from the GB202 layout (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
     io_pj_per_bit: {low: 5.0, mid: 6.5, high: 9.0, tag: estimate, note: "device + IO 4/5/6.5 (GDDR6 paper values less vendor-claimed gains) plus host PHY 1.0/1.5/2.5 (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
     board_mm2_per_unit: {low: 400, mid: 500, high: 650, tag: estimate, note: "14 x 12 mm device, close to the package, ~x3 for routing; clamshell uses both board sides"}

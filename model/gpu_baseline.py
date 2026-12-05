@@ -15,6 +15,14 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 FIT = ROOT / "results" / "EXP01" / "fit.json"
 MTP_FIT = ROOT / "results" / "EXP03" / "mtp_fit.json"
 TAU_FIT = ROOT / "results" / "EXP03" / "tau_scaling.json"
+
+
+def use_calibration(fit: str | pathlib.Path, mtp_fit: str | pathlib.Path) -> None:
+    """Switch this process to another calibration (EXP06: results/EXP06/fit*.json and mtp_fit.json)."""
+    global FIT, MTP_FIT
+    FIT, MTP_FIT = pathlib.Path(fit), pathlib.Path(mtp_fit)
+
+
 # Models whose public checkpoints ship an MTP head that serving stacks use for speculative decoding (EXP03).
 MTP_MODELS = {"deepseek_v3"}
 

@@ -95,3 +95,44 @@
 2026-12-05 00:57:46,055 - INFO - Metrics: combined_score=0.5384, ratio_deepseek_v3_35=0.5989, ratio_qwen3_235b_35=0.5063, ratio_llama31_70b_35=0.5146, capacity_tb=1.0240, bandwidth_tbs=61.4400, price_usd=116966.0000, power_kw=11.3300, die_mm2=481.9000, usd_per_gbs=1.9000, capacity_bin=0.5051, cost_bw_bin=0.3898
 2026-12-05 00:57:52,340 - INFO - Iteration 14: Program a0e2f2ef-a312-4178-badf-968445e71589 (parent: 6d3e0373-5c6c-4e10-942b-634daf84bdb0) completed in 17.81s
 2026-12-05 00:57:52,340 - INFO - Metrics: combined_score=0.8741, ratio_deepseek_v3_35=0.6955, ratio_qwen3_235b_35=1.0574, ratio_llama31_70b_35=0.9080, capacity_tb=1.1520, bandwidth_tbs=98.3000, price_usd=126465.0000, power_kw=9.5300, die_mm2=492.5000, usd_per_gbs=1.2900, capacity_bin=0.5307, cost_bw_bin=0.3047
+2026-12-05 00:58:02,628 - INFO - Iteration 15: Program 080b51c3-82ca-466f-91d8-668bf182f57b (parent: 4be7f98e-8f17-4aaa-ac46-7e19dcdddb79) completed in 16.56s
+2026-12-05 00:58:02,628 - INFO - Metrics: combined_score=0.6696, ratio_deepseek_v3_35=0.5615, ratio_qwen3_235b_35=0.8251, ratio_llama31_70b_35=0.6481, capacity_tb=2.0480, bandwidth_tbs=115.2000, price_usd=234213.0000, power_kw=11.8900, die_mm2=300.2000, usd_per_gbs=2.0300, capacity_bin=0.6557, cost_bw_bin=0.4041
+2026-12-05 00:58:02,628 - INFO - Checkpoint interval reached at iteration 15
+2026-12-05 00:58:02,628 - INFO - Island Status:
+2026-12-05 00:58:02,628 - INFO -  * Island 0: 5 programs, best=0.8745, avg=0.8673, diversity=13.93, gen=4 (best: 6ea81b5a-4539-4ef5-b186-72cf1d45fc41)
+2026-12-05 00:58:02,628 - INFO -    Island 1: 4 programs, best=0.5384, avg=0.5264, diversity=0.00, gen=4 (best: b61964b8-e162-4b18-b0d6-b072ae941ec1)
+2026-12-05 00:58:02,628 - INFO -    Island 2: 2 programs, best=0.5612, avg=0.4363, diversity=25.60, gen=3 (best: 7f7b5f3b-1031-4135-a611-5bd155378da7)
+2026-12-05 00:58:02,628 - INFO -    Island 3: 4 programs, best=0.7071, avg=0.5133, diversity=0.32, gen=4 (best: 95f7fddf-a9db-4b7e-8fc8-bc244c984b04)
+2026-12-05 00:58:02,633 - INFO - Saved database with 15 programs to /Users/kamil/decode-chassis/results/EXP05/openevolve/checkpoints/checkpoint_15
+2026-12-05 00:58:02,633 - INFO - Saved best program at checkpoint 15 with metrics: combined_score=0.8745, ratio_deepseek_v3_35=0.7142, ratio_qwen3_235b_35=1.0443, ratio_llama31_70b_35=0.8968, capacity_tb=1.1520, bandwidth_tbs=98.3000, price_usd=126668.0000, power_kw=9.8700, die_mm2=492.5000, usd_per_gbs=1.2900, capacity_bin=0.5307, cost_bw_bin=0.3050
+2026-12-05 00:58:02,633 - INFO - Saved checkpoint at iteration 15 to /Users/kamil/decode-chassis/results/EXP05/openevolve/checkpoints/checkpoint_15
+2026-12-05 00:58:23,549 - INFO - Island 1 MAP-Elites cell replaced: {'capacity_bin': 2, 'cost_bw_bin': 2} (fitness: 0.538 -> 0.540)
+2026-12-05 00:58:23,549 - INFO - Cleaned up 1 stale island best program references
+2026-12-05 00:58:23,549 - INFO - Performing migration at iteration 17
+2026-12-05 00:58:23,549 - INFO - Performing migration between islands
+2026-12-05 00:58:23,549 - INFO - New MAP-Elites cell occupied in island 1: {'capacity_bin': 2, 'cost_bw_bin': 1}
+2026-12-05 00:58:23,549 - INFO - Program b4859dc5 migrated to island 1
+2026-12-05 00:58:23,549 - INFO - New MAP-Elites cell occupied in island 3: {'capacity_bin': 2, 'cost_bw_bin': 1}
+2026-12-05 00:58:23,549 - INFO - Program a2ce2221 migrated to island 3
+2026-12-05 00:58:23,549 - INFO - New MAP-Elites cell occupied in island 2: {'capacity_bin': 2, 'cost_bw_bin': 2}
+2026-12-05 00:58:23,549 - INFO - Program 5c067c78 migrated to island 2
+2026-12-05 00:58:23,549 - INFO - Program eab0d675 migrated to island 0
+2026-12-05 00:58:23,549 - INFO - New MAP-Elites cell occupied in island 3: {'capacity_bin': 2, 'cost_bw_bin': 3}
+2026-12-05 00:58:23,549 - INFO - Program 4d812ad1 migrated to island 3
+2026-12-05 00:58:23,549 - INFO - New MAP-Elites cell occupied in island 1: {'capacity_bin': 2, 'cost_bw_bin': 3}
+2026-12-05 00:58:23,549 - INFO - Program 3efecddc migrated to island 1
+2026-12-05 00:58:23,549 - INFO - Program 8aca7753 migrated to island 0
+2026-12-05 00:58:23,549 - INFO - Island 2 MAP-Elites cell replaced: {'capacity_bin': 2, 'cost_bw_bin': 2} (fitness: 0.540 -> 0.707)
+2026-12-05 00:58:23,549 - INFO - Program 00ea8a41 migrated to island 2
+2026-12-05 00:58:23,549 - INFO - Migration completed at generation 5
+2026-12-05 00:58:23,549 - INFO - Island Status:
+2026-12-05 00:58:23,549 - INFO -  * Island 0: 7 programs, best=0.8745, avg=0.7976, diversity=10.62, gen=4 (best: 6ea81b5a-4539-4ef5-b186-72cf1d45fc41)
+2026-12-05 00:58:23,549 - INFO -    Island 1: 6 programs, best=0.8745, avg=0.5904, diversity=23.30, gen=5 (best: b4859dc5-d8eb-4488-a51a-7bc3d86f25e7)
+2026-12-05 00:58:23,550 - INFO -    Island 2: 3 programs, best=0.7071, avg=0.5266, diversity=36.47, gen=3 (best: 00ea8a41-a629-4beb-ac41-afcc5ef47f2c)
+2026-12-05 00:58:23,550 - INFO -    Island 3: 6 programs, best=0.8745, avg=0.5815, diversity=15.37, gen=4 (best: a2ce2221-bd0a-4fc3-b811-70c5a829ca16)
+2026-12-05 00:58:23,550 - INFO - Iteration 17: Program 1c5e1978-41e1-4320-855c-e0411c41277b (parent: cf0db69a-d770-4594-8421-77d762762951) completed in 20.93s
+2026-12-05 00:58:23,550 - INFO - Metrics: combined_score=0.5396, ratio_deepseek_v3_35=0.5874, ratio_qwen3_235b_35=0.5130, ratio_llama31_70b_35=0.5214, capacity_tb=1.0240, bandwidth_tbs=61.4400, price_usd=116754.0000, power_kw=10.9700, die_mm2=481.9000, usd_per_gbs=1.9000, capacity_bin=0.5051, cost_bw_bin=0.3894
+2026-12-05 00:58:26,928 - INFO - Iteration 16: Program c1de9062-90a7-4c52-8c88-ab046f8bd255 (parent: 1013d36d-aa0b-4015-87f4-c450eee5bdd7) completed in 34.59s
+2026-12-05 00:58:26,929 - INFO - Metrics: combined_score=0.5408, ratio_deepseek_v3_35=0.4531, ratio_qwen3_235b_35=0.5714, ratio_llama31_70b_35=0.6110, capacity_tb=1.9680, bandwidth_tbs=78.7200, price_usd=261261.0000, power_kw=13.1000, die_mm2=552.5000, usd_per_gbs=3.3200, capacity_bin=0.6470, cost_bw_bin=0.5105
+2026-12-05 00:58:42,220 - INFO - Iteration 19: Program a7d79271-ec4a-4381-bacd-a391ff271720 (parent: 4be7f98e-8f17-4aaa-ac46-7e19dcdddb79) completed in 15.29s
+2026-12-05 00:58:42,220 - INFO - Metrics: combined_score=0.7071, ratio_deepseek_v3_35=0.6323, ratio_qwen3_235b_35=0.8437, ratio_llama31_70b_35=0.6627, capacity_tb=1.5360, bandwidth_tbs=115.2000, price_usd=219050.0000, power_kw=13.2200, die_mm2=345.2000, usd_per_gbs=1.9000, capacity_bin=0.5932, cost_bw_bin=0.3895

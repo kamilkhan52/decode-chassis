@@ -133,7 +133,8 @@ bit cells), launched November 2024 at SC24 and in production during 2025–2026 
 **Corsair specifications.** Per card: 2 packages × 4 chiplets (TSMC 6 nm); 2 GB SRAM at ~150 TB/s; 256 GB
 LPDDR5 at 400 GB/s (128 GB and 200 GB/s per package); 9.6 PFLOPS MXINT4, 2.4 PFLOPS MXINT8, 600 TFLOPS
 MXINT16; no BF16/FP16 support [press][10][11]. Power: Hot Chips slide shows 275 W at 800 MHz and 550 W at
-1.2 GHz; 600 W TDP is quoted in press [press][11][12]. Chiplet-to-chiplet ~1 TB/s, 115 ns all-to-all
+1.2 GHz [press][11]; a 600 W TDP appears in secondary summaries of the Hot Chips 2025 slides (not verified on a
+primary page). Chiplet-to-chiplet ~1 TB/s, 115 ns all-to-all
 latency across a 16-chiplet two-card group joined by a passive top bridge; PCIe 5.0 ×16 host; 8 cards per
 standard server [press][11].
 
@@ -162,4 +163,174 @@ the decode tier, so its successor stacks custom DRAM directly under logic to get
 to *attach to* NVIDIA racks via NVLink Fusion rather than replace them. That undercuts the idea that a
 standalone non-GPU decode box can win commercially, and shows the frontier of "decode specialisation" is
 pushing to *more* bandwidth per byte, the opposite direction from DIMMs.
+
+## 4. Groq LPU (GroqChip v1) and NVIDIA "Groq 3 LPX"
+
+**What it is.** A deterministic VLIW "tensor streaming" processor with no external DRAM at all: weights,
+KV cache and activations live in on-chip SRAM. NVIDIA paid about US$20 B for Groq's IP and engineering
+staff (announced Dec 2025) and in March 2026 announced the Groq 3 LPU in "LPX" racks paired with Vera
+Rubin NVL72 [press][17].
+
+**GroqChip v1 specifications** [vendor spec][16]: GlobalFoundries 14 nm, ~725 mm² (die size from
+SemiAnalysis [press][18]); 230 MB SRAM; up to 80 TB/s on-die bandwidth; 750 TOPS INT8, 188 TFLOPS FP16 at
+900 MHz; 16 chip-to-chip "RealScale" links; TDP 215 W, max 300 W (search snippet of the product brief; the
+brief URL now returns 404). GroqNode: 4U, 8 cards (1.76 GB SRAM total); GroqRack: 42U with 9 nodes (72
+chips, 64 active) [vendor spec][16].
+
+**Chips per model.** Llama 2 70B demo (INT8, 512 in / 1,024 out): 576 chips across 8–9 racks, "above 300
+tokens/s/user", Groq claimed 1–3 J/token vs 10–30 J/token for GPUs [press][19]. SemiAnalysis (free part)
+counts Mixtral 8×7B on 576 chips (8 racks × 9 servers × 8 chips) needing 144 host CPUs and 144 TB of host
+RAM, versus 2 CPUs per 8-GPU server, and concludes that in throughput-optimised settings NVIDIA systems
+give roughly an order of magnitude better performance per dollar on a bill-of-materials basis
+[press][18]. 
+
+**Groq 3 LPU / LPX (2026).** 500 MB SRAM per chip, 150 TB/s, 1.2 PFLOPS FP8 (no 4-bit block formats until
+"LP35"), 96 × 112 Gb/s SerDes = 2.5 TB/s bidirectional per chip; 8 LPUs per liquid-cooled tray, 32 trays,
+256 LPUs per rack (~128 GB SRAM per rack, my arithmetic); a trillion-parameter model needs 4–8 LPX racks
+(1,024–2,048 LPUs) at 4- or 8-bit [press][17]. **Crucially, in NVIDIA's design the LPX is not a
+standalone decode system:** GPUs do prefill and decode attention (which needs KV capacity), while
+bandwidth-bound feed-forward layers are offloaded to LPUs over Ethernet, orchestrated by Dynamo; or the
+LPUs run the draft model for speculative decoding. Target: 500–1,000+ tokens/s/user on trillion-parameter
+models, a premium tier Jensen Huang suggested could be priced up to US$150 per million tokens [press][17].
+
+**Implication for us.** Groq is the extreme opposite corner of the design space from the decode chassis
+(maximum bandwidth per byte, minimum capacity). Its history is evidence *for* a capacity-heavy design in
+one respect: SRAM-only machines need hundreds of chips, hosts and racks per model, and the KV cache does
+not fit, which is why NVIDIA split attention (KV-heavy) back onto HBM GPUs. It is evidence *against* us in
+another: the commercially valued decode niche that justified US$20 B was ultra-low TPOT, which a DIMM-based
+system cannot reach. The attention/FFN split is a template worth noting: our chassis could be the
+capacity side (KV cache, idle experts) of a split rather than the whole decode.
+
+## 5. Cerebras WSE-3 / CS-3 (and MemoryX)
+
+**What it is.** A wafer-scale processor (TSMC N5, 84 dies, ~4 T transistors) with 44 GB of distributed
+SRAM at ~21 PB/s; marketed 125 PFLOPS FP16 (sparse; SemiAnalysis estimates ~15.6 PFLOPS dense); off-wafer
+I/O 12 × 100 GbE (~150 GB/s), which SemiAnalysis calls its weakest part; the wafer draws ~25 kW; each rack
+also holds a KV-storage server ("KVSS", dual AMD CPU, 6 TB DDR5) for KV offload; ~US$450 k per CS-3 + KVSS
+rack (SemiAnalysis estimate, raised from US$350 k after 2026 memory price rises) [vendor spec][20][press][21].
+MemoryX (1.5 TB to 1.2 PB of DRAM+flash per CS-3) streams weights layer by layer for *training*
+[press][22]; for inference Cerebras keeps weights resident in SRAM and pipelines layers across wafers,
+passing only activations [vendor spec][23][press][24]. Cerebras now acts mainly as a decode tier, with
+prefill offloaded to other hardware (AWS Trainium, AMD GPUs) per The Register [press, search snippet
+only][25].
+
+**Decode claims.** Llama 3.1 8B on one CS-3 at 16-bit: >1,800 tokens/s/user (vs 242 on the best H100 cloud
+instance); 70B on 4 CS-3s: 450 tokens/s/user at launch (Aug 2024), later 2,100; 405B: 969 tokens/s/user at
+16-bit (Nov 2024); batch size not disclosed ("not mature") [press][24][vendor spec][26]. Kimi K3 (~3 T
+parameters) at 4-bit weights / 8-bit KV needs **59 wafers**, one or two layers per wafer, KV kept in the
+leftover SRAM; 1,000–2,000+ tokens/s/user claimed for multi-trillion-parameter models [vendor spec][23].
+SemiAnalysis: "the throughput gap is well in favour of HBM-based GPUs"; SRAM is far more expensive per bit
+than HBM, and Cerebras's advantage is low-latency decode, not total throughput [press][21].
+
+**Implication for us.** 59 wafers × ~25 kW ≈ 1.5 MW of silicon for one copy of a 3 T-parameter model
+[estimate] illustrates the capacity cost of bandwidth-first designs, which is our thesis's opening. But
+note what Cerebras did *not* do: it built MemoryX (DRAM + flash) for weight streaming in training, where a
+large batch amortises each weight read, and abandoned that path for inference decode, where it does not.
+Weight streaming from slow capacity memory only works when per-weight reuse (batch × speculative tokens) is
+high enough — exactly the regime where TPOT suffers. Their KVSS (6 TB DDR5 per rack) is, again, DRAM used
+as a capacity tier for KV offload, not the decode tier.
+
+## 6. Tenstorrent Wormhole / Blackhole and Galaxy
+
+**What it is.** RISC-V-plus-Tensix accelerators with commodity GDDR6 and native Ethernet links between
+chips, sold as cards and as the Galaxy server [vendor spec][27][28].
+
+**Blackhole card (p150a/b)** [vendor spec][27]: 120 Tensix cores (cut from 140 by firmware in Feb 2026,
+SRAM from 210 to 180 MB [press, via flopper.io search snippet][29]), 180 MB SRAM, 32 GB GDDR6 at 16 GT/s =
+512 GB/s, 664 TFLOPS block-FP8, 300 W board power, 4 × QSFP-DD 800G ports, US$1,399. **Wormhole n300**: 24
+GB GDDR6, 576 GB/s, 466 FP8 TFLOPS, 300 W (search snippet only) [press][29].
+
+**Galaxy Blackhole server** [vendor spec][28]: 6U; 32 Blackhole chips; 1 TB GDDR6 at 16 TB/s; 6.2 GB SRAM;
+23 PFLOPS block FP8; 10 × 400 GbE per chip (32 TB/s total fabric); up to 56 × 800 GbE scale-out ports;
+power 8–10 kW average, 12 kW max (configurable to 14.5 kW). Price US$110 k at launch (The Register, Apr
+2026) vs "starting at US$160 k" elsewhere [press][30].
+
+**Decode claim** [vendor claim via press][30]: DeepSeek V3 on a four-Galaxy "supercluster" (24U, 128
+chips): up to 300 tokens/s/user, target 350 after software updates; batch 8–64, unspecified for the
+headline. The Register's earlier hands-on found limited model support, unoptimised models and poor
+scaling [press][31].
+
+**Implication for us.** Galaxy is the nearest *shipping* thing to "many modest chips with commodity DRAM
+in a chassis". Per rack unit it offers ~170 GB and ~2.7 TB/s, versus HGX B300's ~2.1 TB and ~64 TB/s in
+roughly 10U (~210 GB/U and ~6.4 TB/s/U) [estimate, from cited vendor specs; B300 chassis height from
+partner servers, to be confirmed]. So GDDR6 at 32 GB/chip neither beats HBM on bandwidth density nor on
+capacity density; its argument is price (~US$110 k vs several hundred thousand). The chip ratio is also
+instructive: 664 TFLOPS against 512 GB/s is a ridge of ~1,300 FLOP/byte, far above the decode knee —
+Tenstorrent sized compute for training/prefill, not for decode. Software maturity, not hardware, is the
+most-cited weakness.
+
+## 7. MatX (MatX One)
+
+**What it is.** A start-up of ex-Google TPU engineers; MatX One uses a "splittable systolic array" (one
+large array that can be divided for small/MoE matrices), weights mostly in on-chip SRAM and KV cache in
+HBM [vendor spec][32][press][33]. US$500 M Series B (Feb 2026), tape-out "in under a year", first units
+2027.
+
+**Numbers.** None published: no SRAM/HBM capacity, bandwidth, FLOPS, power or interconnect figures
+[vendor spec][32]. Claims are qualitative: "higher throughput on LLMs than any announced system" while
+"matching the latency of SRAM-first designs". Press reports >2,000 tokens/s for a large 100-layer MoE
+(unverified, secondary) [press][33].
+
+**Implication for us.** Same split as NVIDIA LPX: hot weights in the fastest memory, KV cache in the
+capacity tier. MatX chose HBM, not DDR, for the KV tier — because the KV cache is read in full every step
+and so is itself bandwidth-bound. This is a direct warning: in long-context decode, KV is not "cold" data;
+putting it on slow, cheap memory costs TPOT linearly.
+
+## 8. Etched Sohu
+
+**What it is.** A transformer-only ASIC (TSMC 4 nm), 144 GB HBM3E per chip (6 stacks), bandwidth not
+published (The Register estimates ~4 TB/s), compute and power not published [press][34][35]. Announced June
+2024 while still in FPGA emulation; no confirmed general availability as of this survey.
+
+**Claims** [vendor claim][34][35]: one 8-Sohu server >500,000 tokens/s on Llama 3 70B FP8 (2,048 in / 128
+out, 8-way model parallel, no sparsity), vs ~23,000 for 8×H100 and ~45,000 for 8×B200; "batch sizes in the
+thousands without any performance degradation".
+
+**Implication for us.** Etched is a compute-heavy, high-batch design — the opposite bet to ours. Its claim
+only makes sense at batch sizes in the thousands, where decode becomes compute-bound and KV capacity is the
+limit (The Register's critique) [press][35]. That critique is our opening: at large batch, the binding
+constraint becomes KV-cache *capacity*, which DDR5 provides cheaply. But the 128-output-token benchmark
+hides KV growth, and no shipping evidence exists.
+
+## 9. Other relevant products (brief)
+
+**Qualcomm Cloud AI 100 Ultra (shipping).** PCIe card of four AI 100 SoCs behind a PCIe switch; 128 GB
+LPDDR4x at 548 GB/s, 576 MB SRAM, 870 INT8 TOPS / 288 FP16 TFLOPS (dense vs sparse not labelled), 150 W;
+claim: a 100 B-parameter model on one 150 W card, 175 B on two [vendor spec][36]. [estimate]: a 100 GB
+INT8 model read at 548 GB/s is ≥180 ms per token, i.e. ≤5.5 tokens/s/user before any KV traffic —
+a vivid example of capacity without bandwidth.
+
+**Qualcomm AI200 / AI250 (2026 / 2027).** AI200: up to 768 GB LPDDR per card; rack ~160 kW, direct liquid
+cooling, PCIe scale-up and Ethernet scale-out; no bandwidth, compute, card power or cards-per-rack disclosed;
+first customer HUMAIN, 200 MW from 2026. AI250: "near-memory computing" with ">10× higher effective memory
+bandwidth" (baseline unstated) [vendor spec][37][press][38]. Qualcomm's own roadmap moves from plain LPDDR
+(AI200) to a near-memory-compute redesign (AI250) to recover bandwidth — the same retreat d-Matrix made.
+
+**Intel Crescent Island (sampling H2 2026).** Inference-only Xe3P GPU with 160 GB LPDDR5X (ODM designs up
+to 480 GB), air-cooled, "power and cost optimised" [vendor spec][39]; bandwidth not official — a leak cites
+LPDDR5X-9600 and ~1.5 TB/s, and the board has pads for 20 LPDDR5X packages [press, unconfirmed][39].
+
+**NVIDIA Rubin CPX (announced Sep 2025).** 128 GB GDDR7, 30 PFLOPS NVFP4; designed for the *prefill*
+(context) phase while HBM Rubin GPUs do decode; Vera Rubin NVL144 CPX rack = 144 CPX + 144 Rubin + 36 Vera,
+~100 TB "fast memory"; SemiAnalysis: GDDR7 cuts cost per GB by >50 % vs HBM [vendor spec][41][press][42].
+The Register (March 2026) reported CPX deprioritised, with NVIDIA saying the concept may return [press][17].
+
+**Huawei Ascend 950PR / 950DT.** Same compute die (1 PFLOPS FP8, 2 PFLOPS FP4, 2 TB/s interconnect);
+**950PR** for prefill and recommendation with 128 GB in-house low-cost "HiBL 1.0" HBM at 1.6 TB/s
+(shipping Atlas 350 card reportedly 112 GB, ~1.4 TB/s, 600 W); **950DT** for decode and training with 144 GB
+"HiZQ 2.0" at 4.0 TB/s, Q4 2026 [vendor spec][43][press][44].
+
+**FuriosaAI RNGD.** 48 GB HBM3 at 1.5 TB/s, 256 MB SRAM, 512 TFLOPS FP8, 180 W TDP (earlier 150 W);
+server of 8 cards = 384 GB, 3 kW. Vendor slide: Llama 3 70B, 7 RNGD servers 48,727 tokens/s vs 1 DGX H100
+13,853 tokens/s (per-user speed and batch not given) [vendor spec][45].
+
+*Not covered in depth:* Rebellions (REBEL, HBM3E), AWS Inferentia 2 / Trainium, Intel Gaudi 3. All use HBM
+as the decode memory; none found to use DDR/LPDDR for decode weights.
+
+**Pattern across the extras.** Two of the three largest chip vendors that built a "cheap-memory" variant
+(NVIDIA Rubin CPX with GDDR7, Huawei 950PR with HiBL) assigned the cheap memory to **prefill**, which is
+compute-bound, and kept the expensive high-bandwidth memory for **decode**. This is the mirror image of our
+hypothesis and the strongest piece of industrial evidence against it. The LPDDR cards that target decode
+(Qualcomm AI 100 Ultra/AI200, Intel Crescent Island, Positron Asimov) sell on tokens per dollar and capacity
+per card, not on per-user speed.
 

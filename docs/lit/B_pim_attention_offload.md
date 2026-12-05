@@ -141,8 +141,8 @@ abstract numbers differ (1.53x vs 1.31x throughput), probably different configur
 
 **Assumptions that inflate the result.** The GPU is A100-generation in FP16 at small batch (FasterTransformer
 batch-1 style), which is the GPU's worst regime. 1.1 TB/s at 512 GB per device implies a very wide LPDDR5X
-interface (about 128 x16 channels at 8.5 Gb/s [estimate: 1.1e12 / (8.5e9 x 2 B x 64) ~ 1 ... i.e. ~16 x64-equivalent
-LPDDR5X packages]) inside one card. The "hardware cost" basis is not visible in the abstract. CXL is used only as
+interface inside one card: about 1,000 data pins at ~8.5 Gb/s, for example eight 512 Gb (64 GB) packages each
+128 bits wide [estimate: 1.1e12 B/s x 8 / 8.5e9 b/s ~ 1,035 pins; the slide shows a "512Gb DRAM package"]. The "hardware cost" basis is not visible in the abstract. CXL is used only as
 the host attach. Model weights and compute stay *inside* the device, so the CXL link carries only tokens.
 
 **Implications.** This is the closest published analogue to our chassis: capacity-optimised DRAM (LPDDR5X, 512 GB)
@@ -178,4 +178,148 @@ the FC layers become GEMM and belong on the GPU. Only multi-head attention stays
 Weight-GEMV-on-PIM is pitched only for batch-1 and on-device use. For our chassis, which must also stream weights, that is
 a warning: at the batch sizes needed to match HGX B300 throughput, weight reads are amortised over the batch and the
 FC layers become compute-bound unless per-chip batch is kept small.
+
+### 6. CENT, "PIM Is All You Need": a CXL-enabled GPU-free system for LLM inference (Michigan, ETH, Intel/Google; ASPLOS 2025, arXiv 2502.07578)
+
+**Read:** full text (arXiv HTML v3, first ~100k characters, which cover all methods and results) [S11].
+
+**What was proposed.** No GPU at all. A host CPU (Xeon Gold 6430L) connects over a CXL 3.0 switch (PCIe 6.0 PHY,
+host x16, each device x4) to 32 CXL devices. Each device holds 16 GDDR6-PIM chips (32 channels, AiM-style near-bank
+MAC units, BF16) plus a controller with "PNM" units (accumulators, exponent units, 8 small RISC-V cores) for softmax,
+normalisation and residuals. System: 512 GB, 512 TB/s *internal* bandwidth, 512 TFLOPS PIM plus 96 TFLOPS PNM [paper, S11].
+
+**Split.** *Everything*, weights and KV, runs as GEMV in the PIM banks. Mapping is pipeline-parallel (each
+transformer block on a group of channels), tensor-parallel, or hybrid. In TP mode the FC layers are split across devices
+but attention stays on one "master" device to avoid all-reduce. Batching is *not* used within a pipeline stage. Throughput
+comes from one request per stage in flight. GQA is handled by unrolling GEMM into GEMVs [paper, S11].
+
+**Interconnect.** Inter-stage traffic is ~16 KB per token (one 8K-wide embedding) for Llama2-70B. TP traffic is ~135 KB per
+block. The authors argue CXL bandwidth is therefore not a bottleneck. Latency grows with TP degree (more broadcast and gather), and
+one switch caps the system near 64 devices [paper, S11].
+
+**Evaluation.** Simulation only: Ramulator2 for PIM, an analytical CXL model, and controller logic synthesised at 28 nm and
+projected to 7 nm (19 mm^2). Llama2-7B/13B/70B, 512 prompt plus 3,584 generated tokens. Baseline: 1/2/4 A100-80GB with
+vLLM at batch 128 [paper, S11].
+
+**Headline numbers.** 2.3x throughput (geomean), 2.9x tokens per joule (the conclusion says 2.3x; the paper is
+inconsistent), 5.2x tokens per dollar. Decode throughput 2.5x the GPUs', prefill throughput 2.5x *lower*. Decode latency
+1.7-2.0x lower at max batch, 4.6x lower end-to-end latency at batch 1, and up to 3.3x decode throughput at 32K context.
+32.4 W average per device on Llama2-70B [paper, S11]. Cost basis: A100 at $10,000 (list ~$20,000 less a 50 % margin),
+4xA100 system $42,128. CENT system $14,873, of which 512 GB PIM is $11,873, **PIM priced at 10x standard DRAM**,
+32 CXL controllers $381 and the switch $490 [paper, S11].
+
+**Assumptions that inflate the result.** A100 FP16 vLLM baseline in 2024 software, not H100/B200 with FP8 and tuned
+batching. PIM-GDDR6 at 10x commodity DRAM cost is not a market price, since no such part is sold in volume. The 7 nm
+controller costs ~$12 each, which assumes 3 million units. Llama2-70B uses GQA, so the "everything as GEMV" mapping
+wastes the KV reuse a GPU exploits. Per-device capacity is 16 GB, so large modern MoE models (DeepSeek-V3 class, ~700 GB
+FP8) need more than one switch domain.
+
+**Implications.** CENT is the strongest published case *for* our thesis: a GPU-free, CXL-linked, memory-centric decode
+box with a cost model. Three points carry over. (i) Pipeline parallelism across many memory devices needs only ~16 KB
+per token per stage boundary, so PCIe/CXL x4 links are enough *if each stage keeps its weights local*. (ii) Their
+throughput comes from deep pipelines of batch-1 stages. That raises per-user time per output token: a token must traverse
+all stages serially, so TPOT is roughly the sum of stage times. CENT reports only *relative* latency, no absolute TPOT.
+(iii) Their bandwidth comes from in-bank PIM (~16 TB/s per 16 GB device). A DDR5 RDIMM chassis has ~1/50th of that
+bandwidth per GB, so CENT's tokens/s per GB do not transfer to our design.
+
+### 7. IANUS: integrated accelerator based on an NPU-PIM unified memory system (KAIST, SK hynix, SAPEON; ASPLOS 2024, arXiv 2410.15008)
+
+**Read:** full text (arXiv HTML) [S12].
+
+**What was proposed.** A commercial NPU (SAPEON-class, 4 cores, 184 TFLOPS peak) whose *only* main memory is SK hynix
+GDDR6-AiM (8 GB, 256 GB/s external, 4 TB/s internal, 1 TFLOPS per chip). PIM serves as both NPU memory and GEMV engine.
+"PIM Access Scheduling" handles the fact that PIM compute and normal reads cannot overlap. In generation, FC layers go to
+PIM or to the matrix unit depending on an analytical cost model. Attention runs on the matrix unit, because PIM efficiency for
+QK^T is "only 6.25 %" at head dimension 64 [paper, S12].
+
+**Evaluation.** Cycle-accurate simulator (validated within 5 % against hardware parts) plus an FPGA (VCU118) prototype
+of the PIM controller with a real AiM card; the NPU itself is simulated. GPT-2 up to 2.5B and BERT, **batch 1** [paper, S12].
+
+**Headline numbers.** GPT-2 2.5B at (128 in, 64 out): ~5.7 ms per token vs 29.9 ms on an A100. 4.3x average vs A100 and
+6.2x in the abstract. 3.6-4.0x vs the same NPU with plain GDDR6. Dynamic energy only, 3.6-4.4x better [paper, S12].
+
+**Assumptions that inflate the result.** Batch 1 on small models, against an A100 that is badly under-used at batch 1. Static
+energy is excluded. 8 GB capacity. Strong scaling is only 2.5x for 4x devices.
+
+**Implications.** IANUS is evidence that PIM attacks *latency at batch 1*, not datacentre throughput. Its note that PIM is
+poor at attention (6.25 % efficiency) contradicts the AttAcc/NeuPIMs view. The difference is that IANUS's attention runs at
+batch 1 with short contexts, while AttAcc's batched long-context attention is pure bandwidth.
+
+### 8. Duplex: a device for LLMs with mixture of experts, grouped-query attention and continuous batching (SNU and Samsung; MICRO 2024, arXiv 2409.01141)
+
+**Read:** full text (arXiv HTML) [S13].
+
+**What was proposed.** One device, an H100-class xPU whose HBM3 is replaced by "Logic-PIM": compute on the HBM logic die,
+fed by ~4x more TSVs, giving ~4x the conventional HBM bandwidth at 8 Op/B (21.3 TFLOPS per stack). Low-intensity work (MoE
+experts that received few tokens, and decode attention with GQA at ~4-8 Op/B) runs on Logic-PIM. High-intensity work runs on the
+xPU. The paper's motivation is explicitly that GQA and MoE *raise* the arithmetic intensity of attention and experts beyond
+what bank-level PIM (~1 Op/B) suits [paper, S13].
+
+**Evaluation.** Ramulator-based cycle-accurate simulator with a continuous-batching scheduler; synthetic Gaussian lengths,
+uniform expert routing, Poisson arrivals; Mixtral, GLaM, Grok-1, OPT, Llama 3 in FP16; baseline is a *simulated* H100 and
+2xH100 over NVLink [paper, S13].
+
+**Headline numbers.** Up to 2.67x throughput (2.07x average), up to 42 % less energy (28 % average), up to 2.57x lower
+end-to-end latency, and median time between tokens 58 % lower on GLaM. Tail TBT is sometimes *worse* than 2xGPU at high load.
+Logic-die area: +17.8 mm^2 (14.7 % of a 121 mm^2 die) [paper, S13].
+
+**Assumptions that inflate the result.** 4x TSV count at no cost; uniform expert routing (real routing is skewed, and the
+paper concedes hot experts cut the gain); FP16 baseline; no production serving stack.
+
+**Implications.** (a) Modern models (GQA, MLA, MoE) push both attention and experts to 4-32 Op/B at serving batch. Our
+"compute sized at the roofline knee" must target that intensity, not 1 Op/B. For DDR5 at, say, 0.5 TB/s per compute die,
+8-32 Op/B implies only 4-16 TFLOPS per die, which is cheap. (b) Expert sparsity means many experts see only a few tokens
+per step, so expert FFNs *are* memory-bound even at large global batch. That favours a bandwidth-rich chassis for experts.
+
+### 9. MegaScale-Infer: disaggregated expert parallelism (ByteDance Seed and Peking University; arXiv 2504.02263, 2025)
+
+**Read:** full text (arXiv HTML, first ~100k of 144k characters) [S14].
+
+**What was proposed.** For MoE decode, attention modules (with KV cache, data-parallel) and expert FFNs (expert-parallel)
+run on *separate* GPU nodes. A "ping-pong" pipeline of 3-4 micro-batches keeps both busy. A custom "M2N" RDMA library
+(CPU-driven RDMA write with immediate plus GDRCopy) replaces NCCL all-to-all: at 256 KB messages, 68 % lower median latency and
+4.2x throughput [paper, S14].
+
+**Hardware.** Homogeneous: 8x8 Ampere 80 GB GPUs with 8x200 Gb/s InfiniBand per node. Heterogeneous: **H20 for attention**
+(high bandwidth per dollar) and **L40S for experts** (high FLOPS per dollar, GDDR6, PCIe), with normalised prices L20 1.00,
+L40S 1.08, H20 1.85, A800 2.26, H800 5.28 [paper, S14].
+
+**Headline numbers.** Up to 1.90x per-GPU decode throughput (homogeneous). Heterogeneous: up to 3.24x per-cost decode throughput
+vs vLLM and 1.86x vs TensorRT-LLM. 1.5-2.0x serving cost reduction in production on nearly 10,000 GPUs. TBT SLO 150 ms. Per-token
+latency is comparable to the baselines, not better, and ping-pong does not cut single-micro-batch latency [paper, S14].
+
+**Implications.** The production evidence (about 10k GPUs) shows that attention and expert FFNs can live on *different
+hardware types* connected by ordinary RDMA NICs at an acceptable TBT. Note which way the heterogeneity runs: ByteDance put
+**attention on the bandwidth-rich part (H20) and experts on the FLOPS-rich part (L40S)**. Experts at large EP batch are
+compute-bound. That is the opposite of a design that puts expert weights on slow, cheap DRAM. Also note the 150 ms TBT
+SLO: much looser than the 20-50 ms targets in most GPU benchmarks.
+
+### 10. Step-3 and attention-FFN disaggregation (StepFun; arXiv 2507.19427, July 2025)
+
+**Read:** full text (arXiv HTML) [S15].
+
+**What was proposed.** A model-system co-design: a 321B-parameter MoE (38B active) with "multi-matrix factorisation
+attention" (MFA) whose arithmetic intensity (128 at 8-bit KV) sits *below* the rooflines of mid-range accelerators, plus AFD,
+which runs attention and FFN on separate instances in a 3-stage pipeline (attention, FFN, communication). Each stage gets
+16.6 ms of a 50 ms TPOT budget, about 272 us per layer per stage across 61 layers [paper, S15].
+
+**Hardware and numbers.** "Hopper GPUs", 2 attention plus 2 FFN instances (32 GPUs) at 4K context in FP8: **4,039 tokens/s per GPU
+at a 50 ms TPOT SLA**, vs 2,324 for DeepSeek-V3's published profile. 2,643 at 8K context (48 GPUs). Total batch 6,144 in three
+micro-batches. Networking: 8x400 Gb/s NICs per H800/H20 server; an L20 server with 4x200 Gb/s is judged sufficient [paper, S15].
+Attention arithmetic intensity at 8-bit KV: GQA (Qwen3) 32, MFA 128, MLA (DeepSeek-V3) 512. Hardware rooflines: H800 591, H20 74,
+A800 156 [paper, S15].
+
+**Explicit memory-bandwidth reasoning.** An L20 (864 GB/s) can read ~235 MB per 272 us stage, leaving room for ~328K KV tokens
+(batch < 41 at 8K context) as an attention device. An **L4 (300 GB/s) is "unlikely usable"** for attention. For FFN, ~48 L20s would
+be needed for ~300 GB of weights [paper, S15]. Cost model (USD per million tokens, hourly prices H800 $2.00, H20 $0.80): Step-3
+at 8K about $0.055 (H20 attention $0.040 plus H800 FFN $0.015), at 32K about $0.129, vs DeepSeek-V3 $0.068 / $0.211 [paper, S15].
+
+**Implications for us (important).** (a) The per-layer stage budget is the binding constraint. At a 50 ms TPOT with a
+3-stage pipeline, *each device must finish its share of one layer in ~270 us*. A device with 300 GB/s is judged unusable
+for attention. Any DDR5 compute node must therefore have enough channels behind it that its KV *plus* weight slice for one
+layer reads in ~270 us. At 0.3-0.5 TB/s per node that is only ~80-135 MB per node per layer. (b) FFN on GPUs is cheap per
+token ($0.015 per million) because the large AFD batch makes the FFN compute-bound. **Most of the decode cost is attention/KV**, which is
+exactly where a capacity- and bandwidth-rich DRAM chassis could compete. Weight streaming at large batch is not where the
+GPU is weak. (c) Model architecture moves the target: MLA's intensity of 512 suits GPUs, while GQA at 32 suits bandwidth-heavy
+hardware.
 

@@ -90,3 +90,92 @@ far more DDR channels per token than a CPU socket does. (d) The per-token latenc
 constraint on GPU batch size for long contexts. That favours a memory tier which removes attention time from the GPU's
 critical path.
 
+### 3. NeuPIMs: NPU-PIM heterogeneous acceleration for batched LLM inference (KAIST and others; ASPLOS 2024, arXiv 2403.00579)
+
+**Read:** full text (arXiv HTML) [S4].
+
+**What was proposed.** An NPU (8 systolic arrays of 128x128 plus vector units at 1 GHz) paired with Newton-style
+HBM-PIM channels (32 PIM channels per chip, 1 GB per channel). Attention score and attend GEMVs run on PIM,
+softmax on NPU vector units, and QKV/projection/FFN GEMMs on the NPU. Two additions make the two sides run
+*concurrently* rather than in turn: dual row buffers per bank (3.11 % area) and sub-batch interleaving [paper, S4].
+
+**Evaluation.** Cycle-level simulation (ONNXim NPU simulator plus a DRAMsim3-based PIM simulator), GPT-3-style
+multi-head models 7B-175B, batch 64-512, ShareGPT and Alpaca length distributions. No latency/TPOT results;
+throughput only. HBM power rises from 364 mW to 635 mW on average [paper, S4].
+
+**Headline numbers.** 3x throughput over an A100 GPU, 2.4x over NPU-only, 1.6x over a naive NPU+PIM (13 % to 3x
+range) [paper, S4].
+
+**Assumptions that inflate the result.** Multi-head attention only, so each request's KV is read once per
+token with no sharing. Short sequences (ShareGPT average 80 in / 296 out). GPU baseline is A100 PyTorch, not a
+tuned serving engine. PIM capacity (1 GB/channel) is small, so long-context KV would not fit.
+
+**Implications.** The key systems insight carries over even without PIM: if attention and FFN live on different
+units, a *serial* hand-off leaves both idle half the time. Sub-batch ping-pong is mandatory. The same idea
+appears in Lamina (rotational pipelining) and MegaScale-Infer (ping-pong). Our chassis model must account for it,
+or charge the idle time.
+
+### 4. Samsung HBM-PIM, LPDDR-PIM and CXL-PNM (Hot Chips 2023; HPCA 2024)
+
+**Read:** Hot Chips 35 slide deck in full (text extracted) [S5]. HPCA 2024 CXL-PNM paper: **abstract only**,
+via search-index summaries; the full text is IEEE paywalled [S6].
+
+**HBM-PIM (measured silicon).** AMD MI100 GPUs built with Samsung HBM-PIM (24 GB, 4 stacks; 4.9 TFLOPS PIM vs
+184.6 TFLOPS FP16 GPU). GPT-J 6B at batch 1 shows 1.79-2.24x energy efficiency and 2.16-2.33x speed-up vs the same
+GPU with normal HBM. A 96-GPU cluster (12 nodes, 200 Gb/s InfiniBand) running a T5-MoE gives up to 3.61x energy
+efficiency and 2.06-2.71x speed-up [vendor spec/measured by vendor, S5]. Samsung's own A100 profiling of GPT-J
+6B found GEMV at 82.3 % of generation time at batch 1 [vendor, S5].
+
+**LPDDR-PIM (simulation).** 102.4 GB/s peak internal bandwidth per device, 8x the base LPDDR product via bank-level
+parallelism. Simulated 4.51x / 2.85x / 4.47x speed-up and 72.5 / 58.5 / 70.6 % energy reduction on RNNT /
+Transformer / GPT-2 [vendor, S5].
+
+**CXL-PNM.** A CXL Type-3 memory expander whose controller contains a PNM engine (PE array for GEMM, adder tree
+for GEMV) over LPDDR5X packages. Concept spec: **512 GB and 1.1 TB/s per device** [vendor spec, S5]. Slides:
+an 8-device CXL-PNM appliance vs 8 "A-GPUs" (an A100-class GPU, FasterTransformer) on OPT-66B (64 in / 1,024 out)
+gives 4.4x tokens per joule and 1.53x tokens/s. A single device on OPT-13B gives 2.89x energy efficiency at
+10.8 % lower throughput [vendor, S5]. HPCA 2024 abstract: an 8-device appliance gives "23 % lower latency, 31 % higher
+throughput, and 2.8x higher energy efficiency at 30 % lower hardware cost" than an 8-GPU appliance. The
+paper compares LPDDR5X- against GDDR6- and DDR5-based CXL memory designs [paper abstract, S6]. The slide and
+abstract numbers differ (1.53x vs 1.31x throughput), probably different configurations. The full text was not read.
+
+**Assumptions that inflate the result.** The GPU is A100-generation in FP16 at small batch (FasterTransformer
+batch-1 style), which is the GPU's worst regime. 1.1 TB/s at 512 GB per device implies a very wide LPDDR5X
+interface (about 128 x16 channels at 8.5 Gb/s [estimate: 1.1e12 / (8.5e9 x 2 B x 64) ~ 1 ... i.e. ~16 x64-equivalent
+LPDDR5X packages]) inside one card. The "hardware cost" basis is not visible in the abstract. CXL is used only as
+the host attach. Model weights and compute stay *inside* the device, so the CXL link carries only tokens.
+
+**Implications.** This is the closest published analogue to our chassis: capacity-optimised DRAM (LPDDR5X, 512 GB)
+with GEMV/GEMM logic beside it, whole model resident, GPU-free decode. Its existence shows the idea is
+taken seriously by a DRAM vendor. Its evidence is weak, though: an A100 baseline at small batch, a concept device, and no product.
+Note the design choice: Samsung put the compute *in the CXL controller next to the DRAM*, not behind a CXL link from
+a host. That supports our "compute die per memory pool" approach over "host plus CXL expanders".
+
+### 5. SK hynix GDDR6-AiM and AiMX (ISSCC 2022; Hot Chips 2023 and 2024; SC23 exhibitor forum)
+
+**Read:** Hot Chips 2023 and 2024 slide decks and the SC23 exhibitor-forum deck (text extracted) [S7, S8, S9];
+SK hynix newsroom release of 2023-09-18 [S10].
+
+**Device.** GDDR6-AiM die: 32 GB/s external, 512 GB/s internal, 512 GFLOPS BF16 at 1 GHz per die (ISSCC'22
+reports 1 TFLOPS at 16 Gb/s/pin) [vendor spec, S8]. AiMX card prototype: 2 Xilinx VU9P FPGAs x 16 AiM packages, 16 GB,
+170 GB/s at 2.67 Gb/s (1/6 of GDDR6's 16 Gb/s peak, limited by FPGA I/O), PCIe Gen3 x8x8. Extended card
+(2024): 32 packages, 32 GB, still 170 GB/s [vendor spec, S8]. Proposed LPDDR-AiM package: 4-16 GB, 76.8 GB/s
+external, 614.4 GB/s internal, 1.23 INT8 TOPS [vendor spec (proposal), S8]. Future target: up to 256 GB per card [vendor, S8].
+
+**Results.** 2023 decks: effective GEMV bandwidth "expected to approach 6 TB/s" per card at 16 Gb/s (6x GDDR6 peak),
+from a cycle-accurate model checked against the 2.67 Gb/s proof of concept. Tokens/s charts vs an A100 at batch 1
+(FasterTransformer) for GPT-3 2.7B/6.7B and 20B multi-card scaling. The values are shown only graphically and could not
+be extracted [vendor, S7, S9]. Press: ">10x" faster than GPU systems at one-fifth the power on OPT-13B, *conditional
+on an ASIC control hub* (i.e. projected, not FPGA-measured) [press/vendor, S10]. 2024: "FC layers in GPU, MHA in AiMX
+when batch size > 1". The OPT-30B result vs H100 is "estimated by in-house performance model" with the number of AiMX
+cards matched to the H100's 80 GB capacity [vendor, S8].
+
+**Assumptions that inflate the result.** Batch-1 comparisons against GPUs; projected ASIC performance; 16-32 GB per
+card (an 8-card system holds only 128-256 GB). SK hynix's own 2024 slide concedes that at datacentre batch sizes
+the FC layers become GEMM and belong on the GPU. Only multi-head attention stays GEMV.
+
+**Implications.** PIM vendors themselves have converged on "GPU for FC, memory device for attention" in the datacentre.
+Weight-GEMV-on-PIM is pitched only for batch-1 and on-device use. For our chassis, which must also stream weights, that is
+a warning: at the batch sizes needed to match HGX B300 throughput, weight reads are amortised over the batch and the
+FC layers become compute-bound unless per-chip batch is kept small.
+

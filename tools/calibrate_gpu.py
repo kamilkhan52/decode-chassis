@@ -99,6 +99,8 @@ def residuals(v, pts, w=None):
 
 
 def is_holdout(r) -> str:
+    if r["model"] == "qwen35_397b":          # added after the fit (anchor check, docs/anchor_rtx_pro_6000.md)
+        return "holdout_qwen35"
     if r["hw"] == "gb300":
         return "holdout_gb300"
     if r["model"] == "gpt_oss_120b":

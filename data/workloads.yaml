@@ -118,6 +118,35 @@ models:
     published_active_params_b: 22
     native_precision: bf16
     deploy_precisions: [fp8, fp4]
+  qwen35_397b:
+    name: Qwen3.5-397B-A17B (hybrid Gated DeltaNet + gated attention, MoE)
+    src: https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/main/config.json
+    type: moe
+    attention: gdn_hybrid       # 3 linear-attention (Gated DeltaNet) layers per full-attention layer
+    full_attention_interval: 4
+    layers: 60
+    dense_layers: 0
+    hidden: 4096
+    q_heads: 32
+    kv_heads: 2
+    head_dim: 256
+    attn_output_gate: true      # full-attention q projection is doubled (output gate)
+    linear_k_heads: 16
+    linear_v_heads: 64
+    linear_k_dim: 128
+    linear_v_dim: 128
+    linear_state_bytes: 4       # mamba_ssm_dtype float32
+    routed_experts: 512
+    active_experts: 10
+    shared_experts: 1
+    expert_ffn: 1024
+    vocab: 248320
+    tied_embeddings: false
+    max_context: 262144
+    published_total_params_b: 397
+    published_active_params_b: 17
+    native_precision: bf16
+    deploy_precisions: [fp8, fp4]
   gpt_oss_120b:
     name: gpt-oss-120b
     src: https://huggingface.co/openai/gpt-oss-120b/blob/main/config.json

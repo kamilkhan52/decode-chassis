@@ -63,7 +63,16 @@ def attn_params_per_layer(m: dict) -> float:
         o = nq * m["v_head_dim"] * h
         return q + kv + o
     hd = m["head_dim"]
-    return h * m["q_heads"] * hd + 2 * h * m["kv_heads"] * hd + m["q_heads"] * hd * h
+    full = (h * m["q_heads"] * hd * (2 if m.get("attn_output_gate") else 1) + 2 * h * m["kv_heads"] * hd
+            + m["q_heads"] * hd * h)
+    if m["attention"] != "gdn_hybrid":
+        return full
+    # Gated DeltaNet layer: q, k (k_heads x k_dim), v and output gate z (v_heads x v_dim), a and b (v_heads), out.
+    kq = m["linear_k_heads"] * m["linear_k_dim"]
+    vv = m["linear_v_heads"] * m["linear_v_dim"]
+    lin = h * 2 * kq + h * 2 * vv + h * 2 * m["linear_v_heads"] + vv * h
+    f = 1 / m["full_attention_interval"]
+    return f * full + (1 - f) * lin          # average per layer (callers multiply by the layer count)
 
 
 def params(m: dict) -> ParamBreakdown:
@@ -102,6 +111,8 @@ def kv_bytes_per_token(m: dict, kv_bytes: float = 1.0, context: int | None = Non
         per_layer = (m["kv_lora_rank"] + m["qk_rope_head_dim"]) * kv_bytes
         return L * per_layer
     per_layer = 2 * m["kv_heads"] * m["head_dim"] * kv_bytes
+    if m["attention"] == "gdn_hybrid":       # only the full-attention layers keep a growing KV cache
+        return L / m["full_attention_interval"] * per_layer
     frac = m.get("sliding_layer_fraction", 0.0)
     if frac and context:
         w = m["sliding_window"]
@@ -138,3 +149,11 @@ if __name__ == "__main__":
             r["model"], r["precision"], r["total_b"], str(r["published_total_b"]), r["active_b"],
             str(r["published_active_b"] or "-"), r["weights_gb"], r["active_gb"], r["kv_kb_per_token"],
             r["kv_gb_at_32k"]))
+
+
+def state_bytes_per_seq(m: dict) -> float:
+    """Fixed recurrent state per sequence (linear-attention layers); 0 for pure-attention models."""
+    if m.get("attention") != "gdn_hybrid":
+        return 0.0
+    n_lin = m["layers"] * (1 - 1 / m["full_attention_interval"])
+    return n_lin * m["linear_v_heads"] * m["linear_k_dim"] * m["linear_v_dim"] * m["linear_state_bytes"]

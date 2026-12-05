@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, asdict
 
-from model.arch import kv_bytes_per_token, load_workloads, params
+from model.arch import kv_bytes_per_token, load_workloads, params, state_bytes_per_seq
 
 W = load_workloads()
 
@@ -40,11 +40,16 @@ HW = {
     "b200":  dict(bw=8.0e12,  cap=180e9, fp4=9.0e15, fp8=4.5e15,   bf16=2.25e15,  link=900e9, scaleout=50e9, hopper=False),
     "b300":  dict(bw=8.0e12,  cap=268e9, fp4=13.5e15, fp8=4.5e15,  bf16=2.25e15,  link=900e9, scaleout=100e9, hopper=False),
     "gb200": dict(bw=8.0e12,  cap=186e9, fp4=10.0e15, fp8=5.0e15,  bf16=2.5e15,   link=900e9, scaleout=50e9, nvl_domain=72, hopper=False),
+    # RTX PRO 6000 Blackwell Server Edition: 96 GB GDDR7, ~1.6 TB/s (CDW listing; workstation edition 1.79 TB/s),
+    # 600 W, PCIe 5.0 x16 only (no NVLink). Dense FP4 ~2 PF from NVIDIA's "4,000 AI TOPS" (sparse) [estimate];
+    # FP8 and BF16 assumed 1/2 and 1/4 of that [estimate].
+    "rtx6000pro": dict(bw=1.6e12, cap=96e9, fp4=2.0e15, fp8=1.0e15, bf16=0.5e15, link=64e9, scaleout=50e9,
+                       hopper=False),
     "gb300": dict(bw=8.0e12,  cap=278e9, fp4=15.0e15, fp8=5.0e15,  bf16=2.5e15,   link=900e9, scaleout=100e9, nvl_domain=72, hopper=False),
 }
 
 MODEL_KEY = {"dsr1": "deepseek_v3", "llama70b": "llama31_70b", "gptoss": "gpt_oss_120b",
-             "gptoss120b": "gpt_oss_120b"}
+             "gptoss120b": "gpt_oss_120b", "qwen3.5": "qwen35_397b"}
 
 
 @dataclass
@@ -102,6 +107,10 @@ def attn_decode_flops(m: dict, ctx: float) -> float:
         per = 2 * m["q_heads"] * (m["kv_lora_rank"] + m["qk_rope_head_dim"]) + 2 * m["q_heads"] * m["kv_lora_rank"]
         return L * per * ctx
     per = 4 * m["q_heads"] * m["head_dim"]
+    if m["attention"] == "gdn_hybrid":   # full layers scan the KV; linear layers update and read a k x v state
+        fr = 1 / m["full_attention_interval"]
+        lin = 4 * m["linear_v_heads"] * m["linear_k_dim"] * m["linear_v_dim"]
+        return L * (fr * per * ctx + (1 - fr) * lin)
     f = m.get("sliding_layer_fraction", 0.0)
     if f:
         return L * per * ((1 - f) * ctx + f * min(ctx, m["sliding_window"]))
@@ -117,6 +126,10 @@ def attn_prefill_flops(m: dict, isl: int) -> float:
         per = 4 * m["q_heads"] * m["head_dim"]
     f = m.get("sliding_layer_fraction", 0.0)
     full = isl * isl / 2
+    if m["attention"] == "gdn_hybrid":
+        fr = 1 / m["full_attention_interval"]
+        lin = 4 * m["linear_v_heads"] * m["linear_k_dim"] * m["linear_v_dim"]
+        return L * (fr * per * full + (1 - fr) * lin * isl)
     if f:
         w = m["sliding_window"]
         return L * per * ((1 - f) * full + f * isl * min(isl, w))
@@ -171,7 +184,8 @@ def max_batch(hw_key, model_key: str, prec: str, tp: int, dpattn: bool, ctx_max:
     groups = tp // a
     if m["attention"] == "mla":
         return groups * free / kv_seq                 # latent KV is replicated on every rank of an attention group
-    return groups * min(a, m["kv_heads"]) * free / kv_seq
+    per_dev = kv_seq / min(a, m["kv_heads"]) + state_bytes_per_seq(m) / pp / a
+    return groups * free / per_dev
 
 
 def _attn_width(tp: int, dpattn: bool, attn_tp: int | None) -> int:
@@ -228,6 +242,7 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
         kv_bytes = seqs_per_group * ctx * kv_tok                  # latent KV replicated within the group
     else:
         kv_bytes = seqs_per_group * ctx * kv_tok / min(a, m["kv_heads"])
+        kv_bytes += seqs_per_group * 2 * state_bytes_per_seq(m) / a   # recurrent state read and written each step
     a_flops = B * attn_decode_flops(m, ctx) / n
     # FP8 KV on Blackwell runs FP8 attention math (TRT-LLM / FlashInfer MLA generation kernels); else BF16.
     a_rate = hw["fp8"] if (pr.kv_b == 1.0 and not hw["hopper"]) else hw["bf16"]

@@ -21,13 +21,16 @@ MODELS = [("deepseek_v3", "fp4"), ("kimi_k2", "int4"), ("qwen3_235b", "fp8"), ("
           ("llama31_70b", "fp8")]
 SPEEDS = [20, 35, 50]
 ISL, OSL = 8192, 1024
-SETTINGS = {  # name: (cost scenario, per-layer overhead µs, collective latency factor)
-    "base": ("mid", 20, 1.0),
-    "gpu_equal_overheads": ("mid", 53, 1.0),
-    "optimistic_overheads": ("mid", 5, 0.5),
-    "slow_fabric": ("mid", 20, 2.0),
-    "cheap_parts": ("low", 20, 1.0),
-    "dear_parts": ("high", 20, 1.0),
+SETTINGS = {  # name: (cost scenario, per-layer overhead µs, collective latency factor, attained memory efficiency)
+    "base": ("mid", 20, 1.0, None),
+    "gpu_equal_overheads": ("mid", 53, 1.0, None),
+    "optimistic_overheads": ("mid", 5, 0.5, None),
+    "slow_fabric": ("mid", 20, 2.0, None),
+    "cheap_parts": ("low", 20, 1.0, None),
+    "dear_parts": ("high", 20, 1.0, None),
+    # Added after preregistration (anchor check): what the RTX PRO 6000 attains in InferenceX —
+    # memory efficiency 0.49 and PCIe all-reduce latency ~3x NVLink, GPU per-layer overhead.
+    "as_measured_rtx_pro": ("mid", 53, 3.0, 0.49),
 }
 GPU_PRICE = {"low": 420e3, "mid": 500e3, "high": 650e3}   # HGX B300 server only, assets/prices.csv (prices_notes.md)
 GPU_POWER_W = 14000
@@ -79,8 +82,8 @@ def run_case(args):
     if f.exists():
         return json.loads(f.read_text())
     from model.chassis import as_row, build, chassis_params, design_space, evaluate
-    scen, tau, cf = SETTINGS[setting]
-    P = chassis_params(scen, tau_layer_us=tau, coll_factor=cf)
+    scen, tau, cf, em = SETTINGS[setting]
+    P = chassis_params(scen, tau_layer_us=tau, coll_factor=cf, eta_mem=em)
     rows = []
     for d in design_space():
         b = build(d, scen)
@@ -96,6 +99,7 @@ def run_case(args):
     g = gpu_side(model, prec, u)
     gp = GPU_PRICE[scen]
     res = dict(model=model, prec=prec, tok_s_user=u, setting=setting, scen=scen, tau_layer_us=tau, coll_factor=cf,
+               eta_mem=em,
                n_feasible=len(rows), best=rows[0] if rows else None, best_by_mem=best_by_mem,
                best_throughput=max(rows, key=lambda r: r["tok_s"]) if rows else None,
                gpu_price_usd=gp, **g,

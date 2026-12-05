@@ -105,14 +105,14 @@ def svg_scatter(path):
                  f'<line x1="{L}" x2="{W_-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#eee"/>'
                  f'<text x="{L-5}" y="{Y(v)+4:.1f}" text-anchor="end" fill="#555">{v}</text>')
     s.append(f'<line x1="{X(lo)}" y1="{Y(lo)}" x2="{X(hi)}" y2="{Y(hi)}" stroke="#999" stroke-dasharray="4 3"/>')
-    col = {"train": "#1f5fa8", "holdout_gb300": "#2a9d8f", "holdout_gptoss": "#d1495b"}
+    col = {"train": "#1f5fa8", "holdout_gb300": "#2a9d8f", "holdout_gptoss": "#d1495b", "holdout_qwen35": "#e9a23b"}
     for r in rows:
         m, p = float(r["tpot_meas_ms"]), float(r["tpot_pred_ms"])
         if lo <= m <= hi and lo <= p <= hi:
             s.append(f'<circle cx="{X(m):.1f}" cy="{Y(p):.1f}" r="2.2" fill="{col[r["set"]]}" fill-opacity="0.55"/>')
     ly = T + 10
     for k, lab in (("train", "fitted (B200, B300, GB200, H100, H200)"), ("holdout_gb300", "held out: GB300"),
-                   ("holdout_gptoss", "held out: gpt-oss-120b")):
+                   ("holdout_gptoss", "held out: gpt-oss-120b"), ("holdout_qwen35", "held out: Qwen3.5-397B (incl. RTX PRO 6000)")):
         s.append(f'<circle cx="{L+12}" cy="{ly}" r="4" fill="{col[k]}"/><text x="{L+22}" y="{ly+4}">{lab}</text>')
         ly += 16
     s.append(f'<text x="{(L+W_-R)/2}" y="{H_-15}" text-anchor="middle">Measured time per output token (ms, log)</text>')

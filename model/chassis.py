@@ -102,12 +102,14 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
 
 
 def chassis_params(scen: str = "mid", tau_layer_us: float | None = None, coll_factor: float | None = None,
-                   I: dict = INPUTS) -> Params:
-    """EXP01 efficiencies, with the chassis's per-layer overhead and fabric latency factor."""
+                   eta_mem: float | None = None, I: dict = INPUTS) -> Params:
+    """EXP01 efficiencies, with the chassis's per-layer overhead, fabric latency factor and (optionally) attained
+    memory efficiency (0.49 = what the RTX PRO 6000 attains in InferenceX, docs/anchor_rtx_pro_6000.md)."""
     P = fitted_params()
     tl = _pick(I["system"]["tau_layer_us"], scen) if tau_layer_us is None else tau_layer_us
     cf = _pick(I["fabric"]["coll_latency_factor"], scen) if coll_factor is None else coll_factor
-    return replace(P, tau_layer=tl * 1e-6, tau_coll=P.tau_coll * cf, tau_a2a=P.tau_a2a * cf)
+    P = replace(P, tau_layer=tl * 1e-6, tau_coll=P.tau_coll * cf, tau_a2a=P.tau_a2a * cf)
+    return replace(P, eta_mem=eta_mem) if eta_mem else P
 
 
 def _widths(n: int):

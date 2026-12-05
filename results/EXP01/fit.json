@@ -57,6 +57,54 @@
    "p90_abs_err": 0.7172061223437924,
    "median_log_bias": -0.19122429007471942
   },
+  "holdout_qwen35": {
+   "n": 242,
+   "median_abs_err": 0.17811554181005546,
+   "p90_abs_err": 0.5037115791259007,
+   "median_log_bias": -0.03074054774157405
+  },
+  "holdout_qwen35:b200:qwen35_397b:agg": {
+   "n": 79,
+   "median_abs_err": 0.1262397585515067,
+   "p90_abs_err": 0.5099764393874361,
+   "median_log_bias": -0.06022819667492724
+  },
+  "holdout_qwen35:b300:qwen35_397b:agg": {
+   "n": 58,
+   "median_abs_err": 0.1037795714498132,
+   "p90_abs_err": 0.3416900073051188,
+   "median_log_bias": -0.04960603797908168
+  },
+  "holdout_qwen35:gb200:qwen35_397b:disagg": {
+   "n": 22,
+   "median_abs_err": 0.1484147012637168,
+   "p90_abs_err": 0.290640440962513,
+   "median_log_bias": 0.1383703068311688
+  },
+  "holdout_qwen35:gb300:qwen35_397b:disagg": {
+   "n": 42,
+   "median_abs_err": 0.268236978895957,
+   "p90_abs_err": 0.5345670753095194,
+   "median_log_bias": 0.23762238873466202
+  },
+  "holdout_qwen35:h100:qwen35_397b:agg": {
+   "n": 18,
+   "median_abs_err": 0.1516168331575199,
+   "p90_abs_err": 0.28545233670286374,
+   "median_log_bias": -0.10683574709330085
+  },
+  "holdout_qwen35:h200:qwen35_397b:agg": {
+   "n": 15,
+   "median_abs_err": 0.2204859770196337,
+   "p90_abs_err": 0.5152736977940537,
+   "median_log_bias": -0.19924912124749738
+  },
+  "holdout_qwen35:rtx6000pro:qwen35_397b:agg": {
+   "n": 8,
+   "median_abs_err": 0.5228743877432669,
+   "p90_abs_err": 0.7286227515452914,
+   "median_log_bias": -0.420584860591533
+  },
   "train": {
    "n": 861,
    "median_abs_err": 0.11647012470334064,

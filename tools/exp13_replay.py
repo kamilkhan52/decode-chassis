@@ -16,9 +16,10 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 AISIM = ROOT / "ext" / "aisim-chassis" / "python" / "aisim" / ".venv" / "bin" / "aisim"
-MODEL = "nvidia/DeepSeek-R1-NVFP4"
+# EXP17 (session 10): AISIM_MODEL and KV_BYTES select another model for both sides (default DeepSeek-R1, as EXP13/EXP15).
+MODEL = os.environ.get("AISIM_MODEL", "nvidia/DeepSeek-R1-NVFP4")
 GPU_BACKEND = dict(backend="trtllm", backend_version="1.4.0rc2")
-KV_BYTES = 35136
+KV_BYTES = int(os.environ.get("KV_BYTES", "35136"))
 KV_GBS = 400
 TRACES = {"conv": pathlib.Path.home() / "vidur-rl-aisim/data/Conv_0_2000_s4.8.jsonl",
           "tool": pathlib.Path.home() / "vidur-rl-aisim/data/Tool_4000_2000_s4.0.jsonl",

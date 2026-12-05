@@ -3,7 +3,8 @@
 Usage: .venv-oe/bin/python -m search.run_search OUT_DIR ITERATIONS [SEED ...]
   SEEDs are program files (default: search/seeds/*.py); each seeds its own island. Budgets are fixed in each run's
   preregistration (experiments/EXPnn_*.md); this script only enforces ITERATIONS and a wall-clock deadline
-  (OE_HOURS, default 4). Results: OUT_DIR/summary.json, OUT_DIR/openevolve/ (checkpoints), OUT_DIR/llm_calls.jsonl.
+  (OE_HOURS, default 4). Results: OUT_DIR/summary.json, OUT_DIR/final_population/, OpenEvolve checkpoints and the
+  proposer log. A deadline, usage limit or STOP file ends proposal work and snapshots the accepted population.
 """
 import asyncio
 import json
@@ -64,9 +65,35 @@ rule: roughly, keep the mid-input power below about 11 kW); under the same unfav
 draw at most 1,400 W (the most a shipping cooled device takes). The score is the geometric mean, over four workloads, of the
 chassis's decode tokens per second per dollar of four-year cost divided by HGX B300's, at 35 tokens/s per user, under
 the reference overhead assumptions (53 us per layer, memory efficiency 0.62): DeepSeek-R1, Qwen3-235B and
-Llama-3.3-70B at 8k input context, and DeepSeek-V3.2 (sparse attention) at 128k input context, where capacity for
+Llama-3.1-70B at 8k input context, and DeepSeek-V3.2 (sparse attention) at 128k input context, where capacity for
 the KV cache matters. Higher is better; 1.0 is parity with the GPU. The program must not import modules, open files
 or call eval/exec. Answer with SEARCH/REPLACE diffs only."""
+
+
+async def run_until_budget(ctl, iterations, stop_reason):
+    from openevolve import EvolutionFailedError
+
+    evolution = asyncio.create_task(ctl.run(iterations=iterations))
+    reason = None
+    while not evolution.done():
+        await asyncio.wait([evolution], timeout=0.25)
+        reason = stop_reason()
+        if reason and not evolution.done():
+            # Give the proposer time to cancel and reap its CLI child before
+            # OpenEvolve terminates the evaluation pool.
+            await asyncio.wait([evolution], timeout=1.0)
+            parallel = ctl.parallel_controller
+            if parallel is not None and not evolution.done():
+                parallel.request_shutdown()
+                break
+    try:
+        best = await evolution
+    except EvolutionFailedError:
+        reason = stop_reason()
+        if reason is None:
+            raise
+        best = ctl.database.get_best_program()
+    return best, reason or "iteration budget"
 
 
 def main():
@@ -101,14 +128,15 @@ def main():
     cfg.evaluator.timeout = 600
     ctl = OpenEvolve(initial_program_path=seeds[0], evaluation_file=str(ROOT / "search" / "evaluator.py"),
                      config=cfg, output_dir=str(out / "openevolve"))
-    best = asyncio.run(ctl.run(iterations=iters))
+    best, reason = asyncio.run(run_until_budget(ctl, iters, lambda: llm_claude.stop_reason(out)))
     db = ctl.database
+    db.save(str(out / "final_population"))
     progs = sorted(db.programs.values(), key=lambda p: -p.metrics.get("combined_score", 0))
     summ = {"best": best.metrics if best else None, "best_code": best.code if best else None,
-            "islands": [len(i) for i in db.islands], "n_programs": len(db.programs),
+            "islands": [len(i) for i in db.islands], "n_programs": len(db.programs), "stop_reason": reason,
             "top": [{"score": p.metrics.get("combined_score"), "metrics": p.metrics, "code": p.code} for p in progs[:10]]}
     (out / "summary.json").write_text(json.dumps(summ, indent=1, default=str))
-    print(json.dumps({k: summ[k] for k in ("best", "islands", "n_programs")}, indent=1, default=str))
+    print(json.dumps({k: summ[k] for k in ("best", "islands", "n_programs", "stop_reason")}, indent=1, default=str))
 
 
 if __name__ == "__main__":

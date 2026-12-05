@@ -78,7 +78,7 @@ def proposal_stats(run: pathlib.Path) -> dict:
             bad += 1
             kinds[str(err)[:60]] += 1
         out_tok += int(r.get("output_tokens") or r.get("usage", {}).get("output_tokens", 0) or 0)
-    return dict(calls=n, failed=bad, failure_kinds=dict(kinds.most_common(5)), output_tokens=out_tok,
+    return dict(calls=n, successful=n - bad, failed=bad, failure_kinds=dict(kinds.most_common(5)), output_tokens=out_tok,
                 usage_limit=(run / "USAGE_LIMIT").exists())
 
 
@@ -103,10 +103,14 @@ def rescore(name: str, kind: str, d: dict, extra: dict | None = None) -> dict:
     return r
 
 
-def analyze(run: pathlib.Path, seed_files: list[pathlib.Path], rerank: bool = False, output: str = "analysis.json"):
-    ck = sorted((run / "openevolve" / "checkpoints").glob("checkpoint_*"), key=lambda p: int(p.name.split("_")[1]))
+def analyze(run: pathlib.Path, seed_files: list[pathlib.Path], rerank: bool = False, output: str = "analysis.json",
+            typical_cap: float | None = None):
+    checkpoint = run / "final_population"
+    if not (checkpoint / "metadata.json").is_file():
+        checkpoints = (run / "openevolve" / "checkpoints").glob("checkpoint_*")
+        checkpoint = max(checkpoints, key=lambda path: int(path.name.split("_")[1]))
     progs = []
-    for f in sorted((ck[-1] / "programs").glob("*.json")):
+    for f in sorted((checkpoint / "programs").glob("*.json")):
         p = json.loads(f.read_text())
         progs.append(dict(score=p.get("metrics", {}).get("combined_score", 0) or 0, code=p["code"],
                           island=p.get("metadata", {}).get("island"), iteration=p.get("iteration_found"), id=p.get("id")))
@@ -138,7 +142,7 @@ def analyze(run: pathlib.Path, seed_files: list[pathlib.Path], rerank: bool = Fa
     best_of_family = {}
     for x in distinct:
         best_of_family.setdefault(x["family"], x)
-    print(f"{len(progs)} programs, {len(distinct)} distinct feasible designs, checkpoint {ck[-1].name}")
+    print(f"{len(progs)} programs, {len(distinct)} distinct feasible designs, checkpoint {checkpoint.name}")
     print("families (distinct designs):", dict(fam_counts))
     rows = []
     for s in seed_files:
@@ -185,6 +189,16 @@ def analyze(run: pathlib.Path, seed_files: list[pathlib.Path], rerank: bool = Fa
                    top10_memory_types=sorted({x["design"]["memory"] for x in distinct[:10]}),
                    n_programs=len(progs), n_distinct=len(distinct), family_counts=dict(fam_counts),
                    proposals=proposal_stats(run))
+    if typical_cap is not None:
+        typical = [p for p in distinct if p["design"].get("device", {}).get("package") == "standard"
+                   and p["design"]["device"]["d2d_tbps_per_mm"] <= typical_cap]
+        typical_best = None
+        if typical:
+            p = typical[0]
+            typical_best = rescore("best typical-link custom DRAM", "subset", p["design"],
+                                   dict(iteration=p["iteration"], island=p["island"], program_id=p["id"]))
+            typical_best["feasible_unfavourable"] = E.score(p["design"])["feasible_unfavourable"]
+        verdict["typical_standard_link"] = dict(cap_tbps_per_mm=typical_cap, n_distinct=len(typical), best=typical_best)
     (run / output).write_text(json.dumps(dict(verdict=verdict, rows=rows, top10=distinct[:10],
                                              reranked=rerank, rejected=rejected), indent=1, default=str))
     print(json.dumps(verdict, indent=1, default=str))
@@ -196,6 +210,7 @@ if __name__ == "__main__":
     parser.add_argument("seeds", type=pathlib.Path, nargs="*")
     parser.add_argument("--rescore", action="store_true")
     parser.add_argument("--output", default=os.environ.get("ANALYSIS_NAME", "analysis.json"))
+    parser.add_argument("--typical-cap", type=float, help="Report the best standard-package custom DRAM below this density")
     args = parser.parse_args()
     seeds = args.seeds or sorted((ROOT / "search" / "seeds").glob("*.py"))
-    analyze(args.run, seeds, args.rescore, args.output)
+    analyze(args.run, seeds, args.rescore, args.output, args.typical_cap)

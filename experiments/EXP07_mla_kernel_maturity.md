@@ -133,7 +133,7 @@ New hashes: bench.sbatch b265a443…50b9, env_build.sbatch 7e889962…5ad56. Job
 `softmax_scale`, so FlashMLA used its default 1/√576 while the reference used 1/√192 (a harness bug, not a kernel error).
 Job 839600 reran FlashMLA's check with the scale passed: maximum error 7.4 × 10⁻⁴ (q_len 1–4), and the timing is the
 same either way (4,457 vs 4,454 µs at batch 256, 8k, q_len 3), so **FlashMLA is included** (deviation: a re-check after
-a harness bug). It is within ±10 % of FlashInfer fa3 in every headline cell; R is 0.246 with it and 0.252 without.
+a harness bug). It is within 11 % of FlashInfer fa3 in every headline cell; R is 0.246 with it and 0.252 without.
 
 **Headline cells (8k context, batch 32–256 per GPU, 1–4 query tokens per sequence):**
 
@@ -141,7 +141,7 @@ a harness bug). It is within ±10 % of FlashInfer fa3 in every headline cell; R 
 |---|---|---|
 | Fastest kernel (of 16 cells) | FlashMLA 7, FlashInfer fa3 9 | FlashInfer fa2 16 |
 | **R = generic Triton ÷ fastest, median** | **0.246** | **0.51** |
-| R at chassis batches (32–64) / B300 batches (128–256) | 0.25 / 0.26 | 0.63 / 0.41 |
+| R at chassis batches (32–64) / B300 batches (128–256) | 0.248 / 0.245 | 0.63 / 0.41 |
 | R by query tokens 1 / 2 / 3 / 4 | 0.29 / 0.25 / 0.25 / 0.25 | 0.55 / 0.49 / 0.50 / 0.50 |
 | Fastest kernel, share of BF16 spec peak (of attained GEMM) | 0.46 (0.79) | 0.31 (0.57) |
 | Generic Triton, share of BF16 spec peak | 0.11 | 0.15 |
@@ -151,7 +151,7 @@ a harness bug). It is within ±10 % of FlashInfer fa3 in every headline cell; R 
 L40S R at 2k and 16k context: 0.48 and 0.51 (8k is representative).
 
 **Against the preregistered rules.**
-1. **R_H100 = 0.25 < 0.5: maturity costs real speed, and it is a first-order risk.** A textbook kernel in a portable language
+1. **R_H100 = 0.25 < 0.5: maturity costs real speed, and it is a first-order risk.** Our plain Triton kernel
    reaches a quarter of the best public MLA decode kernel on the same Hopper silicon. Even FlashInfer's portable fa2 kernel
    (mature software, but not specialised for Hopper) reaches only 0.53 of its own Hopper-specialised fa3 path.
 2. **New-chip attention efficiency** eta_new = 0.246 × 0.318 = **0.078** of FP8 peak. Part A's grid starts at 0.10, so the
@@ -181,6 +181,37 @@ crossed only near 0.75 (per dollar at about 0.69, throughput at about 0.74), abo
 **Verdict for Plan 3.8.** The large-batch speed-up that separates the "as fitted" (1.01×) and "shared error" (1.57×)
 readings is kernel software, and kernel quality on a new chip is a large, measurable risk: a generic kernel gives a
 quarter of the best kernel's speed on the same silicon, which by itself takes DeepSeek-R1 to 0.45×. The deck now shows
-three DeepSeek numbers (at launch 0.45×, mature kernels 1.01×, shared error 1.57×). The verdict stays **conditional**, and
+three DeepSeek numbers (at launch 0.45×, as fitted 1.01×, shared error 1.57×; revised after the independent review below:
+at launch 0.45–0.78×). The verdict stays **conditional**, and
 the condition is now explicit: the chassis needs a FlashMLA-class MLA kernel (or hardware that makes MLA decode easy to run
 near peak) before it reaches parity on DeepSeek-R1. This is added to the risk list.
+
+## Response to the independent review (results/EXP07/review_independent.md, 2026-12-05 ~02:05)
+A fresh reviewer found no blocker and four major issues; all are accepted.
+1. **R ≈ 0.25 describes our plain Triton kernel more than "launch-day kernels".** On the H100 it is no faster than the
+   unfused cuBLAS path (which wins 10 of 16 headline cells) and stays near 93–104 TFLOPS at every shape. Wording changed to
+   "our plain Triton kernel" everywhere, including the slide title. Follow-up (next GPU job): time the public Triton MLA
+   decode kernels of SGLang and vLLM in the same harness, which are what a new chip's team would port first.
+2. **0.318 is EXP01's single fitted value, not "mature kernels".** EXP06's split fit gives 0.30 for TensorRT-LLM and 0.18
+   for the other frameworks. The "as fitted" reading (1.01×) is therefore close to TensorRT-LLM-grade attention; with the
+   other frameworks' 0.18 it is 0.73×.
+3. **R does not carry over cleanly across chips, and the preregistration requires both GPUs to be shown** (they differ by
+   0.26 > 0.2). The at-launch reading is now a range, all below parity, GPU-equal overheads (reference setting):
+
+   | Attention efficiency from | eta | DeepSeek-R1 per $ (throughput) |
+   |---|---|---|
+   | H100, our plain Triton kernel (preregistered rule) | 0.078 | 0.45× (0.11×); ref 0.40× |
+   | H100, FlashInfer's portable fa2 kernel | 0.169 | 0.70× (0.19×); ref 0.63× |
+   | L40S, our plain Triton kernel | 0.162 | 0.68× (0.19×); ref 0.62× |
+   | L40S, our plain kernel at chassis batches | 0.201 | 0.78× (0.23×); ref 0.70× |
+   | Other public frameworks' fitted value (EXP06) | 0.18 | 0.73× (0.20×); ref 0.66× |
+
+   The preregistered number is 0.45×; **the defensible at-launch range is 0.45–0.78×.** The BF16→FP8 transfer is untested and
+   probably runs against the chassis (FP8 kernels are harder to bring up).
+4. **Overstatements fixed:** "the speed-up is kernel software" comes from EXP06's framework split, not from EXP07; the
+   three DeepSeek numbers now say which is central: **as fitted (1.01×) stays the central reading, with an at-launch
+   range of 0.45–0.78× below it and the shared-error reading (1.57×) above it.**
+Minor: the 0.248/0.245 and "within 11 %" corrections are applied above. The 0.05 correctness tolerance was loose (it could not
+catch a wrong softmax scale at one query token); future runs use a relative tolerance. The draft-depth sublinearity comes
+mostly from inefficient single-query cells rather than KV sharing; at draft depth 2 the model overstates attention time by
+about 10 % on both sides, which leaves the ratio unchanged. The largest cells had about 6 repetitions; noted.

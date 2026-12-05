@@ -1,0 +1,243 @@
+"""GPU decode step-time model with compute, collectives and fixed overheads (Plan 2.1 / 2.3, EXP01).
+
+One decode step of one serving *worker* (tp GPUs; experts spread over the same GPUs, expert-parallel or tensor-
+parallel; optional data-parallel attention, "dpattn") is split into components that run as separate kernels,
+so their times add:
+
+  * non-expert GEMMs (attention projections, dense FFN layers, shared experts, router, LM head)
+  * routed-expert GEMMs (only the experts that at least one token in the batch selects are read)
+  * attention over the KV cache
+  * collectives: tensor-parallel all-reduce (2 per layer) or expert-parallel dispatch + combine (2 per MoE layer)
+  * fixed overheads: tau_layer per layer, tau_coll per collective
+
+Each compute component costs max(bytes / (HBM bandwidth x eta_mem), FLOPs / (peak x eta)).
+Aggregated serving (prefill and decode on the same GPUs) adds batch x prefill_time(one request) / output_length
+to every output token, because prefill iterations stall the running decode batch.
+
+Hardware numbers are dense (no sparsity) per-GPU vendor figures; see HW below for sources.
+Free parameters live in `Params` and are fitted by tools/calibrate_gpu.py (EXP01).
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, asdict
+
+from model.arch import kv_bytes_per_token, load_workloads, params
+
+W = load_workloads()
+
+# Per-GPU dense peak numbers. [vendor spec] unless noted. bw in B/s, cap in bytes, flops in FLOP/s,
+# link = NVLink bandwidth per direction in B/s.
+#   H100/H200: https://www.nvidia.com/en-us/data-center/h100/ , /h200/  (FP8 1979 TF dense, BF16 989 TF dense)
+#   HGX B200 / B300: https://www.nvidia.com/en-us/data-center/hgx/ (system totals / 8; B300 FP4 108 PF dense / 8)
+#   GB200 / GB300 NVL72: https://www.nvidia.com/en-us/data-center/gb200-nvl72/ , /gb300-nvl72/ (rack totals / 72)
+#   Usable capacities for B300 and GB300 from InferenceX chip pages (data/specs.yaml).
+#   scaleout = per-GPU NIC bandwidth per direction (ConnectX-7 400 Gb/s on H100/H200/B200/GB200, ConnectX-8 800 Gb/s
+#   on B300 and GB300); nvl_domain = GPUs that share NVLink (8 on HGX, 72 on NVL72).
+HW = {
+    "h100":  dict(bw=3.35e12, cap=80e9,  fp4=None,   fp8=1.979e15, bf16=0.989e15, link=450e9, scaleout=50e9, hopper=True),
+    "h200":  dict(bw=4.8e12,  cap=141e9, fp4=None,   fp8=1.979e15, bf16=0.989e15, link=450e9, scaleout=50e9, hopper=True),
+    "b200":  dict(bw=8.0e12,  cap=180e9, fp4=9.0e15, fp8=4.5e15,   bf16=2.25e15,  link=900e9, scaleout=50e9, hopper=False),
+    "b300":  dict(bw=8.0e12,  cap=268e9, fp4=13.5e15, fp8=4.5e15,  bf16=2.25e15,  link=900e9, scaleout=100e9, hopper=False),
+    "gb200": dict(bw=8.0e12,  cap=186e9, fp4=10.0e15, fp8=5.0e15,  bf16=2.5e15,   link=900e9, scaleout=50e9, nvl_domain=72, hopper=False),
+    "gb300": dict(bw=8.0e12,  cap=278e9, fp4=15.0e15, fp8=5.0e15,  bf16=2.5e15,   link=900e9, scaleout=100e9, nvl_domain=72, hopper=False),
+}
+
+MODEL_KEY = {"dsr1": "deepseek_v3", "llama70b": "llama31_70b", "gptoss": "gpt_oss_120b",
+             "gptoss120b": "gpt_oss_120b"}
+
+
+@dataclass
+class Params:
+    eta_mem: float = 0.75      # attained / peak HBM bandwidth in streaming kernels
+    eta_gemm: float = 0.5      # attained / peak tensor throughput in decode GEMMs
+    eta_attn: float = 0.4      # attained / peak throughput in decode attention (FP8 on Blackwell, else BF16)
+    eta_prefill: float = 0.4   # attained / peak tensor throughput in prefill (aggregated serving only)
+    eta_link: float = 0.6      # attained / peak NVLink bandwidth in collectives
+    tau_layer: float = 20e-6   # fixed time per transformer layer per step (s)
+    tau_coll: float = 10e-6    # fixed time per collective (s)
+
+    def as_dict(self) -> dict:
+        return asdict(self)
+
+
+@dataclass
+class Precision:
+    """Bytes per parameter and tensor-core rate key for each part of the model."""
+    expert_b: float
+    expert_rate: str
+    other_b: float
+    other_rate: str
+    kv_b: float
+
+
+def precision_plan(model: str, prec: str, hw: dict) -> Precision:
+    """How public checkpoints are quantised. [estimate] where noted.
+
+    * DeepSeek-R1 FP4 (nvidia/DeepSeek-R1-0528-FP4): routed experts NVFP4, the rest FP8 (as DeepSeek ships it).
+    * Llama FP4: all linear layers NVFP4. gpt-oss: experts MXFP4, attention BF16 (as OpenAI ships it).
+    * Hopper has no FP4 tensor cores: FP4 weights are dequantised and the math runs at FP8 (DeepSeek, Llama) or
+      BF16 (gpt-oss W4A16 kernels).
+    * KV cache: FP8 on Blackwell; BF16 on Hopper for MLA (FlashMLA), FP8 for GQA. [estimate]
+    """
+    fp4_rate = "fp4" if hw["fp4"] else "fp8"
+    kv_b = 2.0 if (hw["hopper"] and model == "deepseek_v3") else 1.0
+    if model == "gpt_oss_120b":
+        return Precision(0.53125, fp4_rate if not hw["hopper"] else "bf16", 2.0, "bf16", kv_b)
+    if prec == "fp4":
+        if model == "deepseek_v3":
+            return Precision(0.5625, fp4_rate, 1.0, "fp8", kv_b)
+        return Precision(0.5625, fp4_rate, 0.5625, fp4_rate, kv_b)
+    return Precision(1.0, "fp8", 1.0, "fp8", kv_b)
+
+
+def attn_decode_flops(m: dict, ctx: float) -> float:
+    """Decode attention FLOPs for one new token over ctx cached tokens (all layers)."""
+    L = m["layers"]
+    if m["attention"] == "mla":   # weight-absorbed form (FlashMLA / TRT-LLM generation kernels)
+        per = 2 * m["q_heads"] * (m["kv_lora_rank"] + m["qk_rope_head_dim"]) + 2 * m["q_heads"] * m["kv_lora_rank"]
+        return L * per * ctx
+    per = 4 * m["q_heads"] * m["head_dim"]
+    f = m.get("sliding_layer_fraction", 0.0)
+    if f:
+        return L * per * ((1 - f) * ctx + f * min(ctx, m["sliding_window"]))
+    return L * per * ctx
+
+
+def attn_prefill_flops(m: dict, isl: int) -> float:
+    """Causal prefill attention FLOPs for a whole prompt of isl tokens (non-absorbed MLA)."""
+    L = m["layers"]
+    if m["attention"] == "mla":
+        per = 2 * m["q_heads"] * (m["qk_nope_head_dim"] + m["qk_rope_head_dim"]) + 2 * m["q_heads"] * m["v_head_dim"]
+    else:
+        per = 4 * m["q_heads"] * m["head_dim"]
+    f = m.get("sliding_layer_fraction", 0.0)
+    full = isl * isl / 2
+    if f:
+        w = m["sliding_window"]
+        return L * per * ((1 - f) * full + f * isl * min(isl, w))
+    return L * per * full
+
+
+def _expected_max_binomial(n: float, p: float, k: int) -> float:
+    """Approximate expected maximum of k iid Binomial(n, p) variables (normal approximation)."""
+    if k <= 1:
+        return n * p
+    mu, sd = n * p, math.sqrt(max(n * p * (1 - p), 0.0))
+    return min(n, mu + sd * math.sqrt(2 * math.log(k)))
+
+
+@dataclass
+class StepBreakdown:
+    t_nonexpert: float
+    t_expert: float
+    t_attn: float
+    t_comm: float
+    t_fixed: float
+    t_prefill_share: float
+    batch: float
+    bound: dict
+
+    @property
+    def tpot(self) -> float:
+        return (self.t_nonexpert + self.t_expert + self.t_attn + self.t_comm + self.t_fixed
+                + self.t_prefill_share)
+
+
+def max_batch(hw_key: str, model_key: str, prec: str, tp: int, dpattn: bool, ctx_max: int,
+              mem_fraction: float = 0.9) -> float:
+    """Largest running batch per worker that fits weights plus KV in HBM."""
+    hw, m = HW[hw_key], W["models"][model_key]
+    p, pr = params(m), precision_plan(model_key, prec, hw)
+    other = p.total - p.experts_routed
+    w_per_gpu = p.experts_routed * pr.expert_b / tp + (other * pr.other_b if dpattn else other * pr.other_b / tp)
+    free = hw["cap"] * mem_fraction - w_per_gpu
+    if free <= 0:
+        return 0.0
+    kv_seq = kv_bytes_per_token(m, pr.kv_b, ctx_max) * ctx_max
+    if dpattn:
+        return tp * free / kv_seq
+    if m["attention"] == "mla":
+        return free / kv_seq                          # latent KV is replicated on every TP rank
+    return min(tp, m["kv_heads"]) * free / kv_seq
+
+
+def step_time(hw_key: str, model_key: str, prec: str, tp: int, ep: int, dpattn: bool, batch: float,
+              ctx: float, P: Params, agg: bool = False, isl: int = 0, osl: int = 1) -> StepBreakdown:
+    hw, m = HW[hw_key], W["models"][model_key]
+    p = params(m)
+    pr = precision_plan(model_key, prec, hw)
+    n = tp
+    B = max(batch, 1.0)
+    bw = hw["bw"] * P.eta_mem
+    rate = {k: hw[k] for k in ("fp8", "bf16")}
+    rate["fp4"] = hw["fp4"] or hw["fp8"]
+    bound = {}
+
+    # Non-expert weights. LM head kept in BF16. With dpattn every GPU holds them all; otherwise split by tp.
+    ne = p.non_expert - p.lm_head
+    ne_bytes = ne * pr.other_b + p.lm_head * 2.0
+    if not dpattn:
+        ne_bytes /= tp
+    ne_flops = 2 * B * (ne + p.lm_head) / n
+    tm, tc = ne_bytes / bw, ne_flops / (rate[pr.other_rate] * P.eta_gemm)
+    t_ne = max(tm, tc)
+    bound["nonexpert"] = "mem" if tm >= tc else "compute"
+
+    # Routed experts. Distinct experts touched by B tokens; with EP the busiest GPU sets the pace.
+    t_ex = 0.0
+    if m["type"] == "moe":
+        E, k = m["routed_experts"], m["active_experts"]
+        q = 1 - (1 - k / E) ** B
+        if ep > 1:
+            per_gpu_experts = _expected_max_binomial(E / ep, q, ep) / (tp / ep)
+        else:
+            per_gpu_experts = E * q / tp
+        ex_bytes = p.n_moe_layers * per_gpu_experts * p.expert_params * pr.expert_b
+        ex_flops = 2 * B * k * p.expert_params * p.n_moe_layers / n
+        tm, tc = ex_bytes / bw, ex_flops / (rate[pr.expert_rate] * P.eta_gemm)
+        t_ex = max(tm, tc)
+        bound["expert"] = "mem" if tm >= tc else "compute"
+
+    # Attention over the KV cache.
+    kv_tok = kv_bytes_per_token(m, pr.kv_b, int(ctx))
+    if dpattn:
+        kv_bytes = B / n * ctx * kv_tok
+    elif m["attention"] == "mla":
+        kv_bytes = B * ctx * kv_tok
+    else:
+        kv_bytes = B * ctx * kv_tok / min(tp, m["kv_heads"])
+    a_flops = B * attn_decode_flops(m, ctx) / n
+    # FP8 KV on Blackwell runs FP8 attention math (TRT-LLM / FlashInfer MLA generation kernels); else BF16.
+    a_rate = hw["fp8"] if (pr.kv_b == 1.0 and not hw["hopper"]) else hw["bf16"]
+    tm, tc = kv_bytes / bw, a_flops / (a_rate * P.eta_attn)
+    t_at = max(tm, tc)
+    bound["attn"] = "mem" if tm >= tc else "compute"
+
+    # Collectives.
+    # Workers larger than the NVLink domain (HGX: 8 GPUs) cross the scale-out network instead.
+    link_peak = hw["link"] if tp <= hw.get("nvl_domain", 8) else hw["scaleout"]
+    link = link_peak * P.eta_link
+    h = m["hidden"]
+    t_comm, n_coll = 0.0, 0
+    if tp > 1 and not dpattn:
+        n_coll = 2 * m["layers"]
+        msg = B * h * 2.0
+        t_comm = n_coll * (2 * (tp - 1) / tp * msg / link)
+    elif dpattn and tp > 1 and m["type"] == "moe":
+        n_coll = 2 * p.n_moe_layers
+        k = m["active_experts"]
+        ranks = n * (1 - (1 - 1 / n) ** k) * (n - 1) / n    # distinct remote GPUs per token (dispatch is deduplicated)
+        disp_b = 0.5625 if pr.expert_rate == "fp4" else 1.0  # activations sent in the expert GEMM precision
+        per_layer = B / n * ranks * h * (disp_b + 2.0)       # dispatch + BF16 combine
+        t_comm = p.n_moe_layers * per_layer / link
+    t_fixed = m["layers"] * P.tau_layer + n_coll * P.tau_coll
+
+    # Prefill interference in aggregated serving.
+    t_pf = 0.0
+    if agg and isl:
+        pf_flops = 2 * isl * p.active + attn_prefill_flops(m, isl)
+        t_req = pf_flops / (n * rate[pr.expert_rate] * P.eta_prefill)
+        t_pf = B * t_req / osl
+
+    return StepBreakdown(t_ne, t_ex, t_at, t_comm, t_fixed, t_pf, B, bound)

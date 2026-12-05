@@ -1,0 +1,135 @@
+"""EXP01: fit model/gpu_step.py to InferenceX measured TPOT (see experiments/EXP01_gpu_decode_calibration.md).
+
+Usage: python3 -B tools/calibrate_gpu.py            -> writes results/EXP01/{fit.json,points.csv}
+"""
+from __future__ import annotations
+
+import csv
+import json
+import math
+import pathlib
+import sys
+
+import numpy as np
+from scipy.optimize import least_squares
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from model.gpu_step import HW, MODEL_KEY, Params, max_batch, step_time  # noqa: E402
+
+RAW = ROOT / "data" / "external" / "inferencex_2026-12-04"
+OUT = ROOT / "results" / "EXP01"
+NVIDIA = set(HW)
+FIT_NAMES = ["eta_mem", "eta_gemm", "eta_attn", "eta_prefill", "eta_link", "tau_layer", "tau_coll"]
+TIE = "--free-prefill" not in sys.argv     # default: prefill and decode GEMMs share one efficiency
+if TIE:
+    FIT_NAMES.remove("eta_prefill")
+
+
+def load_points() -> list[dict]:
+    rows = {}
+    for f in sorted(RAW.glob("bench_*.json")):
+        for x in json.loads(f.read_text()):
+            if x["hardware"] not in NVIDIA or x["spec_method"] != "none":
+                continue
+            mk = MODEL_KEY.get(x["model"])
+            met = x["metrics"]
+            if mk is None or not met.get("median_tpot"):
+                continue
+            workers = max(x["decode_num_workers"] or 0, 1) if x["disagg"] else 1
+            key = (x["hardware"], x["framework"], x["model"], x["precision"], x["disagg"], x["decode_tp"],
+                   x["decode_ep"], x["decode_dp_attention"], workers, x["num_prefill_gpu"] if x["disagg"] else 0,
+                   x["conc"], x["isl"], x["osl"])
+            r = dict(hw=x["hardware"], framework=x["framework"], model=mk, prec=x["precision"], disagg=x["disagg"],
+                     tp=x["decode_tp"], ep=x["decode_ep"], dpattn=bool(x["decode_dp_attention"]), workers=workers,
+                     conc=x["conc"], isl=x["isl"], osl=x["osl"], tpot=met["median_tpot"], ttft=met["median_ttft"],
+                     tput_gpu=met.get("output_tput_per_gpu"), date=x.get("date", ""))
+            if key not in rows or r["date"] > rows[key]["date"]:
+                rows[key] = r
+    pts = list(rows.values())
+    for r in pts:
+        # Little's law: of the conc requests in flight, the fraction in the decode phase is the share of time
+        # each request spends decoding. Then cap by what fits in HBM.
+        dec = r["osl"] * r["tpot"]
+        frac = dec / (dec + r["ttft"])
+        b = r["conc"] / r["workers"] * frac
+        bmax = max_batch(r["hw"], r["model"], r["prec"], r["tp"], r["dpattn"], r["isl"] + r["osl"])
+        r["batch"] = min(b, bmax) if bmax > 0 else b
+        r["kv_capped"] = bmax > 0 and b > bmax
+        r["ctx"] = r["isl"] + r["osl"] / 2
+    return pts
+
+
+def predict(r: dict, P: Params):
+    return step_time(r["hw"], r["model"], r["prec"], r["tp"], r["ep"], r["dpattn"], r["batch"], r["ctx"], P,
+                     agg=not r["disagg"], isl=r["isl"], osl=r["osl"])
+
+
+def to_params(v) -> Params:
+    d = dict(zip(FIT_NAMES, np.exp(v)))
+    if TIE:
+        d["eta_prefill"] = d["eta_gemm"]
+    return Params(**d)
+
+
+def residuals(v, pts):
+    P = to_params(v)
+    return np.array([math.log(predict(r, P).tpot / r["tpot"]) for r in pts])
+
+
+def is_holdout(r) -> str:
+    if r["hw"] == "gb300":
+        return "holdout_gb300"
+    if r["model"] == "gpt_oss_120b":
+        return "holdout_gptoss"
+    return "train"
+
+
+def err_stats(res):
+    a = np.abs(np.expm1(np.abs(res)))   # |pred/meas - 1| on the larger side
+    return dict(n=int(len(res)), median_abs_err=float(np.median(a)) if len(a) else None,
+                p90_abs_err=float(np.percentile(a, 90)) if len(a) else None,
+                median_log_bias=float(np.median(res)) if len(res) else None)
+
+
+def main():
+    pts = load_points()
+    train = [r for r in pts if is_holdout(r) == "train"]
+    v0 = np.log([getattr(Params(), k) for k in FIT_NAMES])
+    bounds = dict(eta_mem=(0.05, 1.0), eta_gemm=(0.05, 1.0), eta_attn=(0.05, 1.0), eta_prefill=(0.05, 1.0),
+                  eta_link=(0.05, 1.0), tau_layer=(1e-7, 1e-3), tau_coll=(1e-7, 1e-3))
+    lo = np.log([bounds[k][0] for k in FIT_NAMES])
+    hi = np.log([bounds[k][1] for k in FIT_NAMES])
+    fit = least_squares(residuals, v0, args=(train,), bounds=(lo, hi), loss="soft_l1", f_scale=0.2)
+    P = to_params(fit.x)
+    OUT.mkdir(parents=True, exist_ok=True)
+    tag = "" if TIE else "_free_prefill"
+    groups = {}
+    with open(OUT / f"points{tag}.csv", "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["set", "hw", "framework", "model", "prec", "disagg", "tp", "ep", "dpattn", "workers", "conc",
+                    "isl", "osl", "batch", "kv_capped", "tpot_meas_ms", "tpot_pred_ms", "t_nonexpert_ms",
+                    "t_expert_ms", "t_attn_ms", "t_comm_ms", "t_fixed_ms", "t_prefill_ms", "bounds"])
+        for r in pts:
+            s = predict(r, P)
+            res = math.log(s.tpot / r["tpot"])
+            g = is_holdout(r)
+            groups.setdefault(g, []).append(res)
+            groups.setdefault(f"{g}:{r['hw']}:{r['model']}:{'disagg' if r['disagg'] else 'agg'}", []).append(res)
+            w.writerow([g, r["hw"], r["framework"], r["model"], r["prec"], r["disagg"], r["tp"], r["ep"], r["dpattn"],
+                        r["workers"], r["conc"], r["isl"], r["osl"], round(r["batch"], 1), r["kv_capped"],
+                        round(r["tpot"] * 1e3, 3), round(s.tpot * 1e3, 3), round(s.t_nonexpert * 1e3, 3),
+                        round(s.t_expert * 1e3, 3), round(s.t_attn * 1e3, 3), round(s.t_comm * 1e3, 3),
+                        round(s.t_fixed * 1e3, 3), round(s.t_prefill_share * 1e3, 3),
+                        ";".join(f"{k}={v}" for k, v in s.bound.items())])
+    out = dict(params=P.as_dict(), tied_prefill=TIE, n_free=len(FIT_NAMES), success=bool(fit.success), cost=float(fit.cost),
+               stats={k: err_stats(np.array(v)) for k, v in sorted(groups.items())})
+    (OUT / f"fit{tag}.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps(out["params"], indent=1))
+    for k, v in sorted(out["stats"].items()):
+        print(f"{k:<55} n={v['n']:4d} median|err|={v['median_abs_err']:.2f} p90={v['p90_abs_err']:.2f} "
+              f"bias={v['median_log_bias']:+.2f}")
+
+
+if __name__ == "__main__":
+    main()

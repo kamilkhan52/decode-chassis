@@ -147,3 +147,40 @@ What changed, and why (each item follows from EXP05, EXP07 or EXP08):
 The 128k workload lowers every seed (the small-capacity seeds hold few long sequences), and the provisioning rule removes
 EXP05's winners. The best v2 seed scores 0.74. Held out, it keeps 0.76 on the held-out workloads and falls to 0.49 / 0.64
 with launch-day attention.
+
+## Evaluator v3: two memory types per chip (2026-12-05, session 8)
+
+Plan S1's system-level widening. A candidate may add `second_memory` (a commodity memory of another type, with the same
+envelope rules) and `placement`:
+
+* **"kv"**: the first memory (which may be the custom DRAM die) holds the weights only, the second the whole KV cache (and
+  the recurrent state of hybrid linear-attention models).
+* **"latent"** (DeepSeek-V3.2 only; same as "kv" for other models): the index keys, read in full every step, stay with the
+  weights; the latent rows, of which each step reads only the top 2,048 tokens, go to the second memory.
+
+Step model (`model/gpu_step.py`): weight GEMMs read the first memory, attention reads the second (for "latent", the index
+keys from the first, then the selected rows from the second, as two kernels in sequence). Kernels do not overlap by default.
+The serving software may instead run a **two-microbatch overlap** (one half-batch reads weights while the other reads KV):
+each half reads its weights again, both share the chip's compute, every per-layer and per-collective fixed cost is paid
+twice, and collectives overlap nothing. `model/chassis.py: evaluate` tries both schedules for every layout and keeps the
+faster, as it does for the MTP depth. Capacity: weights must fit in the first memory and the KV in the second; spare
+capacity in the first is not used for KV (`max_batch`). Build: the second memory adds PHY area, die edge, memory cost, I/O
+power and board area per unit; `flop_per_byte` refers to the sum of both bandwidths. A NAND tier cannot be combined with
+it. A design without `second_memory` scores exactly as in v2 (tests/test_two_memory.py; the v2 seeds re-score unchanged).
+
+**Why the prior is low.** In the v3 inputs (mid values) GDDR7 is the cheapest commodity DRAM per GB as well as per unit of
+bandwidth, so a second memory cannot lower the cost of capacity; it can only add capacity per millimetre of die edge:
+
+| Memory (unit) | $/GB | GB/s per unit | $/(GB/s), smallest to largest unit | GB per mm of die edge (largest unit) | GB/s per mm of die edge |
+|---|---|---|---|---|---|
+| GDDR7 (x32 device, 30 Gb/s) | 15 | 120 | 0.25–0.75 | 1.3 | 27 |
+| LPDDR5X (x16 channel, 10.7 Gb/s) | 17 | 21.4 | 1.6–12.7 | 13 | 18 |
+| SOCAMM2 (module, 9.6 Gb/s) | 17 | 154 | 10.6–28 | 32 | 19 |
+| DDR5 RDIMM (channel, 6.4 Gb/s) | 24 | 51 | 7.5–60 | 26 | 10 |
+
+([model] data/chassis_inputs_v3.yaml mid values; prices are [press report]/[analyst estimate] as sourced there.) A sanity
+grid of 648 GDDR7 + LPDDR5X designs scored at most 0.251 ("latent" placement; the GDDR7-only seed scores 0.429), and a
+320-point random probe of all mixes at most 0.289 (custom die for weights, GDDR7 for KV). In both, the non-sparse workloads
+lose most, because their KV is read in full every step from the slower memory. The overlap schedule did not win any
+layout at the reference overheads (53 µs per layer paid twice costs more than it hides). These probes only seed islands
+(`search/seeds/two_memory/`); EXP11 is the search.

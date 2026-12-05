@@ -1,0 +1,13 @@
+custom_dram_d2d                          v1 0.866  v2-noprov 0.729 v2 0.000  P 11.57 / prov 14.8 kW  v32_128k 0.4363
+custom_dram_interposer                   v1 0.604  v2-noprov 0.450 v2 0.000  P 12.26 / prov 15.76 kW  v32_128k 0.1851
+gddr7_chassis                            v1 0.530  v2-noprov 0.421 v2 0.000  P 12.74 / prov 16.75 kW  v32_128k 0.2117
+lpddr5x_chassis                          v1 0.108  v2-noprov 0.129 v2 0.129  P 5.12 / prov 6.5 kW  v32_128k 0.2195
+EXP05 iter 72                            v1 1.010  v2-noprov 0.900 v2 0.000  P 13.78 / prov 17.51 kW  v32_128k 0.6366
+EXP05 iter 76                            v1 1.001  v2-noprov 0.908 v2 0.000  P 13.8 / prov 17.49 kW  v32_128k 0.6768
+EXP05 iter 81                            v1 1.001  v2-noprov 0.894 v2 0.000  P 13.77 / prov 17.48 kW  v32_128k 0.6371
+EXP05 iter 78                            v1 0.990  v2-noprov 0.886 v2 0.000  P 13.7 / prov 17.39 kW  v32_128k 0.6361
+EXP05 iter 0                             v1 0.986  v2-noprov 0.876 v2 0.000  P 13.77 / prov 17.53 kW  v32_128k 0.6145
+v2 seed custom_dram_d2d                  v1 0.873  v2-noprov 0.738 v2 0.738  P 9.31 / prov 11.85 kW  v32_128k 0.4462
+v2 seed custom_dram_interposer           v1 0.523  v2-noprov 0.399 v2 0.399  P 7.71 / prov 9.85 kW  v32_128k 0.1766
+v2 seed gddr7_chassis                    v1 0.358  v2-noprov 0.429 v2 0.429  P 9.86 / prov 12.94 kW  v32_128k 0.7366
+v2 seed lpddr5x_chassis                  v1 0.108  v2-noprov 0.129 v2 0.129  P 5.12 / prov 6.5 kW  v32_128k 0.2195

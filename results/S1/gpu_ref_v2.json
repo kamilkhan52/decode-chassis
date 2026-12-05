@@ -73,5 +73,25 @@
   "tok_s": 24770.440406325506,
   "price_usd": 425000.0,
   "measured": false
+ },
+ "deepseek_v32|fp4|35|low|131072": {
+  "tok_s": 24770.440406325506,
+  "price_usd": 400000.0,
+  "measured": false
+ },
+ "deepseek_v32|fp4|35|mid|65536": {
+  "tok_s": 42465.25636294781,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "deepseek_v3|fp4|35|mid|131072": {
+  "tok_s": 3883.7258813624358,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "deepseek_v32|fp4|35|high|131072": {
+  "tok_s": 24770.440406325506,
+  "price_usd": 500000.0,
+  "measured": false
  }
 }

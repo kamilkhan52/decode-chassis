@@ -31,8 +31,9 @@ design() must return a dict with exactly these keys:
   chips: integer 1-256
 Or a custom memory die: memory "custom_dram" with a "device" dict instead of pin_rate_gbps and capacity_gb_per_unit:
   device: {"package": "standard" (organic substrate, UCIe-S-class link) | "advanced" (silicon interposer, UCIe-A class),
-           "die_capacity_gbit": 8-32, "bit_density_gbit_mm2": 0.213-0.565 (DDR5-class process),
-           "bandwidth_per_die_gbs": up to 410 (the activation-limited ceiling),
+           "die_capacity_gbit": 8-32, "bit_density_gbit_mm2": 0.17-0.565 (DRAM process; a wider datapath costs density),
+           "bandwidth_per_die_gbs": up to the die's column-path limit, set by its density: 150 at <= 0.198 Gb/mm2
+           (HBM-class datapath), 120 at <= 0.25 (GDDR7-class), 51.2 above (DDR5-class),
            "d2d_tbps_per_mm": link edge density inside the package class's sourced range (standard 0.224-1.79,
            advanced 1.3-10.5)}
   units_per_chip then counts DRAM dies per chip (max 64; the package area limits it further). The die-to-die link must

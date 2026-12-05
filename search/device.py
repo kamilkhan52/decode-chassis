@@ -36,6 +36,28 @@ PKG = {
     "advanced": dict(shore="d2d_shoreline_advanced_package", energy="d2d_energy_advanced_package", area_limit=None,
                      pkg_usd=None),        # from the envelope: advanced_package_cost, interposer_area_2p5d (low = CoWoS-S)
 }
+# Evaluator v4 (2026-12-05, session 9): DRAM internal bandwidth per die is capped by the column path, as the envelope's
+# coupled-quantity rule says (tech_envelope.yaml evaluator_rules: <= bank groups x column access bits / tCCD_L). v1-v3
+# checked only the activation limit (4 x page / tFAW, up to 410 GB/s), and EXP10's winners took 281-313 GB/s from a
+# DDR5-density die (fresh-agent S3 review, results/S3/review_custom_die_feasibility.md). A wider datapath costs area,
+# so the datapath class follows the die's bit density, anchored on shipping dies:
+#   density <= 0.198 (HBM core die, hbm_core_die_bit_density high): HBM3E 1.2 TB/s per 8-high stack = 150 GB/s per die;
+#   density <= 0.25 (GDDR7 die, gddr7_bit_density typical [estimate]): 32 data pins x 30 Gb/s = 120 GB/s;
+#   denser (DDR5-class datapath): 8 bank groups x 256-bit column access / tCCD_L 5 ns = 51.2 GB/s.
+# A flat (non-stacked) die needs no TSVs, so HBM-class density is conservative for it [estimate]. COLUMN_PATH_FAVOURABLE
+# (HBM4 2.8 TB/s / 12-high = 233, GDDR7 at 32 Gb/s = 128, tCCD_L 4 ns = 64) is for S3 sensitivity only.
+COLUMN_PATH = ((0.198, 150.0), (0.25, 120.0), (float("inf"), 51.2))
+COLUMN_PATH_FAVOURABLE = ((0.198, 233.0), (0.25, 128.0), (float("inf"), 64.0))
+DENSITY_LOW = 0.17          # hbm_core_die_bit_density low: a wide-datapath die may trade density for bandwidth
+
+
+def column_path_limit_gbs(density: float, table=None) -> float:
+    for dmax, bw in (table or COLUMN_PATH):
+        if density <= dmax + 1e-12:
+            return bw
+    return table[-1][1]
+
+
 PHY_DEPTH_MM = dict(low=0.6, mid=1.0, high=1.5)
 PREMIUM = dict(low=1.1, mid=1.25, high=1.5)
 ATTACH_USD = dict(low=2, mid=4, high=8)
@@ -60,10 +82,17 @@ def validate_device(dev: dict, E: dict) -> dict:
         v = float(dev[k])
         lo, hi = _env_range(E, name)
         if k == "bandwidth_per_die_gbs":
-            lo = 1.0           # any bandwidth up to the activation limit
+            lo = 1.0           # any bandwidth up to the activation limit (and the column-path limit below)
+        if k == "bit_density_gbit_mm2":
+            lo = DENSITY_LOW
         if not (lo - 1e-9 <= v <= hi + 1e-9):
             raise ValueError(f"device.{k} = {v} outside the envelope [{lo}, {hi}] ({name})")
         out[k] = v
+    lim = column_path_limit_gbs(out["bit_density_gbit_mm2"])
+    if out["bandwidth_per_die_gbs"] > lim + 1e-9:
+        raise ValueError(f"device.bandwidth_per_die_gbs = {out['bandwidth_per_die_gbs']} exceeds the column-path limit "
+                         f"{lim} GB/s for a die of {out['bit_density_gbit_mm2']} Gb/mm2 (150 GB/s needs <= 0.198 Gb/mm2, "
+                         f"HBM-class; 120 GB/s needs <= 0.25, GDDR7-class; denser dies have a DDR5-class datapath, 51.2 GB/s)")
     return out
 
 

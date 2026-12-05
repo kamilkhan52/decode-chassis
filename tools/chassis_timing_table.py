@@ -66,6 +66,8 @@ def make_table(design: dict, model: str, prec: str, isl: int, osl: int, u: float
     return dict(
         provider_config=dict(batch=[float(x) for x in batches], context=[float(c) for c in contexts], decode_ms=tab,
                              prefill_ms_per_token=0.0, prefill_fixed_ms=0.0,
+                             # AISim's report needs an estimator name for every role (python.rs timing_provenance)
+                             estimation_mode="chassis_table",
                              label=f"decode-chassis {design['memory']} {model} {prec} (model/gpu_step.py)"),
         replicas=ev["groups"], replica_width_chips=gw, ep=ep, dpattn=dp, attn_tp=a,
         kv_bytes_per_token=kvb, kv_capacity_tokens_per_replica=cap_tokens, max_batch_at_ctx_max=bmax,

@@ -1,0 +1,239 @@
+{
+ "best": {
+  "combined_score": 1.3961,
+  "ratio_deepseek_v3_35": 0.9217,
+  "ratio_qwen3_235b_35": 1.7564,
+  "ratio_llama31_70b_35": 2.3339,
+  "ratio_deepseek_v32_35_128k": 1.0054,
+  "feasible_unfavourable": false,
+  "capacity_tb": 1.664,
+  "bandwidth_tbs": 130.25,
+  "price_usd": 143737,
+  "power_kw": 10.98,
+  "power_kw_provisioned": 14.0,
+  "die_mm2": 799.8,
+  "usd_per_gbs": 1.1,
+  "capacity_bin": 0.6105766609773525,
+  "cost_bw_bin": 0.271396664408289
+ },
+ "best_code": "\"\"\"Custom DRAM 32 Gb, UCIe-S 1.79, 20 lanes, 13 chips (12 chips/35x286.2/196 F/B: 1.3791).\nDies x GB/s @170 F/B: 35x286.2 1.3929, 33x303.5 1.3951, 32x313 1.3955, 31x323.1 1.3952.\n32x313.05 @170.5 1.3960 best (799.6 mm2, 13.99 kW prov).\nTesting 32x313.1 @170.5 (est. ~799.86 mm2; unverified). Fallback: 32x313.05 @170.5.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 32, \"bit_density_gbit_mm2\": 0.565,\n                       \"bandwidth_per_die_gbs\": 313.1, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 32, \"flop_per_byte\": 170.5, \"serdes_lanes\": 20, \"chips\": 13}\n",
+ "islands": [
+  76,
+  74,
+  52,
+  63
+ ],
+ "n_programs": 265,
+ "top": [
+  {
+   "score": 1.3961,
+   "metrics": {
+    "combined_score": 1.3961,
+    "ratio_deepseek_v3_35": 0.9217,
+    "ratio_qwen3_235b_35": 1.7564,
+    "ratio_llama31_70b_35": 2.3339,
+    "ratio_deepseek_v32_35_128k": 1.0054,
+    "feasible_unfavourable": false,
+    "capacity_tb": 1.664,
+    "bandwidth_tbs": 130.25,
+    "price_usd": 143737,
+    "power_kw": 10.98,
+    "power_kw_provisioned": 14.0,
+    "die_mm2": 799.8,
+    "usd_per_gbs": 1.1,
+    "capacity_bin": 0.6105766609773525,
+    "cost_bw_bin": 0.271396664408289
+   },
+   "code": "\"\"\"Custom DRAM 32 Gb, UCIe-S 1.79, 20 lanes, 13 chips (12 chips/35x286.2/196 F/B: 1.3791).\nDies x GB/s @170 F/B: 35x286.2 1.3929, 33x303.5 1.3951, 32x313 1.3955, 31x323.1 1.3952.\n32x313.05 @170.5 1.3960 best (799.6 mm2, 13.99 kW prov).\nTesting 32x313.1 @170.5 (est. ~799.86 mm2; unverified). Fallback: 32x313.05 @170.5.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 32, \"bit_density_gbit_mm2\": 0.565,\n                       \"bandwidth_per_die_gbs\": 313.1, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 32, \"flop_per_byte\": 170.5, \"serdes_lanes\": 20, \"chips\": 13}\n"
+  },
+  {
+   "score": 1.3952,
+   "metrics": {
+    "combined_score": 1.3952,
+    "ratio_deepseek_v3_35": 0.9264,
+    "ratio_qwen3_235b_35": 1.769,
+    "ratio_llama31_70b_35": 2.3498,
+    "ratio_deepseek_v32_35_128k": 0.984,
+    "feasible_unfavourable": false,
+    "capacity_tb": 1.612,
+    "bandwidth_tbs": 130.21,
+    "price_usd": 142283,
+    "power_kw": 10.96,
+    "power_kw_provisioned": 13.97,
+    "die_mm2": 799.4,
+    "usd_per_gbs": 1.09,
+    "capacity_bin": 0.6036825187345359,
+    "cost_bw_bin": 0.2692547721101747
+   },
+   "code": "\"\"\"Custom DRAM 32 Gb, UCIe-S 1.79, 20 lanes, 13 chips/170 F/B, ~10.0 TB/s/chip.\nDies x GB/s: 35x286.2 1.3929, 34x294.6 1.3943, 33x303.5 1.3951, 32x313 1.3955 best\n(799.4 mm2, 13.97 kW prov). Testing 31x323.1 (unverified). Fallback: 32x313.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 32, \"bit_density_gbit_mm2\": 0.565,\n                       \"bandwidth_per_die_gbs\": 323.1, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 31, \"flop_per_byte\": 170, \"serdes_lanes\": 20, \"chips\": 13}\n"
+  },
+  {
+   "score": 1.3951,
+   "metrics": {
+    "combined_score": 1.3951,
+    "ratio_deepseek_v3_35": 0.9141,
+    "ratio_qwen3_235b_35": 1.7455,
+    "ratio_llama31_70b_35": 2.3184,
+    "ratio_deepseek_v32_35_128k": 1.0242,
+    "feasible_unfavourable": false,
+    "capacity_tb": 1.716,
+    "bandwidth_tbs": 130.2,
+    "price_usd": 145124,
+    "power_kw": 10.96,
+    "power_kw_provisioned": 13.97,
+    "die_mm2": 799.3,
+    "usd_per_gbs": 1.11,
+    "capacity_bin": 0.6172586417563433,
+    "cost_bw_bin": 0.2735609887681704
+   },
+   "code": "\"\"\"Custom DRAM 32 Gb, UCIe-S 1.79, 20 lanes, 13 chips/170 F/B (12/196 1.3791, 14/145 1.3824).\nDies x GB/s: 35x286.2 1.3929; 34x294.6 1.3943 best (799.4 mm2, 13.97 kW prov).\nTrying 33x303.5 (unverified). Fallback: 34x294.6.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 32, \"bit_density_gbit_mm2\": 0.565,\n                       \"bandwidth_per_die_gbs\": 303.5, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 33, \"flop_per_byte\": 170, \"serdes_lanes\": 20, \"chips\": 13}\n"
+  },
+  {
+   "score": 1.393,
+   "metrics": {
+    "combined_score": 1.393,
+    "ratio_deepseek_v3_35": 0.9022,
+    "ratio_qwen3_235b_35": 1.7227,
+    "ratio_llama31_70b_35": 2.289,
+    "ratio_deepseek_v32_35_128k": 1.0584,
+    "feasible_unfavourable": false,
+    "capacity_tb": 1.82,
+    "bandwidth_tbs": 130.24,
+    "price_usd": 147994,
+    "power_kw": 10.96,
+    "power_kw_provisioned": 13.98,
+    "die_mm2": 799.8,
+    "usd_per_gbs": 1.14,
+    "capacity_bin": 0.6300356939925373,
+    "cost_bw_bin": 0.2777431380286735
+   },
+   "code": "\"\"\"UCIe-S custom DRAM (32 Gb, 0.565 Gb/mm2, 1.79 Tb/s/mm), 35 dies x 286.25 GB/s, 20 lanes.\n13 chips/170 F/B measured 1.3930 (799.8 mm2, 13.98 kW prov; both limits binding).\n12/196 1.3791, 14/145 1.3824; 24 lanes @281 1.3674.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 32, \"bit_density_gbit_mm2\": 0.565,\n                       \"bandwidth_per_die_gbs\": 286.25, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 35, \"flop_per_byte\": 170, \"serdes_lanes\": 20, \"chips\": 13}\n"
+  },
+  {
+   "score": 1.393,
+   "metrics": {
+    "combined_score": 1.393,
+    "ratio_deepseek_v3_35": 0.9022,
+    "ratio_qwen3_235b_35": 1.7227,
+    "ratio_llama31_70b_35": 2.289,
+    "ratio_deepseek_v32_35_128k": 1.0584,
+    "feasible_unfavourable": false,
+    "capacity_tb": 1.82,
+    "bandwidth_tbs": 130.24,
+    "price_usd": 147994,
+    "power_kw": 10.96,
+    "power_kw_provisioned": 13.98,
+    "die_mm2": 799.8,
+    "usd_per_gbs": 1.14,
+    "capacity_bin": 0.6300356939925373,
+    "cost_bw_bin": 0.2777431380286735
+   },
+   "code": "\"\"\"UCIe-S custom DRAM (32 Gb, 0.565 Gb/mm2, 1.79 Tb/s/mm), 35 dies, 20 lanes.\nChips/F/B @286.2 GB/s: 12/196 1.3791, 13/170 1.3929 best (799.5 mm2, 13.97 kW prov), 14/145 1.3824.\n12/197 @286.25: 1.3797 (799.8 mm2, feasible). Trying 13/170 @286.25 (unverified);\nfallback 13/170 @286.2. 24 lanes @281 = 1.3671.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 32, \"bit_density_gbit_mm2\": 0.565,\n                       \"bandwidth_per_die_gbs\": 286.25, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 35, \"flop_per_byte\": 170, \"serdes_lanes\": 20, \"chips\": 13}\n"
+  },
+  {
+   "score": 1.393,
+   "metrics": {
+    "combined_score": 1.393,
+    "ratio_deepseek_v3_35": 0.9022,
+    "ratio_qwen3_235b_35": 1.7227,
+    "ratio_llama31_70b_35": 2.289,
+    "ratio_deepseek_v32_35_128k": 1.0584,
+    "feasible_unfavourable": false,
+    "capacity_tb": 1.82,
+    "bandwidth_tbs": 130.24,
+    "price_usd": 147994,
+    "power_kw": 10.96,
+    "power_kw_provisioned": 13.98,
+    "die_mm2": 799.8,
+    "usd_per_gbs": 1.14,
+    "capacity_bin": 0.6300356939925373,
+    "cost_bw_bin": 0.2777431380286735
+   },
+   "code": "\"\"\"UCIe-S custom DRAM, 35 dies x 286.25 GB/s, 20 lanes. 13 chips/170 F/B: 1.3930 best\n(799.8 mm2, 13.98 kW prov, both at limit). 12/196 1.3791, 14/145 1.3824, 12/24 lanes 1.3674.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 32, \"bit_density_gbit_mm2\": 0.565,\n                       \"bandwidth_per_die_gbs\": 286.25, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 35, \"flop_per_byte\": 170, \"serdes_lanes\": 20, \"chips\": 13}\n"
+  },
+  {
+   "score": 1.393,
+   "metrics": {
+    "combined_score": 1.393,
+    "ratio_deepseek_v3_35": 0.9022,
+    "ratio_qwen3_235b_35": 1.7227,
+    "ratio_llama31_70b_35": 2.289,
+    "ratio_deepseek_v32_35_128k": 1.0584,
+    "feasible_unfavourable": false,
+    "capacity_tb": 1.82,
+    "bandwidth_tbs": 130.24,
+    "price_usd": 147994,
+    "power_kw": 10.96,
+    "power_kw_provisioned": 13.98,
+    "die_mm2": 799.8,
+    "usd_per_gbs": 1.14,
+    "capacity_bin": 0.6300356939925373,
+    "cost_bw_bin": 0.2777431380286735
+   },
+   "code": "\"\"\"UCIe-S custom DRAM, 35 dies x 286.25 GB/s, 20 lanes. 13 chips/170 F/B: 1.3930 best\n(799.8 mm2, 13.98 kW prov). 12/197 1.3797, 14/145 1.3824, UCIe-A ~1.11.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 32, \"bit_density_gbit_mm2\": 0.565,\n                       \"bandwidth_per_die_gbs\": 286.25, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 35, \"flop_per_byte\": 170, \"serdes_lanes\": 20, \"chips\": 13}\n"
+  },
+  {
+   "score": 1.3929,
+   "metrics": {
+    "combined_score": 1.3929,
+    "ratio_deepseek_v3_35": 0.9021,
+    "ratio_qwen3_235b_35": 1.7227,
+    "ratio_llama31_70b_35": 2.2885,
+    "ratio_deepseek_v32_35_128k": 1.0584,
+    "feasible_unfavourable": false,
+    "capacity_tb": 1.82,
+    "bandwidth_tbs": 130.22,
+    "price_usd": 147979,
+    "power_kw": 10.96,
+    "power_kw_provisioned": 13.97,
+    "die_mm2": 799.5,
+    "usd_per_gbs": 1.14,
+    "capacity_bin": 0.6300356939925373,
+    "cost_bw_bin": 0.2777589839031293
+   },
+   "code": "\"\"\"Custom DRAM 32 Gb, UCIe-S 1.79; 35 dies x 286.2 GB/s, 20 lanes.\nChips/F/B: 12/196 1.3791, 13/170 1.3929 best (13.97 kW prov, 799.5 mm2), 14/145 1.3824.\n12 chips with 25 lanes/278 GB/s/195 F/B: 1.3559.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 32, \"bit_density_gbit_mm2\": 0.565,\n                       \"bandwidth_per_die_gbs\": 286.2, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 35, \"flop_per_byte\": 170, \"serdes_lanes\": 20, \"chips\": 13}\n"
+  },
+  {
+   "score": 1.3929,
+   "metrics": {
+    "combined_score": 1.3929,
+    "ratio_deepseek_v3_35": 0.9021,
+    "ratio_qwen3_235b_35": 1.7227,
+    "ratio_llama31_70b_35": 2.2885,
+    "ratio_deepseek_v32_35_128k": 1.0584,
+    "feasible_unfavourable": false,
+    "capacity_tb": 1.82,
+    "bandwidth_tbs": 130.22,
+    "price_usd": 147979,
+    "power_kw": 10.96,
+    "power_kw_provisioned": 13.97,
+    "die_mm2": 799.5,
+    "usd_per_gbs": 1.14,
+    "capacity_bin": 0.6300356939925373,
+    "cost_bw_bin": 0.2777589839031293
+   },
+   "code": "\"\"\"Custom DRAM 32 Gb, UCIe-S 1.79; 35 dies x 286.2 GB/s, 20 lanes.\nChips/F/B: 12/196 1.3791, 13/170 1.3929 best (13.97 kW prov, 799.5 mm2), 14/145 1.3824.\n12 chips with 25 lanes/278 GB/s/195 F/B: 1.3559.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 32, \"bit_density_gbit_mm2\": 0.565,\n                       \"bandwidth_per_die_gbs\": 286.2, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 35, \"flop_per_byte\": 170, \"serdes_lanes\": 20, \"chips\": 13}\n"
+  },
+  {
+   "score": 1.3929,
+   "metrics": {
+    "combined_score": 1.3929,
+    "ratio_deepseek_v3_35": 0.9021,
+    "ratio_qwen3_235b_35": 1.7227,
+    "ratio_llama31_70b_35": 2.2885,
+    "ratio_deepseek_v32_35_128k": 1.0584,
+    "feasible_unfavourable": false,
+    "capacity_tb": 1.82,
+    "bandwidth_tbs": 130.22,
+    "price_usd": 147979,
+    "power_kw": 10.96,
+    "power_kw_provisioned": 13.97,
+    "die_mm2": 799.5,
+    "usd_per_gbs": 1.14,
+    "capacity_bin": 0.6300356939925373,
+    "cost_bw_bin": 0.2777589839031293
+   },
+   "code": "\"\"\"Custom DRAM 32 Gb, UCIe-S 1.79; 35 dies x 286.2 GB/s, 20 lanes.\nChips/F/B: 12/196 1.3791, 13/170 1.3929 best (13.97 kW prov, 799.5 mm2), 14/145 1.3824.\n12 chips with 25 lanes/278 GB/s/195 F/B: 1.3559.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 32, \"bit_density_gbit_mm2\": 0.565,\n                       \"bandwidth_per_die_gbs\": 286.2, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 35, \"flop_per_byte\": 170, \"serdes_lanes\": 20, \"chips\": 13}\n"
+  }
+ ]
+}

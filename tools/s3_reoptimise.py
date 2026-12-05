@@ -19,7 +19,8 @@ For each best point it also applies S3 adders the search model lacks (all [estim
   * custom-die price premium 2x and 3x over commodity $/Gb (docs/lit/G: 1.5-3x plausible; the evaluator uses
     1.1 / 1.25 / 1.5), by re-scoring with device.PREMIUM changed.
 
-Usage: nice python3 -B tools/s3_reoptimise.py OUT_DIR [--workers 2]
+Usage: nice python3 -B tools/s3_reoptimise.py OUT_DIR [--workers 2]   (v4 grid: results/S3/reopt_v4; the v3 grid in
+results/S3/reopt was stopped at 348 of 1,920 columns when the column-path gap was found)
 Writes OUT_DIR/grid.jsonl incrementally (reruns skip finished points) and OUT_DIR/summary.json.
 """
 from __future__ import annotations
@@ -38,11 +39,12 @@ sys.path.insert(0, str(ROOT))
 
 STD_EDGE = (0.9, 1.34, 1.79)        # standard package: typical, midway, envelope top
 ADV_EDGE = (5.27,)                  # advanced package: typical
-CAPS = (24, 32)
-DENS = (0.431, 0.565)
-BW = (180, 256, 333, 410)
-UNITS = (8, 12, 16, 20, 24, 28, 32, 40, 48, 64)
-FPB = (100, 150, 220)
+CAPS = (32,)
+# Evaluator v4: per-die bandwidth is capped by the column path (search/device.py COLUMN_PATH), so each density is
+# paired with its class's maximum bandwidth (a lower bandwidth only adds dies for the same GB/s).
+DEV_PAIRS = ((0.565, 51.2), (0.431, 51.2), (0.25, 120.0), (0.213, 120.0), (0.198, 150.0), (0.17, 150.0))
+UNITS = (8, 16, 24, 32, 40, 48, 56, 64)
+FPB = (100, 150, 220, 320)
 CHIPS = (4, 6, 8, 10, 12, 14, 16, 20, 24, 32, 40, 48)
 LANES = 24
 TYPICAL_EDGE = {"standard": 0.9, "advanced": 5.27}
@@ -96,7 +98,7 @@ def run_column(args):
 def columns():
     cols = []
     for pkg, edges in (("standard", STD_EDGE), ("advanced", ADV_EDGE)):
-        for edge, cap, dens, bw, units, fpb in itertools.product(edges, CAPS, DENS, BW, UNITS, FPB):
+        for edge, cap, (dens, bw), units, fpb in itertools.product(edges, CAPS, DEV_PAIRS, UNITS, FPB):
             cols.append((pkg, edge, cap, dens, bw, units, fpb))
     return cols
 

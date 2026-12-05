@@ -1,0 +1,5 @@
+{"run": "A_gddr7_seed_r1_c48", "batch_per_replica": 16, "concurrency": 48, "aisim_median_tpot_ms": 28.918598099706745, "table_ms": 29.050286450787098, "err": -0.004533117127896169}
+{"run": "A_gddr7_seed_r1_c24", "batch_per_replica": 8, "concurrency": 24, "aisim_median_tpot_ms": 18.79539888563051, "table_ms": 18.884876882439038, "err": -0.0047380767884026564}
+{"run": "A_gddr7_seed_r1_c48", "batch_per_replica": 16, "concurrency": 48, "aisim_median_tpot_ms": 28.918598099706745, "table_ms": 29.050286450787098, "err": -0.004533117127896169}
+{"run": "A_gddr7_seed_r1_c69", "batch_per_replica": 23, "concurrency": 69, "aisim_median_tpot_ms": 35.96961019159334, "table_ms": 36.11456048847945, "err": -0.004013624835122909}
+{"run": "A_gddr7_seed_r1_c141", "batch_per_replica": 47, "concurrency": 141, "aisim_median_tpot_ms": 55.649603867057635, "table_ms": 55.83875996492594, "err": -0.003387541162932717}

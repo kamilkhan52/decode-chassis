@@ -1,0 +1,42 @@
+traffic:
+  source:
+    type: "synthetic"
+    input_tokens: 8192
+    output_tokens: 1024
+  load:
+    type: "concurrency"
+    concurrency: 48
+  stop:
+    requests: 144
+engine:
+  model: "nvidia/DeepSeek-R1-NVFP4"
+  hardware: "b300_sxm"
+  backend: "trtllm"
+  backend_version: "1.4.0rc2"
+  mode: "disaggregated"
+  kv_transfer:
+    bytes_per_token: 35136
+    bandwidth_gb_per_second: 400
+  workers:
+    prefill:
+      parallelism:
+        tensor: 8
+        moe_expert: 8
+        replicas: 8
+    decode:
+      parallelism:
+        tensor: 1
+        replicas: 3
+      scheduler:
+        max_sequences: 64
+        max_batched_tokens: 8192
+      kv_cache:
+        block_size: 64
+        prefix_caching: false
+        bytes_per_token: 35136
+        capacity:
+          type: "fixed"
+          bytes: 38282428800
+      timing:
+        type: "chassis_table"
+        chassis_table_path: "results/EXP13/tables/gddr7_seed_r1.provider.json"

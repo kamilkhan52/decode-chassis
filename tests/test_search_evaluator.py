@@ -50,15 +50,18 @@ def test_seed_scores_positive():
 
 
 CUSTOM = dict(memory="custom_dram", device=dict(package="standard", die_capacity_gbit=24, bit_density_gbit_mm2=0.431,
-                                                bandwidth_per_die_gbs=256, d2d_tbps_per_mm=0.9),
+                                                bandwidth_per_die_gbs=51.2, d2d_tbps_per_mm=0.9),
               units_per_chip=16, flop_per_byte=200, serdes_lanes=8, chips=24)   # v2: meets the provisioning rule
 
 
 @pytest.mark.parametrize("change", [dict(bandwidth_per_die_gbs=500),     # above the activation-limited ceiling
+                                    dict(bandwidth_per_die_gbs=60),      # v4: above a DDR5-class column path
+                                    dict(bit_density_gbit_mm2=0.25, bandwidth_per_die_gbs=130),   # above GDDR7-class
+                                    dict(bit_density_gbit_mm2=0.16, bandwidth_per_die_gbs=100),   # below HBM density
                                     dict(d2d_tbps_per_mm=3.0),           # above UCIe-S class on organic substrate
                                     dict(bit_density_gbit_mm2=0.7), dict(die_capacity_gbit=64),
                                     dict(package="hybrid"),
-                                    dict(die_capacity_gbit=8, bit_density_gbit_mm2=0.565, d2d_tbps_per_mm=0.3)])  # link does not fit the die edge
+                                    dict(die_capacity_gbit=8, bit_density_gbit_mm2=0.25, bandwidth_per_die_gbs=120, d2d_tbps_per_mm=0.224)])  # link does not fit the die edge
 def test_custom_device_rejects(change):
     with pytest.raises((ValueError, KeyError)):
         ev.validate({**CUSTOM, "device": {**CUSTOM["device"], **change}})
@@ -113,3 +116,17 @@ def test_all_seeds_meet_provisioning_rule():
     for p in sorted((ROOT / "search" / "seeds").glob("*.py")) + sorted((ROOT / "search" / "seeds" / "two_memory").glob("*.py")):
         r = ev.evaluate(str(p))
         assert r["combined_score"] > 0, (p.name, r.get("error"))
+
+
+def test_column_path_limit_v4():
+    """Evaluator v4: per-die bandwidth is capped by the column path, whose class follows the die's density."""
+    from search.device import column_path_limit_gbs
+    assert column_path_limit_gbs(0.565) == column_path_limit_gbs(0.431) == 51.2
+    assert column_path_limit_gbs(0.25) == 120.0 and column_path_limit_gbs(0.198) == 150.0
+    for dens, bw in ((0.431, 51.2), (0.25, 120.0), (0.19, 150.0)):
+        ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "bit_density_gbit_mm2": dens, "bandwidth_per_die_gbs": bw}})
+    # EXP10's leading design (281 GB/s from a 0.565 Gb/mm2 die) is no longer admissible
+    with pytest.raises(ValueError, match="column-path"):
+        ev.validate(dict(memory="custom_dram", device=dict(package="standard", die_capacity_gbit=32,
+                         bit_density_gbit_mm2=0.565, bandwidth_per_die_gbs=281.1, d2d_tbps_per_mm=1.79),
+                         units_per_chip=35, flop_per_byte=197, serdes_lanes=24, chips=12))

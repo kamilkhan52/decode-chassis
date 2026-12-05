@@ -63,6 +63,7 @@ class Params:
     tau_coll: float = 10e-6    # fixed time per tensor-parallel all-reduce (s)
     tau_a2a: float = 30e-6     # fixed time per expert-parallel dispatch or combine (s)
     eta_attn_hopper: float = 0.4  # as eta_attn, for Hopper (FlashMLA BF16 / FlashAttention kernels)
+    mtp_alpha: float = 0.7     # MTP chain acceptance per draft position (EXP03 fit; tools/fit_mtp.py)
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -154,11 +155,19 @@ class StepBreakdown:
     t_prefill_share: float
     batch: float
     bound: dict
+    t_draft: float = 0.0       # MTP drafting passes (EXP03)
+    accept: float = 1.0        # tokens emitted per sequence per step (1 without speculative decoding)
+    draft: int = 0
+
+    @property
+    def t_step(self) -> float:
+        return (self.t_nonexpert + self.t_expert + self.t_attn + self.t_comm + self.t_fixed
+                + self.t_prefill_share + self.t_draft)
 
     @property
     def tpot(self) -> float:
-        return (self.t_nonexpert + self.t_expert + self.t_attn + self.t_comm + self.t_fixed
-                + self.t_prefill_share)
+        """Time per output token per sequence (step time divided by accepted tokens per step)."""
+        return self.t_step / self.accept
 
 
 def device(hw_key) -> dict:
@@ -199,15 +208,39 @@ def _attn_width(tp: int, dpattn: bool, attn_tp: int | None) -> int:
 
 def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool, batch: float,
               ctx: float, P: Params, agg: bool = False, isl: int = 0, osl: int = 1,
-              attn_tp: int | None = None) -> StepBreakdown:
+              attn_tp: int | None = None, draft: int = 0, _tok: int = 1) -> StepBreakdown:
     """attn_tp: with dpattn, the attention can still be tensor-parallel over groups of attn_tp devices
-    (SGLang's dp-size < tp-size); those groups then run data-parallel and the MoE is expert-parallel over all."""
+    (SGLang's dp-size < tp-size); those groups then run data-parallel and the MoE is expert-parallel over all.
+
+    draft: MTP draft depth d (EXP03). The step verifies d+1 tokens per sequence (FLOPs, expert touch and collective
+    messages scale with batch x (d+1); KV and weights are read once), then the MTP module drafts d tokens in d
+    sequential passes of one MoE layer plus the LM head. Accepted tokens per step a = (1 - alpha^(d+1)) / (1 - alpha)."""
+    if draft:
+        main = step_time(hw_key, model_key, prec, tp, ep, dpattn, batch, ctx, P, agg, isl, osl, attn_tp, 0, _tok=draft + 1)
+        one = step_time(hw_key, model_key, prec, tp, ep, dpattn, batch, ctx, P, agg, isl, osl, attn_tp, 0)
+        m, hw = W["models"][model_key], device(hw_key)
+        p, pr = params(m), precision_plan(model_key, prec, hw)
+        L, a_w = m["layers"], _attn_width(tp, dpattn, attn_tp)
+        B = max(batch, 1.0)
+        rate = hw[pr.other_rate] if pr.other_rate != "fp4" else (hw["fp4"] or hw["fp8"])
+        bw = hw["bw"] * P.eta_mem
+        t_lm = max(p.lm_head * 2.0 / a_w / bw, 2 * B * p.lm_head / tp / (rate * P.eta_gemm))
+        eh = 2 * m["hidden"] ** 2                                     # MTP input projection (2h -> h)
+        t_eh = max(eh * pr.other_b / a_w / bw, 2 * B * eh / tp / (rate * P.eta_gemm))
+        n_moe = max(p.n_moe_layers, 1)
+        per_pass = ((one.t_nonexpert - t_lm) / L + t_lm + t_eh + one.t_expert / n_moe
+                    + (one.t_attn + one.t_comm + one.t_fixed) / L)
+        alpha = P.mtp_alpha
+        acc = (1 - alpha ** (draft + 1)) / (1 - alpha) if alpha < 1 else draft + 1.0
+        main.t_draft, main.accept, main.draft = draft * per_pass, acc, draft
+        return main
     hw, m = device(hw_key), W["models"][model_key]
     p = params(m)
     pr = precision_plan(model_key, prec, hw)
     n = tp
     a = _attn_width(tp, dpattn, attn_tp)
     B = max(batch, 1.0)
+    T = B * _tok                      # tokens processed per step (B x (d+1) when verifying MTP drafts)
     bw = hw["bw"] * P.eta_mem
     rate = {k: hw[k] for k in ("fp8", "bf16")}
     rate["fp4"] = hw["fp4"] or hw["fp8"]
@@ -217,7 +250,7 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
     ne = p.non_expert - p.lm_head
     ne_bytes = ne * pr.other_b + p.lm_head * 2.0
     ne_bytes /= a
-    ne_flops = 2 * B * (ne + p.lm_head) / n
+    ne_flops = 2 * T * (ne + p.lm_head) / n
     tm, tc = ne_bytes / bw, ne_flops / (rate[pr.other_rate] * P.eta_gemm)
     t_ne = max(tm, tc)
     bound["nonexpert"] = "mem" if tm >= tc else "compute"
@@ -226,14 +259,14 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
     t_ex = 0.0
     if m["type"] == "moe":
         E, k = m["routed_experts"], m["active_experts"]
-        q = 1 - (1 - k / E) ** B
+        q = 1 - (1 - k / E) ** T
         if ep > 1:
             # the busiest rank holds ceil(E/ep) experts (review 1, finding 9)
             per_gpu_experts = _expected_max_binomial(math.ceil(E / ep), q, ep) / (tp / ep)
         else:
             per_gpu_experts = E * q / tp
         ex_bytes = p.n_moe_layers * per_gpu_experts * p.expert_params * pr.expert_b
-        ex_flops = 2 * B * k * p.expert_params * p.n_moe_layers / n
+        ex_flops = 2 * T * k * p.expert_params * p.n_moe_layers / n
         tm, tc = ex_bytes / bw, ex_flops / (rate[pr.expert_rate] * P.eta_gemm)
         t_ex = max(tm, tc)
         bound["expert"] = "mem" if tm >= tc else "compute"
@@ -246,7 +279,7 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
     else:
         kv_bytes = seqs_per_group * ctx * kv_tok / min(a, m["kv_heads"])
         kv_bytes += seqs_per_group * 2 * state_bytes_per_seq(m) / a   # recurrent state read and written each step
-    a_flops = B * attn_decode_flops(m, ctx) / n
+    a_flops = T * attn_decode_flops(m, ctx) / n
     # FP8 KV on Blackwell runs FP8 attention math (TRT-LLM / FlashInfer MLA generation kernels); else BF16.
     a_rate = hw["fp8"] if (pr.kv_b == 1.0 and not hw["hopper"]) else hw["bf16"]
     eta_a = P.eta_attn_hopper if hw["hopper"] else P.eta_attn
@@ -262,14 +295,14 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
     t_comm, n_coll, n_a2a = 0.0, 0, 0
     if a > 1:                                                     # all-reduces inside each attention group
         n_coll = 2 * m["layers"]
-        msg = B * a / n * h * 2.0
+        msg = T * a / n * h * 2.0
         t_comm = n_coll * (2 * (a - 1) / a * msg / link)
     if dpattn and tp > 1 and m["type"] == "moe":
         n_a2a = 2 * p.n_moe_layers
         k = m["active_experts"]
         ranks = n * (1 - (1 - 1 / n) ** k) * (n - 1) / n    # distinct remote GPUs per token (dispatch is deduplicated)
         disp_b = 0.5625 if pr.expert_rate == "fp4" else 1.0  # activations sent in the expert GEMM precision
-        per_layer = B / n * ranks * h * (disp_b + 2.0)       # dispatch + BF16 combine
+        per_layer = T / n * ranks * h * (disp_b + 2.0)       # dispatch + BF16 combine
         t_comm += p.n_moe_layers * per_layer / link
     t_fixed = m["layers"] * P.tau_layer + n_coll * P.tau_coll + n_a2a * P.tau_a2a
 

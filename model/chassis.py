@@ -128,8 +128,9 @@ def _widths(n: int):
 
 
 def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target: float, P: Params,
-             moe: bool | None = None) -> dict | None:
-    """Best layout of one built design at a per-user speed. Returns tokens/s for the whole chassis."""
+             moe: bool | None = None, drafts: tuple = (0,)) -> dict | None:
+    """Best layout of one built design at a per-user speed. Returns tokens/s for the whole chassis.
+    drafts: MTP draft depths to try (EXP03); the best depth wins for each layout."""
     dev, n = b["device"], b["design"].chips
     ctx, ctx_max = isl + osl / 2, isl + osl
     if moe is None:
@@ -142,12 +143,15 @@ def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target
             opts += [(gw, False, None)] + [(gw, True, a) for a in _widths(gw) if a < gw]
         for ep, dp, a in opts:
             # Replicas of width gw if the model fits in gw chips; otherwise pipeline the layers over all groups.
-            for pp in sorted({1, groups}):
+            for pp, dr in itertools.product(sorted({1, groups}), drafts):
                 bmax = max_batch(dev, model_key, prec, gw, dp, ctx_max, pp=pp, attn_tp=a)
                 if bmax < 1:
                     continue
                 hop = (pp - 1) * P.tau_coll if pp > 1 else 0.0
-                t = lambda B: step_time(dev, model_key, prec, gw, ep, dp, B, ctx, P, attn_tp=a).tpot + hop
+
+                def t(B, dr=dr, hop=hop):
+                    s = step_time(dev, model_key, prec, gw, ep, dp, B, ctx, P, attn_tp=a, draft=dr)
+                    return (s.t_step + hop) / s.accept
                 if t(1) > tpot_target:
                     continue
                 lo, hi = 1.0, float(bmax)
@@ -161,12 +165,12 @@ def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target
                 # pp stages each hold one microbatch of lo sequences; replicas each run lo sequences.
                 tok_s = groups * lo / tp
                 if best is None or tok_s > best["tok_s"]:
-                    s = step_time(dev, model_key, prec, gw, ep, dp, lo, ctx, P, attn_tp=a)
-                    best = dict(tok_s=tok_s, width=gw, ep=ep, dpattn=dp, attn_tp=a or (1 if dp else gw), pp=pp, groups=groups, batch=lo,
+                    s = step_time(dev, model_key, prec, gw, ep, dp, lo, ctx, P, attn_tp=a, draft=dr)
+                    best = dict(tok_s=tok_s, draft=dr, accept=round(s.accept, 3), width=gw, ep=ep, dpattn=dp, attn_tp=a or (1 if dp else gw), pp=pp, groups=groups, batch=lo,
                                 tpot_ms=tp * 1e3, kv_limited=lo >= bmax - 1e-6,
                                 ms=dict(nonexpert=s.t_nonexpert * 1e3, expert=s.t_expert * 1e3,
                                         attn=s.t_attn * 1e3, comm=s.t_comm * 1e3, fixed=s.t_fixed * 1e3,
-                                        pp_hops=hop * 1e3))
+                                        draft=s.t_draft * 1e3, pp_hops=hop * 1e3))
     return best
 
 
@@ -192,7 +196,7 @@ def as_row(b: dict, ev: dict | None) -> dict:
                **{f"usd_{k}": round(v) for k, v in b["parts"].items()})
     if ev:
         row.update(tok_s=round(ev["tok_s"], 1), tok_s_per_kusd=round(ev["tok_s"] / b["price_usd"] * 1e3, 3),
-                   width=ev["width"], ep=ev["ep"], dpattn=ev["dpattn"], attn_tp=ev["attn_tp"], pp=ev["pp"], batch=round(ev["batch"], 1),
+                   draft=ev.get("draft", 0), accept=ev.get("accept", 1.0), width=ev["width"], ep=ev["ep"], dpattn=ev["dpattn"], attn_tp=ev["attn_tp"], pp=ev["pp"], batch=round(ev["batch"], 1),
                    tpot_ms=round(ev["tpot_ms"], 2), kv_limited=ev["kv_limited"],
                    **{f"ms_{k}": round(v, 2) for k, v in ev["ms"].items()})
     return row

@@ -13,10 +13,20 @@ from model.gpu_step import HW, Params, max_batch, step_time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FIT = ROOT / "results" / "EXP01" / "fit.json"
+MTP_FIT = ROOT / "results" / "EXP03" / "mtp_fit.json"
+# Models whose public checkpoints ship an MTP head that serving stacks use for speculative decoding (EXP03).
+MTP_MODELS = {"deepseek_v3"}
 
 
 def fitted_params() -> Params:
-    return Params(**json.loads(FIT.read_text())["params"]) if FIT.exists() else Params()
+    P = Params(**json.loads(FIT.read_text())["params"]) if FIT.exists() else Params()
+    if MTP_FIT.exists():
+        P.mtp_alpha = json.loads(MTP_FIT.read_text())["alpha"]
+    return P
+
+
+def drafts_for(model_key: str, mtp: bool) -> tuple:
+    return (0, 1, 2, 3) if (mtp and model_key in MTP_MODELS) else (0,)
 
 
 def layouts(hw_key: str, model_key: str):
@@ -34,44 +44,46 @@ def layouts(hw_key: str, model_key: str):
                 a *= 2
 
 
-def tpot_at(hw_key, model_key, prec, tp, ep, dp, batch, ctx, P, a=None):
-    return step_time(hw_key, model_key, prec, tp, ep, dp, batch, ctx, P, attn_tp=a)
+def tpot_at(hw_key, model_key, prec, tp, ep, dp, batch, ctx, P, a=None, d=0):
+    return step_time(hw_key, model_key, prec, tp, ep, dp, batch, ctx, P, attn_tp=a, draft=d)
 
 
 def best_at_target(hw_key: str, model_key: str, prec: str, ctx: float, ctx_max: int, tpot_target: float,
-                   P: Params | None = None) -> dict | None:
+                   P: Params | None = None, mtp: bool = False) -> dict | None:
+    """mtp=True lets models with an MTP head use draft depth 0..3 (EXP03); the best depth wins per layout."""
     P = P or fitted_params()
     best = None
-    for tp, ep, dp, a in layouts(hw_key, model_key):
+    for (tp, ep, dp, a), d in ((lay, d) for lay in layouts(hw_key, model_key) for d in drafts_for(model_key, mtp)):
+        tpot_at_d = lambda *x, **k: tpot_at(*x, **k, d=d)
         bmax = max_batch(hw_key, model_key, prec, tp, dp, ctx_max, attn_tp=a)
         if bmax < 1:
             continue
-        if tpot_at(hw_key, model_key, prec, tp, ep, dp, 1, ctx, P, a).tpot > tpot_target:
+        if tpot_at_d(hw_key, model_key, prec, tp, ep, dp, 1, ctx, P, a).tpot > tpot_target:
             continue
         lo, hi = 1.0, float(bmax)        # TPOT rises with batch: bisect for the largest feasible batch
-        if tpot_at(hw_key, model_key, prec, tp, ep, dp, hi, ctx, P, a).tpot <= tpot_target:
+        if tpot_at_d(hw_key, model_key, prec, tp, ep, dp, hi, ctx, P, a).tpot <= tpot_target:
             lo = hi
         else:
             for _ in range(40):
                 mid = (lo + hi) / 2
-                if tpot_at(hw_key, model_key, prec, tp, ep, dp, mid, ctx, P, a).tpot <= tpot_target:
+                if tpot_at_d(hw_key, model_key, prec, tp, ep, dp, mid, ctx, P, a).tpot <= tpot_target:
                     lo = mid
                 else:
                     hi = mid
-        s = tpot_at(hw_key, model_key, prec, tp, ep, dp, lo, ctx, P, a)
+        s = tpot_at_d(hw_key, model_key, prec, tp, ep, dp, lo, ctx, P, a)
         tok_gpu = lo / s.tpot / tp
         if best is None or tok_gpu > best["tok_s_gpu"]:
-            best = dict(hw=hw_key, model=model_key, prec=prec, tp=tp, ep=ep, dpattn=dp, attn_tp=a or (1 if dp else tp), batch=lo,
+            best = dict(hw=hw_key, model=model_key, prec=prec, draft=d, accept=s.accept, tp=tp, ep=ep, dpattn=dp, attn_tp=a or (1 if dp else tp), batch=lo,
                         tpot_ms=s.tpot * 1e3, tok_s_user=1 / s.tpot, tok_s_gpu=tok_gpu,
                         kv_limited=lo >= bmax - 1e-6,
                         ms=dict(nonexpert=s.t_nonexpert * 1e3, expert=s.t_expert * 1e3, attn=s.t_attn * 1e3,
-                                comm=s.t_comm * 1e3, fixed=s.t_fixed * 1e3))
+                                comm=s.t_comm * 1e3, fixed=s.t_fixed * 1e3, draft=s.t_draft * 1e3))
     return best
 
 
-def frontier(hw_key, model_key, prec, isl, osl, targets_tok_s_user, P=None):
+def frontier(hw_key, model_key, prec, isl, osl, targets_tok_s_user, P=None, mtp=False):
     ctx = isl + osl / 2
-    return [best_at_target(hw_key, model_key, prec, ctx, isl + osl, 1 / u, P) for u in targets_tok_s_user]
+    return [best_at_target(hw_key, model_key, prec, ctx, isl + osl, 1 / u, P, mtp) for u in targets_tok_s_user]
 
 
 if __name__ == "__main__":

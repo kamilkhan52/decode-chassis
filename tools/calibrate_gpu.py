@@ -29,15 +29,16 @@ if TIE:
     FIT_NAMES.remove("eta_prefill")
 
 
-def load_points() -> list[dict]:
+def load_points(spec: str = "none") -> list[dict]:
+    """InferenceX NVIDIA runs with the given speculative method ("none" for EXP01, "mtp" for EXP03)."""
     rows = {}
     for f in sorted(RAW.glob("bench_*.json")):
         for x in json.loads(f.read_text()):
-            if x["hardware"] not in NVIDIA or x["spec_method"] != "none":
+            if x["hardware"] not in NVIDIA or x["spec_method"] != spec:
                 continue
             mk = MODEL_KEY.get(x["model"])
             met = x["metrics"]
-            if mk is None or not met.get("median_tpot"):
+            if mk is None or not met.get("median_tpot") or not x.get("isl") or not x.get("osl"):
                 continue
             workers = max(x["decode_num_workers"] or 0, 1) if x["disagg"] else 1
             key = (x["hardware"], x["framework"], x["model"], x["precision"], x["disagg"], x["decode_tp"],
@@ -46,7 +47,7 @@ def load_points() -> list[dict]:
             r = dict(hw=x["hardware"], framework=x["framework"], model=mk, prec=x["precision"], disagg=x["disagg"],
                      tp=x["decode_tp"], ep=x["decode_ep"], dpattn=bool(x["decode_dp_attention"]), workers=workers,
                      conc=x["conc"], isl=x["isl"], osl=x["osl"], tpot=met["median_tpot"], ttft=met["median_ttft"],
-                     tput_gpu=met.get("output_tput_per_gpu"), date=x.get("date", ""))
+                     tput_gpu=met.get("output_tput_per_gpu"), date=x.get("date", ""), spec=spec)
             if key not in rows or r["date"] > rows[key]["date"]:
                 rows[key] = r
     pts = list(rows.values())

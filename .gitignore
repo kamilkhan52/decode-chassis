@@ -6,3 +6,4 @@ data/external/raw/
 .DS_Store
 ext/
 .venv-oe/
+.venv-aisim/

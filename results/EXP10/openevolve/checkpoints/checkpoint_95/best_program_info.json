@@ -1,0 +1,26 @@
+{
+  "id": "9853b6d2-1937-4baa-962e-de4c747aca48",
+  "generation": 3,
+  "iteration": 86,
+  "current_iteration": 95,
+  "metrics": {
+    "combined_score": 1.3407,
+    "ratio_deepseek_v3_35": 0.8816,
+    "ratio_qwen3_235b_35": 1.596,
+    "ratio_llama31_70b_35": 1.939,
+    "ratio_deepseek_v32_35_128k": 1.1843,
+    "feasible_unfavourable": false,
+    "capacity_tb": 2.304,
+    "bandwidth_tbs": 118.08,
+    "price_usd": 163559,
+    "power_kw": 10.81,
+    "power_kw_provisioned": 13.83,
+    "die_mm2": 795.2,
+    "usd_per_gbs": 1.39,
+    "capacity_bin": 0.6812412373755872,
+    "cost_bw_bin": 0.32074863124963904
+  },
+  "language": "python",
+  "timestamp": 1796470756.407736,
+  "saved_at": 1796470835.507172
+}

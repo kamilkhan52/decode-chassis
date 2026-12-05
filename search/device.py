@@ -49,6 +49,13 @@ PKG = {
 COLUMN_PATH = ((0.198, 150.0), (0.25, 120.0), (float("inf"), 51.2))
 COLUMN_PATH_FAVOURABLE = ((0.198, 233.0), (0.25, 128.0), (float("inf"), 64.0))
 DENSITY_LOW = 0.17          # hbm_core_die_bit_density low: a wide-datapath die may trade density for bandwidth
+# Evaluator v4.2 (2026-12-05, session 10): the DRAM side of the link is built on a DRAM process, and the envelope's coupled
+# rule says logic on a DRAM die pays the DRAM-process penalty (dram_process_transistor_speed_penalty ~3x). The fastest
+# interface a DRAM-process die ships with on a microbump (advanced) package is HBM3E at 9.8 Gb/s per pin
+# (hbm3e_pin_rate high); UCIe-A's densest 10.5 Tb/s/mm assumes 32 GT/s, so at 9.8 GT/s the same bump map carries
+# 10.5 x 9.8 / 32 = 3.2 Tb/s/mm [estimate]. HBM4 moved its base die to a logic process for exactly this reason. On an
+# organic (standard) package the cap does not bind: GDDR7 dies drive 30-32 Gb/s per pin from a DRAM process.
+DRAM_PROCESS_D2D_MAX = {"advanced": round(10.5 * 9.8 / 32, 2), "standard": None}
 
 
 def column_path_limit_gbs(density: float, table=None) -> float:
@@ -88,6 +95,11 @@ def validate_device(dev: dict, E: dict) -> dict:
         if not (lo - 1e-9 <= v <= hi + 1e-9):
             raise ValueError(f"device.{k} = {v} outside the envelope [{lo}, {hi}] ({name})")
         out[k] = v
+    cap = DRAM_PROCESS_D2D_MAX[pkg]
+    if cap is not None and out["d2d_tbps_per_mm"] > cap + 1e-9:
+        raise ValueError(f"device.d2d_tbps_per_mm = {out['d2d_tbps_per_mm']} exceeds {cap} Tb/s/mm, the densest die-to-die "
+                         f"link a DRAM-process die can drive on an advanced package (UCIe-A bump map at HBM3E's 9.8 Gb/s "
+                         f"per pin; DRAM-process transistors are ~3x slower than logic)")
     lim = column_path_limit_gbs(out["bit_density_gbit_mm2"])
     if out["bandwidth_per_die_gbs"] > lim + 1e-9:
         raise ValueError(f"device.bandwidth_per_die_gbs = {out['bandwidth_per_die_gbs']} exceeds the column-path limit "
@@ -143,9 +155,11 @@ GAP_MM = 1.0
 ASPECTS = (1.0, 1.5, 2.0, 2.5, 3.0)
 
 
-def floorplan(logic_mm2: float, units: int, dram_mm2: float, package: str, link_edge_mm: float) -> dict:
+def floorplan(logic_mm2: float, units: int, dram_mm2: float, package: str, link_edge_mm: float,
+              reserved_edge_mm: float = 0.0) -> dict:
     """Best ring placement of `units` DRAM dies around a square logic die. Returns dict(ok, rings, side_mm,
-    area_mm2, aspect, why)."""
+    area_mm2, aspect, why). v4.2: `reserved_edge_mm` of the logic die's edge (its SerDes and any second memory's PHYs)
+    cannot face a ring-0 DRAM die; it removes whole ring-0 slots."""
     a = math.sqrt(logic_mm2)
     best = None
     for r in ASPECTS:
@@ -157,7 +171,10 @@ def floorplan(logic_mm2: float, units: int, dram_mm2: float, package: str, link_
             if GAP_MM + k * (L + GAP_MM) > REACH_MM[package] + 1e-9:
                 break
             side = a + 2 * k * (L + GAP_MM)
-            placed += 4 * int(side // (w + GAP_MM))
+            n = 4 * int(side // (w + GAP_MM))
+            if k == 0 and reserved_edge_mm > 0:
+                n -= math.ceil(reserved_edge_mm / (w + GAP_MM) - 1e-9)
+            placed += max(n, 0)
             k += 1
         if placed >= units:
             outer = a + 2 * k * (L + GAP_MM)
@@ -167,5 +184,6 @@ def floorplan(logic_mm2: float, units: int, dram_mm2: float, package: str, link_
     if best is None:
         return dict(ok=False, rings=None, side_mm=None, area_mm2=None, aspect=None,
                     why=f"{units} DRAM dies of {dram_mm2:.0f} mm2 do not fit within the {REACH_MM[package]:g} mm link reach "
-                        f"around a {logic_mm2:.0f} mm2 chip ({package} package)")
+                        f"around a {logic_mm2:.0f} mm2 chip ({package} package"
+                        + (f"; {reserved_edge_mm:.1f} mm of its edge holds SerDes or other PHYs)" if reserved_edge_mm else ")"))
     return best

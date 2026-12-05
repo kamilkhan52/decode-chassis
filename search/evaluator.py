@@ -29,6 +29,10 @@ B300 frontier and the calibrated model raised by DeepSeek's measured / model fac
 Any failure or out-of-envelope value scores 0.0. v2 power-provisioning rule: a design must also stay within 14 kW with
 every energy input at its unfavourable value (scored at mid inputs).
 
+v4.2 (2026-12-05, session 10; one test per envelope coupled rule in tests/test_envelope_rules.py): per-package power
+<= 1,400 W at unfavourable energy inputs; a custom DRAM die on an advanced package drives at most 3.2 Tb/s/mm (DRAM-process
+link); ring-0 DRAM dies cannot face the logic die's SerDes or second-memory edge; held-out pre-2025 DRAM prices.
+
 `heldout(design)` re-scores a design on workloads, speeds and prices the search never sees (S3).
 MAP-Elites features: capacity_bin (log capacity per chassis) and cost_bw_bin (log $ per GB/s of chassis bandwidth).
 """
@@ -66,6 +70,13 @@ LAUNCH_DAY_ETA_ATTN = (0.078, 0.162)
 # Power-provisioning rule (v2, Decisions 2026-12-05): the box must stay within 14 kW with every energy input
 # (pJ/FLOP, pJ/bit of memory and SerDes, switch and host watts) at its unfavourable envelope value. EXP05's winners sat
 # at 98 % of the cap at mid inputs and were infeasible at the unfavourable ones.
+# v4.2 (2026-12-05, session 10): per-package power (envelope coupled rule "module or package power <= cooled_device_power"),
+# checked with the provisioning rule's unfavourable energy inputs. 1,400 W is the envelope high (liquid-cooled, shipping:
+# B300, MI355X); the air-cooled 1,000 W ceiling is reported by tools/envelope_rule_audit.py, not enforced.
+COOLED_DEVICE_W = 1400.0
+# Held-out pre-2025 DRAM price (envelope rule "include the pre-2025 normal as a held-out price scenario"): about
+# 0.375 $/Gb against the 2026-Q4 typical 2.9 $/Gb (dram_price_usd_per_Gb_2026q4 note), applied to every memory price.
+PRE2025_DRAM_SHOCK = 0.375 / 2.9
 ENERGY_KEYS = re.compile(r"pj_per_bit|w_per_tflops|switch_w_per_lane|host_w")
 SETTING = ("mid", 53, 1.0, 0.62)          # reference: cost scenario, us per layer, collective factor, memory eff.
 CACHE = ROOT / "results" / "S1" / "gpu_ref_v2.json"   # v2: corrected measured frontier (EXP06)
@@ -215,6 +226,16 @@ def _set_energy(node, scen: str, energy_scen: str):
                 _set_energy(v, scen, energy_scen)
 
 
+def _reserved_edge(d: dict, I: dict, scen: str) -> float:
+    """Logic-die edge (mm) that a ring-0 custom DRAM die cannot face: SerDes lanes and a second memory's PHYs (v4.2)."""
+    lanes = d["serdes_lanes"] if d["chips"] > 1 else 0
+    e = lanes * I["fabric"]["serdes_shoreline_mm"][scen]
+    if d.get("second_memory"):
+        s2 = d["second_memory"]
+        e += s2["units_per_chip"] * I["memory"][s2["memory"]]["shoreline_mm"][scen]
+    return e
+
+
 def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_scen: str | None = None,
                  energy_scen: str | None = None, uncapped: bool = False):
     """Build with v3 inputs, the candidate's pin rate and (held-out) a DRAM price multiplier or a price-only scenario.
@@ -255,7 +276,8 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
     b = Ch.build(D, scen, I)
     if b is not None and d["memory"] == "custom_dram":
         from search.device import floorplan
-        fp = floorplan(b["die_mm2"], d["units_per_chip"], x["dram_die_mm2"][scen], d["device"]["package"], x["edge_mm"])
+        fp = floorplan(b["die_mm2"], d["units_per_chip"], x["dram_die_mm2"][scen], d["device"]["package"], x["edge_mm"],
+                       _reserved_edge(d, I, scen))
         pkg_mm2 = max(1.2 * (b["die_mm2"] + d["units_per_chip"] * x["dram_die_mm2"][scen]), fp["area_mm2"] or 0.0)
         b["package_mm2"], b["floorplan"] = pkg_mm2, fp           # v4.1: ring placement within the link's reach
         if not fp["ok"] or pkg_mm2 > x["package_area_limit"]:
@@ -340,7 +362,8 @@ def _why_infeasible(d: dict, I: dict, scen: str) -> str:
     why = []
     if d["memory"] == "custom_dram":
         from search.device import floorplan
-        fp = floorplan(b["die_mm2"], d["units_per_chip"], x["dram_die_mm2"][scen], d["device"]["package"], x["edge_mm"])
+        fp = floorplan(b["die_mm2"], d["units_per_chip"], x["dram_die_mm2"][scen], d["device"]["package"], x["edge_mm"],
+                       _reserved_edge(d, I, scen))
         if not fp["ok"]:
             why.append(fp["why"])
         pkg_mm2 = max(1.2 * (b["die_mm2"] + d["units_per_chip"] * x["dram_die_mm2"][scen]), fp["area_mm2"] or 0.0)
@@ -356,9 +379,12 @@ def _why_infeasible(d: dict, I: dict, scen: str) -> str:
     return "; ".join(why) or "unknown"
 
 
-def provisioned_power_w(d: dict, price_shock: float = 1.0) -> float:
-    """Power at full load with every energy input at its unfavourable value and the rest at mid (no power cap)."""
+def provisioned_power_w(d: dict, price_shock: float = 1.0, per_chip: bool = False):
+    """Power at full load with every energy input at its unfavourable value and the rest at mid (no power cap).
+    per_chip=True returns (box W, chip package W)."""
     b, _ = build_design(d, "mid", price_shock, None, energy_scen="high", uncapped=True)
+    if per_chip:
+        return (b["power_w"], b["chip_w"]) if b is not None else (float("inf"), float("inf"))
     return b["power_w"] if b is not None else float("inf")
 
 
@@ -369,7 +395,12 @@ def score(d: dict, cases=SEARCH, scen: str = "mid", price_shock: float = 1.0, pr
     b, I = build_design(d, scen, price_shock, price_scen)
     if b is None:
         return dict(combined_score=0.0, error=f"infeasible: {_why_infeasible(d, I, scen)}", capacity_bin=0.0, cost_bw_bin=0.0)
-    p_prov = provisioned_power_w(d, price_shock)
+    p_prov, chip_prov = provisioned_power_w(d, price_shock, per_chip=True)
+    if provisioning and chip_prov > COOLED_DEVICE_W:
+        return dict(combined_score=0.0, error=(f"infeasible: one chip package draws {chip_prov:.0f} W with unfavourable "
+                                               f"energy inputs > {COOLED_DEVICE_W:.0f} W, the most a shipping cooled device "
+                                               f"takes (cooled_device_power; use more, smaller chips)"),
+                    capacity_bin=0.0, cost_bw_bin=0.0)
     if provisioning and p_prov > I["envelope"]["power_w"]:
         return dict(combined_score=0.0, error=(f"infeasible: power {p_prov / 1e3:.1f} kW with unfavourable energy inputs "
                                                f"> {I['envelope']['power_w'] / 1e3:.0f} kW (provisioning rule; "
@@ -420,7 +451,8 @@ def heldout(d: dict) -> dict:
     on the search workloads. Never called by the search."""
     d = validate(d)
     out = dict(heldout_workloads=score(d, HELDOUT), prices_low=score(d, SEARCH, "mid", price_scen="low"),
-               prices_high=score(d, SEARCH, "mid", price_scen="high"), dram_shock_1p5=score(d, SEARCH, "mid", 1.5))
+               prices_high=score(d, SEARCH, "mid", price_scen="high"), dram_shock_1p5=score(d, SEARCH, "mid", 1.5),
+               dram_pre2025=score(d, SEARCH, "mid", PRE2025_DRAM_SHOCK))
     for e in LAUNCH_DAY_ETA_ATTN:
         out[f"launch_day_attention_{e:.3f}"] = score(d, SEARCH, eta_attn=e)
     out["all_favourable"] = score(d, SEARCH, "low", provisioning=False)

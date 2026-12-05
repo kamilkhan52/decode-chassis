@@ -2,3 +2,5 @@
 {"setting": "gpu_equal_overheads", "eta_attn": 0.15, "per_usd": 0.653, "throughput": 0.181, "design": "32 x 16 gddr7 x 2 GB, 500 FLOP/B, 8 lanes, draft 2", "ms_attn": 22.54, "tpot_ms": 28.57}
 {"setting": "gpu_equal_overheads", "eta_attn": 0.18, "per_usd": 0.728, "throughput": 0.202, "design": "32 x 16 gddr7 x 2 GB, 500 FLOP/B, 8 lanes, draft 2", "ms_attn": 20.96, "tpot_ms": 28.57}
 {"setting": "gpu_equal_overheads", "eta_attn": 0.25, "per_usd": 0.89, "throughput": 0.288, "design": "24 x 16 gddr7 x 3 GB, 750 FLOP/B, 16 lanes, draft 2", "ms_attn": 19.13, "tpot_ms": 28.57}
+{"setting": "gpu_equal_overheads", "eta_attn": 0.318, "per_usd": 1.014, "throughput": 0.328, "design": "24 x 16 gddr7 x 3 GB, 750 FLOP/B, 16 lanes, draft 2", "ms_attn": 17.14, "tpot_ms": 28.57}
+{"setting": "gpu_equal_overheads", "eta_attn": 0.4, "per_usd": 1.153, "throughput": 0.373, "design": "24 x 16 gddr7 x 3 GB, 750 FLOP/B, 16 lanes, draft 2", "ms_attn": 15.5, "tpot_ms": 28.57}

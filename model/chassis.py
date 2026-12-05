@@ -1,0 +1,191 @@
+"""Chassis design-space generator (Plan 2.2) and its decode evaluation (EXP02).
+
+A design is: memory type, memory units per chip (x16 LPDDR5X channels, x32 GDDR7 devices, RDIMM channels or
+SOCAMM2 modules), capacity per unit, compute per chip (as FP8 FLOP per byte of the chip's memory bandwidth),
+scale-up SerDes lanes per chip, and the number of chips in the box. `build()` sizes the die, prices the box bottom-up
+and checks the envelope (rack units via board area, power). `evaluate()` times it with the same step model as the
+GPU (model/gpu_step.py, EXP01 efficiencies and overheads) and finds the best parallel layout at a per-user speed.
+
+Numbers come from data/chassis_inputs.yaml; `scen` picks the low / mid / high value of every input at once, where
+"low" means cheap and favourable to the chassis and "high" means expensive (see `_pick`).
+"""
+from __future__ import annotations
+
+import itertools
+import math
+import pathlib
+from dataclasses import dataclass, asdict, replace
+
+import yaml
+
+from model.gpu_baseline import fitted_params
+from model.gpu_step import Params, max_batch, step_time
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+INPUTS = yaml.safe_load((ROOT / "data" / "chassis_inputs.yaml").read_text())
+
+
+def _pick(x, scen: str):
+    """Value of an input under a scenario. Scalars pass through."""
+    if isinstance(x, dict) and "mid" in x:
+        return x[scen]
+    return x
+
+
+@dataclass(frozen=True)
+class Design:
+    mem: str
+    units: int
+    cap_gb: float
+    flop_per_byte: float
+    lanes: int
+    chips: int
+
+    def label(self) -> str:
+        return (f"{self.chips} chips x {self.units} {self.mem} units of {self.cap_gb:g} GB, "
+                f"{self.flop_per_byte:g} FLOP/B, {self.lanes} lanes")
+
+
+def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
+    """Size, price and power one design. Returns None if it violates a hard limit."""
+    M = I["memory"][d.mem]
+    S, F, Y, E = I["silicon"], I["fabric"], I["system"], I["envelope"]
+    g = lambda x: _pick(x, scen)
+    if d.units > M["max_units_per_chip"]:
+        return None
+    bw = d.units * M["unit_gbs"] * 1e9                       # B/s per chip
+    fp8 = d.flop_per_byte * bw                                # FLOP/s per chip
+    lanes = d.lanes if d.chips > 1 else 0
+    area = (g(S["base_mm2"]) + d.units * g(M["phy_mm2"]) + lanes * g(F["serdes_mm2_per_lane"])
+            + fp8 / 1e12 / g(S["fp8_tflops_per_mm2"]))
+    if area > S["max_die_mm2"]:
+        return None
+    # Die cost: gross dies per 300 mm wafer, Poisson yield.
+    r = 150.0
+    dpw = math.pi * r * r / area - math.pi * 2 * r / math.sqrt(2 * area)
+    yld = math.exp(-area / 100 * g(S["defect_per_cm2"]))
+    die_usd = g(S["wafer_usd"]) / (dpw * yld)
+    chip_usd = (die_usd + g(S["package_usd"])) / (1 - g(S["silicon_margin"]))
+    mem_gb = d.units * d.cap_gb
+    mem_usd = mem_gb * g(M["usd_per_gb"])
+    # Power at full load: compute, memory traffic at peak, SerDes both directions, 20 W misc per chip.
+    p_compute = fp8 / 1e12 * g(S["fp8_w_per_tflops"])
+    p_mem = bw * 8 * g(M["io_pj_per_bit"]) * 1e-12
+    p_link = lanes * 2 * F["lane_gbs"] * 1e9 * 8 * g(F["serdes_pj_per_bit"]) * 1e-12
+    chip_w = p_compute + p_mem + p_link + 20
+    # Board area: package (die + 25 mm margin each side) plus memory footprint.
+    pkg_mm2 = (math.sqrt(area) + 50) ** 2
+    board_mm2 = pkg_mm2 + d.units * g(M["board_mm2_per_unit"])
+    n = d.chips
+    switch_lanes = n * lanes
+    power = n * chip_w + switch_lanes * g(F["switch_w_per_lane"]) + g(Y["host_w"])
+    board_m2 = n * board_mm2 / 1e6
+    if power > E["power_w"] or board_m2 > E["rack_units"] * g(E["board_m2_per_u"]):
+        return None
+    parts = dict(
+        chips=n * chip_usd,
+        memory=n * mem_usd,
+        boards=board_m2 * g(Y["board_usd_per_m2"]) + n * chip_w * g(Y["vrm_usd_per_w"]),
+        fabric=switch_lanes * g(F["switch_usd_per_lane"]),
+        host=g(Y["host_usd"]),
+        power_cooling=power * g(Y["psu_cooling_usd_per_w"]),
+        mechanical=g(Y["mechanical_usd"]),
+    )
+    bom = sum(parts.values())
+    price = bom * (1 + g(Y["oem_margin"]))
+    dev = dict(bw=bw, cap=mem_gb * 1e9, fp4=2 * fp8, fp8=fp8, bf16=fp8 / 2,
+               link=max(lanes, 1) * F["lane_gbs"] * 1e9, scaleout=max(lanes, 1) * F["lane_gbs"] * 1e9,
+               nvl_domain=n, hopper=False)
+    return dict(design=d, scen=scen, die_mm2=area, die_usd=die_usd, chip_usd=chip_usd, chip_w=chip_w,
+                mem_gb_total=n * mem_gb, bw_total_tbs=n * bw / 1e12, fp8_total_pf=n * fp8 / 1e15,
+                power_w=power, board_m2=board_m2, parts=parts, bom_usd=bom, price_usd=price, device=dev)
+
+
+def chassis_params(scen: str = "mid", tau_layer_us: float | None = None, coll_factor: float | None = None,
+                   I: dict = INPUTS) -> Params:
+    """EXP01 efficiencies, with the chassis's per-layer overhead and fabric latency factor."""
+    P = fitted_params()
+    tl = _pick(I["system"]["tau_layer_us"], scen) if tau_layer_us is None else tau_layer_us
+    cf = _pick(I["fabric"]["coll_latency_factor"], scen) if coll_factor is None else coll_factor
+    return replace(P, tau_layer=tl * 1e-6, tau_coll=P.tau_coll * cf, tau_a2a=P.tau_a2a * cf)
+
+
+def _widths(n: int):
+    w, out = 1, []
+    while w <= n:
+        out.append(w)
+        w *= 2
+    if n not in out:
+        out.append(n)
+    return out
+
+
+def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target: float, P: Params,
+             moe: bool | None = None) -> dict | None:
+    """Best layout of one built design at a per-user speed. Returns tokens/s for the whole chassis."""
+    dev, n = b["device"], b["design"].chips
+    ctx, ctx_max = isl + osl / 2, isl + osl
+    if moe is None:
+        moe = model_key not in ("llama31_70b", "llama31_405b")
+    best = None
+    for gw in _widths(n):
+        groups = n // gw
+        opts = [(1, False, None)]
+        if moe and gw > 1:
+            opts += [(gw, False, None)] + [(gw, True, a) for a in _widths(gw) if a < gw]
+        for ep, dp, a in opts:
+            # Replicas of width gw if the model fits in gw chips; otherwise pipeline the layers over all groups.
+            for pp in sorted({1, groups}):
+                bmax = max_batch(dev, model_key, prec, gw, dp, ctx_max, pp=pp, attn_tp=a)
+                if bmax < 1:
+                    continue
+                hop = (pp - 1) * P.tau_coll if pp > 1 else 0.0
+                t = lambda B: step_time(dev, model_key, prec, gw, ep, dp, B, ctx, P, attn_tp=a).tpot + hop
+                if t(1) > tpot_target:
+                    continue
+                lo, hi = 1.0, float(bmax)
+                if t(hi) <= tpot_target:
+                    lo = hi
+                else:
+                    for _ in range(30):
+                        mid = (lo + hi) / 2
+                        lo, hi = (mid, hi) if t(mid) <= tpot_target else (lo, mid)
+                tp = t(lo)
+                # pp stages each hold one microbatch of lo sequences; replicas each run lo sequences.
+                tok_s = groups * lo / tp
+                if best is None or tok_s > best["tok_s"]:
+                    s = step_time(dev, model_key, prec, gw, ep, dp, lo, ctx, P, attn_tp=a)
+                    best = dict(tok_s=tok_s, width=gw, ep=ep, dpattn=dp, attn_tp=a or (1 if dp else gw), pp=pp, groups=groups, batch=lo,
+                                tpot_ms=tp * 1e3, kv_limited=lo >= bmax - 1e-6,
+                                ms=dict(nonexpert=s.t_nonexpert * 1e3, expert=s.t_expert * 1e3,
+                                        attn=s.t_attn * 1e3, comm=s.t_comm * 1e3, fixed=s.t_fixed * 1e3,
+                                        pp_hops=hop * 1e3))
+    return best
+
+
+def design_space(I: dict = INPUTS):
+    """Coarse grid of designs; chips counts up to the envelope are filtered by build()."""
+    units = {"lpddr5x": [16, 32, 48, 64], "gddr7": [4, 8, 12, 16], "ddr5_rdimm": [4, 8, 12], "socamm2": [2, 4, 6, 8]}
+    fpb = [60, 120, 250, 500]
+    chips = [1, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128]
+    for mem, us in units.items():
+        for u, cap, r, lanes, n in itertools.product(us, I["memory"][mem]["cap_gb_options"], fpb,
+                                                     I["fabric"]["lane_options"], chips):
+            if n == 1 and lanes != I["fabric"]["lane_options"][0]:
+                continue
+            yield Design(mem, u, cap, r, lanes, n)
+
+
+def as_row(b: dict, ev: dict | None) -> dict:
+    d = asdict(b["design"])
+    row = dict(**d, scen=b["scen"], die_mm2=round(b["die_mm2"], 1), chip_usd=round(b["chip_usd"]),
+               chip_w=round(b["chip_w"]), mem_tb=round(b["mem_gb_total"] / 1e3, 3),
+               bw_tbs=round(b["bw_total_tbs"], 2), fp8_pf=round(b["fp8_total_pf"], 2), power_kw=round(b["power_w"] / 1e3, 2),
+               board_m2=round(b["board_m2"], 2), price_usd=round(b["price_usd"]),
+               **{f"usd_{k}": round(v) for k, v in b["parts"].items()})
+    if ev:
+        row.update(tok_s=round(ev["tok_s"], 1), tok_s_per_kusd=round(ev["tok_s"] / b["price_usd"] * 1e3, 3),
+                   width=ev["width"], ep=ev["ep"], dpattn=ev["dpattn"], attn_tp=ev["attn_tp"], pp=ev["pp"], batch=round(ev["batch"], 1),
+                   tpot_ms=round(ev["tpot_ms"], 2), kv_limited=ev["kv_limited"],
+                   **{f"ms_{k}": round(v, 2) for k, v in ev["ms"].items()})
+    return row

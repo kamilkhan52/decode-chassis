@@ -25,40 +25,43 @@ def layouts(hw_key: str, model_key: str):
     for tp in (1, 2, 4, 8, 16, 32, 64, 72):
         if tp > dom:
             break
-        yield tp, 1, False
+        yield tp, 1, False, None
         if moe and tp > 1:
-            yield tp, tp, False
-            yield tp, tp, True
+            yield tp, tp, False, None
+            a = 1
+            while a < tp:                       # data-parallel attention, optionally tensor-parallel in groups of a
+                yield tp, tp, True, a
+                a *= 2
 
 
-def tpot_at(hw_key, model_key, prec, tp, ep, dp, batch, ctx, P):
-    return step_time(hw_key, model_key, prec, tp, ep, dp, batch, ctx, P)
+def tpot_at(hw_key, model_key, prec, tp, ep, dp, batch, ctx, P, a=None):
+    return step_time(hw_key, model_key, prec, tp, ep, dp, batch, ctx, P, attn_tp=a)
 
 
 def best_at_target(hw_key: str, model_key: str, prec: str, ctx: float, ctx_max: int, tpot_target: float,
                    P: Params | None = None) -> dict | None:
     P = P or fitted_params()
     best = None
-    for tp, ep, dp in layouts(hw_key, model_key):
-        bmax = max_batch(hw_key, model_key, prec, tp, dp, ctx_max)
+    for tp, ep, dp, a in layouts(hw_key, model_key):
+        bmax = max_batch(hw_key, model_key, prec, tp, dp, ctx_max, attn_tp=a)
         if bmax < 1:
             continue
-        if tpot_at(hw_key, model_key, prec, tp, ep, dp, 1, ctx, P).tpot > tpot_target:
+        if tpot_at(hw_key, model_key, prec, tp, ep, dp, 1, ctx, P, a).tpot > tpot_target:
             continue
         lo, hi = 1.0, float(bmax)        # TPOT rises with batch: bisect for the largest feasible batch
-        if tpot_at(hw_key, model_key, prec, tp, ep, dp, hi, ctx, P).tpot <= tpot_target:
+        if tpot_at(hw_key, model_key, prec, tp, ep, dp, hi, ctx, P, a).tpot <= tpot_target:
             lo = hi
         else:
             for _ in range(40):
                 mid = (lo + hi) / 2
-                if tpot_at(hw_key, model_key, prec, tp, ep, dp, mid, ctx, P).tpot <= tpot_target:
+                if tpot_at(hw_key, model_key, prec, tp, ep, dp, mid, ctx, P, a).tpot <= tpot_target:
                     lo = mid
                 else:
                     hi = mid
-        s = tpot_at(hw_key, model_key, prec, tp, ep, dp, lo, ctx, P)
+        s = tpot_at(hw_key, model_key, prec, tp, ep, dp, lo, ctx, P, a)
         tok_gpu = lo / s.tpot / tp
         if best is None or tok_gpu > best["tok_s_gpu"]:
-            best = dict(hw=hw_key, model=model_key, prec=prec, tp=tp, ep=ep, dpattn=dp, batch=lo,
+            best = dict(hw=hw_key, model=model_key, prec=prec, tp=tp, ep=ep, dpattn=dp, attn_tp=a or (1 if dp else tp), batch=lo,
                         tpot_ms=s.tpot * 1e3, tok_s_user=1 / s.tpot, tok_s_gpu=tok_gpu,
                         kv_limited=lo >= bmax - 1e-6,
                         ms=dict(nonexpert=s.t_nonexpert * 1e3, expert=s.t_expert * 1e3, attn=s.t_attn * 1e3,

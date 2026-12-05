@@ -86,6 +86,8 @@ def precision_plan(model: str, prec: str, hw: dict) -> Precision:
     kv_b = 2.0 if (hw["hopper"] and model == "deepseek_v3") else 1.0
     if model == "gpt_oss_120b":
         return Precision(0.53125, fp4_rate if not hw["hopper"] else "bf16", 2.0, "bf16", kv_b)
+    if prec == "int4":   # Kimi K2 Thinking ships INT4 (W4A16/W4A8) experts; the rest FP8
+        return Precision(0.5625, "fp8", 1.0, "fp8", kv_b)
     if prec == "fp4":
         if model == "deepseek_v3":
             return Precision(0.5625, fp4_rate, 1.0, "fp8", kv_b)
@@ -146,30 +148,49 @@ class StepBreakdown:
                 + self.t_prefill_share)
 
 
-def max_batch(hw_key: str, model_key: str, prec: str, tp: int, dpattn: bool, ctx_max: int,
-              mem_fraction: float = 0.9) -> float:
-    """Largest running batch per worker that fits weights plus KV in HBM."""
-    hw, m = HW[hw_key], W["models"][model_key]
+def device(hw_key) -> dict:
+    """A device is a key into HW or a dict with the same fields (used for chassis chips)."""
+    return HW[hw_key] if isinstance(hw_key, str) else hw_key
+
+
+def max_batch(hw_key, model_key: str, prec: str, tp: int, dpattn: bool, ctx_max: int,
+              mem_fraction: float = 0.9, pp: int = 1, attn_tp: int | None = None) -> float:
+    """Largest running batch per worker (per pipeline microbatch if pp > 1) that fits weights plus KV in memory.
+
+    pp > 1: the model's layers are split over pp groups of tp devices each, so each device holds 1/pp of the
+    per-group weights, and pp microbatches of this size are in flight (one per stage)."""
+    hw, m = device(hw_key), W["models"][model_key]
     p, pr = params(m), precision_plan(model_key, prec, hw)
     other = p.total - p.experts_routed
-    w_per_gpu = p.experts_routed * pr.expert_b / tp + (other * pr.other_b if dpattn else other * pr.other_b / tp)
+    a = _attn_width(tp, dpattn, attn_tp)
+    w_per_gpu = (p.experts_routed * pr.expert_b / tp + other * pr.other_b / a) / pp
     free = hw["cap"] * mem_fraction - w_per_gpu
     if free <= 0:
         return 0.0
-    kv_seq = kv_bytes_per_token(m, pr.kv_b, ctx_max) * ctx_max
-    if dpattn:
-        return tp * free / kv_seq
+    kv_seq = kv_bytes_per_token(m, pr.kv_b, ctx_max) * ctx_max / pp   # each device keeps its stage's layers
+    groups = tp // a
     if m["attention"] == "mla":
-        return free / kv_seq                          # latent KV is replicated on every TP rank
-    return min(tp, m["kv_heads"]) * free / kv_seq
+        return groups * free / kv_seq                 # latent KV is replicated on every rank of an attention group
+    return groups * min(a, m["kv_heads"]) * free / kv_seq
 
 
-def step_time(hw_key: str, model_key: str, prec: str, tp: int, ep: int, dpattn: bool, batch: float,
-              ctx: float, P: Params, agg: bool = False, isl: int = 0, osl: int = 1) -> StepBreakdown:
-    hw, m = HW[hw_key], W["models"][model_key]
+def _attn_width(tp: int, dpattn: bool, attn_tp: int | None) -> int:
+    """Devices that share one attention instance: tp without data-parallel attention; 1 (or attn_tp) with it."""
+    if not dpattn:
+        return tp
+    return attn_tp or 1
+
+
+def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool, batch: float,
+              ctx: float, P: Params, agg: bool = False, isl: int = 0, osl: int = 1,
+              attn_tp: int | None = None) -> StepBreakdown:
+    """attn_tp: with dpattn, the attention can still be tensor-parallel over groups of attn_tp devices
+    (SGLang's dp-size < tp-size); those groups then run data-parallel and the MoE is expert-parallel over all."""
+    hw, m = device(hw_key), W["models"][model_key]
     p = params(m)
     pr = precision_plan(model_key, prec, hw)
     n = tp
+    a = _attn_width(tp, dpattn, attn_tp)
     B = max(batch, 1.0)
     bw = hw["bw"] * P.eta_mem
     rate = {k: hw[k] for k in ("fp8", "bf16")}
@@ -179,8 +200,7 @@ def step_time(hw_key: str, model_key: str, prec: str, tp: int, ep: int, dpattn: 
     # Non-expert weights. LM head kept in BF16. With dpattn every GPU holds them all; otherwise split by tp.
     ne = p.non_expert - p.lm_head
     ne_bytes = ne * pr.other_b + p.lm_head * 2.0
-    if not dpattn:
-        ne_bytes /= tp
+    ne_bytes /= a
     ne_flops = 2 * B * (ne + p.lm_head) / n
     tm, tc = ne_bytes / bw, ne_flops / (rate[pr.other_rate] * P.eta_gemm)
     t_ne = max(tm, tc)
@@ -203,12 +223,11 @@ def step_time(hw_key: str, model_key: str, prec: str, tp: int, ep: int, dpattn: 
 
     # Attention over the KV cache.
     kv_tok = kv_bytes_per_token(m, pr.kv_b, int(ctx))
-    if dpattn:
-        kv_bytes = B / n * ctx * kv_tok
-    elif m["attention"] == "mla":
-        kv_bytes = B * ctx * kv_tok
+    seqs_per_group = B * a / n
+    if m["attention"] == "mla":
+        kv_bytes = seqs_per_group * ctx * kv_tok                  # latent KV replicated within the group
     else:
-        kv_bytes = B * ctx * kv_tok / min(tp, m["kv_heads"])
+        kv_bytes = seqs_per_group * ctx * kv_tok / min(a, m["kv_heads"])
     a_flops = B * attn_decode_flops(m, ctx) / n
     # FP8 KV on Blackwell runs FP8 attention math (TRT-LLM / FlashInfer MLA generation kernels); else BF16.
     a_rate = hw["fp8"] if (pr.kv_b == 1.0 and not hw["hopper"]) else hw["bf16"]
@@ -223,17 +242,17 @@ def step_time(hw_key: str, model_key: str, prec: str, tp: int, ep: int, dpattn: 
     link = link_peak * P.eta_link
     h = m["hidden"]
     t_comm, n_coll, n_a2a = 0.0, 0, 0
-    if tp > 1 and not dpattn:
+    if a > 1:                                                     # all-reduces inside each attention group
         n_coll = 2 * m["layers"]
-        msg = B * h * 2.0
-        t_comm = n_coll * (2 * (tp - 1) / tp * msg / link)
-    elif dpattn and tp > 1 and m["type"] == "moe":
+        msg = B * a / n * h * 2.0
+        t_comm = n_coll * (2 * (a - 1) / a * msg / link)
+    if dpattn and tp > 1 and m["type"] == "moe":
         n_a2a = 2 * p.n_moe_layers
         k = m["active_experts"]
         ranks = n * (1 - (1 - 1 / n) ** k) * (n - 1) / n    # distinct remote GPUs per token (dispatch is deduplicated)
         disp_b = 0.5625 if pr.expert_rate == "fp4" else 1.0  # activations sent in the expert GEMM precision
         per_layer = B / n * ranks * h * (disp_b + 2.0)       # dispatch + BF16 combine
-        t_comm = p.n_moe_layers * per_layer / link
+        t_comm += p.n_moe_layers * per_layer / link
     t_fixed = m["layers"] * P.tau_layer + n_coll * P.tau_coll + n_a2a * P.tau_a2a
 
     # Prefill interference in aggregated serving.

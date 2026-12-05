@@ -16,13 +16,18 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 AISIM = ROOT / "ext" / "aisim-chassis" / "python" / "aisim" / ".venv" / "bin" / "aisim"
-RUNS = ROOT / "results" / "EXP13" / "runs"
 MODEL = "nvidia/DeepSeek-R1-NVFP4"
 GPU_BACKEND = dict(backend="trtllm", backend_version="1.4.0rc2")
 KV_BYTES = 35136
 KV_GBS = 400
 TRACES = {"conv": pathlib.Path.home() / "vidur-rl-aisim/data/Conv_0_2000_s4.8.jsonl",
-          "tool": pathlib.Path.home() / "vidur-rl-aisim/data/Tool_4000_2000_s4.0.jsonl"}
+          "tool": pathlib.Path.home() / "vidur-rl-aisim/data/Tool_4000_2000_s4.0.jsonl",
+          # EXP15 (session 10): Alibaba Bailian windows, first 2,000 requests, converted with Vidur-RL's window_to_mooncake.py
+          "bltraceA": ROOT / "results/EXP15/traces/bl_traceA_0_2000.jsonl",
+          "blcoder": ROOT / "results/EXP15/traces/bl_coder_0_2000.jsonl"}
+# EXP15 reuses this tool; EXP_DIR moves its runs and summaries (default EXP13).
+EXP_DIR = ROOT / "results" / os.environ.get("EXP_DIR", "EXP13")
+RUNS = EXP_DIR / "runs"
 # 32 B300 prefill servers: with 8, the GPU decode side was prefill-bound on the Conv lengths (TPOT flat at 23.8 ms).
 PREFILL = dict(parallelism=dict(tensor=8, moe_expert=8, replicas=32))
 
@@ -197,10 +202,10 @@ def main():
     if a.part == "goodput":
         r = goodput(a.target, a.trace, a.mean, a.c0)
         print(json.dumps(r))
-        with (ROOT / "results" / "EXP13" / "goodput.jsonl").open("a") as f:
+        with (EXP_DIR / "goodput.jsonl").open("a") as f:
             f.write(json.dumps(r) + "\n")
         return
-    out = ROOT / "results" / "EXP13" / "summary.jsonl"
+    out = EXP_DIR / "summary.jsonl"
     rows = (part_a(pathlib.Path(a.target), [float(x) for x in a.mult.split(",")]) if a.part == "partA"
             else part_b(a.target, a.trace, [int(x) for x in a.conc.split(",")], a.mean))
     with out.open("a") as f:

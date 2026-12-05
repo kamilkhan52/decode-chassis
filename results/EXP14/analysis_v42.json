@@ -52,7 +52,7 @@
  "rows": [
   {
    "kind": "seed",
-   "name": "custom_dram_d2d",
+   "name": "custom_dram_v41",
    "family": "custom_dram:standard",
    "design": {
     "memory": "custom_dram",

@@ -22,7 +22,21 @@ from model.gpu_baseline import fitted_params
 from model.gpu_step import Params, max_batch, step_time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-INPUTS = yaml.safe_load((ROOT / "data" / "chassis_inputs.yaml").read_text())
+INPUTS = yaml.safe_load((ROOT / "data" / "chassis_inputs.yaml").read_text())   # v2: EXP02 and EXP03 used this
+
+
+def load_inputs(version: int = 2) -> dict:
+    """Chassis inputs by version: 2 = data/chassis_inputs.yaml (EXP02, EXP03), 3 = data/chassis_inputs_v3.yaml
+    (checked against the sourced technology envelope, Plan 3.5, EXP04 onward)."""
+    name = "chassis_inputs.yaml" if version == 2 else f"chassis_inputs_v{version}.yaml"
+    return yaml.safe_load((ROOT / "data" / name).read_text())
+
+
+def use_inputs(version: int) -> None:
+    """Switch this process's default inputs in place (build/evaluate/design_space default to INPUTS)."""
+    new = load_inputs(version)
+    INPUTS.clear()
+    INPUTS.update(new)
 
 
 def _pick(x, scen: str):
@@ -177,7 +191,7 @@ def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target
 def design_space(I: dict = INPUTS):
     """Coarse grid of designs; chips counts up to the envelope are filtered by build()."""
     units = {"lpddr5x": [16, 32, 48, 64], "gddr7": [4, 8, 12, 16], "ddr5_rdimm": [4, 8, 12], "socamm2": [2, 4, 6, 8]}
-    fpb = [60, 120, 250, 500]
+    fpb = I.get("grid", {}).get("flop_per_byte", [60, 120, 250, 500])   # v3 inputs extend this to 1,000
     chips = [1, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128]
     for mem, us in units.items():
         for u, cap, r, lanes, n in itertools.product(us, I["memory"][mem]["cap_gb_options"], fpb,

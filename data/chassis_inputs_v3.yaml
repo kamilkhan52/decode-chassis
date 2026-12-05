@@ -1,0 +1,100 @@
+# Inputs for model/chassis.py (Plan 2.2). Every number has low / mid / high and a provenance tag.
+# v3 (2026-12-04 session 5, Plan 3.5): every value checked against data/tech_envelope.yaml (sourced bounds). Changes from v2
+# are marked "v3:". KEY CONVENTION: the keys low / mid / high are SCENARIOS, picked all at once by model/chassis.py `_pick`:
+# "low" = cheap and favourable to the chassis, "high" = expensive and unfavourable. For a quantity where more is better
+# (compute density, board area) the "low" key therefore holds the LARGER number. v2 had two of these inverted
+# (fp8_tflops_per_mm2, board_m2_per_u); v3 fixes them. Only the cheap_parts / dear_parts settings were affected.
+meta: {created: 2026-12-04, version: 3, note: "v3 (session 5): envelope-consistent compute energy, GDDR7 at 30 Gb/s (fastest shipping), SerDes energy and shoreline, LPDDR5X shoreline, per-layer overhead 8/20/50 us, scenario-key order fixed, FLOP-per-byte grid extended to 1,000", supersedes: "data/chassis_inputs.yaml (v2; kept unchanged so EXP02/EXP03 reproduce)"}
+
+# Design grid used by model/chassis.py design_space (v3: FLOP per byte extended above 500, because EXP03's winners sat at 500).
+grid:
+  flop_per_byte: [60, 120, 250, 500, 750, 1000]
+
+# Space and power envelope of the GPU server we compare against (data/specs.yaml: DGX B300 10U, ~14 kW).
+envelope:
+  rack_units: 10
+  power_w: 14000
+  board_m2_per_u: {low: 0.25, mid: 0.20, high: 0.15, tag: estimate,
+                   note: "usable board area per rack unit if the chassis is built as horizontal 1U sleds (~430 x 700 mm, ~65 % usable after power, fans and connectors). Envelope tray_footprint_per_u 0.34-0.395 m2 x ~60 % usable is consistent. v3: keys reordered (low = more area = favourable)"}
+
+# One "channel unit" of each memory type: bandwidth, capacity choices, price, PHY area/power, board footprint.
+memory:
+  lpddr5x:
+    label: LPDDR5X, x16 channel at 9,600 MT/s
+    unit_gbs: 19.2                     # 16 bits x 9600 MT/s / 8 [derived from JEDEC rate]
+    cap_gb_options: [2, 4, 8, 16]      # 1-4 dies of 16-32 Gb per channel [estimate]
+    usd_per_gb: {low: 13, mid: 17, high: 21, tag: analyst_estimate, src: "data/memory_cost_inputs.yaml (BofA/UBS, TrendForce)"}
+    phy_mm2: {low: 1.2, mid: 1.75, high: 2.5, tag: die_shot, note: "controller + PHY per x16; Apple M2 128-bit LPDDR5 interface ~14 mm2 on N5P (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
+    shoreline_mm: {low: 0.8, mid: 1.2, high: 1.8, tag: estimate, note: "die edge per x16. v3: envelope lpddr_phy_shoreline_mm_per_x16 0.8/1.2/1.8 (1.75 mm2 macro at 1-1.5 mm depth; bump-pitch limited); v2 had 0.8/1.0/1.3"}
+    io_pj_per_bit: {low: 3.5, mid: 4.0, high: 5.0, tag: vendor_spec, note: "whole subsystem incl. DRAM; NVIDIA Grace 500 GB/s in ~16 W"}
+    board_mm2_per_unit: {low: 120, mid: 150, high: 200, tag: estimate, note: "x64 package (4 channels) ~12.4 x 15 mm + routing keep-out x2.5"}
+    max_units_per_chip: 64             # 1,024-bit interface; Apple M-series Max/Ultra class shoreline [estimate]
+  gddr7:
+    label: GDDR7 device (x32) at 30 Gb/s
+    unit_gbs: 120                      # v3: 32 bits x 30 Gb/s / 8. 30 Gb/s = fastest shipping (RTX 5080); 28 is mainstream (RTX PRO 6000, RTX 5090); 32 only sampling (envelope gddr7_pin_rate, TrendForce 2026-04-21). v2 used 32.
+    cap_gb_options: [2, 3, 4, 6]       # 16/24 Gb devices; 4 and 6 = clamshell (two devices share the x32 channel)
+    usd_per_gb: {low: 10, mid: 15, high: 23, tag: press_report, src: "assets/prices_additions_2026-12-04b{.csv,_notes.md}: 2 GB part ~$20, 3 GB $60-70 (mid-2026 supply-chain reports); GDDR6 spot $12.56/GB 2026-11-23"}
+    phy_mm2: {low: 4.0, mid: 6.0, high: 9.0, tag: estimate, note: "controller + PHY per x32, by subtraction from the AMD Navi 31 memory die (assets/prices_additions_2026-12-04b{.csv,_notes.md}); +-50 %"}
+    shoreline_mm: {low: 3.5, mid: 4.5, high: 5.5, tag: estimate, note: "die edge per x32 device, from the GB202 layout (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
+    io_pj_per_bit: {low: 5.0, mid: 6.5, high: 9.0, tag: estimate, note: "device + IO 4/5/6.5 (GDDR6 paper values less vendor-claimed gains) plus host PHY 1.0/1.5/2.5 (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
+    board_mm2_per_unit: {low: 400, mid: 500, high: 650, tag: estimate, note: "14 x 12 mm device, close to the package, ~x3 for routing; clamshell uses both board sides"}
+    max_units_per_chip: 16             # 512-bit bus is the largest shipped (GB202 / RTX 5090) [vendor spec]
+  ddr5_rdimm:
+    label: DDR5-6400 RDIMM channel, one DIMM per channel
+    unit_gbs: 51.2
+    cap_gb_options: [16, 32, 64, 128]
+    usd_per_gb: {low: 22, mid: 24, high: 52, tag: contract_and_retail, src: "data/memory_cost_inputs.yaml"}
+    phy_mm2: {low: 6.0, mid: 9.0, high: 12.0, tag: estimate, note: "per 80-bit channel incl. controller; no public mm2 (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
+    shoreline_mm: {low: 4.0, mid: 5.0, high: 6.5, tag: estimate, note: "die edge per channel, ~5x the LPDDR5X x16 figure"}
+    io_pj_per_bit: {low: 15.0, mid: 20.0, high: 25.0, tag: estimate, note: "RDIMM subsystem, from NVIDIA's 'Grace uses 1/5 the power of 12-channel DDR5' (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
+    board_mm2_per_unit: {low: 1100, mid: 1350, high: 1600, tag: estimate, note: "vertical DIMM slot ~133 x 10 mm incl. pitch"}
+    max_units_per_chip: 12             # EPYC 9005 class [vendor spec]
+  socamm2:
+    label: SOCAMM2 module (LPDDR5X, 128-bit, 9,600 MT/s)
+    unit_gbs: 153.6
+    cap_gb_options: [96, 192, 256]
+    usd_per_gb: {low: 13, mid: 17, high: 21, tag: analyst_estimate, src: "as LPDDR5X"}
+    phy_mm2: {low: 9.6, mid: 14.0, high: 20.0, tag: estimate, note: "8 x the LPDDR5X x16 PHY"}
+    shoreline_mm: {low: 6.4, mid: 8.0, high: 10.4, tag: estimate, note: "8 x the LPDDR5X x16 shoreline"}
+    io_pj_per_bit: {low: 4.0, mid: 4.5, high: 5.5, tag: estimate, note: "LPDDR5X subsystem plus connector"}
+    board_mm2_per_unit: {low: 1400, mid: 1700, high: 2000, tag: estimate, note: "module ~14 x 90 mm footprint plus keep-out"}
+    max_units_per_chip: 8
+
+# Custom decode die (our design class, not a product): TSMC N4-class.
+silicon:
+  wafer_usd: {low: 16500, mid: 18500, high: 21000, tag: estimate, note: "TSMC N5/N4 2026: CSET $16,988 (2020), press ~$18k (2025), +3-10 % in 2026 (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
+  defect_per_cm2: {low: 0.07, mid: 0.10, high: 0.15, tag: estimate, note: "mature N5-family D0 (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
+  fp8_tflops_per_mm2: {low: 5.3, mid: 4.0, high: 2.5, tag: estimate,
+                       note: "tensor array incl. local SRAM (base area, PHYs and SerDes are added separately). Envelope fp8_dense_tflops_per_mm2: whole compute die 2.43 (H100) / 2.81 (B300) / 5.39 (MI355X XCDs, N3P). v3: keys reordered (low = denser = favourable) and the favourable end capped at 5.3, below MI355X's N3P figure, since our die is N4-class"}
+  fp8_w_per_tflops: {low: 0.18, mid: 0.23, high: 0.30, tag: estimate, note: "W per TFLOPS = pJ per FLOP, tensor logic + on-die SRAM at peak. v3: envelope fp8_energy_per_flop_compute_only 0.18/0.23/0.30 (B300 1,400 W less HBM stacks, HBM PHY and NVLink SerDes over 4.5 PF dense = 0.23; MI355X ~0.22). v2 had 0.10/0.15/0.22, below anything demonstrated at N4"}
+  base_mm2: {low: 40, mid: 60, high: 90, tag: estimate, note: "control cores, SRAM buffers, PCIe, misc."}
+  max_die_mm2: 800                     # envelope max_die_area 814-858 (reticle); 800 leaves a margin
+  package_usd: {low: 30, mid: 55, high: 95, tag: estimate, note: "organic FCBGA incl. assembly and test; packaged 150 mm2 N4 part $75/110/160 less die $47/55/67 (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
+  usable_perimeter: 0.85   # share of the die edge available for memory and SerDes I/O [estimate]
+  silicon_margin: {low: 0.0, mid: 0.5, high: 0.65, tag: estimate,
+                   note: "gross margin of whoever sells the chip; 0 = built at cost by a hyperscaler; NVIDIA ~0.75"}
+
+# Scale-up fabric between chips (Ethernet-style switches, 112G SerDes).
+fabric:
+  lane_gbs: 12.5                       # 112G PAM4 lane = 100 Gb/s payload per direction [derived]
+  lane_options: [4, 8, 16, 32]
+  serdes_mm2_per_lane: {low: 0.37, mid: 0.46, high: 0.55, tag: paper, note: "112G long-reach, 5 nm silicon tabulated in IEEE 802.3df (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
+  serdes_shoreline_mm: {low: 0.17, mid: 0.33, high: 0.6, tag: paper, note: "v3: envelope serdes_lr_shoreline_per_lane (MediaTek 212.5G lane 330 um wide; double-stacked macro rows ~0.17 mm; Tomahawk 5 ~0.2 mm per lane). v2 had 0.4/0.5/0.6"}
+  serdes_pj_per_bit: {low: 4.5, mid: 5.0, high: 6.5, tag: paper, note: "TX+RX incl. DSP, long reach. v3: envelope serdes_lr_energy 4.5 (Marvell 112G 5 nm) / 5.0 / 6.5 (7 nm); v2 had 4.0/4.6/5.6 and 4.0 is below every measured LR total"}
+  switch_usd_per_lane: {low: 81, mid: 139, high: 344, tag: estimate,
+                        note: "800G switch port $450/850/1,500 (box only; SN5600/Tomahawk 5 retail / 64) plus cable $200/260/1,250 per 800G link, / 8 lanes (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
+  switch_w_per_lane: {low: 1.0, mid: 1.5, high: 2.5, tag: estimate, note: "51.2T switch ~550-800 W / 512 lanes"}
+  # Collective latency relative to the NVLink values fitted in EXP01 (sensitivity, see EXP02).
+  coll_latency_factor: {low: 0.5, mid: 1.0, high: 2.0, tag: estimate}
+
+# Everything else in the box.
+system:
+  host_usd: {low: 12000, mid: 20000, high: 30000, tag: estimate, note: "1-2 CPUs, DRAM, boot SSD, 2-4 x 400G NICs for KV ingest"}
+  host_w: {low: 800, mid: 1200, high: 1500, tag: estimate}
+  board_usd_per_m2: {low: 2000, mid: 4000, high: 7000, tag: estimate, note: "high-layer-count PCB incl. assembly, per m2 of sled"}
+  vrm_usd_per_w: {low: 0.05, mid: 0.08, high: 0.12, tag: estimate}
+  psu_cooling_usd_per_w: {low: 0.30, mid: 0.45, high: 0.70, tag: estimate, note: "PSUs ~$210/kW plus air or direct liquid cooling $100-500/kW (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
+  mechanical_usd: {low: 3000, mid: 5000, high: 8000, tag: estimate, note: "10U enclosure, sleds, cabling"}
+  oem_margin: {low: 0.08, mid: 0.13, high: 0.20, tag: analyst_estimate, note: "Supermicro gross margin 12.7 %; Taiwan ODMs 4.75-8.9 % (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
+  # Same efficiencies as the GPU (EXP01) unless stated; per-layer overhead is a sensitivity in EXP02.
+  tau_layer_us: {low: 8, mid: 20, high: 50, tag: literature, note: "v3: docs/lit/F_chassis_overheads.md: 8 = lowest seen in a system that streams weights from off-chip memory, 20 = mid, 50 = high; 53 = fitted GPU value (EXP01) stays as the GPU-equal setting. v2 had 5/20/53"}

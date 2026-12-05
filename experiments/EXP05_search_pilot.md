@@ -53,3 +53,47 @@ any search result:
   B300's large-batch speed-up is shared, every score scales up by about the same factor. The ranking of chassis
   designs, which is what the pilot tests, should change much less.
 Launched detached in tmux session `exp05` with OE_HOURS=3 and 120 iterations.
+
+## Results (2026-12-05, session 6) `[sim]` OpenEvolve v0.4.1 + search/evaluator.py v1; tools/exp05_analyze.py → results/EXP05/analysis.json
+**What ran.** 120 iterations in 16 minutes (00:54–01:10), far inside the 3 h cap. **Only 81 proposals were real.** At 01:10:01
+the Claude Code CLI updated itself and the `claude` binary was missing for a few seconds; iterations 82–120 each failed
+instantly with "No such file or directory: 'claude'". The proposer now waits and retries up to 10 × 30 s when the binary is
+missing (search/llm_claude.py). The run was not extended: 81 proposals answer the pilot's questions, and the budget was
+"120 iterations", which were spent. 181k output tokens in total, 2.2k per proposal; median call 20 s.
+88 programs in the final database, islands 21/20/23/24.
+
+| Design | Search score | Held-out workloads | Low prices | DRAM price +50 % |
+|---|---|---|---|---|
+| Seed: custom DRAM die on UCIe-S (24 chips, 300 FLOP/B) | 0.866 | 0.827 | 1.383 | 0.786 |
+| Seed: custom die on an interposer | 0.604 | 0.549 | 1.056 | 0.577 |
+| Seed: GDDR7 chassis | 0.530 | 0.492 | 0.821 | 0.508 |
+| Seed: LPDDR5X chassis | 0.108 | 0.135 | 0.157 | 0.087 |
+| **Best (iteration 72): custom die on UCIe-S, 44 chips, 145 FLOP/B** | **1.010** | **0.968** | 1.681 | 0.896 |
+| Iteration 76 / 81 / 78 (48, 45, 46 chips; 120–138 FLOP/B) | 1.001 / 1.001 / 0.990 | 0.953 / 0.956 / 0.944 | ≈1.67 | ≈0.88 |
+
+**Against the criteria: the search adds value.** Best 1.010 ≥ the 0.952 threshold (+16.7 % over the best seed); the
+held-out geometric mean keeps +17.0 %, a retention of 1.02 (≥ 0.9 needed). The best GDDR7 design it found scores 0.629
+(+19 % over its seed).
+
+**What the search actually did.** Every top design is the custom-die seed with two knobs turned: nearly twice the chips (24 →
+44) and half the compute per byte (300 → 145 FLOP/B). That buys bandwidth (98 → 180 TB/s) at a higher price ($128k → $206k)
+and the same power cap. Per model, it trades DeepSeek-R1 (0.78 → 0.69) for the bandwidth-bound models (Qwen3-235B 0.98 →
+1.40, Llama-3.3-70B 0.84 → 1.06; held out: Kimi K2 0.61 → 1.00, Qwen3.5 0.87 → 1.13). This is a real trade-off that the
+geometric mean rewards, not a new kind of design. The prior (tuning the custom-die island to 0.9–1.0) was right.
+
+**Exploit hunt.** No design scores by a modelling gap of the kind feared (all parameters sit inside the envelope, none at an
+envelope bound). Four evaluator problems were found; each must be fixed before S2 proper:
+1. **The "high prices" held-out vector is not a price vector.** `heldout()` runs the whole unfavourable scenario, which
+   also raises energy per bit and per FLOP. Every custom-die and GDDR7 design then exceeds 14 kW and scores 0 (the best design:
+   17.5 kW). Fix: separate a price-only high vector from a technology-unfavourable one.
+2. **The winners sit at the power cap** (13.8 of 14 kW, 98 %). Under unfavourable energy inputs they are infeasible, so the
+   search's gain is partly bought with zero power margin. Fix: score at the mid inputs but require feasibility under the
+   unfavourable energy inputs (or report the power margin as a MAP-Elites feature).
+3. **The proposer prompt says "sober" overheads; the evaluator uses the reference setting** (53 µs per layer, collectives
+   1×, memory efficiency 0.62). Harmless to the scores; the prompt is to be corrected.
+4. **Diversity collapsed onto one family.** The LPDDR5X island was overwritten by migrants; all top five are custom-die
+   variants. The design language (chips, FLOP/B, one die type) is too narrow for a discovery search, as the preregistration
+   anticipated. S2 needs device level v2 (NAND tier with the lifetime rule, gain cells, near-bank compute) and placement.
+
+**Budget for S2.** One proposal plus evaluation takes about 12 s of wall time with 2 evaluation workers, so 1,000 iterations
+is about 3–4 h and about 2.2M output tokens. Nothing from this pilot goes into the deck as a finding.

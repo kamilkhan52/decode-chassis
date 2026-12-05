@@ -1,0 +1,206 @@
+{
+ "best": {
+  "combined_score": 1.01,
+  "ratio_deepseek_v3_35": 0.6923,
+  "ratio_qwen3_235b_35": 1.4044,
+  "ratio_llama31_70b_35": 1.0596,
+  "capacity_tb": 2.112,
+  "bandwidth_tbs": 180.22,
+  "price_usd": 206189,
+  "power_kw": 13.78,
+  "die_mm2": 492.5,
+  "usd_per_gbs": 1.14,
+  "capacity_bin": 0.6623469569308873,
+  "cost_bw_bin": 0.279226593168121
+ },
+ "best_code": "\"\"\"Custom 24 Gb DRAM dies on UCIe-S, 256 GB/s/die, 16/chip. 44 chips at 145 FLOP/byte: continue the 32->40 chip trend\n(more aggregate bandwidth per watt); power est. ~13.8 kW (~1.19 kW fixed + ~0.286 kW/chip at 145).\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 24, \"bit_density_gbit_mm2\": 0.431,\n                       \"bandwidth_per_die_gbs\": 256, \"d2d_tbps_per_mm\": 0.9},\n            \"units_per_chip\": 16, \"flop_per_byte\": 145, \"serdes_lanes\": 8, \"chips\": 44}\n",
+ "islands": [
+  21,
+  20,
+  23,
+  24
+ ],
+ "n_programs": 88,
+ "top": [
+  {
+   "score": 1.01,
+   "metrics": {
+    "combined_score": 1.01,
+    "ratio_deepseek_v3_35": 0.6923,
+    "ratio_qwen3_235b_35": 1.4044,
+    "ratio_llama31_70b_35": 1.0596,
+    "capacity_tb": 2.112,
+    "bandwidth_tbs": 180.22,
+    "price_usd": 206189,
+    "power_kw": 13.78,
+    "die_mm2": 492.5,
+    "usd_per_gbs": 1.14,
+    "capacity_bin": 0.6623469569308873,
+    "cost_bw_bin": 0.279226593168121
+   },
+   "code": "\"\"\"Custom 24 Gb DRAM dies on UCIe-S, 256 GB/s/die, 16/chip. 44 chips at 145 FLOP/byte: continue the 32->40 chip trend\n(more aggregate bandwidth per watt); power est. ~13.8 kW (~1.19 kW fixed + ~0.286 kW/chip at 145).\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 24, \"bit_density_gbit_mm2\": 0.431,\n                       \"bandwidth_per_die_gbs\": 256, \"d2d_tbps_per_mm\": 0.9},\n            \"units_per_chip\": 16, \"flop_per_byte\": 145, \"serdes_lanes\": 8, \"chips\": 44}\n"
+  },
+  {
+   "score": 1.01,
+   "metrics": {
+    "combined_score": 1.01,
+    "ratio_deepseek_v3_35": 0.6923,
+    "ratio_qwen3_235b_35": 1.4044,
+    "ratio_llama31_70b_35": 1.0596,
+    "capacity_tb": 2.112,
+    "bandwidth_tbs": 180.22,
+    "price_usd": 206189,
+    "power_kw": 13.78,
+    "die_mm2": 492.5,
+    "usd_per_gbs": 1.14,
+    "capacity_bin": 0.6623469569308873,
+    "cost_bw_bin": 0.279226593168121
+   },
+   "code": "\"\"\"Custom 24 Gb DRAM dies on UCIe-S, 256 GB/s/die, 16/chip. 44 chips at 145 FLOP/byte: continue the 32->40 chip trend\n(more aggregate bandwidth per watt); power est. ~13.8 kW (~1.19 kW fixed + ~0.286 kW/chip at 145).\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 24, \"bit_density_gbit_mm2\": 0.431,\n                       \"bandwidth_per_die_gbs\": 256, \"d2d_tbps_per_mm\": 0.9},\n            \"units_per_chip\": 16, \"flop_per_byte\": 145, \"serdes_lanes\": 8, \"chips\": 44}\n"
+  },
+  {
+   "score": 1.01,
+   "metrics": {
+    "combined_score": 1.01,
+    "ratio_deepseek_v3_35": 0.6923,
+    "ratio_qwen3_235b_35": 1.4044,
+    "ratio_llama31_70b_35": 1.0596,
+    "capacity_tb": 2.112,
+    "bandwidth_tbs": 180.22,
+    "price_usd": 206189,
+    "power_kw": 13.78,
+    "die_mm2": 492.5,
+    "usd_per_gbs": 1.14,
+    "capacity_bin": 0.6623469569308873,
+    "cost_bw_bin": 0.279226593168121
+   },
+   "code": "\"\"\"Custom 24 Gb DRAM dies on UCIe-S, 256 GB/s/die, 16/chip. 44 chips at 145 FLOP/byte: continue the 32->40 chip trend\n(more aggregate bandwidth per watt); power est. ~13.8 kW (~1.19 kW fixed + ~0.286 kW/chip at 145).\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 24, \"bit_density_gbit_mm2\": 0.431,\n                       \"bandwidth_per_die_gbs\": 256, \"d2d_tbps_per_mm\": 0.9},\n            \"units_per_chip\": 16, \"flop_per_byte\": 145, \"serdes_lanes\": 8, \"chips\": 44}\n"
+  },
+  {
+   "score": 1.0009,
+   "metrics": {
+    "combined_score": 1.0009,
+    "ratio_deepseek_v3_35": 0.631,
+    "ratio_qwen3_235b_35": 1.4477,
+    "ratio_llama31_70b_35": 1.0978,
+    "capacity_tb": 2.304,
+    "bandwidth_tbs": 196.61,
+    "price_usd": 221633,
+    "power_kw": 13.8,
+    "die_mm2": 492.5,
+    "usd_per_gbs": 1.13,
+    "capacity_bin": 0.6812412373755872,
+    "cost_bw_bin": 0.2760165325410899
+   },
+   "code": "\"\"\"Custom 24 Gb DRAM dies on UCIe-S, 256 GB/s/die, 16/chip. 48 chips at 120 FLOP/byte continues the 32->40->44 chip\ntrend (score 0.96->0.99->1.01); power est. ~13.8 kW (1.19 kW fixed + ~0.148 kW/chip + ~0.00095 kW/chip per FLOP/B).\nAdvanced interposer packaging scored far lower (~0.7).\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 24, \"bit_density_gbit_mm2\": 0.431,\n                       \"bandwidth_per_die_gbs\": 256, \"d2d_tbps_per_mm\": 0.9},\n            \"units_per_chip\": 16, \"flop_per_byte\": 120, \"serdes_lanes\": 8, \"chips\": 48}\n"
+  },
+  {
+   "score": 1.0007,
+   "metrics": {
+    "combined_score": 1.0007,
+    "ratio_deepseek_v3_35": 0.6765,
+    "ratio_qwen3_235b_35": 1.4161,
+    "ratio_llama31_70b_35": 1.0461,
+    "capacity_tb": 2.16,
+    "bandwidth_tbs": 184.32,
+    "price_usd": 210042,
+    "power_kw": 13.77,
+    "die_mm2": 492.5,
+    "usd_per_gbs": 1.14,
+    "capacity_bin": 0.6672268755754655,
+    "cost_bw_bin": 0.2783664569512901
+   },
+   "code": "\"\"\"Custom 24 Gb DRAM dies on UCIe-S, 256 GB/s/die, 16/chip. 45 chips at 138 FLOP/byte: between the measured best\n44@145 (1.01) and 46@130 (0.99); power est. ~13.75 kW (~1.19 kW fixed + ~0.279 kW/chip at 138).\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 24, \"bit_density_gbit_mm2\": 0.431,\n                       \"bandwidth_per_die_gbs\": 256, \"d2d_tbps_per_mm\": 0.9},\n            \"units_per_chip\": 16, \"flop_per_byte\": 138, \"serdes_lanes\": 8, \"chips\": 45}\n"
+  },
+  {
+   "score": 0.9903,
+   "metrics": {
+    "combined_score": 0.9903,
+    "ratio_deepseek_v3_35": 0.6568,
+    "ratio_qwen3_235b_35": 1.4294,
+    "ratio_llama31_70b_35": 1.0343,
+    "capacity_tb": 2.208,
+    "bandwidth_tbs": 188.42,
+    "price_usd": 213860,
+    "power_kw": 13.7,
+    "die_mm2": 492.5,
+    "usd_per_gbs": 1.14,
+    "capacity_bin": 0.6719995345285806,
+    "cost_bw_bin": 0.2775061472727221
+   },
+   "code": "\"\"\"Custom 24 Gb DRAM dies on UCIe-S, 256 GB/s/die, 16/chip. 46 chips at 130 FLOP/byte: extends the trend\n24@250 -> 32@240 -> 42@160 -> 44@145 (0.87 -> 0.96 -> 0.97 -> 1.01). Power est. ~13.7 kW\n(~1.19 kW fixed + ~0.271 kW/chip at 130).\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 24, \"bit_density_gbit_mm2\": 0.431,\n                       \"bandwidth_per_die_gbs\": 256, \"d2d_tbps_per_mm\": 0.9},\n            \"units_per_chip\": 16, \"flop_per_byte\": 130, \"serdes_lanes\": 8, \"chips\": 46}\n"
+  },
+  {
+   "score": 0.9859,
+   "metrics": {
+    "combined_score": 0.9859,
+    "ratio_deepseek_v3_35": 0.7347,
+    "ratio_qwen3_235b_35": 1.2824,
+    "ratio_llama31_70b_35": 1.0172,
+    "capacity_tb": 1.92,
+    "bandwidth_tbs": 163.84,
+    "price_usd": 190745,
+    "power_kw": 13.77,
+    "die_mm2": 492.5,
+    "usd_per_gbs": 1.16,
+    "capacity_bin": 0.6416506143517748,
+    "cost_bw_bin": 0.2830170573470798
+   },
+   "code": "\"\"\"Custom 24 Gb DRAM dies on UCIe-S, 256 GB/s/die, 16/chip. 40 chips (2^3*5) for more fixed-cost amortisation; compute\ntrimmed to 175 FLOP/byte so power stays ~13.8 kW (fit: ~1.19 kW fixed + ~0.3475 kW/chip at 210, ~0.94 W per FLOP/byte).\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 24, \"bit_density_gbit_mm2\": 0.431,\n                       \"bandwidth_per_die_gbs\": 256, \"d2d_tbps_per_mm\": 0.9},\n            \"units_per_chip\": 16, \"flop_per_byte\": 175, \"serdes_lanes\": 8, \"chips\": 40}\n"
+  },
+  {
+   "score": 0.9859,
+   "metrics": {
+    "combined_score": 0.9859,
+    "ratio_deepseek_v3_35": 0.7347,
+    "ratio_qwen3_235b_35": 1.2824,
+    "ratio_llama31_70b_35": 1.0172,
+    "capacity_tb": 1.92,
+    "bandwidth_tbs": 163.84,
+    "price_usd": 190745,
+    "power_kw": 13.77,
+    "die_mm2": 492.5,
+    "usd_per_gbs": 1.16,
+    "capacity_bin": 0.6416506143517748,
+    "cost_bw_bin": 0.2830170573470798
+   },
+   "code": "\"\"\"Custom 24 Gb DRAM dies on UCIe-S, 256 GB/s/die, 16/chip. 40 chips (2^3*5) for fixed-cost amortisation; compute at\n175 FLOP/byte keeps power ~13.8 kW. Advanced interposer packaging scored far lower (~0.68-0.71 vs ~0.96-0.99).\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 24, \"bit_density_gbit_mm2\": 0.431,\n                       \"bandwidth_per_die_gbs\": 256, \"d2d_tbps_per_mm\": 0.9},\n            \"units_per_chip\": 16, \"flop_per_byte\": 175, \"serdes_lanes\": 8, \"chips\": 40}\n"
+  },
+  {
+   "score": 0.9859,
+   "metrics": {
+    "combined_score": 0.9859,
+    "ratio_deepseek_v3_35": 0.7347,
+    "ratio_qwen3_235b_35": 1.2824,
+    "ratio_llama31_70b_35": 1.0172,
+    "capacity_tb": 1.92,
+    "bandwidth_tbs": 163.84,
+    "price_usd": 190745,
+    "power_kw": 13.77,
+    "die_mm2": 492.5,
+    "usd_per_gbs": 1.16,
+    "capacity_bin": 0.6416506143517748,
+    "cost_bw_bin": 0.2830170573470798
+   },
+   "code": "\"\"\"Custom 24 Gb DRAM dies on UCIe-S, 256 GB/s/die, 16/chip. 40 chips (2^3*5) for more fixed-cost amortisation; compute\ntrimmed to 175 FLOP/byte so power stays ~13.8 kW (fit: ~1.19 kW fixed + ~0.3475 kW/chip at 210, ~0.94 W per FLOP/byte).\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 24, \"bit_density_gbit_mm2\": 0.431,\n                       \"bandwidth_per_die_gbs\": 256, \"d2d_tbps_per_mm\": 0.9},\n            \"units_per_chip\": 16, \"flop_per_byte\": 175, \"serdes_lanes\": 8, \"chips\": 40}\n"
+  },
+  {
+   "score": 0.9706,
+   "metrics": {
+    "combined_score": 0.9706,
+    "ratio_deepseek_v3_35": 0.7086,
+    "ratio_qwen3_235b_35": 1.3049,
+    "ratio_llama31_70b_35": 0.9889,
+    "capacity_tb": 2.016,
+    "bandwidth_tbs": 172.03,
+    "price_usd": 198484,
+    "power_kw": 13.8,
+    "die_mm2": 492.5,
+    "usd_per_gbs": 1.15,
+    "capacity_bin": 0.6522452638867439,
+    "cost_bw_bin": 0.28105834889406456
+   },
+   "code": "\"\"\"24 Gb custom DRAM dies on UCIe-S, 256 GB/s/die, 16/chip. 42 chips (trend 24->30->40 kept improving via fixed-cost\namortisation); compute trimmed to 160 FLOP/byte so power ~13.8 kW (fit: ~1.19 kW + ~0.3005 kW/chip at 160).\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 24, \"bit_density_gbit_mm2\": 0.431,\n                       \"bandwidth_per_die_gbs\": 256, \"d2d_tbps_per_mm\": 0.9},\n            \"units_per_chip\": 16, \"flop_per_byte\": 160, \"serdes_lanes\": 8, \"chips\": 42}\n"
+  }
+ ]
+}

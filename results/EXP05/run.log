@@ -403,3 +403,196 @@ Iteration 31: only 1 of 3 SEARCH block(s) matched the parent program
 2026-12-05 01:07:30,816 - INFO - New MAP-Elites cell occupied in island 2: {'capacity_bin': 3, 'cost_bw_bin': 2}
 2026-12-05 01:07:30,816 - INFO - Iteration 66: Program 21fe6fef-df5a-4697-a338-2c697473eeac (parent: 91e6cee2-0099-402b-9c3d-f9c5dab8d242) completed in 54.42s
 2026-12-05 01:07:30,816 - INFO - Metrics: combined_score=0.6208, ratio_deepseek_v3_35=0.5034, ratio_qwen3_235b_35=0.7202, ratio_llama31_70b_35=0.6600, capacity_tb=2.3040, bandwidth_tbs=92.1600, price_usd=236098.0000, power_kw=13.7500, die_mm2=516.6000, usd_per_gbs=2.5600, capacity_bin=0.6812, cost_bw_bin=0.4543
+2026-12-05 01:07:36,199 - INFO - Iteration 68: Program 4c3734d7-e698-4608-b0b3-5e8aa6613274 (parent: a7d79271-ec4a-4381-bacd-a391ff271720) completed in 25.51s
+2026-12-05 01:07:36,199 - INFO - Metrics: combined_score=0.5696, ratio_deepseek_v3_35=0.4763, ratio_qwen3_235b_35=0.6011, ratio_llama31_70b_35=0.6454, capacity_tb=1.9200, bandwidth_tbs=76.8000, price_usd=201558.0000, power_kw=11.6600, die_mm2=516.6000, usd_per_gbs=2.6200, capacity_bin=0.6417, cost_bw_bin=0.4595
+2026-12-05 01:07:51,542 - INFO - Iteration 70: Program fcfd9d05-c92e-45ae-9e36-85d5a2fad70b (parent: dc8a0f68-af0a-41c4-97d9-0d022c5fe62e) completed in 15.34s
+2026-12-05 01:07:51,542 - INFO - Metrics: combined_score=0.6278, ratio_deepseek_v3_35=0.5565, ratio_qwen3_235b_35=0.7020, ratio_llama31_70b_35=0.6332, capacity_tb=2.3040, bandwidth_tbs=92.1600, price_usd=204262.0000, power_kw=13.8000, die_mm2=499.1000, usd_per_gbs=2.2200, capacity_bin=0.6812, cost_bw_bin=0.4228
+2026-12-05 01:07:51,542 - INFO - Checkpoint interval reached at iteration 70
+2026-12-05 01:07:51,542 - INFO - Island Status:
+2026-12-05 01:07:51,542 - INFO -  * Island 0: 17 programs, best=0.9859, avg=0.7563, diversity=20.37, gen=16 (best: ba77dd06-b527-4b1e-991c-3cff5db62819)
+2026-12-05 01:07:51,542 - INFO -    Island 1: 18 programs, best=0.9859, avg=0.5897, diversity=38.53, gen=19 (best: 447783e9-2f38-48e8-aac8-079fcc9a1df0)
+2026-12-05 01:07:51,542 - INFO -    Island 2: 20 programs, best=0.9591, avg=0.5883, diversity=19.62, gen=17 (best: ecd22141-b20d-4c72-8723-517ee6d128e0)
+2026-12-05 01:07:51,542 - INFO -    Island 3: 20 programs, best=0.9859, avg=0.7115, diversity=12.87, gen=17 (best: 0f7185cf-7dd8-4663-9299-7752ec0e254b)
+2026-12-05 01:07:51,553 - INFO - Saved database with 75 programs to /Users/kamil/decode-chassis/results/EXP05/openevolve/checkpoints/checkpoint_70
+2026-12-05 01:07:51,553 - INFO - Saved best program at checkpoint 70 with metrics: combined_score=0.9859, ratio_deepseek_v3_35=0.7347, ratio_qwen3_235b_35=1.2824, ratio_llama31_70b_35=1.0172, capacity_tb=1.9200, bandwidth_tbs=163.8400, price_usd=190745.0000, power_kw=13.7700, die_mm2=492.5000, usd_per_gbs=1.1600, capacity_bin=0.6417, cost_bw_bin=0.2830
+2026-12-05 01:07:51,553 - INFO - Saved checkpoint at iteration 70 to /Users/kamil/decode-chassis/results/EXP05/openevolve/checkpoints/checkpoint_70
+2026-12-05 01:08:06,324 - INFO - Iteration 69: Program 5842305a-b2e5-42ca-8e70-96526992654a (parent: 539325d3-9adc-4b12-8d29-a1c777f60e9b) completed in 35.51s
+2026-12-05 01:08:06,324 - INFO - Metrics: combined_score=0.5922, ratio_deepseek_v3_35=0.5429, ratio_qwen3_235b_35=0.6722, ratio_llama31_70b_35=0.5693, capacity_tb=2.3040, bandwidth_tbs=92.1600, price_usd=172132.0000, power_kw=13.2100, die_mm2=481.9000, usd_per_gbs=1.8700, capacity_bin=0.6812, cost_bw_bin=0.3857
+2026-12-05 01:08:15,876 - INFO - Iteration 71: Program 77e676e0-9c66-4a90-bc4d-f35279ca97e1 (parent: 334feefa-6868-4dbd-9d90-557cb1554312) completed in 24.33s
+2026-12-05 01:08:15,876 - INFO - Metrics: combined_score=0.6208, ratio_deepseek_v3_35=0.5034, ratio_qwen3_235b_35=0.7202, ratio_llama31_70b_35=0.6600, capacity_tb=2.3040, bandwidth_tbs=92.1600, price_usd=236098.0000, power_kw=13.7500, die_mm2=516.6000, usd_per_gbs=2.5600, capacity_bin=0.6812, cost_bw_bin=0.4543
+2026-12-05 01:08:28,751 - INFO - Island 3 MAP-Elites cell replaced: {'capacity_bin': 2, 'cost_bw_bin': 1} (fitness: 0.986 -> 1.010)
+2026-12-05 01:08:28,751 - INFO - New best program a0fc5beb-1486-42b0-9e3d-bd6b00fa92c4 replaces ba77dd06-b527-4b1e-991c-3cff5db62819 (combined_score: 0.9859 → 1.0100, +0.0241)
+2026-12-05 01:08:28,751 - INFO - Cleaned up 1 stale island best program references
+2026-12-05 01:08:28,751 - INFO - Iteration 72: Program a0fc5beb-1486-42b0-9e3d-bd6b00fa92c4 (parent: 0f7185cf-7dd8-4663-9299-7752ec0e254b) completed in 22.43s
+2026-12-05 01:08:28,751 - INFO - Metrics: combined_score=1.0100, ratio_deepseek_v3_35=0.6923, ratio_qwen3_235b_35=1.4044, ratio_llama31_70b_35=1.0596, capacity_tb=2.1120, bandwidth_tbs=180.2200, price_usd=206189.0000, power_kw=13.7800, die_mm2=492.5000, usd_per_gbs=1.1400, capacity_bin=0.6623, cost_bw_bin=0.2792
+2026-12-05 01:08:28,751 - INFO - 🌟 New best solution found at iteration 72: a0fc5beb-1486-42b0-9e3d-bd6b00fa92c4
+2026-12-05 01:08:43,679 - INFO - Performing migration at iteration 73
+2026-12-05 01:08:43,679 - INFO - Performing migration between islands
+2026-12-05 01:08:43,679 - INFO - Program 5d10bff8 migrated to island 3
+2026-12-05 01:08:43,679 - INFO - Island 2 MAP-Elites cell replaced: {'capacity_bin': 3, 'cost_bw_bin': 2} (fitness: 0.621 -> 0.628)
+2026-12-05 01:08:43,679 - INFO - Program b06e7bf8 migrated to island 2
+2026-12-05 01:08:43,679 - INFO - Island 0 MAP-Elites cell replaced: {'capacity_bin': 3, 'cost_bw_bin': 2} (fitness: 0.592 -> 0.628)
+2026-12-05 01:08:43,679 - INFO - Program 36fe9697 migrated to island 0
+2026-12-05 01:08:43,679 - INFO - New MAP-Elites cell occupied in island 3: {'capacity_bin': 3, 'cost_bw_bin': 2}
+2026-12-05 01:08:43,679 - INFO - Program 300612e6 migrated to island 3
+2026-12-05 01:08:43,679 - INFO - Program 42db937e migrated to island 1
+2026-12-05 01:08:43,679 - INFO - Island 0 MAP-Elites cell replaced: {'capacity_bin': 2, 'cost_bw_bin': 1} (fitness: 0.986 -> 1.010)
+2026-12-05 01:08:43,679 - INFO - Cleaned up 1 stale island best program references
+2026-12-05 01:08:43,679 - INFO - Program e066b2ca migrated to island 0
+2026-12-05 01:08:43,679 - INFO - Island 2 MAP-Elites cell replaced: {'capacity_bin': 2, 'cost_bw_bin': 1} (fitness: 0.959 -> 1.010)
+2026-12-05 01:08:43,679 - INFO - Cleaned up 1 stale island best program references
+2026-12-05 01:08:43,679 - INFO - Program 69c24775 migrated to island 2
+2026-12-05 01:08:43,679 - INFO - Migration completed at generation 20
+2026-12-05 01:08:43,679 - INFO - Island Status:
+2026-12-05 01:08:43,679 - INFO -  * Island 0: 18 programs, best=1.0100, avg=0.7505, diversity=26.40, gen=17 (best: e066b2ca-8be9-4ca0-9761-c7408acf2a15)
+2026-12-05 01:08:43,679 - INFO -    Island 1: 20 programs, best=0.9859, avg=0.5927, diversity=38.53, gen=20 (best: 447783e9-2f38-48e8-aac8-079fcc9a1df0)
+2026-12-05 01:08:43,679 - INFO -    Island 2: 21 programs, best=1.0100, avg=0.5926, diversity=22.75, gen=18 (best: 69c24775-435a-449e-9135-168f70388f65)
+2026-12-05 01:08:43,679 - INFO -    Island 3: 22 programs, best=1.0100, avg=0.7209, diversity=21.78, gen=18 (best: a0fc5beb-1486-42b0-9e3d-bd6b00fa92c4)
+2026-12-05 01:08:43,679 - INFO - Iteration 73: Program 631d7e1f-3ca8-4119-8b80-c1c9d0cbf2c2 (parent: 1c599a19-089e-46d3-a9ce-b0602575cbbf) completed in 27.81s
+2026-12-05 01:08:43,679 - INFO - Metrics: combined_score=0.6185, ratio_deepseek_v3_35=0.5631, ratio_qwen3_235b_35=0.6922, ratio_llama31_70b_35=0.6069, capacity_tb=2.3040, bandwidth_tbs=92.1600, price_usd=188282.0000, power_kw=13.6600, die_mm2=490.5000, usd_per_gbs=2.0400, capacity_bin=0.6812, cost_bw_bin=0.4051
+2026-12-05 01:08:54,820 - INFO - Iteration 74: Program 188a23f3-f774-423c-bc25-e65be780f169 (parent: 2716ff6d-5189-4c63-b3a2-1a0b9e73f07b) completed in 26.06s
+2026-12-05 01:08:54,820 - INFO - Metrics: combined_score=0.5695, ratio_deepseek_v3_35=0.4007, ratio_qwen3_235b_35=0.7093, ratio_llama31_70b_35=0.6499, capacity_tb=3.0720, bandwidth_tbs=92.1600, price_usd=248417.0000, power_kw=12.5800, die_mm2=516.6000, usd_per_gbs=2.7000, capacity_bin=0.7437, cost_bw_bin=0.4653
+2026-12-05 01:09:10,582 - INFO - Iteration 75: Program 6283c219-50af-4043-8ebf-ba6b563d194a (parent: 21fe6fef-df5a-4697-a338-2c697473eeac) completed in 26.90s
+2026-12-05 01:09:10,582 - INFO - Metrics: combined_score=0.6062, ratio_deepseek_v3_35=0.4753, ratio_qwen3_235b_35=0.7296, ratio_llama31_70b_35=0.6423, capacity_tb=2.4000, bandwidth_tbs=96.0000, price_usd=244468.0000, power_kw=13.8300, die_mm2=516.6000, usd_per_gbs=2.5500, capacity_bin=0.6901, cost_bw_bin=0.4530
+2026-12-05 01:09:10,582 - INFO - Checkpoint interval reached at iteration 75
+2026-12-05 01:09:10,582 - INFO - Island Status:
+2026-12-05 01:09:10,582 - INFO -  * Island 0: 19 programs, best=1.0100, avg=0.7410, diversity=30.53, gen=18 (best: e066b2ca-8be9-4ca0-9761-c7408acf2a15)
+2026-12-05 01:09:10,582 - INFO -    Island 1: 20 programs, best=0.9859, avg=0.5927, diversity=38.53, gen=20 (best: 447783e9-2f38-48e8-aac8-079fcc9a1df0)
+2026-12-05 01:09:10,582 - INFO -    Island 2: 22 programs, best=1.0100, avg=0.5933, diversity=22.75, gen=19 (best: 69c24775-435a-449e-9135-168f70388f65)
+2026-12-05 01:09:10,582 - INFO -    Island 3: 22 programs, best=1.0100, avg=0.7209, diversity=21.78, gen=18 (best: a0fc5beb-1486-42b0-9e3d-bd6b00fa92c4)
+2026-12-05 01:09:10,592 - INFO - Saved database with 83 programs to /Users/kamil/decode-chassis/results/EXP05/openevolve/checkpoints/checkpoint_75
+2026-12-05 01:09:10,592 - INFO - Saved best program at checkpoint 75 with metrics: combined_score=1.0100, ratio_deepseek_v3_35=0.6923, ratio_qwen3_235b_35=1.4044, ratio_llama31_70b_35=1.0596, capacity_tb=2.1120, bandwidth_tbs=180.2200, price_usd=206189.0000, power_kw=13.7800, die_mm2=492.5000, usd_per_gbs=1.1400, capacity_bin=0.6623, cost_bw_bin=0.2792
+2026-12-05 01:09:10,592 - INFO - Saved checkpoint at iteration 75 to /Users/kamil/decode-chassis/results/EXP05/openevolve/checkpoints/checkpoint_75
+2026-12-05 01:09:11,624 - INFO - New MAP-Elites cell occupied in island 3: {'capacity_bin': 3, 'cost_bw_bin': 1}
+2026-12-05 01:09:11,624 - INFO - Iteration 76: Program deb24bcb-2e1a-4fd5-9194-1f8850d187b7 (parent: 95f7fddf-a9db-4b7e-8fc8-bc244c984b04) completed in 16.80s
+2026-12-05 01:09:11,624 - INFO - Metrics: combined_score=1.0009, ratio_deepseek_v3_35=0.6310, ratio_qwen3_235b_35=1.4477, ratio_llama31_70b_35=1.0978, capacity_tb=2.3040, bandwidth_tbs=196.6100, price_usd=221633.0000, power_kw=13.8000, die_mm2=492.5000, usd_per_gbs=1.1300, capacity_bin=0.6812, cost_bw_bin=0.2760
+2026-12-05 01:09:27,355 - INFO - New MAP-Elites cell occupied in island 0: {'capacity_bin': 3, 'cost_bw_bin': 1}
+2026-12-05 01:09:27,355 - INFO - Iteration 78: Program 315561b6-0829-4873-9b7a-47cf2064c2e3 (parent: 2672f3a7-8a4e-4334-a315-3c5f2698a10f) completed in 15.73s
+2026-12-05 01:09:27,355 - INFO - Metrics: combined_score=0.9903, ratio_deepseek_v3_35=0.6568, ratio_qwen3_235b_35=1.4294, ratio_llama31_70b_35=1.0343, capacity_tb=2.2080, bandwidth_tbs=188.4200, price_usd=213860.0000, power_kw=13.7000, die_mm2=492.5000, usd_per_gbs=1.1400, capacity_bin=0.6720, cost_bw_bin=0.2775
+2026-12-05 01:09:32,735 - INFO - Island 1 MAP-Elites cell replaced: {'capacity_bin': 3, 'cost_bw_bin': 2} (fitness: 0.628 -> 0.629)
+2026-12-05 01:09:32,735 - INFO - Iteration 77: Program d4049712-8d2e-4810-ab97-8cb69959dbdd (parent: 3d660bb0-799f-4750-9884-8dfa95731677) completed in 22.15s
+2026-12-05 01:09:32,735 - INFO - Metrics: combined_score=0.6290, ratio_deepseek_v3_35=0.5625, ratio_qwen3_235b_35=0.7003, ratio_llama31_70b_35=0.6317, capacity_tb=2.3040, bandwidth_tbs=92.1600, price_usd=204326.0000, power_kw=13.9000, die_mm2=499.1000, usd_per_gbs=2.2200, capacity_bin=0.6812, cost_bw_bin=0.4229
+2026-12-05 01:10:01,170 - INFO - Iteration 79: Program 3eab540e-fee6-4591-856c-a2060fefabad (parent: 334feefa-6868-4dbd-9d90-557cb1554312) completed in 33.82s
+2026-12-05 01:10:01,170 - INFO - Metrics: combined_score=0.6054, ratio_deepseek_v3_35=0.5022, ratio_qwen3_235b_35=0.7277, ratio_llama31_70b_35=0.6071, capacity_tb=2.4960, bandwidth_tbs=99.8400, price_usd=218123.0000, power_kw=13.5800, die_mm2=499.1000, usd_per_gbs=2.1800, capacity_bin=0.6986, cost_bw_bin=0.4197
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:01,921 - INFO - Iteration 80: Program e973cc3c-0c23-4e32-9a34-61397addd25c (parent: fb194ab0-d00f-430a-a484-3cd7e888d267) completed in 29.19s
+2026-12-05 01:10:01,922 - INFO - Metrics: combined_score=0.5666, ratio_deepseek_v3_35=0.4276, ratio_qwen3_235b_35=0.7087, ratio_llama31_70b_35=0.6002, capacity_tb=2.3040, bandwidth_tbs=92.1600, price_usd=170990.0000, power_kw=11.3000, die_mm2=481.9000, usd_per_gbs=1.8600, capacity_bin=0.6812, cost_bw_bin=0.3842
+2026-12-05 01:10:01,922 - INFO - Checkpoint interval reached at iteration 80
+2026-12-05 01:10:01,922 - INFO - Island Status:
+2026-12-05 01:10:01,922 - INFO -  * Island 0: 20 programs, best=1.0100, avg=0.7534, diversity=24.82, gen=19 (best: e066b2ca-8be9-4ca0-9761-c7408acf2a15)
+2026-12-05 01:10:01,922 - INFO -    Island 1: 20 programs, best=0.9859, avg=0.5928, diversity=38.53, gen=21 (best: 447783e9-2f38-48e8-aac8-079fcc9a1df0)
+2026-12-05 01:10:01,922 - INFO -    Island 2: 23 programs, best=1.0100, avg=0.5938, diversity=20.53, gen=20 (best: 69c24775-435a-449e-9135-168f70388f65)
+2026-12-05 01:10:01,922 - INFO -    Island 3: 24 programs, best=1.0100, avg=0.7262, diversity=21.78, gen=20 (best: a0fc5beb-1486-42b0-9e3d-bd6b00fa92c4)
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:01,932 - INFO - Saved database with 87 programs to /Users/kamil/decode-chassis/results/EXP05/openevolve/checkpoints/checkpoint_80
+2026-12-05 01:10:01,932 - INFO - Saved best program at checkpoint 80 with metrics: combined_score=1.0100, ratio_deepseek_v3_35=0.6923, ratio_qwen3_235b_35=1.4044, ratio_llama31_70b_35=1.0596, capacity_tb=2.1120, bandwidth_tbs=180.2200, price_usd=206189.0000, power_kw=13.7800, die_mm2=492.5000, usd_per_gbs=1.1400, capacity_bin=0.6623, cost_bw_bin=0.2792
+2026-12-05 01:10:01,932 - INFO - Saved checkpoint at iteration 80 to /Users/kamil/decode-chassis/results/EXP05/openevolve/checkpoints/checkpoint_80
+2026-12-05 01:10:01,933 - WARNING - Iteration 82 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:01,933 - WARNING - Iteration 83 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:01,946 - WARNING - Iteration 84 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:01,946 - WARNING - Iteration 85 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:01,947 - WARNING - Iteration 86 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:01,960 - WARNING - Iteration 87 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:01,960 - WARNING - Iteration 88 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:01,973 - WARNING - Iteration 89 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:01,973 - WARNING - Iteration 90 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:01,974 - WARNING - Iteration 91 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:01,986 - WARNING - Iteration 92 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:01,987 - WARNING - Iteration 93 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:01,999 - WARNING - Iteration 94 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,000 - WARNING - Iteration 95 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,000 - WARNING - Iteration 96 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,013 - WARNING - Iteration 97 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,013 - WARNING - Iteration 98 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,014 - WARNING - Iteration 99 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,027 - WARNING - Iteration 100 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,027 - WARNING - Iteration 101 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,027 - WARNING - Iteration 102 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,040 - WARNING - Iteration 103 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,041 - WARNING - Iteration 104 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,053 - WARNING - Iteration 105 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,054 - WARNING - Iteration 106 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,054 - WARNING - Iteration 107 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,067 - WARNING - Iteration 108 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,067 - WARNING - Iteration 109 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,068 - WARNING - Iteration 110 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,081 - WARNING - Iteration 111 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,081 - WARNING - Iteration 112 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,082 - WARNING - Iteration 113 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,092 - WARNING - Iteration 114 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,093 - WARNING - Iteration 115 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,093 - WARNING - Iteration 116 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,106 - WARNING - Iteration 117 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,107 - WARNING - Iteration 118 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,107 - WARNING - Iteration 119 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:02,118 - WARNING - Iteration 120 error [diff]: LLM generation failed: [Errno 2] No such file or directory: 'claude'
+2026-12-05 01:10:20,493 - INFO - Iteration 81: Program e3511f10-cf9a-431e-939d-d57bb8e7974b (parent: 2672f3a7-8a4e-4334-a315-3c5f2698a10f) completed in 19.33s
+2026-12-05 01:10:20,493 - INFO - Metrics: combined_score=1.0007, ratio_deepseek_v3_35=0.6765, ratio_qwen3_235b_35=1.4161, ratio_llama31_70b_35=1.0461, capacity_tb=2.1600, bandwidth_tbs=184.3200, price_usd=210042.0000, power_kw=13.7700, die_mm2=492.5000, usd_per_gbs=1.1400, capacity_bin=0.6672, cost_bw_bin=0.2784
+2026-12-05 01:10:20,493 - INFO - ✅ Evolution completed - Maximum iterations reached
+2026-12-05 01:10:20,505 - INFO - Saved database with 88 programs to /Users/kamil/decode-chassis/results/EXP05/openevolve/checkpoints/checkpoint_120
+2026-12-05 01:10:20,505 - INFO - Saved best program at checkpoint 120 with metrics: combined_score=1.0100, ratio_deepseek_v3_35=0.6923, ratio_qwen3_235b_35=1.4044, ratio_llama31_70b_35=1.0596, capacity_tb=2.1120, bandwidth_tbs=180.2200, price_usd=206189.0000, power_kw=13.7800, die_mm2=492.5000, usd_per_gbs=1.1400, capacity_bin=0.6623, cost_bw_bin=0.2792
+2026-12-05 01:10:20,505 - INFO - Saved checkpoint at iteration 120 to /Users/kamil/decode-chassis/results/EXP05/openevolve/checkpoints/checkpoint_120
+2026-12-05 01:10:20,508 - INFO - Stopped process pool
+2026-12-05 01:10:20,508 - INFO - Using tracked best program: a0fc5beb-1486-42b0-9e3d-bd6b00fa92c4
+2026-12-05 01:10:20,508 - INFO - Evolution complete. Best program has metrics: combined_score=1.0100, ratio_deepseek_v3_35=0.6923, ratio_qwen3_235b_35=1.4044, ratio_llama31_70b_35=1.0596, capacity_tb=2.1120, bandwidth_tbs=180.2200, price_usd=206189.0000, power_kw=13.7800, die_mm2=492.5000, usd_per_gbs=1.1400, capacity_bin=0.6623, cost_bw_bin=0.2792
+2026-12-05 01:10:20,509 - INFO - Saved best program to /Users/kamil/decode-chassis/results/EXP05/openevolve/best/best_program.py with program info to /Users/kamil/decode-chassis/results/EXP05/openevolve/best/best_program_info.json
+{
+ "best": {
+  "combined_score": 1.01,
+  "ratio_deepseek_v3_35": 0.6923,
+  "ratio_qwen3_235b_35": 1.4044,
+  "ratio_llama31_70b_35": 1.0596,
+  "capacity_tb": 2.112,
+  "bandwidth_tbs": 180.22,
+  "price_usd": 206189,
+  "power_kw": 13.78,
+  "die_mm2": 492.5,
+  "usd_per_gbs": 1.14,
+  "capacity_bin": 0.6623469569308873,
+  "cost_bw_bin": 0.279226593168121
+ },
+ "islands": [
+  21,
+  20,
+  23,
+  24
+ ],
+ "n_programs": 88
+}

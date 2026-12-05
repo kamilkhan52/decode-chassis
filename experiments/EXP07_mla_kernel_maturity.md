@@ -106,5 +106,23 @@ Best-kernel BF16 efficiency on H100 at the headline cells ≈ 0.5–0.65, consis
 - The generic kernel is ours. It is frozen before measurement and deliberately plain; a better generic kernel would
   raise R. Its source is in the repo for anyone to improve.
 
+## Amendments before any GPU job ran (2026-12-05 01:15–01:22, session 6)
+All are environment or resource changes; none changes a shape, a kernel's code, the timing method or the analysis.
+1. **bench.sbatch resources:** 4 cores and 40 GB host memory instead of 8 and 64 (the only free GPU slot, on barnes-gpu1,
+   had 4 free cores).
+2. **FlashMLA version:** HEAD (98cea92, 2026-12-02) requires nvcc 13.1; Cashew has 12.4. The build script's fallback (last
+   commit before 2025-04-01) gives **b31bfe7 (2025-03-01)**, the first public FlashMLA release line. It was compiled on the
+   login node (niced, 2 jobs) because compute nodes have no C++ compiler. Consequence: FlashMLA here is the
+   March-2025 kernel, not the latest; that makes "best" weaker and R higher (favourable to the chassis). Stated as a bias.
+3. **FlashInfer version:** the current release failed to import with `--no-deps` (missing tvm_ffi), so the build script's
+   fallback installed **0.2.5**. Same bias direction as 2.
+4. **C++ compiler for FlashInfer's JIT on GPU nodes:** conda-forge g++ 11.4 in `exp07/cxx`, put first on PATH as g++/c++ and
+   passed to nvcc with `NVCC_PREPEND_FLAGS=-ccbin`. Triton keeps the system gcc.
+5. **env_build.sbatch:** git added to PATH (compute nodes have none); FlashMLA was cloned on the login node.
+6. The generic Triton kernel was checked on CPU with Triton's interpreter (`calib/gpu/test_interp.py`, fp32, three
+   shapes including four KV splits): maximum absolute error ≤ 1.2e-7 against the reference. The kernel code is unchanged.
+New hashes: bench.sbatch b265a443…50b9, env_build.sbatch 7e889962…5ad56. Jobs 839556 (coe_gpu, H100 NVL) and 839557
+(all, barnes/chiu Ada) submitted 01:22.
+
 ## Results
 (to be filled in after the runs)

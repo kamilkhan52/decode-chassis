@@ -11,7 +11,7 @@
 set -u
 ROOT=/home/kamil/decode-chassis/exp07
 ENV=$ROOT/venv
-export CUDA_HOME=/usr/local/cuda-12.4 PATH=/usr/local/cuda-12.4/bin:$PATH
+export CUDA_HOME=/usr/local/cuda-12.4 PATH=/usr/local/cuda-12.4/bin:/usr/local/git-2.46.0/bin:$PATH
 export TORCH_CUDA_ARCH_LIST="8.9;9.0" MAX_JOBS=16 PIP_CACHE_DIR=$ROOT/pipcache
 cd $ROOT
 echo "node $(hostname) $(date)"; curl -sI https://pypi.org/simple/ | head -1 || echo "NO INTERNET on compute node"

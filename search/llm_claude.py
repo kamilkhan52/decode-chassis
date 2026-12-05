@@ -54,8 +54,17 @@ def _env() -> dict:
 def claude_once(system: str, user: str, timeout: int = TIMEOUT_S, model: str = MODEL) -> dict:
     cmd = ["claude", "-p", "--tools", "", "--system-prompt", system, "--model", model, "--output-format", "json",
            "--no-session-persistence", "--strict-mcp-config"]
-    with tempfile.TemporaryDirectory(prefix="oe_claude_") as cwd:
-        proc = subprocess.run(cmd, input=user, capture_output=True, text=True, timeout=timeout, cwd=cwd, env=_env())
+    # The CLI's auto-update briefly removes the binary (EXP05 lost 39 proposals to that on 2026-12-05); wait it out.
+    for attempt in range(10):
+        try:
+            with tempfile.TemporaryDirectory(prefix="oe_claude_") as cwd:
+                proc = subprocess.run(cmd, input=user, capture_output=True, text=True, timeout=timeout, cwd=cwd,
+                                      env=_env())
+            break
+        except FileNotFoundError:
+            if attempt == 9:
+                raise
+            time.sleep(30)
     try:
         out = json.loads(proc.stdout)
     except json.JSONDecodeError:

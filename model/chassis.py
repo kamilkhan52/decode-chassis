@@ -55,9 +55,14 @@ class Design:
     lanes: int
     chips: int
     nand: tuple | None = None          # (kind, channels per chip, dies per channel): NAND latent-KV tier (EXP09)
+    # Second memory type for the KV cache (search S1 system-level widening, 2026-12-05 session 8):
+    # (memory, units per chip, GB per unit, placement "kv" | "latent"). The first memory then holds the weights only.
+    mem2: tuple | None = None
 
     def label(self) -> str:
         t = f", NAND {self.nand[0]} {self.nand[1]} ch x {self.nand[2]} dies" if self.nand else ""
+        if self.mem2:
+            t += f", KV on {self.mem2[1]} {self.mem2[0]} units of {self.mem2[2]:g} GB ({self.mem2[3]})"
         return (f"{self.chips} chips x {self.units} {self.mem} units of {self.cap_gb:g} GB, "
                 f"{self.flop_per_byte:g} FLOP/B, {self.lanes} lanes{t}")
 
@@ -70,12 +75,23 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
     if d.units > M["max_units_per_chip"]:
         return None
     bw = d.units * M["unit_gbs"] * 1e9                       # B/s per chip
-    fp8 = d.flop_per_byte * bw                                # FLOP/s per chip
+    bw2, u2, M2 = 0.0, 0, None
+    if d.mem2:                                                # second memory type (KV cache)
+        if d.nand:
+            return None
+        M2, u2 = I["memory"][d.mem2[0]], d.mem2[1]
+        if u2 < 1 or u2 > M2["max_units_per_chip"]:
+            return None
+        bw2 = u2 * M2["unit_gbs"] * 1e9
+    fp8 = d.flop_per_byte * (bw + bw2)                        # FLOP/s per chip (per byte/s of all its memory)
     lanes = d.lanes if d.chips > 1 else 0
     area = (g(S["base_mm2"]) + d.units * g(M["phy_mm2"]) + lanes * g(F["serdes_mm2_per_lane"])
             + fp8 / 1e12 / g(S["fp8_tflops_per_mm2"]))
     # Pad-limited dies: memory interfaces and SerDes need die edge. Grow the die until its usable perimeter fits.
     shore = d.units * g(M["shoreline_mm"]) + lanes * g(F["serdes_shoreline_mm"])
+    if M2:
+        area += u2 * g(M2["phy_mm2"])
+        shore += u2 * g(M2["shoreline_mm"])
     kv, nx = None, dict(usd=0.0, mm2=0.0, shore_mm=0.0, board_mm2=0.0, w=0.0)
     if d.nand:                                                 # NAND latent-KV tier (model/nand_tier.py, EXP09)
         from model import nand_tier as NT
@@ -96,15 +112,16 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
     die_usd = g(S["wafer_usd"]) / (dpw * yld)
     chip_usd = (die_usd + g(S["package_usd"])) / (1 - g(S["silicon_margin"]))
     mem_gb = d.units * d.cap_gb
-    mem_usd = mem_gb * g(M["usd_per_gb"]) + nx["usd"]
+    mem2_gb = u2 * d.mem2[2] if M2 else 0.0
+    mem_usd = mem_gb * g(M["usd_per_gb"]) + nx["usd"] + (mem2_gb * g(M2["usd_per_gb"]) if M2 else 0.0)
     # Power at full load: compute, memory traffic at peak, SerDes both directions, 20 W misc per chip.
     p_compute = fp8 / 1e12 * g(S["fp8_w_per_tflops"])
-    p_mem = bw * 8 * g(M["io_pj_per_bit"]) * 1e-12
+    p_mem = bw * 8 * g(M["io_pj_per_bit"]) * 1e-12 + (bw2 * 8 * g(M2["io_pj_per_bit"]) * 1e-12 if M2 else 0.0)
     p_link = lanes * 2 * F["lane_gbs"] * 1e9 * 8 * g(F["serdes_pj_per_bit"]) * 1e-12
     chip_w = p_compute + p_mem + p_link + 20 + nx["w"]
     # Board area: package (die + 25 mm margin each side) plus memory footprint.
     pkg_mm2 = (math.sqrt(area) + 50) ** 2
-    board_mm2 = pkg_mm2 + d.units * g(M["board_mm2_per_unit"]) + nx["board_mm2"]
+    board_mm2 = pkg_mm2 + d.units * g(M["board_mm2_per_unit"]) + nx["board_mm2"] + (u2 * g(M2["board_mm2_per_unit"]) if M2 else 0.0)
     n = d.chips
     switch_lanes = n * lanes
     power = n * chip_w + switch_lanes * g(F["switch_w_per_lane"]) + g(Y["host_w"])
@@ -127,8 +144,10 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
                nvl_domain=n, hopper=False)
     if kv:
         dev["kv_tier"] = kv
+    if M2:
+        dev["pool2"] = dict(bw=bw2, cap=mem2_gb * 1e9, placement=d.mem2[3])
     return dict(design=d, scen=scen, die_mm2=area, pad_limited=pad_limited, die_usd=die_usd, chip_usd=chip_usd, chip_w=chip_w,
-                mem_gb_total=n * mem_gb, bw_total_tbs=n * bw / 1e12, fp8_total_pf=n * fp8 / 1e15,
+                mem_gb_total=n * (mem_gb + mem2_gb), bw_total_tbs=n * (bw + bw2) / 1e12, fp8_total_pf=n * fp8 / 1e15,
                 power_w=power, board_m2=board_m2, parts=parts, bom_usd=bom, price_usd=price, device=dev)
 
 
@@ -165,6 +184,14 @@ def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target
     if moe is None:
         moe = model_key not in ("llama31_70b", "llama31_405b")
     best = None
+    if dev.get("pool2"):
+        # A chip with two memories may run each layout with or without two-microbatch overlap (model/gpu_step.py);
+        # the serving software picks whichever is faster, as it picks the MTP depth.
+        evs = [evaluate({**b, "device": {**dev, "pool2": {**dev["pool2"], "overlap": ov}}}, model_key, prec, isl, osl,
+                        tpot_target, P, moe, drafts, d_tokens) for ov in (False, True)] if "overlap" not in dev["pool2"] else None
+        if evs is not None:
+            evs = [dict(e, overlap=ov) for e, ov in zip(evs, (False, True)) if e]
+            return max(evs, key=lambda e: e["tok_s"]) if evs else None
     for gw in _widths(n):
         groups = n // gw
         opts = [(1, False, None)]

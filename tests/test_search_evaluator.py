@@ -110,6 +110,6 @@ def test_v2_search_set_has_long_context_and_launch_day_hurts():
 
 
 def test_all_seeds_meet_provisioning_rule():
-    for p in sorted((ROOT / "search" / "seeds").glob("*.py")):
+    for p in sorted((ROOT / "search" / "seeds").glob("*.py")) + sorted((ROOT / "search" / "seeds" / "two_memory").glob("*.py")):
         r = ev.evaluate(str(p))
         assert r["combined_score"] > 0, (p.name, r.get("error"))

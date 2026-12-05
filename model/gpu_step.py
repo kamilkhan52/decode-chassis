@@ -212,6 +212,16 @@ def max_batch(hw_key, model_key: str, prec: str, tp: int, dpattn: bool, ctx_max:
     # the KV (and recurrent state) per device is the full per-sequence amount (review 1, finding 8).
     kv_seq = kv_bytes_per_token(m, pr.kv_b, ctx_max) * ctx_max
     groups = tp // a
+    p2 = hw.get("pool2")
+    if p2:
+        # Two memory types per chip (search S1 system-level widening): the weights live in the first memory, the KV
+        # cache in the second. Placement "latent" (DSA only) keeps the index keys with the weights and puts the latent
+        # rows in the second memory. Capacity left over in the first memory is not used for KV.
+        free2 = p2["cap"] * mem_fraction
+        if m["attention"] == "mla" and m.get("index_topk") and p2.get("placement") == "latent":
+            idx_seq = index_bytes_per_token(m) * ctx_max
+            return groups * min(free / idx_seq, free2 / (kv_seq - idx_seq))
+        free = free2
     if m["attention"] == "mla" and hw.get("kv_tier") and m.get("index_topk"):
         # NAND latent-KV tier (EXP09): DRAM keeps the index keys, the tier the latent rows.
         idx_seq = index_bytes_per_token(m) * ctx_max
@@ -232,7 +242,7 @@ def _attn_width(tp: int, dpattn: bool, attn_tp: int | None) -> int:
 
 def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool, batch: float,
               ctx: float, P: Params, agg: bool = False, isl: int = 0, osl: int = 1,
-              attn_tp: int | None = None, draft: int = 0, _tok: int = 1) -> StepBreakdown:
+              attn_tp: int | None = None, draft: int = 0, _tok: int = 1, _half: bool = False) -> StepBreakdown:
     """attn_tp: with dpattn, the attention can still be tensor-parallel over groups of attn_tp devices
     (SGLang's dp-size < tp-size); those groups then run data-parallel and the MoE is expert-parallel over all.
 
@@ -259,6 +269,8 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
         main.t_draft, main.accept, main.draft = draft * per_pass, acc, draft
         return main
     hw, m = device(hw_key), W["models"][model_key]
+    if hw.get("pool2") and hw.get("kv_tier"):
+        raise ValueError("a NAND KV tier and a second memory type cannot be combined")
     p = params(m)
     pr = precision_plan(model_key, prec, hw)
     n = tp
@@ -266,6 +278,8 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
     B = max(batch, 1.0)
     T = B * _tok                      # tokens processed per step (B x (d+1) when verifying MTP drafts)
     bw = hw["bw"] * P.eta_mem
+    p2 = hw.get("pool2")                    # second memory type holding the KV cache (see max_batch)
+    bw_kv = p2["bw"] * P.eta_mem if p2 else bw
     rate = {k: hw[k] for k in ("fp8", "bf16")}
     rate["fp4"] = hw["fp4"] or hw["fp8"]
     bound = {}
@@ -318,7 +332,11 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
     eta_a = P.eta_attn_hopper if hw["hopper"] else P.eta_attn
     if hw.get("ultra") and P.eta_attn_ultra > 0:       # Blackwell Ultra: doubled softmax (SFU) throughput (Plan 3.8)
         eta_a = P.eta_attn_ultra
-    tm, tc = kv_bytes / bw, a_flops / (a_rate * eta_a)
+    tm, tc = kv_bytes / bw_kv, a_flops / (a_rate * eta_a)
+    if p2 and m["attention"] == "mla" and m.get("index_topk") and p2.get("placement") == "latent":
+        # Index keys stream from the first memory (indexer kernel), then the selected latent rows from the second.
+        idx_b = seqs_per_group * ctx * idx
+        tm = idx_b / bw + (kv_bytes - idx_b) / bw_kv
     t_at = max(tm, tc)
     bound["attn"] = "mem" if tm >= tc else "compute"
     if m["attention"] == "mla" and m.get("index_topk") and hw.get("kv_tier"):
@@ -352,4 +370,18 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
         t_req = pf_flops / (n * rate[pr.expert_rate] * P.eta_prefill)
         t_pf = B * t_req / osl
 
+    p2 = hw.get("pool2")
+    if p2 and p2.get("overlap") and not _half:
+        # Two-microbatch overlap on a chip with two memories (search S1 widening, 2026-12-05 session 8): microbatch A's
+        # attention (KV memory) runs while microbatch B's weight GEMMs (weight memory) run, and then the reverse. Each
+        # half batch reads all the weights it needs again, the two phases share the chip's compute, every per-layer and
+        # per-collective fixed cost is paid twice, and collectives do not overlap anything (conservative).
+        h = step_time(hw, model_key, prec, tp, ep, dpattn, B / 2, ctx, P, agg, isl, osl, attn_tp, 0, _tok, _half=True)
+        inf = {**hw, "bw": 1e30, "pool2": {**p2, "bw": 1e30}}
+        c = step_time(inf, model_key, prec, tp, ep, dpattn, B / 2, ctx, P, agg, isl, osl, attn_tp, 0, _tok, _half=True)
+        tw = h.t_nonexpert + h.t_expert
+        period = max(tw, h.t_attn, c.t_nonexpert + c.t_expert + c.t_attn)
+        bound["overlap"] = "weights" if period == tw else ("kv" if period == h.t_attn else "compute")
+        return StepBreakdown(2 * h.t_nonexpert, 2 * h.t_expert, 2 * (period - tw), t_comm, 2 * t_fixed, t_pf, B, bound,
+                             overlap=P.overlap)
     return StepBreakdown(t_ne, t_ex, t_at, t_comm, t_fixed, t_pf, B, bound, overlap=P.overlap)

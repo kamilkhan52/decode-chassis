@@ -9,7 +9,13 @@ chassis built from contemporary parts:
      "capacity_gb_per_unit": float,   # must be one of the memory type's buildable capacities
      "flop_per_byte": float,          # FP8 FLOP/s per byte/s of the chip's memory bandwidth (10..2000)
      "serdes_lanes": int,             # 112G scale-up lanes per chip (1..64)
-     "chips": int}                    # chips in the 10U, 14 kW box (1..256)
+     "chips": int,                    # chips in the 10U, 14 kW box (1..256)
+     # optional (v3, 2026-12-05 session 8): a second, commodity memory type on every chip that holds the KV cache,
+     "second_memory": {"memory", "pin_rate_gbps", "units_per_chip", "capacity_gb_per_unit"},
+     "placement": "kv" | "latent"}    # "latent": DeepSeek-V3.2's index keys stay with the weights (default "kv")
+
+With a second memory the first holds the weights only; the step model reads weights from the first and the KV cache
+from the second, in sequence (kernels do not overlap), and flop_per_byte refers to the sum of both bandwidths.
 
 Everything else (die area, shoreline, cost, power, board area, bandwidth, the parallel layout and the step time) is
 derived by model/chassis.py from data/chassis_inputs_v3.yaml, whose values the test suite pins inside
@@ -123,8 +129,32 @@ def load_design(program_path: str, timeout: float = 20.0) -> dict:
 def validate(d: dict, E: dict | None = None) -> dict:
     """Check types, ranges and envelope; return a normalised design. Raises ValueError on any violation."""
     E = E or envelope()
+    out = _validate_one(d, E)
+    if d.get("second_memory") is not None:
+        s2 = d["second_memory"]
+        if not isinstance(s2, dict):
+            raise ValueError("second_memory must be a dict")
+        if s2.get("memory") not in MEM:
+            raise ValueError(f"second_memory.memory must be one of {sorted(MEM)} (a commodity memory)")
+        if s2["memory"] == out["memory"]:
+            raise ValueError("second_memory must be a different memory type from memory")
+        m2 = _validate_one(s2, E, second=True)
+        u2 = s2.get("units_per_chip")
+        if not isinstance(u2, (int, float)) or int(u2) != u2 or u2 < 1:
+            raise ValueError("second_memory.units_per_chip must be an integer >= 1")
+        m2["units_per_chip"] = int(u2)
+        pl = d.get("placement", "kv")
+        if pl not in ("kv", "latent"):
+            raise ValueError('placement must be "kv" or "latent"')
+        out["second_memory"], out["placement"] = m2, pl
+    elif "placement" in d:
+        raise ValueError("placement needs a second_memory")
+    return out
+
+
+def _validate_one(d: dict, E: dict, second: bool = False) -> dict:
     mem = d.get("memory")
-    if mem == "custom_dram":
+    if mem == "custom_dram" and not second:
         from search.device import validate_device
         from search.device import memory_entry
         out = dict(memory=mem, device=validate_device(d["device"], E), capacity_gb_per_unit=None, pin_rate_gbps=None)
@@ -142,7 +172,8 @@ def validate(d: dict, E: dict | None = None) -> dict:
     cap = float(d["capacity_gb_per_unit"])
     if cap not in spec["caps"]:
         raise ValueError(f"capacity_gb_per_unit must be one of {spec['caps']} for {mem}")
-    return _validate_common(d, dict(memory=mem, pin_rate_gbps=rate, capacity_gb_per_unit=cap))
+    out = dict(memory=mem, pin_rate_gbps=rate, capacity_gb_per_unit=cap)
+    return out if second else _validate_common(d, out)
 
 
 def _validate_common(d: dict, out: dict) -> dict:
@@ -202,6 +233,14 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
     else:
         M = I["memory"][d["memory"]]
         M["unit_gbs"] = MEM[d["memory"]]["bits"] * d["pin_rate_gbps"] / 8
+    mem2 = None
+    if d.get("second_memory"):
+        s2 = d["second_memory"]
+        M2 = I["memory"][s2["memory"]]
+        M2["unit_gbs"] = MEM[s2["memory"]]["bits"] * s2["pin_rate_gbps"] / 8
+        mem2 = (s2["memory"], s2["units_per_chip"], s2["capacity_gb_per_unit"], d.get("placement", "kv"))
+        if price_shock != 1.0:
+            M2["usd_per_gb"] = {k: (v * price_shock if k in ("low", "mid", "high") else v) for k, v in M2["usd_per_gb"].items()}
     if price_shock != 1.0:
         M["usd_per_gb"] = {k: (v * price_shock if k in ("low", "mid", "high") else v) for k, v in M["usd_per_gb"].items()}
     if price_scen and price_scen != scen:
@@ -211,7 +250,8 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
     if uncapped:
         I["envelope"]["power_w"] = 1e12
     lanes = d["serdes_lanes"]
-    D = Ch.Design(d["memory"], d["units_per_chip"], d["capacity_gb_per_unit"], d["flop_per_byte"], lanes, d["chips"])
+    D = Ch.Design(d["memory"], d["units_per_chip"], d["capacity_gb_per_unit"], d["flop_per_byte"], lanes, d["chips"],
+                  mem2=mem2)
     b = Ch.build(D, scen, I)
     if b is not None and d["memory"] == "custom_dram":
         pkg_mm2 = 1.2 * (b["die_mm2"] + d["units_per_chip"] * x["dram_die_mm2"][scen])
@@ -286,8 +326,15 @@ def _why_infeasible(d: dict, I: dict, scen: str) -> str:
             return "units_per_chip above 64"
     elif d["units_per_chip"] > I["memory"][d["memory"]]["max_units_per_chip"]:
         return f"units_per_chip above {I['memory'][d['memory']]['max_units_per_chip']} for {d['memory']}"
+    mem2 = None
+    if d.get("second_memory"):
+        s2 = d["second_memory"]
+        lim2 = I["memory"][s2["memory"]]["max_units_per_chip"]
+        if s2["units_per_chip"] > lim2:
+            return f"second_memory.units_per_chip above {lim2} for {s2['memory']}"
+        mem2 = (s2["memory"], s2["units_per_chip"], s2["capacity_gb_per_unit"], d.get("placement", "kv"))
     b = Ch.build(Ch.Design(d["memory"], d["units_per_chip"], d["capacity_gb_per_unit"], d["flop_per_byte"],
-                           d["serdes_lanes"], d["chips"]), scen, J)
+                           d["serdes_lanes"], d["chips"], mem2=mem2), scen, J)
     why = []
     if d["memory"] == "custom_dram":
         pkg_mm2 = 1.2 * (b["die_mm2"] + d["units_per_chip"] * x["dram_die_mm2"][scen])

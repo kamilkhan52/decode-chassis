@@ -1,0 +1,12 @@
+"""Seed (search S1 widening, 2026-12-05 session 8): weights on the custom DRAM die (UCIe-S, as the custom-die seed),
+the KV cache on GDDR7. The best of a 320-point random probe of mixed designs (0.289), kept as a starting point for an
+island, not as a result."""
+
+
+def design():
+    return {"memory": "custom_dram",
+            "device": {"package": "standard", "die_capacity_gbit": 24, "bit_density_gbit_mm2": 0.431,
+                       "bandwidth_per_die_gbs": 256, "d2d_tbps_per_mm": 0.9},
+            "units_per_chip": 16, "flop_per_byte": 150, "serdes_lanes": 8, "chips": 16,
+            "second_memory": {"memory": "gddr7", "pin_rate_gbps": 30.0, "units_per_chip": 4, "capacity_gb_per_unit": 4},
+            "placement": "latent"}

@@ -38,6 +38,18 @@ Or a custom memory die: memory "custom_dram" with a "device" dict instead of pin
   units_per_chip then counts DRAM dies per chip (max 64; the package area limits it further). The die-to-die link must
   fit on one edge of the DRAM die, and the evaluator prices the die by its area at the 2026 DRAM price per Gb with a
   custom-die premium.
+Optionally, each chip may carry a second, different commodity memory type that holds the KV cache, while the first
+memory ("memory", which may be custom_dram) then holds only the weights:
+  second_memory: {"memory": ..., "pin_rate_gbps": ..., "units_per_chip": ..., "capacity_gb_per_unit": ...} with the same
+                 rules as above (gddr7, lpddr5x, ddr5_rdimm or socamm2; not the same type as memory)
+  placement: "kv" (the whole KV cache in the second memory; default) or "latent" (DeepSeek-V3.2 only: its small index
+             keys, read in full every step, stay with the weights, and the large latent rows, of which each step reads
+             only the 2,048 selected tokens, go to the second memory)
+  Weights must fit in the first memory and the KV cache in the second; spare capacity in the first is not used for KV.
+  Weight reads and KV reads run one after the other; the serving software may instead overlap two half-batches (one
+  reading weights while the other reads KV), which reads the weights twice and pays every per-layer overhead twice,
+  and the evaluator picks whichever is faster. flop_per_byte then refers to the sum of both memories' bandwidths, and
+  both memories' interfaces need die area and die edge.
 
 The evaluator derives die area (compute, PHYs, SerDes, and die edge for every interface), cost, power, board area,
 the best parallel layout and the decode step time; you cannot set them. Designs over 14 kW, over 800 mm2 of die or

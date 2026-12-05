@@ -74,7 +74,7 @@ html = f"""<section class="slide" id="capacity-bandwidth">
 <p>An HGX B300 can read its whole {CAP} TB in about {t_star_ms:.0f} ms <span class="tag">model</span>. A DDR5-6400 chassis with the same 64 TB/s needs about {n_ch:,.0f} channels; with one 64 GB RDIMM per channel it holds {DDR_CAP:.0f} TB, roughly {DDR_CAP/(BW*EFF*0.05):.0f} times what it can read in a 50 ms step <span class="tag">estimate</span>.</p>
 </div>
 <div>
-<p><b>What this means:</b> extra DRAM capacity does not raise decode throughput by itself. The chassis has to win on <b>cost per unit of bandwidth</b>. Capacity pays only where reads are sparse: sparse attention (DeepSeek-V3.2 reads 2,048 selected tokens), mixture-of-experts models at small batch per chip, and KV caches of paused sessions such as agents waiting on tools.</p>
+<p><b>What this means:</b> extra DRAM capacity does not raise decode throughput by itself. The chassis has to win on <b>cost per unit of bandwidth</b>. Capacity pays only where reads are sparse: sparse attention (DeepSeek-V3.2 reads the full KV of only 2,048 selected tokens per step, plus a small index key for every token), mixture-of-experts models at small batch per chip, and KV caches of paused sessions such as agents waiting on tools.</p>
 </div>
 </div>
 <div class="fig">{svg}</div>

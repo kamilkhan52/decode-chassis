@@ -84,9 +84,46 @@ def best_throughput(model_key: str, ctx: int, bw_bytes_s: float, cap_bytes: floa
     return dict(batch=B, tok_s=B / tpot_s, step_ms=t * 1e3, limit=limit)
 
 
+# ----------------------------------------------------------------------------------------------
+# Compute side (FLOPs per step).  Matmul FLOPs = 2 x params touched per token.  Attention FLOPs per
+# token per context token per layer:
+#   GQA/MHA: 4 x q_heads x head_dim         (QK^T and AV)
+#   MLA (weight-absorbed decode, as in FlashMLA): 2 x q_heads x (kv_lora + rope) + 2 x q_heads x kv_lora
+# The absorbed form attends over the compressed latent, which is why MLA decode does many FLOPs per KV byte.
+
+def attn_flops_per_token(model_key: str, ctx: int) -> float:
+    m = W["models"][model_key]
+    L = m["layers"]
+    if m["attention"] == "mla":
+        per = 2 * m["q_heads"] * (m["kv_lora_rank"] + m["qk_rope_head_dim"]) + 2 * m["q_heads"] * m["kv_lora_rank"]
+        return L * per * ctx
+    per = 4 * m["q_heads"] * m["head_dim"]
+    frac = m.get("sliding_layer_fraction", 0.0)
+    if frac:
+        w = m["sliding_window"]
+        return L * per * ((1 - frac) * ctx + frac * min(ctx, w))
+    return L * per * ctx
+
+
+def step_flops(model_key: str, batch: int, ctx: int) -> float:
+    m = W["models"][model_key]
+    p = params(m)
+    matmul = 2 * batch * p.active                 # active excludes the embedding lookup
+    return matmul + batch * attn_flops_per_token(model_key, ctx)
+
+
+def attention_intensity(model_key: str, kv_precision: str = "fp8") -> float:
+    """FLOPs per byte of KV read, independent of context length (for full-attention layers)."""
+    m = W["models"][model_key]
+    ctx = 65536
+    kv = ctx * kv_bytes_per_token(m, W["kv_precisions_bytes"][kv_precision], ctx)
+    return attn_flops_per_token(model_key, ctx) / kv
+
+
 if __name__ == "__main__":
     # Sanity: batch-1 bytes per token and the bandwidth one user at 50 tok/s needs (memory side only).
     for k in W["models"]:
         s = step_bytes(k, 1, 8192)
         print(f"{k:<14} batch1 bytes/step {s.bytes/1e9:7.1f} GB  -> one user at 50 tok/s needs "
               f"{s.bytes*50/1e12:6.2f} TB/s at 100% efficiency")
+    print('attention FLOP per KV byte (fp8 KV):', {k: round(attention_intensity(k)) for k in W['models']})

@@ -3,7 +3,40 @@
 Access date for all sources: 2026-12-04. Provenance tags: [vendor spec], [paper], [press], [estimate].
 Vendor performance figures are **claims** unless stated otherwise.
 
-_Work in progress: sections are appended as research proceeds._
+## What this cluster tells us
+
+- **Commodity DRAM is everywhere in these products, but almost always as a capacity tier, not the decode
+  tier.** SambaNova SN40L (1.5 TiB DDR per socket at >200 GB/s), d-Matrix Corsair (256 GB LPDDR5 per card
+  at 400 GB/s) and Cerebras (MemoryX for training, a 6 TB DDR5 KV server per rack) all stage data into
+  SRAM or HBM before decoding from it. Only Positron Asimov (LPDDR5X, 2.76 TB/s, ~400 W, 2027, not yet
+  taped out) bets decode itself on cheap DRAM, and it uses on-package LPDDR5X, not RDIMMs.
+- **The sweep time (capacity ÷ bandwidth) separates the designs.** HBM GPUs about 35 ms, Positron Asimov
+  about 310 ms, SN40L DDR tier about 8 s, one 12-channel DDR5 socket about 2.5 s, SRAM machines a few
+  microseconds. At a 20–50 ms time per output token, DDR capacity beyond about 50 ms × bandwidth can only
+  hold data that a step does not read (idle experts, idle sessions' KV, other models).
+- **Large vendors put cheap memory on prefill and kept HBM for decode.** NVIDIA Rubin CPX (GDDR7, now
+  reportedly deprioritised) and Huawei Ascend 950PR (low-cost HiBL HBM) do this, while Huawei 950DT (4 TB/s
+  HiZQ) is the decode part. Qualcomm (LPDDR AI200 → near-memory AI250) and d-Matrix (LPDDR → custom
+  3D-stacked DRAM, Raptor) are moving away from plain commodity DRAM. This is the strongest evidence
+  against the hypothesis.
+- **The valuable decode niche is ultra-low time per token** (500–3,000 tokens/s/user: Groq, which NVIDIA
+  bought for about US$20 B, Cerebras, d-Matrix Raptor, MatX). DRAM cannot reach it. A DIMM chassis
+  competes only in the bulk tier, where a well-batched HGX B300 is strongest.
+- **The evidence for us is about capacity cost.** Cerebras needs 59 wafers (about 1.5 MW) for one
+  3-trillion-parameter model; Groq needed 576 chips and 144 hosts for a 70B model; SambaNova's DDR tier cut
+  the footprint of serving many experts by up to 19×; NVIDIA's own LPX design sends KV-heavy attention back
+  to HBM GPUs. High-capacity DRAM wins where the working set is large but sparsely touched.
+- **Every multi-chip decode design needed chip-to-chip bandwidth comparable to its memory bandwidth:** about
+  2 TB/s per chip for Asimov, 2.5 TB/s for Groq 3, about 0.5 TB/s for Tenstorrent. A chassis of many modest
+  chips must pay for a comparable scale-up fabric, or use pipeline parallelism and accept more in-flight
+  batches.
+- **Bandwidth per rack unit is the binding number** (estimate). DIMMs give about 1.2–2.2 TB/s per U against
+  about 6–8 TB/s per U for HGX B300, a 4–6× deficit, but 10–25× more capacity per U. The chassis can win
+  only in capacity-bound regimes: many users with long contexts, sparse MoE, or many models. Later
+  experiments must map those regimes precisely.
+- **Most headline claims are unverified vendor numbers**, often against Hopper or at small batch (Positron
+  Atlas, Etched), or projections for chips that do not yet exist (Asimov, Raptor, MatX One, Sohu). Software
+  maturity (Tenstorrent, Groq 3, d-Matrix) is the most common practical failure.
 
 ## A useful lens: memory "sweep time" (capacity ÷ bandwidth)
 
@@ -168,7 +201,7 @@ pushing to *more* bandwidth per byte, the opposite direction from DIMMs.
 
 **What it is.** A deterministic VLIW "tensor streaming" processor with no external DRAM at all: weights,
 KV cache and activations live in on-chip SRAM. NVIDIA paid about US$20 B for Groq's IP and engineering
-staff (announced Dec 2025) and in March 2026 announced the Groq 3 LPU in "LPX" racks paired with Vera
+staff and in March 2026 announced the Groq 3 LPU in "LPX" racks paired with Vera
 Rubin NVL72 [press][17].
 
 **GroqChip v1 specifications** [vendor spec][16]: GlobalFoundries 14 nm, ~725 mm² (die size from
@@ -334,3 +367,139 @@ hypothesis and the strongest piece of industrial evidence against it. The LPDDR 
 (Qualcomm AI 100 Ultra/AI200, Intel Crescent Island, Positron Asimov) sell on tokens per dollar and capacity
 per card, not on per-user speed.
 
+## Comparison table
+
+"n/p" = not published; "n/f" = not found. Per-chip values; where only card values exist, "card" is noted.
+TFLOPS are dense at the lowest supported precision unless marked. All vendor performance figures are
+claims; "proj." = projection on unreleased silicon. Sweep = capacity ÷ bandwidth [estimate].
+
+| Product (status) | Decode memory type | GB / chip | GB/s / chip | Dense TFLOPS / chip (precision) | W / chip | Chips / system | Sweep | Claimed decode result |
+|---|---|---|---|---|---|---|---|---|
+| NVIDIA B300 (reference) | HBM3e | ~270–288 | ~8,000 | ~13,500 FP4 (108 PF / 8) | n/f here | 8 / HGX | ~35 ms | baseline |
+| Positron Atlas / Archer (shipping) | HBM (FPGA-based) | 32 | n/p | n/p | ≤250 (2 kW system ÷ 8, incl. host) | 8 / 4U server | n/a | Llama 3.1 8B BF16: 280 tok/s/user vs 182 on DGX H200 |
+| Positron Asimov (target 2027) | LPDDR5X (+CXL) | 288–2,304 (864 on-package per press) | 2,760 realizable; CXL ~256 | n/p (~262 est. from 512×128 array) | ~400 | 4 (–8) / Titan | ~310 ms (on-package) | 5× tokens/$ and tokens/W vs Rubin, no model/batch |
+| SambaNova SN40L (shipping) | SRAM + HBM (DDR = capacity tier) | 0.52 / 64 / 1,536 | SRAM 100s TB/s / HBM ~1,800–2,000 / DDR >200 | 638 BF16 | n/f | 8 / node | HBM ~33 ms; DDR ~8 s | 16 sockets: Llama 3.1 70B 457, 405B 129 tok/s/user (spec. decoding) |
+| d-Matrix Corsair (shipping) | SRAM (LPDDR5 = capacity tier) | card: 2 SRAM + 256 LPDDR5 | card: ~150,000 SRAM; 400 LPDDR | card: 9,600 MXINT4; 2,400 MXINT8 | card: 275–550 | 8 cards / server | SRAM ~13 µs; LPDDR ~640 ms | Llama 3 70B: 30,000 tok/s per rack at 2 ms/token (proj.) |
+| d-Matrix Raptor (target Q4 2027) | custom 3D-stacked DRAM | card: 32 | card: >100,000 | n/p | 422 / package | 144 / rack | ~0.3 ms | Kimi K3: ~988–1,000 tok/s/user per rack (proj.) |
+| Groq LPU v1 (shipping) | SRAM only | 0.23 | 80,000 | 750 INT8 TOPS; 188 FP16 | 215 TDP (300 max) | 8 / 4U node; 576 for 70B | ~3 µs | Llama 2 70B INT8: >300 tok/s/user on 576 chips |
+| NVIDIA Groq 3 LPU (2026) | SRAM only | 0.5 | 150,000 | 1,200 FP8 | n/p | 256 / LPX rack | ~3 µs | target 500–1,000 tok/s/user, 1 T model on 4–8 racks with GPUs |
+| Cerebras WSE-3 (shipping) | SRAM only (DRAM KVSS for KV offload) | 44 (wafer) | ~21,000,000 | ~15,600 FP16 dense (SemiAnalysis est.; 125,000 sparse marketed) | ~25,000 | 1 / CS-3; 4 for 70B; 59 for 3 T | ~2 µs | 70B 2,100; 405B 969 tok/s/user (16-bit) |
+| Tenstorrent Blackhole (Galaxy, shipping) | GDDR6 | 32 | 512 | 664 block-FP8 | 300 (card) | 32 / 6U Galaxy | ~63 ms | DeepSeek V3: 300 tok/s/user on 4 Galaxies |
+| MatX One (target 2027) | SRAM weights + HBM KV | n/p | n/p | n/p | n/p | n/p | n/a | >2,000 tok/s/user large MoE (secondary report) |
+| Etched Sohu (not shipping) | HBM3E | 144 | ~4,000 (press est.) | n/p | n/p | 8 / server | ~36 ms | Llama 3 70B FP8: >500,000 tok/s per server |
+| Qualcomm AI 100 Ultra (shipping) | LPDDR4x | card: 128 | card: 548 | card: 870 INT8 TOPS (dense/sparse unlabelled) | card: 150 | n/f | ~234 ms | 100 B model on one card (capacity claim only) |
+| Qualcomm AI200 (2026) | LPDDR | card: 768 | n/p | n/p | n/p | n/p (rack 160 kW) | n/a | none |
+| Intel Crescent Island (sampling H2 2026) | LPDDR5X | 160 (480 ODM) | ~1,500 (leak) | n/p | n/p | n/p | ~107 ms | none |
+| FuriosaAI RNGD (shipping) | HBM3 | 48 | 1,500 | 512 FP8 | 180 | 8 / 3 kW server | ~32 ms | Llama 3 70B: 7 servers 48,727 tok/s vs 1 DGX H100 13,853 |
+| NVIDIA Rubin CPX (announced; reportedly deprioritised) | GDDR7 | 128 | n/f | 30,000 NVFP4 | n/f | 144 + 144 Rubin / rack | n/a | prefill role, not decode |
+| Huawei Ascend 950PR / 950DT | HiBL 1.0 / HiZQ 2.0 HBM | 128 / 144 | 1,600 / 4,000 | 1,000 FP8 | 600–900 (950PR card) | n/f | 80 ms / 36 ms | PR = prefill, DT = decode (vendor roles) |
+
+## Implications and threats for the decode chassis
+
+1. **Nobody shipping streams decode weights from DDR or LPDDR at competitive per-user speed.** SambaNova
+   (DDR), d-Matrix Corsair (LPDDR5), Cerebras (MemoryX, KVSS), and Groq/NVIDIA LPX (host DRAM) all use
+   commodity DRAM strictly as a *capacity* tier feeding a fast tier. The only design that bets decode on
+   LPDDR is Positron Asimov, and it uses on-package LPDDR5X at ~2.8 TB/s per chip, not RDIMMs, and has not
+   taped out. Our design must therefore either (a) show that a DDR5 RDIMM tier can itself be the decode tier
+   at the target TPOT, which requires enough channels that the sweep time over the *touched* bytes fits
+   inside TPOT, or (b) be reframed as a capacity tier attached to GPUs.
+
+2. **Bandwidth per rack unit is the binding constraint, not cost per GB.** [estimate] A 1U board holds
+   roughly 24–32 DIMM slots at one DIMM per channel; at DDR5-6400 (51.2 GB/s per channel) that is ~1.2–1.6
+   TB/s per U, or ~1.7–2.2 TB/s with 8,800 MT/s MRDIMMs. HGX B300 offers ~64 TB/s in roughly 8–10U, i.e.
+   ~6–8 TB/s per U. A DIMM chassis is therefore ~4–6× short on bandwidth per U while being ~10–25× ahead on
+   capacity per U (3–6 TB/U vs ~0.2–0.26 TB/U). It can only win where the workload is capacity-bound:
+   large aggregate KV (many concurrent users × long contexts) at modest per-user speed, sparse MoE with a
+   small active fraction, or many-model serving (SambaNova's CoE result). Our experiments should define
+   these regimes precisely, because the products above show no win outside them.
+
+3. **The industry put cheap memory on prefill, not decode.** NVIDIA Rubin CPX (GDDR7) and Huawei 950PR
+   (low-cost HiBL HBM) both pair a cheaper memory with the *compute-bound* phase and keep HBM for decode
+   (Huawei 950DT: 4 TB/s). Qualcomm (AI200 → AI250 near-memory compute) and d-Matrix (LPDDR → 3D DRAM)
+   moved away from plain commodity DRAM in their successors. This is the strongest evidence against our
+   hypothesis and must be answered head-on in the deck.
+
+4. **Per-user speed is where the money is, and DRAM cannot reach the premium tier.** The most valued
+   decode-specialised products (Groq → NVIDIA US$20 B; Cerebras; d-Matrix Raptor; MatX) target 500–3,000
+   tokens/s/user. The DIMM chassis competes only in the "bulk" tier (tens of tokens/s/user), where the HGX
+   baseline at large batch is also strongest. We must compare at matched TPOT of roughly 20–50 ms and show the
+   cost per token there, and state openly that we cede the low-TPOT tier.
+
+5. **Interconnect is the hidden cost.** Every multi-chip decode product needed chip-to-chip bandwidth of the
+   same order as its memory bandwidth: Positron Asimov ~2 TB/s per chip, Groq 3 LPU 2.5 TB/s, Tenstorrent
+   Blackhole 10 × 400 GbE (~0.5 TB/s), d-Matrix ~1 TB/s die-to-die, Cerebras pipelines because its off-wafer
+   I/O is only ~150 GB/s. A chassis of many modest chips must budget for a scale-up fabric that supports
+   tensor and expert parallelism at sub-millisecond per-layer latency; pipeline parallelism (Cerebras's
+   choice) avoids bandwidth but multiplies the number of in-flight batches needed to keep stages busy.
+
+6. **Supporting evidence exists, but it is about capacity, not bandwidth.** SambaNova's 19× footprint
+   reduction for many-expert serving, Cerebras needing 59 wafers (~1.5 MW) for one 3 T-parameter model,
+   Groq needing 576 chips and 144 hosts for a 70B model, and Positron's investors' bet all show that capacity
+   is expensive on bandwidth-first machines. The decode chassis is credible as the high-capacity tier for
+   KV caches and idle experts, possibly in an attention/FFN or hot/cold split like NVIDIA LPX + Vera Rubin.
+
+7. **Compute sizing at the knee is validated as a design choice.** Positron Asimov's ~95–380 FLOP/byte
+   (estimate) and Qualcomm AI 100 Ultra's modest compute per GB/s show vendors do size compute to the decode
+   roofline, while Tenstorrent (~1,300 FLOP/byte) and Etched (compute-heavy, batch in the thousands) show the
+   opposite bet. Etched's critique by The Register — large batch is limited by KV capacity — is the argument
+   for our capacity-heavy design, provided that per-user speed at those batches stays acceptable.
+
+8. **Software is the most common failure point.** Tenstorrent's hands-on review, d-Matrix's lack of BF16,
+   Groq 3's lack of CUDA and NVFP4 at launch, and SambaNova's dataflow compiler all show that a new
+   accelerator spends years reaching parity with vLLM/SGLang/TensorRT-LLM on GPUs. Our cost model should
+   include a software-maturity discount or use only kernels we can demonstrate.
+
+9. **Claims to treat with suspicion.** Positron's "<30 % GPU bandwidth utilisation" (we should measure
+   attained HBM bandwidth on decode in our GPU calibration runs), Atlas vs Hopper on an 8B model, Etched's
+   500,000 tokens/s with 128 output tokens, d-Matrix projections, and every number for chips that have not
+   taped out (Asimov, Raptor, MatX One, Sohu).
+
+## Sources
+
+All accessed 2026-12-04. "Snippet" means only a search-result summary was seen, not the full page.
+
+1. Positron AI, Atlas product page (specs, Llama 3.1 8B benchmark table). https://positron.ai/atlas
+2. Positron AI, Asimov product page (memory, bandwidth, TDP, array, interconnect, claims vs Rubin). https://positron.ai/asimov
+3. The Register, "Positron: we don't need no fancy HBM to compete with Nvidia's Rubin", 2026-02-04. https://www.theregister.com/2026/02/04/positron_hbm_no_need/
+4. Tom's Hardware, "Positron AI says its Atlas accelerator beats Nvidia H200 on inference in just 33% of the power" (snippet). https://www.tomshardware.com/tech-industry/artificial-intelligence/positron-ai-says-its-atlas-accelerator-beats-nvidia-h200-on-inference-in-just-33-percent-of-the-power-delivers-280-tokens-per-second-per-user-with-llama-3-1-8b-in-2000w-envelope
+5. EE Times Asia, "Startup takes on Nvidia with FPGA-based AI" (title/snippet only). https://www.eetasia.com/startup-takes-on-nvidia-with-fpga-based-ai/
+6. BittWare, Positron Atlas page (snippet). https://www.bittware.com/products/positron-atlas/
+7. Tech Times, "Positron AI raises $875M to prove commodity memory can beat HBM inference", 2026-09-12. https://techtimes.com/articles/327400/20260912/positron-ai-raises-875m-prove-commodity-memory-can-beat-hbm-inference.htm
+8. Prabhakar et al., "SambaNova SN40L: Scaling the AI Memory Wall with Dataflow and Composition of Experts", arXiv:2405.07518v2 (MICRO 2024). https://arxiv.org/html/2405.07518v2
+9. d-Matrix, "d-Matrix launches Corsair for AI inference without GPUs, HBM" and homepage projections (snippet). https://www.d-matrix.ai/announcements/d-matrix-launches-corsair-for-ai-inference-without-gpus-hbm/
+10. Chips and Cheese, "d-Matrix Corsair: 256GB of LPDDR for …". https://chipsandcheese.com/p/d-matrix-corsair-256gb-of-lpddr-for
+11. ServeTheHome, "d-Matrix presents Corsair, an in-memory computing architecture for inference at Hot Chips 2025". https://www.servethehome.com/d-matrix-presents-corsair-an-in-memory-computing-architecture-for-inference-at-hot-chips-2025/ (slides: https://hc2025.hotchips.org/assets/program/conference/day2/24_dMatrix_Bhoja_final.pdf, not read)
+12. Converge Digest, "d-Matrix ramps Corsair AI inference platform into full production" (title only). https://convergedigest.com/d-matrix-ramps-corsair-ai-inference-platform-into-full-production/
+13. Tom's Hardware, "d-Matrix stacks its AI accelerator directly on custom DRAM for 100 TB/s per card", 2026-08-26. https://www.tomshardware.com/tech-industry/semiconductors/d-matrix-stacks-its-ai-accelerator-directly-on-custom-dram-for-100-tbs-per-card
+14. The Next Platform, "Startup d-Matrix will pair its Raptor memory-based XPU to Nvidia rackscale iron", 2026-09-10. https://www.nextplatform.com/compute/2026/09/10/startup-d-matrix-will-pair-its-raptor-memory-based-xpu-to-nvidia-rackscale-iron/5295601
+15. Counterpoint Research, "The trillion bottleneck: d-Matrix, HBM, DRAM" (snippet only). https://counterpointresearch.com/cn/insights/the-trillion-bottleneck-dmatrix-hbm-dram-ai-blog
+16. Groq, GroqChip Processor Product Brief v1.7 (now 404; figures via search snippet and ALCF docs), GroqNode and GroqRack briefs (snippets). https://groq.com/wp-content/uploads/2024/08/GroqChip™-Processor-Product-Brief-v1.7.pdf ; https://docs.alcf.anl.gov/ai-testbed/groq/system-overview/ ; https://groq.com/wp-content/uploads/2024/02/GroqRack™-Compute-Cluster-Product-Brief-v1.0-1.pdf
+17. The Register, NVIDIA LPX / Groq 3 deep dive, 2026-03-19. https://www.theregister.com/2026/03/19/nvidia_lpx_deep_dive/
+18. SemiAnalysis, "Groq Inference Tokenomics: Speed, But At What Cost?" (free portion only). https://newsletter.semianalysis.com/p/groq-inference-tokenomics-speed-but
+19. The Next Platform, "Groq says it can deploy 1 million AI inference chips in two years", 2023-11-27. https://www.nextplatform.com/2023/11/27/groq-says-it-can-deploy-1-million-ai-inference-chips-in-two-years/
+20. Cerebras, press release on the third-generation Wafer Scale Engine (snippet). https://www.cerebras.ai/press-release/cerebras-announces-third-generation-wafer-scale-engine
+21. SemiAnalysis, "Cerebras: Faster Tokens Please" (free portion only). https://newsletter.semianalysis.com/p/cerebras-faster-tokens-please
+22. The Next Platform, "Cerebras goes hyperscale with third-gen waferscale supercomputers", 2024-03-14 (MemoryX capacities via snippet). https://www.nextplatform.com/ai/2024/03/14/cerebras-goes-hyperscale-with-third-gen-waferscale-supercomputers/1642584
+23. Cerebras blog, "How we deploy trillion-parameter frontier models on Cerebras". https://www.cerebras.ai/blog/how-we-deploy-trillion-parameter-frontier-models-on-cerebras
+24. The Register, Cerebras AI inference launch, 2024-08-27. https://www.theregister.com/2024/08/27/cerebras_ai_inference/
+25. The Register, Cerebras as a decode tier with prefill offloaded (snippet only). https://www.theregister.com/a/5289286
+26. Cerebras, "Cerebras Inference: Llama 3.1 405B" press release (snippet). https://www.cerebras.ai/press-release/cerebras-inference-llama-405b
+27. Tenstorrent, Blackhole product page. https://tenstorrent.com/hardware/blackhole
+28. Tenstorrent, Galaxy product page. https://tenstorrent.com/hardware/galaxy
+29. flopper.io, Tenstorrent Galaxy Blackhole spec sheet (snippet). https://flopper.io/system/tenstorrent-galaxy-blackhole/spec-sheet
+30. The Register, "Tenstorrent Galaxy Blackhole AI servers GA", 2026-04-28. https://theregister.com/2026/04/28/tenstorrent_galaxy_blackhole_ai_servers_ga
+31. The Register, "Tenstorrent QuietBox tested", 2025-11-27 (cited via [30]). https://www.theregister.com/2025/11/27/tenstorrent_quietbox_review/
+32. MatX, "MatX One and our Series B", 2026-02-24. https://matx.com/research/series_b
+33. SiliconANGLE, "Chip startup MatX raises $500M …", 2026-02-24 (snippet). https://siliconangle.com/2026/02/24/chip-startup-matx-raises-500m-speed-large-language-models/
+34. TechPowerUp, "AI startup Etched unveils transformer ASIC claiming 20x speed-up over NVIDIA H100", 2024-06-25 (snippet). https://www.techpowerup.com/323887/
+35. The Register, Etched Sohu, 2024-06-26. https://www.theregister.com/2024/06/26/etched_asic_ai/
+36. Qualcomm, Cloud AI 100 Ultra product page and launch blog (snippets). https://www.qualcomm.com/data-center/cloud-ai-100-ultra ; https://www.qualcomm.com/news/onq/2023/11/introducing-qualcomm-cloud-ai-100-ultra
+37. Qualcomm, "Qualcomm unveils AI200 and AI250" press release, 2025-10 (snippet). https://www.qualcomm.com/news/releases/2025/10/qualcomm-unveils-ai200-and-ai250-redefining-rack-scale-data-cent
+38. ServeTheHome, "Qualcomm announces new integrated AI racks with 768GB cards and a 200MW AI deal". https://www.servethehome.com/qualcomm-announces-new-integrated-ai-racks-with-768gb-cards-and-a-200mw-ai-deal/
+39. Intel Newsroom, "Intel to expand AI accelerator portfolio with new GPU" (Crescent Island); TechSpot and Tom's Hardware on capacity and board (snippets). https://newsroom.intel.com/artificial-intelligence/intel-to-expand-ai-accelerator-portfolio-with-new-gpu ; https://www.techspot.com/news/112608-intel-crescent-island-gpu-supports-up-480gb-lpddr5x.html
+40. NVIDIA, HGX platform page (HGX B300 / B200 specs). https://www.nvidia.com/en-us/data-center/hgx/
+41. NVIDIA, "NVIDIA unveils Rubin CPX" press release, 2025-09 (snippet). https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference
+42. SemiAnalysis, "Another giant leap: the Rubin CPX specialized accelerator rack" (snippet only). https://newsletter.semianalysis.com/p/another-giant-leap-the-rubin-cpx-specialized-accelerator-rack
+43. Huawei, Eric Xu keynote at Huawei Connect 2025 (snippet). https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech
+44. Tom's Hardware, "Huawei unveils Ascend roadmap backed by in-house HBM" (snippet); TrendForce on Atlas 350, 2026-03-23 (snippet). https://tomshardware.com/tech-industry/semiconductors/huawei-unveils-ascend-roadmap-backed-by-in-house-hbm ; https://www.trendforce.com/news/2026/03/23/news-huawei-debuts-atlas-350-on-ascend-950pr-with-in-house-hbm-touting-2-8x-h20-performance/
+45. FuriosaAI, RNGD product and spec pages (snippets). https://furiosa.ai/rngd ; https://furiosa.ai/renegade-spec

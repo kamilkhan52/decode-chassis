@@ -56,6 +56,7 @@ sources:
   anandtech_cmmb: {url: "https://www.anandtech.com/show/21333", accessed: 2026-12-04}
   samsung_cmmd: {url: "https://semiconductor.samsung.com/cxl-memory/cmm-d/", accessed: 2026-12-04}
   syn_ddr5_phy: {url: "https://www.synopsys.com/designware-ip/interface-ip/ddr/ddr54-phy.html", accessed: 2026-12-04}
+  semi_rubin_cpx: {url: "https://newsletter.semianalysis.com/p/another-giant-leap-the-rubin-cpx-specialized-accelerator-rack", accessed: 2026-12-04}
   syn_lp5x_phy: {url: "https://www.synopsys.com/designware-ip/interface-ip/ddr/lpddr5x54x-phy.html", accessed: 2026-12-04}
 
 # ---------------------------------------------------------------------------------------------
@@ -189,6 +190,11 @@ memory:
       CXL expanders today put 2-6 DDR5 channels behind one x16 link (64 GB/s Gen5, 128 GB/s Gen6 per direction).
       For a decode chassis that wants bandwidth, a CXL hop caps each expander at the link rate, so the compute side
       must have enough CXL lanes: matching 64 TB/s needs ~1,000 Gen5 x16 links or ~500 Gen6 x16 links. [derived]
+  gddr7:
+    per_chip_gbs_at_32gbps: {value: 128, tag: derived, note: "32-bit device x 32 Gb/s / 8"}
+    densities_gb: {values: [2, 3, 4], tag: estimate, note: "16, 24 Gb shipping; 32 Gb implied by Rubin CPX 128 GB"}
+    rubin_cpx: {capacity_gb: 128, bw_tbs: 2.0, bus_bits: 512, tag: press, src: semi_rubin_cpx, note: "NVIDIA states 128 GB GDDR7; ~2 TB/s and 32 Gbps x 512-bit are analyst inference; 128 GB on 512-bit implies clamshell 32 Gb parts [estimate]"}
+    observation: "GDDR trades capacity for cheap bandwidth: ~2-4 GB per 128 GB/s device, i.e. capacity/bandwidth ~ 16-31 ms, close to the decode sweet spot of bandwidth x TPOT. [derived]"
   nand: {see: "docs/lit/C_flash_for_inference.md (filled from the flash literature survey)"}
 
 # ---------------------------------------------------------------------------------------------

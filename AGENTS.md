@@ -75,8 +75,9 @@ Steps: the plan's "Search track" (S0–S4).
 - **Claude sign-in (resolved 2026-12-04):** worker sessions authenticate with a one-year token from
   `claude setup-token`. Kamil approved it on 2026-12-04, and it expires around 2027-12-04. The token is in
   `~/.config/decode-chassis/claude_oauth_token` (mode 600, never commit or print it), and `ops/run_worker.sh` exports it as
-  `CLAUDE_CODE_OAUTH_TOKEN`. With the token set, headless sessions have the Artifact tool, and a republish was tested.
-  If a session finds no Artifact tool, check that this variable is set. If Claude fails with sign-in errors, the
+  `CLAUDE_CODE_OAUTH_TOKEN`. The token alone does not give headless sessions the Artifact tool: `claude -p` offers it only
+  with `CLAUDE_CODE_ENTRYPOINT=t3-code`, which run_worker.sh also exports (found and tested 2026-12-05). If a session finds
+  no Artifact tool, check that both variables are set in run_worker.sh. If Claude fails with sign-in errors, the
   watchdog switches to Codex and retries Claude every 6 h. Codex sessions cannot publish the claude.ai deck. They keep
   the vault deck current instead.
 

@@ -39,6 +39,9 @@ cd "$REPO"
 # One-year token from `claude setup-token` (created 2026-12-04, kept outside the repo, mode 600).
 TOKF=/Users/kamil/.config/decode-chassis/claude_oauth_token
 [ -s "$TOKF" ] && export CLAUDE_CODE_OAUTH_TOKEN="$(cat "$TOKF")"
+# Headless `claude -p` only offers the Artifact tool (deck publishing) under this entrypoint;
+# without it ToolSearch finds no Artifact even with the token (tested 2026-12-05).
+export CLAUDE_CODE_ENTRYPOINT=t3-code
 if [ "$provider" = claude ]; then
   perl -e 'alarm shift; exec @ARGV' "$SESSION_CAP" \
     claude --dangerously-skip-permissions -p "$prompt" --model claude-opus-5-5 \

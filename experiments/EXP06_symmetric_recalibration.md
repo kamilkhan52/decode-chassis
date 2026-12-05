@@ -68,3 +68,33 @@ headline at GPU-equal overheads lands at 1.1–1.3×, still conditional, with th
 CPU only on the Mac: the refit takes minutes; the cases take about 1.5 h on 4 niced workers. No GPU time. The
 measurement that would settle the mechanism (MLA decode attention at 1–4k query tokens and 8k context on a
 Blackwell GPU) needs GPU time and a separate preregistration (Plan 6.2).
+
+---
+
+## Refit results (2026-12-05 00:05–00:15, before any case) `[model]` tools/calibrate_gpu.py --measured-lengths, tools/fit_mtp.py --exp06, tools/exp06_accept.py
+
+| Fit | Attention eff. | α | (a) B300 8k/1k median | (b) model ÷ measured at 35 | (c) GB300 hold-out | (d) training | Pass |
+|---|---|---|---|---|---|---|---|
+| EXP01 (reference) | 0.318 | 0.708 | 11.5 % | 0.61 | 7.1 % | 11.7 % | – |
+| Primary (all runs, corrected lengths and batch) | 0.267 | 0.703 | 10.2 % ✓ | 0.57 ✗ | 8.0 % ✗ | 12.3 % ✓ | **no** |
+| Fallback 1 (decode-only runs) | 0.316 | 0.759 | 18.2 % ✗ | 0.63 ✗ | 9.0 % ✗ | 10.1 % ✓ | **no** |
+
+(The GB300 reference for (c) is EXP01's own value recomputed by the same script on the same points, 7.1 %; the 10.5 % in the
+preregistration was EXP03's non-MTP figure on a different subset. Both refits fail (b) by a wide margin either way.)
+In every fit the two large-batch B300 8k/1k points that bracket 35 tok/s per user stay at +40–42 % (+33 % at best), while the
+median is fine. The corrected measured frontier is 45,281 tok/s per server at 35 tok/s per user (−6 % from 48,193).
+**So fallback 2 applies** (EXP01's model; the symmetric ratio as co-headline). Cases launched 00:15.
+
+## Exploratory diagnosis of the gap (Plan 3.8; post hoc, not adopted, no case uses it)
+Three candidate mechanisms were each given one extra parameter and refitted on all runs:
+1. *Blackwell Ultra's doubled softmax-exponential (SFU, MUFU.EX2) throughput* (arXiv 2610.00049; arXiv 2603.00040): an own
+   attention efficiency for B300/GB300, trained on B300 only. Fit: 0.30 against 0.25 for other Blackwell parts (+20 %,
+   not 2×). The large-batch B300 points stay +33 %, and (b) and (c) still fail (results/EXP06/explore_ultra/).
+2. *Two-microbatch overlap of collectives with compute* (DeepSeek dual-batch overlap, SGLang TBO): an overlap fraction.
+   It fits to zero (results/EXP06/explore_overlap/).
+3. *The MLA attention FLOP count:* checked by hand. Weight-absorbed MLA, 2·128·(512+64) + 2·128·512 = 278,528 FLOPs per
+   cached token per layer, is correct.
+None explains the gap. A high attention efficiency fits those runs and contradicts the rest of the 1,220. What remains
+is a kernel effect specific to large batch × long context in TensorRT-LLM on B300, or the batch estimate for those runs.
+Only a measurement can separate them: MLA decode attention at 1–4k query tokens and 8k context on a Blackwell GPU
+(Plan 6.2, needs its own preregistration and GPU time).

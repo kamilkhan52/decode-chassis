@@ -38,14 +38,16 @@ HW = {
     "h100":  dict(bw=3.35e12, cap=80e9,  fp4=None,   fp8=1.979e15, bf16=0.989e15, link=450e9, scaleout=50e9, hopper=True),
     "h200":  dict(bw=4.8e12,  cap=141e9, fp4=None,   fp8=1.979e15, bf16=0.989e15, link=450e9, scaleout=50e9, hopper=True),
     "b200":  dict(bw=8.0e12,  cap=180e9, fp4=9.0e15, fp8=4.5e15,   bf16=2.25e15,  link=900e9, scaleout=50e9, hopper=False),
-    "b300":  dict(bw=8.0e12,  cap=268e9, fp4=13.5e15, fp8=4.5e15,  bf16=2.25e15,  link=900e9, scaleout=100e9, hopper=False),
+    "b300":  dict(bw=8.0e12,  cap=268e9, fp4=13.5e15, fp8=4.5e15,  bf16=2.25e15,  link=900e9, scaleout=100e9, hopper=False,
+                  ultra=True),
     "gb200": dict(bw=8.0e12,  cap=186e9, fp4=10.0e15, fp8=5.0e15,  bf16=2.5e15,   link=900e9, scaleout=50e9, nvl_domain=72, hopper=False),
     # RTX PRO 6000 Blackwell Server Edition: 96 GB GDDR7, ~1.6 TB/s (CDW listing; workstation edition 1.79 TB/s),
     # 600 W, PCIe 5.0 x16 only (no NVLink). Dense FP4 ~2 PF from NVIDIA's "4,000 AI TOPS" (sparse) [estimate];
     # FP8 and BF16 assumed 1/2 and 1/4 of that [estimate].
     "rtx6000pro": dict(bw=1.6e12, cap=96e9, fp4=2.0e15, fp8=1.0e15, bf16=0.5e15, link=64e9, scaleout=50e9,
                        hopper=False),
-    "gb300": dict(bw=8.0e12,  cap=278e9, fp4=15.0e15, fp8=5.0e15,  bf16=2.5e15,   link=900e9, scaleout=100e9, nvl_domain=72, hopper=False),
+    "gb300": dict(bw=8.0e12,  cap=278e9, fp4=15.0e15, fp8=5.0e15,  bf16=2.5e15,   link=900e9, scaleout=100e9, nvl_domain=72, hopper=False,
+                  ultra=True),
 }
 
 MODEL_KEY = {"dsr1": "deepseek_v3", "llama70b": "llama31_70b", "gptoss": "gpt_oss_120b",
@@ -67,6 +69,12 @@ class Params:
     # Fixed overheads scale as (hidden / 7168)^tau_hidden_exp (Plan 3.2: per-model refits give 58 / 37 / 28 us per
     # layer for DeepSeek / Qwen3.5 / gpt-oss, i.e. ~hidden^0.8). 0 = EXP01 (no scaling). tools/fit_tau_scaling.py.
     tau_hidden_exp: float = 0.0
+    # Decode-attention efficiency on Blackwell Ultra (B300, GB300), whose special-function units for the softmax
+    # exponentials have twice Blackwell's throughput. 0 = same as eta_attn (EXP01-EXP06). Plan 3.8, exploratory.
+    eta_attn_ultra: float = 0.0
+    # Fraction of collective time hidden under compute, e.g. by two-microbatch overlap (DeepSeek's dual-batch overlap,
+    # SGLang TBO, TRT-LLM overlap scheduling). 0 = no overlap (EXP01-EXP06). Plan 3.8, exploratory.
+    overlap: float = 0.0
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -161,11 +169,13 @@ class StepBreakdown:
     t_draft: float = 0.0       # MTP drafting passes (EXP03)
     accept: float = 1.0        # tokens emitted per sequence per step (1 without speculative decoding)
     draft: int = 0
+    overlap: float = 0.0       # fraction of the collectives hidden under compute (Plan 3.8, exploratory; 0 = EXP01-06)
 
     @property
     def t_step(self) -> float:
+        hidden = self.overlap * min(self.t_comm, self.t_nonexpert + self.t_expert + self.t_attn)
         return (self.t_nonexpert + self.t_expert + self.t_attn + self.t_comm + self.t_fixed
-                + self.t_prefill_share + self.t_draft)
+                + self.t_prefill_share + self.t_draft - hidden)
 
     @property
     def tpot(self) -> float:
@@ -286,6 +296,8 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
     # FP8 KV on Blackwell runs FP8 attention math (TRT-LLM / FlashInfer MLA generation kernels); else BF16.
     a_rate = hw["fp8"] if (pr.kv_b == 1.0 and not hw["hopper"]) else hw["bf16"]
     eta_a = P.eta_attn_hopper if hw["hopper"] else P.eta_attn
+    if hw.get("ultra") and P.eta_attn_ultra > 0:       # Blackwell Ultra: doubled softmax (SFU) throughput (Plan 3.8)
+        eta_a = P.eta_attn_ultra
     tm, tc = kv_bytes / bw, a_flops / (a_rate * eta_a)
     t_at = max(tm, tc)
     bound["attn"] = "mem" if tm >= tc else "compute"
@@ -316,4 +328,4 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
         t_req = pf_flops / (n * rate[pr.expert_rate] * P.eta_prefill)
         t_pf = B * t_req / osl
 
-    return StepBreakdown(t_ne, t_ex, t_at, t_comm, t_fixed, t_pf, B, bound)
+    return StepBreakdown(t_ne, t_ex, t_at, t_comm, t_fixed, t_pf, B, bound, overlap=P.overlap)

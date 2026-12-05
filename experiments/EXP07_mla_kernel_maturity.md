@@ -1,0 +1,110 @@
+# EXP07: how much MLA decode-attention speed does a new chip lose to kernel immaturity?
+
+Preregistered 2026-12-05 01:10 PT (Claude Opus 5.5, session 6), before any GPU job. Plan items 3.8 and 6.2.
+
+## Why
+EXP06 left the DeepSeek-R1 answer hanging on one unexplained effect. The B300 runs at batch 1–2k and 8k context are
+about 40 % faster than any global fit of our step model allows. The follow-up (EXP06 note, "Plan 3.8 follow-up") traced
+the residual to TensorRT-LLM at large batch on every Blackwell GPU: SGLang runs fit, and a TensorRT-LLM-only attention
+efficiency explains about half. So the residual is software. A chassis chip shares it only if its own MLA decode kernels
+are as good as NVIDIA's best. The two EXP06 readings bracket that: "as fitted" (1.01× tokens per dollar at GPU-equal
+overheads) and "shared error" (1.57×). Neither is a hardware fact. What can be measured on GPUs we can reach is the
+**kernel-maturity gap**: how far a generic, portable kernel (the kind a new chip has at launch) falls behind the most
+mature public kernel on the same silicon, at the shapes that matter.
+
+The chassis step model gives attention a large share of the step: in the EXP06 headline design (24 chips × 16 GDDR7 ×
+3 GB, 750 FLOP per byte, MTP draft 2) attention is 17.1 ms of a 63 ms step `[model]` results/EXP06/run/cases/
+deepseek_v3_fp4_35_gpu_equal_overheads.json. Its attention efficiency is EXP01's fitted 0.318 of FP8 peak, fitted
+mostly on TensorRT-LLM Blackwell runs, so the chassis is already credited with near-TensorRT-LLM attention.
+
+## Questions
+1. **Maturity ratio R:** at the headline shapes, what fraction of the fastest available kernel's throughput does a generic
+   Triton kernel reach? (R = t_best / t_generic.)
+2. **Draft-depth scaling:** does the best kernel's time grow in proportion to the query tokens per sequence (q_len 1–4,
+   i.e. MTP draft 0–3), as the compute-bound model assumes, or more slowly?
+3. **Model check:** is the best kernel's attained efficiency on H100 consistent with the model's Hopper attention
+   efficiency (EXP01 fit: 0.60 of BF16 peak)?
+
+## Part A (model only): the headline as a function of the chassis's attention efficiency
+`tools/run_exp07_eta.py` reruns EXP06's DeepSeek-R1 35 tok/s per user case (full chassis design search, GPU side
+unchanged) with the chassis's eta_attn set to 0.10, 0.15, 0.18, 0.25, 0.318, 0.40, 0.50, 0.60 and 0.80, in the
+GPU-equal-overheads and reference settings. At 0.318 it must reproduce EXP06 (1.01× and 0.89×); that is the check that
+the override works. **Deviation, stated now:** Part A was launched at 01:03, about seven minutes before this note was
+written. It is a deterministic sweep over a grid fixed in the script; no choice in it depends on its output.
+
+## Part B (GPU measurement)
+**Hardware** (Cashew; no Blackwell GPU is reachable, and Alpine has no live ControlMaster):
+- **H100 NVL** (engineering-gpu1, partition coe_gpu): HBM3 3.9 TB/s, BF16 dense 835.5 TFLOPS `[vendor spec]`
+  (NVIDIA H100 datasheet: 1,671 TFLOPS with sparsity). Hopper, so the most mature public MLA kernels run here.
+- **L40S or RTX 6000 Ada** (barnes-gpu1 / chiu-gpu1, partition all; probes 839492–839493, driver 560.35.03): GDDR6
+  864 / 960 GB/s, BF16 dense 362 / 364 TFLOPS `[vendor spec]` (NVIDIA L40S datasheet, 733 TFLOPS sparse; RTX 6000 Ada
+  datasheet, 1,457 FP8 TFLOPS sparse). A GDDR part with about 400 BF16 FLOP per byte, close to a chassis chip, and with
+  less mature MLA kernels (no FlashMLA, no FlashInfer fa3).
+- Achievable peaks are measured in the same job (8192³ BF16 GEMM; 2 GiB device copy), so no conclusion rests on the
+  spec sheets alone.
+
+**Kernels** (each skipped with the reason recorded if unavailable): FlashMLA (DeepSeek, Hopper only; HEAD, or the last
+commit before 2025-04-01 if HEAD does not build with nvcc 12.4), FlashInfer `BatchMLAPagedAttentionWrapper` with the fa3
+(Hopper) and fa2 backends, **triton_generic** (`calib/gpu/triton_mla.py`: textbook flash-decoding, split-KV with online
+softmax and a reduction, autotuned over eight tile shapes, nothing else), and torch_unfused (two cuBLAS batched GEMMs and
+a softmax, no fused kernel). torch 2.6.0 + CUDA 12.4. TensorRT-LLM is not attempted: its current wheels need CUDA 12.8+,
+the nodes' driver supports 12.6, and its MLA generation kernels target Blackwell, which we cannot reach.
+
+**Shapes:** DeepSeek-V3/R1 weight-absorbed MLA, 128 query heads (attention data-parallel, as in the B300 runs and the
+chassis optimum), latent 512 + rope 64, BF16 KV in 64-token pages with a shuffled page table. Batch per GPU 1, 8, 32,
+64, 128, 256, 512; context 2k, 8k, 16k; query tokens per sequence 1–4 (causal among the drafts). Cases that do not fit
+in memory are skipped. Timing: Triton `do_bench`, median, L2 flushed between repetitions, after a warm-up call that
+includes JIT compilation and autotuning. Each kernel is first checked against an fp32 reference (3 sequences of
+unequal length, q_len 1–4); a kernel whose maximum absolute error exceeds 0.05 is excluded from the analysis.
+
+**Headline cells:** context 8k; batch 32 and 64 (the chassis regime: the EXP06 design runs about 35 sequences per
+attention group) and 128 and 256 (the B300 regime: 1–2k sequences over 8 GPUs); q_len 1–4. 16 cells per GPU.
+
+**Frozen code (sha256):** bench_mla.py 0c6a2183…537d, triton_mla.py 0a034988…58ac, bench.sbatch 6e2e1afd…b6,
+env_build.sbatch ec2c189a…c0a8, tools/run_exp07_eta.py f1d43410…f9 (full hashes in the session 6 log). Any later change
+to them is a logged deviation.
+
+**Budget:** GPU: two jobs of at most 1.5 h (H100 NVL and one Ada GPU), ≤ 3 GPU-hours; one rerun each if a job is
+pre-empted or fails for an environment reason (≤ 6 GPU-hours total). CPU: environment build ≤ 32 CPU-hours (16 cores ×
+2 h, mostly idle), Part A ≈ 3 CPU-hours on the Mac. All logged in the compute ledger.
+
+## Analysis (fixed now)
+- **R** per GPU = median over the headline cells of t_best / t_generic, where "best" is the fastest correct kernel in
+  that cell. Report R for the chassis cells (batch 32–64) and the B300 cells (128–256) separately, and per q_len.
+- **New-chip attention efficiency** eta_new = R_H100 × 0.318. H100 is used because there the best kernel (FlashMLA) is
+  the most mature public MLA kernel, as TensorRT-LLM's is on Blackwell. The new-chip DeepSeek-R1 ratio is read from
+  Part A at eta_new by linear interpolation, in the GPU-equal-overheads and reference settings.
+- **Draft-depth scaling:** t(q_len 4) / t(q_len 1) for the best kernel at the headline cells, against the model's
+  prediction for the same GPU (`model/gpu_step.py` attention term: max of memory time and compute time).
+- **Model check:** the best kernel's attained BF16 efficiency at the headline cells against EXP01's 0.60.
+
+## What supports or refutes what
+- **R_H100 ≥ 0.8:** kernel maturity is cheap. A new chip can expect near-best attention, the as-fitted reading is not
+  optimistic for a new chip, and Plan 3.8's "shared error" reading stays admissible as the mature-software upper bound.
+  The DeepSeek range stays [as fitted, shared error].
+- **0.5 ≤ R_H100 < 0.8:** maturity costs real speed. The deck reports three DeepSeek numbers: at launch (eta_new),
+  with mature software (as fitted), and the shared-error bound. The verdict's central number becomes the at-launch one.
+- **R_H100 < 0.5:** as above, and the risk list gains "the chassis needs a FlashMLA-class kernel effort before it
+  matches the GPU" as a first-order risk.
+- **Draft-depth ratio ≤ 3.0 for the best kernel while the model predicts ≥ 3.6:** the model misses multi-query KV
+  sharing. That is a structural change to the attention term for both sides; it gets its own follow-up, and EXP06's
+  verdict is not changed by EXP07 alone.
+- The Ada GPU's R is reported as a second data point (a GDDR chip where the best public kernel is itself less mature).
+  If R_Ada and R_H100 differ by more than 0.2, both are shown and the H100 rule above still decides.
+
+## Prior (written before any measurement)
+R_H100 ≈ 0.4–0.6 (FlashMLA is hand-scheduled for Hopper's TMA and warp-group MMA; a textbook Triton kernel usually
+reaches roughly half). R_Ada ≈ 0.6–0.9 (FlashInfer fa2 is less specialised there). Draft-depth ratio for FlashMLA ≈ 3.2–3.8.
+Best-kernel BF16 efficiency on H100 at the headline cells ≈ 0.5–0.65, consistent with EXP01's 0.60.
+
+## Limitations stated in advance
+- Hopper and Ada stand in for Blackwell; TensorRT-LLM itself is not measured. R measures the gap between generic and best
+  public kernels on a mature GPU, not the gap TensorRT-LLM opens on B300.
+- BF16 attention only. The chassis model runs DeepSeek attention in FP8; R is assumed to carry over.
+- A single attention layer is timed in isolation; launch overheads between layers are part of the per-layer fixed cost
+  in the step model, not of this measurement.
+- The generic kernel is ours. It is frozen before measurement and deliberately plain; a better generic kernel would
+  raise R. Its source is in the repo for anyone to improve.
+
+## Results
+(to be filled in after the runs)

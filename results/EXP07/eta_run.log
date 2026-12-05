@@ -1,0 +1,2 @@
+{"setting": "gpu_equal_overheads", "eta_attn": 0.1, "per_usd": 0.533, "throughput": 0.126, "design": "24 x 16 gddr7 x 2 GB, 750 FLOP/B, 8 lanes, draft 2", "ms_attn": 20.9, "tpot_ms": 28.57}
+{"setting": "gpu_equal_overheads", "eta_attn": 0.15, "per_usd": 0.653, "throughput": 0.181, "design": "32 x 16 gddr7 x 2 GB, 500 FLOP/B, 8 lanes, draft 2", "ms_attn": 22.54, "tpot_ms": 28.57}

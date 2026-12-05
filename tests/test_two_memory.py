@@ -99,3 +99,27 @@ def test_two_memory_design_builds_and_sums():
 def test_second_memory_units_limit_reported():
     r = ev.score(ev.validate({**BASE, "second_memory": {**SECOND, "units_per_chip": 80}}))
     assert r["combined_score"] == 0.0 and "second_memory.units_per_chip" in r["error"]
+
+
+@pytest.mark.parametrize("B", [8.0, 64.0, 256.0])
+def test_latent_overlap_respects_weight_memory_bound(B):
+    # Review finding 1: with placement "latent" the index keys share the weight memory, so the overlapped step can never
+    # beat (weights read by both halves + all index keys) / bandwidth of the first memory.
+    m = W["models"]["deepseek_v32"]
+    ctx = 131072
+    lat = {**TWO, "pool2": {**TWO["pool2"], "bw": ONE["bw"] / 8, "placement": "latent", "overlap": False}}
+    ov = {**lat, "pool2": {**lat["pool2"], "overlap": True}}
+    half = step_time(lat, "deepseek_v32", "fp4", 8, 8, True, B / 2, ctx, FREE)
+    s = step_time(ov, "deepseek_v32", "fp4", 8, 8, True, B, ctx, FREE)
+    idx_time = (B / 8) * ctx * index_bytes_per_token(m) / ONE["bw"]
+    assert s.t_step >= (2 * (half.t_nonexpert + half.t_expert) + idx_time) * (1 - 1e-9)
+
+
+def test_draft_passes_not_hidden_by_overlap():
+    # Review finding 2: MTP draft passes are costed on the plain schedule even when the main pass overlaps.
+    P = Params()
+    slow = {**TWO, "pool2": {**TWO["pool2"], "bw": ONE["bw"] / 4, "overlap": False}}
+    ov = {**slow, "pool2": {**slow["pool2"], "overlap": True}}
+    a = step_time(slow, "deepseek_v3", "fp4", 8, 8, True, 64, 8704, P, draft=2)
+    b = step_time(ov, "deepseek_v3", "fp4", 8, 8, True, 64, 8704, P, draft=2)
+    assert b.t_draft == pytest.approx(a.t_draft, rel=1e-9)

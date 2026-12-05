@@ -184,3 +184,14 @@ grid of 648 GDDR7 + LPDDR5X designs scored at most 0.251 ("latent" placement; th
 lose most, because their KV is read in full every step from the slower memory. The overlap schedule did not win any
 layout at the reference overheads (53 µs per layer paid twice costs more than it hides). These probes only seed islands
 (`search/seeds/two_memory/`); EXP11 is the search.
+
+**Independent review (fresh agent, 2026-12-05 session 8)** of the change found one blocker and one major point, both fixed
+before EXP11's preregistration was final: (1) with placement "latent", the overlap schedule let one half-batch's index-key
+reads and the other half's weight reads use the first memory at the same time (the step could fall below the first memory's
+byte bound; for V3.2 at 128k about 94 % of attention bytes are index keys); the period is now max(weights + index keys,
+attention, shared compute). (2) MTP draft passes took the overlapped breakdown, whose attention time is hidden; they are now
+costed on the plain schedule. Tests cover both. Accepted as known gaps: "latent" means "kv" for models without DSA (the
+prompt says so); memory **background (refresh and standby) power is not modelled** for any memory, so very large, slow
+capacity looks cheaper in power than it is. A DDR5 RDIMM draws a few watts at idle [estimate], about 0.05 W/GB, so 2–6 TB
+adds 0.1–0.3 kW (1–2 % of the 14 kW cap); S3 must add it for any winner with more than 4 TB. LPDDR5X paired with SOCAMM2
+(the same DRAM in two packagings) is allowed; each carries its own PHY, edge and cost.

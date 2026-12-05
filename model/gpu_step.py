@@ -176,6 +176,7 @@ class StepBreakdown:
     accept: float = 1.0        # tokens emitted per sequence per step (1 without speculative decoding)
     draft: int = 0
     overlap: float = 0.0       # fraction of the collectives hidden under compute (Plan 3.8, exploratory; 0 = EXP01-06)
+    t_attn_m1: float = 0.0     # attention reads served by the weight memory (two-memory chip, placement "latent")
 
     @property
     def t_step(self) -> float:
@@ -251,7 +252,12 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
     sequential passes of one MoE layer plus the LM head. Accepted tokens per step a = (1 - alpha^(d+1)) / (1 - alpha)."""
     if draft:
         main = step_time(hw_key, model_key, prec, tp, ep, dpattn, batch, ctx, P, agg, isl, osl, attn_tp, 0, _tok=draft + 1)
-        one = step_time(hw_key, model_key, prec, tp, ep, dpattn, batch, ctx, P, agg, isl, osl, attn_tp, 0)
+        hw0 = device(hw_key)
+        if hw0.get("pool2", {}).get("overlap"):
+            # The draft passes are single-token and sequential: cost them on the plain schedule, whose attention time
+            # is real (the overlapped breakdown hides it under the weight reads). Review of the two-memory change.
+            hw0 = {**hw0, "pool2": {**hw0["pool2"], "overlap": False}}
+        one = step_time(hw0, model_key, prec, tp, ep, dpattn, batch, ctx, P, agg, isl, osl, attn_tp, 0)
         m, hw = W["models"][model_key], device(hw_key)
         p, pr = params(m), precision_plan(model_key, prec, hw)
         L, a_w = m["layers"], _attn_width(tp, dpattn, attn_tp)
@@ -283,6 +289,7 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
     rate = {k: hw[k] for k in ("fp8", "bf16")}
     rate["fp4"] = hw["fp4"] or hw["fp8"]
     bound = {}
+    t_attn_m1 = 0.0
 
     # Non-expert weights. LM head kept in BF16. With dpattn every GPU holds them all; otherwise split by tp.
     ne = p.non_expert - p.lm_head
@@ -337,6 +344,7 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
         # Index keys stream from the first memory (indexer kernel), then the selected latent rows from the second.
         idx_b = seqs_per_group * ctx * idx
         tm = idx_b / bw + (kv_bytes - idx_b) / bw_kv
+        t_attn_m1 = idx_b / bw
     t_at = max(tm, tc)
     bound["attn"] = "mem" if tm >= tc else "compute"
     if m["attention"] == "mla" and m.get("index_topk") and hw.get("kv_tier"):
@@ -379,9 +387,11 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
         h = step_time(hw, model_key, prec, tp, ep, dpattn, B / 2, ctx, P, agg, isl, osl, attn_tp, 0, _tok, _half=True)
         inf = {**hw, "bw": 1e30, "pool2": {**p2, "bw": 1e30}}
         c = step_time(inf, model_key, prec, tp, ep, dpattn, B / 2, ctx, P, agg, isl, osl, attn_tp, 0, _tok, _half=True)
+        # The weight memory serves one half's weights and, with placement "latent", the other half's index keys.
         tw = h.t_nonexpert + h.t_expert
-        period = max(tw, h.t_attn, c.t_nonexpert + c.t_expert + c.t_attn)
-        bound["overlap"] = "weights" if period == tw else ("kv" if period == h.t_attn else "compute")
+        m1 = tw + h.t_attn_m1
+        period = max(m1, h.t_attn, c.t_nonexpert + c.t_expert + c.t_attn)
+        bound["overlap"] = "weight memory" if period == m1 else ("kv" if period == h.t_attn else "compute")
         return StepBreakdown(2 * h.t_nonexpert, 2 * h.t_expert, 2 * (period - tw), t_comm, 2 * t_fixed, t_pf, B, bound,
                              overlap=P.overlap)
-    return StepBreakdown(t_ne, t_ex, t_at, t_comm, t_fixed, t_pf, B, bound, overlap=P.overlap)
+    return StepBreakdown(t_ne, t_ex, t_at, t_comm, t_fixed, t_pf, B, bound, overlap=P.overlap, t_attn_m1=t_attn_m1)

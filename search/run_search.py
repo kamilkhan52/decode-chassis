@@ -44,7 +44,7 @@ memory ("memory", which may be custom_dram) then holds only the weights:
                  rules as above (gddr7, lpddr5x, ddr5_rdimm or socamm2; not the same type as memory)
   placement: "kv" (the whole KV cache in the second memory; default) or "latent" (DeepSeek-V3.2 only: its small index
              keys, read in full every step, stay with the weights, and the large latent rows, of which each step reads
-             only the 2,048 selected tokens, go to the second memory)
+             only the 2,048 selected tokens, go to the second memory; for the other models it acts as "kv")
   Weights must fit in the first memory and the KV cache in the second; spare capacity in the first is not used for KV.
   Weight reads and KV reads run one after the other; the serving software may instead overlap two half-batches (one
   reading weights while the other reads KV), which reads the weights twice and pays every per-layer overhead twice,

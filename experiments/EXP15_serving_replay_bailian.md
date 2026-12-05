@@ -50,5 +50,28 @@ chassis's lead from EXP13 (factor 0.95 vs 0.87 on Conv) should shrink.
 - **MTP** on both sides: the chassis table has no draft passes yet. **Other models**: the B300 side needs AISim operator
   data for each model; deferred.
 
-## Result
-(to be filled)
+## Result (2026-12-05 ~05:20, session 10)
+
+**Serving dynamics do not change the steady-state verdict on the Bailian traces either** (`results/EXP15/part_b.json`,
+`goodput.jsonl`; 104 AISim runs, about 20 minutes on one Mac core). Goodput = steady-window output tokens/s at the largest
+closed-loop concurrency with median TPOT ≤ 28.6 ms; one decode server; no MTP; prefill on 32 B300 servers.
+
+| | Trace A (1.9k in / 371 out mean) | Coder (5.5k / 847) |
+|---|---|---|
+| B300 (TensorRT-LLM, DEP8): steady → trace tok/s | 22,056 → 20,207, factor **0.916** | 19,730 → 19,110, factor **0.969** |
+| GDDR7 chassis (EXP10 best GDDR7) | 5,425 → 4,895, factor 0.902 | 3,598 → 3,505, factor 0.974 |
+| → serving-adjusted ratio | **0.985** | **1.006** |
+| Custom-die chassis (S3 v4 best buildable) | 15,218 → 14,047, factor 0.923 | 9,671 → 9,946, factor 1.028 |
+| → serving-adjusted ratio | **1.008** | **1.062** |
+
+All four ratios lie inside the preregistered 0.9–1.1 band. The prior held for Coder; for Trace A it expected 0.85–1.0, and
+the GDDR7 chassis (0.985) is inside it while the custom-die chassis (1.008) is just above it. As expected, the short-prompt
+traces cost the B300 less than Mooncake did (factor 0.92–0.97 against 0.77–0.87), so the chassis's small lead from EXP13
+shrinks to about zero. Validity check passed: goodput concurrencies (100–399 per replica) lie inside both tables' batch
+ranges (to 1,293 and 3,408). p90 TPOT at the goodput point 28.5–29.0 ms on every side.
+
+**Across all four traces (EXP13 + EXP15) the serving adjustment is 0.985–1.10** for DeepSeek-R1 without MTP: steady-state
+ratios carry to serving level unchanged within ±10 %. Absolute AISim throughputs are not used (EXP12: AISim is 27–30 %
+pessimistic for the B300 at large batch).
+
+**Deviations:** none from the method. AgentX, MTP and other models stay open (Decisions).

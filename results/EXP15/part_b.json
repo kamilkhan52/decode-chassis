@@ -1,0 +1,24 @@
+{
+ "bltraceA": {
+  "factors": {
+   "gpu": 0.9161,
+   "gddr7_exp10_r1": 0.9023,
+   "custom_v4_r1": 0.9231
+  },
+  "adjusted": {
+   "gddr7_exp10_r1": 0.9848,
+   "custom_v4_r1": 1.0076
+  }
+ },
+ "blcoder": {
+  "factors": {
+   "gpu": 0.9686,
+   "gddr7_exp10_r1": 0.9743,
+   "custom_v4_r1": 1.0284
+  },
+  "adjusted": {
+   "gddr7_exp10_r1": 1.0059,
+   "custom_v4_r1": 1.0617
+  }
+ }
+}

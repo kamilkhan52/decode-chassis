@@ -1,0 +1,32 @@
+traffic:
+  source:
+    type: "synthetic"
+    input_tokens: 5501
+    output_tokens: 847
+  load:
+    type: "concurrency"
+    concurrency: 385
+  stop:
+    requests: 3850
+engine:
+  model: "nvidia/DeepSeek-R1-NVFP4"
+  hardware: "b300_sxm"
+  backend: "trtllm"
+  backend_version: "1.4.0rc2"
+  mode: "disaggregated"
+  kv_transfer:
+    bytes_per_token: 35136
+    bandwidth_gb_per_second: 400
+  workers:
+    prefill:
+      parallelism:
+        tensor: 8
+        moe_expert: 8
+        replicas: 32
+    decode:
+      parallelism:
+        attention_data: 8
+        moe_expert: 8
+        replicas: 1
+      scheduler:
+        max_sequences: 385

@@ -87,6 +87,7 @@ def run(name: str, cfg: dict) -> dict:
     from exp13_window import window_stats
     r["window"] = window_stats(str(RUNS / f"out_{name}" / "requests.jsonl"))
     (RUNS / f"out_{name}" / "requests.jsonl").unlink()          # 4 MB each; the window summary is kept
+    r.pop("per_request", None)                                  # 10-18 MB per run (session 10); window keeps what is used
     j.write_text(json.dumps(r))
     return r
 

@@ -7,3 +7,6 @@ data/external/raw/
 ext/
 .venv-oe/
 .venv-aisim/
+# AISim per-run event logs (10-16 MB each, reproducible; prediction.json and the run JSONs are kept). Session 10.
+results/EXP*/runs*/out_*/execution-events.jsonl
+results/EXP15/runs*/out_*/prediction.json

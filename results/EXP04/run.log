@@ -1,0 +1,4 @@
+v2 deepseek_v3 35 gpu_equal_overheads 0.966 0.268
+main deepseek_v3 35 base 1.029 0.329
+main deepseek_v3 35 gpu_equal_overheads 0.963 0.309
+main deepseek_v3 35 optimistic_overheads 1.164 0.373

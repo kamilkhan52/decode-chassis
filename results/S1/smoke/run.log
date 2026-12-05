@@ -1,0 +1,62 @@
+2026-12-04 23:26:56,034 - INFO - Logging to /Users/kamil/decode-chassis/results/S1/smoke/openevolve/logs/openevolve_20261204_232656.log
+2026-12-04 23:26:56,080 - INFO - Set random seed to 11 for reproducibility
+2026-12-04 23:26:56,081 - INFO - Initialized LLM ensemble with models: claude-opus-5-5 (weight: 1.00)
+2026-12-04 23:26:56,081 - INFO - Initialized prompt sampler
+2026-12-04 23:26:56,082 - INFO - Set custom templates: system=evaluator_system_message, user=None
+2026-12-04 23:26:56,082 - INFO - Initialized program database with 0 programs
+2026-12-04 23:26:56,083 - INFO - Successfully loaded evaluation function from /Users/kamil/decode-chassis/search/evaluator.py
+2026-12-04 23:26:56,083 - INFO - Initialized evaluator with /Users/kamil/decode-chassis/search/evaluator.py
+2026-12-04 23:26:56,084 - INFO - Initialized OpenEvolve with /Users/kamil/decode-chassis/search/seeds/gddr7_chassis.py
+2026-12-04 23:26:56,084 - INFO - Adding initial program to database
+2026-12-04 23:26:56,258 - INFO - Evaluated program 29d7ac19-c861-4288-82a4-0ffe2d2dd2b8 in 0.17s: combined_score=0.4979, ratio_deepseek_v3_35=0.5936, ratio_qwen3_235b_35=0.4523, ratio_llama31_70b_35=0.4597, capacity_tb=1.0240, bandwidth_tbs=61.4400, price_usd=117812.0000, power_kw=12.7400, die_mm2=481.9000, usd_per_gbs=1.9200, capacity_bin=0.5051, cost_bw_bin=0.3914
+2026-12-04 23:26:56,258 - INFO - New MAP-Elites cell occupied in island 0: {'capacity_bin': 2, 'cost_bw_bin': 2}
+2026-12-04 23:26:56,259 - INFO - Adding initial program for island 1 to database
+2026-12-04 23:26:56,427 - INFO - Evaluated program 89937fb8-044e-408c-b3d3-7dacb7131edd in 0.17s: combined_score=0.1016, ratio_deepseek_v3_35=0.1247, ratio_qwen3_235b_35=0.0646, ratio_llama31_70b_35=0.1303, capacity_tb=6.1440, bandwidth_tbs=29.4900, price_usd=204855.0000, power_kw=5.1200, die_mm2=313.9000, usd_per_gbs=6.9500, capacity_bin=0.8942, cost_bw_bin=0.6709
+2026-12-04 23:26:56,427 - INFO - New MAP-Elites cell occupied in island 1: {'capacity_bin': 3, 'cost_bw_bin': 3}
+2026-12-04 23:26:56,433 - INFO - Initialized process parallel controller with 2 workers
+2026-12-04 23:26:56,433 - INFO - Set max None tasks per child
+2026-12-04 23:26:56,433 - INFO - Started process pool with 2 processes
+2026-12-04 23:26:56,433 - INFO - Using island-based evolution with 2 islands
+2026-12-04 23:26:56,433 - INFO - Island Status:
+2026-12-04 23:26:56,433 - INFO -  * Island 0: 1 programs, best=0.4979, avg=0.4979, diversity=0.00, gen=0 (best: 29d7ac19-c861-4288-82a4-0ffe2d2dd2b8)
+2026-12-04 23:26:56,433 - INFO -    Island 1: 1 programs, best=0.1016, avg=0.1016, diversity=0.00, gen=0 (best: 89937fb8-044e-408c-b3d3-7dacb7131edd)
+2026-12-04 23:26:56,433 - INFO - Starting process-based evolution from iteration 1 for 3 iterations (total: 4)
+2026-12-04 23:26:56,437 - INFO - Early stopping disabled
+2026-12-04 23:27:14,413 - INFO - New MAP-Elites cell occupied in island 0: {'capacity_bin': 0, 'cost_bw_bin': 0}
+2026-12-04 23:27:14,413 - INFO - Iteration 1: Program 3eeb2c6f-140c-492e-b837-94176022c453 (parent: 29d7ac19-c861-4288-82a4-0ffe2d2dd2b8) completed in 17.69s
+2026-12-04 23:27:14,413 - INFO - Metrics: combined_score=0.4770, ratio_deepseek_v3_35=0.5686, ratio_qwen3_235b_35=0.4333, ratio_llama31_70b_35=0.4404, capacity_tb=1.5360, bandwidth_tbs=61.4400, price_usd=126491.0000, power_kw=12.7400, die_mm2=481.9000, usd_per_gbs=2.0600, capacity_bin=0.5932, cost_bw_bin=0.4068
+2026-12-04 23:27:32,254 - INFO - Island 1 MAP-Elites cell replaced: {'capacity_bin': 3, 'cost_bw_bin': 3} (fitness: 0.102 -> 0.253)
+2026-12-04 23:27:32,254 - INFO - Cleaned up 1 stale island best program references
+2026-12-04 23:27:32,254 - INFO - Iteration 2: Program 9130d113-ffcb-4e38-ba19-3089f0e08cc9 (parent: 89937fb8-044e-408c-b3d3-7dacb7131edd) completed in 35.54s
+2026-12-04 23:27:32,254 - INFO - Metrics: combined_score=0.2530, ratio_deepseek_v3_35=0.1878, ratio_qwen3_235b_35=0.3529, ratio_llama31_70b_35=0.2445, capacity_tb=6.1440, bandwidth_tbs=65.7400, price_usd=345978.0000, power_kw=9.4100, die_mm2=342.0000, usd_per_gbs=5.2600, capacity_bin=0.8942, cost_bw_bin=0.6106
+2026-12-04 23:27:43,890 - INFO - Island 0 MAP-Elites cell replaced: {'capacity_bin': 0, 'cost_bw_bin': 0} (fitness: 0.477 -> 0.532)
+2026-12-04 23:27:43,890 - INFO - New best program 687416c8-5629-4366-aaea-39d9b078e8d1 replaces 29d7ac19-c861-4288-82a4-0ffe2d2dd2b8 (combined_score: 0.4979 → 0.5319, +0.0340)
+2026-12-04 23:27:43,890 - INFO - Iteration 3: Program 687416c8-5629-4366-aaea-39d9b078e8d1 (parent: 29d7ac19-c861-4288-82a4-0ffe2d2dd2b8) completed in 29.47s
+2026-12-04 23:27:43,890 - INFO - Metrics: combined_score=0.5319, ratio_deepseek_v3_35=0.5779, ratio_qwen3_235b_35=0.5037, ratio_llama31_70b_35=0.5169, capacity_tb=1.2800, bandwidth_tbs=76.8000, price_usd=138464.0000, power_kw=12.9800, die_mm2=481.9000, usd_per_gbs=1.8000, capacity_bin=0.5536, cost_bw_bin=0.3780
+2026-12-04 23:27:43,890 - INFO - 🌟 New best solution found at iteration 3: 687416c8-5629-4366-aaea-39d9b078e8d1
+2026-12-04 23:27:43,890 - INFO - ✅ Evolution completed - Maximum iterations reached
+2026-12-04 23:27:43,894 - INFO - Stopped process pool
+2026-12-04 23:27:43,894 - INFO - Using tracked best program: 687416c8-5629-4366-aaea-39d9b078e8d1
+2026-12-04 23:27:43,894 - INFO - Evolution complete. Best program has metrics: combined_score=0.5319, ratio_deepseek_v3_35=0.5779, ratio_qwen3_235b_35=0.5037, ratio_llama31_70b_35=0.5169, capacity_tb=1.2800, bandwidth_tbs=76.8000, price_usd=138464.0000, power_kw=12.9800, die_mm2=481.9000, usd_per_gbs=1.8000, capacity_bin=0.5536, cost_bw_bin=0.3780
+2026-12-04 23:27:43,894 - INFO - Saved best program to /Users/kamil/decode-chassis/results/S1/smoke/openevolve/best/best_program.py with program info to /Users/kamil/decode-chassis/results/S1/smoke/openevolve/best/best_program_info.json
+{
+ "best": {
+  "combined_score": 0.5319,
+  "ratio_deepseek_v3_35": 0.5779,
+  "ratio_qwen3_235b_35": 0.5037,
+  "ratio_llama31_70b_35": 0.5169,
+  "capacity_tb": 1.28,
+  "bandwidth_tbs": 76.8,
+  "price_usd": 138464,
+  "power_kw": 12.98,
+  "die_mm2": 481.9,
+  "usd_per_gbs": 1.8,
+  "capacity_bin": 0.5536049848239342,
+  "cost_bw_bin": 0.3779871070244636
+ },
+ "islands": [
+  2,
+  1
+ ],
+ "n_programs": 3
+}

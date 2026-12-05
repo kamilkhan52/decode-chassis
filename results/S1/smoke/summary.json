@@ -1,0 +1,78 @@
+{
+ "best": {
+  "combined_score": 0.5319,
+  "ratio_deepseek_v3_35": 0.5779,
+  "ratio_qwen3_235b_35": 0.5037,
+  "ratio_llama31_70b_35": 0.5169,
+  "capacity_tb": 1.28,
+  "bandwidth_tbs": 76.8,
+  "price_usd": 138464,
+  "power_kw": 12.98,
+  "die_mm2": 481.9,
+  "usd_per_gbs": 1.8,
+  "capacity_bin": 0.5536049848239342,
+  "cost_bw_bin": 0.3779871070244636
+ },
+ "best_code": "\"\"\"Seed: EXP03's best DeepSeek-R1 design at GPU-equal overheads (32 chips x 16 GDDR7 devices of 2 GB, 500 FLOP per\nbyte, 8 lanes), at 30 Gb/s. (EXP03's fixed 48-chip design draws 14.7 kW with the v3 compute energy, over the 14 kW cap.)\"\"\"\n\n\ndef design():\n    return {\"memory\": \"gddr7\", \"pin_rate_gbps\": 30.0, \"units_per_chip\": 16, \"capacity_gb_per_unit\": 2,\n            \"flop_per_byte\": 350, \"serdes_lanes\": 8, \"chips\": 40}\n",
+ "islands": [
+  2,
+  1
+ ],
+ "n_programs": 3,
+ "top": [
+  {
+   "score": 0.5319,
+   "metrics": {
+    "combined_score": 0.5319,
+    "ratio_deepseek_v3_35": 0.5779,
+    "ratio_qwen3_235b_35": 0.5037,
+    "ratio_llama31_70b_35": 0.5169,
+    "capacity_tb": 1.28,
+    "bandwidth_tbs": 76.8,
+    "price_usd": 138464,
+    "power_kw": 12.98,
+    "die_mm2": 481.9,
+    "usd_per_gbs": 1.8,
+    "capacity_bin": 0.5536049848239342,
+    "cost_bw_bin": 0.3779871070244636
+   },
+   "code": "\"\"\"Seed: EXP03's best DeepSeek-R1 design at GPU-equal overheads (32 chips x 16 GDDR7 devices of 2 GB, 500 FLOP per\nbyte, 8 lanes), at 30 Gb/s. (EXP03's fixed 48-chip design draws 14.7 kW with the v3 compute energy, over the 14 kW cap.)\"\"\"\n\n\ndef design():\n    return {\"memory\": \"gddr7\", \"pin_rate_gbps\": 30.0, \"units_per_chip\": 16, \"capacity_gb_per_unit\": 2,\n            \"flop_per_byte\": 350, \"serdes_lanes\": 8, \"chips\": 40}\n"
+  },
+  {
+   "score": 0.4979,
+   "metrics": {
+    "combined_score": 0.4979,
+    "ratio_deepseek_v3_35": 0.5936,
+    "ratio_qwen3_235b_35": 0.4523,
+    "ratio_llama31_70b_35": 0.4597,
+    "capacity_tb": 1.024,
+    "bandwidth_tbs": 61.44,
+    "price_usd": 117812,
+    "power_kw": 12.74,
+    "die_mm2": 481.9,
+    "usd_per_gbs": 1.92,
+    "capacity_bin": 0.5051499783199059,
+    "cost_bw_bin": 0.39136980449978365
+   },
+   "code": "\"\"\"Seed: EXP03's best DeepSeek-R1 design at GPU-equal overheads (32 chips x 16 GDDR7 devices of 2 GB, 500 FLOP per\nbyte, 8 lanes), at 30 Gb/s. (EXP03's fixed 48-chip design draws 14.7 kW with the v3 compute energy, over the 14 kW cap.)\"\"\"\n\n\ndef design():\n    return {\"memory\": \"gddr7\", \"pin_rate_gbps\": 30.0, \"units_per_chip\": 16, \"capacity_gb_per_unit\": 2,\n            \"flop_per_byte\": 500, \"serdes_lanes\": 8, \"chips\": 32}\n"
+  },
+  {
+   "score": 0.253,
+   "metrics": {
+    "combined_score": 0.253,
+    "ratio_deepseek_v3_35": 0.1878,
+    "ratio_qwen3_235b_35": 0.3529,
+    "ratio_llama31_70b_35": 0.2445,
+    "capacity_tb": 6.144,
+    "bandwidth_tbs": 65.74,
+    "price_usd": 345978,
+    "power_kw": 9.41,
+    "die_mm2": 342.0,
+    "usd_per_gbs": 5.26,
+    "capacity_bin": 0.8942256035117278,
+    "cost_bw_bin": 0.6106066961755987
+   },
+   "code": "\"\"\"Seed: an LPDDR5X chassis (many x16 channels per chip, more capacity per dollar of bandwidth than GDDR7).\"\"\"\n\n\ndef design():\n    # Spend the unused power budget on aggregate bandwidth (more chips, top pin rate) so weight reads\n    # take a small fraction of the 28.6 ms step at 35 tok/s; trim per-chip capacity and compute to pay for it.\n    return {\"memory\": \"lpddr5x\", \"pin_rate_gbps\": 10.7, \"units_per_chip\": 48, \"capacity_gb_per_unit\": 2,\n            \"flop_per_byte\": 150, \"serdes_lanes\": 16, \"chips\": 64}\n"
+  }
+ ]
+}

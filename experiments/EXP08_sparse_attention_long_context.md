@@ -51,7 +51,10 @@ MLA) to stay below parity because every token's latent KV is read each step.
 20 cases × about 5 min of one Mac core ≈ 2 CPU-hours, 2 niced workers (Part A of EXP07 holds the other 2). No GPU.
 
 ## Results (2026-12-05, session 6) `[model]` tools/run_exp08.py → results/EXP08/summary.json (20 cases, about 50 min on 2 Mac cores)
-Chassis ÷ HGX B300, tokens/s per dollar of four-year cost (throughput), as fitted; "shared" = shared-error reading.
+Chassis ÷ HGX B300, tokens/s per dollar of **purchase price** (throughput), as fitted; "shared" = shared-error reading.
+**Correction (2026-12-05, session 7):** this line first said "four-year cost", but the runner ranks by purchase price (as
+EXP02–EXP07's "per $"). Per dollar of four-year cost, V3.2 at 35 tok/s per user is 1.03× / 0.87× at 128k and 0.79× / 0.66×
+at 64k (GPU-equal / reference; EXP09's DRAM-only column, same winning design).
 
 | DeepSeek-V3.2, input context | 20 tok/s per user | **35 tok/s per user** | 50 tok/s per user |
 |---|---|---|---|

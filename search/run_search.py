@@ -77,7 +77,7 @@ def main():
     cfg.database.validate_island_initial_programs()
     cfg.database.feature_dimensions = ["capacity_bin", "cost_bw_bin"]
     cfg.database.feature_bins = {"capacity_bin": 4, "cost_bw_bin": 4}
-    cfg.database.migration_interval = 5
+    cfg.database.migration_interval = int(os.environ.get("OE_MIGRATION", "5"))   # EXP10: 25 (EXP05 collapsed at 5)
     cfg.evaluator.parallel_evaluations = 2
     cfg.evaluator.cascade_evaluation = False
     cfg.evaluator.timeout = 600

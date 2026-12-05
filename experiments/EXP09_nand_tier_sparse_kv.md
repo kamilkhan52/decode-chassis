@@ -79,3 +79,58 @@ per sequence per step at 128k) still need DRAM bandwidth.
 ## Budget
 About 2 × 8 × 2 = 32 cases; grid × tier options ≈ 30× EXP08's per-case work, cut by restricting to GDDR7/LPDDR5X and the
 designs within 2× of EXP08's best. About 2–3 CPU-hours on 2 niced Mac workers. No GPU.
+
+## Results (2026-12-05, session 7) `[model]` tools/run_exp09.py → results/EXP09/cases/, tools/exp09_analyze.py → results/EXP09/analysis.json
+16 cases, 5,772 designs each (156 GDDR7/LPDDR5X base designs × 37 tier options), about 10 minutes on 2 Mac cores.
+Chassis ÷ HGX B300, tokens/s per dollar of **four-year cost** (the preregistered metric); in brackets, the gain over the best
+DRAM-only chassis in the same case. The best tier is low-latency SLC (XL-FLASH class) in every case.
+
+| DeepSeek-V3.2, 35 tok/s per user | DRAM-only | D = 1k | D = 4k | D = 16k | D = 64k |
+|---|---|---|---|---|---|
+| 128k, GPU-equal overheads | 1.030 | 0.436 (×0.42) | 0.607 (×0.59) | 0.639 (×0.62) | 0.639 (×0.62) |
+| 128k, reference | 0.873 | 0.364 (×0.42) | 0.509 (×0.58) | 0.547 (×0.63) | 0.547 (×0.63) |
+| 64k, GPU-equal overheads | 0.790 | 0.370 (×0.47) | 0.430 (×0.54) | 0.430 (×0.54) | 0.430 (×0.54) |
+| 64k, reference | 0.656 | 0.292 (×0.45) | 0.356 (×0.54) | 0.356 (×0.54) | 0.356 (×0.54) |
+
+Planar SLC reaches ×0.14–0.19 and pSLC ×0.17–0.25 of DRAM-only. The DRAM-only winner is EXP08's design in every case (32 chips
+× 16 GDDR7 × 6 GB, 500 FLOP/B).
+
+**Against the criteria: NAND does not pay.** At 128k in the reference setting the best gain for D ≤ 16k is ×0.42 / ×0.58 /
+×0.63, all below the 1.05 "does not pay" line. The prior (does not pay at D = 1k; break-even near D ≈ 8–16k) was half
+right: writes do kill it at D = 1k, but it never breaks even at any D.
+
+**Mechanism.** Writes bind only at small D: from D ≈ 16k on, the result no longer changes. What binds then is the **random
+read rate**. Each sequence needs about 125k scattered reads of 576 B per decode step (61 layers × 2,048 selected tokens),
+about 2 million reads per second per sequence at 35 tok/s per user with speculative decoding. A NAND channel delivers about 2.4 million such reads per second (command
+overhead dominates a 576-byte transfer), and a pSLC die only 0.3 million (6 planes per 20 µs). At D = 64k in the reference
+setting the best SLC-tier design costs the same as the DRAM-only one ($154k vs $153k: 8 TB of NAND replaces 1.5 TB of GDDR7)
+but delivers 0.58× its tokens, because NAND read time lengthens attention from 14 to 24 ms per step and the channels'
+die edge displaces compute. pSLC must add so many dies for read rate that it carries 175 TB of unused capacity.
+NAND sells capacity; this workload needs random reads per second, which GDDR7 provides almost for free alongside its
+bandwidth.
+
+**Post-hoc sensitivity (added after the preregistered cases; results/EXP09/sens/).** Every tier input at its favourable
+envelope value (tR 3 µs, 4.8 GT/s channels, 0.1 µs command, cheapest NAND) and, separately, selected tokens clustered four
+to a page: the best tier then reaches ×0.87–0.94 of DRAM-only at D = 4k and ×0.92–0.99 at D = 64k (128k, both settings;
+low-latency SLC with clustering). It approaches but never reaches the DRAM-only chassis. The negative result is robust.
+
+**What follows.**
+1. The search's device level v2 gets **no NAND tier for decode reads**: dense workloads fail the lifetime rule and sparse ones
+   fail on read rate and cost. The adversarial GPU check (host-memory latent KV for the B300) is not needed, since nothing
+   pays for the chassis.
+2. The one NAND role left to test is **capacity for parked agent sessions** (KV that is not read at all until a session
+   resumes), Plan 2.6's remaining item, which needs a serving-level model of parking and resume (Phase 4).
+3. Cheap capacity in general has now failed three ways (EXP02–EXP04 DDR5/LPDDR5X, EXP08 LPDDR5X/SOCAMM2, EXP09 NAND): for
+   decode, capacity must come with bandwidth and random-access rate, which is what GDDR7 sells.
+
+**Limitations.** NAND controller, LDPC and PHY area and shoreline per channel, the command overhead, 0.05 W idle per die and
+packaging are [estimate] (no public figures). Per-layer selections are assumed independent; MTP verification reads one
+top-k set per sequence, as the DRAM path does (both sides). The exposed latency (61 × (tR + 2 µs) ≈ 0.4 ms per step for
+low-latency SLC) is small next to the read-rate limit. The step model and the GPU side keep 1k output tokens per request;
+D changes only the write rate.
+
+**Correction found while setting this up (EXP08).** EXP08's note and slide label its ratios "per dollar of four-year cost",
+but tools/run_exp08.py (via run_exp03) ranks by purchase price, like EXP02–EXP07's headline "per $" column. Per dollar of
+four-year cost the same EXP08 cases are lower: V3.2 at 128k 1.03× (GPU-equal) / 0.87× (reference) instead of 1.30× / 1.10×;
+at 64k 0.79× / 0.66× instead of 1.00× / 0.83× (this table, DRAM-only column, which reproduces EXP08's winning design).
+EXP08's note and slide are corrected.

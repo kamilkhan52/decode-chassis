@@ -1,0 +1,212 @@
+# Decode chassis: specification database (Plan item 1.2)
+# Every entry carries a provenance tag and a source with access date.
+# Tags: vendor_spec | benchmark_site | press | jedec | estimate (with reasoning) | derived (arithmetic on tagged inputs)
+# Units: GB = 1e9 bytes, TB = 1e12 bytes, GB/s = 1e9 B/s, TFLOPS = 1e12 FLOP/s (dense unless stated), W, rack units (U).
+# Created 2026-12-04 by Claude Opus 5.5. Update entries in place; keep the `accessed` date current.
+meta:
+  version: 1
+  created: 2026-12-04
+  notes: >
+    NVIDIA headline Tensor Core numbers are WITH sparsity unless marked dense; we store dense values only.
+    "usable_hbm" from SemiAnalysis InferenceX differs from marketing capacity (B300 marketed 288 GB/GPU,
+    NVIDIA lists HGX B300 total 2.1 TB, InferenceX lists 268 GB usable/GPU). Use the NVIDIA system total for
+    capacity planning and the InferenceX usable figure as a sensitivity.
+
+sources:
+  nv_hgx: {url: "https://www.nvidia.com/en-us/data-center/hgx/", accessed: 2026-12-04}
+  nv_dgx_b300: {url: "https://www.nvidia.com/en-us/data-center/dgx-b300/", accessed: 2026-12-04}
+  nv_gb300_nvl72: {url: "https://www.nvidia.com/en-us/data-center/gb300-nvl72/", accessed: 2026-12-04}
+  nv_gb300_ref_arch: {url: "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html", accessed: 2026-12-04}
+  nv_h200: {url: "https://www.nvidia.com/en-us/data-center/h200/", accessed: 2026-12-04}
+  nv_dgx_h200_guide: {url: "https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html", accessed: 2026-12-04}
+  nv_dgx_h200_page: {url: "https://www.nvidia.com/en-in/data-center/dgx-h200", accessed: 2026-12-04}
+  ix_b300: {url: "https://inferencex.semianalysis.com/chips/b300", accessed: 2026-12-04, caveat: "site marked 'Unofficial Deployment', data may be out of date"}
+  ix_gb300: {url: "https://inferencex.semianalysis.com/chips/gb300-nvl72", accessed: 2026-12-04, caveat: "as above"}
+  ix_h200: {url: "https://inferencex.semianalysis.com/chips/h200", accessed: 2026-12-04, caveat: "as above"}
+  toms_b300: {url: "https://www.tomshardware.com/pc-components/gpus/nvidia-announces-blackwell-ultra-b300-1-5x-faster-than-b200-with-288gb-hbm3e-and-15-pflops-dense-fp4", accessed: 2026-12-04}
+  amd_9005_datasheet: {url: "https://www.amd.com/content/dam/amd/en/documents/epyc-business-docs/datasheets/amd-epyc-9005-series-processor-datasheet.pdf", accessed: 2026-12-04}
+  amd_9005_arch: {url: "https://www.amd.com/content/dam/amd/en/documents/epyc-technical-docs/user-guides/58462_amd-epyc-9005-tg-architecture-overview.pdf", accessed: 2026-12-04}
+  amd_9005_launch: {url: "https://www.amd.com/en/newsroom/press-releases/2024-10-10-amd-launches-5th-gen-amd-epyc-cpus-maintaining-le.html", accessed: 2026-12-04}
+  amd_9575f: {url: "https://www.amd.com/en/products/processors/server/epyc/9005-series/amd-epyc-9575F.html", accessed: 2026-12-04}
+  phoronix_9755_ddr5: {url: "https://phoronix.com/review/amd-epyc-9755-ddr5", accessed: 2026-12-04}
+  smc_2115hs: {url: "https://www.supermicro.com/en/products/system/datasheet/as%20-2115hs-tnr-02-g2", accessed: 2026-12-04}
+  gb_r283_z96: {url: "https://www.gigabyte.com/Enterprise/Rack-Server/R283-Z96-AAJ2-rev-3x", accessed: 2026-12-04}
+  intel_mrdimm_news: {url: "https://newsroom.intel.com/opinion/memory-bandwidth-may-be-most-overlooked-ai-performance-metric", accessed: 2026-12-04}
+  phoronix_mrdimm: {url: "https://phoronix.com/review/intel-xeon6-mrdimm-ddr5", accessed: 2026-12-04}
+  wwt_xeon6: {url: "https://www.wwt.com/blog/memory-efficiency-is-now-a-platform-decision-why-intel-xeon-6-deserves-a-closer-look", accessed: 2026-12-04}
+  wccf_xeon6_8000: {url: "https://wccftech.com/intel-xeon-6-leaps-to-8000-mt-s-memory-now-but-the-real-payoff-waits-for-8800-mt-s-mrdimm-in-2027/", accessed: 2026-12-04}
+  sth_mrdimm12800: {url: "https://www.servethehome.com/next-gen-server-memory-on-display-ddr5-8000-rdimms-and-mrdimm-gen2-hits-ddr5-12800/", accessed: 2026-12-04}
+  nv_grace_tuning: {url: "https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/", accessed: 2026-12-04}
+  nv_grace_superchip: {url: "https://www.nvidia.com/en-eu/data-center/grace-cpu-superchip", accessed: 2026-12-04}
+  nv_grace_blog: {url: "https://developer.nvidia.com/blog/revolutionizing-data-center-efficiency-with-the-nvidia-grace-family", accessed: 2026-12-04}
+  nv_gb200_nvl2: {url: "https://www.nvidia.com/en-eu/data-center/gb200-nvl2/", accessed: 2026-12-04}
+  jedec_socamm2: {url: "https://www.techpowerup.com/342065/jedec-nears-completion-of-jesd328-socamm2-standard-for-lpddr5x-memory-modules", accessed: 2026-12-04}
+  socamm2_192: {url: "https://www.storagereview.com/news/micron-192gb-socamm2-compact-low-power-dram-for-ai-data-centers", accessed: 2026-12-04}
+  socamm2_256: {url: "https://hothardware.com/news/micron-unveils-first-ever-256gb-socamm2", accessed: 2026-12-04}
+  cadence_socamm: {url: "https://community.cadence.com/cadence_blogs_8/b/ip/posts/socamm-modernizing-datacenter-memory-with-lpddr6-5x", accessed: 2026-12-04}
+  rdimm_128_8000: {url: "https://www.anandtech.com/show/21129", accessed: 2026-12-04}
+  rdimm_256_power: {url: "https://www.tomshardware.com/pc-components/dram/intel-certified-256-gb-ddr5-stick-could-cut-xeon-memory-power-by-18-percent-saving-millions-of-dollars-a-32w-per-socket-reduction-could-save-millions-per-hyperscale-data-center", accessed: 2026-12-04}
+  mcrdimm_256_20w: {url: "https://www.tweaktown.com/news/97077/micron-teases-tall-form-factor-256gb-ddr5-8800-memory-sticks-for-next-gen-servers/index.html", accessed: 2026-12-04}
+  marvell_structera: {url: "https://www.marvell.com/products/cxl.html", accessed: 2026-12-04}
+  sth_structera_3506: {url: "https://www.servethehome.com/marvell-structera-x-3406-and-3506-cxl-3-2-memory-expanders/", accessed: 2026-12-04}
+  sth_cxl_2025: {url: "https://servethehome.com/cxl-is-finally-coming-in-2025-amd-intel-marvell-xconn-inventec-lenovo-asus-kioxia-montage-arm/", accessed: 2026-12-04}
+  montage_cxl31: {url: "https://www.storagenewsletter.com/2025/09/03/montage-technology-introduces-cxl-3-1-memory-expander-controller/", accessed: 2026-12-04}
+  ocp_cxl_expander: {url: "https://www.opencompute.org/documents/hyperscale-tiered-memory-expander-specification-for-compute-express-link-cxl-1-pdf", accessed: 2026-12-04}
+  samsung_cmmb: {url: "https://download.semiconductor.samsung.com/resources/white-paper/CMM-B_whitepaper-V2.pdf", accessed: 2026-12-04}
+  anandtech_cmmb: {url: "https://www.anandtech.com/show/21333", accessed: 2026-12-04}
+  samsung_cmmd: {url: "https://semiconductor.samsung.com/cxl-memory/cmm-d/", accessed: 2026-12-04}
+  syn_ddr5_phy: {url: "https://www.synopsys.com/designware-ip/interface-ip/ddr/ddr54-phy.html", accessed: 2026-12-04}
+  syn_lp5x_phy: {url: "https://www.synopsys.com/designware-ip/interface-ip/ddr/lpddr5x54x-phy.html", accessed: 2026-12-04}
+
+# ---------------------------------------------------------------------------------------------
+gpu_systems:
+  hgx_b300:
+    name: NVIDIA HGX B300 (8x Blackwell Ultra SXM)
+    gpus: 8
+    hbm_per_gpu_gb_marketed: {value: 288, tag: press, src: toms_b300}
+    hbm_total_tb: {value: 2.1, tag: vendor_spec, src: nv_hgx, note: "NVIDIA HGX table 'Total Memory 2.1 TB'"}
+    hbm_usable_per_gpu_gb: {value: 268, tag: benchmark_site, src: ix_b300}
+    hbm_bw_per_gpu_tbs: {value: 8.0, tag: benchmark_site, src: ix_b300, note: "NVIDIA HGX page does not list total bandwidth; 8 TB/s per GPU is the Blackwell Ultra figure"}
+    hbm_bw_total_tbs: {value: 64.0, tag: derived, note: "8 x 8 TB/s"}
+    fp4_dense_pflops_total: {value: 108, tag: vendor_spec, src: nv_hgx}
+    fp8_dense_pflops_total: {value: 36, tag: vendor_spec, src: nv_hgx, note: "72 PFLOPS listed with sparsity; dense is half"}
+    bf16_dense_pflops_total: {value: 18, tag: vendor_spec, src: nv_hgx}
+    fp8_dense_tflops_per_gpu: {value: 4500, tag: benchmark_site, src: ix_b300}
+    nvlink_per_gpu_tbs: {value: 1.8, tag: vendor_spec, src: nv_hgx, note: "bidirectional; 900 GB/s per direction"}
+    network_total_tbs: {value: 1.6, tag: vendor_spec, src: nv_hgx, note: "8x ConnectX-8 800 Gb/s"}
+    tdp_per_gpu_w: {value: 1100, tag: benchmark_site, src: ix_b300, note: "Tom's Hardware lists 1300 W; range 1100-1400 depending on SKU/cooling"}
+    all_in_power_per_gpu_w: {value: 1900, tag: benchmark_site, src: ix_b300, note: "includes host, network, cooling share"}
+    system_rack_units: {value: 10, tag: vendor_spec, src: nv_dgx_b300, note: "DGX B300 air-cooled; OEM HGX B300 also 8U-10U air, smaller liquid-cooled"}
+    system_power_kw: {value: 14, tag: vendor_spec, src: nv_dgx_b300, note: "DGX B300 '~14 kW'"}
+    host_cpu: {value: "2x Intel Xeon 6776P (DGX B300)", tag: vendor_spec, src: nv_dgx_b300}
+    rent_usd_per_gpu_hr: {low: 2.26, high: 4.25, tag: benchmark_site, src: ix_b300, note: "hyperscaler-volume vs retail; for TCO cross-checks only"}
+  hgx_h200:
+    name: NVIDIA HGX H200 (8x H200 SXM)
+    gpus: 8
+    hbm_per_gpu_gb: {value: 141, tag: vendor_spec, src: nv_h200}
+    hbm_total_tb: {value: 1.128, tag: derived}
+    hbm_bw_per_gpu_tbs: {value: 4.8, tag: vendor_spec, src: nv_h200}
+    hbm_bw_total_tbs: {value: 38.4, tag: derived}
+    fp8_dense_tflops_per_gpu: {value: 1979, tag: benchmark_site, src: ix_h200}
+    bf16_dense_tflops_per_gpu: {value: 989, tag: benchmark_site, src: ix_h200}
+    fp4: {value: none, note: "no FP4 Tensor Core support"}
+    nvlink_per_gpu_tbs: {value: 0.9, tag: benchmark_site, src: ix_h200, note: "NVLink 4, 450 GB/s per direction"}
+    tdp_per_gpu_w: {value: 700, tag: vendor_spec, src: ix_h200}
+    all_in_power_per_gpu_w: {value: 1370, tag: benchmark_site, src: ix_h200}
+    system_rack_units: {value: 8, tag: vendor_spec, src: nv_dgx_h200_guide, note: "DGX H100/H200 8U"}
+    system_power_kw: {value: 10.2, tag: vendor_spec, src: nv_dgx_h200_page, note: "'~10.2 kW max'"}
+    rent_usd_per_gpu_hr: {low: 1.22, high: 2.90, tag: benchmark_site, src: ix_h200}
+  gb300_nvl72:
+    name: NVIDIA GB300 NVL72 (72 Blackwell Ultra GPUs, 36 Grace CPUs, one rack)
+    gpus: 72
+    hbm_total_tb: {value: 20, tag: vendor_spec, src: nv_gb300_nvl72}
+    hbm_usable_per_gpu_gb: {value: 278, tag: benchmark_site, src: ix_gb300}
+    hbm_bw_total_tbs: {value: 576, tag: vendor_spec, src: nv_gb300_nvl72, note: "'up to 576 TB/s' = 72 x 8 TB/s"}
+    lpddr5x_total_tb: {value: 17, tag: vendor_spec, src: nv_gb300_nvl72}
+    lpddr5x_bw_total_tbs: {value: 14, tag: vendor_spec, src: nv_gb300_nvl72}
+    fp4_dense_pflops_total: {value: 1080, tag: vendor_spec, src: nv_gb300_nvl72, note: "page '1440 | 1080' sparse|dense"}
+    fp8_dense_pflops_total: {value: 360, tag: vendor_spec, src: nv_gb300_nvl72, note: "720 with sparsity"}
+    fp8_dense_tflops_per_gpu: {value: 5000, tag: benchmark_site, src: ix_gb300}
+    nvlink_total_tbs: {value: 130, tag: vendor_spec, src: nv_gb300_nvl72}
+    tdp_per_gpu_w: {value: 1400, tag: benchmark_site, src: ix_gb300}
+    all_in_power_per_gpu_w: {value: 2120, tag: benchmark_site, src: ix_gb300}
+    rack_power_kw: {value: 142, tag: vendor_spec, src: nv_gb300_ref_arch, note: "'up to 142 kW'; 8 x 33 kW power shelves; liquid cooled"}
+    rack_units: {value: 48, tag: estimate, note: "one full MGX rack (48U class incl. switch trays and power shelves); refine in Phase 7"}
+    rent_usd_per_gpu_hr: {low: 2.31, high: 5.00, tag: benchmark_site, src: ix_gb300}
+
+# ---------------------------------------------------------------------------------------------
+host_and_compute_chips:
+  amd_epyc_9005:
+    name: AMD EPYC 9005 (Turin), socket SP5
+    ddr5_channels: {value: 12, tag: vendor_spec, src: amd_9005_datasheet}
+    max_speed_1dpc_mts: {value: 6400, tag: vendor_spec, src: amd_9005_datasheet, note: "Phoronix: 6400 validated only for select configs; Heise saw 6000"}
+    max_speed_2dpc_mts: {value: 6000, tag: vendor_spec, src: amd_9005_arch, note: "AMD doc; board vendors list as low as 4400 MT/s for 2DPC (Supermicro AS-2115HS)"}
+    board_2dpc_example_mts: {value: 4400, tag: vendor_spec, src: smc_2115hs}
+    max_capacity_per_socket_tb: {value: 6, tag: vendor_spec, src: amd_9005_datasheet, note: "datasheet lists '12/6 TB' (2-socket / 1-socket) with 2DPC"}
+    peak_bw_per_socket_gbs_6400: {value: 614.4, tag: derived, note: "12 x 6400 MT/s x 8 B"}
+    peak_bw_per_socket_gbs_6000: {value: 576.0, tag: derived}
+    pcie_lanes_per_socket: {value: 128, tag: vendor_spec, src: amd_9005_datasheet, note: "PCIe 5.0 with CXL 2.0 on up to 64 lanes; 2P systems 160 lanes typical"}
+    skus:
+      epyc_9965: {cores: 192, tdp_w: 500, list_usd_1ku: 14813, tag: vendor_spec, src: amd_9005_launch}
+      epyc_9755: {cores: 128, tdp_w: 500, list_usd_1ku: 12984, tag: vendor_spec, src: amd_9005_launch}
+      epyc_9575f: {cores: 64, tdp_w: 400, list_usd_1ku: 9238, tag: vendor_spec, src: amd_9575f}
+    avx512: {value: "full 512-bit datapath on Zen 5", tag: vendor_spec, src: amd_9005_arch}
+  intel_xeon6_6900p:
+    name: Intel Xeon 6 6900P (Granite Rapids-AP)
+    ddr5_channels: {value: 12, tag: vendor_spec, src: wwt_xeon6, note: "1 DIMM per channel only"}
+    dimms_per_channel: {value: 1, tag: press, src: wwt_xeon6}
+    rdimm_speed_mts: {value: 6400, tag: vendor_spec, src: phoronix_mrdimm, note: "8000 MT/s RDIMM support added 2026 (press)"}
+    rdimm_speed_mts_2026: {value: 8000, tag: press, src: wccf_xeon6_8000}
+    mrdimm_speed_mts: {value: 8800, tag: vendor_spec, src: intel_mrdimm_news, note: "Intel newsroom: Gen2 MRDIMM 8800 enablement on 6900P planned Q1 2027; sources conflict on whether shipping now"}
+    peak_bw_per_socket_gbs_mrdimm8800: {value: 844.8, tag: derived, note: "12 x 8800 x 8 B"}
+    mrdimm_vs_rdimm6400_bw_gain: {value: 0.39, tag: vendor_spec, src: intel_mrdimm_news, note: "'up to 39% more bandwidth' (Intel claim)"}
+    amx: {value: "AMX BF16/INT8 (FP16 on Granite Rapids) tiles", tag: vendor_spec}
+  nvidia_grace:
+    name: NVIDIA Grace CPU (72 Neoverse V2 cores, LPDDR5X on package)
+    cores: {value: 72, tag: vendor_spec, src: nv_grace_superchip}
+    lpddr5x_max_gb: {value: 480, tag: vendor_spec, src: nv_grace_tuning}
+    mem_bw_gbs: {value: 512, tag: vendor_spec, src: nv_gb200_nvl2, note: "other NVIDIA pages say 500 GB/s"}
+    stream_bw_gbs: {value: 536, tag: vendor_spec, src: nv_grace_blog, note: "pre-launch NVIDIA projection; treat as optimistic"}
+    memory_power_w: {value: 16, tag: vendor_spec, src: nv_grace_blog, note: "~500 GB/s memory subsystem at ~15-16 W"}
+    superchip_power_w: {value: 500, tag: vendor_spec, src: nv_grace_superchip, note: "2 CPUs + memory"}
+  custom_asic_class:
+    name: "Contemporary custom decode ASIC (our design class, not a product)"
+    process: {value: "TSMC N5/N4 class (mature in 2026)", tag: estimate}
+    ddr5_phy_max_rate_mbps: {value: 8400, tag: vendor_spec, src: syn_ddr5_phy}
+    lpddr5x_phy_max_rate_mbps: {value: 8533, tag: vendor_spec, src: syn_lp5x_phy}
+    phy_area_mm2_per_channel: {value: null, tag: estimate, note: "vendors do not publish; TODO estimate from die shots (EPYC IOD, Grace) in Phase 2.2"}
+    phy_power_w_per_channel: {value: null, tag: estimate, note: "TODO; Grace's ~16 W for 512 GB/s LPDDR5X is a public anchor (~31 mW per GB/s incl. DRAM)"}
+
+# ---------------------------------------------------------------------------------------------
+memory:
+  ddr5_channel_formula: "peak GB/s = MT/s x 8 bytes (64 data bits; ECC bits excluded)"
+  ddr5_rdimm:
+    speeds_mts: [4800, 5600, 6400, 8000]
+    peak_gbs_per_channel: {4800: 38.4, 5600: 44.8, 6400: 51.2, 8000: 64.0, tag: derived}
+    capacities_gb: [64, 96, 128, 256]
+    rdimm_128gb_32gb_die: {value: "128 GB RDIMM on monolithic 32 Gb die, rated to 8000 MT/s", tag: press, src: rdimm_128_8000}
+    power_128gb_w: {value: 10, tag: press, src: mcrdimm_256_20w, note: "Micron 128 GB at DDR5-4800 ~10 W"}
+    power_256gb_w: {low: 15, high: 25, tag: press, src: rdimm_256_power, note: "workload dependent"}
+  mrdimm:
+    gen1_mts: {value: 8800, tag: vendor_spec, src: intel_mrdimm_news}
+    gen2_mts: {value: 12800, tag: press, src: sth_mrdimm12800, note: "shown at trade show; platform support ~2027+"}
+    peak_gbs_per_channel: {8800: 70.4, 12800: 102.4, tag: derived}
+    power_256gb_tall_w: {value: 20, tag: press, src: mcrdimm_256_20w}
+  lpddr5x_socamm2:
+    mts: {value: 9600, tag: press, src: jedec_socamm2, note: "JEDEC JESD328 near completion Oct 2025"}
+    capacity_gb: {values: [192, 256], tag: press, src: [socamm2_192, socamm2_256]}
+    peak_gbs_per_module: {value: 153.6, tag: derived, src: cadence_socamm, note: "128-bit module x 9600 MT/s / 8 = 153.6 GB/s"}
+  cxl_type3:
+    structera_x_2404: {link: "PCIe 5.0 x16 / CXL 2.0", ddr5_channels: 4, ddr5_mts: 6400, mem_bw_gbs: 200, dpc: 2, tag: vendor_spec, src: marvell_structera}
+    structera_x_3506: {link: "PCIe 6.0 / CXL 3.2", ddr5_channels: 6, tag: press, src: sth_structera_3506}
+    montage_cxl32: {link: "PCIe 6.x 64 GT/s / CXL 3.2", ddr5_channels: 2, ddr5_mts: 8000, tag: press, src: montage_cxl31}
+    link_gbs_pcie5_x16_per_dir: {value: 64, tag: derived, note: "32 GT/s x 16 lanes / 8, before protocol overhead (~10-20%)"}
+    link_gbs_pcie6_x16_per_dir: {value: 128, tag: derived, note: "64 GT/s PAM4 x16; FLIT overhead ~6%"}
+    ocp_min_bw_gbs_per_dir_gen5x16: {value: 48, tag: vendor_spec, src: ocp_cxl_expander}
+    samsung_cmmb_box: {modules: 22, module_gb: 256, total_tb: 5.6, bw_gbs: 60, latency_ns: 596, rack_units: 4, tag: vendor_spec, src: [samsung_cmmb, anandtech_cmmb], note: "60 GB/s total is one x16 host link: a capacity box, not a bandwidth box"}
+    samsung_cmmd: {form: "E3.S 2T", link: "PCIe 5.0 / CXL 2.0", capacity_gb: [128, 256], tag: vendor_spec, src: samsung_cmmd}
+    observation: >
+      CXL expanders today put 2-6 DDR5 channels behind one x16 link (64 GB/s Gen5, 128 GB/s Gen6 per direction).
+      For a decode chassis that wants bandwidth, a CXL hop caps each expander at the link rate, so the compute side
+      must have enough CXL lanes: matching 64 TB/s needs ~1,000 Gen5 x16 links or ~500 Gen6 x16 links. [derived]
+  nand: {see: "docs/lit/C_flash_for_inference.md (filled from the flash literature survey)"}
+
+# ---------------------------------------------------------------------------------------------
+chassis_density:
+  epyc_2u_2p_24dimm:
+    example: Gigabyte R283-Z96-AAJ2 (2U, 2x EPYC 9005, 24 DIMM slots = 1DPC)
+    rack_units: 2
+    ddr5_channels: 24
+    channels_per_u: {value: 12, tag: derived}
+    tag: vendor_spec
+    src: gb_r283_z96
+  epyc_2u_1p_24dimm_2dpc:
+    example: Supermicro AS-2115HS (2U, 1x EPYC 9005, 24 DIMM slots, 2DPC at 4400 MT/s)
+    rack_units: 2
+    ddr5_channels: 12
+    tag: vendor_spec
+    src: smc_2115hs
+  gpu_box_reference:
+    hgx_b300_bw_per_u_tbs: {value: 6.4, tag: derived, note: "64 TB/s / 10U"}
+    hgx_h200_bw_per_u_tbs: {value: 4.8, tag: derived, note: "38.4 TB/s / 8U"}
+    ddr5_6400_2u_2p_bw_per_u_tbs: {value: 0.614, tag: derived, note: "24 x 51.2 GB/s / 2U: ~10x below HGX B300 per rack unit"}

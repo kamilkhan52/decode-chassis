@@ -1,0 +1,164 @@
+# Decode chassis: workload set (Plan item 1.4)
+# Architecture fields are copied from each model's public config.json on Hugging Face (accessed 2026-12-04).
+# Llama configs come from the public unsloth mirrors (meta-llama repos are gated); fields are identical to Meta's.
+# Derived quantities (parameter counts, KV bytes per token) are computed by model/arch.py, not typed by hand.
+meta:
+  version: 1
+  created: 2026-12-04
+  tag: vendor_spec  # model configs are the vendor's own published files
+
+models:
+  llama31_70b:
+    name: Llama-3.1-70B-Instruct
+    src: https://huggingface.co/unsloth/Meta-Llama-3.1-70B-Instruct/blob/main/config.json
+    type: dense
+    attention: gqa
+    layers: 80
+    hidden: 8192
+    ffn: 28672
+    q_heads: 64
+    kv_heads: 8
+    head_dim: 128
+    vocab: 128256
+    tied_embeddings: false
+    max_context: 131072
+    published_total_params_b: 70.6
+    native_precision: bf16
+    deploy_precisions: [fp8, fp4]
+  llama31_405b:
+    name: Llama-3.1-405B-Instruct
+    src: https://huggingface.co/unsloth/Meta-Llama-3.1-405B-Instruct-bnb-4bit/blob/main/config.json
+    type: dense
+    attention: gqa
+    layers: 126
+    hidden: 16384
+    ffn: 53248
+    q_heads: 128
+    kv_heads: 8
+    head_dim: 128
+    vocab: 128256
+    tied_embeddings: false
+    max_context: 131072
+    published_total_params_b: 405.9
+    native_precision: bf16
+    deploy_precisions: [fp8, fp4]
+  deepseek_v3:
+    name: DeepSeek-V3 / R1 (671B MoE, MLA)
+    src: https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/config.json
+    type: moe
+    attention: mla
+    layers: 61
+    dense_layers: 3          # first_k_dense_replace
+    hidden: 7168
+    dense_ffn: 18432
+    q_heads: 128
+    q_lora_rank: 1536
+    kv_lora_rank: 512
+    qk_nope_head_dim: 128
+    qk_rope_head_dim: 64
+    v_head_dim: 128
+    routed_experts: 256
+    active_experts: 8
+    shared_experts: 1
+    expert_ffn: 2048
+    vocab: 129280
+    tied_embeddings: false
+    mtp_layers: 1            # num_nextn_predict_layers (speculative module; excluded from main counts)
+    max_context: 163840
+    published_total_params_b: 671
+    published_active_params_b: 37
+    native_precision: fp8    # block-scaled e4m3, 128x128 blocks
+    deploy_precisions: [fp8, fp4]
+  kimi_k2:
+    name: Kimi K2 (1T MoE, MLA)
+    src: https://huggingface.co/moonshotai/Kimi-K2-Instruct/blob/main/config.json
+    type: moe
+    attention: mla
+    layers: 61
+    dense_layers: 1
+    hidden: 7168
+    dense_ffn: 18432
+    q_heads: 64
+    q_lora_rank: 1536
+    kv_lora_rank: 512
+    qk_nope_head_dim: 128
+    qk_rope_head_dim: 64
+    v_head_dim: 128
+    routed_experts: 384
+    active_experts: 8
+    shared_experts: 1
+    expert_ffn: 2048
+    vocab: 163840
+    tied_embeddings: false
+    mtp_layers: 0
+    max_context: 131072
+    published_total_params_b: 1040
+    published_active_params_b: 32
+    native_precision: fp8
+    deploy_precisions: [fp8, int4]   # Kimi K2 Thinking ships INT4 QAT weights
+  qwen3_235b:
+    name: Qwen3-235B-A22B
+    src: https://huggingface.co/Qwen/Qwen3-235B-A22B/blob/main/config.json
+    type: moe
+    attention: gqa
+    layers: 94
+    dense_layers: 0
+    hidden: 4096
+    q_heads: 64
+    kv_heads: 4
+    head_dim: 128
+    routed_experts: 128
+    active_experts: 8
+    shared_experts: 0
+    expert_ffn: 1536
+    vocab: 151936
+    tied_embeddings: false
+    max_context: 40960        # 131072 with YaRN
+    published_total_params_b: 235
+    published_active_params_b: 22
+    native_precision: bf16
+    deploy_precisions: [fp8, fp4]
+  gpt_oss_120b:
+    name: gpt-oss-120b
+    src: https://huggingface.co/openai/gpt-oss-120b/blob/main/config.json
+    type: moe
+    attention: gqa
+    layers: 36
+    dense_layers: 0
+    hidden: 2880
+    q_heads: 64
+    kv_heads: 8
+    head_dim: 64
+    sliding_window: 128       # alternate layers: sliding (128 tokens) and full attention
+    sliding_layer_fraction: 0.5
+    routed_experts: 128
+    active_experts: 4
+    shared_experts: 0
+    expert_ffn: 2880
+    vocab: 201088
+    tied_embeddings: false
+    max_context: 131072
+    published_total_params_b: 116.8
+    published_active_params_b: 5.1
+    native_precision: mxfp4   # experts in MXFP4; attention and embeddings in bf16
+    deploy_precisions: [mxfp4]
+
+precisions_bytes_per_param:
+  bf16: 2.0
+  fp8: 1.0
+  int8: 1.0
+  fp4: 0.5625     # NVFP4: 4-bit values + one fp8 scale per 16 values = 4.5 bits
+  mxfp4: 0.53125  # 4-bit values + one 8-bit scale per 32 values = 4.25 bits
+  int4: 0.5625    # assume group-128 bf16 scale+zero ~ 4.25-4.5 bits; use 4.5
+
+kv_precisions_bytes: {bf16: 2.0, fp8: 1.0}
+
+contexts_tokens: [2048, 8192, 32768, 131072, 262144]   # 256k applies only where the model supports it
+
+# Per-user speed targets (time per output token, TPOT). Source of the classes: our decision note 2026-12-04;
+# numbers to be re-checked against the disaggregated-serving survey (docs/lit/E_*.md).
+per_user_targets:
+  interactive:  {tpot_ms: 20, tok_s_user: 50, note: "chat; similar to common 20-50 ms TPOT SLOs"}
+  relaxed:      {tpot_ms: 50, tok_s_user: 20, note: "reading speed for most users"}
+  batch_agentic: {tpot_ms: 100, tok_s_user: 10, note: "offline/agentic where throughput dominates"}
+  premium_fast: {tpot_ms: 5,  tok_s_user: 200, note: "reasoning-model 'fast' tiers; likely GPU-only territory"}

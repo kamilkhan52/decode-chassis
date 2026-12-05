@@ -1,0 +1,7 @@
+engine:
+  mode: aggregated
+  model: deepseek-ai/DeepSeek-R1
+  hardware: b300_sxm
+  backend: trtllm
+  workers:
+    aggregated: {}

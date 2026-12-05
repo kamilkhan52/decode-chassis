@@ -1,0 +1,285 @@
+{
+ "summary": {
+  "nominal": {
+   "n": 13,
+   "aisim_median_abs_err": 0.05557313907245032,
+   "aisim_median_signed": -0.0032303552485938303,
+   "ours_median_abs_err": 0.12321224922468166,
+   "ours_median_signed": 0.07313219678959859,
+   "aisim_max_abs": 0.18768983746844858,
+   "ours_max_abs": 0.3293977346499998
+  },
+  "measured": {
+   "n": 13,
+   "aisim_median_abs_err": 0.05557313907245032,
+   "aisim_median_signed": -0.0032303552485938303,
+   "ours_median_abs_err": 0.1208334491423313,
+   "ours_median_signed": 0.06788867989136405,
+   "aisim_max_abs": 0.18768983746844858,
+   "ours_max_abs": 0.3499474749661693
+  },
+  "part_a_pass": true
+ },
+ "rows": [
+  {
+   "lengths": "nominal",
+   "tp": 4,
+   "ep": 4,
+   "conc": 1,
+   "measured_ms": 5.801147249276291,
+   "aisim_ms": 5.478759286412497,
+   "ours_ms": 6.790128746581637,
+   "batch": 0.9650375325052122
+  },
+  {
+   "lengths": "nominal",
+   "tp": 4,
+   "ep": 4,
+   "conc": 2,
+   "measured_ms": 6.497675045064669,
+   "aisim_ms": 6.184443926686207,
+   "ours_ms": 7.49845896978206,
+   "batch": 1.9251666749539673
+  },
+  {
+   "lengths": "nominal",
+   "tp": 4,
+   "ep": 4,
+   "conc": 4,
+   "measured_ms": 7.780753751050189,
+   "aisim_ms": 8.308084327468217,
+   "ours_ms": 8.803632590530757,
+   "batch": 3.875736106824102
+  },
+  {
+   "lengths": "nominal",
+   "tp": 4,
+   "ep": 4,
+   "conc": 8,
+   "measured_ms": 9.92420471359691,
+   "aisim_ms": 10.556851488758545,
+   "ours_ms": 11.03797230106083,
+   "batch": 7.790684523975542
+  },
+  {
+   "lengths": "nominal",
+   "tp": 4,
+   "ep": 4,
+   "conc": 16,
+   "measured_ms": 13.676915421726909,
+   "aisim_ms": 14.265844440860208,
+   "ours_ms": 14.562581159284422,
+   "batch": 15.46317101063507
+  },
+  {
+   "lengths": "nominal",
+   "tp": 4,
+   "ep": 4,
+   "conc": 32,
+   "measured_ms": 19.90806450688868,
+   "aisim_ms": 18.828473486803478,
+   "ours_ms": 19.620061510655056,
+   "batch": 30.855884060583715
+  },
+  {
+   "lengths": "nominal",
+   "tp": 4,
+   "ep": 4,
+   "conc": 64,
+   "measured_ms": 30.366999552700406,
+   "aisim_ms": 27.43028363538595,
+   "ours_ms": 25.731894407605598,
+   "batch": 61.71642358668019
+  },
+  {
+   "lengths": "nominal",
+   "tp": 4,
+   "ep": 4,
+   "conc": 128,
+   "measured_ms": 48.92721040140249,
+   "aisim_ms": 40.125963212120965,
+   "ours_ms": 32.810698132436606,
+   "batch": 123.86915043143185
+  },
+  {
+   "lengths": "nominal",
+   "tp": 8,
+   "ep": 8,
+   "conc": 1,
+   "measured_ms": 5.300659568566458,
+   "aisim_ms": 6.295539501466274,
+   "ours_ms": 6.11759950017671,
+   "batch": 0.9634017716104735
+  },
+  {
+   "lengths": "nominal",
+   "tp": 8,
+   "ep": 8,
+   "conc": 2,
+   "measured_ms": 5.853439102931422,
+   "aisim_ms": 6.338398868035092,
+   "ours_ms": 6.574654500503306,
+   "batch": 1.9208390471743129
+  },
+  {
+   "lengths": "nominal",
+   "tp": 8,
+   "ep": 8,
+   "conc": 4,
+   "measured_ms": 6.889056815006453,
+   "aisim_ms": 7.216116953079164,
+   "ours_ms": 7.3928686736962295,
+   "batch": 3.8676354664618713
+  },
+  {
+   "lengths": "nominal",
+   "tp": 8,
+   "ep": 8,
+   "conc": 8,
+   "measured_ms": 8.528640852546872,
+   "aisim_ms": 8.501090312805475,
+   "ours_ms": 8.752742987689428,
+   "batch": 7.760617764503684
+  },
+  {
+   "lengths": "nominal",
+   "tp": 8,
+   "ep": 8,
+   "conc": 16,
+   "measured_ms": 10.81284665789395,
+   "aisim_ms": 10.288813581622646,
+   "ours_ms": 10.880831265936262,
+   "batch": 15.440413888136787
+  },
+  {
+   "lengths": "measured",
+   "tp": 4,
+   "ep": 4,
+   "conc": 1,
+   "measured_ms": 5.801147249276291,
+   "aisim_ms": 5.478759286412497,
+   "ours_ms": 6.784942043588978,
+   "batch": 0.95997144924158
+  },
+  {
+   "lengths": "measured",
+   "tp": 4,
+   "ep": 4,
+   "conc": 2,
+   "measured_ms": 6.497675045064669,
+   "aisim_ms": 6.184443926686207,
+   "ours_ms": 7.482367355250653,
+   "batch": 1.9159532842399862
+  },
+  {
+   "lengths": "measured",
+   "tp": 4,
+   "ep": 4,
+   "conc": 4,
+   "measured_ms": 7.780753751050189,
+   "aisim_ms": 8.308084327468217,
+   "ours_ms": 8.758898361514264,
+   "batch": 3.8396807693468715
+  },
+  {
+   "lengths": "measured",
+   "tp": 4,
+   "ep": 4,
+   "conc": 8,
+   "measured_ms": 9.92420471359691,
+   "aisim_ms": 10.556851488758545,
+   "ours_ms": 10.94107247618344,
+   "batch": 7.684687850776088
+  },
+  {
+   "lengths": "measured",
+   "tp": 4,
+   "ep": 4,
+   "conc": 16,
+   "measured_ms": 13.676915421726909,
+   "aisim_ms": 14.265844440860208,
+   "ours_ms": 14.36842326887906,
+   "batch": 15.209510111247923
+  },
+  {
+   "lengths": "measured",
+   "tp": 4,
+   "ep": 4,
+   "conc": 32,
+   "measured_ms": 19.90806450688868,
+   "aisim_ms": 18.828473486803478,
+   "ours_ms": 19.306646538398464,
+   "batch": 30.301394074199795
+  },
+  {
+   "lengths": "measured",
+   "tp": 4,
+   "ep": 4,
+   "conc": 64,
+   "measured_ms": 30.366999552700406,
+   "aisim_ms": 27.43028363538595,
+   "ours_ms": 25.188514428195734,
+   "batch": 60.352567777132975
+  },
+  {
+   "lengths": "measured",
+   "tp": 4,
+   "ep": 4,
+   "conc": 128,
+   "measured_ms": 48.92721040140249,
+   "aisim_ms": 40.125963212120965,
+   "ours_ms": 31.805256664293193,
+   "batch": 120.55388815166476
+  },
+  {
+   "lengths": "measured",
+   "tp": 8,
+   "ep": 8,
+   "conc": 1,
+   "measured_ms": 5.300659568566458,
+   "aisim_ms": 6.295539501466274,
+   "ours_ms": 6.1127067823841115,
+   "batch": 0.9582943017285223
+  },
+  {
+   "lengths": "measured",
+   "tp": 8,
+   "ep": 8,
+   "conc": 2,
+   "measured_ms": 5.853439102931422,
+   "aisim_ms": 6.338398868035092,
+   "ours_ms": 6.56073033908322,
+   "batch": 1.9098554946747355
+  },
+  {
+   "lengths": "measured",
+   "tp": 8,
+   "ep": 8,
+   "conc": 4,
+   "measured_ms": 6.889056815006453,
+   "aisim_ms": 7.216116953079164,
+   "ours_ms": 7.356745787873846,
+   "batch": 3.828102750590823
+  },
+  {
+   "lengths": "measured",
+   "tp": 8,
+   "ep": 8,
+   "conc": 8,
+   "measured_ms": 8.528640852546872,
+   "aisim_ms": 8.501090312805475,
+   "ours_ms": 8.67781678847611,
+   "batch": 7.646819577723721
+  },
+  {
+   "lengths": "measured",
+   "tp": 8,
+   "ep": 8,
+   "conc": 16,
+   "measured_ms": 10.81284665789395,
+   "aisim_ms": 10.288813581622646,
+   "ours_ms": 10.72344041451197,
+   "batch": 15.144578766406413
+  }
+ ]
+}

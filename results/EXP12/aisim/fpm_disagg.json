@@ -1,0 +1,83 @@
+[
+ {
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "batch_total": 247.1,
+  "per_rank": 31,
+  "ctx": 7841,
+  "aisim_ms": 22.85999273025852,
+  "measured_ms": 21.15
+ },
+ {
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "batch_total": 965.1,
+  "per_rank": 121,
+  "ctx": 7836,
+  "aisim_ms": 38.96190179441353,
+  "measured_ms": 30.01
+ },
+ {
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "batch_total": 1809.3,
+  "per_rank": 226,
+  "ctx": 7841,
+  "aisim_ms": 54.32077838414717,
+  "measured_ms": 42.68
+ },
+ {
+  "backend": "trtllm",
+  "version": "1.3.0rc29",
+  "batch_total": 247.1,
+  "per_rank": 31,
+  "ctx": 7841,
+  "aisim_ms": 25.42202456140449,
+  "measured_ms": 21.15
+ },
+ {
+  "backend": "trtllm",
+  "version": "1.3.0rc29",
+  "batch_total": 965.1,
+  "per_rank": 121,
+  "ctx": 7836,
+  "aisim_ms": 41.33207233818447,
+  "measured_ms": 30.01
+ },
+ {
+  "backend": "trtllm",
+  "version": "1.3.0rc29",
+  "batch_total": 1809.3,
+  "per_rank": 226,
+  "ctx": 7841,
+  "aisim_ms": 56.83385349711507,
+  "measured_ms": 42.68
+ },
+ {
+  "backend": "sglang",
+  "version": "0.5.21",
+  "batch_total": 247.1,
+  "per_rank": 31,
+  "ctx": 7841,
+  "aisim_ms": 20.51160684170738,
+  "measured_ms": 21.15
+ },
+ {
+  "backend": "sglang",
+  "version": "0.5.21",
+  "batch_total": 965.1,
+  "per_rank": 121,
+  "ctx": 7836,
+  "aisim_ms": 39.96316853236271,
+  "measured_ms": 30.01
+ },
+ {
+  "backend": "sglang",
+  "version": "0.5.21",
+  "batch_total": 1809.3,
+  "per_rank": 226,
+  "ctx": 7841,
+  "aisim_ms": 51.02152710402264,
+  "measured_ms": 42.68
+ }
+]

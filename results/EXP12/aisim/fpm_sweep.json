@@ -1,0 +1,290 @@
+[
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 131584,
+  "batch": 8,
+  "step_ms": 21.34930019219019
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 131584,
+  "batch": 16,
+  "step_ms": 24.50308520496708
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 131584,
+  "batch": 32,
+  "step_ms": 31.18706563250049
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 131584,
+  "batch": 64,
+  "step_ms": 41.10292060098597
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 131584,
+  "batch": 128,
+  "step_ms": 61.484884190828
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 131584,
+  "batch": 192,
+  "step_ms": 81.40961597491258
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 131584,
+  "batch": 256,
+  "step_ms": 98.65627665118022
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 131584,
+  "batch": 384,
+  "step_ms": 137.64937374092005
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 131584,
+  "batch": 512,
+  "step_ms": 179.9764859097992
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "vllm",
+  "version": "0.32.0",
+  "ctx": 131584,
+  "batch": 8,
+  "step_ms": 19.265458494869286
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "vllm",
+  "version": "0.32.0",
+  "ctx": 131584,
+  "batch": 16,
+  "step_ms": 22.23936202099241
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "vllm",
+  "version": "0.32.0",
+  "ctx": 131584,
+  "batch": 32,
+  "step_ms": 26.34344869758224
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "vllm",
+  "version": "0.32.0",
+  "ctx": 131584,
+  "batch": 64,
+  "step_ms": 36.76505296787557
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "vllm",
+  "version": "0.32.0",
+  "ctx": 131584,
+  "batch": 128,
+  "step_ms": 60.45795786592171
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "vllm",
+  "version": "0.32.0",
+  "ctx": 131584,
+  "batch": 192,
+  "step_ms": 76.66507234682058
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "vllm",
+  "version": "0.32.0",
+  "ctx": 131584,
+  "batch": 256,
+  "step_ms": 93.28079633513241
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "vllm",
+  "version": "0.32.0",
+  "ctx": 131584,
+  "batch": 384,
+  "step_ms": 128.35445900002173
+ },
+ {
+  "model": "nvidia/DeepSeek-V3.2-NVFP4",
+  "backend": "vllm",
+  "version": "0.32.0",
+  "ctx": 131584,
+  "batch": 512,
+  "step_ms": 171.06513624409453
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 8704,
+  "batch": 8,
+  "step_ms": 16.884343451315072
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 8704,
+  "batch": 16,
+  "step_ms": 18.69749525599289
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 8704,
+  "batch": 32,
+  "step_ms": 23.24180037243061
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 8704,
+  "batch": 64,
+  "step_ms": 28.169446254232525
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 8704,
+  "batch": 128,
+  "step_ms": 40.878436668504285
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 8704,
+  "batch": 192,
+  "step_ms": 51.592851074273135
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 8704,
+  "batch": 256,
+  "step_ms": 58.70932239075087
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 8704,
+  "batch": 384,
+  "step_ms": 73.28897029693287
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "trtllm",
+  "version": "1.4.0rc2",
+  "ctx": 8704,
+  "batch": 512,
+  "step_ms": 87.12650323732548
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "sglang",
+  "version": "0.5.21",
+  "ctx": 8704,
+  "batch": 8,
+  "step_ms": 16.516261221960473
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "sglang",
+  "version": "0.5.21",
+  "ctx": 8704,
+  "batch": 16,
+  "step_ms": 18.456649828275022
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "sglang",
+  "version": "0.5.21",
+  "ctx": 8704,
+  "batch": 32,
+  "step_ms": 20.855728436378442
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "sglang",
+  "version": "0.5.21",
+  "ctx": 8704,
+  "batch": 64,
+  "step_ms": 25.156455696194364
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "sglang",
+  "version": "0.5.21",
+  "ctx": 8704,
+  "batch": 128,
+  "step_ms": 41.75649678977692
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "sglang",
+  "version": "0.5.21",
+  "ctx": 8704,
+  "batch": 192,
+  "step_ms": 50.90375335158927
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "sglang",
+  "version": "0.5.21",
+  "ctx": 8704,
+  "batch": 256,
+  "step_ms": 55.39346807468341
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "sglang",
+  "version": "0.5.21",
+  "ctx": 8704,
+  "batch": 384,
+  "step_ms": 70.00049674589994
+ },
+ {
+  "model": "nvidia/DeepSeek-R1-NVFP4",
+  "backend": "sglang",
+  "version": "0.5.21",
+  "ctx": 8704,
+  "batch": 512,
+  "step_ms": 84.33614689364597
+ }
+]

@@ -1,0 +1,13 @@
+traffic:
+  source: {type: synthetic, input_tokens: 8192, output_tokens: 1024}
+  load: {type: concurrency, concurrency: 8}
+  stop: {requests: 24}
+engine:
+  model: nvidia/DeepSeek-R1-NVFP4
+  hardware: b300_sxm
+  backend: sglang
+  backend_version: 0.5.21
+  mode: aggregated
+  workers:
+    aggregated:
+      parallelism: {tensor: 4, moe_expert: 4, replicas: 1}

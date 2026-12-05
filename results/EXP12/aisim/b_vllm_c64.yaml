@@ -1,0 +1,16 @@
+traffic:
+  source: {type: synthetic, input_tokens: 131072, output_tokens: 1024}
+  load: {type: concurrency, concurrency: 64}
+  stop: {requests: 128}
+engine:
+  model: nvidia/DeepSeek-V3.2-NVFP4
+  hardware: b300_sxm
+  backend: vllm
+  backend_version: "0.32.0"
+  mode: disaggregated
+  workers:
+    prefill:
+      parallelism: {tensor: 8, moe_expert: 8, replicas: 8}
+    decode:
+      parallelism: {attention_data: 8, moe_expert: 8, replicas: 1}
+      scheduler: {max_sequences: 512}

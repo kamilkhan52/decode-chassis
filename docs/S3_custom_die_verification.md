@@ -13,8 +13,9 @@ Verdict "not buildable as modelled". Findings, each checked here:
    sourced, but a DRAM-process PHY at the spec maximum is unproven.
 3. **Inputs that favour the chassis:** package cost (~$195 for a 36-die substrate), custom-die premium 1.25 (literature
    1.5–3×), collectives at NVLink latency, no package-yield loss, no NRE in the score. Quantified below.
-4. **Not checked by the model:** package floorplan and UCIe-S reach (≤ 25 mm) for 30–60 dies around one logic die (the
-   package rule is 1.2 × summed die area). Next evaluator change.
+4. **Package floorplan and reach** (confirmed, fixed as evaluator v4.1 in the same session): dies now sit in rings within
+   the link's reach (UCIe-S 25 mm, UCIe-A 2 mm). Two rings of 2:1 dies fit on organic substrate (~91 mm side for the best
+   design); an interposer holds one ring, so that family scores ≤ 0.06.
 
 ## 2. Re-optimisation under evaluator v4 (tools/s3_reoptimise.py, results/S3/reopt_v4)
 A coarse sensitivity grid (144 device/layout columns × chip counts; densities paired with their class's maximum
@@ -35,6 +36,10 @@ boxes. For comparison, EXP10's best GDDR7 design: 0.559 (held-out 0.52), mid NRE
 **Reading.** Once a die's bandwidth is tied to its datapath, a custom die is a GDDR7-class die without the GDDR7 package and
 PHY; it keeps a 15 % edge over GDDR7 at mid inputs, which NRE and a realistic premium remove. The family's earlier lead came
 from the evaluator gap.
+
+**Under v4.1** (`results/S3/reopt_v41`, same grid plus the reach check): as searched 0.676 (16 chips × 32 HBM-density dies
+of 150 GB/s, edge 1.79); typical edge 0.644; robust 0.650; robust + typical edge **0.644** (unchanged, same design: two
+rings, 91 mm substrate). The 48-die designs above no longer fit within reach.
 
 ## 3. Novelty
 Unchanged (docs/lit/G): "partly new". Moot while it does not win.

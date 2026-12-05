@@ -75,6 +75,9 @@ class Params:
     # Fraction of collective time hidden under compute, e.g. by two-microbatch overlap (DeepSeek's dual-batch overlap,
     # SGLang TBO, TRT-LLM overlap scheduling). 0 = no overlap (EXP01-EXP06). Plan 3.8, exploratory.
     overlap: float = 0.0
+    # Decode-attention efficiency of TensorRT-LLM runs (calibration only; 0 = same as eta_attn). Plan 3.8, exploratory:
+    # the large-batch residual is a TensorRT-LLM effect on every Blackwell part, absent from SGLang runs.
+    eta_attn_trt: float = 0.0
 
     def as_dict(self) -> dict:
         return asdict(self)

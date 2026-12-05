@@ -39,6 +39,8 @@ if "--ultra" in sys.argv:    # Plan 3.8 exploratory: own decode-attention effici
     FIT_NAMES.append("eta_attn_ultra")
 if "--overlap" in sys.argv:  # Plan 3.8 exploratory: fraction of collective time hidden under compute
     FIT_NAMES.append("overlap")
+if "--trt-attn" in sys.argv:  # Plan 3.8 exploratory: own decode-attention efficiency for TensorRT-LLM runs
+    FIT_NAMES.append("eta_attn_trt")
 TIE = "--free-prefill" not in sys.argv     # default: prefill and decode GEMMs share one efficiency
 if TIE:
     FIT_NAMES.remove("eta_prefill")
@@ -92,6 +94,9 @@ def load_points(spec: str = "none") -> list[dict]:
 
 
 def predict(r: dict, P: Params):
+    if P.eta_attn_trt > 0 and "trt" in r["framework"]:
+        from dataclasses import replace as _rep
+        P = _rep(P, eta_attn=P.eta_attn_trt)
     return step_time(r["hw"], r["model"], r["prec"], r["tp"], r["ep"], r["dpattn"], r["batch"], r["ctx"], P,
                      agg=not r["disagg"], isl=round(r["isl_eff"]), osl=round(r["osl_eff"]))
 
@@ -151,14 +156,14 @@ def main():
         pts = [r for r in pts if r["disagg"]]
     train = [r for r in pts if is_holdout(r) == "train"]
     v0 = np.log([getattr(Params(), k) or 0.4 for k in FIT_NAMES])
-    bounds = dict(eta_attn_ultra=(0.05, 1.0), overlap=(1e-3, 1.0), eta_mem=(0.05, 1.0), eta_gemm=(0.05, 1.0), eta_attn=(0.05, 1.0), eta_attn_hopper=(0.05, 1.0), tau_a2a=(1e-7, 1e-3), eta_prefill=(0.05, 1.0),
+    bounds = dict(eta_attn_trt=(0.05, 1.0), eta_attn_ultra=(0.05, 1.0), overlap=(1e-3, 1.0), eta_mem=(0.05, 1.0), eta_gemm=(0.05, 1.0), eta_attn=(0.05, 1.0), eta_attn_hopper=(0.05, 1.0), tau_a2a=(1e-7, 1e-3), eta_prefill=(0.05, 1.0),
                   eta_link=(0.05, 1.0), tau_layer=(1e-7, 1e-3), tau_coll=(1e-7, 1e-3))
     lo = np.log([bounds[k][0] for k in FIT_NAMES])
     hi = np.log([bounds[k][1] for k in FIT_NAMES])
     fit = least_squares(residuals, v0, args=(train, group_weights(train)), bounds=(lo, hi), loss="soft_l1", f_scale=0.2)
     P = to_params(fit.x)
     OUT.mkdir(parents=True, exist_ok=True)
-    tag = (("_overlap" if "--overlap" in sys.argv else "") + ("_ultra" if "--ultra" in sys.argv else "") + ("_decode_only" if "--decode-only" in sys.argv else "") + ("" if TIE else "_free_prefill") + ("_prereg" if "--prereg" in sys.argv else "")
+    tag = (("_trtattn" if "--trt-attn" in sys.argv else "") + ("_overlap" if "--overlap" in sys.argv else "") + ("_ultra" if "--ultra" in sys.argv else "") + ("_decode_only" if "--decode-only" in sys.argv else "") + ("" if TIE else "_free_prefill") + ("_prereg" if "--prereg" in sys.argv else "")
            + ("_unweighted" if "--unweighted" in sys.argv else ""))
     groups = {}
     with open(OUT / f"points{tag}.csv", "w", newline="") as fh:

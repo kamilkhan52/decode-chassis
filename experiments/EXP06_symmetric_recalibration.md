@@ -139,3 +139,24 @@ expected for that case), and the symmetric bound is higher than I expected (1.57
 **Remaining GPU-favourable bias:** the chassis is still evaluated at the nominal 8,192/1,024 lengths, while the GPU's
 measured runs averaged 0.90 × nominal (+3–7 % for the chassis if matched). **Remaining chassis-favourable risk:** the B300's
 measured runs use January 2026 software (−10–20 % for the chassis if newer software is that much faster, unverified).
+
+## Plan 3.8 follow-up (2026-12-05 ~01:15, exploratory, not adopted)
+* **The batch estimate is not the cause.** For every B300 8k/1k decode-only run, our batch (mean lengths, Little's law)
+  matches the batch implied by InferenceX's own reported throughput per decode GPU × TPOT within 4 % (965 vs 929, 1,911 vs
+  1,901 at the large-batch points). The reported throughput is per decode GPU.
+* **The residual belongs to TensorRT-LLM at large batch, on every Blackwell part, not to B300 hardware.** Median model error
+  by framework and decode batch (DeepSeek-R1 8k/1k decode-only, EXP06 primary fit): TensorRT-LLM at batch ≥ 500 is +12 to
+  +31 % without MTP and +29 to +52 % with MTP on B200, GB200, B300 and GB300 alike; SGLang at the same batches on GB200
+  and GB300 is −4 to +10 %. At batch < 100 both frameworks fit.
+* **A TensorRT-LLM-only attention efficiency explains about half.** Fitted on all runs: 0.30 for TensorRT-LLM against
+  0.18 for the other frameworks (results/EXP06/fit_trtattn.json). The B300 large-batch errors fall from +23 % to +15 %
+  (non-MTP) and from +42 % to +32 % (MTP). The other models' hold-outs get worse, because the shared efficiency drops. The
+  remainder grows with draft depth, which points at TensorRT-LLM's multi-query MLA generation kernels (d+1 queries per
+  sequence sharing the latent KV), whose efficiency our model does not credit.
+* **What this means for the verdict.** The gap is software, shipped by NVIDIA on every Blackwell GPU. A chassis would share
+  it only with kernels as good as TensorRT-LLM's best for MLA at large batch and with MTP. The "shared error" reading
+  (1.57×) therefore assumes NVIDIA-grade kernel maturity on a new chip; "as fitted" (1.01×) assumes kernel quality like
+  the average of the public frameworks. Neither is a hardware fact. The next measurement should time MLA decode attention
+  at q_len 1–4 per sequence and batch 1–2k at 8k context under the best public kernels (FlashMLA, FlashInfer, TensorRT-LLM).
+  It should also measure how far a generic kernel (for example a straightforward Triton implementation) falls short, since a
+  new chip starts closer to that.

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import pathlib
 import sys
 import tempfile
@@ -138,6 +139,20 @@ def analyze(run: pathlib.Path, seed_files: list[pathlib.Path]):
     s_ratio = best["search"] / seed_best["search"]
     h_ratio = best["heldout_workloads"] / seed_best["heldout_workloads"] if seed_best["heldout_workloads"] else None
     retention = h_ratio / s_ratio if h_ratio is not None else None
+    # EXP14 (session 10): "a second memory pays" = best two-memory design >= 1.05 x the best single-memory design, with
+    # held-out retention >= 0.9 relative to it. Best-of-family rows cover both (every family's best is re-scored).
+    two = [r for r in rows if r["kind"] != "seed" and r["design"].get("second_memory")]
+    one = [r for r in rows if r["kind"] != "seed" and not r["design"].get("second_memory")]
+    two_mem = None
+    if two and one:
+        b2, b1 = max(two, key=lambda r: r["search"]), max(one, key=lambda r: r["search"])
+        sr = b2["search"] / b1["search"] if b1["search"] else None
+        hr = b2["heldout_workloads"] / b1["heldout_workloads"] if b1["heldout_workloads"] else None
+        ret = hr / sr if (sr and hr is not None) else None
+        two_mem = dict(best_two=b2["search"], best_two_family=b2["family"], best_one=b1["search"],
+                       best_one_family=b1["family"], search_ratio=round(sr, 4) if sr else None,
+                       retention=round(ret, 3) if ret is not None else None,
+                       pays=bool(sr is not None and sr >= 1.05 and ret is not None and ret >= 0.9))
     cands = [dict(name=r["name"], family=r["family"], search=r["search"], heldout=r["heldout_workloads"])
              for r in rows if r["kind"] != "seed" and r["search"] >= 1.0 and r["heldout_workloads"] >= 0.9]
     verdict = dict(best=best["search"], best_family=best["family"], best_heldout=best["heldout_workloads"],
@@ -146,11 +161,11 @@ def analyze(run: pathlib.Path, seed_files: list[pathlib.Path]):
                    search_ratio=round(s_ratio, 4), heldout_ratio=round(h_ratio, 4) if h_ratio else None,
                    retention=round(retention, 3) if retention is not None else None,
                    adds_value=bool(best["search"] >= 1.10 * seed_best["search"] and retention is not None and retention >= 0.9),
-                   s3_candidates=cands, top10_families=top10_fams, diversity_ok=len(top10_fams) >= 2,
+                   s3_candidates=cands, second_memory=two_mem, top10_families=top10_fams, diversity_ok=len(top10_fams) >= 2,
                    top10_memory_types=sorted({x["design"]["memory"] for x in distinct[:10]}),
                    n_programs=len(progs), n_distinct=len(distinct), family_counts=dict(fam_counts),
                    proposals=proposal_stats(run))
-    (run / "analysis.json").write_text(json.dumps(dict(verdict=verdict, rows=rows,
+    (run / os.environ.get("ANALYSIS_NAME", "analysis.json")).write_text(json.dumps(dict(verdict=verdict, rows=rows,
                                                        top10=[dict(score=x["score"], family=x["family"], design=x["design"],
                                                                    iteration=x["iteration"], island=x["island"])
                                                               for x in distinct[:10]]), indent=1, default=str))

@@ -1,0 +1,4 @@
+{"target": "results/EXP17/tables/gddr7_qwen3.json", "trace": "bltraceA", "mean": true, "concurrency": 328, "output_tok_s": 11423.383898267834, "median_tpot_ms": 28.4673353459454, "p90_tpot_ms": 28.47010859729735, "n_runs": 8}
+{"target": "results/EXP17/tables/gddr7_qwen3.json", "trace": "bltraceA", "mean": false, "concurrency": 301, "output_tok_s": 10633.474563399875, "median_tpot_ms": 28.35251880000009, "p90_tpot_ms": 28.488335213483083, "n_runs": 7}
+{"target": "results/EXP17/tables/custom_qwen3.json", "trace": "bltraceA", "mean": true, "concurrency": 849, "output_tok_s": 29526.00628951925, "median_tpot_ms": 28.49517617027019, "p90_tpot_ms": 28.49902012432423, "n_runs": 9}
+{"target": "results/EXP17/tables/custom_qwen3.json", "trace": "bltraceA", "mean": false, "concurrency": 806, "output_tok_s": 28663.61985677569, "median_tpot_ms": 28.505776796019205, "p90_tpot_ms": 28.9984164432989, "n_runs": 9}

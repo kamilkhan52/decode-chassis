@@ -1,17 +1,27 @@
 #!/bin/bash
 # Runs ONE worker session of the decode-chassis project with the given provider (claude | codex),
 # then classifies how it ended so the watchdog can pick the next provider.
+#   run_worker.sh <provider> [mode]
+#   mode = research (default; the research lane) or deck_rebuild | deck_review_full | deck_review_changes
+#   (the deck lane, Claude only; prompts in ops/deck_prompts/<mode>.md).
 set -u
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/Users/kamil/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 export HOME=/Users/kamil
 provider=${1:-claude}
+mode=${2:-research}
 REPO=/Users/kamil/decode-chassis
 ST=$REPO/ops/state
 VAULT_PROJ=/Users/kamil/hermes-memories/20_Research/Decode_Chassis
 LOGDIR=/Users/kamil/Library/Logs/decode-chassis
 mkdir -p "$LOGDIR" "$ST"
 ts=$(date +%Y%m%d-%H%M%S)
-slog="$LOGDIR/session_${ts}_${provider}.log"
+if [ "$mode" = research ]; then
+  lane=research; PIDF=$ST/worker.pid; SESS=$ST/sessions.tsv; FF=$ST/consecutive_fast_fails; LASTEND=$ST/last_end
+  PROMPT_FILE=$REPO/ops/resume_prompt.md; slog="$LOGDIR/session_${ts}_${provider}.log"
+else
+  lane=deck; PIDF=$ST/deck_worker.pid; SESS=$ST/deck_sessions.tsv; FF=$ST/deck_consecutive_fast_fails; LASTEND=$ST/deck_last_end
+  PROMPT_FILE=$REPO/ops/deck_prompts/$mode.md; slog="$LOGDIR/deck_${ts}_${mode}.log"
+fi
 start=$(date +%s)
 SESSION_CAP=${SESSION_CAP:-20400}   # 5 h 40 min; watchdog hard cap is 6 h
 
@@ -21,18 +31,22 @@ pub=$(cat "$ST/deck_published_at" 2>/dev/null || echo 0)
 pub_age_h=$(( (start - pub) / 3600 ))
 {
   echo "# Session context (written by ops/run_worker.sh — do not edit)"
-  echo "- Session start: $(date '+%F %T %Z')   provider: $provider"
+  echo "- Session start: $(date '+%F %T %Z')   provider: $provider   lane: $lane   mode: $mode"
   echo "- Hours since the deck artifact was last published: $pub_age_h (republish if >= 18)"
   echo "- Deck artifact URL: $(cat "$ST/deck_url" 2>/dev/null || echo 'not yet published')"
+  if [ -f "$ST/deck_rebuild_done" ]; then echo "- Slides deck: rebuilt (Slides type); edit it only under ops/deck_lock.sh (who = $lane)"
+  else echo "- Slides deck: one-time rebuild still in progress in the deck lane (see AGENTS.md, Deck)"; fi
+  echo "- Deck edit lock: $(/bin/bash "$REPO/ops/deck_lock.sh" status)"
   [ -f "$ST/claude_auth_broken" ] && echo "- WARNING: Claude sign-in is failing (see STATUS blockers)."
-  echo "- Last 8 sessions (start, provider, outcome, seconds):"
-  tail -8 "$ST/sessions.tsv" 2>/dev/null | sed 's/^/    /'
+  echo "- Last 8 sessions of this lane (start, provider, outcome, seconds):"
+  tail -8 "$SESS" 2>/dev/null | sed 's/^/    /'
   echo "- Session log file: $slog"
-} > "$ST/session_context.md"
+} > "$ST/session_context_$lane.md"
+[ "$lane" = research ] && cp "$ST/session_context_$lane.md" "$ST/session_context.md"
 
-prompt="$(cat "$REPO/ops/resume_prompt.md")
+prompt="$(cat "$PROMPT_FILE")
 
-$(cat "$ST/session_context.md")"
+$(cat "$ST/session_context_$lane.md")"
 
 # ---- run the agent under a time cap -----------------------------------------------------
 cd "$REPO"
@@ -42,6 +56,7 @@ TOKF=/Users/kamil/.config/decode-chassis/claude_oauth_token
 # Headless `claude -p` only offers the Artifact tool (deck publishing) under this entrypoint;
 # without it ToolSearch finds no Artifact even with the token (tested 2026-12-05).
 export CLAUDE_CODE_ENTRYPOINT=t3-code
+export DECODE_CHASSIS_LANE=$lane
 if [ "$provider" = claude ]; then
   perl -e 'alarm shift; exec @ARGV' "$SESSION_CAP" \
     claude --dangerously-skip-permissions -p "$prompt" --model claude-opus-5-5 \
@@ -55,7 +70,7 @@ else
   rc=$?
   tailtxt=$(tail -c 4000 "$slog")
 fi
-end=$(date +%s); dur=$(( end - start )); echo "$end" > "$ST/last_end"
+end=$(date +%s); dur=$(( end - start )); echo "$end" > "$LASTEND"
 
 # ---- classify the ending ----------------------------------------------------------------
 outcome=ok
@@ -87,18 +102,25 @@ fi
 if [ "$outcome" = ok ] || [ "$outcome" = timecap ]; then
   if [ $dur -lt 180 ]; then
     outcome="fastfail(rc=$rc)"
-    echo $(( $(cat "$ST/consecutive_fast_fails" 2>/dev/null || echo 0) + 1 )) > "$ST/consecutive_fast_fails"
+    echo $(( $(cat "$FF" 2>/dev/null || echo 0) + 1 )) > "$FF"
   else
-    echo 0 > "$ST/consecutive_fast_fails"
+    echo 0 > "$FF"
     [ "$provider" = claude ] && rm -f "$ST/claude_auth_broken"
   fi
 fi
-printf '%s\t%s\t%s\t%s\n' "$(date -r "$start" '+%F %T')" "$provider" "$outcome" "$dur" >> "$ST/sessions.tsv"
-echo "$(date '+%F %T') worker $provider ended: $outcome after ${dur}s (rc=$rc) log=$slog"
+printf '%s\t%s\t%s\t%s\t%s\n' "$(date -r "$start" '+%F %T')" "$provider" "$outcome" "$dur" "$mode" >> "$SESS"
+echo "$(date '+%F %T') worker $provider ($mode) ended: $outcome after ${dur}s (rc=$rc) log=$slog"
+# A finished review marks its slot done and records the fingerprint of the deck it left behind.
+if [ "$lane" = deck ] && [ "$mode" != deck_rebuild ] && { [ "$outcome" = ok ] || [ "$outcome" = timecap ]; }; then
+  [ -n "${DECK_SLOT:-}" ] && echo "$DECK_SLOT" > "$ST/deck_last_review_slot"
+  /usr/bin/python3 -B "$REPO/tools/deck_text.py" --hash > "$ST/deck_reviewed_hash" 2>/dev/null
+fi
+# Safety net: a session that died holding the deck lock releases it.
+/bin/bash "$REPO/ops/deck_lock.sh" release "$lane" >/dev/null 2>&1
 
 # Safety net: commit whatever the session left uncommitted in our own paths.
 /bin/bash "$REPO/ops/checkpoint.sh" "auto-checkpoint after $provider session ($outcome)" >/dev/null 2>&1 || true
-rm -f "$ST/worker.pid"
+rm -f "$PIDF"
 # Start the next session right away instead of waiting for the next 10-minute tick
 # (only after a normal ending; failures wait for the watchdog's back-off logic).
 if [ "$outcome" = ok ] || [ "$outcome" = timecap ]; then

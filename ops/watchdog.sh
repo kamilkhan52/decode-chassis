@@ -1,7 +1,12 @@
 #!/bin/bash
 # Decode-chassis autonomy watchdog. Run by launchd every 10 minutes and at login
 # (~/Library/LaunchAgents/com.kamil.decodechassis.watchdog.plist).
-# Job: make sure exactly one worker session is always making progress on the project.
+# Two lanes, each with at most one worker session:
+#   research lane: always one session making progress on the plan (Claude first, Codex fallback);
+#   deck lane (Claude only): the one-time Slides-deck rebuild until ops/state/deck_rebuild_done exists, then a
+#     whole-deck review after 04:00 and a change-only review after 16:00 Pacific every day (skipped if no
+#     slide changed since the last review). Pause the deck lane: touch ops/state/DECK_PAUSE; pause only the
+#     reviews: touch ops/state/DECK_REVIEW_PAUSE. Both lanes edit slides only under ops/deck_lock.sh.
 #   - If a worker is alive and under its hard time cap: do nothing.
 #   - If none is alive: choose a provider (Claude Opus 5.5 first; Codex gpt-6.2-sol only while
 #     Claude is rate-limited or its sign-in is broken) and start a worker with run_worker.sh.
@@ -29,56 +34,92 @@ fi
 trap 'rmdir "$ST/watchdog.lock" 2>/dev/null' EXIT
 echo "$now" > "$ST/watchdog_last_run"
 
-# 1. local deck freshness (deterministic rebuild from the vault sources + STATUS.md)
+# 1. local deck freshness (old HTML deck only, until the Slides rebuild replaces it)
 deck="$VAULT_PROJ/deck/Decode_Chassis_Deck.html"
-if [ ! -f "$deck" ] || [ $(( now - $(stat -f %m "$deck") )) -gt 72000 ]; then
+if [ ! -f "$ST/deck_rebuild_done" ] && { [ ! -f "$deck" ] || [ $(( now - $(stat -f %m "$deck") )) -gt 72000 ]; }; then
   /usr/bin/python3 -B "$REPO/tools/build_deck.py" >> "$LOG" 2>&1 && log "deck rebuilt by watchdog (stale >20h)"
 fi
 
 [ -f "$ST/PAUSE" ] && { log "paused (ops/state/PAUSE present)"; exit 0; }
-
-# 2. is a worker alive?
 HARD_CAP=${HARD_CAP:-21600}   # 6 h per worker session
-if [ -f "$ST/worker.pid" ]; then
-  pid=$(cat "$ST/worker.pid"); started=$(cat "$ST/worker.started" 2>/dev/null || echo $now)
+
+# returns 0 if the worker in pid file $1 is alive (and kills it past the hard cap)
+alive() {
+  local pf=$1 pid started age
+  [ -f "$pf" ] || return 1
+  pid=$(cat "$pf"); started=$(cat "${pf%.pid}.started" 2>/dev/null || echo $now)
   # guard against PID reuse after a reboot: the pid must still be our run_worker.sh
   if kill -0 "$pid" 2>/dev/null && ps -p "$pid" -o command= | grep -q "run_worker.sh"; then
     age=$(( now - started ))
     if [ $age -gt $HARD_CAP ]; then
-      log "worker $pid exceeded hard cap ($age s): terminating"
+      log "worker $pid ($pf) exceeded hard cap ($age s): terminating"
       killtree "$pid" TERM; sleep 20; killtree "$pid" KILL
       echo "$(date '+%F %T')	hard-cap-kill	$age" >> "$ST/sessions.tsv"
-      rm -f "$ST/worker.pid"
-    else
-      exit 0
+      rm -f "$pf"; return 1
     fi
-  else
-    rm -f "$ST/worker.pid"
+    return 0
   fi
-fi
-
-# 3. back-off after rapid failures (avoid hammering when something is broken)
-fails=$(cat "$ST/consecutive_fast_fails" 2>/dev/null || echo 0)
-last_end=$(cat "$ST/last_end" 2>/dev/null || echo 0)
-if [ "$fails" -gt 0 ]; then
+  rm -f "$pf"; return 1
+}
+# back-off after rapid failures: $1 fast-fail counter file, $2 last-end file
+backing_off() {
+  local fails last_end wait_s
+  fails=$(cat "$1" 2>/dev/null || echo 0); last_end=$(cat "$2" 2>/dev/null || echo 0)
+  [ "$fails" -gt 0 ] || return 1
   wait_s=$(( 600 * (1 << (fails > 4 ? 4 : fails - 1)) ))   # 10, 20, 40, 80, 160 min
-  if [ $(( now - last_end )) -lt $wait_s ]; then log "backing off after $fails fast failures"; exit 0; fi
-fi
-
-# 4. choose provider
+  [ $(( now - last_end )) -lt $wait_s ]
+}
 claude_until=$(cat "$ST/claude_backoff_until" 2>/dev/null || echo 0)
 codex_until=$(cat "$ST/codex_backoff_until" 2>/dev/null || echo 0)
-provider=""
-if [ ! -f "$ST/claude_auth_broken" ] && [ "$now" -ge "$claude_until" ]; then provider=claude
-elif [ "$now" -ge "$codex_until" ]; then provider=codex
-fi
 # re-test Claude sign-in once every 6 h even when marked broken (Kamil may have renewed it)
 if [ -f "$ST/claude_auth_broken" ] && [ $(( now - $(stat -f %m "$ST/claude_auth_broken") )) -gt 21600 ]; then
-  rm -f "$ST/claude_auth_broken"; provider=claude; log "retrying Claude after auth-broken period"
+  rm -f "$ST/claude_auth_broken"; log "retrying Claude after auth-broken period"
 fi
-[ -z "$provider" ] && { log "both providers backing off; waiting"; exit 0; }
+claude_ok() { [ ! -f "$ST/claude_auth_broken" ] && [ "$now" -ge "$claude_until" ]; }
 
-log "starting worker with provider=$provider"
-nohup /bin/bash "$REPO/ops/run_worker.sh" "$provider" >> "$LOG" 2>&1 < /dev/null &
-echo $! > "$ST/worker.pid"; echo "$now" > "$ST/worker.started"; echo "$provider" > "$ST/worker.provider"
+# 2. research lane
+research_lane() {
+  alive "$ST/worker.pid" && return
+  backing_off "$ST/consecutive_fast_fails" "$ST/last_end" && { log "research lane backing off after fast failures"; return; }
+  local provider=""
+  if claude_ok; then provider=claude
+  elif [ "$now" -ge "$codex_until" ]; then provider=codex
+  fi
+  [ -z "$provider" ] && { log "both providers backing off; research lane waiting"; return; }
+  log "starting research worker with provider=$provider"
+  nohup /bin/bash "$REPO/ops/run_worker.sh" "$provider" research >> "$LOG" 2>&1 < /dev/null &
+  echo $! > "$ST/worker.pid"; echo "$now" > "$ST/worker.started"; echo "$provider" > "$ST/worker.provider"
+}
+
+# 3. deck lane (Claude only: Codex cannot publish the claude.ai deck)
+deck_lane() {
+  [ -f "$ST/DECK_PAUSE" ] && { log "deck lane paused (DECK_PAUSE)"; return; }
+  alive "$ST/deck_worker.pid" && return
+  backing_off "$ST/deck_consecutive_fast_fails" "$ST/deck_last_end" && { log "deck lane backing off after fast failures"; return; }
+  claude_ok || return
+  local mode slot="" t04 t16 last cur
+  if [ ! -f "$ST/deck_rebuild_done" ]; then
+    mode=deck_rebuild
+  else
+    [ -f "$ST/DECK_REVIEW_PAUSE" ] && return
+    t04=$(date -j -f "%Y-%m-%d %H:%M:%S" "$(date +%F) 04:00:00" +%s)
+    t16=$(date -j -f "%Y-%m-%d %H:%M:%S" "$(date +%F) 16:00:00" +%s)
+    if [ "$now" -ge "$t16" ]; then slot=$t16; elif [ "$now" -ge "$t04" ]; then slot=$t04; else slot=$(( t16 - 86400 )); fi
+    last=$(cat "$ST/deck_last_review_slot" 2>/dev/null || echo 0)
+    [ "$slot" -le "$last" ] && return
+    if [ "$(date -r "$slot" +%H)" = "04" ]; then mode=deck_review_full; else
+      mode=deck_review_changes
+      cur=$(/usr/bin/python3 -B "$REPO/tools/deck_text.py" --hash 2>/dev/null)
+      if [ -n "$cur" ] && [ "$cur" = "$(cat "$ST/deck_reviewed_hash" 2>/dev/null)" ]; then
+        echo "$slot" > "$ST/deck_last_review_slot"; log "change-only review skipped: no slide changed since the last review"; return
+      fi
+    fi
+  fi
+  log "starting deck worker: $mode"
+  DECK_SLOT=$slot nohup /bin/bash "$REPO/ops/run_worker.sh" claude "$mode" >> "$LOG" 2>&1 < /dev/null &
+  echo $! > "$ST/deck_worker.pid"; echo "$now" > "$ST/deck_worker.started"; echo "$mode" > "$ST/deck_worker.mode"
+}
+
+research_lane
+deck_lane
 exit 0

@@ -30,6 +30,10 @@ def model_ratio_q4_q1(meta, eta_c):
 def load(dev_dir: pathlib.Path):
     meta = json.loads((dev_dir / "meta.json").read_text())
     corr = json.loads((dev_dir / "correctness.json").read_text())
+    rc = dev_dir / "flashmla_recheck.json"       # deviation: FlashMLA's first check used the wrong softmax scale
+    if rc.exists():
+        r = json.loads(rc.read_text())
+        corr.update({f"flashmla_sq{q}": r[f"flashmla_sq{q}_scale_passed"] for q in (1, 2, 3, 4)})
     bad = {k.rsplit("_sq", 1)[0] for k, v in corr.items() if not isinstance(v, (int, float)) or v > TOL}
     cases = [json.loads(x) for x in (dev_dir / "cases.jsonl").read_text().splitlines()]
     cases = [c for c in cases if "t_us" in c and c["kernel"] not in bad]

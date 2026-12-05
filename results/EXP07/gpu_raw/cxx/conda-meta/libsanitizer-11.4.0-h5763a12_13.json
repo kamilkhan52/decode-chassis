@@ -1,0 +1,124 @@
+{
+  "build": "h5763a12_13",
+  "build_number": 13,
+  "channel": "https://conda.anaconda.org/conda-forge/linux-64",
+  "constrains": [],
+  "depends": [
+    "libgcc-ng >=11.4.0",
+    "libstdcxx-ng >=11.4.0"
+  ],
+  "extracted_package_dir": "/home/kamil/.conda/pkgs/libsanitizer-11.4.0-h5763a12_13",
+  "features": "",
+  "files": [
+    "lib/libasan.so",
+    "lib/libasan.so.6",
+    "lib/libasan.so.6.0.0",
+    "lib/liblsan.so",
+    "lib/liblsan.so.0",
+    "lib/liblsan.so.0.0.0",
+    "lib/libtsan.so",
+    "lib/libtsan.so.0",
+    "lib/libtsan.so.0.0.0",
+    "lib/libubsan.so",
+    "lib/libubsan.so.1",
+    "lib/libubsan.so.1.0.0"
+  ],
+  "fn": "libsanitizer-11.4.0-h5763a12_13.conda",
+  "license": "GPL-3.0-only WITH GCC-exception-3.1",
+  "link": {
+    "source": "/home/kamil/.conda/pkgs/libsanitizer-11.4.0-h5763a12_13",
+    "type": 1
+  },
+  "md5": "2c5415ef0640355a2154ebdd8494dc05",
+  "name": "libsanitizer",
+  "package_tarball_full_path": "/home/kamil/.conda/pkgs/libsanitizer-11.4.0-h5763a12_13.conda",
+  "paths_data": {
+    "paths": [
+      {
+        "_path": "lib/libasan.so",
+        "path_type": "softlink",
+        "sha256": "169d06c3677b3aa6dccedd57b0a367e4f6f1588062b9834f6c6a997004c28e1c",
+        "size_in_bytes": 5763512
+      },
+      {
+        "_path": "lib/libasan.so.6",
+        "path_type": "softlink",
+        "sha256": "169d06c3677b3aa6dccedd57b0a367e4f6f1588062b9834f6c6a997004c28e1c",
+        "size_in_bytes": 5763512
+      },
+      {
+        "_path": "lib/libasan.so.6.0.0",
+        "path_type": "hardlink",
+        "sha256": "169d06c3677b3aa6dccedd57b0a367e4f6f1588062b9834f6c6a997004c28e1c",
+        "sha256_in_prefix": "169d06c3677b3aa6dccedd57b0a367e4f6f1588062b9834f6c6a997004c28e1c",
+        "size_in_bytes": 5763512
+      },
+      {
+        "_path": "lib/liblsan.so",
+        "path_type": "softlink",
+        "sha256": "38090bbbe371c9dab38120fb4cec6bd8383f9732844df458dad76aec934f5562",
+        "size_in_bytes": 2138176
+      },
+      {
+        "_path": "lib/liblsan.so.0",
+        "path_type": "softlink",
+        "sha256": "38090bbbe371c9dab38120fb4cec6bd8383f9732844df458dad76aec934f5562",
+        "size_in_bytes": 2138176
+      },
+      {
+        "_path": "lib/liblsan.so.0.0.0",
+        "path_type": "hardlink",
+        "sha256": "38090bbbe371c9dab38120fb4cec6bd8383f9732844df458dad76aec934f5562",
+        "sha256_in_prefix": "38090bbbe371c9dab38120fb4cec6bd8383f9732844df458dad76aec934f5562",
+        "size_in_bytes": 2138176
+      },
+      {
+        "_path": "lib/libtsan.so",
+        "path_type": "softlink",
+        "sha256": "795e5a490e5bc8a149f491afff8027494cde0374543140c98d4a67a076cfa6e9",
+        "size_in_bytes": 5929400
+      },
+      {
+        "_path": "lib/libtsan.so.0",
+        "path_type": "softlink",
+        "sha256": "795e5a490e5bc8a149f491afff8027494cde0374543140c98d4a67a076cfa6e9",
+        "size_in_bytes": 5929400
+      },
+      {
+        "_path": "lib/libtsan.so.0.0.0",
+        "path_type": "hardlink",
+        "sha256": "795e5a490e5bc8a149f491afff8027494cde0374543140c98d4a67a076cfa6e9",
+        "sha256_in_prefix": "795e5a490e5bc8a149f491afff8027494cde0374543140c98d4a67a076cfa6e9",
+        "size_in_bytes": 5929400
+      },
+      {
+        "_path": "lib/libubsan.so",
+        "path_type": "softlink",
+        "sha256": "265cd7c6fa18ab9f04331d4a52eea87e84f03e13937ee924edd7ab22db559667",
+        "size_in_bytes": 2001512
+      },
+      {
+        "_path": "lib/libubsan.so.1",
+        "path_type": "softlink",
+        "sha256": "265cd7c6fa18ab9f04331d4a52eea87e84f03e13937ee924edd7ab22db559667",
+        "size_in_bytes": 2001512
+      },
+      {
+        "_path": "lib/libubsan.so.1.0.0",
+        "path_type": "hardlink",
+        "sha256": "265cd7c6fa18ab9f04331d4a52eea87e84f03e13937ee924edd7ab22db559667",
+        "sha256_in_prefix": "265cd7c6fa18ab9f04331d4a52eea87e84f03e13937ee924edd7ab22db559667",
+        "size_in_bytes": 2001512
+      }
+    ],
+    "paths_version": 1
+  },
+  "requested_spec": "None",
+  "sha256": "c565078a650e3bab45b63d43c34cea10b1169560547d032a04297560849c362e",
+  "size": 3694079,
+  "subdir": "linux-64",
+  "timestamp": 1719178384000,
+  "track_features": "",
+  "url": "https://conda.anaconda.org/conda-forge/linux-64/libsanitizer-11.4.0-h5763a12_13.conda",
+  "version": "11.4.0"
+}

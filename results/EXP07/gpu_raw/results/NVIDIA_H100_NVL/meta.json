@@ -1,0 +1,20 @@
+{
+ "device": "NVIDIA H100 NVL",
+ "cc": [
+  9,
+  0
+ ],
+ "torch": "2.6.0+cu124",
+ "triton": "3.2.0",
+ "cuda": "12.4",
+ "spec_bf16_flops": 835500000000000.0,
+ "spec_bw": 3900000000000.0,
+ "gemm_bf16_flops": 485890363409773.7,
+ "copy_bw": 2875580653948.1865,
+ "host": "engineering-gpu1",
+ "time": "2026-12-05 09:25:44 UTC",
+ "nvidia_smi": "\n==============NVSMI LOG==============\n\nTimestamp                                 : Sat Dec  5 09:25:44 2026\nDriver Version                            : 560.35.03\nCUDA Version                              : 12.6\n\nAttached GPUs                             : 1\nGPU 00000000:21:00.0\n    GPU Power Readings\n        Power Draw                        : 253.40 W\n        Current Power Limit               : 400.00 W\n        Requested Power Limit             : 400.00 W\n        Default Power Limit               : 310.00 W\n        Min Power Limit                   : 200.00 W\n        Max Power Limit                   : 400.00 W\n    Power Samples\n        Duration                          : 2.38 sec\n        Number of Samples                 : 119\n        Max                               : 461.40 W\n        Min                               : 63.39 W\n        Avg                               : 143.68 W\n    GPU Memory Power Readings \n        Power Draw                        : N/A\n    Module Power Readings\n        Power Draw                        : N/A\n        Current Power Limit               : N/A\n        Requested Power Limit             : N/A\n        Default Power Limit               : N/A\n        Min Power Limit                   : N/A\n        Max Power Limit                   : N/A\n    Clocks\n        Graphics                          : 1770 MHz\n        SM                                : 1770 MHz\n        Memory                            : 2619 MHz\n        Video                             : 1410 MHz\n    Applications Clocks\n        Graphics                          : 1785 MHz\n        Memory                            : 2619 MHz\n    Default Applications Clocks\n        Graphics                          : 1785 MHz\n        Memory                            : 2619 MHz\n    Deferred Clocks\n        Memory                            : N/A\n    Max Clocks\n        Graphics                          : 1785 MHz\n        SM                                : 1785 MHz\n        Memory                            : 2619 MHz\n        Video                             : 1410 MHz\n    Max Customer Boost Clocks\n        Graphics                          : 1785 MHz\n    SM Clock Samples\n        Duration                          : Not Found\n        Number of Samples                 : Not Found\n        Max                               : Not Found\n        Min                               : Not Found\n        Avg                               : Not Found\n    Memory Clock Samples\n        Duration                          : Not Found\n        Number of Samples                 : Not Found\n        Max                               : Not Found\n        Min                               : Not Found\n        Avg                               : Not Found\n    Clock Policy\n        Auto Boost                        : N/A\n        Auto Boost Default                : N/A\n\n",
+ "flashinfer": "0.2.5",
+ "flash_mla": "1.0.0",
+ "flash_mla_commit": "b31bfe72a83ea205467b3271a5845440a03ed7cb"
+}

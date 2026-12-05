@@ -1,0 +1,54 @@
+{
+  "build": "h35bfe5d_4",
+  "build_number": 4,
+  "channel": "https://conda.anaconda.org/conda-forge/linux-64",
+  "constrains": [],
+  "depends": [
+    "binutils_linux-64 2.40 hb3c18ed_4",
+    "gcc_linux-64 11.4.0 ha077dfb_4",
+    "gxx_impl_linux-64 11.4.0.*",
+    "sysroot_linux-64"
+  ],
+  "extracted_package_dir": "/home/kamil/.conda/pkgs/gxx_linux-64-11.4.0-h35bfe5d_4",
+  "features": "",
+  "files": [
+    "etc/conda/activate.d/activate-gxx_linux-64.sh",
+    "etc/conda/deactivate.d/deactivate-gxx_linux-64.sh"
+  ],
+  "fn": "gxx_linux-64-11.4.0-h35bfe5d_4.conda",
+  "license": "BSD-3-Clause",
+  "link": {
+    "source": "/home/kamil/.conda/pkgs/gxx_linux-64-11.4.0-h35bfe5d_4",
+    "type": 1
+  },
+  "md5": "a3b2fe00ce0def24b147d08db9ac0bde",
+  "name": "gxx_linux-64",
+  "package_tarball_full_path": "/home/kamil/.conda/pkgs/gxx_linux-64-11.4.0-h35bfe5d_4.conda",
+  "paths_data": {
+    "paths": [
+      {
+        "_path": "etc/conda/activate.d/activate-gxx_linux-64.sh",
+        "path_type": "hardlink",
+        "sha256": "1e22590bcd9d4e65b6d426e6aecf444598706f27c0b8580a1168e983ce26b078",
+        "sha256_in_prefix": "1e22590bcd9d4e65b6d426e6aecf444598706f27c0b8580a1168e983ce26b078",
+        "size_in_bytes": 5190
+      },
+      {
+        "_path": "etc/conda/deactivate.d/deactivate-gxx_linux-64.sh",
+        "path_type": "hardlink",
+        "sha256": "bccd48cecdb2e3715ef2decf3563b7aaaf2f469d7f90c68b6631ee189357f112",
+        "sha256_in_prefix": "bccd48cecdb2e3715ef2decf3563b7aaaf2f469d7f90c68b6631ee189357f112",
+        "size_in_bytes": 5192
+      }
+    ],
+    "paths_version": 1
+  },
+  "requested_spec": "gxx_linux-64=11",
+  "sha256": "bc55c16382edde80880d1f4802ceaf460f259d20cd44156749e6e7f91ef19b7a",
+  "size": 29582,
+  "subdir": "linux-64",
+  "timestamp": 1717999588000,
+  "track_features": "",
+  "url": "https://conda.anaconda.org/conda-forge/linux-64/gxx_linux-64-11.4.0-h35bfe5d_4.conda",
+  "version": "11.4.0"
+}

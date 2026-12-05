@@ -1,0 +1,48 @@
+node turner-cpu10 Sat Dec  5 09:10:19 UTC 2026
+HTTP/2 200 
+/home/kamil/decode-chassis/exp07/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+torch 2.6.0+cu124 cuda 12.4 triton 3.2.0
+2026-12-05 09:10:27,467 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+flashinfer 0.2.5
+No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda-12.4'
+2026-12-05 09:10:31,504 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+flashinfer OK 0.2.5
+FlashMLA HEAD failed (tail below); trying the last commit before 2025-04-01
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+        File "<string>", line 374, in <module>
+        File "<string>", line 359, in main
+        File "<string>", line 150, in build_on_cuda_platform
+      AssertionError: Compiling the kernels requires NVCC 13.1 or higher (cvt with .scaled::n2::ue8m0).
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+error: metadata-generation-failed
+
+× Encountered error while generating package metadata.
+╰─> from file:///home/kamil/decode-chassis/exp07/FlashMLA
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.
+warning: unable to rmdir 'csrc/3rdparty/cutlass': Directory not empty
+FlashMLA old failed
+          _write_ninja_file_and_compile_objects(
+        File "/home/kamil/decode-chassis/exp07/venv/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 1869, in _write_ninja_file_and_compile_objects
+          _run_ninja_build(
+        File "/home/kamil/decode-chassis/exp07/venv/lib/python3.10/site-packages/torch/utils/cpp_extension.py", line 2225, in _run_ninja_build
+          raise RuntimeError(message) from e
+      RuntimeError: Error compiling objects for extension
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for flash_mla
+Failed to build flash_mla
+error: failed-wheel-build-for-install
+
+× Failed to build installable wheels for some pyproject.toml based projects
+╰─> flash_mla
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'flash_mla'
+torch                    2.6.0+cu124
+triton                   3.2.0
+done Sat Dec  5 09:10:45 UTC 2026

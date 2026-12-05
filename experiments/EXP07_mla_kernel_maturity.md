@@ -131,20 +131,21 @@ New hashes: bench.sbatch b265a443…50b9, env_build.sbatch 7e889962…5ad56. Job
 **Correctness.** FlashInfer fa2/fa3, the generic Triton kernel and the unfused path match the fp32 reference within
 1.1 × 10⁻³. FlashMLA showed 0.047–0.057 and was excluded by the preregistered 0.05 rule. Cause: bench_mla.py did not pass
 `softmax_scale`, so FlashMLA used its default 1/√576 while the reference used 1/√192 (a harness bug, not a kernel error).
-Job 839600 reruns FlashMLA's check with the scale passed (see the addendum). FlashMLA's exclusion barely matters: it is
-within ±10 % of FlashInfer fa3 in every headline cell, and R is 0.246 with it and 0.252 without.
+Job 839600 reran FlashMLA's check with the scale passed: maximum error 7.4 × 10⁻⁴ (q_len 1–4), and the timing is the
+same either way (4,457 vs 4,454 µs at batch 256, 8k, q_len 3), so **FlashMLA is included** (deviation: a re-check after
+a harness bug). It is within ±10 % of FlashInfer fa3 in every headline cell; R is 0.246 with it and 0.252 without.
 
 **Headline cells (8k context, batch 32–256 per GPU, 1–4 query tokens per sequence):**
 
 | | H100 NVL | L40S |
 |---|---|---|
-| Fastest kernel (all 16 cells) | FlashInfer fa3 | FlashInfer fa2 |
-| **R = generic Triton ÷ fastest, median** | **0.25** | **0.51** |
+| Fastest kernel (of 16 cells) | FlashMLA 7, FlashInfer fa3 9 | FlashInfer fa2 16 |
+| **R = generic Triton ÷ fastest, median** | **0.246** | **0.51** |
 | R at chassis batches (32–64) / B300 batches (128–256) | 0.25 / 0.26 | 0.63 / 0.41 |
 | R by query tokens 1 / 2 / 3 / 4 | 0.29 / 0.25 / 0.25 / 0.25 | 0.55 / 0.49 / 0.50 / 0.50 |
-| Fastest kernel, share of BF16 spec peak (of attained GEMM) | 0.45 (0.77) | 0.31 (0.57) |
+| Fastest kernel, share of BF16 spec peak (of attained GEMM) | 0.46 (0.79) | 0.31 (0.57) |
 | Generic Triton, share of BF16 spec peak | 0.11 | 0.15 |
-| Time for 4 vs 1 query tokens, fastest kernel (model) | 3.35 (4.0) | 3.46 (4.0) |
+| Time for 4 vs 1 query tokens, fastest kernel (model) | 3.33 (4.0) | 3.46 (4.0) |
 | Other kernels ÷ fastest: FlashInfer fa2 / unfused cuBLAS | 0.53 / 0.27 | — / 0.27 |
 
 L40S R at 2k and 16k context: 0.48 and 0.51 (8k is representative).
@@ -153,17 +154,33 @@ L40S R at 2k and 16k context: 0.48 and 0.51 (8k is representative).
 1. **R_H100 = 0.25 < 0.5: maturity costs real speed, and it is a first-order risk.** A textbook kernel in a portable language
    reaches a quarter of the best public MLA decode kernel on the same Hopper silicon. Even FlashInfer's portable fa2 kernel
    (mature software, but not specialised for Hopper) reaches only 0.53 of its own Hopper-specialised fa3 path.
-2. **New-chip attention efficiency** eta_new = 0.252 × 0.318 = **0.080** of FP8 peak. Part A's grid starts at 0.10, so the
-   case was computed directly at 0.080 instead of extrapolated (deviation; see the addendum for the numbers).
-3. **Draft-depth ratio 3.35 / 3.46 > 3.0:** the best kernels gain somewhat from sharing the latent KV across 2–4 query
+2. **New-chip attention efficiency** eta_new = 0.246 × 0.318 = **0.078** of FP8 peak. Part A's grid starts at 0.10, so the
+   case was computed directly at 0.078 instead of extrapolated (deviation: one grid point added after the measurement).
+   **DeepSeek-R1 at 35 tok/s per user with launch-day attention kernels: 0.45× the B300's tokens per dollar at GPU-equal
+   overheads (0.11× throughput), 0.40× in the reference setting** `[model]` results/EXP07/eta/. With mature kernels (as
+   fitted) it is 1.01×, and with the shared-error reading 1.57×.
+3. **Draft-depth ratio 3.33 / 3.46 > 3.0:** the best kernels gain somewhat from sharing the latent KV across 2–4 query
    tokens, but not enough to require a structural change to the attention term under the preregistered rule.
-4. **Model check:** the fastest Hopper kernel attains 0.45 of BF16 spec peak at the headline cells, against the model's
-   Hopper value of 0.60 (EXP01). The H100 NVL's power cap explains most of it: relative to attained GEMM it is 0.77.
+4. **Model check:** the fastest Hopper kernel attains 0.46 of BF16 spec peak at the headline cells, against the model's
+   Hopper value of 0.60 (EXP01). The H100 NVL's power cap explains most of it: relative to attained GEMM it is 0.79.
 
 **Prior vs result.** I expected R_H100 0.4–0.6 and R_Ada 0.6–0.9; both came out lower (0.25 and 0.51). Draft-depth ratio
-expected 3.2–3.8: 3.35–3.46. Best-kernel efficiency expected 0.5–0.65: 0.45 (0.77 of attained GEMM).
+expected 3.2–3.8: 3.33–3.46. Best-kernel efficiency expected 0.5–0.65: 0.46 (0.79 of attained GEMM).
 
 **Limitations that bite.** R depends on how good the generic kernel is, and ours is plain by design (each 16–64-row tile of
 heads rereads the KV; no warp specialisation). A chip team would hand-tune its own MLA kernel, so R is a launch-day lower
 bound, not a steady state. The other side of that bound: FlashInfer fa2, a well-engineered portable kernel, still reaches
 only 0.53 of the specialised one on H100. Hopper and Ada stand in for Blackwell, and TensorRT-LLM itself was not measured.
+
+**Part A (model):** DeepSeek-R1 at 35 tok/s per user, chassis ÷ B300 tokens per dollar (throughput) against the chassis's
+attention efficiency, GPU-equal overheads: 0.078 → 0.45× (0.11×); 0.10 → 0.53×; 0.18 → 0.73×; 0.25 → 0.89×; 0.318 → 1.01×
+(reproduces EXP06); 0.40 → 1.15×; 0.60 → 1.42×; 0.80 → 1.60× (0.52×). The support threshold (1.5× and 0.5× throughput) is
+crossed only near 0.75 (per dollar at about 0.69, throughput at about 0.74), about 2.3× the efficiency fitted to TensorRT-LLM on Blackwell. Reference setting: 0.40× at 0.078,
+0.89× at 0.318. Full table: results/EXP07/eta/summary.json.
+
+**Verdict for Plan 3.8.** The large-batch speed-up that separates the "as fitted" (1.01×) and "shared error" (1.57×)
+readings is kernel software, and kernel quality on a new chip is a large, measurable risk: a generic kernel gives a
+quarter of the best kernel's speed on the same silicon, which by itself takes DeepSeek-R1 to 0.45×. The deck now shows
+three DeepSeek numbers (at launch 0.45×, mature kernels 1.01×, shared error 1.57×). The verdict stays **conditional**, and
+the condition is now explicit: the chassis needs a FlashMLA-class MLA kernel (or hardware that makes MLA decode easy to run
+near peak) before it reaches parity on DeepSeek-R1. This is added to the risk list.

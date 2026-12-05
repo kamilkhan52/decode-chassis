@@ -1,0 +1,14 @@
+/home/kamil/decode-chassis/exp07/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+{
+ "flashmla_sq1_scale_passed": 0.0007124841213226318,
+ "flashmla_sq1_default_scale": 0.04708671569824219,
+ "flashmla_sq2_scale_passed": 0.0006675571203231812,
+ "flashmla_sq2_default_scale": 0.05711105465888977,
+ "flashmla_sq3_scale_passed": 0.0006813555955886841,
+ "flashmla_sq3_default_scale": 0.05502194166183472,
+ "flashmla_sq4_scale_passed": 0.0007360875606536865,
+ "flashmla_sq4_default_scale": 0.06144900619983673,
+ "t_us_scale_passed": 4456.768035888672,
+ "t_us_default_scale": 4454.080104827881
+}

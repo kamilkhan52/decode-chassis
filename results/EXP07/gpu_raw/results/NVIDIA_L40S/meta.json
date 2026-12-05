@@ -1,0 +1,20 @@
+{
+ "device": "NVIDIA L40S",
+ "cc": [
+  8,
+  9
+ ],
+ "torch": "2.6.0+cu124",
+ "triton": "3.2.0",
+ "cuda": "12.4",
+ "spec_bf16_flops": 362050000000000.0,
+ "spec_bw": 864000000000.0,
+ "gemm_bf16_flops": 197961255950827.22,
+ "copy_bw": 672918958408.5211,
+ "host": "barnes-gpu1",
+ "time": "2026-12-05 09:14:22 UTC",
+ "nvidia_smi": "\n==============NVSMI LOG==============\n\nTimestamp                                 : Sat Dec  5 09:14:22 2026\nDriver Version                            : 560.35.03\nCUDA Version                              : 12.6\n\nAttached GPUs                             : 1\nGPU 00000000:C1:00.0\n    GPU Power Readings\n        Power Draw                        : 219.46 W\n        Current Power Limit               : 350.00 W\n        Requested Power Limit             : 350.00 W\n        Default Power Limit               : 350.00 W\n        Min Power Limit                   : 100.00 W\n        Max Power Limit                   : 350.00 W\n    Power Samples\n        Duration                          : 48.54 sec\n        Number of Samples                 : 119\n        Max                               : 406.37 W\n        Min                               : 34.23 W\n        Avg                               : 38.71 W\n    GPU Memory Power Readings \n        Power Draw                        : N/A\n    Module Power Readings\n        Power Draw                        : N/A\n        Current Power Limit               : N/A\n        Requested Power Limit             : N/A\n        Default Power Limit               : N/A\n        Min Power Limit                   : N/A\n        Max Power Limit                   : N/A\n    Clocks\n        Graphics                          : 2505 MHz\n        SM                                : 2505 MHz\n        Memory                            : 9000 MHz\n        Video                             : 1965 MHz\n    Applications Clocks\n        Graphics                          : 2520 MHz\n        Memory                            : 9001 MHz\n    Default Applications Clocks\n        Graphics                          : 2520 MHz\n        Memory                            : 9001 MHz\n    Deferred Clocks\n        Memory                            : N/A\n    Max Clocks\n        Graphics                          : 2520 MHz\n        SM                                : 2520 MHz\n        Memory                            : 9001 MHz\n        Video                             : 1965 MHz\n    Max Customer Boost Clocks\n        Graphics                          : 2520 MHz\n    SM Clock Samples\n        Duration                          : Not Found\n        Number of Samples                 : Not Found\n        Max                               : Not Found\n        Min                               : Not Found\n        Avg                               : Not Found\n    Memory Clock Samples\n        Duration                          : Not Found\n        Number of Samples                 : Not Found\n        Max                               : Not Found\n        Min                               : Not Found\n        Avg                               : Not Found\n    Clock Policy\n        Auto Boost                        : N/A\n        Auto Boost Default                : N/A\n\n",
+ "flashinfer": "0.2.5",
+ "flash_mla": "1.0.0",
+ "flash_mla_commit": "b31bfe72a83ea205467b3271a5845440a03ed7cb"
+}

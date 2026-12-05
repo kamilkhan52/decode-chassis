@@ -1,0 +1,25 @@
+node turner-cpu1 Sat Dec  5 09:06:56 UTC 2026
+HTTP/2 200 
+torch 2.6.0+cu124 cuda 12.4 triton 3.2.0
+    import tvm_ffi
+ModuleNotFoundError: No module named 'tvm_ffi'
+fell back to flashinfer 0.2.5
+No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda-12.4'
+2026-12-05 09:09:03,583 - INFO - flashinfer.jit: Prebuilt kernels not found, using JIT backend
+flashinfer OK 0.2.5
+/var/spool/slurm/d/job839519/slurm_script: line 31: git: command not found
+/var/spool/slurm/d/job839519/slurm_script: line 32: cd: FlashMLA: No such file or directory
+/var/spool/slurm/d/job839519/slurm_script: line 32: git: command not found
+FlashMLA HEAD failed (tail below); trying the last commit before 2025-04-01
+ERROR: Directory '.' is not installable. Neither 'setup.py' nor 'pyproject.toml' found.
+/var/spool/slurm/d/job839519/slurm_script: line 36: git: command not found
+/var/spool/slurm/d/job839519/slurm_script: line 36: git: command not found
+/var/spool/slurm/d/job839519/slurm_script: line 36: git: command not found
+FlashMLA old failed
+ERROR: Directory '.' is not installable. Neither 'setup.py' nor 'pyproject.toml' found.
+/var/spool/slurm/d/job839519/slurm_script: line 39: git: command not found
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'flash_mla'
+torch                    2.6.0+cu124
+triton                   3.2.0
+done Sat Dec  5 09:09:04 UTC 2026

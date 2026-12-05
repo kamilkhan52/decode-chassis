@@ -1,0 +1,157 @@
+{
+  "build": "h8f596e0_113",
+  "build_number": 113,
+  "channel": "https://conda.anaconda.org/conda-forge/noarch",
+  "constrains": [],
+  "depends": [
+    "__unix"
+  ],
+  "extracted_package_dir": "/home/kamil/.conda/pkgs/libgcc-devel_linux-64-11.4.0-h8f596e0_113",
+  "features": "",
+  "files": [
+    "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtbegin.o",
+    "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtbeginS.o",
+    "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtbeginT.o",
+    "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtend.o",
+    "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtendS.o",
+    "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtfastmath.o",
+    "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtprec32.o",
+    "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtprec64.o",
+    "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtprec80.o",
+    "lib/gcc/x86_64-conda-linux-gnu/11.4.0/include/gcov.h",
+    "lib/gcc/x86_64-conda-linux-gnu/11.4.0/libgcc.a",
+    "lib/gcc/x86_64-conda-linux-gnu/11.4.0/libgcc_eh.a",
+    "lib/gcc/x86_64-conda-linux-gnu/11.4.0/libgcov.a",
+    "x86_64-conda-linux-gnu/lib/libgcc_s.so",
+    "x86_64-conda-linux-gnu/lib/libgcc_s.so.1"
+  ],
+  "fn": "libgcc-devel_linux-64-11.4.0-h8f596e0_113.conda",
+  "license": "GPL-3.0-only WITH GCC-exception-3.1",
+  "link": {
+    "source": "/home/kamil/.conda/pkgs/libgcc-devel_linux-64-11.4.0-h8f596e0_113",
+    "type": 1
+  },
+  "md5": "8e1973bcc2b9405e80ed0cad1b9bd607",
+  "name": "libgcc-devel_linux-64",
+  "noarch": "generic",
+  "package_tarball_full_path": "/home/kamil/.conda/pkgs/libgcc-devel_linux-64-11.4.0-h8f596e0_113.conda",
+  "package_type": "noarch_generic",
+  "paths_data": {
+    "paths": [
+      {
+        "_path": "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtbegin.o",
+        "path_type": "hardlink",
+        "sha256": "036ee789665d9a1dc49a25158700749ef219676798b59f1238aaa9efad213d01",
+        "sha256_in_prefix": "036ee789665d9a1dc49a25158700749ef219676798b59f1238aaa9efad213d01",
+        "size_in_bytes": 2456
+      },
+      {
+        "_path": "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtbeginS.o",
+        "path_type": "hardlink",
+        "sha256": "edbe5445a1622ed5131dbd6ea63ee2fa1d5d424ced3b7bb68899f5abe886d218",
+        "sha256_in_prefix": "edbe5445a1622ed5131dbd6ea63ee2fa1d5d424ced3b7bb68899f5abe886d218",
+        "size_in_bytes": 2760
+      },
+      {
+        "_path": "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtbeginT.o",
+        "path_type": "hardlink",
+        "sha256": "9c0c938ff1ad97fa81b32501c5b7b29479bbb6cbdab935ea569e404da5602691",
+        "sha256_in_prefix": "9c0c938ff1ad97fa81b32501c5b7b29479bbb6cbdab935ea569e404da5602691",
+        "size_in_bytes": 2952
+      },
+      {
+        "_path": "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtend.o",
+        "path_type": "hardlink",
+        "sha256": "614736793a9386473ba1b74e714ae064e4a17fc20bc64d7b7f3359672e5e65c6",
+        "sha256_in_prefix": "614736793a9386473ba1b74e714ae064e4a17fc20bc64d7b7f3359672e5e65c6",
+        "size_in_bytes": 1216
+      },
+      {
+        "_path": "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtendS.o",
+        "path_type": "hardlink",
+        "sha256": "614736793a9386473ba1b74e714ae064e4a17fc20bc64d7b7f3359672e5e65c6",
+        "sha256_in_prefix": "614736793a9386473ba1b74e714ae064e4a17fc20bc64d7b7f3359672e5e65c6",
+        "size_in_bytes": 1216
+      },
+      {
+        "_path": "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtfastmath.o",
+        "path_type": "hardlink",
+        "sha256": "cce5e64287ecd937dd312cefbf02b17f2e6e3bb62615fe0dfa1b272806d579c2",
+        "sha256_in_prefix": "cce5e64287ecd937dd312cefbf02b17f2e6e3bb62615fe0dfa1b272806d579c2",
+        "size_in_bytes": 3920
+      },
+      {
+        "_path": "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtprec32.o",
+        "path_type": "hardlink",
+        "sha256": "815f4429763a9dbd44f32430c8fb39d7c7afa3d02e0f372f65a312b14ac73329",
+        "sha256_in_prefix": "815f4429763a9dbd44f32430c8fb39d7c7afa3d02e0f372f65a312b14ac73329",
+        "size_in_bytes": 3584
+      },
+      {
+        "_path": "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtprec64.o",
+        "path_type": "hardlink",
+        "sha256": "c6fef657f1dd4bca69271e30418dcbb8b60b0dcc3273edf73601829b9e66519a",
+        "sha256_in_prefix": "c6fef657f1dd4bca69271e30418dcbb8b60b0dcc3273edf73601829b9e66519a",
+        "size_in_bytes": 3592
+      },
+      {
+        "_path": "lib/gcc/x86_64-conda-linux-gnu/11.4.0/crtprec80.o",
+        "path_type": "hardlink",
+        "sha256": "03b7233b0579cfc03274e1997acf38e34041eeb77a0ada31b41700ceaa94a684",
+        "sha256_in_prefix": "03b7233b0579cfc03274e1997acf38e34041eeb77a0ada31b41700ceaa94a684",
+        "size_in_bytes": 3584
+      },
+      {
+        "_path": "lib/gcc/x86_64-conda-linux-gnu/11.4.0/include/gcov.h",
+        "path_type": "hardlink",
+        "sha256": "616fc6af72c0c8bb7a0bafcd68cd62ffe602afb28fcdf6b50ecaf463b737786e",
+        "sha256_in_prefix": "616fc6af72c0c8bb7a0bafcd68cd62ffe602afb28fcdf6b50ecaf463b737786e",
+        "size_in_bytes": 1241
+      },
+      {
+        "_path": "lib/gcc/x86_64-conda-linux-gnu/11.4.0/libgcc.a",
+        "path_type": "hardlink",
+        "sha256": "9832a9c1e8731c0e146e56532a4e313e5e77c74d1255d717139ab4588efa1bf2",
+        "sha256_in_prefix": "9832a9c1e8731c0e146e56532a4e313e5e77c74d1255d717139ab4588efa1bf2",
+        "size_in_bytes": 5498502
+      },
+      {
+        "_path": "lib/gcc/x86_64-conda-linux-gnu/11.4.0/libgcc_eh.a",
+        "path_type": "hardlink",
+        "sha256": "87e16f991608bcbd00e77156ddae921b2bc71ef22d10bd25408addc5c549103d",
+        "sha256_in_prefix": "87e16f991608bcbd00e77156ddae921b2bc71ef22d10bd25408addc5c549103d",
+        "size_in_bytes": 167292
+      },
+      {
+        "_path": "lib/gcc/x86_64-conda-linux-gnu/11.4.0/libgcov.a",
+        "path_type": "hardlink",
+        "sha256": "674b4a15dd56372a19a60e87a84d447a1070775ad227cfe92802b3d182745a47",
+        "sha256_in_prefix": "674b4a15dd56372a19a60e87a84d447a1070775ad227cfe92802b3d182745a47",
+        "size_in_bytes": 211572
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/libgcc_s.so",
+        "path_type": "hardlink",
+        "sha256": "69a56a9993b7729b29b274e65016031c81f2397f176ed5ad44d59bd50425e0bd",
+        "sha256_in_prefix": "69a56a9993b7729b29b274e65016031c81f2397f176ed5ad44d59bd50425e0bd",
+        "size_in_bytes": 132
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/libgcc_s.so.1",
+        "path_type": "hardlink",
+        "sha256": "62a174873a945629073e3b746003d07f37954e1684b1f1610eb96a9e95575134",
+        "sha256_in_prefix": "62a174873a945629073e3b746003d07f37954e1684b1f1610eb96a9e95575134",
+        "size_in_bytes": 397944
+      }
+    ],
+    "paths_version": 1
+  },
+  "requested_spec": "None",
+  "sha256": "45fe07880c918baf144377abfdaf0d409617ceb1758f28e022e83615b9f67863",
+  "size": 2451854,
+  "subdir": "noarch",
+  "timestamp": 1719178273000,
+  "track_features": "",
+  "url": "https://conda.anaconda.org/conda-forge/noarch/libgcc-devel_linux-64-11.4.0-h8f596e0_113.conda",
+  "version": "11.4.0"
+}

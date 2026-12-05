@@ -1,0 +1,1729 @@
+{
+  "build": "ha1999f0_7",
+  "build_number": 7,
+  "channel": "https://conda.anaconda.org/conda-forge/linux-64",
+  "constrains": [],
+  "depends": [
+    "ld_impl_linux-64 2.40 hf3520f5_7",
+    "sysroot_linux-64"
+  ],
+  "extracted_package_dir": "/home/kamil/.conda/pkgs/binutils_impl_linux-64-2.40-ha1999f0_7",
+  "features": "",
+  "files": [
+    "bin/x86_64-conda-linux-gnu-addr2line",
+    "bin/x86_64-conda-linux-gnu-ar",
+    "bin/x86_64-conda-linux-gnu-as",
+    "bin/x86_64-conda-linux-gnu-c++filt",
+    "bin/x86_64-conda-linux-gnu-dwp",
+    "bin/x86_64-conda-linux-gnu-elfedit",
+    "bin/x86_64-conda-linux-gnu-gprof",
+    "bin/x86_64-conda-linux-gnu-ld.bfd",
+    "bin/x86_64-conda-linux-gnu-ld.gold",
+    "bin/x86_64-conda-linux-gnu-nm",
+    "bin/x86_64-conda-linux-gnu-objcopy",
+    "bin/x86_64-conda-linux-gnu-objdump",
+    "bin/x86_64-conda-linux-gnu-ranlib",
+    "bin/x86_64-conda-linux-gnu-readelf",
+    "bin/x86_64-conda-linux-gnu-size",
+    "bin/x86_64-conda-linux-gnu-strings",
+    "bin/x86_64-conda-linux-gnu-strip",
+    "bin/x86_64-conda_cos6-linux-gnu-addr2line",
+    "bin/x86_64-conda_cos6-linux-gnu-ar",
+    "bin/x86_64-conda_cos6-linux-gnu-as",
+    "bin/x86_64-conda_cos6-linux-gnu-c++filt",
+    "bin/x86_64-conda_cos6-linux-gnu-dwp",
+    "bin/x86_64-conda_cos6-linux-gnu-elfedit",
+    "bin/x86_64-conda_cos6-linux-gnu-gprof",
+    "bin/x86_64-conda_cos6-linux-gnu-ld.bfd",
+    "bin/x86_64-conda_cos6-linux-gnu-ld.gold",
+    "bin/x86_64-conda_cos6-linux-gnu-nm",
+    "bin/x86_64-conda_cos6-linux-gnu-objcopy",
+    "bin/x86_64-conda_cos6-linux-gnu-objdump",
+    "bin/x86_64-conda_cos6-linux-gnu-ranlib",
+    "bin/x86_64-conda_cos6-linux-gnu-readelf",
+    "bin/x86_64-conda_cos6-linux-gnu-size",
+    "bin/x86_64-conda_cos6-linux-gnu-strings",
+    "bin/x86_64-conda_cos6-linux-gnu-strip",
+    "include/ansidecl.h",
+    "include/bfd.h",
+    "include/bfdlink.h",
+    "include/ctf-api.h",
+    "include/ctf.h",
+    "include/diagnostics.h",
+    "include/dis-asm.h",
+    "include/plugin-api.h",
+    "include/sframe-api.h",
+    "include/sframe.h",
+    "include/symcat.h",
+    "lib/bfd-plugins/libdep.so",
+    "lib/libbfd.a",
+    "lib/libctf-nobfd.a",
+    "lib/libctf.a",
+    "lib/libopcodes.a",
+    "lib/libsframe.a",
+    "share/info/as.info",
+    "share/info/bfd.info",
+    "share/info/binutils.info",
+    "share/info/ctf-spec.info",
+    "share/info/gprof.info",
+    "share/info/ld.info",
+    "share/info/sframe-spec.info",
+    "share/man/man1/addr2line.1",
+    "share/man/man1/ar.1",
+    "share/man/man1/as.1",
+    "share/man/man1/c++filt.1",
+    "share/man/man1/dlltool.1",
+    "share/man/man1/elfedit.1",
+    "share/man/man1/gprof.1",
+    "share/man/man1/ld.1",
+    "share/man/man1/nm.1",
+    "share/man/man1/objcopy.1",
+    "share/man/man1/objdump.1",
+    "share/man/man1/ranlib.1",
+    "share/man/man1/readelf.1",
+    "share/man/man1/size.1",
+    "share/man/man1/strings.1",
+    "share/man/man1/strip.1",
+    "share/man/man1/windmc.1",
+    "share/man/man1/windres.1",
+    "x86_64-conda-linux-gnu/bin/addr2line",
+    "x86_64-conda-linux-gnu/bin/ar",
+    "x86_64-conda-linux-gnu/bin/as",
+    "x86_64-conda-linux-gnu/bin/c++filt",
+    "x86_64-conda-linux-gnu/bin/dwp",
+    "x86_64-conda-linux-gnu/bin/elfedit",
+    "x86_64-conda-linux-gnu/bin/gprof",
+    "x86_64-conda-linux-gnu/bin/ld.bfd",
+    "x86_64-conda-linux-gnu/bin/ld.gold",
+    "x86_64-conda-linux-gnu/bin/nm",
+    "x86_64-conda-linux-gnu/bin/objcopy",
+    "x86_64-conda-linux-gnu/bin/objdump",
+    "x86_64-conda-linux-gnu/bin/ranlib",
+    "x86_64-conda-linux-gnu/bin/readelf",
+    "x86_64-conda-linux-gnu/bin/size",
+    "x86_64-conda-linux-gnu/bin/strings",
+    "x86_64-conda-linux-gnu/bin/strip",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.x",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xbn",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xc",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xce",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xd",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xdc",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xdce",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xde",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xdw",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xdwe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xn",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xr",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xs",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xsc",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xsce",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xse",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xsw",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xswe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xu",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xw",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xwe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.x",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xbn",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xc",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xce",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xd",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xdc",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xdce",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xde",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xdw",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xdwe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xn",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xr",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xs",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xsc",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xsce",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xse",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xsw",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xswe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xu",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xw",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xwe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.x",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xbn",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xc",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xce",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xd",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xdc",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xdce",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xde",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xdw",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xdwe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xn",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xr",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xs",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xsc",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xsce",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xse",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xsw",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xswe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xu",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xw",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xwe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.x",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xbn",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xc",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xce",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xd",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xdc",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xdce",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xde",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xdw",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xdwe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xn",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xr",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xs",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xsc",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xsce",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xse",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xsw",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xswe",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xu",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xw",
+    "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xwe",
+    "x86_64-conda_cos6-linux-gnu/bin/addr2line",
+    "x86_64-conda_cos6-linux-gnu/bin/ar",
+    "x86_64-conda_cos6-linux-gnu/bin/as",
+    "x86_64-conda_cos6-linux-gnu/bin/c++filt",
+    "x86_64-conda_cos6-linux-gnu/bin/dwp",
+    "x86_64-conda_cos6-linux-gnu/bin/elfedit",
+    "x86_64-conda_cos6-linux-gnu/bin/gprof",
+    "x86_64-conda_cos6-linux-gnu/bin/ld.bfd",
+    "x86_64-conda_cos6-linux-gnu/bin/ld.gold",
+    "x86_64-conda_cos6-linux-gnu/bin/nm",
+    "x86_64-conda_cos6-linux-gnu/bin/objcopy",
+    "x86_64-conda_cos6-linux-gnu/bin/objdump",
+    "x86_64-conda_cos6-linux-gnu/bin/ranlib",
+    "x86_64-conda_cos6-linux-gnu/bin/readelf",
+    "x86_64-conda_cos6-linux-gnu/bin/size",
+    "x86_64-conda_cos6-linux-gnu/bin/strings",
+    "x86_64-conda_cos6-linux-gnu/bin/strip"
+  ],
+  "fn": "binutils_impl_linux-64-2.40-ha1999f0_7.conda",
+  "license": "GPL-3.0-only",
+  "link": {
+    "source": "/home/kamil/.conda/pkgs/binutils_impl_linux-64-2.40-ha1999f0_7",
+    "type": 1
+  },
+  "md5": "3f840c7ed70a96b5ebde8044b2f36f32",
+  "name": "binutils_impl_linux-64",
+  "package_tarball_full_path": "/home/kamil/.conda/pkgs/binutils_impl_linux-64-2.40-ha1999f0_7.conda",
+  "paths_data": {
+    "paths": [
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-addr2line",
+        "path_type": "hardlink",
+        "sha256": "85d8176884d30139ae174a53fd4716c033ac419744cec11bf95b7a912cf34d0c",
+        "sha256_in_prefix": "85d8176884d30139ae174a53fd4716c033ac419744cec11bf95b7a912cf34d0c",
+        "size_in_bytes": 1301952
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-ar",
+        "path_type": "hardlink",
+        "sha256": "17d6f940e62e271ac40abd439a9c4e9dc59ce2c6bef9fc15ed9c61afa236f2f6",
+        "sha256_in_prefix": "17d6f940e62e271ac40abd439a9c4e9dc59ce2c6bef9fc15ed9c61afa236f2f6",
+        "size_in_bytes": 1330472
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-as",
+        "path_type": "hardlink",
+        "sha256": "d8106019099bf959fdc9658ec544a1da5a227d546166376ad2946fb4321dc1aa",
+        "sha256_in_prefix": "d8106019099bf959fdc9658ec544a1da5a227d546166376ad2946fb4321dc1aa",
+        "size_in_bytes": 2171984
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-c++filt",
+        "path_type": "hardlink",
+        "sha256": "04b2dc16807f7cec208dbe8cef0a2b049e6cc6b0e7a4c1a8c0bde5d0a0f503f1",
+        "sha256_in_prefix": "04b2dc16807f7cec208dbe8cef0a2b049e6cc6b0e7a4c1a8c0bde5d0a0f503f1",
+        "size_in_bytes": 1301408
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-dwp",
+        "path_type": "hardlink",
+        "sha256": "b4d6497b45524fc86916d90459beed639b9e06456afbb538156d35b527d86c4c",
+        "sha256_in_prefix": "b4d6497b45524fc86916d90459beed639b9e06456afbb538156d35b527d86c4c",
+        "size_in_bytes": 3293520
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-elfedit",
+        "path_type": "hardlink",
+        "sha256": "01546edfcf2bd40ba53b4e684aee806ada8fafdfebc1bc1ae05cfdbd0bec4ead",
+        "sha256_in_prefix": "01546edfcf2bd40ba53b4e684aee806ada8fafdfebc1bc1ae05cfdbd0bec4ead",
+        "size_in_bytes": 39896
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-gprof",
+        "path_type": "hardlink",
+        "sha256": "eef6e5d2b0999651b0d04f5d7a8c208618ba57e6033b6e3fd3d42019a891c6db",
+        "sha256_in_prefix": "eef6e5d2b0999651b0d04f5d7a8c208618ba57e6033b6e3fd3d42019a891c6db",
+        "size_in_bytes": 1364512
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-ld.bfd",
+        "path_type": "hardlink",
+        "sha256": "e0bea8b8edb7ab25eb08e2a5b146a22d893c72ed61cc369205b95ef367641df2",
+        "sha256_in_prefix": "e0bea8b8edb7ab25eb08e2a5b146a22d893c72ed61cc369205b95ef367641df2",
+        "size_in_bytes": 2438192
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-ld.gold",
+        "path_type": "hardlink",
+        "sha256": "37eccf29e5c77989e775ec12a6d8aba14d8e6fbbc46e462b7bfbb06440286125",
+        "sha256_in_prefix": "37eccf29e5c77989e775ec12a6d8aba14d8e6fbbc46e462b7bfbb06440286125",
+        "size_in_bytes": 5764496
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-nm",
+        "path_type": "hardlink",
+        "sha256": "15dc15303ff76c79f4afe5b751e1f112d507e865e99659a2a3215ed18bba9f41",
+        "sha256_in_prefix": "15dc15303ff76c79f4afe5b751e1f112d507e865e99659a2a3215ed18bba9f41",
+        "size_in_bytes": 1323168
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-objcopy",
+        "path_type": "hardlink",
+        "sha256": "5441479f84c86b6e5810b32da6e0ca0fe643da5a5461989cbc4b4a5e1d309745",
+        "sha256_in_prefix": "5441479f84c86b6e5810b32da6e0ca0fe643da5a5461989cbc4b4a5e1d309745",
+        "size_in_bytes": 1449224
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-objdump",
+        "path_type": "hardlink",
+        "sha256": "80e657ac8ee5ccdfa69c7dd23f5625c48e170dd4c1545e0398ce3247924cf43d",
+        "sha256_in_prefix": "80e657ac8ee5ccdfa69c7dd23f5625c48e170dd4c1545e0398ce3247924cf43d",
+        "size_in_bytes": 2742528
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-ranlib",
+        "path_type": "hardlink",
+        "sha256": "77935445c9c98805753e756b2ff7bdf54a091a2333115ed3f1c7c4331bdab4da",
+        "sha256_in_prefix": "77935445c9c98805753e756b2ff7bdf54a091a2333115ed3f1c7c4331bdab4da",
+        "size_in_bytes": 1330504
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-readelf",
+        "path_type": "hardlink",
+        "sha256": "e0aa6cd9aff26e914a5efefe236a9eaef0b70ef9434f9ad3cc7305767b4d2430",
+        "sha256_in_prefix": "e0aa6cd9aff26e914a5efefe236a9eaef0b70ef9434f9ad3cc7305767b4d2430",
+        "size_in_bytes": 1014968
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-size",
+        "path_type": "hardlink",
+        "sha256": "c9d8400dcafd583f8456f0ecb4baaed84f98f2896a10f5f19c0476521facfc3e",
+        "sha256_in_prefix": "c9d8400dcafd583f8456f0ecb4baaed84f98f2896a10f5f19c0476521facfc3e",
+        "size_in_bytes": 1301696
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-strings",
+        "path_type": "hardlink",
+        "sha256": "25a59505f358124108dd91c5bc14a12e9f8dc922d4e1ee87ce78217e581c375e",
+        "sha256_in_prefix": "25a59505f358124108dd91c5bc14a12e9f8dc922d4e1ee87ce78217e581c375e",
+        "size_in_bytes": 1310048
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-strip",
+        "path_type": "hardlink",
+        "sha256": "a7b3cfe93235a9d2d7a0390f977a1fa20aa55dee40a4e2a15219db03029f9315",
+        "sha256_in_prefix": "a7b3cfe93235a9d2d7a0390f977a1fa20aa55dee40a4e2a15219db03029f9315",
+        "size_in_bytes": 1449224
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-addr2line",
+        "path_type": "softlink",
+        "sha256": "85d8176884d30139ae174a53fd4716c033ac419744cec11bf95b7a912cf34d0c",
+        "size_in_bytes": 1301952
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-ar",
+        "path_type": "softlink",
+        "sha256": "17d6f940e62e271ac40abd439a9c4e9dc59ce2c6bef9fc15ed9c61afa236f2f6",
+        "size_in_bytes": 1330472
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-as",
+        "path_type": "softlink",
+        "sha256": "d8106019099bf959fdc9658ec544a1da5a227d546166376ad2946fb4321dc1aa",
+        "size_in_bytes": 2171984
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-c++filt",
+        "path_type": "softlink",
+        "sha256": "04b2dc16807f7cec208dbe8cef0a2b049e6cc6b0e7a4c1a8c0bde5d0a0f503f1",
+        "size_in_bytes": 1301408
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-dwp",
+        "path_type": "softlink",
+        "sha256": "b4d6497b45524fc86916d90459beed639b9e06456afbb538156d35b527d86c4c",
+        "size_in_bytes": 3293520
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-elfedit",
+        "path_type": "softlink",
+        "sha256": "01546edfcf2bd40ba53b4e684aee806ada8fafdfebc1bc1ae05cfdbd0bec4ead",
+        "size_in_bytes": 39896
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-gprof",
+        "path_type": "softlink",
+        "sha256": "eef6e5d2b0999651b0d04f5d7a8c208618ba57e6033b6e3fd3d42019a891c6db",
+        "size_in_bytes": 1364512
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-ld.bfd",
+        "path_type": "softlink",
+        "sha256": "e0bea8b8edb7ab25eb08e2a5b146a22d893c72ed61cc369205b95ef367641df2",
+        "size_in_bytes": 2438192
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-ld.gold",
+        "path_type": "softlink",
+        "sha256": "37eccf29e5c77989e775ec12a6d8aba14d8e6fbbc46e462b7bfbb06440286125",
+        "size_in_bytes": 5764496
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-nm",
+        "path_type": "softlink",
+        "sha256": "15dc15303ff76c79f4afe5b751e1f112d507e865e99659a2a3215ed18bba9f41",
+        "size_in_bytes": 1323168
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-objcopy",
+        "path_type": "softlink",
+        "sha256": "5441479f84c86b6e5810b32da6e0ca0fe643da5a5461989cbc4b4a5e1d309745",
+        "size_in_bytes": 1449224
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-objdump",
+        "path_type": "softlink",
+        "sha256": "80e657ac8ee5ccdfa69c7dd23f5625c48e170dd4c1545e0398ce3247924cf43d",
+        "size_in_bytes": 2742528
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-ranlib",
+        "path_type": "softlink",
+        "sha256": "77935445c9c98805753e756b2ff7bdf54a091a2333115ed3f1c7c4331bdab4da",
+        "size_in_bytes": 1330504
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-readelf",
+        "path_type": "softlink",
+        "sha256": "e0aa6cd9aff26e914a5efefe236a9eaef0b70ef9434f9ad3cc7305767b4d2430",
+        "size_in_bytes": 1014968
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-size",
+        "path_type": "softlink",
+        "sha256": "c9d8400dcafd583f8456f0ecb4baaed84f98f2896a10f5f19c0476521facfc3e",
+        "size_in_bytes": 1301696
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-strings",
+        "path_type": "softlink",
+        "sha256": "25a59505f358124108dd91c5bc14a12e9f8dc922d4e1ee87ce78217e581c375e",
+        "size_in_bytes": 1310048
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-strip",
+        "path_type": "softlink",
+        "sha256": "a7b3cfe93235a9d2d7a0390f977a1fa20aa55dee40a4e2a15219db03029f9315",
+        "size_in_bytes": 1449224
+      },
+      {
+        "_path": "include/ansidecl.h",
+        "path_type": "hardlink",
+        "sha256": "fe1b2660b8393691c6e89f0099cfe0b0287a4eccaccd84ea9cdcfb9afc050aa6",
+        "sha256_in_prefix": "fe1b2660b8393691c6e89f0099cfe0b0287a4eccaccd84ea9cdcfb9afc050aa6",
+        "size_in_bytes": 11773
+      },
+      {
+        "_path": "include/bfd.h",
+        "path_type": "hardlink",
+        "sha256": "3dc3b8053d054d43277a1d0f22bc43c6c2d5bad69baa3cc5fd4e4f09c6a04ed3",
+        "sha256_in_prefix": "3dc3b8053d054d43277a1d0f22bc43c6c2d5bad69baa3cc5fd4e4f09c6a04ed3",
+        "size_in_bytes": 258587
+      },
+      {
+        "_path": "include/bfdlink.h",
+        "path_type": "hardlink",
+        "sha256": "ee2ba09ea41e404c3984e4b6a0ff4d3f30451bf214afc8dca94d2c2a989798cc",
+        "sha256_in_prefix": "ee2ba09ea41e404c3984e4b6a0ff4d3f30451bf214afc8dca94d2c2a989798cc",
+        "size_in_bytes": 38826
+      },
+      {
+        "_path": "include/ctf-api.h",
+        "path_type": "hardlink",
+        "sha256": "a386d297b0f57248f3af729b98bc7826a09eb9519cd150ce11bbd3cf779fb941",
+        "sha256_in_prefix": "a386d297b0f57248f3af729b98bc7826a09eb9519cd150ce11bbd3cf779fb941",
+        "size_in_bytes": 25785
+      },
+      {
+        "_path": "include/ctf.h",
+        "path_type": "hardlink",
+        "sha256": "9ac0d9f89ee309a6b6d26464dbce955a1407b09478c67a0ed9c3b99188defdf1",
+        "sha256_in_prefix": "9ac0d9f89ee309a6b6d26464dbce955a1407b09478c67a0ed9c3b99188defdf1",
+        "size_in_bytes": 26146
+      },
+      {
+        "_path": "include/diagnostics.h",
+        "path_type": "hardlink",
+        "sha256": "fe6b2ab6a050c16cd39b202a21db186fb21acf75a4ecd8997c04d4c3a9b31a5b",
+        "sha256_in_prefix": "fe6b2ab6a050c16cd39b202a21db186fb21acf75a4ecd8997c04d4c3a9b31a5b",
+        "size_in_bytes": 5041
+      },
+      {
+        "_path": "include/dis-asm.h",
+        "path_type": "hardlink",
+        "sha256": "3e6963fe221786d51798c7974205d38d8b68763244b46ba1da4fb206410877e1",
+        "sha256_in_prefix": "3e6963fe221786d51798c7974205d38d8b68763244b46ba1da4fb206410877e1",
+        "size_in_bytes": 20936
+      },
+      {
+        "_path": "include/plugin-api.h",
+        "path_type": "hardlink",
+        "sha256": "ab883946bdbc9a8143b32bf970b3be836e070c62223974b25bffae4e747836ae",
+        "sha256_in_prefix": "ab883946bdbc9a8143b32bf970b3be836e070c62223974b25bffae4e747836ae",
+        "size_in_bytes": 18343
+      },
+      {
+        "_path": "include/sframe-api.h",
+        "path_type": "hardlink",
+        "sha256": "42dc5f37fb8c072e9d8b3f9128b41ccef4a50f39036c0fd0ee8d65e00cc0b0d3",
+        "sha256_in_prefix": "42dc5f37fb8c072e9d8b3f9128b41ccef4a50f39036c0fd0ee8d65e00cc0b0d3",
+        "size_in_bytes": 8311
+      },
+      {
+        "_path": "include/sframe.h",
+        "path_type": "hardlink",
+        "sha256": "53deee7fc5bb92d70a0eb1cd4f9562155c25c61be2cbcefc3287260b90801721",
+        "sha256_in_prefix": "53deee7fc5bb92d70a0eb1cd4f9562155c25c61be2cbcefc3287260b90801721",
+        "size_in_bytes": 13657
+      },
+      {
+        "_path": "include/symcat.h",
+        "path_type": "hardlink",
+        "sha256": "51dc65606b842617374d454a538abdded150c87bc05a7f59dcd71207529af4c2",
+        "sha256_in_prefix": "51dc65606b842617374d454a538abdded150c87bc05a7f59dcd71207529af4c2",
+        "size_in_bytes": 2191
+      },
+      {
+        "_path": "lib/bfd-plugins/libdep.so",
+        "path_type": "hardlink",
+        "sha256": "787482d0608b9fe64aeadfbbae9328b13dfa3d5c4ab9f6c5f6627a947274f74a",
+        "sha256_in_prefix": "787482d0608b9fe64aeadfbbae9328b13dfa3d5c4ab9f6c5f6627a947274f74a",
+        "size_in_bytes": 14360
+      },
+      {
+        "_path": "lib/libbfd.a",
+        "path_type": "hardlink",
+        "sha256": "c8bd6a86ed5beccd7bd24c447f1747791ecbacfb729ba1ef8522f058595dff15",
+        "sha256_in_prefix": "c8bd6a86ed5beccd7bd24c447f1747791ecbacfb729ba1ef8522f058595dff15",
+        "size_in_bytes": 1846926
+      },
+      {
+        "_path": "lib/libctf-nobfd.a",
+        "path_type": "hardlink",
+        "sha256": "ef7f4d04a1310449509649a9fc900e3ac7931e9460ec2177b1da1d1a8273bffb",
+        "sha256_in_prefix": "ef7f4d04a1310449509649a9fc900e3ac7931e9460ec2177b1da1d1a8273bffb",
+        "size_in_bytes": 307906
+      },
+      {
+        "_path": "lib/libctf.a",
+        "path_type": "hardlink",
+        "sha256": "c3d7d76be8ec20a7b5ec52d2f5370e88e3b1ee0134abbedf9bb3839666286bac",
+        "sha256_in_prefix": "c3d7d76be8ec20a7b5ec52d2f5370e88e3b1ee0134abbedf9bb3839666286bac",
+        "size_in_bytes": 316926
+      },
+      {
+        "_path": "lib/libopcodes.a",
+        "path_type": "hardlink",
+        "sha256": "a4030484b10e0e4d4ade1d6342393cf834dac4b61ce6fb43cb8f5ede43bb2fde",
+        "sha256_in_prefix": "a4030484b10e0e4d4ade1d6342393cf834dac4b61ce6fb43cb8f5ede43bb2fde",
+        "size_in_bytes": 927256
+      },
+      {
+        "_path": "lib/libsframe.a",
+        "path_type": "hardlink",
+        "sha256": "6918dc6f559127112a6fd4ea0970aabdf2199b0f49d49c45fbe4e2f1a4019a72",
+        "sha256_in_prefix": "6918dc6f559127112a6fd4ea0970aabdf2199b0f49d49c45fbe4e2f1a4019a72",
+        "size_in_bytes": 27690
+      },
+      {
+        "_path": "share/info/as.info",
+        "path_type": "hardlink",
+        "sha256": "decc79898172e934fd7847f789f6576a0697385521069eff72930fe5d602a49f",
+        "sha256_in_prefix": "decc79898172e934fd7847f789f6576a0697385521069eff72930fe5d602a49f",
+        "size_in_bytes": 1221930
+      },
+      {
+        "_path": "share/info/bfd.info",
+        "path_type": "hardlink",
+        "sha256": "bd82ba937b8cdcd98eeba1024c8c058244ba0606baa025ad85f9285a175728ff",
+        "sha256_in_prefix": "bd82ba937b8cdcd98eeba1024c8c058244ba0606baa025ad85f9285a175728ff",
+        "size_in_bytes": 666799
+      },
+      {
+        "_path": "share/info/binutils.info",
+        "path_type": "hardlink",
+        "sha256": "7fffa6d553d04c5c59b3fdfe0b9800fac3c7e78549b39402b83f3a89f93d581b",
+        "sha256_in_prefix": "7fffa6d553d04c5c59b3fdfe0b9800fac3c7e78549b39402b83f3a89f93d581b",
+        "size_in_bytes": 255910
+      },
+      {
+        "_path": "share/info/ctf-spec.info",
+        "path_type": "hardlink",
+        "sha256": "391095a0c393bf232216dfbc070c920fff7dce805dc6d56f86ace5ec48cf6deb",
+        "sha256_in_prefix": "391095a0c393bf232216dfbc070c920fff7dce805dc6d56f86ace5ec48cf6deb",
+        "size_in_bytes": 90873
+      },
+      {
+        "_path": "share/info/gprof.info",
+        "path_type": "hardlink",
+        "sha256": "db926014cec19ca056f1852f2c58355b236743976ca3cb94ac302581e666b90f",
+        "sha256_in_prefix": "db926014cec19ca056f1852f2c58355b236743976ca3cb94ac302581e666b90f",
+        "size_in_bytes": 113025
+      },
+      {
+        "_path": "share/info/ld.info",
+        "path_type": "hardlink",
+        "sha256": "8d75a65b50d90cadee9224778f98db60624bd901f35d1eb7bf1faa1f387df025",
+        "sha256_in_prefix": "8d75a65b50d90cadee9224778f98db60624bd901f35d1eb7bf1faa1f387df025",
+        "size_in_bytes": 446928
+      },
+      {
+        "_path": "share/info/sframe-spec.info",
+        "path_type": "hardlink",
+        "sha256": "2b48935bcbe47a76d0a95de588dceb8bc05b5d43fbbea3a95f6819f62b1892eb",
+        "sha256_in_prefix": "2b48935bcbe47a76d0a95de588dceb8bc05b5d43fbbea3a95f6819f62b1892eb",
+        "size_in_bytes": 26481
+      },
+      {
+        "_path": "share/man/man1/addr2line.1",
+        "path_type": "hardlink",
+        "sha256": "e6f50d261077bde469e398ac8b1459b5b166538f2d2cb02bf353bb0d72ae94a0",
+        "sha256_in_prefix": "e6f50d261077bde469e398ac8b1459b5b166538f2d2cb02bf353bb0d72ae94a0",
+        "size_in_bytes": 12475
+      },
+      {
+        "_path": "share/man/man1/ar.1",
+        "path_type": "hardlink",
+        "sha256": "53648bb4cf1ea9b593d209c5f5f3e32ba72fd50367473d0e304cb1e004a1f18d",
+        "sha256_in_prefix": "53648bb4cf1ea9b593d209c5f5f3e32ba72fd50367473d0e304cb1e004a1f18d",
+        "size_in_bytes": 22414
+      },
+      {
+        "_path": "share/man/man1/as.1",
+        "path_type": "hardlink",
+        "sha256": "84712d1add83640c273728c5913d0cc671c9ae5a3dcd82b577bede2e5ddb8118",
+        "sha256_in_prefix": "84712d1add83640c273728c5913d0cc671c9ae5a3dcd82b577bede2e5ddb8118",
+        "size_in_bytes": 119640
+      },
+      {
+        "_path": "share/man/man1/c++filt.1",
+        "path_type": "hardlink",
+        "sha256": "c48962b34841373fd4a6a1450cd4864984db82d23aa401c2122f7c8de372640d",
+        "sha256_in_prefix": "c48962b34841373fd4a6a1450cd4864984db82d23aa401c2122f7c8de372640d",
+        "size_in_bytes": 12364
+      },
+      {
+        "_path": "share/man/man1/dlltool.1",
+        "path_type": "hardlink",
+        "sha256": "fb591d94d1c418c31a484b53be6a472de3f6f6612e4c6ae17e3dbfc0d89fc09a",
+        "sha256_in_prefix": "fb591d94d1c418c31a484b53be6a472de3f6f6612e4c6ae17e3dbfc0d89fc09a",
+        "size_in_bytes": 21373
+      },
+      {
+        "_path": "share/man/man1/elfedit.1",
+        "path_type": "hardlink",
+        "sha256": "427ffc37fe7c6531bb360289ead83405bd1100fe7539e779f7436e1a4f9d2108",
+        "sha256_in_prefix": "427ffc37fe7c6531bb360289ead83405bd1100fe7539e779f7436e1a4f9d2108",
+        "size_in_bytes": 10168
+      },
+      {
+        "_path": "share/man/man1/gprof.1",
+        "path_type": "hardlink",
+        "sha256": "2783f5934b6b63400cc1a63f587636773957615585e9a57c9936f1bae586dcd8",
+        "sha256_in_prefix": "2783f5934b6b63400cc1a63f587636773957615585e9a57c9936f1bae586dcd8",
+        "size_in_bytes": 30255
+      },
+      {
+        "_path": "share/man/man1/ld.1",
+        "path_type": "hardlink",
+        "sha256": "2f1686c9270756ab0b855f5b6a73ec10af7cf141e61dd991ea6f1363436b0121",
+        "sha256_in_prefix": "2f1686c9270756ab0b855f5b6a73ec10af7cf141e61dd991ea6f1363436b0121",
+        "size_in_bytes": 158718
+      },
+      {
+        "_path": "share/man/man1/nm.1",
+        "path_type": "hardlink",
+        "sha256": "9b6fe7b8b893ff700e44ace32e4e8474307299d1fe6b2d83f1b13f2365a7d716",
+        "sha256_in_prefix": "9b6fe7b8b893ff700e44ace32e4e8474307299d1fe6b2d83f1b13f2365a7d716",
+        "size_in_bytes": 24296
+      },
+      {
+        "_path": "share/man/man1/objcopy.1",
+        "path_type": "hardlink",
+        "sha256": "8f3ce13bebb2e25035b0423776cf9d81323945b74a2d0a4c51b447e354df08ab",
+        "sha256_in_prefix": "8f3ce13bebb2e25035b0423776cf9d81323945b74a2d0a4c51b447e354df08ab",
+        "size_in_bytes": 56165
+      },
+      {
+        "_path": "share/man/man1/objdump.1",
+        "path_type": "hardlink",
+        "sha256": "2386ff11656562a7e9c25b2a9913a689516b055a25eb26751e51879c4e2fdcdb",
+        "sha256_in_prefix": "2386ff11656562a7e9c25b2a9913a689516b055a25eb26751e51879c4e2fdcdb",
+        "size_in_bytes": 53686
+      },
+      {
+        "_path": "share/man/man1/ranlib.1",
+        "path_type": "hardlink",
+        "sha256": "7d08aafaddedad68b04fb71d06ffc83fd84ebf69982c952739b4823b8fde33f6",
+        "sha256_in_prefix": "7d08aafaddedad68b04fb71d06ffc83fd84ebf69982c952739b4823b8fde33f6",
+        "size_in_bytes": 7283
+      },
+      {
+        "_path": "share/man/man1/readelf.1",
+        "path_type": "hardlink",
+        "sha256": "40f6c60982faaaacde8b7f067837745db077741e6ef7e96e558543451b8f88f4",
+        "sha256_in_prefix": "40f6c60982faaaacde8b7f067837745db077741e6ef7e96e558543451b8f88f4",
+        "size_in_bytes": 30857
+      },
+      {
+        "_path": "share/man/man1/size.1",
+        "path_type": "hardlink",
+        "sha256": "cd8716d2e091bab4308ccbf0f2893816265af63adb1f567abb0ddf889cbbf8f2",
+        "sha256_in_prefix": "cd8716d2e091bab4308ccbf0f2893816265af63adb1f567abb0ddf889cbbf8f2",
+        "size_in_bytes": 10589
+      },
+      {
+        "_path": "share/man/man1/strings.1",
+        "path_type": "hardlink",
+        "sha256": "333b3379adb79abdeb3278c5856ac60b035522b2913baa940080cec8eb6e51b6",
+        "sha256_in_prefix": "333b3379adb79abdeb3278c5856ac60b035522b2913baa940080cec8eb6e51b6",
+        "size_in_bytes": 12498
+      },
+      {
+        "_path": "share/man/man1/strip.1",
+        "path_type": "hardlink",
+        "sha256": "7c315249cc8b47561cd69001c352e0320e4442def31828e2547f019252822ed5",
+        "sha256_in_prefix": "7c315249cc8b47561cd69001c352e0320e4442def31828e2547f019252822ed5",
+        "size_in_bytes": 18292
+      },
+      {
+        "_path": "share/man/man1/windmc.1",
+        "path_type": "hardlink",
+        "sha256": "46fb906ca3eaecada2cebd0955d6ffa0e37451c5fc369ead6e41eb57265312a8",
+        "sha256_in_prefix": "46fb906ca3eaecada2cebd0955d6ffa0e37451c5fc369ead6e41eb57265312a8",
+        "size_in_bytes": 10694
+      },
+      {
+        "_path": "share/man/man1/windres.1",
+        "path_type": "hardlink",
+        "sha256": "d7a97c2d55a366abe1cf447d2907513598fbeaaa3ac3c59d36d0a04984c4a459",
+        "sha256_in_prefix": "d7a97c2d55a366abe1cf447d2907513598fbeaaa3ac3c59d36d0a04984c4a459",
+        "size_in_bytes": 13648
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/addr2line",
+        "path_type": "softlink",
+        "sha256": "85d8176884d30139ae174a53fd4716c033ac419744cec11bf95b7a912cf34d0c",
+        "size_in_bytes": 1301952
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/ar",
+        "path_type": "softlink",
+        "sha256": "17d6f940e62e271ac40abd439a9c4e9dc59ce2c6bef9fc15ed9c61afa236f2f6",
+        "size_in_bytes": 1330472
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/as",
+        "path_type": "softlink",
+        "sha256": "d8106019099bf959fdc9658ec544a1da5a227d546166376ad2946fb4321dc1aa",
+        "size_in_bytes": 2171984
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/c++filt",
+        "path_type": "softlink",
+        "sha256": "04b2dc16807f7cec208dbe8cef0a2b049e6cc6b0e7a4c1a8c0bde5d0a0f503f1",
+        "size_in_bytes": 1301408
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/dwp",
+        "path_type": "softlink",
+        "sha256": "b4d6497b45524fc86916d90459beed639b9e06456afbb538156d35b527d86c4c",
+        "size_in_bytes": 3293520
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/elfedit",
+        "path_type": "softlink",
+        "sha256": "01546edfcf2bd40ba53b4e684aee806ada8fafdfebc1bc1ae05cfdbd0bec4ead",
+        "size_in_bytes": 39896
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/gprof",
+        "path_type": "softlink",
+        "sha256": "eef6e5d2b0999651b0d04f5d7a8c208618ba57e6033b6e3fd3d42019a891c6db",
+        "size_in_bytes": 1364512
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/ld.bfd",
+        "path_type": "softlink",
+        "sha256": "e0bea8b8edb7ab25eb08e2a5b146a22d893c72ed61cc369205b95ef367641df2",
+        "size_in_bytes": 2438192
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/ld.gold",
+        "path_type": "softlink",
+        "sha256": "37eccf29e5c77989e775ec12a6d8aba14d8e6fbbc46e462b7bfbb06440286125",
+        "size_in_bytes": 5764496
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/nm",
+        "path_type": "softlink",
+        "sha256": "15dc15303ff76c79f4afe5b751e1f112d507e865e99659a2a3215ed18bba9f41",
+        "size_in_bytes": 1323168
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/objcopy",
+        "path_type": "softlink",
+        "sha256": "5441479f84c86b6e5810b32da6e0ca0fe643da5a5461989cbc4b4a5e1d309745",
+        "size_in_bytes": 1449224
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/objdump",
+        "path_type": "softlink",
+        "sha256": "80e657ac8ee5ccdfa69c7dd23f5625c48e170dd4c1545e0398ce3247924cf43d",
+        "size_in_bytes": 2742528
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/ranlib",
+        "path_type": "softlink",
+        "sha256": "77935445c9c98805753e756b2ff7bdf54a091a2333115ed3f1c7c4331bdab4da",
+        "size_in_bytes": 1330504
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/readelf",
+        "path_type": "softlink",
+        "sha256": "e0aa6cd9aff26e914a5efefe236a9eaef0b70ef9434f9ad3cc7305767b4d2430",
+        "size_in_bytes": 1014968
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/size",
+        "path_type": "softlink",
+        "sha256": "c9d8400dcafd583f8456f0ecb4baaed84f98f2896a10f5f19c0476521facfc3e",
+        "size_in_bytes": 1301696
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/strings",
+        "path_type": "softlink",
+        "sha256": "25a59505f358124108dd91c5bc14a12e9f8dc922d4e1ee87ce78217e581c375e",
+        "size_in_bytes": 1310048
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/bin/strip",
+        "path_type": "softlink",
+        "sha256": "a7b3cfe93235a9d2d7a0390f977a1fa20aa55dee40a4e2a15219db03029f9315",
+        "size_in_bytes": 1449224
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.x",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "d245eae7976f4d8c45f25996617f7766bf2865ed1a8e269fdd51ac425fc0fc6c",
+        "sha256_in_prefix": "b5d92fba6bea1274b3da47b7a8a6dafe22b13870a612d34cb82de55469282455",
+        "size_in_bytes": 10772
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xbn",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "f7aa17d10f732518239fe45570038d76d123e2b9479e6e1b0543e4d8400f32e3",
+        "sha256_in_prefix": "06a18cf6428e07c0cc2f2f5b0969e64ea3f85c20bf1cc28f3fe2e3f7cc5019ec",
+        "size_in_bytes": 10575
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xc",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "825dff63394295157a9bb37f74d0d90b62b4954e76b944519ebc74a278b2765b",
+        "sha256_in_prefix": "4e1198232fc3ed5e7ba40f57f0c8e0580310c6efdaa0eb674538d466f49062fa",
+        "size_in_bytes": 10418
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xce",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "d39e631b48a168e2b7a599b6e93d3ecd1fc527ae2304a0b729661e0130a547b5",
+        "sha256_in_prefix": "44fe2bbe9e0ebbd71167afab1b8650fc3a3108bbbde3bbf1c2544353e3eb848b",
+        "size_in_bytes": 10698
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xd",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "149cb9e64e080821162da52d16afc300f9f5ef82216a05261e9619af6cfc6fc7",
+        "sha256_in_prefix": "ded6217390084024f921d3b4aa9e5c3bc5278f18910208be7d9add152968b8d7",
+        "size_in_bytes": 10638
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xdc",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "29897e0a39ed6cef685e780ee210b74a57459ba33508d32d2a6082a596f284b3",
+        "sha256_in_prefix": "615f2b7960c7fa31eaa8b598127ab491c21a333616584abb10dcbf0235961e5b",
+        "size_in_bytes": 10319
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xdce",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "90483f953245a59c9a7050f2f886d4cde405960e9a38388e26fdfe288ec7510d",
+        "sha256_in_prefix": "bdeba8af0f6fc3ad9c81c0d7ff176c9beaa53916377f2964cbfb7f8698ca37e3",
+        "size_in_bytes": 10599
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xde",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "31b75f583b373dbf3d2175cf1e1d4ccd59d6aee780067ab799c7ed9f08c546ac",
+        "sha256_in_prefix": "b0902f9fa256ba72f0f7e4ed676d0ffb91d9e63dd80e12c86a828f710dc22154",
+        "size_in_bytes": 10918
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xdw",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "0f16d4ee32afbe34bfb2e40b7bb0ba04f45de4e7f5beed7b007079b1f125b89e",
+        "sha256_in_prefix": "1f2a42e5c2c715c61bbdc6c11820c879b84071970ca9a14c176bd4016e55037e",
+        "size_in_bytes": 10280
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xdwe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "24c4d4dda3561470b75e16b73861c5f83bf3fa5dee37a5557d0bff2d99179491",
+        "sha256_in_prefix": "5b2a49e78c0ae2e04210a0dc07cddbd092a21ff9a0def4e312739c7ce8432649",
+        "size_in_bytes": 10560
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "e86f55a504a17db538798a377138741815361e3142e27c4504d54cad2055e3d5",
+        "sha256_in_prefix": "8c8b50ff1c56721f069b14f1040d0ed69a2785b945cd03c8d90d9b18547f33e6",
+        "size_in_bytes": 11017
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xn",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "9e8ab3e7c8dda8407d4ed020070d07ec34b5b507f2ac620817312561e38f45a9",
+        "sha256_in_prefix": "4b39e8f960a2345168c77c34ad83ec58c9a270313d2d44635ef7d215bac917c7",
+        "size_in_bytes": 10740
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xr",
+        "path_type": "hardlink",
+        "sha256": "9956d38a21d6c99b46ddaf00cab30d53ddabc9409339762e024cbd94726a801d",
+        "sha256_in_prefix": "9956d38a21d6c99b46ddaf00cab30d53ddabc9409339762e024cbd94726a801d",
+        "size_in_bytes": 5154
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xs",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "c1031c238d66309f2a8b210f2fb883f962a3d2682ea602c994f4dfd9dba6abcb",
+        "sha256_in_prefix": "302acdddea0ca1feab741d681219b5289a0cff636e6a29835e4ac28ff8557876",
+        "size_in_bytes": 10260
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xsc",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "b2741d5883c03d9ed0adc933b77f264209a50e1ad713d0ba793882729eb0b841",
+        "sha256_in_prefix": "c6a13405addf582c9f46869e643104f86299b9b1f8785583f0fa32936ad7f779",
+        "size_in_bytes": 9941
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xsce",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "5892401a9011ef2984139ed5850aca754e4395614a9325191540b8d98c177084",
+        "sha256_in_prefix": "0ac7cfedca5bac1c0d0aef92579b7af0b55f3f8eec55de40788af2b6b0c32fe4",
+        "size_in_bytes": 10221
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xse",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "6815d0b196b0cdec9fbec55d4022d7855263186cfaf14c56f3ecf4cadb487572",
+        "sha256_in_prefix": "23b73beb4cb598179616b7eb24b55724b2176eef89948a11556b1d85347d896b",
+        "size_in_bytes": 10540
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xsw",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "3a4a42524e85351c6ef20c8f34299178debf04268632a4c4fa8a05da5ddd904e",
+        "sha256_in_prefix": "9753064b363a8d795faf5807f40a5811dd4c038ef55f4eba7fe12dfe3848e84a",
+        "size_in_bytes": 9902
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xswe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "3cb2d458ee533c6f590f4fd442b0cf1e701bf6438feefdd663a4bb57fe29aa19",
+        "sha256_in_prefix": "26d73ab3569e848239b11f9b715b6a8fec53b6091ee767f60018707bc6258c45",
+        "size_in_bytes": 10182
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xu",
+        "path_type": "hardlink",
+        "sha256": "38cfef30652a902377aeb1570e2c1780a32807fb5743cf7bcdeb3c74c37e2caf",
+        "sha256_in_prefix": "38cfef30652a902377aeb1570e2c1780a32807fb5743cf7bcdeb3c74c37e2caf",
+        "size_in_bytes": 5178
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xw",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "062c8565637274d0b9354428b239cc72bd7204cc8fb21e0206d4ed8b0e475b3f",
+        "sha256_in_prefix": "969511c389b340a965cbf1942a2a4fba17481814aea00b7af357a147bbcd766e",
+        "size_in_bytes": 10379
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf32_x86_64.xwe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "8ca13b88353baf80db65acda6af17aef14954e9660a70e02bedeb4a876df42e6",
+        "sha256_in_prefix": "7e9a9ccfd8bc86948e956536cb09e5ed54eb098777a2bb5ce5844fc255d77a32",
+        "size_in_bytes": 10659
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.x",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "a3137b5f77941b2e2dcf48379d9ba2bc3e9239d68c21ebe0875d6ec1804c1396",
+        "sha256_in_prefix": "6e33ee3e6e86e4768d032d4fe83bbaecfd0c00cbb9bf3b0a6d457d1111ed9a9c",
+        "size_in_bytes": 10392
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xbn",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "7654e5cd0cca7a49a9743e61fca04089ffefc80db0446c98b5d10f40861722df",
+        "sha256_in_prefix": "821317cbf9377e6675ee25bcfc0472b4f756f5ae4c75c212c14c81678f6fa728",
+        "size_in_bytes": 10195
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xc",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "70cc05bddd091d60994cc27faf1cdcdf35ecfe0a0142ed6d829ce5aff143cdf1",
+        "sha256_in_prefix": "fd0ce6d92d0548d7122f2e5afd80b258610f35c7813cb3e687f05988315bcc74",
+        "size_in_bytes": 10172
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xce",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "25cfda553c1f0e463af236481f63ac4d80b9efa57e138963816031eb69ebda24",
+        "sha256_in_prefix": "4cbb58348b3336e2ff297e5f5883045556f4378480bb092f813c658ae5f67617",
+        "size_in_bytes": 10452
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xd",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "d0d3d1a393dedd518a42a05c153857adb89d8a219b1f93ad1e7e9a051d5cd370",
+        "sha256_in_prefix": "409d168ca6ee2d5b4efd460b940b7b5e8139ce840c887d4f3f91c100036392d8",
+        "size_in_bytes": 10256
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xdc",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "d8aee7f02821a1443b633051b4716757990d9bec35a16a55117444a496ff508d",
+        "sha256_in_prefix": "75767ebb6c71db069db46e2ea8c778b8bfb622abb6128f4f0d28519e37c5b496",
+        "size_in_bytes": 10071
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xdce",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "096e27890a338fba3ccfa455aa95239cfc49b6645476338b3ee0d1fc8a3f940a",
+        "sha256_in_prefix": "f06b4a62b4921a94367b38922ed528fd0d4af143c08baa5dd4588b252a688317",
+        "size_in_bytes": 10351
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xde",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "3230ea5541e6958cbb8a5dc8e9a33cb11fafde9a285fbfb43edd41e32d7649ae",
+        "sha256_in_prefix": "714835628069a9110b9484c7b1042b5fa8e4039441714e6c87cd35976133e0d6",
+        "size_in_bytes": 10536
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xdw",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "2fb80e61617c15d49aa3c05b0289f63c237ea1cbb64a1e8b45d1067b25799226",
+        "sha256_in_prefix": "76f18d50252e848d24c290fdbd1ef853128063d697925857ca3e37261ad09a34",
+        "size_in_bytes": 10032
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xdwe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "f00cafa7aeace2f092ba7530dce29287c57ef4774c9ef120e718dc8fc008d19d",
+        "sha256_in_prefix": "0bafd1d0c3fd3cabbd2091318005ea109c98e0bc59ae7f8b533190202d1c9f5e",
+        "size_in_bytes": 10312
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "8770f374474092b304c2f6d762ea21977e69a17e8bd27d708eddcabae8b3d553",
+        "sha256_in_prefix": "9ed41cf195aa87f5255e3ae42998d35aa807fe04a32ff267c40541be5d9b4753",
+        "size_in_bytes": 10637
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xn",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "80757f84458bc64886cef739382f1a8f88748ab4d713ac6bea2ff296e7aa9b16",
+        "sha256_in_prefix": "1818a4b036c14eff39ebbb98a77676da4a99e844f578264bd3238c43deac364f",
+        "size_in_bytes": 10360
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xr",
+        "path_type": "hardlink",
+        "sha256": "023b5942796638ffbfcb917d5aebc1565612c4e42431db561b36c195d574ab1c",
+        "sha256_in_prefix": "023b5942796638ffbfcb917d5aebc1565612c4e42431db561b36c195d574ab1c",
+        "size_in_bytes": 4897
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xs",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "50f9cf5ba279600e992feef8f6fc572acc3d1c980877050851e522442fe3aa56",
+        "sha256_in_prefix": "ecabf700aadad1d0e2e7a0f8e5909fecf897c8a6cb8d23d25eaa19032e6288bb",
+        "size_in_bytes": 9878
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xsc",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "4a202d6c4a4f7171f1f1c507d7f6fb24a9487c4dad3f66f26b83b753b36d1d09",
+        "sha256_in_prefix": "b8b59ea37f57a1fb9befb642f4f07cd728d139a397f75b27d92ac23a306e2e7f",
+        "size_in_bytes": 9693
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xsce",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "ff69106196737577292e1a1fcf3b1a8ffa62bbbfe8ae0a44b1c46d831b2a93f6",
+        "sha256_in_prefix": "f18544637a229aac5d4256568fd589c7e62994551b8d9dcbef4e3aaac57c3549",
+        "size_in_bytes": 9973
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xse",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "3213884c08bd4117acc8c0ea064747c729950624b2f4ec4421785084f44fb65c",
+        "sha256_in_prefix": "c99a67ce076d6df505b3d58804d405ad338667e01361ae71b1f3dc0f4b3d9939",
+        "size_in_bytes": 10158
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xsw",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "1b3c97e61dfc4c4f23c9ac45faa53275697231bce99baf86a24804b946206c5c",
+        "sha256_in_prefix": "8cc3f9b49a07593ae34412a59cf2331ce441a942fdd04c70f6a74c5ef77dede0",
+        "size_in_bytes": 9654
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xswe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "5e2d941440c12a3bc1110eadf94ce7db808b8da09d7669c56cee6c6ac1e13c9e",
+        "sha256_in_prefix": "5f0f24c5f6796d61ff158bd7213a04dd6d474432557860258f2280786f226473",
+        "size_in_bytes": 9934
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xu",
+        "path_type": "hardlink",
+        "sha256": "196c459b65363c4c54c77d7a56a94e8235a067cb84cebc6a1580cf558b0ff439",
+        "sha256_in_prefix": "196c459b65363c4c54c77d7a56a94e8235a067cb84cebc6a1580cf558b0ff439",
+        "size_in_bytes": 4921
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xw",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "3e09d6cfa3c78f63b4ceb473a5ed3eca5ec8c4050821544299df95f16c23ec53",
+        "sha256_in_prefix": "58abcfebde4758142f353dd9c4d30c7df90cf013baa7926093ff1f8a45cdaf07",
+        "size_in_bytes": 10133
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_i386.xwe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "96d757174314bf6236e41c80d5750fdf3fd80d640d7c139cd2100fdb5343bd64",
+        "sha256_in_prefix": "850ba573eb5a7a4ff4e4b6c57bd32884b67d5efa71968b2d1ff8ba670d24e443",
+        "size_in_bytes": 10413
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.x",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "d355a435294fd47fd4e7dd98961dbd5be9f9fae088b7c06717de6ca5f8a04ae1",
+        "sha256_in_prefix": "81977822ae8ad7da9b2b3664e48d712b8b3859584b8d110ad6110e30b1c16fad",
+        "size_in_bytes": 9019
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xbn",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "9d6e5e5dde3debb7fdc7e8f83812c22e4ce1ae4b64904b4862eb8527b1b90f11",
+        "sha256_in_prefix": "92d1fc46e869d321ffe558e81efdb27c2b7292e9c2de96f6d8bacf9481d82b6f",
+        "size_in_bytes": 8822
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xc",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "722c29c97e5ebdde146cb05c5b4eb0c0870944870536a04bec78670f69a4c0df",
+        "sha256_in_prefix": "dd217b856802aa40bdb337bd052db65d0dc703b03566806c528091b89128939a",
+        "size_in_bytes": 8799
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xce",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "cc59ac8cfe603a99f9410a10fa98aaf3367d0eedebe2b551849ccd995d46cb02",
+        "sha256_in_prefix": "0d3c45e925da7de0fa30762be27d4fde23c749ed341b58ee700c92fce7fb2e58",
+        "size_in_bytes": 9079
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xd",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "c090c1c0a297df95560082c034599db9fb4efb8fd32b39af990d4a0b9debfa5d",
+        "sha256_in_prefix": "0b5444a446769caa3c9d04e344700f5ee088f27cc009ecb697c1676016ca2a0d",
+        "size_in_bytes": 8883
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xdc",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "9385d677695c7c2ad2b4d50db516ccd6fad2740466e7ba617a4d0d7e5928105a",
+        "sha256_in_prefix": "c4f37320b2df3d85974c0e1d0aac708c3190f90049293c7066d6483988ef2959",
+        "size_in_bytes": 8698
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xdce",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "9e26cd14838197c3168bc13c8bcc082f9e7801224463936f03c31b692170f03f",
+        "sha256_in_prefix": "d5a622aab6968b7b216a53702512ba1ba48575a27b2f304547fd5984fd4b049d",
+        "size_in_bytes": 8978
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xde",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "8edea5d0f7b4736ad47494ecf48fb5c586d296e43896dff0b6e94c1be5fee934",
+        "sha256_in_prefix": "b1871e61161b0547688e5cd1690bd14d40232304b2a4eb98b7ffa6c346073832",
+        "size_in_bytes": 9163
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xdw",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "236f1246eaf433473fd72da3cb1f5171dc94c1c59e3d9514c185c0a3ee60f282",
+        "sha256_in_prefix": "d1d672eb8443ef31535e7d2966d179493ae7471b07a824a891cb8f57c274aab2",
+        "size_in_bytes": 8659
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xdwe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "f79878328861f22e5eef57bf3146525f82178fca100d61f825e40684a223626c",
+        "sha256_in_prefix": "772e3d184283cd74dfdcd79fcbe4e94310f5eb7cf4d43de5309c6d3081a6ffda",
+        "size_in_bytes": 8939
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "5e96075b0271acfdd2822127f561b525e9fae17ef87daea9b45d22a77d252d65",
+        "sha256_in_prefix": "c408a87cb4466ad83eb55f44dee331da5bc541d46cd0b126481410dd5bad0322",
+        "size_in_bytes": 9264
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xn",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "c8d20a03cf7f537a1bf17d86fbde73e990a6ae5d5f008682533c3ac470679ace",
+        "sha256_in_prefix": "39c515d5bb111f34bcfc9241f71e4d49f2a76fd6eb7a2bd21453e7f31034031a",
+        "size_in_bytes": 8987
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xr",
+        "path_type": "hardlink",
+        "sha256": "5e16b21cf055e07a397ce53f718841c42bfc87adf722f362246df9297193be4b",
+        "sha256_in_prefix": "5e16b21cf055e07a397ce53f718841c42bfc87adf722f362246df9297193be4b",
+        "size_in_bytes": 4836
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xs",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "e41ad9cc7c59319167b01a43881a81c020b39429f1e9ceb26faf7eb44794e1e9",
+        "sha256_in_prefix": "346f6ffb33ec99f53bdf0e212dc8be1c390da88f1b4451cdfc9d96c3fde32282",
+        "size_in_bytes": 8505
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xsc",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "c315e4d8e8e79ca0fcdeef5ba1eef385d3930048e336a33a8e944af2eb866270",
+        "sha256_in_prefix": "1a2e2d8444467d333c302f44a8c688178f570972a63e16188977ac4a9504a43f",
+        "size_in_bytes": 8320
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xsce",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "ab6ceaee8e218294e8d1eebfffead01a2ccc7d001e65e49449976bbdb9892675",
+        "sha256_in_prefix": "89b9a55cea0ed442c1e617026b6c1da82d2a9c1784dc0400c29e402724b4f790",
+        "size_in_bytes": 8600
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xse",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "e1b3d552e647247afbe497c974e1b3328d262b2cdcc355c1a1cfa319ed93fcac",
+        "sha256_in_prefix": "bf1a9ae76269621a674a48193aea86fb966422cb34290c5140529114841e1b90",
+        "size_in_bytes": 8785
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xsw",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "ec9b4be4d325f0c6608176db7eea1e0f6b5d8537d7a2c97f68143ad79a09d3de",
+        "sha256_in_prefix": "b7dc0ed2ae665c30ce07bc9abd5eb97ef1cfc7152966b660357bdd3e44639c4b",
+        "size_in_bytes": 8281
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xswe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "056167028bc258e7464e9547dfdb415942b0a96f71064fdbb4e9b31a7e4f91b6",
+        "sha256_in_prefix": "0e1583646edc6a7af50f38c092efb2afcc1e6db18e14705acfb37357b3e750ec",
+        "size_in_bytes": 8561
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xu",
+        "path_type": "hardlink",
+        "sha256": "7fc01802edcf300481997835f3a000945f2f4e76ef2c0cc9730386fbf364a19d",
+        "sha256_in_prefix": "7fc01802edcf300481997835f3a000945f2f4e76ef2c0cc9730386fbf364a19d",
+        "size_in_bytes": 4860
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xw",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "0d35d82f863b41491c98a33f1089c5a9472ce881d3d5479e2c35f83ec98ff11c",
+        "sha256_in_prefix": "d80a38cd33b3a619cbd026e69cd2aaf516eb8e85e3a961f14694c0f007563c29",
+        "size_in_bytes": 8760
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_iamcu.xwe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "43d8152f3a8b6df2f8808d0f72157de335788dc587777acfe155819f82049d2f",
+        "sha256_in_prefix": "fd566dd487c275a84b474f568210d54780601c98cba39cf9c7cc471bd9b6c40e",
+        "size_in_bytes": 9040
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.x",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "473c2f029bc1b7b86639ff68f35bdc68991bb3bbbec1fc112729369d024dc551",
+        "sha256_in_prefix": "02ddad73f4d215f29745afc1be769641d600271db911b4b07f9fd85b0774cecd",
+        "size_in_bytes": 10767
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xbn",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "2dc0769793c6e078fcf9a9147670bde54127a96c0d744c21cc1ce7e0e9f001bc",
+        "sha256_in_prefix": "eac3780413d6a13867c1e303818ae7ff9924faee7bc61ab812e5b3add43b81cf",
+        "size_in_bytes": 10570
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xc",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "25d94067201e9073f6a1dbe83e481142ddbbcb09c6c2e470d8eccdbafdc68ddd",
+        "sha256_in_prefix": "0a2e0323480339c94eeae9552dbaed610168ff8f5dee13d10c1a8a4b66b4528f",
+        "size_in_bytes": 10413
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xce",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "66595f45ffb0006bba514b920bcbfec8b66739550fcea15dedd2945234509a64",
+        "sha256_in_prefix": "b2ab988bb5443786e8ad3c5aa362a0f5fc0a5058b3264693e7bd79b5e7c573ff",
+        "size_in_bytes": 10693
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xd",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "36bbf4f52dc63e464717bfeec4842510e3a61528425560c1e7767d9a715154a5",
+        "sha256_in_prefix": "1d7b27754c868bd034e5b976d72f36111a4d34c1430a6ec50ca822441bb056a2",
+        "size_in_bytes": 10633
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xdc",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "05787b0379b914c4ccb9d886180ca418805a9deb34490adb2c3053dfa8074471",
+        "sha256_in_prefix": "8f2fee833291a6b9ffcbaa18a52e6cbca36b782f8b9f54372a72b2e6eaedec90",
+        "size_in_bytes": 10314
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xdce",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "839042ae24a5d1cc8623422badd8ef72d23d279e72117d3560cc61703b7b1d4a",
+        "sha256_in_prefix": "6acba4d3047b022ec42f7e3109cc4668cf964f596f89b74ae244cc170507fc08",
+        "size_in_bytes": 10594
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xde",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "459f54fb489d36f6017cf517469bdcfb5282c63238acb7958db1be1a45c6f8f1",
+        "sha256_in_prefix": "2092124d5d35300fc3cf3b1599cc79374ce3f21191302e5d8b265c6eea5807ed",
+        "size_in_bytes": 10913
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xdw",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "f135f2564a8dadcc16a95080ed0138cf3d66814812e0651a66c57981ada2cd60",
+        "sha256_in_prefix": "269ce164896650f2a9d745fed98184dc1727e4f45fa0a4c82bded0848043e09b",
+        "size_in_bytes": 10275
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xdwe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "2e433078fe5e1477da30082908457868bee1dca04898af0394a160765617b3f0",
+        "sha256_in_prefix": "eaf431bd2d8691a9c1afd3d3761ef86484016ff7f59b72d6c49c2721ce36ef3d",
+        "size_in_bytes": 10555
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "fb2cea573778504d49e4e338f37612c6af3a35f0a99cad24f179b36fb0fe836c",
+        "sha256_in_prefix": "2c3bdf71a8428e62e41ca9bc74a01769fcc2632a7dac60b97868d5056293413e",
+        "size_in_bytes": 11012
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xn",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "e392ea68a931b1b0ea7c1d59295248be08ab0e3fdf132309fab9f69d03182308",
+        "sha256_in_prefix": "b1dc88f4340f157aeb0096bad47080fbdc1e78012d3c27058812170fa5da781f",
+        "size_in_bytes": 10735
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xr",
+        "path_type": "hardlink",
+        "sha256": "9ed86e53831ec9dc02bb057815b8e09a08901c699873f1a5d3abed5f425b5c55",
+        "sha256_in_prefix": "9ed86e53831ec9dc02bb057815b8e09a08901c699873f1a5d3abed5f425b5c55",
+        "size_in_bytes": 5154
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xs",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "21400dd756e4e9e87cd171ac5e675352b0519a2b9907c1bcf9539faeeebbb638",
+        "sha256_in_prefix": "54e5b4463b0dd9b210e54130ace3568ed116709c4eddb284d91faba14562a525",
+        "size_in_bytes": 10255
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xsc",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "27a19995dfa3c21b92f80edbd0e32c826e308dda2e58b9968516c5951d8fea9e",
+        "sha256_in_prefix": "e998527745afba47943cd8b0b22004a16ad3b6bbd354b31d9120b28668cb2da8",
+        "size_in_bytes": 9936
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xsce",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "d6867873a6de1f8f98aa6bdea4b679a703ad3e89ffa10bf9fd6f3e004ef6e9fb",
+        "sha256_in_prefix": "985ee9736892ffaefbcfde32c9398295d05ba45a420c91483f442246a5ee5c9f",
+        "size_in_bytes": 10216
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xse",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "624fb3e7747b34a9bb22376486cd03df0aba10dbd620e161935f70eca5924ab9",
+        "sha256_in_prefix": "68cf09396528fdab971192e7a8aaff9db6e9258361cd611450da389551027c4b",
+        "size_in_bytes": 10535
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xsw",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "0a490aaaeaea26c3db7d607ff158285eeab4da4cf5412ec5480b7fd26ffad989",
+        "sha256_in_prefix": "0784ae839fc5d0c7b5a3441951db05db2710092b7dfd1f1178911472a2ed495a",
+        "size_in_bytes": 9897
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xswe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "53f8b9d3603e1b73254cf2083fb0cf88b4a506a9c7ba39bdc28822da741b3667",
+        "sha256_in_prefix": "ac5d0c14118ab3d1453a6cde34b5bc449e0039c2daa108445e7c0aa524970555",
+        "size_in_bytes": 10177
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xu",
+        "path_type": "hardlink",
+        "sha256": "b508d4742edd17c698409eaa956864689b9096ab48f3be1bf50718a953485aea",
+        "sha256_in_prefix": "b508d4742edd17c698409eaa956864689b9096ab48f3be1bf50718a953485aea",
+        "size_in_bytes": 5178
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xw",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "a15e8de19ccbb002e502f9135c2fa3d7245a68097643f0fe072d7ff8706ac2e7",
+        "sha256_in_prefix": "660ee2661e0df27d65da8f4498cd986b4ff387aec24d41c5c3c13385de973b8f",
+        "size_in_bytes": 10374
+      },
+      {
+        "_path": "x86_64-conda-linux-gnu/lib/ldscripts/elf_x86_64.xwe",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/binutils_split_1718625096938/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeh",
+        "sha256": "fbb5cd868e4f3ded0efe937931572678f2ea39391b3310b46667d97a66ef0a4e",
+        "sha256_in_prefix": "f0700afeb99b2a2e37cf4c27e8aeded330614d9ce1cb585adfc0a6e05c2e4b5c",
+        "size_in_bytes": 10654
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/addr2line",
+        "path_type": "softlink",
+        "sha256": "85d8176884d30139ae174a53fd4716c033ac419744cec11bf95b7a912cf34d0c",
+        "size_in_bytes": 1301952
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/ar",
+        "path_type": "softlink",
+        "sha256": "17d6f940e62e271ac40abd439a9c4e9dc59ce2c6bef9fc15ed9c61afa236f2f6",
+        "size_in_bytes": 1330472
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/as",
+        "path_type": "softlink",
+        "sha256": "d8106019099bf959fdc9658ec544a1da5a227d546166376ad2946fb4321dc1aa",
+        "size_in_bytes": 2171984
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/c++filt",
+        "path_type": "softlink",
+        "sha256": "04b2dc16807f7cec208dbe8cef0a2b049e6cc6b0e7a4c1a8c0bde5d0a0f503f1",
+        "size_in_bytes": 1301408
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/dwp",
+        "path_type": "softlink",
+        "sha256": "b4d6497b45524fc86916d90459beed639b9e06456afbb538156d35b527d86c4c",
+        "size_in_bytes": 3293520
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/elfedit",
+        "path_type": "softlink",
+        "sha256": "01546edfcf2bd40ba53b4e684aee806ada8fafdfebc1bc1ae05cfdbd0bec4ead",
+        "size_in_bytes": 39896
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/gprof",
+        "path_type": "softlink",
+        "sha256": "eef6e5d2b0999651b0d04f5d7a8c208618ba57e6033b6e3fd3d42019a891c6db",
+        "size_in_bytes": 1364512
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/ld.bfd",
+        "path_type": "softlink",
+        "sha256": "e0bea8b8edb7ab25eb08e2a5b146a22d893c72ed61cc369205b95ef367641df2",
+        "size_in_bytes": 2438192
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/ld.gold",
+        "path_type": "softlink",
+        "sha256": "37eccf29e5c77989e775ec12a6d8aba14d8e6fbbc46e462b7bfbb06440286125",
+        "size_in_bytes": 5764496
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/nm",
+        "path_type": "softlink",
+        "sha256": "15dc15303ff76c79f4afe5b751e1f112d507e865e99659a2a3215ed18bba9f41",
+        "size_in_bytes": 1323168
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/objcopy",
+        "path_type": "softlink",
+        "sha256": "5441479f84c86b6e5810b32da6e0ca0fe643da5a5461989cbc4b4a5e1d309745",
+        "size_in_bytes": 1449224
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/objdump",
+        "path_type": "softlink",
+        "sha256": "80e657ac8ee5ccdfa69c7dd23f5625c48e170dd4c1545e0398ce3247924cf43d",
+        "size_in_bytes": 2742528
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/ranlib",
+        "path_type": "softlink",
+        "sha256": "77935445c9c98805753e756b2ff7bdf54a091a2333115ed3f1c7c4331bdab4da",
+        "size_in_bytes": 1330504
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/readelf",
+        "path_type": "softlink",
+        "sha256": "e0aa6cd9aff26e914a5efefe236a9eaef0b70ef9434f9ad3cc7305767b4d2430",
+        "size_in_bytes": 1014968
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/size",
+        "path_type": "softlink",
+        "sha256": "c9d8400dcafd583f8456f0ecb4baaed84f98f2896a10f5f19c0476521facfc3e",
+        "size_in_bytes": 1301696
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/strings",
+        "path_type": "softlink",
+        "sha256": "25a59505f358124108dd91c5bc14a12e9f8dc922d4e1ee87ce78217e581c375e",
+        "size_in_bytes": 1310048
+      },
+      {
+        "_path": "x86_64-conda_cos6-linux-gnu/bin/strip",
+        "path_type": "softlink",
+        "sha256": "a7b3cfe93235a9d2d7a0390f977a1fa20aa55dee40a4e2a15219db03029f9315",
+        "size_in_bytes": 1449224
+      }
+    ],
+    "paths_version": 1
+  },
+  "requested_spec": "None",
+  "sha256": "230f3136d17fdcf0e6da3a3ae59118570bc18106d79dd29bf2f341338d2a42c4",
+  "size": 6250821,
+  "subdir": "linux-64",
+  "timestamp": 1718625666000,
+  "track_features": "",
+  "url": "https://conda.anaconda.org/conda-forge/linux-64/binutils_impl_linux-64-2.40-ha1999f0_7.conda",
+  "version": "2.40"
+}

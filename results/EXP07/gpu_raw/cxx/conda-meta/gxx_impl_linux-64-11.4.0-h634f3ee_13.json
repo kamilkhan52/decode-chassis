@@ -1,0 +1,117 @@
+{
+  "build": "h634f3ee_13",
+  "build_number": 13,
+  "channel": "https://conda.anaconda.org/conda-forge/linux-64",
+  "constrains": [],
+  "depends": [
+    "gcc_impl_linux-64 11.4.0 h00c12a0_13",
+    "libstdcxx-devel_linux-64 11.4.0 h8f596e0_113",
+    "sysroot_linux-64"
+  ],
+  "extracted_package_dir": "/home/kamil/.conda/pkgs/gxx_impl_linux-64-11.4.0-h634f3ee_13",
+  "features": "",
+  "files": [
+    "bin/x86_64-conda-linux-gnu-c++",
+    "bin/x86_64-conda-linux-gnu-g++",
+    "bin/x86_64-conda_cos6-linux-gnu-c++",
+    "bin/x86_64-conda_cos6-linux-gnu-g++",
+    "lib/-gdb.py",
+    "libexec/gcc/x86_64-conda-linux-gnu/11.4.0/cc1plus",
+    "share/gcc-11.4.0/python/libstdcxx/__init__.py",
+    "share/gcc-11.4.0/python/libstdcxx/v6/__init__.py",
+    "share/gcc-11.4.0/python/libstdcxx/v6/printers.py",
+    "share/gcc-11.4.0/python/libstdcxx/v6/xmethods.py"
+  ],
+  "fn": "gxx_impl_linux-64-11.4.0-h634f3ee_13.conda",
+  "license": "GPL-3.0-only WITH GCC-exception-3.1",
+  "link": {
+    "source": "/home/kamil/.conda/pkgs/gxx_impl_linux-64-11.4.0-h634f3ee_13",
+    "type": 1
+  },
+  "md5": "aa66d62e50aba20923e0c0121145fcbf",
+  "name": "gxx_impl_linux-64",
+  "package_tarball_full_path": "/home/kamil/.conda/pkgs/gxx_impl_linux-64-11.4.0-h634f3ee_13.conda",
+  "paths_data": {
+    "paths": [
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-c++",
+        "path_type": "hardlink",
+        "sha256": "5c339ad9764c8e2b3bd131056d0bff96191d63df83b0c6af2eee8930df63d697",
+        "sha256_in_prefix": "5c339ad9764c8e2b3bd131056d0bff96191d63df83b0c6af2eee8930df63d697",
+        "size_in_bytes": 1268248
+      },
+      {
+        "_path": "bin/x86_64-conda-linux-gnu-g++",
+        "path_type": "hardlink",
+        "sha256": "5c339ad9764c8e2b3bd131056d0bff96191d63df83b0c6af2eee8930df63d697",
+        "sha256_in_prefix": "5c339ad9764c8e2b3bd131056d0bff96191d63df83b0c6af2eee8930df63d697",
+        "size_in_bytes": 1268248
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-c++",
+        "path_type": "softlink",
+        "sha256": "5c339ad9764c8e2b3bd131056d0bff96191d63df83b0c6af2eee8930df63d697",
+        "size_in_bytes": 1268248
+      },
+      {
+        "_path": "bin/x86_64-conda_cos6-linux-gnu-g++",
+        "path_type": "softlink",
+        "sha256": "5c339ad9764c8e2b3bd131056d0bff96191d63df83b0c6af2eee8930df63d697",
+        "size_in_bytes": 1268248
+      },
+      {
+        "_path": "lib/-gdb.py",
+        "file_mode": "text",
+        "path_type": "hardlink",
+        "prefix_placeholder": "/home/conda/feedstock_root/build_artifacts/gcc_compilers_1719176526088/_h_env_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placehold_placeho",
+        "sha256": "a57e18eab7e6a3dbdd8b065dc6bd7162270fa7570a44cabbe58f23723c6477f6",
+        "sha256_in_prefix": "ff865f02a62774b8fee17640d795427cfec777ce04102d5adddd2f234c01f60f",
+        "size_in_bytes": 2886
+      },
+      {
+        "_path": "libexec/gcc/x86_64-conda-linux-gnu/11.4.0/cc1plus",
+        "path_type": "hardlink",
+        "sha256": "9f8e408dc82b6919568e7755772b9ad75f2375c60adeea8d82c35face5338728",
+        "sha256_in_prefix": "9f8e408dc82b6919568e7755772b9ad75f2375c60adeea8d82c35face5338728",
+        "size_in_bytes": 32466864
+      },
+      {
+        "_path": "share/gcc-11.4.0/python/libstdcxx/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "sha256_in_prefix": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "size_in_bytes": 1
+      },
+      {
+        "_path": "share/gcc-11.4.0/python/libstdcxx/v6/__init__.py",
+        "path_type": "hardlink",
+        "sha256": "3642a190d3b754a444c02e9c7fdf4b2aca8e767e230ecb52dfc27569aeb86525",
+        "sha256_in_prefix": "3642a190d3b754a444c02e9c7fdf4b2aca8e767e230ecb52dfc27569aeb86525",
+        "size_in_bytes": 1161
+      },
+      {
+        "_path": "share/gcc-11.4.0/python/libstdcxx/v6/printers.py",
+        "path_type": "hardlink",
+        "sha256": "37e3ec4919b159a7696e25ad3be430ef3142a587dcef19dd8f93b63235b37663",
+        "sha256_in_prefix": "37e3ec4919b159a7696e25ad3be430ef3142a587dcef19dd8f93b63235b37663",
+        "size_in_bytes": 84414
+      },
+      {
+        "_path": "share/gcc-11.4.0/python/libstdcxx/v6/xmethods.py",
+        "path_type": "hardlink",
+        "sha256": "50cbe3e5fad985715baa34dc3a150800a3024b93fe858cba6fd94b88787afd45",
+        "sha256_in_prefix": "50cbe3e5fad985715baa34dc3a150800a3024b93fe858cba6fd94b88787afd45",
+        "size_in_bytes": 28202
+      }
+    ],
+    "paths_version": 1
+  },
+  "requested_spec": "None",
+  "sha256": "ba6cd472e28268a6de1d4af74bafd9034789c132b15c38e727900fe6b85ebdb7",
+  "size": 11702935,
+  "subdir": "linux-64",
+  "timestamp": 1719178592000,
+  "track_features": "",
+  "url": "https://conda.anaconda.org/conda-forge/linux-64/gxx_impl_linux-64-11.4.0-h634f3ee_13.conda",
+  "version": "11.4.0"
+}

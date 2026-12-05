@@ -139,10 +139,11 @@ dram_device:
     typical: 0.431
     tag: "die_shot"
     sources:
-      - {url: "https://www.techinsights.com/blog/industry-leading-ddr5-technology", date: "2021", quote: "Bit Density (Die) 0.241 Gb/mm2 0.217 Gb/mm2 0.213 Gb/mm2", access: "search snippet only"}
-      - {url: "https://cyberraiden.com/2026/08/23/sk-hynixs-1b-1%ce%b2-dram-node-the-companys-fifth-generation-10-nm-class-process-technology/", date: "2026-08-23", quote: "SK Hynix 1b (DDR5 16 Gb) 37.98 mm² 431.40 Mb/mm²", access: "full text"}
-      - {url: "https://www.globenewswire.com/news-release/2025/02/25/3032114/14450/en/index.html", date: "2025-02-25", quote: "greater than 30% more bits-per-wafer output over the previous generation", access: "search snippet only"}
-    note: "Low is D1z (2021, first DDR5). Typical is D1b 16 Gb DDR5 (37.98 mm2). High = Micron D1b 0.435 x 1.30 (public bits-per-wafer gain of 1-gamma over 1-beta) = 0.565. That is derived, not a measured 1-gamma die. A social-media figure of 'D1c 0.56 Gb/mm2' agrees but is unsourced. Density includes on-die ECC (about 6% extra cells) and the periphery for 32 banks. 32 Gb dies are about the same density (TechInsights: 'slight increase')."
+      - {url: "https://www.techinsights.com/blog/industry-leading-ddr5-technology", date: "2021", quote: "Bit Density (Die) 0.241 Gb/mm2 0.217 Gb/mm2 0.213 Gb/mm2 ... Cell Size (Tech. Node) M-D1z S-D1y H-D1y", access: "full text"}
+      - {url: "https://cyberraiden.com/2026/08/23/sk-hynixs-1b-1%ce%b2-dram-node-the-companys-fifth-generation-10-nm-class-process-technology/", date: "2026-08-23", quote: "SK Hynix 1b (DDR5 16 Gb) 37.98 mm² 431.40 Mb/mm² (table sourced to TechInsights, 2025; the Micron 1-beta 435.0 Mb/mm² row in the same table is an LPDDR5 die)", access: "full text"}
+      - {url: "https://techinsights.com/ja/node/57875", date: "2024", quote: "measures 6.33 mm × 5.66 mm (35.83 mm2) as measured from the die seals (Micron Y52K D1β 16 Gb DDR5)", access: "full text"}
+      - {url: "https://www.globenewswire.com/news-release/2025/02/25/3032114/14450/en/index.html", date: "2025-02-25", quote: "greater than 30% more bits-per-wafer output over the previous generation", access: "search snippet only (page returns 403; wording confirmed by several reprints; a Micron footnote says the gain compares 1β and 1γ overall wafer bit density)"}
+    note: "Low is the first-generation DDR5 die (2021): SK hynix D1y, 0.213 (Micron's D1z die was 0.241). Typical is SK hynix D1b 16 Gb DDR5 (37.98 mm2, 0.431). Micron D1b 16 Gb DDR5 measures 35.83 mm2 seal to seal = 0.447 Gb/mm2, the densest measured DDR5 die found. High = 0.435 x 1.30 (Micron's public >30% bits-per-wafer gain of 1-gamma over 1-beta) = 0.565. That is derived, not a measured 1-gamma die (TechInsights has analysed the Micron 1-gamma 16 Gb DDR5 die, Y62E, but its area is behind the paywall). A social-media figure of 'D1c 0.56 Gb/mm2' agrees but is unsourced. Density includes on-die ECC (about 6% extra cells) and the periphery for 32 banks. 32 Gb dies are about the same density (TechInsights: 'slight increase'). Verified 2026-12-04: values unchanged; note corrected. The 2021 low die is D1y, not D1z, and the 0.435 multiplied for the high is a Micron 1-beta LPDDR5 die, not DDR5. Using the measured DDR5 1-beta die (0.447) would give 0.58; the high stays at 0.565 because no measured 1-gamma die is public and the bound should not be widened in the chassis's favour on a derivation."
 
   - name: "lpddr5x_bit_density_Gb_per_mm2"
     kind: "settable"
@@ -190,11 +191,13 @@ dram_device:
     frontier: {value: 64, what: "GDDR7 JEDEC spec allows 64 Gb devices (AnandTech 2024-03); no 64 Gb die of any type shipping"}
     tag: "vendor_spec"
     sources:
-      - {url: "https://news.samsung.com/global/samsung-electronics-unveils-industrys-first-and-highest-capacity-12nm-class-32gb-ddr5-dram-ideal-for-the-ai-era", date: "2023-09-01", quote: "12nm-Class 32Gb DDR5 DRAM", access: "search snippet only"}
+      - {url: "https://news.samsung.com/global/samsung-electronics-unveils-industrys-first-and-highest-capacity-12nm-class-32gb-ddr5-dram-ideal-for-the-ai-era", date: "2023-09-01", quote: "12nm-Class 32Gb DDR5 DRAM", access: "search snippet only (site did not answer on 2026-12-04, two tries)"}
+      - {url: "https://iconnect007.com/article/140590/micron-first-to-ship-critical-memory-for-ai-data-centers/140587/", date: "2024-05-01", quote: "validating and shipping its high-capacity monolithic 32Gb DRAM die-based 128GB DDR5 RDIMM memory in speeds up to 5,600 MT/s", access: "full text (reprint of Micron press release)"}
+      - {url: "https://www.storagenewsletter.com/2025/04/17/jedec-and-industry-leaders-collaborate-to-release-jesd270-4-hbm4-standard/", date: "2025-04-16", quote: "HBM4 supports 4-high, 8-high, 12-high and 16-high DRAM stack configurations with 24Gb or 32Gb die densities", access: "full text (reprint of the JEDEC press release)"}
       - {url: "https://techinsights.com/blog/high-bandwidth-memory-package-NVIDIA-HGX-B300", date: "2026", quote: "12 stacked (12Hi) 24 Gb DRAM dies", access: "full text"}
-      - {url: "https://www.businesswire.com/news/home/20250416843598/en", date: "2025-04-16", quote: "4-high, 8-high, 12-high, and 16-high configurations with 24 Gb or 32 Gb die densities", access: "search snippet only"}
-      - {url: "https://www.techpowerup.com/355352/cxmt-starts-32-gb-ddr5-memory-volume-production", date: "2026-12", quote: "32 Gb DDR5 memory volume production", access: "search snippet only"}
-    note: "Shipping parts by type: DDR5 16/24/32 Gb (32 Gb from Samsung, Micron, CXMT). HBM3E/HBM4 core dies 24 Gb (32 Gb is in the HBM4 spec, not yet shipping). LPDDR5X 16 Gb per die (8 Gb per channel, two channels; 12 Gb also exists). GDDR7 16 Gb, 24 Gb (Samsung, Micron), and 12 Gb (Samsung D1b). A larger die costs yield and tRFC: 410 ns at 24/32 Gb against 295 ns at 16 Gb."
+      - {url: "https://www.businesswire.com/news/home/20250416843598/en", date: "2025-04-16", quote: "HBM4 supports 4-high, 8-high, 12-high and 16-high DRAM stack configurations with 24Gb or 32Gb die densities", access: "search snippet only (403 on 2026-12-04; same text confirmed in full in the storagenewsletter reprint above)"}
+      - {url: "https://www.techpowerup.com/355352/cxmt-starts-32-gb-ddr5-memory-volume-production", date: "2026-12", quote: "32 Gb DDR5 memory volume production", access: "search snippet only (403 on 2026-12-04)"}
+    note: "Verified 2026-12-04: values unchanged. Micron's shipping 32 Gb monolithic DDR5 die (128 GB RDIMM, May 2024), Micron's 24 Gb HBM3E core die in B300 (TechInsights) and the JEDEC HBM4 24/32 Gb densities confirmed in full text; the Samsung and CXMT pages could not be opened. Shipping parts by type: DDR5 16/24/32 Gb (32 Gb from Samsung, Micron, CXMT). HBM3E/HBM4 core dies 24 Gb (32 Gb is in the HBM4 spec, not yet shipping). LPDDR5X 16 Gb per die (8 Gb per channel, two channels; 12 Gb also exists). GDDR7 16 Gb, 24 Gb (Samsung, Micron), and 12 Gb (Samsung D1b). A larger die costs yield and tRFC: 410 ns at 24/32 Gb against 295 ns at 16 Gb."
 
   - name: "dram_banks_per_independent_channel"
     kind: "settable"
@@ -322,8 +325,8 @@ dram_device:
     tag: "jedec"
     sources:
       - {url: "https://raw.githubusercontent.com/RAMGuide/TheRamGuide-WIP-/main/DDR5%20Spec%20JESD79-5.pdf", date: "2020-07", quote: "tFAW_1K Max(32nCK, 16ns) ... tFAW_2K Max(40nCK, 20ns)", access: "full text (third-party copy of JEDEC JESD79-5, 2020 edition; the standard is free from jedec.org after registration)"}
-      - {url: "https://newsletter.semianalysis.com/p/the-memory-wall", date: "2024-09", quote: "A 16Gb chip with 32 banks has a potential of about 4 TB/s", access: "full text"}
-    note: "Derived [jedec arithmetic]: 1 KB x 4 / 16 ns = 256 GB/s, and 2 KB x 4 / 20 ns = 410 GB/s. Per mm2 of a D1b 16 Gb die: 256 / 38 = 6.7 GB/s/mm2. The bank-parallel ceiling (32 banks x 1 KB / 46 ns = 0.7 TB/s, or SemiAnalysis's 4 TB/s for peak sense-amp rate) is cut by tFAW power limits. Raising tFAW needs stronger VPP/VDD delivery, which hybrid-bonded logic-on-DRAM could supply."
+      - {url: "https://newsletter.semianalysis.com/p/the-memory-wall", date: "2024-09", quote: "With 32 banks per 16Gb chip the full potential of one chip is 4TB/s.", access: "full text"}
+    note: "Verified 2026-12-04: values unchanged. JESD79-5 timing table (DDR5-3200 to 4800 bins) lists tFAW_1K Max(32nCK, 16ns) and tFAW_2K Max(40nCK, 20ns); at 6400 MT/s 32 nCK = 10 ns and 40 nCK = 12.5 ns, so the ns terms bind. 1 KB pages are x4/x8 dies, 2 KB pages x16 dies. Derived [jedec arithmetic]: 1 KB x 4 / 16 ns = 256 GB/s, and 2 KB x 4 / 20 ns = 410 GB/s. Per mm2 of a D1b 16 Gb die: 256 / 38 = 6.7 GB/s/mm2. The bank-parallel ceiling (32 banks x 1 KB / 46 ns = 0.7 TB/s, or SemiAnalysis's 4 TB/s for peak sense-amp rate) is cut by tFAW power limits. Raising tFAW needs stronger VPP/VDD delivery, which hybrid-bonded logic-on-DRAM could supply."
 
   - name: "dram_tREFI_us"
     kind: "settable"
@@ -396,8 +399,8 @@ dram_device:
     tag: "paper"
     sources:
       - {url: "https://www.cs.utexas.edu/~skeckler/pubs/MICRO_2017_Fine_Grained_DRAM.pdf", date: "2017-10", quote: "switching the capacitance on this datapath requires 2.24 pJ/bit of energy on average ... Pre-GSA data movement (pJ/b) 1.51 ... Post-GSA 1.17", access: "full text"}
-      - {url: "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7969/16gb-ddr5-sdram-dierevd.pdf", date: "2024-04", quote: "IDD4R x8 218 238; x16 327 349; IDD3N x8 91 92; x16 95 96 mA", access: "full text"}
-    note: "This is the largest DRAM energy term and the one a new die organization can attack. HBM2 is 2.24 pJ/bit on average (2.68 at 50% toggle). DDR5 estimate: (IDD4R - IDD3N) x VDD / bit rate = (238-92) mA x 1.1 V / 51.2 Gb/s = 3.1 pJ/bit for x8, and 2.7 pJ/bit for x16, using worst-case limits. The cost scales with the wire distance from bank to pad. A logic die bonded face-to-face over the banks (d-Matrix-style) or many small IO points (FGDRAM) cuts it."
+      - {url: "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7969/16gb-ddr5-sdram-dierevd.pdf", date: "2024-04", quote: "Table 8 (DDR5-5600, DDR5-6400 columns): IDD4R x8 218 238; x16 327 349; IDD3N x8 91 92; x16 95 96 mA", access: "full text"}
+    note: "Verified 2026-12-04: values unchanged. FGDRAM: 2.24 pJ/bit average from the bank to the HBM2 I/O bumps (about 9.9 mm of wire, from the paper's floorplan-based energy model, not a silicon measurement); Table 3 gives 1.51 pre-GSA + 1.17 post-GSA = 2.68 pJ/bit at 50% activity. Micron DDR5-6400 limits: (238-92) mA x 1.1 V / 51.2 Gb/s = 3.14 pJ/bit (x8) and (349-96) x 1.1 / 102.4 = 2.72 (x16); IDD4R is a read burst to an open row on VDD only, so it excludes activation and the VDDQ output drivers. This is the largest DRAM energy term and the one a new die organization can attack. HBM2 is 2.24 pJ/bit on average (2.68 at 50% toggle). DDR5 estimate: (IDD4R - IDD3N) x VDD / bit rate = (238-92) mA x 1.1 V / 51.2 Gb/s = 3.1 pJ/bit for x8, and 2.7 pJ/bit for x16, using worst-case limits. The cost scales with the wire distance from bank to pad. A logic die bonded face-to-face over the banks (d-Matrix-style) or many small IO points (FGDRAM) cuts it."
 
   - name: "dram_interface_io_energy_pJ_per_bit"
     kind: "settable"
@@ -433,10 +436,11 @@ dram_device:
     typical: 2.9
     tag: "analyst"
     sources:
-      - {url: "https://en.sedaily.com/finance/2026/07/12/hbm4-prices-to-double-next-year-as-samsung-sk-hynix-keep", date: "2026-07-12", quote: "HBM3E 1.5-1.6 USD per Gb", access: "full text"}
-      - {url: "https://www.dramexchange.com/", date: "2026-12-04", quote: "DDR5 16Gb (2Gx8) spot avg 57.833 USD per chip", access: "full text"}
-      - {url: "https://newsletter.semianalysis.com/p/the-memory-wall", date: "2024-09", quote: "When 16Gb chips launched, they cost around $3 per gigabyte, peaked near $5", access: "full text"}
-    note: "Consistent with the repo's per-GB values divided by 8. HBM3E contract (LTA) is 1.5-2.25 $/Gb ($12-18/GB). DDR5 RDIMM contract is 2.75-3.1 $/Gb ($22-25/GB). DDR5 16 Gb spot is 3.6 $/Gb ($28.9/GB). LPDDR5X is 1.6-2.6 and GDDR7 1.25-2.9 $/Gb. Industry average check: TrendForce Q3 2026 DRAM revenue of $192.6B over about 10 EB per quarter (40 EB/yr) gives about $2.4/Gb. Late 2026 is a price-spike regime: commodity DDR5 now costs more per bit than HBM3E LTAs. The pre-2025 normal was about 0.375 $/Gb ($3/GB), which a held-out price scenario should include."
+      - {url: "https://en.sedaily.com/finance/2026/07/12/hbm4-prices-to-double-next-year-as-samsung-sk-hynix-keep", date: "2026-07-12", quote: "currently at $1.5-1.6 per Gb (HBM3E, DigiTimes citing industry sources)", access: "full text"}
+      - {url: "https://www.dramexchange.com/", date: "2026-12-04", quote: "DRAM Spot Price, last updated Dec.4 2026 18:10 (GMT+8): DDR5 16Gb (2Gx8) 4800/5600 daily high 71.00, daily low 40.00, session average 57.833 (USD per chip; the page states no unit)", access: "full text"}
+      - {url: "https://newsletter.semianalysis.com/p/the-memory-wall", date: "2024-09", quote: "when introduced they cost around $3 per gigabyte and peaked at nearly $5", access: "full text"}
+      - {url: "https://www.trendforce.com/presscenter/news/20261201-13333.html", date: "2026-12-01", quote: "global DRAM industry revenue rose 24.5% QoQ to more than US$192.6 billion in the third quarter of 2026", access: "full text"}
+    note: "Verified 2026-12-04: values unchanged. HBM3E 1.5-1.6 $/Gb, the DDR5 16 Gb spot average (57.833 / 16 = 3.61 $/Gb; the high of 3.6 is this value rounded) and the TrendForce 3Q26 revenue confirmed in full text. The about 10 EB per quarter bit volume behind the $2.4/Gb industry average is our estimate, not sourced. Consistent with the repo's per-GB values divided by 8. HBM3E contract (LTA) is 1.5-2.25 $/Gb ($12-18/GB). DDR5 RDIMM contract is 2.75-3.1 $/Gb ($22-25/GB). DDR5 16 Gb spot is 3.6 $/Gb ($28.9/GB). LPDDR5X is 1.6-2.6 and GDDR7 1.25-2.9 $/Gb. Industry average check: TrendForce Q3 2026 DRAM revenue of $192.6B over about 10 EB per quarter (40 EB/yr) gives about $2.4/Gb. Late 2026 is a price-spike regime: commodity DDR5 now costs more per bit than HBM3E LTAs. The pre-2025 normal was about 0.375 $/Gb ($3/GB), which a held-out price scenario should include."
 
   - name: "dram_die_price_usd_per_mm2"
     kind: "price"
@@ -499,10 +503,11 @@ interfaces:
     typical: 9.6
     tag: "vendor_spec"
     sources:
-      - {url: "https://news.samsung.com/global/samsung-develops-industrys-fastest-10-7gbps-lpddr5x-dram-optimized-for-ai-applications", date: "2024-04-17", quote: "Industry's Fastest 10.7Gbps LPDDR5X DRAM", access: "search snippet only"}
-      - {url: "https://www.allaboutcircuits.com/news/sk-hynix-details-low-power-ddr6-sdram-isscc-2026/", date: "2026-02-26", quote: "6,400 and 9,600 Mbps for LPDDR5 and 5X", access: "full text"}
-      - {url: "https://www.trendforce.com/news/2026/09/08/news-cxmt-starts-lpddr6-mass-production-at-12800mbps-open-to-global-customers-as-apple-ties-draw-attention/", date: "2026-09-08", quote: "LPDDR5X running at 10,667Mbps", access: "search snippet only"}
-    note: "x16 channel. 8.533 is the base LPDDR5X grade; 9.6 is the common server/SOCAMM grade; 10.7 is the fastest grade (Samsung planned mass production 2H24; used as the LPDDR6 comparison baseline by CXMT). Higher rates need more equalization and raise host PHY area/energy (see lpddr_phy_area)."
+      - {url: "https://news.samsung.com/global/samsung-develops-industrys-fastest-10-7gbps-lpddr5x-dram-optimized-for-ai-applications", date: "2024-04-17", quote: "Industry's Fastest 10.7Gbps LPDDR5X DRAM", access: "search snippet only (site did not answer on 2026-12-04, two tries)"}
+      - {url: "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9400", date: "2024-10", quote: "Memory Type LPDDR5X ... Max Memory Frequency Up to 10667 Mbps", access: "full text"}
+      - {url: "https://www.allaboutcircuits.com/news/sk-hynix-details-low-power-ddr6-sdram-isscc-2026/", date: "2026-02-26", quote: "Pin bandwidth jumps from 6,400 Mbps and 9,600 Mbps to 10,667 Mbps. (LPDDR5 and LPDDR5X, per the preceding sentence)", access: "full text"}
+      - {url: "https://www.trendforce.com/news/2026/09/08/news-cxmt-starts-lpddr6-mass-production-at-12800mbps-open-to-global-customers-as-apple-ties-draw-attention/", date: "2026-09-08", quote: "its LPDDR6 delivers up to 60% higher peak bandwidth and 20% lower power consumption than LPDDR5X running at 10,667Mbps", access: "full text"}
+    note: "Verified 2026-12-04: values unchanged. The 10.7 high is now backed by a shipping product: MediaTek's Dimensity 9400 phone SoC (launched October 2024) lists LPDDR5X up to 10667 Mbps; Samsung validated its 10.7 Gb/s part on that platform (July 2024). x16 channel. 8.533 is the base LPDDR5X grade; 9.6 is the common server/SOCAMM grade; 10.7 is the fastest grade (Samsung planned mass production 2H24; used as the LPDDR6 comparison baseline by CXMT). Higher rates need more equalization and raise host PHY area/energy (see lpddr_phy_area)."
 
   - name: "lpddr6_pin_rate"
     kind: "settable"
@@ -549,8 +554,8 @@ interfaces:
     typical: 1.2
     tag: "estimate"
     sources:
-      - {url: "https://newsletter.semianalysis.com/p/apple-m2-die-shot-and-architecture", date: "2022-06-10", quote: "about 14mm2", access: "full text"}
-    note: "No published PHY edge length. Derived: 1.75 mm2 per x16 with macro depth ~1-1.5 mm gives ~1.2-1.8 mm edge; bump-pitch limited (~flip-chip 130-150 um). Repo csv uses 0.8/1.2/1.8; brief said 0.8-1.3."
+      - {url: "https://newsletter.semianalysis.com/p/apple-m2-die-shot-and-architecture", date: "2022-06-10", quote: "The last IP block to compare is the memory controller + PHY. ... The total area dedicated to the 128-bit LP5 bus is about 14mm2 versus 8.1mm2 on M1", access: "full text"}
+    note: "No published PHY edge length. Derived: 14 mm2 / 8 x16 = 1.75 mm2 per x16 (Apple M2, N5P, LPDDR5-6400, memory controller + PHY); with macro depth ~1-1.5 mm that gives ~1.2-1.8 mm edge; bump-pitch limited (~flip-chip 130-150 um). Repo csv uses 0.8/1.2/1.8; brief said 0.8-1.3. Verified 2026-12-04: quote confirmed in full text; values unchanged, but the low of 0.8 is not reached by the arithmetic above. It holds only if the memory controller (logic that need not sit on the edge) is about 30% or more of the 14 mm2, leaving ~1.2 mm2 of PHY per x16 (0.8-1.2 mm of edge at 1-1.5 mm depth). No source gives that split, so 0.8 is an unsourced estimate and should be replaced by an annotated die-shot measurement when one is found."
 
   - name: "lpddr_subsystem_energy_pj_per_bit"
     kind: "settable"
@@ -574,11 +579,12 @@ interfaces:
     frontier: {value: 48, what: "SK hynix 24 Gb GDDR7 at 48 Gb/s, ISSCC 2026; Samsung 42.5 Gb/s ISSCC 2025; 32-36 Gb/s parts sampling (Samsung, Micron) 2025-26; JESD239 ceiling 48"}
     tag: "vendor_spec"
     sources:
-      - {url: "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/", date: "2025", quote: "Memory Bandwidth 1792 GB/sec", access: "search snippet only"}
-      - {url: "https://www.trendforce.com/news/2026/04/21/news-micron-enters-3gb-gddr7-race-with-production-underway-but-still-trails-in-speed/", date: "2026-04-21", quote: "the former already in mass production ... faster 32 GT/s version remains in the sampling phase ... RTX 5080 ... around 30 Gbps ... RTX 5090 ... 28 Gbps", access: "full text"}
-      - {url: "https://www.techpowerup.com/343365/sk-hynix-to-showcase-48-gb-s-24-gb-gddr7-memory-at-isscc-2026", date: "2025-11-27", quote: "48 Gb/s", access: "search snippet only"}
-      - {url: "https://www.tomshardware.com/pc-components/gpus/gddr7-graphics-memory-standard-published-by-jedec-next-gen-graphics-cards-to-get-up-to-192-gbs-of-bandwidth-per-device", date: "2024-03-05", quote: "up to 192 GB/s of bandwidth per device", access: "search snippet only"}
-    note: "1792 GB/s on 512 bits = 28 Gb/s (RTX PRO 6000). RTX 5080 ships 30 Gb/s (comparison-table source only). TrendForce: Micron 28 GT/s in mass production, 32 GT/s sampling. PAM3, x32 device (four channels). Faster grades raise host PHY power; no vendor pJ/bit published. CONFLICT: data/chassis_inputs.yaml uses a 32 Gb/s GDDR7 device (128 GB/s) as its unit; 32 is a sampling grade, above the fastest shipping product (30). An evaluator that admits 'sampling' values for a 2027 build keeps that design in-envelope."
+      - {url: "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/", date: "2025", quote: "96 GB GDDR7 with error-correcting code (ECC) ... Memory Bandwidth 1792 GB/sec", access: "full text"}
+      - {url: "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/", date: "2025", quote: "GeForce RTX 5080: 16 GB GDDR7, 256-bit, 960 GB/sec; GeForce RTX 5090: 32 GB GDDR7, 512-bit, 1792 GB/sec", access: "full text"}
+      - {url: "https://www.trendforce.com/news/2026/04/21/news-micron-enters-3gb-gddr7-race-with-production-underway-but-still-trails-in-speed/", date: "2026-04-21", quote: "rated at both 28 GT/s and 32 GT/s ... with the former already in mass production, while the faster 32 GT/s version remains in the sampling phase ... the GeForce RTX 5080 runs its memory at around 30 Gbps ... the GeForce RTX 5090 operate at a more conservative 28 Gbps", access: "full text"}
+      - {url: "https://www.techpowerup.com/343365/sk-hynix-to-showcase-48-gb-s-24-gb-gddr7-memory-at-isscc-2026", date: "2025-11-27", quote: "48 Gb/s", access: "search snippet only (403 on 2026-12-04; several outlets repeat the 24 Gb, 48 Gb/s ISSCC 2026 paper)"}
+      - {url: "https://www.tomshardware.com/pc-components/gpus/gddr7-graphics-memory-standard-published-by-jedec-next-gen-graphics-cards-to-get-up-to-192-gbs-of-bandwidth-per-device", date: "2024-03-05", quote: "JEDEC's specification will eventually reach as high as 192 GB/s per device.", access: "full text"}
+    note: "Verified 2026-12-04: values unchanged. The 30 Gb/s high now rests on NVIDIA's own specification table: RTX 5080, 960 GB/s on 256 bits = 30 Gb/s. 1792 GB/s on 512 bits = 28 Gb/s (RTX 5090; RTX PRO 6000 has the same bandwidth, its page gives no bus width). TrendForce: Micron 28 GT/s in mass production, 32 GT/s sampling. PAM3, x32 device (four channels). Faster grades raise host PHY power; no vendor pJ/bit published. CONFLICT: data/chassis_inputs.yaml uses a 32 Gb/s GDDR7 device (128 GB/s) as its unit; 32 is a sampling grade, above the fastest shipping product (30). An evaluator that admits 'sampling' values for a 2027 build keeps that design in-envelope."
 
   - name: "gddr7_energy_pj_per_bit"
     kind: "settable"
@@ -600,20 +606,21 @@ interfaces:
     typical: 4.5
     tag: "estimate"
     sources:
-      - {url: "https://www.tomshardware.com/pc-components/gpus/gb202-die-shot-beautifully-showcases-blackwell-in-all-its-glory-gb202-is-24-percent-larger-than-ad102", date: "2025", quote: "GB202 is 24 percent larger than AD102", access: "search snippet only"}
-      - {url: "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/", date: "2025", quote: "Memory Bandwidth 1792 GB/sec", access: "search snippet only"}
-    note: "GB202 (~750 mm2, ~24 x 31 mm) carries 16 x32 GDDR7 PHYs on ~3 edges, ~79 mm / 16 ~ 5 mm each. Shoreline, not area, usually limits GDDR channel count on a die. Same as repo."
+      - {url: "https://www.tomshardware.com/pc-components/gpus/gb202-die-shot-beautifully-showcases-blackwell-in-all-its-glory-gb202-is-24-percent-larger-than-ad102", date: "2025", quote: "GB202 is 24% larger than AD102", access: "search snippet only (article body did not load on 2026-12-04, two tries; search snippets give 761.56 mm2 and 32-bit GDDR7 PHYs on the top, left and right edges)"}
+      - {url: "https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf", date: "2025-01", quote: "a 512-bit memory interface with sixteen 32-bit memory controllers ... Die Size ... 750 mm2", access: "full text"}
+      - {url: "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/", date: "2025", quote: "Memory Bandwidth 1792 GB/sec", access: "full text"}
+    note: "GB202 (~750 mm2, ~24 x 31 mm) carries 16 x32 GDDR7 PHYs on ~3 edges, ~79 mm / 16 ~ 5 mm each (86 mm / 16 = 5.4 mm if the two long edges and one short edge carry them). Shoreline, not area, usually limits GDDR channel count on a die. Same as repo. Verified 2026-12-04: values unchanged. Die area (750 mm2) and sixteen 32-bit controllers confirmed in NVIDIA's whitepaper; the die's edge lengths and the PHY widths are not published (one leak's '24 x 21 mm' does not match its own 744 mm2), so the 79-86 mm of usable edge is an upper bound, and 3.5-5.5 remains an estimate."
 
   - name: "gddr7_phy_area_mm2_per_x32"
     kind: "settable"
     unit: "mm2 per x32 (controller + PHY)"
-    low: 4
+    low: 6.4
     high: 9
-    typical: 6
+    typical: 7.7
     tag: "estimate"
     sources:
-      - {url: "https://techpowerup.com/300630/amd-navi-31-rdna3-gpu-pictured", date: "2022-11-03", quote: "37.5 mm2", access: "search snippet only"}
-    note: "Navi 31 MCD (N6, 2 x32 GDDR6 + 16 MB cache + fanout) 37.5 mm2; subtracting SRAM and fanout leaves 7-10 mm2 per x32 at N6; little analog shrink to N4. Same as repo."
+      - {url: "https://techpowerup.com/300630/amd-navi-31-rdna3-gpu-pictured", date: "2022-11-03", quote: "37.5 mm2", access: "search snippet only (403 on 2026-12-04; several outlets give the MCD as about 37.5 mm2 on N6 with 16 MB Infinity Cache and a 64-bit GDDR6 interface)"}
+    note: "Navi 31 MCD (N6, 2 x32 GDDR6 + 16 MB cache + fanout) 37.5 mm2; subtracting SRAM (12-16 mm2) and fanout (5-7 mm2) leaves 14.5-20.5 mm2, i.e. 7.3-10.3 mm2 per x32 at N6; little analog shrink to N4. Verified 2026-12-04: corrected low 4 -> 6.4 and typical 6 -> 7.7 (high 9 unchanged). The bounds 4/6/9 were not supported by this note's own subtraction (7.3-10.3 mm2 at N6). Allowing the controller logic (assumed ~30% of the block [estimate]) to shrink 1.7x from N6 to N4 while the analog PHY does not gives a factor of about 0.88, so 6.4-9.0 mm2 at N4, mid 7.7. No public die-shot measurement of a GDDR6/GDDR7 PHY area was found; an annotated die shot would settle it. The repo's chassis inputs (4/6/9) fall below the corrected low."
 
   - name: "hbm3e_pin_rate"
     kind: "settable"
@@ -754,10 +761,11 @@ interfaces:
     typical: 6400
     tag: "vendor_spec"
     sources:
-      - {url: "https://www.amd.com/content/dam/amd/en/documents/epyc-business-docs/datasheets/amd-epyc-9005-series-processor-datasheet.pdf", date: "2024-10", quote: "MT/S (1DPC) ... 6400", access: "full text"}
-      - {url: "https://www.servethehome.com/intel-to-add-support-for-gen-2-mrdimms-and-faster-ddr5-rdimms-to-xeon-6-platform/", date: "2026", quote: "DDR5-8000 RDIMMs for select Xeon 6 6700P SKUs", access: "search snippet only"}
-      - {url: "https://www.phoronix.com/review/mrdimm-8800-12800-amd-epyc", date: "2026-11", quote: "DDR5 RDIMM 8000 MT/s or MRDIMM 12800 MT/s", access: "search snippet only"}
-    note: "Per x80 (64+16 ECC) channel. 6400 is the volume server ceiling (Turin, Granite Rapids); 8000 RDIMM only on select Xeon 6700P SKUs and EPYC 9006 (Venice, 2026). Not supported at 8000 on Xeon 6900P."
+      - {url: "https://www.amd.com/content/dam/amd/en/documents/epyc-business-docs/datasheets/amd-epyc-9005-series-processor-datasheet.pdf", date: "2024-10", quote: "All processors in the series have support for up to 12 DDR5-6400 memory channels ... UP TO MAX DDR5 MT/S (1DPC) ... 6400", access: "full text"}
+      - {url: "https://www.servethehome.com/intel-to-add-support-for-gen-2-mrdimms-and-faster-ddr5-rdimms-to-xeon-6-platform/", date: "2026", quote: "Intel is going to be enabling support for DDR5-8000 RDIMMs for select Xeon 6 6700P SKUs ... the faster memory speeds are solely for 1DPC operation", access: "full text"}
+      - {url: "https://www.amd.com/content/dam/amd/en/documents/epyc-business-docs/white-papers/amd-epyc-9006-server-cpus-architectural-leadership.pdf", date: "2026", quote: "1P AMD EPYC 9996, 256 cores (512 vCPU), SMT ON, 64GB DDR5-8000 RDIMM fully populated, AMD reference platform", access: "full text"}
+      - {url: "https://www.phoronix.com/review/mrdimm-8800-12800-amd-epyc", date: "2026-11", quote: "DDR5 RDIMM 8000 MT/s or MRDIMM 12800 MT/s", access: "search snippet only (403 on 2026-12-04)"}
+    note: "Verified 2026-12-04: values unchanged. 6400 (EPYC 9005 datasheet), 8000 at 1DPC on select Xeon 6700P SKUs (ServeTheHome) and an EPYC 9996 (Venice) configuration with DDR5-8000 RDIMMs in AMD's own test notes confirmed in full text. Per x80 (64+16 ECC) channel. 6400 is the volume server ceiling (Turin, Granite Rapids); 8000 RDIMM only on select Xeon 6700P SKUs and EPYC 9006 (Venice, 2026). Not supported at 8000 on Xeon 6900P."
 
   - name: "ddr5_rdimm_pin_rate_2dpc"
     kind: "settable"
@@ -804,26 +812,27 @@ interfaces:
     frontier: {value: 21, what: "Synopsys UCIe 3.0 PHY IP at 64 Gb/s (vendor IP claim); Eliyan NuLink-2.0 up to 21 Tb/s/mm advanced"}
     tag: "paper"
     sources:
-      - {url: "https://r6.ieee.org/scv-eps/wp-content/uploads/sites/58/2023/02/D2-4-Sharma.pdf", date: "2023-02", quote: "B/W Shoreline (GB/s/mm) 28 – 224 165 – 1317", access: "full text"}
-      - {url: "https://sscs.ieee.org/tag/disaggregation/", date: "2026-02-11", quote: "A 0.29 pJ/b 5.27 Tb/s/mm UCIe Advanced Package Link With 2.5-D CoWoS Interposer", access: "abstract only"}
-      - {url: "https://weekly.ascii.jp/elem/000/004/260/4260098/", date: "2025-03-31", quote: "A 32Gb/s 10.5Tb/s/mm 0.6pJ/b UCIe-Compliant", access: "full text"}
+      - {url: "https://r6.ieee.org/scv-eps/wp-content/uploads/sites/58/2023/02/D2-4-Sharma.pdf", date: "2023-02", quote: "B/W Shoreline (GB/s/mm) 28 – 224 165 – 1317 ... Conservatively estimated: AP: 45u; Standard: 110u", access: "full text"}
+      - {url: "https://sscs.ieee.org/tag/disaggregation/", date: "2026-02-11", quote: "A 0.29 pJ/b 5.27 Tb/s/mm UCIe Advanced Package Link With 2.5-D CoWoS Interposer (IEEE JSSC 2026, DOI 10.1109/JSSC.2026.3651425, Melek et al.; 3 nm FinFET; 64 RX and 64 TX data lanes in one PHY module)", access: "abstract only"}
+      - {url: "https://weekly.ascii.jp/elem/000/004/260/4260098/", date: "2025-03-31", quote: "A 32Gb/s 10.5Tb/s/mm 0.6pJ/b UCIe-Compliant Low-Latency Interface in 3nm Featuring Matched-Delay for Dynamic Clock Gating (ISSCC 2025 paper 36-1, TSMC with AMD, 45 um bump pitch)", access: "full text"}
       - {url: "https://www.synopsys.com/designware-ip/interface-ip/die-to-die/ucie-phy-ip.html", date: "2026", quote: "up to 21Tbps/mm of data to travel at data rates up to 64Gbps", access: "full text"}
-    note: "UCIe-A spec 165-1317 GB/s/mm (4-32 GT/s, 45 um) = 1.3-10.5 Tb/s/mm counting both directions. TSMC/AMD ISSCC 2025 hits the 32G spec max at 45 um. NVIDIA NV-HBI: '10 TB/s ... across single edge' (no pJ/bit published); Apple UltraFusion 2.5 TB/s over >10,000 signals. Requires interposer/bridge; reach <=2 mm."
+    note: "Verified 2026-12-04: values unchanged. UCIe 1.0 KPI table, the JSSC 2026 title and the TSMC/AMD ISSCC 2025 title confirmed; the both-directions reading is consistent with an x64 advanced module at 32 GT/s moving 64 x 32 x 2 = 4.1 Tb/s over a module about 0.39 mm wide at 45 um pitch (module width recalled from the UCIe 1.0 bump map, not re-checked in the spec). UCIe-A spec 165-1317 GB/s/mm (4-32 GT/s, 45 um) = 1.3-10.5 Tb/s/mm counting both directions. TSMC/AMD ISSCC 2025 hits the 32G spec max at 45 um. NVIDIA NV-HBI: '10 TB/s ... across single edge' (no pJ/bit published); Apple UltraFusion 2.5 TB/s over >10,000 signals. Requires interposer/bridge; reach <=2 mm."
 
   - name: "d2d_shoreline_standard_package"
     kind: "settable"
     unit: "Tb/s per mm of die edge (TX+RX)"
     low: 0.224
-    high: 2.2
+    high: 1.79
     typical: 0.9
-    frontier: {value: 5.0, what: "Eliyan NuLink-2.0 3nm 64 Gb/s/bump, 4.55-5 Tb/s/mm on standard packaging (press release)"}
+    frontier: {value: 5.0, what: "Eliyan NuLink-2.0 3nm 64 Gb/s/bump, 4.55-5 Tb/s/mm on standard packaging (press release); Eliyan NuLink 5nm first silicon 'over 2.2 Tbps/mm' at 130 um, 40 Gb/s/bump (press release 2023, direction counting not stated, no paper)"}
     tag: "paper"
     sources:
       - {url: "https://r6.ieee.org/scv-eps/wp-content/uploads/sites/58/2023/02/D2-4-Sharma.pdf", date: "2023-02", quote: "B/W Shoreline (GB/s/mm) 28 – 224", access: "full text"}
-      - {url: "https://sscs.ieee.org/tag/disaggregation/", date: "2026-02-11", quote: "0.52 pJ/b 0.448 Tb/s/mm UCIe Standard Package Link With Organic Substrate", access: "abstract only"}
-      - {url: "https://hc2025.hotchips.org/assets/program/conference/day2/83_Ayar_Labs_Stojanovic_final.pdf", date: "2025-08", quote: "123um bump pitch, bandwidth density of 896 Gbps/mm", access: "full text"}
-      - {url: "https://newelectronics.co.uk/content/news/eliyan-achieves-first-silicon-for-breakthrough-nulink-phy-technology", date: "2023", quote: "over 2.2Tbps/mm of beachfront bandwidth at 130um pitch", access: "search snippet only"}
-    note: "UCIe-S spec 28-224 GB/s/mm (0.22-1.79 Tb/s/mm) on organic substrate, 100-130 um bumps, reach <=25 mm. High = Eliyan 5nm silicon (vendor). Cheap packaging; ~5-10x less edge bandwidth than advanced packaging."
+      - {url: "https://sscs.ieee.org/tag/disaggregation/", date: "2026-02-11", quote: "0.52 pJ/b 0.448 Tb/s/mm UCIe Standard Package Link With Organic Substrate in 3 nm FinFET (same JSSC 2026 paper as the advanced-package link, DOI 10.1109/JSSC.2026.3651425)", access: "abstract only"}
+      - {url: "https://hc2025.hotchips.org/assets/program/conference/day2/83_Ayar_Labs_Stojanovic_final.pdf", date: "2025-08", quote: "UCIe standard package @ 16 Gbps per lane w/ termination ... 123um bump pitch, bandwidth density of 896 Gbps/mm", access: "full text"}
+      - {url: "https://newelectronics.co.uk/content/news/eliyan-achieves-first-silicon-for-breakthrough-nulink-phy-technology", date: "2023", quote: "over 2.2Tbps/mm of beachfront bandwidth at 130um pitch", access: "search snippet only (403 on 2026-12-04)"}
+      - {url: "https://www.design-reuse.com/news/news54139.html", date: "2023-05", quote: "the chip operates at 40Gbps/bump delivering over 2.2Tbps/mm of beachfront bandwidth ... at 130um pitch on standard organic packaging", access: "full text (Eliyan press release; no pJ/bit, no statement of direction counting)"}
+    note: "Verified 2026-12-04: corrected high 2.2 -> 1.79 Tb/s/mm. The 2.2 came from Eliyan's 2023 first-silicon press release, which is neither a shipping product, a production standard, nor peer-reviewed measured silicon, and does not say whether it counts one or both directions. The highest admissible value is the UCIe 1.0 standard-package maximum, 224 GB/s/mm x 8 = 1.79 Tb/s/mm (both directions, 32 GT/s). Eliyan's figure moved to the frontier text. UCIe-S spec 28-224 GB/s/mm (0.22-1.79 Tb/s/mm) on organic substrate, 100-130 um bumps, reach <=25 mm. Measured silicon: 0.448 Tb/s/mm (3 nm, JSSC 2026) and 0.896 Tb/s/mm (Ayar Labs, 16 Gb/s per lane, Hot Chips 2025). Cheap packaging; ~5-10x less edge bandwidth than advanced packaging."
 
   - name: "d2d_energy_advanced_package"
     kind: "settable"
@@ -833,10 +842,10 @@ interfaces:
     typical: 0.4
     tag: "paper"
     sources:
-      - {url: "https://sscs.ieee.org/tag/disaggregation/", date: "2026-02-11", quote: "A 0.29 pJ/b 5.27 Tb/s/mm UCIe Advanced Package Link", access: "abstract only"}
-      - {url: "https://weekly.ascii.jp/elem/000/004/260/4260098/", date: "2025-03-31", quote: "10.5Tb/s/mm 0.6pJ/b UCIe-Compliant", access: "full text"}
+      - {url: "https://sscs.ieee.org/tag/disaggregation/", date: "2026-02-11", quote: "A 0.29 pJ/b 5.27 Tb/s/mm UCIe Advanced Package Link With 2.5-D CoWoS Interposer (IEEE JSSC 2026, DOI 10.1109/JSSC.2026.3651425)", access: "abstract only"}
+      - {url: "https://weekly.ascii.jp/elem/000/004/260/4260098/", date: "2025-03-31", quote: "A 32Gb/s 10.5Tb/s/mm 0.6pJ/b UCIe-Compliant Low-Latency Interface in 3nm", access: "full text"}
       - {url: "https://r6.ieee.org/scv-eps/wp-content/uploads/sites/58/2023/02/D2-4-Sharma.pdf", date: "2023-02", quote: "Power Efficiency target (pJ/b) 0.5 0.25", access: "full text"}
-    note: "3nm silicon: 0.29 (JSSC 2026, CoWoS) and 0.6 at 32 Gb/s 0.7 V (TSMC/AMD ISSCC 2025). UCIe target 0.25 advanced. Energy rises with rate; 64G UCIe 3.0 values not yet published. Same as repo 0.29."
+    note: "Verified 2026-12-04: values unchanged; both silicon results confirmed (the 0.29 only at abstract level). The '0.7 V' supply for the ISSCC 2025 figure is the ascii.jp author's inference, not stated by the paper summary. 3nm silicon: 0.29 (JSSC 2026, CoWoS) and 0.6 at 32 Gb/s 0.7 V (TSMC/AMD ISSCC 2025). UCIe target 0.25 advanced. Energy rises with rate; 64G UCIe 3.0 values not yet published. Same as repo 0.29."
 
   - name: "d2d_energy_standard_package"
     kind: "settable"
@@ -848,7 +857,7 @@ interfaces:
     sources:
       - {url: "https://sscs.ieee.org/tag/disaggregation/", date: "2026-02-11", quote: "0.52 pJ/b 0.448 Tb/s/mm UCIe Standard Package Link With Organic Substrate in 3 nm FinFET", access: "abstract only"}
       - {url: "https://r6.ieee.org/scv-eps/wp-content/uploads/sites/58/2023/02/D2-4-Sharma.pdf", date: "2023-02", quote: "Power Efficiency target (pJ/b) 0.5", access: "full text"}
-    note: "High 1.0 is [estimate] for older nodes / higher rates / terminated links up to 25 mm. Eliyan publishes no pJ/bit. Same as repo 0.52."
+    note: "Verified 2026-12-04: values unchanged; the 0.52 pJ/b, 0.448 Tb/s/mm 3 nm standard-package link is in the same JSSC 2026 paper as the 0.29 pJ/b advanced link (abstract level only). High 1.0 is [estimate] for older nodes / higher rates / terminated links up to 25 mm. Eliyan publishes no pJ/bit (confirmed in its first-silicon release). Same as repo 0.52."
 
   - name: "d2d_bump_pitch"
     kind: "settable"
@@ -871,10 +880,10 @@ interfaces:
     typical: 5.0
     tag: "paper"
     sources:
-      - {url: "https://www.ieee802.org/3/df/public/22_11/prli_3df_01_2211.pdf", date: "2022-11-15", quote: "Power/lane [pJ/bit] 4.63 4.5 5.62 5.91 6.51 1.55 1.71", access: "full text"}
-      - {url: "https://ytyuted.substack.com/p/ep47-2125g-serdes", date: "2025-02", quote: "總功耗為 5.3 pJ/b (類比 3.5 + 數位 1.8)", access: "full text"}
-      - {url: "https://www.bohrium.com/scholar/30265624/Haitao_Mei", date: "2024", quote: "analog energy efficiency of 3 pJ/bit", access: "abstract only"}
-    note: "112G LR 5nm: 4.5 (Marvell), 4.63 (MediaTek), 5.62 (Cadence); 7nm 5.9-6.5. 212.5G LR 4nm MediaTek ISSCC 2025: 5.3 total over 50.5 dB. 224G 3nm analog-only 3.0. XSR (in-package, 7-11.5 dB): 1.55-1.71. Repo 4.0/4.6/5.6 (112G) and 4.0/5.0/6.5 (224G) are consistent; 4.0 low is below any measured LR total. CONFLICT: data/chassis_inputs.yaml fabric.serdes_pj_per_bit low 4.0 is below every measured long-reach total; envelope low is 4.5."
+      - {url: "https://www.ieee802.org/3/df/public/22_11/prli_3df_01_2211.pdf", date: "2022-11-15", quote: "Company MediaTek Marvell Cadence Research and Inphi Marvell MediaTek; Process node 5nm 5nm 5nm 7nm 7nm 5nm 7nm; Loss [dB] 48 (LR) 50 (LR) 42 (LR) 45 (LR) 41.5 (LR) 11.5 (XSR) 7 (XSR); Power/lane [pJ/bit] 4.63 4.5 5.62 5.91 6.51 1.55 1.71", access: "full text"}
+      - {url: "https://ytyuted.substack.com/p/ep47-2125g-serdes", date: "2025-02", quote: "總功耗為 5.3 pJ/b (類比 3.5 + 數位 1.8) ... 50.5 dB 的極端通道損耗 (MediaTek 4nm 212.5 Gb/s, ISSCC 2025; secondary summary)", access: "full text"}
+      - {url: "https://www.bohrium.com/scholar/30265624/Haitao_Mei", date: "2024", quote: "analog energy efficiency of 3 pJ/bit", access: "abstract only (page served only a bot check on 2026-12-04; a search gives the paper title 'A 224 Gb/s 3 pJ/bit 40 dB Insertion Loss Transceiver in 3-nm FinFET CMOS')"}
+    note: "Verified 2026-12-04: values unchanged; the IEEE 802.3df survey table (all five LR and two XSR transceivers) and the MediaTek 212.5G figures confirmed. 112G LR 5nm: 4.5 (Marvell), 4.63 (MediaTek), 5.62 (Cadence); 7nm 5.9-6.5. 212.5G LR 4nm MediaTek ISSCC 2025: 5.3 total over 50.5 dB. 224G 3nm analog-only 3.0. XSR (in-package, 7-11.5 dB): 1.55-1.71. Repo 4.0/4.6/5.6 (112G) and 4.0/5.0/6.5 (224G) are consistent; 4.0 low is below any measured LR total. CONFLICT: data/chassis_inputs.yaml fabric.serdes_pj_per_bit low 4.0 is below every measured long-reach total; envelope low is 4.5."
 
   - name: "serdes_112g_area_per_lane"
     kind: "settable"
@@ -884,8 +893,8 @@ interfaces:
     typical: 0.46
     tag: "paper"
     sources:
-      - {url: "https://www.ieee802.org/3/df/public/22_11/prli_3df_01_2211.pdf", date: "2022-11-15", quote: "Area/lane [mm^2] 0.461 0.49 0.372 0.531 0.92 0.264 0.228", access: "full text"}
-    note: "5nm LR: 0.372-0.49; 7nm 0.53-0.92; XSR 0.23-0.26. Verified against repo (0.37/0.46/0.55)."
+      - {url: "https://www.ieee802.org/3/df/public/22_11/prli_3df_01_2211.pdf", date: "2022-11-15", quote: "Area/lane [mm^2] 0.461 0.49 0.372 0.531 0.92 0.264 0.228 (MediaTek 5nm, Marvell 5nm, Cadence 5nm, research 7nm, Inphi 7nm; Marvell 5nm XSR, MediaTek 7nm XSR)", access: "full text"}
+    note: "5nm LR: 0.372-0.49; 7nm 0.53-0.92; XSR 0.23-0.26. Verified against repo (0.37/0.46/0.55). Verified 2026-12-04: values unchanged; table confirmed in full text. Low 0.37 is the Cadence 5nm 0.372 rounded; high 0.55 covers the 5nm LR parts and the 7nm research part (0.531), not the 7nm Inphi part (0.92)."
 
   - name: "serdes_224g_area_per_lane"
     kind: "settable"
@@ -907,9 +916,9 @@ interfaces:
     typical: 0.33
     tag: "paper"
     sources:
-      - {url: "https://ytyuted.substack.com/p/ep47-2125g-serdes", date: "2025-02", quote: "單通道總寬度僅 330 um", access: "full text"}
-      - {url: "https://www.synopsys.com/articles/112g-ethernet-ip.html", date: "2023", quote: "placed in all die edges and in multiple stacks", access: "full text"}
-    note: "MediaTek 212.5G lane 330 um wide = ~0.64 Tb/s/mm per direction per row. Double-stacked macro rows (Synopsys) halve effective edge to ~0.17 mm. High 0.6 = [estimate] for 112G macros with PLL/clock overhead (repo 0.4-0.6). Tomahawk 5 fits 512 x 100G lanes around a non-reticle-limited 5nm die, consistent with ~0.2 mm/lane effective."
+      - {url: "https://ytyuted.substack.com/p/ep47-2125g-serdes", date: "2025-02", quote: "其單通道總寬度僅 330 um (類比 0.55 mm² + 數位 0.2 mm²)", access: "full text"}
+      - {url: "https://www.synopsys.com/articles/112g-ethernet-ip.html", date: "2023", quote: "51Tb/s switches and AI accelerators will need 112G SerDes or PHYs to be placed in all die edges and in multiple stacks due to die size limitation", access: "full text"}
+    note: "Verified 2026-12-04: values unchanged; both quotes confirmed. Typical 0.33 is a measured 212.5G lane (MediaTek, 4nm); the 0.17 low is our derivation (two stacked macro rows), which Synopsys supports qualitatively but no source quantifies, and the 0.6 high is an estimate. MediaTek 212.5G lane 330 um wide = ~0.64 Tb/s/mm per direction per row. Double-stacked macro rows (Synopsys) halve effective edge to ~0.17 mm. High 0.6 = [estimate] for 112G macros with PLL/clock overhead (repo 0.4-0.6). Tomahawk 5 fits 512 x 100G lanes around a non-reticle-limited 5nm die, consistent with ~0.2 mm/lane effective."
 
   - name: "pcie_cxl_bandwidth_x16"
     kind: "settable"
@@ -1530,13 +1539,14 @@ logic_packaging:
     typical: 2.8
     tag: "vendor_spec"
     sources:
-      - {url: "https://www.nvidia.com/en-us/data-center/h100/", date: "2023", quote: "FP8 Tensor Core 3,958 teraFLOPS* ... *With sparsity", access: "search snippet only"}
-      - {url: "https://www.computerbase.de/2022-05/nvidia-hoppher-gh100-whitepaper/", date: "2022-05", quote: "814 mm²", access: "search snippet only"}
+      - {url: "https://www.nvidia.com/en-us/data-center/h100/", date: "2023", quote: "FP8 Tensor Core 3,958 teraFLOPS* ... *With sparsity", access: "full text"}
+      - {url: "https://www.computerbase.de/2022-05/nvidia-hoppher-gh100-whitepaper/", date: "2022-05", quote: "814 mm² (Die Size, comparison table; TSMC N4, 80.0 Milliarden Transistoren)", access: "full text"}
       - {url: "https://www.nvidia.com/en-us/data-center/hgx/", date: "2026", quote: "FP8/FP6 Tensor Core² 72 PFLOPS ... ² Specification in Sparse. Dense is 1/2 sparse spec shown.", access: "full text"}
       - {url: "https://www.opencompute.org/wp-content/uploads/2026/10/Thermal-Boundaries-in-AI-Infrastructure.pdf", date: "2026-10", quote: "Blackwell Ultra 2025 1400 1600 87.5 (p)/(r) vendor spec, reported die", access: "full text"}
-      - {url: "https://weekly.ascii.jp/elem/000/004/295/4295416/2/", date: "2025", quote: "XCD 10.6x11.0mm=116.6mm2", access: "search snippet only"}
-      - {url: "https://inferencex.semianalysis.com/chips/mi355x", date: "2025", quote: "5,033 dense FP8 TFLOP/s", access: "search snippet only"}
-    note: "H100 (N4): 1979 / 814 = 2.43. B300 (4NP, 2 dies, about 1600 mm2 reported): 72/8/2 = 4.5 PF / 1600 = 2.81, which matches the repo's 2.8. MI355X (N3P): 5033 TF / (8 XCD x 116.6 mm2 = 933 mm2) = 5.39, compute dies only, with the I/O dies (N6) excluded. The repo's tensor-array-only figure of 2.5/4.0/5.5 is consistent. The whole package including the I/O die would be about 30% lower for MI355X."
+      - {url: "https://weekly.ascii.jp/elem/000/004/295/4295416/2/", date: "2025", quote: "10.6×11.0mm＝116.6mm2 (XCD); IOD 28.6×25.6mm＝732.2mm2", access: "full text (the same article elsewhere says '36CU/166.6mm2', an inconsistency; the dimensions give 116.6)"}
+      - {url: "https://inferencex.semianalysis.com/chips/mi355x", date: "2025", quote: "FP8 dense TFLOP/s 5,033 ... TDP per chip 1,400 W", access: "full text"}
+      - {url: "https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf", date: "2025-06", quote: "integrates 8 vertically stacked accelerator complex dies (XCD) and 2 I/O Dies (IODs) ... CDNA 4 XCDs are built on the latest process technology, TSMC's N3P", access: "full text"}
+    note: "Verified 2026-12-04: values unchanged; H100 (1,979 dense / 814 mm2 = 2.43), B300 (4.5 PF / 1,600 mm2 = 2.81) and MI355X (5,033 / 932.8 mm2 of XCDs = 5.40) confirmed in full text. Counting MI355X's two N6 I/O dies (2 x 732.2 mm2) gives 5,033 / 2,397 = 2.10, so the 5.39 high is compute dies only. H100 (N4): 1979 / 814 = 2.43. B300 (4NP, 2 dies, about 1600 mm2 reported): 72/8/2 = 4.5 PF / 1600 = 2.81, which matches the repo's 2.8. MI355X (N3P): 5033 TF / (8 XCD x 116.6 mm2 = 933 mm2) = 5.39, compute dies only, with the I/O dies (N6) excluded. The repo's tensor-array-only figure of 2.5/4.0/5.5 is consistent. The whole package including the I/O die would be about 30% lower for MI355X."
 
   - name: "fp4_dense_tflops_per_mm2"
     kind: "settable"
@@ -1571,10 +1581,11 @@ logic_packaging:
     typical: 0.23
     tag: "estimate"
     sources:
-      - {url: "https://www.opencompute.org/wp-content/uploads/2026/10/Thermal-Boundaries-in-AI-Infrastructure.pdf", date: "2026-10", quote: "Blackwell Ultra 2025 1400 1600 87.5", access: "full text"}
-      - {url: "https://heise.de/-10448372", date: "2025-06-16", quote: "HBM3E stack ... up to 32 W", access: "full text"}
-      - {url: "https://www.tomshardware.com/pc-components/dram/hbm-undergoes-major-architectural-shakeup-as-tsmc-and-guc-detail-hbm4-hbm4e-and-c-hbm4e-3nm-base-dies-to-enable-2-5x-performance-boost-with-speeds-of-up-to-12-8gt-s-by-2027", date: "2025-12-02", quote: "PHY power 6 W", access: "full text"}
-    note: "Derived: B300 1,400 W less 8 HBM3E stacks x ~32 W (~260 W), 8 HBM PHYs x 6 W (~50 W) and NVLink SerDes (1.8 TB/s x 8 x ~5 pJ/bit ~ 70 W) leaves ~1,020 W for 4.5 PF dense FP8 = 0.23 pJ/FLOP; MI355X (1,400 W, 5,033 TF) gives ~0.22 the same way. Low 0.18 allows for TDP headroom (peak tensor rate is not always sustained at TDP, which cuts both ways). CONFLICT: data/chassis_inputs.yaml silicon.fp8_w_per_tflops 0.10/0.15/0.22 has low and mid below this envelope; nothing public demonstrates 0.10 pJ/FLOP FP8 at N4."
+      - {url: "https://www.opencompute.org/wp-content/uploads/2026/10/Thermal-Boundaries-in-AI-Infrastructure.pdf", date: "2026-10", quote: "GPU NVIDIA Blackwell Ultra 2025 1400 1600 87.5 (p)/(r) vendor spec, reported die (W, mm2, W/cm2)", access: "full text"}
+      - {url: "https://heise.de/-10448372", date: "2025-06-16", quote: "already converts up to 32 watts into waste heat (KAIST Teralab, HBM3E stack of 24 or 36 GB; English edition)", access: "full text"}
+      - {url: "https://www.tomshardware.com/pc-components/dram/hbm-undergoes-major-architectural-shakeup-as-tsmc-and-guc-detail-hbm4-hbm4e-and-c-hbm4e-3nm-base-dies-to-enable-2-5x-performance-boost-with-speeds-of-up-to-12-8gt-s-by-2027", date: "2025-12-02", quote: "HBM3E vs HBM4E comparison by GUC: PHY power 6 W (HBM3E), 9 W (HBM4E)", access: "full text"}
+      - {url: "https://www.nvidia.com/en-us/data-center/hgx/", date: "2026", quote: "HGX B300: FP8/FP6 Tensor Core 72 PFLOPS ... Specification in Sparse. Dense is ½ sparse spec shown ... NVLink GPU-to-GPU 1.8 TB/s", access: "full text"}
+    note: "Verified 2026-12-04: values unchanged; every input confirmed in full text (B300 1,400 W and 1,600 mm2 from the OCP table; 32 W per HBM3E stack is KAIST's figure; 6 W HBM3E PHY from GUC; 72 PF sparse FP8 per 8 GPUs = 4.5 PF dense each; MI355X 1,400 W and 5,033 dense FP8 TFLOP/s, AMD's page rounds to 5 PF). Arithmetic: 1,400 - 256 - 48 - 72 = 1,024 W / 4,500 TFLOP/s = 0.228 pJ/FLOP. Derived: B300 1,400 W less 8 HBM3E stacks x ~32 W (~260 W), 8 HBM PHYs x 6 W (~50 W) and NVLink SerDes (1.8 TB/s x 8 x ~5 pJ/bit ~ 70 W) leaves ~1,020 W for 4.5 PF dense FP8 = 0.23 pJ/FLOP; MI355X (1,400 W, 5,033 TF) gives ~0.22 the same way. Low 0.18 allows for TDP headroom (peak tensor rate is not always sustained at TDP, which cuts both ways). CONFLICT: data/chassis_inputs.yaml silicon.fp8_w_per_tflops 0.10/0.15/0.22 has low and mid below this envelope; nothing public demonstrates 0.10 pJ/FLOP FP8 at N4."
 
   - name: "sram_macro_density"
     kind: "settable"
@@ -1622,9 +1633,10 @@ logic_packaging:
     frontier: {value: 7885, what: "TSMC CoWoS 9.5x reticle with 12 HBM5 on 120 x 150 mm substrate, 2027 roadmap; 14x reticle in 2028"}
     tag: "vendor_spec"
     sources:
-      - {url: "https://www.tomshardware.com/tech-industry/semiconductors/tsmcs-details-next-gen-cowos-roadmap-over-14-reticle-packages-and-48x-leap-in-compute-power-expected-by-2029-massive-size-enables-24-hbm5e-stacks-and-additional-memory-bandwidth-jump", date: "2026-04-27", quote: "has begun mass production of 5.5-reticle-sized CoWoS SiPs, supporting up to 12 HBM3E/HBM4 stacks", access: "full text"}
-      - {url: "https://www.anandtech.com/show/21375/tsmc-readies-8x-reticle-size-super-carrier-interposer", date: "2024-04", quote: "interposer sizes of up to 2831 mm^2, which is approximately 3.3 times larger than the company's reticle", access: "search snippet only"}
-    note: "CoWoS-S about 3.3x reticle (2831 mm2). CoWoS-L at 5.5x is in mass production in 2026 (5.5 x 858 = 4719 mm2; about 4565 mm2 on an 830 mm2 reticle basis). Organic-substrate MCM without an interposer is limited by substrate size, about 100 x 100 mm in 2026 practice (estimate)."
+      - {url: "https://www.tomshardware.com/tech-industry/semiconductors/tsmcs-details-next-gen-cowos-roadmap-over-14-reticle-packages-and-48x-leap-in-compute-power-expected-by-2029-massive-size-enables-24-hbm5e-stacks-and-additional-memory-bandwidth-jump", date: "2026-04-27", quote: "TSMC has begun mass production of 5.5-reticle-sized CoWoS SiPs, supporting up to 12 HBM3E/HBM4 stacks ... One standard reticle measures 26 mm by 33 mm (858 mm2)", access: "full text"}
+      - {url: "https://www.anandtech.com/show/21375/tsmc-readies-8x-reticle-size-super-carrier-interposer", date: "2024-04", quote: "interposer sizes of up to 2831 mm^2, which is approximately 3.3 times larger than the company's reticle", access: "search snippet only (AnandTech has closed; the URL redirects to its forum, mirror timed out on 2026-12-04)"}
+      - {url: "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm", date: "2026", quote: "3.3X-reticle size (or ~2700mm2)", access: "search snippet only (403 on 2026-12-04)"}
+    note: "Verified 2026-12-04: values unchanged. 5.5-reticle CoWoS in mass production and the 858 mm2 reticle confirmed in full text. TSMC's own CoWoS page gives the CoWoS-S limit as 3.3x reticle or about 2,700 mm2 (TSMC's 830 mm2 reticle basis), so 2,831 (858 mm2 basis) is slightly generous; the frontier 7,885 uses the 830 mm2 basis (9.5 x 858 = 8,151). As an in-envelope test this entry bounds the maximum interposer size; a low of 2,831 should not be read as a minimum interposer area. CoWoS-S about 3.3x reticle (2831 mm2). CoWoS-L at 5.5x is in mass production in 2026 (5.5 x 858 = 4719 mm2; about 4565 mm2 on an 830 mm2 reticle basis). Organic-substrate MCM without an interposer is limited by substrate size, about 100 x 100 mm in 2026 practice (estimate)."
 
   - name: "wafer_scale_area"
     kind: "settable"
@@ -1641,16 +1653,16 @@ logic_packaging:
   - name: "advanced_package_cost"
     kind: "price"
     unit: "USD per 2.5D CoWoS package (assembly + interposer, ex dies/HBM)"
-    low: 700
-    high: 1100
+    low: 750
+    high: 1200
     typical: 1000
-    frontier: {value: 1320, what: "Reported further 20% CoWoS price rise under discussion, TrendForce 2026-10-27"}
+    frontier: {value: 1320, what: "Reported further 10-20% CoWoS price rise under consideration (TrendForce 2026-10-27, citing Commercial Times; not announced by TSMC); 1.2 x the $1,100 CoWoS-L central estimate"}
     tag: "analyst"
     sources:
-      - {url: "https://siliconanalysts.com/analysis/cowos-packaging-cost-chiplet-vs-monolithic-2026", date: "2026", quote: "Per-chip packaging cost runs $1,000-$1,100 (Silicon Analysts estimate; Epoch AI Monte Carlo, 2025) - a ~47% premium over CoWoS-S", access: "search snippet only"}
-      - {url: "https://siliconanalysts.com/analysis/cowos-packaging-cost-chiplet-vs-monolithic-2026", date: "2026", quote: "JPMorgan estimates a fully processed CoWoS wafer costs $10,000-$12,000 (JPMorgan, April 2025)", access: "search snippet only"}
-      - {url: "https://trendforce.com/news/2026/10/27/news-tsmc-reportedly-eyes-20-cowos-price-hike-skips-equipment-price-renegotiations-amid-ai-demand-surge", date: "2026-10-27", quote: "TSMC reportedly eyes 20% CoWoS price hike", access: "search snippet only"}
-    note: "Secondary aggregation of analyst figures, not primary. Low: 1050/1.47 = about $715 for CoWoS-S. Per-area basis: $10-12k per 300 mm interposer wafer, about 70,000 mm2 usable, gives about $0.15-0.17/mm2 of interposer before assembly yield. Applies to an 'interposer' design option. An organic FCBGA at $15-50 stays in the repo (not re-verified)."
+      - {url: "https://siliconanalysts.com/analysis/cowos-packaging-cost-chiplet-vs-monolithic-2026", date: "2026", quote: "Per-chip packaging cost runs $1,000–$1,100 (Silicon Analysts estimate, B200 CoWoS-L) ... a ~47% premium over CoWoS-S ... Epoch AI puts B200 CoWoS-L packaging at about $1,100 within a $1,000–$1,200 range, December 2025", access: "full text"}
+      - {url: "https://siliconanalysts.com/analysis/cowos-packaging-cost-chiplet-vs-monolithic-2026", date: "2026", quote: "total packaging cost runs approximately $750 per chip (H100, CoWoS-S, ~2,500 mm2 interposer) ... A fully processed CoWoS wafer costs an estimated $10,000–$12,000 (Silicon Analysts estimate)", access: "full text"}
+      - {url: "https://trendforce.com/news/2026/10/27/news-tsmc-reportedly-eyes-20-cowos-price-hike-skips-equipment-price-renegotiations-amid-ai-demand-surge", date: "2026-10-27", quote: "the foundry giant is reportedly weighing price hikes of up to 20%, with some packaging lead times already stretching", access: "full text"}
+    note: "Verified 2026-12-04: corrected low 700 -> 750 and high 1100 -> 1200. The article states the CoWoS-S (H100) packaging cost directly as about $750, so the derived 1050/1.47 = $715 is not needed; the Epoch AI range it reports for CoWoS-L runs to $1,200. The $10-12k wafer figure is Silicon Analysts' own estimate, not JPMorgan's (JPMorgan is cited only for capacity); the article also says CoWoS-L costs 20-40% more than CoWoS-S, which conflicts with its ~47%. search/device.py hard-codes $700/1,000/1,100 and must be updated to match. Secondary aggregation of analyst figures, not primary. Per-area basis: $10-12k per 300 mm interposer wafer, about 70,000 mm2 of gross wafer area (less is usable), gives about $0.15-0.17/mm2 of interposer before assembly yield, a lower bound. Applies to an 'interposer' design option. An organic FCBGA at $15-50 stays in the repo (not re-verified)."
 
   - name: "hybrid_bond_pitch"
     kind: "settable"

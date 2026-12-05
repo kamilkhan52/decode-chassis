@@ -6,7 +6,7 @@ interface instead of a JEDEC one, placed in the chip's package:
   * package "standard": organic substrate, UCIe-S class (0.22-2.2 Tb/s per mm of die edge, 0.52-1.0 pJ/bit, reach
     <= 25 mm); substrate <= 100 x 100 mm;
   * package "advanced": silicon interposer or bridge, UCIe-A class (1.3-10.5 Tb/s/mm, 0.29-0.6 pJ/bit, reach <= 2 mm);
-    CoWoS-S interposer <= 2,831 mm2, $700-1,100 per package.
+    CoWoS-S interposer area and package cost read from the envelope (interposer_area_2p5d low, advanced_package_cost).
 The candidate chooses only envelope parameters:
     {"package": "standard" | "advanced", "die_capacity_gbit": 8-32, "bit_density_gbit_mm2": 0.213-0.565 (DDR5-class
      process), "bandwidth_per_die_gbs": <= 410 (activation-limited, 4 x page / tFAW), "d2d_tbps_per_mm": inside the
@@ -33,8 +33,8 @@ import math
 PKG = {
     "standard": dict(shore="d2d_shoreline_standard_package", energy="d2d_energy_standard_package", area_limit=10_000,
                      pkg_usd=dict(low=0, mid=0, high=0)),
-    "advanced": dict(shore="d2d_shoreline_advanced_package", energy="d2d_energy_advanced_package", area_limit=2831,
-                     pkg_usd=dict(low=700, mid=1000, high=1100)),
+    "advanced": dict(shore="d2d_shoreline_advanced_package", energy="d2d_energy_advanced_package", area_limit=None,
+                     pkg_usd=None),        # from the envelope: advanced_package_cost, interposer_area_2p5d (low = CoWoS-S)
 }
 PHY_DEPTH_MM = dict(low=0.6, mid=1.0, high=1.5)
 PREMIUM = dict(low=1.1, mid=1.25, high=1.5)
@@ -93,5 +93,10 @@ def memory_entry(dev: dict, E: dict) -> dict:
     m["board_mm2_per_unit"] = {s: die[s] * 1.5 for s in SCENS}          # in the package, with spacing [estimate]
     for s in SCENS:
         m["usd_per_gb"][s] = round(m["usd_per_gb"][s], 3)
+    pkg_usd, area_limit = P["pkg_usd"], P["area_limit"]
+    if dev["package"] == "advanced":
+        a = E["advanced_package_cost"]
+        pkg_usd = dict(low=a["low"], mid=a["typical"], high=a["high"])
+        area_limit = E["interposer_area_2p5d"]["low"]          # CoWoS-S; CoWoS-L (high) only in a stretch scenario
     return dict(memory=m, dram_die_mm2=die, link_pj=link_pj, edge_mm=edge,
-                pkg_usd_fixed=P["pkg_usd"], attach_usd=ATTACH_USD, package_area_limit=P["area_limit"])
+                pkg_usd_fixed=pkg_usd, attach_usd=ATTACH_USD, package_area_limit=area_limit)

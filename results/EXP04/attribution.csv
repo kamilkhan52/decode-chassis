@@ -1,0 +1,3 @@
+change,per_usd,throughput,design
+v2,0.966,0.268,"32 chips x 16 gddr7 x 2 GB, 500 FLOP/B, 8 lanes"
+v3 (all changes),0.963,0.309,"24 chips x 16 gddr7 x 3 GB, 750 FLOP/B, 16 lanes"

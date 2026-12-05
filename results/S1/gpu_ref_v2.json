@@ -68,5 +68,10 @@
   "tok_s": 25529.311969451275,
   "price_usd": 500000.0,
   "measured": false
+ },
+ "deepseek_v32|fp4|35|mid|131072": {
+  "tok_s": 24770.440406325506,
+  "price_usd": 425000.0,
+  "measured": false
  }
 }

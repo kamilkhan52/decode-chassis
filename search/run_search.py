@@ -29,12 +29,25 @@ design() must return a dict with exactly these keys:
   flop_per_byte: FP8 FLOP/s per byte/s of the chip's memory bandwidth, 10-2000
   serdes_lanes: integer 1-64 (112G lanes per chip)
   chips: integer 1-256
+Or a custom memory die: memory "custom_dram" with a "device" dict instead of pin_rate_gbps and capacity_gb_per_unit:
+  device: {"package": "standard" (organic substrate, UCIe-S-class link) | "advanced" (silicon interposer, UCIe-A class),
+           "die_capacity_gbit": 8-32, "bit_density_gbit_mm2": 0.213-0.565 (DDR5-class process),
+           "bandwidth_per_die_gbs": up to 410 (the activation-limited ceiling),
+           "d2d_tbps_per_mm": link edge density inside the package class's sourced range (standard 0.224-1.79,
+           advanced 1.3-10.5)}
+  units_per_chip then counts DRAM dies per chip (max 64; the package area limits it further). The die-to-die link must
+  fit on one edge of the DRAM die, and the evaluator prices the die by its area at the 2026 DRAM price per Gb with a
+  custom-die premium.
 
 The evaluator derives die area (compute, PHYs, SerDes, and die edge for every interface), cost, power, board area,
 the best parallel layout and the decode step time; you cannot set them. Designs over 14 kW, over 800 mm2 of die or
-over the board area of 10 rack units score 0. The score is the geometric mean, over three models, of the chassis's
-decode tokens per second per dollar of four-year cost divided by HGX B300's, at 35 tokens/s per user, under the
-reference overhead assumptions (53 us per layer, memory efficiency 0.62). Higher is better; 1.0 is parity with the GPU. The program must not import modules, open files
+over the board area of 10 rack units score 0, and so do designs that would exceed 14 kW if every energy input (pJ per
+FLOP, pJ per bit of memory and SerDes, switch and host watts) took its unfavourable sourced value (the provisioning
+rule: roughly, keep the mid-input power below about 11 kW). The score is the geometric mean, over four workloads, of the
+chassis's decode tokens per second per dollar of four-year cost divided by HGX B300's, at 35 tokens/s per user, under
+the reference overhead assumptions (53 us per layer, memory efficiency 0.62): DeepSeek-R1, Qwen3-235B and
+Llama-3.3-70B at 8k input context, and DeepSeek-V3.2 (sparse attention) at 128k input context, where capacity for
+the KV cache matters. Higher is better; 1.0 is parity with the GPU. The program must not import modules, open files
 or call eval/exec. Answer with SEARCH/REPLACE diffs only."""
 
 

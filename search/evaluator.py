@@ -1,4 +1,4 @@
-"""Search track S1 evaluator, system level (v1, 2026-12-04 session 5). Design: docs/S1_evaluator_design.md.
+"""Search track S1 evaluator, system level (v1 2026-12-04 session 5; v2 2026-12-05 session 7). Design: docs/S1_evaluator_design.md.
 
 OpenEvolve calls `evaluate(program_path)`. The candidate program's `design()` returns a dict describing a decode
 chassis built from contemporary parts:
@@ -17,10 +17,11 @@ data/tech_envelope.yaml. The candidate cannot declare a cost, a power or a bandw
 
 Score (combined_score): geometric mean over the SEARCH workloads of
     (chassis decode tokens/s per dollar of 4-year cost) / (HGX B300's)
-at 35 tok/s per user, 8k in / 1k out, in the *reference* setting (53 us per layer at DeepSeek's width, collective
+at 35 tok/s per user, 8k in / 1k out (v2: plus DeepSeek-V3.2 at 128k in), in the *reference* setting (53 us per layer at DeepSeek's width, collective
 latency as NVLink, memory efficiency 0.62), MTP for DeepSeek on both sides. The GPU side is the better of the measured
 B300 frontier and the calibrated model raised by DeepSeek's measured / model factor (GPU-favourable, as EXP03).
-Any failure or out-of-envelope value scores 0.0.
+Any failure or out-of-envelope value scores 0.0. v2 power-provisioning rule: a design must also stay within 14 kW with
+every energy input at its unfavourable value (scored at mid inputs).
 
 `heldout(design)` re-scores a design on workloads, speeds and prices the search never sees (S3).
 MAP-Elites features: capacity_bin (log capacity per chassis) and cost_bw_bin (log $ per GB/s of chassis bandwidth).
@@ -44,9 +45,22 @@ if str(ROOT / "tools") not in sys.path:
 ISL, OSL = 8192, 1024
 PER_KW_4YR = 3364 + 2933      # USD per kW over 4 years: electricity + facility (EXP02/EXP03 [estimate])
 GPU_KW = 14.0
-SEARCH = [("deepseek_v3", "fp4", 35), ("qwen3_235b", "fp8", 35), ("llama31_70b", "fp8", 35)]
+# Cases: (model, precision, tok/s per user[, input context]); the input context defaults to ISL (8k).
+# v2 (2026-12-05, session 7): DeepSeek-V3.2 (sparse attention) at 128k joins the search set (EXP08: the one workload
+# where resident bytes are not all read every step); V3.2 at 64k and dense R1 at 128k are held out.
+SEARCH = [("deepseek_v3", "fp4", 35), ("qwen3_235b", "fp8", 35), ("llama31_70b", "fp8", 35),
+          ("deepseek_v32", "fp4", 35, 131072)]
+SEARCH_V1 = SEARCH[:3]
 HELDOUT = [("kimi_k2", "int4", 35), ("qwen35_397b", "fp4", 35), ("gpt_oss_120b", "mxfp4", 35),
-           ("deepseek_v3", "fp4", 20), ("deepseek_v3", "fp4", 75)]
+           ("deepseek_v3", "fp4", 20), ("deepseek_v3", "fp4", 75),
+           ("deepseek_v32", "fp4", 35, 65536), ("deepseek_v3", "fp4", 35, 131072)]
+# Held-out "launch-day attention": the chassis's decode-attention efficiency at EXP07's measured portable-kernel values
+# (0.246 x 0.318 on H100, 0.51 x 0.318 on L40S); the GPU keeps its fitted TensorRT-LLM-grade value.
+LAUNCH_DAY_ETA_ATTN = (0.078, 0.162)
+# Power-provisioning rule (v2, Decisions 2026-12-05): the box must stay within 14 kW with every energy input
+# (pJ/FLOP, pJ/bit of memory and SerDes, switch and host watts) at its unfavourable envelope value. EXP05's winners sat
+# at 98 % of the cap at mid inputs and were infeasible at the unfavourable ones.
+ENERGY_KEYS = re.compile(r"pj_per_bit|w_per_tflops|switch_w_per_lane|host_w")
 SETTING = ("mid", 53, 1.0, 0.62)          # reference: cost scenario, us per layer, collective factor, memory eff.
 CACHE = ROOT / "results" / "S1" / "gpu_ref_v2.json"   # v2: corrected measured frontier (EXP06)
 MAX_SRC_BYTES = 20_000
@@ -62,6 +76,15 @@ MEM = {
     "socamm2": dict(bits=128, rate="lpddr5x_pin_rate", caps=(96, 192, 256)),
 }
 LIMITS = dict(flop_per_byte=(10, 2000), serdes_lanes=(1, 64), chips=(1, 256))
+
+
+def _case(c):
+    """(model, prec, u, isl) from a 3- or 4-tuple."""
+    return (*c, ISL) if len(c) == 3 else tuple(c)
+
+
+def _case_key(model: str, u: int, isl: int) -> str:
+    return f"{model}_{u}" + ("" if isl == ISL else f"_{isl // 1024}k")
 
 
 def envelope() -> dict:
@@ -151,9 +174,20 @@ def _set_prices(node, scen: str, price_scen: str):
                 _set_prices(v, scen, price_scen)
 
 
-def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_scen: str | None = None):
+def _set_energy(node, scen: str, energy_scen: str):
+    """Replace every energy input at `scen` by its `energy_scen` value, in place (power-provisioning rule)."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if isinstance(v, dict) and "mid" in v and ENERGY_KEYS.search(str(k)):
+                v[scen] = v[energy_scen]
+            else:
+                _set_energy(v, scen, energy_scen)
+
+
+def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_scen: str | None = None,
+                 energy_scen: str | None = None, uncapped: bool = False):
     """Build with v3 inputs, the candidate's pin rate and (held-out) a DRAM price multiplier or a price-only scenario.
-    None if infeasible."""
+    energy_scen moves only the energy inputs; uncapped lifts the power cap (to measure power). None if infeasible."""
     import model.chassis as Ch
     I = copy.deepcopy(Ch.load_inputs(3))
     if d["memory"] == "custom_dram":
@@ -172,6 +206,10 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
         M["usd_per_gb"] = {k: (v * price_shock if k in ("low", "mid", "high") else v) for k, v in M["usd_per_gb"].items()}
     if price_scen and price_scen != scen:
         _set_prices(I, scen, price_scen)
+    if energy_scen and energy_scen != scen:
+        _set_energy(I, scen, energy_scen)
+    if uncapped:
+        I["envelope"]["power_w"] = 1e12
     lanes = d["serdes_lanes"]
     D = Ch.Design(d["memory"], d["units_per_chip"], d["capacity_gb_per_unit"], d["flop_per_byte"], lanes, d["chips"])
     b = Ch.build(D, scen, I)
@@ -185,9 +223,10 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
 
 # ---------------------------------------------------------------- GPU reference (cached)
 
-def gpu_reference(model: str, prec: str, u: int, scen: str = "mid") -> dict:
-    """HGX B300 tokens/s per server and price at u tok/s per user (GPU-favourable rule of EXP03)."""
-    key = f"{model}|{prec}|{u}|{scen}"
+def gpu_reference(model: str, prec: str, u: int, scen: str = "mid", isl: int = ISL) -> dict:
+    """HGX B300 tokens/s per server and price at u tok/s per user (GPU-favourable rule of EXP03). For a context other
+    than 8k there is no measured run: model-only, raised by DeepSeek-R1's measured / model factor at 8k (EXP08)."""
+    key = f"{model}|{prec}|{u}|{scen}" + ("" if isl == ISL else f"|{isl}")
     cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
     if key in cache:
         return cache[key]
@@ -196,7 +235,15 @@ def gpu_reference(model: str, prec: str, u: int, scen: str = "mid") -> dict:
     from run_exp02 import GPU_PRICE
     C.set_lengths("measured")          # EXP06 data correction: mean lengths, whole-request Little's law
     R.measured_frontier.__dict__.pop("pts", None)
-    from model.gpu_baseline import fitted_params
+    from model.gpu_baseline import fitted_params, best_at_target
+    if isl != ISL:
+        m = best_at_target("b300", model, prec, isl + OSL / 2, isl + OSL, 1 / u, fitted_params(), mtp=True)
+        f = R.gpu_side("deepseek_v3", "fp4", u, fitted_params())["model_correction"]
+        res = dict(tok_s=(8 * m["tok_s_gpu"] if m else 0.0) * f, price_usd=GPU_PRICE[scen], measured=False)
+        cache[key] = res
+        CACHE.parent.mkdir(parents=True, exist_ok=True)
+        CACHE.write_text(json.dumps(cache, indent=1))
+        return res
     g = R.gpu_side(model, prec, u, fitted_params())
     tok = g["gpu_tok_s"]
     if g["gpu_measured_tok_s"] <= 0:          # model-only: raise by DeepSeek's measured / model factor at this speed
@@ -215,13 +262,13 @@ def gpu_reference(model: str, prec: str, u: int, scen: str = "mid") -> dict:
 
 # ---------------------------------------------------------------- scoring
 
-def _ratio(b: dict, model: str, prec: str, u: int, P, scen: str) -> tuple[float, dict | None]:
+def _ratio(b: dict, model: str, prec: str, u: int, P, scen: str, isl: int = ISL) -> tuple[float, dict | None]:
     from model.chassis import evaluate as ev_layout
     from model.gpu_baseline import drafts_for
-    ev = ev_layout(b, model, prec, ISL, OSL, 1 / u, P, drafts=drafts_for(model, True))
+    ev = ev_layout(b, model, prec, isl, OSL, 1 / u, P, drafts=drafts_for(model, True))
     if not ev:
         return 0.0, None
-    g = gpu_reference(model, prec, u, scen)
+    g = gpu_reference(model, prec, u, scen, isl)
     ch = ev["tok_s"] / (b["price_usd"] + b["power_w"] / 1e3 * PER_KW_4YR)
     gp = g["tok_s"] / (g["price_usd"] + GPU_KW * PER_KW_4YR)
     return ch / gp, ev
@@ -256,17 +303,35 @@ def _why_infeasible(d: dict, I: dict, scen: str) -> str:
     return "; ".join(why) or "unknown"
 
 
-def score(d: dict, cases=SEARCH, scen: str = "mid", price_shock: float = 1.0, price_scen: str | None = None) -> dict:
+def provisioned_power_w(d: dict, price_shock: float = 1.0) -> float:
+    """Power at full load with every energy input at its unfavourable value and the rest at mid (no power cap)."""
+    b, _ = build_design(d, "mid", price_shock, None, energy_scen="high", uncapped=True)
+    return b["power_w"] if b is not None else float("inf")
+
+
+def score(d: dict, cases=SEARCH, scen: str = "mid", price_shock: float = 1.0, price_scen: str | None = None,
+          eta_attn: float | None = None, provisioning: bool = True) -> dict:
+    from dataclasses import replace
     from model.chassis import chassis_params
     b, I = build_design(d, scen, price_shock, price_scen)
     if b is None:
         return dict(combined_score=0.0, error=f"infeasible: {_why_infeasible(d, I, scen)}", capacity_bin=0.0, cost_bw_bin=0.0)
+    p_prov = provisioned_power_w(d, price_shock)
+    if provisioning and p_prov > I["envelope"]["power_w"]:
+        return dict(combined_score=0.0, error=(f"infeasible: power {p_prov / 1e3:.1f} kW with unfavourable energy inputs "
+                                               f"> {I['envelope']['power_w'] / 1e3:.0f} kW (provisioning rule; "
+                                               f"{b['power_w'] / 1e3:.1f} kW at mid inputs)"),
+                    power_kw=round(b["power_w"] / 1e3, 2), power_kw_provisioned=round(p_prov / 1e3, 2),
+                    capacity_bin=0.0, cost_bw_bin=0.0)
     _, tau, cf, em = SETTING
     P = chassis_params(scen, tau_layer_us=tau, coll_factor=cf, eta_mem=em, I=I)
+    if eta_attn is not None:
+        P = replace(P, eta_attn=eta_attn)
     per, logs = {}, []
-    for model, prec, u in cases:
-        r, ev = _ratio(b, model, prec, u, P, price_scen or scen)
-        per[f"{model}_{u}"] = round(r, 4)
+    for c in cases:
+        model, prec, u, isl = _case(c)
+        r, ev = _ratio(b, model, prec, u, P, price_scen or scen, isl)
+        per[_case_key(model, u, isl)] = round(r, 4)
         logs.append(math.log(max(r, 1e-6)))
     gm = math.exp(sum(logs) / len(logs)) if all(v > 0 for v in per.values()) else 0.0
     cap_tb = b["mem_gb_total"] / 1e3
@@ -277,7 +342,8 @@ def score(d: dict, cases=SEARCH, scen: str = "mid", price_shock: float = 1.0, pr
     return dict(combined_score=round(gm, 4), **{f"ratio_{k}": v for k, v in per.items()},
                 feasible_unfavourable=b_hi is not None,
                 capacity_tb=round(cap_tb, 3), bandwidth_tbs=round(b["bw_total_tbs"], 2), price_usd=round(b["price_usd"]),
-                power_kw=round(b["power_w"] / 1e3, 2), die_mm2=round(b["die_mm2"], 1), usd_per_gbs=round(usd_per_gbs, 2),
+                power_kw=round(b["power_w"] / 1e3, 2), power_kw_provisioned=round(p_prov / 1e3, 2),
+                die_mm2=round(b["die_mm2"], 1), usd_per_gbs=round(usd_per_gbs, 2),
                 # MAP-Elites features in [0, 1]: capacity 0.1-10 TB and $/(GB/s) 0.3-30, both on log scales
                 capacity_bin=min(1.0, max(0.0, (math.log10(cap_tb) + 1) / 2)),
                 cost_bw_bin=min(1.0, max(0.0, (math.log10(usd_per_gbs) + 0.5) / 2)))
@@ -300,9 +366,13 @@ def heldout(d: dict) -> dict:
     """S3 re-scoring: held-out workloads and speeds, plus the low and high price vectors and a +50 % DRAM price shock
     on the search workloads. Never called by the search."""
     d = validate(d)
-    return dict(heldout_workloads=score(d, HELDOUT), prices_low=score(d, SEARCH, "mid", price_scen="low"),
-                prices_high=score(d, SEARCH, "mid", price_scen="high"), dram_shock_1p5=score(d, SEARCH, "mid", 1.5),
-                all_favourable=score(d, SEARCH, "low"), all_unfavourable=score(d, SEARCH, "high"))
+    out = dict(heldout_workloads=score(d, HELDOUT), prices_low=score(d, SEARCH, "mid", price_scen="low"),
+               prices_high=score(d, SEARCH, "mid", price_scen="high"), dram_shock_1p5=score(d, SEARCH, "mid", 1.5))
+    for e in LAUNCH_DAY_ETA_ATTN:
+        out[f"launch_day_attention_{e:.3f}"] = score(d, SEARCH, eta_attn=e)
+    out["all_favourable"] = score(d, SEARCH, "low", provisioning=False)
+    out["all_unfavourable"] = score(d, SEARCH, "high", provisioning=False)
+    return out
 
 
 if __name__ == "__main__":

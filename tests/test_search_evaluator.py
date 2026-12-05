@@ -51,7 +51,7 @@ def test_seed_scores_positive():
 
 CUSTOM = dict(memory="custom_dram", device=dict(package="standard", die_capacity_gbit=24, bit_density_gbit_mm2=0.431,
                                                 bandwidth_per_die_gbs=256, d2d_tbps_per_mm=0.9),
-              units_per_chip=16, flop_per_byte=300, serdes_lanes=8, chips=24)
+              units_per_chip=16, flop_per_byte=200, serdes_lanes=8, chips=24)   # v2: meets the provisioning rule
 
 
 @pytest.mark.parametrize("change", [dict(bandwidth_per_die_gbs=500),     # above the activation-limited ceiling
@@ -79,3 +79,37 @@ def test_advanced_package_area_limit():
                      "units_per_chip": 48, "flop_per_byte": 120, "chips": 8})
     r = ev.score(d)
     assert r["combined_score"] == 0.0 and "package area" in r["error"]
+
+
+# ---- evaluator v2 (2026-12-05, session 7)
+V1_GDDR7 = dict(GOOD)        # EXP05's GDDR7 seed: 12.7 kW at mid inputs, 16.8 kW with unfavourable energy inputs
+
+
+def test_provisioning_rule_rejects_and_reports():
+    d = ev.validate(V1_GDDR7)
+    r = ev.score(d)
+    assert r["combined_score"] == 0.0 and "provisioning" in r["error"]
+    assert r["power_kw"] < 14 < r["power_kw_provisioned"]
+    assert ev.score(d, ev.SEARCH_V1, provisioning=False)["combined_score"] > 0
+
+
+def test_energy_setter_moves_only_energy():
+    d = ev.validate(V1_GDDR7)
+    b_mid, _ = ev.build_design(d)
+    b_e, _ = ev.build_design(d, energy_scen="high", uncapped=True)
+    assert b_e["power_w"] > 1.2 * b_mid["power_w"]
+    assert b_e["parts"]["memory"] == b_mid["parts"]["memory"] and b_e["parts"]["chips"] == b_mid["parts"]["chips"]
+
+
+def test_v2_search_set_has_long_context_and_launch_day_hurts():
+    d = ev.validate(ev.load_design(str(ROOT / "search" / "seeds" / "gddr7_chassis.py")))
+    r = ev.score(d)
+    assert r["combined_score"] > 0 and "ratio_deepseek_v32_35_128k" in r
+    r_ld = ev.score(d, eta_attn=ev.LAUNCH_DAY_ETA_ATTN[0])
+    assert r_ld["ratio_deepseek_v32_35_128k"] < r["ratio_deepseek_v32_35_128k"]
+
+
+def test_all_seeds_meet_provisioning_rule():
+    for p in sorted((ROOT / "search" / "seeds").glob("*.py")):
+        r = ev.evaluate(str(p))
+        assert r["combined_score"] > 0, (p.name, r.get("error"))

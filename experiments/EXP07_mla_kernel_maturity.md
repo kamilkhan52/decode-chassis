@@ -215,3 +215,17 @@ Minor: the 0.248/0.245 and "within 11 %" corrections are applied above. The 0.05
 catch a wrong softmax scale at one query token); future runs use a relative tolerance. The draft-depth sublinearity comes
 mostly from inefficient single-query cells rather than KV sharing; at draft depth 2 the model overstates attention time by
 about 10 % on both sides, which leaves the ratio unchanged. The largest cells had about 6 repetitions; noted.
+
+## Follow-up B2, preregistered 2026-12-05 02:19 PT before submission (independent review, finding 1)
+**Question:** what R does a *public, production* portable kernel give? SGLang's Triton MLA decode kernel (vendored unchanged
+from commit 9f635ea except a ROCm-check stub, `calib/gpu/sglang_decode_attention.py`; vLLM's Triton MLA decode path is
+adapted from this version) is timed on the same 16 headline cells on both GPUs, with SGLang's default 8 KV splits
+(`calib/gpu/bench_sglang.py`, `calib/gpu/sglang.sbatch`; sha256 31661ede…, 2cd71064…, 4af5d822…). q_len 1 is its native
+case; q_len 2–4 run each draft as its own decode query over its causal prefix (KV re-read per draft), which is what a
+decode-only kernel must do. Correctness: maximum error relative to the reference's largest output ≤ 2 % (the review's
+point that 0.05 absolute was too loose).
+**Analysis (fixed now):** R_sgl = median over the 16 cells of t_best (from the main run, FlashMLA included) / t_sglang, per
+GPU, and separately for q_len 1. eta = R_sgl × 0.318, read from Part A (interpolated; computed exactly if outside the grid).
+**Use:** it becomes a row of the at-launch range. If R_sgl,H100 ≥ 0.5 the range's lower end moves up to its value (our plain
+kernel then stops being the bottom of the range); otherwise the range stands. Budget: two jobs of ≤ 15 min (≤ 0.5 GPU-hours).
+**Prior:** R_sgl,H100 ≈ 0.3–0.45 at q_len 1, lower at q_len 2–4 (KV re-read per draft).

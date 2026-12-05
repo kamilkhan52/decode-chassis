@@ -47,3 +47,35 @@ def test_units_limit_reported():
 def test_seed_scores_positive():
     r = ev.evaluate(str(ROOT / "search" / "seeds" / "gddr7_chassis.py"))
     assert 0.1 < r["combined_score"] < 5 and 0 <= r["capacity_bin"] <= 1 and 0 <= r["cost_bw_bin"] <= 1
+
+
+CUSTOM = dict(memory="custom_dram", device=dict(package="standard", die_capacity_gbit=24, bit_density_gbit_mm2=0.431,
+                                                bandwidth_per_die_gbs=256, d2d_tbps_per_mm=0.9),
+              units_per_chip=16, flop_per_byte=300, serdes_lanes=8, chips=24)
+
+
+@pytest.mark.parametrize("change", [dict(bandwidth_per_die_gbs=500),     # above the activation-limited ceiling
+                                    dict(d2d_tbps_per_mm=3.0),           # above UCIe-S class on organic substrate
+                                    dict(bit_density_gbit_mm2=0.7), dict(die_capacity_gbit=64),
+                                    dict(package="hybrid"),
+                                    dict(die_capacity_gbit=8, bit_density_gbit_mm2=0.565, d2d_tbps_per_mm=0.3)])  # link does not fit the die edge
+def test_custom_device_rejects(change):
+    with pytest.raises((ValueError, KeyError)):
+        ev.validate({**CUSTOM, "device": {**CUSTOM["device"], **change}})
+
+
+def test_custom_device_scores_and_prices_area():
+    from search.device import memory_entry
+    d = ev.validate(CUSTOM)
+    x = memory_entry(d["device"], ev.envelope())
+    # denser die -> cheaper per GB; the die-to-die PHY adds area and therefore cost
+    d2 = ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "bit_density_gbit_mm2": 0.3}})
+    assert memory_entry(d2["device"], ev.envelope())["memory"]["usd_per_gb"]["mid"] > x["memory"]["usd_per_gb"]["mid"]
+    assert ev.score(d)["combined_score"] > 0
+
+
+def test_advanced_package_area_limit():
+    d = ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "package": "advanced", "d2d_tbps_per_mm": 5.0},
+                     "units_per_chip": 48, "flop_per_byte": 120, "chips": 8})
+    r = ev.score(d)
+    assert r["combined_score"] == 0.0 and "package area" in r["error"]

@@ -101,8 +101,15 @@ def validate(d: dict, E: dict | None = None) -> dict:
     """Check types, ranges and envelope; return a normalised design. Raises ValueError on any violation."""
     E = E or envelope()
     mem = d.get("memory")
+    if mem == "custom_dram":
+        from search.device import validate_device
+        from search.device import memory_entry
+        out = dict(memory=mem, device=validate_device(d["device"], E), capacity_gb_per_unit=None, pin_rate_gbps=None)
+        memory_entry(out["device"], E)                   # raises if the DRAM die cannot fit its own link
+        out["capacity_gb_per_unit"] = out["device"]["die_capacity_gbit"] / 8
+        return _validate_common(d, out)
     if mem not in MEM:
-        raise ValueError(f"memory must be one of {sorted(MEM)}")
+        raise ValueError(f"memory must be one of {sorted(MEM) + ['custom_dram']}")
     spec = MEM[mem]
     rate = float(d["pin_rate_gbps"])
     env = E[spec["rate"]]
@@ -112,7 +119,10 @@ def validate(d: dict, E: dict | None = None) -> dict:
     cap = float(d["capacity_gb_per_unit"])
     if cap not in spec["caps"]:
         raise ValueError(f"capacity_gb_per_unit must be one of {spec['caps']} for {mem}")
-    out = dict(memory=mem, pin_rate_gbps=rate, capacity_gb_per_unit=cap)
+    return _validate_common(d, dict(memory=mem, pin_rate_gbps=rate, capacity_gb_per_unit=cap))
+
+
+def _validate_common(d: dict, out: dict) -> dict:
     for k in ("units_per_chip", "serdes_lanes", "chips"):
         v = d[k]
         if int(v) != v:
@@ -131,13 +141,29 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0):
     """Build with v3 inputs, the candidate's pin rate and (held-out) a DRAM price multiplier. None if infeasible."""
     import model.chassis as Ch
     I = copy.deepcopy(Ch.load_inputs(3))
-    M = I["memory"][d["memory"]]
-    M["unit_gbs"] = MEM[d["memory"]]["bits"] * d["pin_rate_gbps"] / 8
+    if d["memory"] == "custom_dram":
+        from search.device import memory_entry
+        x = memory_entry(d["device"], envelope())
+        I["memory"]["custom_dram"] = x["memory"]
+        u = d["units_per_chip"]
+        S = I["silicon"]
+        S["package_usd"] = {s: S["package_usd"][s] + x["pkg_usd_fixed"][s] + u * x["attach_usd"][s]
+                            for s in ("low", "mid", "high")}
+        M = I["memory"]["custom_dram"]
+    else:
+        M = I["memory"][d["memory"]]
+        M["unit_gbs"] = MEM[d["memory"]]["bits"] * d["pin_rate_gbps"] / 8
     if price_shock != 1.0:
         M["usd_per_gb"] = {k: (v * price_shock if k in ("low", "mid", "high") else v) for k, v in M["usd_per_gb"].items()}
     lanes = d["serdes_lanes"]
     D = Ch.Design(d["memory"], d["units_per_chip"], d["capacity_gb_per_unit"], d["flop_per_byte"], lanes, d["chips"])
-    return Ch.build(D, scen, I), I
+    b = Ch.build(D, scen, I)
+    if b is not None and d["memory"] == "custom_dram":
+        pkg_mm2 = 1.2 * (b["die_mm2"] + d["units_per_chip"] * x["dram_die_mm2"][scen])
+        b["package_mm2"] = pkg_mm2
+        if pkg_mm2 > x["package_area_limit"]:
+            b = None
+    return b, I
 
 
 # ---------------------------------------------------------------- GPU reference (cached)
@@ -186,11 +212,20 @@ def _why_infeasible(d: dict, I: dict, scen: str) -> str:
     import model.chassis as Ch
     J = copy.deepcopy(I)
     J["envelope"]["power_w"], J["envelope"]["rack_units"], J["silicon"]["max_die_mm2"] = 1e12, 1e9, 1e9
-    if d["units_per_chip"] > I["memory"][d["memory"]]["max_units_per_chip"]:
+    if d["memory"] == "custom_dram":
+        from search.device import memory_entry
+        x = memory_entry(d["device"], envelope())
+        if d["units_per_chip"] > x["memory"]["max_units_per_chip"]:
+            return "units_per_chip above 64"
+    elif d["units_per_chip"] > I["memory"][d["memory"]]["max_units_per_chip"]:
         return f"units_per_chip above {I['memory'][d['memory']]['max_units_per_chip']} for {d['memory']}"
     b = Ch.build(Ch.Design(d["memory"], d["units_per_chip"], d["capacity_gb_per_unit"], d["flop_per_byte"],
                            d["serdes_lanes"], d["chips"]), scen, J)
     why = []
+    if d["memory"] == "custom_dram":
+        pkg_mm2 = 1.2 * (b["die_mm2"] + d["units_per_chip"] * x["dram_die_mm2"][scen])
+        if pkg_mm2 > x["package_area_limit"]:
+            why.append(f"package area {pkg_mm2:.0f} mm2 > {x['package_area_limit']} mm2 ({d['device']['package']})")
     if b["die_mm2"] > I["silicon"]["max_die_mm2"]:
         why.append(f"die {b['die_mm2']:.0f} mm2 > {I['silicon']['max_die_mm2']} mm2")
     if b["power_w"] > I["envelope"]["power_w"]:

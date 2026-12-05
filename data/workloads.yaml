@@ -69,6 +69,38 @@ models:
     published_active_params_b: 37
     native_precision: fp8    # block-scaled e4m3, 128x128 blocks
     deploy_precisions: [fp8, fp4]
+  deepseek_v32:
+    name: DeepSeek-V3.2 (671B MoE, MLA + DeepSeek sparse attention)
+    src: https://huggingface.co/deepseek-ai/DeepSeek-V3.2/raw/main/config.json (identical to V3.2-Exp); indexer cache format from inference/model.py (FP8 k_cache of index_head_dim + fp32 scale per 128, one indexer per layer)
+    type: moe
+    attention: mla
+    layers: 61
+    dense_layers: 3          # first_k_dense_replace
+    hidden: 7168
+    dense_ffn: 18432
+    q_heads: 128
+    q_lora_rank: 1536
+    kv_lora_rank: 512
+    qk_nope_head_dim: 128
+    qk_rope_head_dim: 64
+    v_head_dim: 128
+    routed_experts: 256
+    active_experts: 8
+    shared_experts: 1
+    expert_ffn: 2048
+    vocab: 129280
+    tied_embeddings: false
+    mtp_layers: 1            # num_nextn_predict_layers (speculative module; excluded from main counts)
+    max_context: 163840
+    index_n_heads: 64        # lightning indexer (DSA), per layer
+    index_head_dim: 128
+    index_topk: 2048
+    index_scale_bytes: 4     # one fp32 scale per 128-dim FP8 key
+    # Not counted: the indexer's own weights (~0.85B params, wq_b/wk/weights_proj per layer) [estimate]
+    published_total_params_b: 671
+    published_active_params_b: 37
+    native_precision: fp8    # block-scaled e4m3, 128x128 blocks
+    deploy_precisions: [fp8, fp4]
   kimi_k2:
     name: Kimi K2 (1T MoE, MLA)
     src: https://huggingface.co/moonshotai/Kimi-K2-Instruct/blob/main/config.json

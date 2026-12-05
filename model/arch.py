@@ -99,6 +99,14 @@ def params(m: dict) -> ParamBreakdown:
     )
 
 
+def index_bytes_per_token(m: dict) -> float:
+    """DeepSeek sparse attention (DSA): the lightning indexer caches one FP8 key of index_head_dim per token per layer,
+    plus a 4-byte scale (Plan 2.6). Zero for every other model."""
+    if not m.get("index_topk"):
+        return 0.0
+    return m["layers"] * (m["index_head_dim"] + m.get("index_scale_bytes", 4))
+
+
 def kv_bytes_per_token(m: dict, kv_bytes: float = 1.0, context: int | None = None) -> float:
     """KV-cache bytes stored per token of context, summed over layers.
 
@@ -109,7 +117,7 @@ def kv_bytes_per_token(m: dict, kv_bytes: float = 1.0, context: int | None = Non
     L = m["layers"]
     if m["attention"] == "mla":
         per_layer = (m["kv_lora_rank"] + m["qk_rope_head_dim"]) * kv_bytes
-        return L * per_layer
+        return L * per_layer + index_bytes_per_token(m)
     per_layer = 2 * m["kv_heads"] * m["head_dim"] * kv_bytes
     if m["attention"] == "gdn_hybrid":       # only the full-attention layers keep a growing KV cache
         return L / m["full_attention_interval"] * per_layer

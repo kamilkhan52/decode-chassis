@@ -24,7 +24,7 @@ def use_calibration(fit: str | pathlib.Path, mtp_fit: str | pathlib.Path) -> Non
 
 
 # Models whose public checkpoints ship an MTP head that serving stacks use for speculative decoding (EXP03).
-MTP_MODELS = {"deepseek_v3"}
+MTP_MODELS = {"deepseek_v3", "deepseek_v32"}
 
 
 def fitted_params() -> Params:
@@ -41,7 +41,7 @@ def drafts_for(model_key: str, mtp: bool) -> tuple:
 
 
 def layouts(hw_key: str, model_key: str):
-    moe = model_key in ("deepseek_v3", "kimi_k2", "qwen3_235b", "gpt_oss_120b")
+    moe = model_key in ("deepseek_v3", "deepseek_v32", "kimi_k2", "qwen3_235b", "gpt_oss_120b")
     dom = HW[hw_key].get("nvl_domain", 8)
     for tp in (1, 2, 4, 8, 16, 32, 64, 72):
         if tp > dom:

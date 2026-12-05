@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, asdict
 
-from model.arch import kv_bytes_per_token, load_workloads, params, state_bytes_per_seq
+from model.arch import index_bytes_per_token, kv_bytes_per_token, load_workloads, params, state_bytes_per_seq
 
 W = load_workloads()
 
@@ -103,13 +103,13 @@ def precision_plan(model: str, prec: str, hw: dict) -> Precision:
     * KV cache: FP8 on Blackwell; BF16 on Hopper for MLA (FlashMLA), FP8 for GQA. [estimate]
     """
     fp4_rate = "fp4" if hw["fp4"] else "fp8"
-    kv_b = 2.0 if (hw["hopper"] and model == "deepseek_v3") else 1.0
+    kv_b = 2.0 if (hw["hopper"] and model in ("deepseek_v3", "deepseek_v32")) else 1.0
     if model == "gpt_oss_120b":
         return Precision(0.53125, fp4_rate if not hw["hopper"] else "bf16", 2.0, "bf16", kv_b)
     if prec == "int4":   # Kimi K2 Thinking ships INT4 (W4A16/W4A8) experts; the rest FP8
         return Precision(0.5625, "fp8", 1.0, "fp8", kv_b)
     if prec == "fp4":
-        if model == "deepseek_v3":
+        if model in ("deepseek_v3", "deepseek_v32"):
             return Precision(0.5625, fp4_rate, 1.0, "fp8", kv_b)
         return Precision(0.5625, fp4_rate, 0.5625, fp4_rate, kv_b)
     return Precision(1.0, "fp8", 1.0, "fp8", kv_b)
@@ -120,6 +120,9 @@ def attn_decode_flops(m: dict, ctx: float) -> float:
     L = m["layers"]
     if m["attention"] == "mla":   # weight-absorbed form (FlashMLA / TRT-LLM generation kernels)
         per = 2 * m["q_heads"] * (m["kv_lora_rank"] + m["qk_rope_head_dim"]) + 2 * m["q_heads"] * m["kv_lora_rank"]
+        if m.get("index_topk"):   # DSA: attend to the top-k selected tokens; the indexer scores every cached token
+            idx = 2 * m["index_n_heads"] * m["index_head_dim"]
+            return L * (per * min(ctx, m["index_topk"]) + idx * ctx)
         return L * per * ctx
     per = 4 * m["q_heads"] * m["head_dim"]
     if m["attention"] == "gdn_hybrid":   # full layers scan the KV; linear layers update and read a k x v state
@@ -292,6 +295,9 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
     seqs_per_group = B * a / n
     if m["attention"] == "mla":
         kv_bytes = seqs_per_group * ctx * kv_tok                  # latent KV replicated within the group
+        if m.get("index_topk"):   # DSA: read the selected tokens' latent KV plus every token's index key (Plan 2.6)
+            idx = index_bytes_per_token(m)
+            kv_bytes = seqs_per_group * (min(ctx, m["index_topk"]) * (kv_tok - idx) + ctx * idx)
     else:
         kv_bytes = seqs_per_group * ctx * kv_tok / min(a, m["kv_heads"])
         kv_bytes += seqs_per_group * 2 * state_bytes_per_seq(m) / a   # recurrent state read and written each step

@@ -13,7 +13,7 @@ over-provisioning *op* and write amplification *wa*:
   P/E per block per second = s · f · n / rd · wa / (1 + op),   life = P/E endurance ÷ that.
 
 So the tier lasts *Y* years only if **f ≤ PE · rd · (1 + op) / (Y · 3.16×10⁷ s · s · n · wa)**. Check: with every page read
-every 30 ms step, FLINT's 10⁶ reads per block, 1,024 pages per block and 10⁵ P/E, the life is about 38 days, matching the
+every 30 ms step, FLINT's 10⁶ reads per block, 1,024 pages per block, 10⁵ P/E and no over-provisioning, the life is 34 days, matching the
 "about a month" in the 2026-12-04 decision.
 
 ## Result: largest share of the NAND tier that may be read per decode step for a 5-year life (op = 0.28, wa = 1)

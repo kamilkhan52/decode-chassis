@@ -1,0 +1,14 @@
+{
+ "flashinfer_fa2_sq1": 0.0009727627038955688,
+ "triton_generic_sq1": 0.0006036758422851562,
+ "torch_unfused_sq1": 0.0002986788749694824,
+ "flashinfer_fa2_sq2": 0.0006474107503890991,
+ "triton_generic_sq2": 0.0006523877382278442,
+ "torch_unfused_sq2": 0.00028093159198760986,
+ "flashinfer_fa2_sq3": 0.0006496310234069824,
+ "triton_generic_sq3": 0.0006676912307739258,
+ "torch_unfused_sq3": 0.0003505125641822815,
+ "flashinfer_fa2_sq4": 0.0006246566772460938,
+ "triton_generic_sq4": 0.0006975233554840088,
+ "torch_unfused_sq4": 0.00030765682458877563
+}

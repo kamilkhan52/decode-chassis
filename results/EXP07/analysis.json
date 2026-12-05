@@ -1,0 +1,438 @@
+{
+ "devices": [
+  {
+   "device": "NVIDIA L40S",
+   "excluded_kernels": [],
+   "correctness": {
+    "flashinfer_fa2_sq1": 0.0009727627038955688,
+    "triton_generic_sq1": 0.0006036758422851562,
+    "torch_unfused_sq1": 0.0002986788749694824,
+    "flashinfer_fa2_sq2": 0.0006474107503890991,
+    "triton_generic_sq2": 0.0006523877382278442,
+    "torch_unfused_sq2": 0.00028093159198760986,
+    "flashinfer_fa2_sq3": 0.0006496310234069824,
+    "triton_generic_sq3": 0.0006676912307739258,
+    "torch_unfused_sq3": 0.0003505125641822815,
+    "flashinfer_fa2_sq4": 0.0006246566772460938,
+    "triton_generic_sq4": 0.0006975233554840088,
+    "torch_unfused_sq4": 0.00030765682458877563
+   },
+   "gemm_bf16_tflops": 198.0,
+   "copy_gbs": 672.9,
+   "R_headline": 0.432,
+   "R_chassis_cells": 0.615,
+   "R_gpu_cells": 0.409,
+   "R_by_sq": {
+    "1": 0.546,
+    "2": 0.494,
+    "3": 0.423,
+    "4": 0.417
+   },
+   "best_kernel_counts": {
+    "flashinfer_fa2": 14
+   },
+   "eta_c_best_headline": 0.309,
+   "eta_c_best_headline_vs_gemm": 0.565,
+   "eta_c_generic_headline": 0.132,
+   "draft_depth_ratio_best": 3.61,
+   "draft_depth_ratio_model": 4.0,
+   "rows": [
+    {
+     "B": 1,
+     "ctx": 8192,
+     "sq": 1,
+     "best": "flashinfer_fa2",
+     "t_best_us": 60.416001826524734,
+     "t_generic_us": 66.39999896287918,
+     "R": 0.909879559791864,
+     "eta_c_best": 0.1043129604551901,
+     "eta_c_best_gemm": 0.1907772667505334,
+     "eta_m_best": 0.18612679914380023,
+     "eta_c_generic": 0.09491223053955448,
+     "all": {
+      "flashinfer_fa2": 60.4,
+      "triton_generic": 66.4,
+      "torch_unfused": 62.6
+     }
+    },
+    {
+     "B": 1,
+     "ctx": 8192,
+     "sq": 2,
+     "best": "flashinfer_fa2",
+     "t_best_us": 68.60800087451935,
+     "t_generic_us": 106.23999685049058,
+     "R": 0.645783159906057,
+     "eta_c_best": 0.18371536640215855,
+     "eta_c_best_gemm": 0.3359957891074572,
+     "eta_m_best": 0.16860143510905712,
+     "eta_c_generic": 0.118640289838485,
+     "all": {
+      "flashinfer_fa2": 68.6,
+      "triton_generic": 106.2,
+      "torch_unfused": 96.3
+     }
+    },
+    {
+     "B": 8,
+     "ctx": 8192,
+     "sq": 1,
+     "best": "flashinfer_fa2",
+     "t_best_us": 202.7519941329956,
+     "t_generic_us": 350.20801424980164,
+     "R": 0.5789473281110398,
+     "eta_c_best": 0.24866525377825066,
+     "eta_c_best_gemm": 0.45478219815284743,
+     "eta_m_best": 0.443696234313171,
+     "eta_c_generic": 0.14396408426897186,
+     "all": {
+      "flashinfer_fa2": 202.8,
+      "triton_generic": 350.2,
+      "torch_unfused": 442.4
+     }
+    },
+    {
+     "B": 8,
+     "ctx": 8192,
+     "sq": 2,
+     "best": "flashinfer_fa2",
+     "t_best_us": 358.39998722076416,
+     "t_generic_us": 585.7279896736145,
+     "R": 0.6118881008580033,
+     "eta_c_best": 0.2813469747367602,
+     "eta_c_best_gemm": 0.5145535762247642,
+     "eta_m_best": 0.2582010674075659,
+     "eta_c_generic": 0.1721528660538208,
+     "all": {
+      "flashinfer_fa2": 358.4,
+      "triton_generic": 585.7,
+      "torch_unfused": 762.9
+     }
+    },
+    {
+     "B": 32,
+     "ctx": 8192,
+     "sq": 1,
+     "best": "flashinfer_fa2",
+     "t_best_us": 787.4559760093689,
+     "t_generic_us": 1145.8560228347778,
+     "R": 0.6872206981652467,
+     "eta_c_best": 0.2561025764545237,
+     "eta_c_best_gemm": 0.4683842672143486,
+     "eta_m_best": 0.45696673356746986,
+     "eta_c_generic": 0.17599899139299624,
+     "all": {
+      "flashinfer_fa2": 787.5,
+      "triton_generic": 1145.9,
+      "torch_unfused": 3049.5
+     }
+    },
+    {
+     "B": 32,
+     "ctx": 8192,
+     "sq": 2,
+     "best": "flashinfer_fa2",
+     "t_best_us": 1659.9040031433105,
+     "t_generic_us": 2193.4080123901367,
+     "R": 0.7567693715746613,
+     "eta_c_best": 0.2429893583226686,
+     "eta_c_best_gemm": 0.4444015914031917,
+     "eta_m_best": 0.22299906279886172,
+     "eta_c_generic": 0.18388690399717614,
+     "all": {
+      "flashinfer_fa2": 1659.9,
+      "triton_generic": 2193.4,
+      "torch_unfused": 5156.9
+     }
+    },
+    {
+     "B": 64,
+     "ctx": 8192,
+     "sq": 1,
+     "best": "flashinfer_fa2",
+     "t_best_us": 1544.1919565200808,
+     "t_generic_us": 2374.6559619903564,
+     "R": 0.6502802853284866,
+     "eta_c_best": 0.2611974546933712,
+     "eta_c_best_gemm": 0.4777022555121846,
+     "eta_m_best": 0.4660575826286605,
+     "eta_c_generic": 0.16985155536507984,
+     "all": {
+      "flashinfer_fa2": 1544.2,
+      "triton_generic": 2374.7,
+      "torch_unfused": 5982.4
+     }
+    },
+    {
+     "B": 64,
+     "ctx": 8192,
+     "sq": 2,
+     "best": "flashinfer_fa2",
+     "t_best_us": 2601.9840240478516,
+     "t_generic_us": 4497.407913208008,
+     "R": 0.5785519290803783,
+     "eta_c_best": 0.3100242006663484,
+     "eta_c_best_gemm": 0.5670011604651188,
+     "eta_m_best": 0.2845190697683005,
+     "eta_c_generic": 0.17936509935711822,
+     "all": {
+      "flashinfer_fa2": 2602.0,
+      "triton_generic": 4497.4,
+      "torch_unfused": 10165.2
+     }
+    },
+    {
+     "B": 64,
+     "ctx": 8192,
+     "sq": 3,
+     "best": "flashinfer_fa2",
+     "t_best_us": 3844.0959453582764,
+     "t_generic_us": 6700.096130371094,
+     "R": 0.5737374316068755,
+     "eta_c_best": 0.3147728472449171,
+     "eta_c_best_gemm": 0.5756859280248773,
+     "eta_m_best": 0.19795181717475482,
+     "eta_c_generic": 0.18059696491788207,
+     "all": {
+      "flashinfer_fa2": 3844.1,
+      "triton_generic": 6700.1,
+      "torch_unfused": 14193.8
+     }
+    },
+    {
+     "B": 64,
+     "ctx": 8192,
+     "sq": 4,
+     "best": "flashinfer_fa2",
+     "t_best_us": 5115.903854370117,
+     "t_generic_us": 8825.85620880127,
+     "R": 0.5796495811101551,
+     "eta_c_best": 0.31536089815799095,
+     "eta_c_best_gemm": 0.576761410356285,
+     "eta_m_best": 0.1527740754576224,
+     "eta_c_generic": 0.18279881251580174,
+     "all": {
+      "flashinfer_fa2": 5115.9,
+      "triton_generic": 8825.9,
+      "torch_unfused": 18570.3
+     }
+    },
+    {
+     "B": 128,
+     "ctx": 8192,
+     "sq": 1,
+     "best": "flashinfer_fa2",
+     "t_best_us": 2769.9201107025146,
+     "t_generic_us": 6266.880035400391,
+     "R": 0.4419934792202456,
+     "eta_c_best": 0.2912279000701764,
+     "eta_c_best_gemm": 0.5326247336327165,
+     "eta_m_best": 0.5196412471172986,
+     "eta_c_generic": 0.12872083279802327,
+     "all": {
+      "flashinfer_fa2": 2769.9,
+      "triton_generic": 6266.9,
+      "torch_unfused": 11877.4
+     }
+    },
+    {
+     "B": 128,
+     "ctx": 8192,
+     "sq": 2,
+     "best": "flashinfer_fa2",
+     "t_best_us": 5237.760066986084,
+     "t_generic_us": 12762.11166381836,
+     "R": 0.4104148439505953,
+     "eta_c_best": 0.30802404344047135,
+     "eta_c_best_gemm": 0.5633430864639685,
+     "eta_m_best": 0.2826834618639055,
+     "eta_c_generic": 0.12641763972165243,
+     "all": {
+      "flashinfer_fa2": 5237.8,
+      "triton_generic": 12762.1,
+      "torch_unfused": 19978.2
+     }
+    },
+    {
+     "B": 128,
+     "ctx": 8192,
+     "sq": 3,
+     "best": "flashinfer_fa2",
+     "t_best_us": 7733.248233795166,
+     "t_generic_us": 18297.855377197266,
+     "R": 0.42263139993074367,
+     "eta_c_best": 0.3129388813655703,
+     "eta_c_best_gemm": 0.5723318002516001,
+     "eta_m_best": 0.1967984874589591,
+     "eta_c_generic": 0.1322577975242919,
+     "all": {
+      "flashinfer_fa2": 7733.2,
+      "triton_generic": 18297.9,
+      "torch_unfused": 28178.4
+     }
+    },
+    {
+     "B": 128,
+     "ctx": 8192,
+     "sq": 4,
+     "best": "flashinfer_fa2",
+     "t_best_us": 10216.447830200195,
+     "t_generic_us": 24523.775100708008,
+     "R": 0.41659360307480736,
+     "eta_c_best": 0.3158350262671431,
+     "eta_c_best_gemm": 0.5776285400433242,
+     "eta_m_best": 0.15300376304396324,
+     "eta_c_generic": 0.13157485156985554,
+     "all": {
+      "flashinfer_fa2": 10216.4,
+      "triton_generic": 24523.8,
+      "torch_unfused": 36609.0
+     }
+    },
+    {
+     "B": 256,
+     "ctx": 8192,
+     "sq": 1,
+     "best": "flashinfer_fa2",
+     "t_best_us": 5692.255973815918,
+     "t_generic_us": 13972.479820251465,
+     "R": 0.40739053103269923,
+     "eta_c_best": 0.2834299866038073,
+     "eta_c_best_gemm": 0.5183631825178852,
+     "eta_m_best": 0.5057273416240393,
+     "eta_c_generic": 0.1154666927531159,
+     "all": {
+      "flashinfer_fa2": 5692.3,
+      "triton_generic": 13972.5,
+      "torch_unfused": 23494.7
+     }
+    },
+    {
+     "B": 256,
+     "ctx": 8192,
+     "sq": 2,
+     "best": "flashinfer_fa2",
+     "t_best_us": 10699.775695800781,
+     "t_generic_us": 27014.144897460938,
+     "R": 0.39608048807076823,
+     "eta_c_best": 0.3015681973664669,
+     "eta_c_best_gemm": 0.5515360333117401,
+     "eta_m_best": 0.276758726583256,
+     "eta_c_generic": 0.11944527879953196,
+     "all": {
+      "flashinfer_fa2": 10699.8,
+      "triton_generic": 27014.1,
+      "torch_unfused": 39531.7
+     }
+    },
+    {
+     "B": 256,
+     "ctx": 8192,
+     "sq": 3,
+     "best": "flashinfer_fa2",
+     "t_best_us": 15200.25634765625,
+     "t_generic_us": 40258.56018066406,
+     "R": 0.37756582151581364,
+     "eta_c_best": 0.3184201629572228,
+     "eta_c_best_gemm": 0.582356479023848,
+     "eta_m_best": 0.20024551175286176,
+     "eta_c_generic": 0.12022457041414307,
+     "all": {
+      "flashinfer_fa2": 15200.3,
+      "triton_generic": 40258.6,
+      "torch_unfused": 56100.1
+     }
+    },
+    {
+     "B": 256,
+     "ctx": 8192,
+     "sq": 4,
+     "best": "flashinfer_fa2",
+     "t_best_us": 20546.560287475586,
+     "t_generic_us": 53605.377197265625,
+     "R": 0.38329289637987385,
+     "eta_c_best": 0.31408781067603403,
+     "eta_c_best_gemm": 0.5744330692845503,
+     "eta_m_best": 0.15215733836634482,
+     "eta_c_generic": 0.12038762667163055,
+     "all": {
+      "flashinfer_fa2": 20546.6,
+      "triton_generic": 53605.4,
+      "torch_unfused": 73277.4
+     }
+    },
+    {
+     "B": 512,
+     "ctx": 8192,
+     "sq": 1,
+     "best": "flashinfer_fa2",
+     "t_best_us": 11099.136352539062,
+     "t_generic_us": 26990.591049194336,
+     "R": 0.4112224268193775,
+     "eta_c_best": 0.29071740055432566,
+     "eta_c_best_gemm": 0.5316910845263496,
+     "eta_m_best": 0.5187303570377234,
+     "eta_c_generic": 0.11954951497457082,
+     "all": {
+      "flashinfer_fa2": 11099.1,
+      "triton_generic": 26990.6,
+      "torch_unfused": 46680.4
+     }
+    },
+    {
+     "B": 512,
+     "ctx": 8192,
+     "sq": 2,
+     "best": "flashinfer_fa2",
+     "t_best_us": 21265.40756225586,
+     "t_generic_us": 53615.61584472656,
+     "R": 0.39662712490035584,
+     "eta_c_best": 0.3034705127904807,
+     "eta_c_best_gemm": 0.5550151651042524,
+     "eta_m_best": 0.27850454195406565,
+     "eta_c_generic": 0.120364636980125,
+     "all": {
+      "flashinfer_fa2": 21265.4,
+      "triton_generic": 53615.6,
+      "torch_unfused": 79010.8
+     }
+    },
+    {
+     "B": 512,
+     "ctx": 8192,
+     "sq": 3,
+     "best": "flashinfer_fa2",
+     "t_best_us": 29853.696823120117,
+     "t_generic_us": 81008.60595703125,
+     "R": 0.36852500386138204,
+     "eta_c_best": 0.3242525126378242,
+     "eta_c_best_gemm": 0.5930232238458057,
+     "eta_m_best": 0.20391331292370207,
+     "eta_c_generic": 0.11949515847191697,
+     "all": {
+      "flashinfer_fa2": 29853.7,
+      "triton_generic": 81008.6,
+      "torch_unfused": 112263.4
+     }
+    },
+    {
+     "B": 512,
+     "ctx": 8192,
+     "sq": 4,
+     "best": "flashinfer_fa2",
+     "t_best_us": 40173.56872558594,
+     "t_generic_us": 107540.48156738281,
+     "R": 0.3735669409329727,
+     "eta_c_best": 0.3212771153938467,
+     "eta_c_best_gemm": 0.5875815399819205,
+     "eta_m_best": 0.15564013977851196,
+     "eta_c_generic": 0.12001850918944897,
+     "all": {
+      "flashinfer_fa2": 40173.6,
+      "triton_generic": 107540.5
+     }
+    }
+   ]
+  }
+ ]
+}

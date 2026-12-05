@@ -56,6 +56,7 @@ sources:
   anandtech_cmmb: {url: "https://www.anandtech.com/show/21333", accessed: 2026-12-04}
   samsung_cmmd: {url: "https://semiconductor.samsung.com/cxl-memory/cmm-d/", accessed: 2026-12-04}
   syn_ddr5_phy: {url: "https://www.synopsys.com/designware-ip/interface-ip/ddr/ddr54-phy.html", accessed: 2026-12-04}
+  sr_venice: {url: "https://www.storagereview.com/news/amd-posts-the-full-epyc-9006-sku-list-31-venice-parts-from-700-to-14904-across-sp7-and-sp8", accessed: 2026-12-04}
   semi_rubin_cpx: {url: "https://newsletter.semianalysis.com/p/another-giant-leap-the-rubin-cpx-specialized-accelerator-rack", accessed: 2026-12-04}
   syn_lp5x_phy: {url: "https://www.synopsys.com/designware-ip/interface-ip/ddr/lpddr5x54x-phy.html", accessed: 2026-12-04}
 
@@ -122,7 +123,7 @@ host_and_compute_chips:
     ddr5_channels: {value: 12, tag: vendor_spec, src: amd_9005_datasheet}
     max_speed_1dpc_mts: {value: 6400, tag: vendor_spec, src: amd_9005_datasheet, note: "Phoronix: 6400 validated only for select configs; Heise saw 6000"}
     max_speed_2dpc_mts: {value: 6000, tag: vendor_spec, src: amd_9005_arch, note: "AMD doc; board vendors list as low as 4400 MT/s for 2DPC (Supermicro AS-2115HS)"}
-    board_2dpc_example_mts: {value: 4400, tag: vendor_spec, src: smc_2115hs}
+    board_2dpc_example_mts: {value: 4400, tag: vendor_spec, src: smc_2115hs, note: "Gigabyte EPYC 9005 boards list 3600-4000 MT/s at 2DPC (price survey notes)"}
     max_capacity_per_socket_tb: {value: 6, tag: vendor_spec, src: amd_9005_datasheet, note: "datasheet lists '12/6 TB' (2-socket / 1-socket) with 2DPC"}
     peak_bw_per_socket_gbs_6400: {value: 614.4, tag: derived, note: "12 x 6400 MT/s x 8 B"}
     peak_bw_per_socket_gbs_6000: {value: 576.0, tag: derived}
@@ -132,6 +133,18 @@ host_and_compute_chips:
       epyc_9755: {cores: 128, tdp_w: 500, list_usd_1ku: 12984, tag: vendor_spec, src: amd_9005_launch}
       epyc_9575f: {cores: 64, tdp_w: 400, list_usd_1ku: 9238, tag: vendor_spec, src: amd_9575f}
     avx512: {value: "full 512-bit datapath on Zen 5", tag: vendor_spec, src: amd_9005_arch}
+  amd_epyc_9006_venice:
+    name: AMD EPYC 9006 (Venice, Zen 6), sockets SP7 (16 ch) and SP8 (8 ch)
+    sp7_ddr5_channels: {value: 16, tag: vendor_spec, src: sr_venice}
+    sp7_peak_bw_gbs: {value: 1024, tag: vendor_spec, src: sr_venice, note: "16 ch x 8000 MT/s x 8 B (RDIMM); per AMD SKU list as reported"}
+    sp8_ddr5_channels: {value: 8, tag: vendor_spec, src: sr_venice}
+    sp8_peak_bw_gbs: {value: 512, tag: vendor_spec, src: sr_venice}
+    skus:
+      epyc_9016: {cores: 8, socket: SP8, tdp_w: 130, list_usd_1ku: 700, tag: vendor_spec, src: sr_venice}
+      epyc_9116: {cores: 16, socket: SP8, tdp_w: 160, list_usd_1ku: 1200, tag: vendor_spec, src: sr_venice}
+      epyc_9556: {cores: 64, socket: SP7, tdp_w: 300, list_usd_1ku: 8008, tag: vendor_spec, src: sr_venice}
+      epyc_9756: {cores: 128, socket: SP7, tdp_w: 500, list_usd_1ku: 12498, tag: vendor_spec, src: sr_venice}
+    observation: "A cheap 8-core SP8 part gives 512 GB/s for $700: the lowest-cost commodity 'bandwidth node' compute today, ~$1.4 per GB/s of CPU (memory extra). [derived]"
   intel_xeon6_6900p:
     name: Intel Xeon 6 6900P (Granite Rapids-AP)
     ddr5_channels: {value: 12, tag: vendor_spec, src: wwt_xeon6, note: "1 DIMM per channel only"}

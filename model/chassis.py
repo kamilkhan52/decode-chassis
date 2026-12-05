@@ -58,6 +58,11 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
     lanes = d.lanes if d.chips > 1 else 0
     area = (g(S["base_mm2"]) + d.units * g(M["phy_mm2"]) + lanes * g(F["serdes_mm2_per_lane"])
             + fp8 / 1e12 / g(S["fp8_tflops_per_mm2"]))
+    # Pad-limited dies: memory interfaces and SerDes need die edge. Grow the die until its usable perimeter fits.
+    shore = d.units * g(M["shoreline_mm"]) + lanes * g(F["serdes_shoreline_mm"])
+    side_min = shore / (4 * S["usable_perimeter"])
+    pad_limited = side_min ** 2 > area
+    area = max(area, side_min ** 2)
     if area > S["max_die_mm2"]:
         return None
     # Die cost: gross dies per 300 mm wafer, Poisson yield.
@@ -96,7 +101,7 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
     dev = dict(bw=bw, cap=mem_gb * 1e9, fp4=2 * fp8, fp8=fp8, bf16=fp8 / 2,
                link=max(lanes, 1) * F["lane_gbs"] * 1e9, scaleout=max(lanes, 1) * F["lane_gbs"] * 1e9,
                nvl_domain=n, hopper=False)
-    return dict(design=d, scen=scen, die_mm2=area, die_usd=die_usd, chip_usd=chip_usd, chip_w=chip_w,
+    return dict(design=d, scen=scen, die_mm2=area, pad_limited=pad_limited, die_usd=die_usd, chip_usd=chip_usd, chip_w=chip_w,
                 mem_gb_total=n * mem_gb, bw_total_tbs=n * bw / 1e12, fp8_total_pf=n * fp8 / 1e15,
                 power_w=power, board_m2=board_m2, parts=parts, bom_usd=bom, price_usd=price, device=dev)
 
@@ -180,7 +185,7 @@ def design_space(I: dict = INPUTS):
 
 def as_row(b: dict, ev: dict | None) -> dict:
     d = asdict(b["design"])
-    row = dict(**d, scen=b["scen"], die_mm2=round(b["die_mm2"], 1), chip_usd=round(b["chip_usd"]),
+    row = dict(**d, scen=b["scen"], die_mm2=round(b["die_mm2"], 1), pad_limited=b["pad_limited"], chip_usd=round(b["chip_usd"]),
                chip_w=round(b["chip_w"]), mem_tb=round(b["mem_gb_total"] / 1e3, 3),
                bw_tbs=round(b["bw_total_tbs"], 2), fp8_pf=round(b["fp8_total_pf"], 2), power_kw=round(b["power_w"] / 1e3, 2),
                board_m2=round(b["board_m2"], 2), price_usd=round(b["price_usd"]),

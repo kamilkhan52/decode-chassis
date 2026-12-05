@@ -15,8 +15,8 @@ memories:
     note: "Long-term-agreement price; spot HBM3e ~$58/GB (prices.csv) would quadruple this"
   gddr7_32gbps:
     label: "GDDR7 device, 32 Gb/s, 2 GB (16 Gb)"
-    usd_per_gb: {low: 20, mid: 30, high: 45, tag: estimate,
-                 src: "no public GDDR7 price; assume DDR5 contract $/GB x1.0-1.5 (TrendForce 4Q26: GDDR7 supply tight, prices rising)"}
+    usd_per_gb: {low: 10, mid: 15, high: 23, tag: press_report,
+                 src: "assets/prices_additions_2026-12-04b: 2 GB part ~$20, 3 GB $60-70 (mid-2026 supply-chain reports); GDDR6 spot $12.56/GB 2026-11-23. Was an assumption of $20-45 until session 3."}
     unit_gb: 2
     unit_gbs: 128
   lpddr5x_x16_die:

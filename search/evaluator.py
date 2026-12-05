@@ -93,6 +93,7 @@ MEM = {
     "socamm2": dict(bits=128, rate="lpddr5x_pin_rate", caps=(96, 192, 256)),
 }
 LIMITS = dict(flop_per_byte=(10, 2000), serdes_lanes=(1, 64), chips=(1, 256))
+RATE_CAP = {("socamm2", None): 9.6, ("gddr7", 6.0): 28.0, ("lpddr5x", 16.0): 9.6}     # v4.2, see _validate_one
 
 
 def _case(c):
@@ -183,6 +184,13 @@ def _validate_one(d: dict, E: dict, second: bool = False) -> dict:
     cap = float(d["capacity_gb_per_unit"])
     if cap not in spec["caps"]:
         raise ValueError(f"capacity_gb_per_unit must be one of {spec['caps']} for {mem}")
+    # v4.2 (review finding 3): pin rate is coupled to the package build. SOCAMM2 modules run 9.6 GT/s
+    # (socamm2_module_footprint note; JESD328); GDDR7 in clamshell (6 GB per x32 position) ships at 28 Gb/s (RTX PRO
+    # 6000, gddr7_pin_rate note); 16 GB per x16 LPDDR5X needs a tall stack, which ships at the server grade 9.6, not the
+    # phone grade 10.7 [estimate].
+    rmax = RATE_CAP.get((mem, cap), RATE_CAP.get((mem, None)))
+    if rmax is not None and rate > rmax + 1e-9:
+        raise ValueError(f"pin_rate_gbps {rate} above {rmax} for {mem} at {cap:g} GB per unit (package build limit)")
     out = dict(memory=mem, pin_rate_gbps=rate, capacity_gb_per_unit=cap)
     return out if second else _validate_common(d, out)
 
@@ -251,6 +259,14 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
         S["package_usd"] = {s: S["package_usd"][s] + x["pkg_usd_fixed"][s] + u * x["attach_usd"][s]
                             for s in ("low", "mid", "high")}
         M = I["memory"]["custom_dram"]
+        # v4.2 (review finding 4): a failed die attach scraps the package, so logic die, package and in-package DRAM
+        # are paid for 1 / y^dies times (search/device.py ATTACH_YIELD).
+        from search.device import ATTACH_YIELD
+        for s in ("low", "mid", "high"):
+            f = ATTACH_YIELD[s] ** -u
+            S["package_usd"][s] *= f
+            S["wafer_usd"][s] *= f
+            M["usd_per_gb"][s] *= f
     else:
         M = I["memory"][d["memory"]]
         M["unit_gbs"] = MEM[d["memory"]]["bits"] * d["pin_rate_gbps"] / 8

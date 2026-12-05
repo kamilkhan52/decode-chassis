@@ -3,7 +3,7 @@
 The commodity memory types (GDDR7, LPDDR5X, DDR5 RDIMM, SOCAMM2) are fixed parts. The one new memory organisation the
 sourced envelope can bound today is a DRAM die built on a commodity DRAM process but with a die-to-die (UCIe-class)
 interface instead of a JEDEC one, placed in the chip's package:
-  * package "standard": organic substrate, UCIe-S class (0.22-2.2 Tb/s per mm of die edge, 0.52-1.0 pJ/bit, reach
+  * package "standard": organic substrate, UCIe-S class (0.224-1.79 Tb/s per mm of die edge, 0.52-1.0 pJ/bit, reach
     <= 25 mm); substrate <= 100 x 100 mm;
   * package "advanced": silicon interposer or bridge, UCIe-A class (1.3-10.5 Tb/s/mm, 0.29-0.6 pJ/bit, reach <= 2 mm);
     CoWoS-S interposer area and package cost read from the envelope (interposer_area_2p5d low, advanced_package_cost).
@@ -21,9 +21,10 @@ and the evaluator derives the rest (envelope entry names in brackets; [estimate]
     is almost all area, 0.431/0.25 = 1.72, so its premium beyond area is about 1.0];
   * energy per bit = activation (0.05/0.11/0.30) + on-die datapath (dram_on_die_datapath: 2.24/2.5/3.1) + link energy
     interpolated in the package class's range by the chosen edge density (faster, denser links cost more);
-  * package: die attach $2/4/8 per DRAM die [estimate]; advanced adds $700/1,000/1,100 per package
-    (advanced_package_cost) and the interposer area limit; standard has the substrate area limit [estimate, envelope
-    note on interposer_area_2p5d].
+  * package: die attach $2/4/8 per DRAM die [estimate]; advanced adds advanced_package_cost per package and the
+    interposer area limit; standard has the substrate area limit [estimate, envelope note on interposer_area_2p5d].
+v4.2 (session 10): DRAM-side PHY at 5.5x area (DRAM-process logic), attach yield per die (evaluator), density credit
+floored at the DDR5 basis, advanced-package link capped at 3.2 Tb/s/mm, lateral link reach in the floorplan.
 Returns a memory entry in chassis_inputs format plus package adders, so model/chassis.py `build` prices it unchanged.
 """
 from __future__ import annotations
@@ -66,6 +67,16 @@ def column_path_limit_gbs(density: float, table=None) -> float:
 
 
 PHY_DEPTH_MM = dict(low=0.6, mid=1.0, high=1.5)
+# v4.2 (session 10, review finding 2): the DRAM side of the link is built on the DRAM process, whose logic is ~10x less
+# dense (dram_process_logic_density_penalty). The digital share of a die-to-die PHY (adapter, lane repair, sideband,
+# clocking logic) is taken as one half [estimate], so the DRAM-side PHY is 0.5 + 0.5 x 10 = 5.5x the logic-side area.
+DRAM_PHY_DIGITAL_SHARE = 0.5
+DRAM_LOGIC_PENALTY = 10.0
+DRAM_PHY_AREA_FACTOR = (1 - DRAM_PHY_DIGITAL_SHARE) + DRAM_PHY_DIGITAL_SHARE * DRAM_LOGIC_PENALTY
+# v4.2 (review finding 4): every DRAM die attached in the package can fail at assembly and scrap the whole package
+# (logic die, substrate and the other DRAM dies). Per-die attach yield 0.999 / 0.998 / 0.995 (favourable / mid /
+# unfavourable) [estimate: known-good-die flows for 2.5D assembly report 99.5-99.9 % per attach]. Package yield = y^dies.
+ATTACH_YIELD = dict(low=0.999, mid=0.998, high=0.995)
 PREMIUM = dict(low=1.1, mid=1.25, high=1.5)
 ATTACH_USD = dict(low=2, mid=4, high=8)
 ACT_PJ = dict(low=0.05, mid=0.11, high=0.30)
@@ -127,8 +138,10 @@ def memory_entry(dev: dict, E: dict) -> dict:
              cap_gb_options=[cap / 8], max_units_per_chip=64)
     m["phy_mm2"] = {s: edge * PHY_DEPTH_MM[s] for s in SCENS}
     m["shoreline_mm"] = {s: edge for s in SCENS}
-    die = {s: array_mm2 + edge * PHY_DEPTH_MM[s] for s in SCENS}
-    m["usd_per_gb"] = {s: price[{"low": "low", "mid": "typical", "high": "high"}[s]] * 8 * (REF_DENSITY / dens)
+    die = {s: array_mm2 + edge * PHY_DEPTH_MM[s] * DRAM_PHY_AREA_FACTOR for s in SCENS}
+    # v4.2 (review finding 6): a die denser than the D1b reference is not cheaper per bit than DDR5 (its node costs more
+    # per wafer, and the price is the D1b one), so the density credit is floored at 1.
+    m["usd_per_gb"] = {s: price[{"low": "low", "mid": "typical", "high": "high"}[s]] * 8 * max(1.0, REF_DENSITY / dens)
                        * (die[s] / array_mm2) * PREMIUM[s] for s in SCENS}
     m["io_pj_per_bit"] = {s: ACT_PJ[s] + dp[{"low": "low", "mid": "typical", "high": "high"}[s]] + link_pj for s in SCENS}
     m["board_mm2_per_unit"] = {s: die[s] * 1.5 for s in SCENS}          # in the package, with spacing [estimate]
@@ -162,23 +175,36 @@ def floorplan(logic_mm2: float, units: int, dram_mm2: float, package: str, link_
     cannot face a ring-0 DRAM die; it removes whole ring-0 slots."""
     a = math.sqrt(logic_mm2)
     best = None
-    for r in ASPECTS:
-        w, L = math.sqrt(dram_mm2 / r), math.sqrt(dram_mm2 * r)
+    for aspect in ASPECTS:
+        w, L = math.sqrt(dram_mm2 / aspect), math.sqrt(dram_mm2 * aspect)
         if w + 1e-9 < link_edge_mm:
             continue
         placed, k = 0, 0
         while placed < units:
-            if GAP_MM + k * (L + GAP_MM) > REACH_MM[package] + 1e-9:
+            r = GAP_MM + k * (L + GAP_MM)                 # radial distance of ring k's link edge from the chip edge
+            if r > REACH_MM[package] + 1e-9:
                 break
             side = a + 2 * k * (L + GAP_MM)
-            n = 4 * int(side // (w + GAP_MM))
+            per_side = int(side // (w + GAP_MM))
+            # v4.2 (review finding 1): dies near the ends of an outer ring sit beyond the chip's corner; their link
+            # length is the 45-degree-routed distance to the nearest chip edge point, max(r, o) + (sqrt2 - 1) min(r, o),
+            # with o the lateral overhang of the die's near edge past the chip side.
+            n_ok = 0
+            for i in range(per_side):
+                x = -side / 2 + (w + GAP_MM) / 2 + i * (w + GAP_MM)        # slot centre along the side
+                o = max(0.0, abs(x) - w / 2 - a / 2)
+                if max(r, o) + (math.sqrt(2) - 1) * min(r, o) <= REACH_MM[package] + 1e-9:
+                    n_ok += 1
+            n = 4 * n_ok
             if k == 0 and reserved_edge_mm > 0:
                 n -= math.ceil(reserved_edge_mm / (w + GAP_MM) - 1e-9)
             placed += max(n, 0)
             k += 1
+            if n_ok == 0:
+                break
         if placed >= units:
             outer = a + 2 * k * (L + GAP_MM)
-            cand = dict(ok=True, rings=k, side_mm=outer, area_mm2=outer ** 2, aspect=r, why="")
+            cand = dict(ok=True, rings=k, side_mm=outer, area_mm2=outer ** 2, aspect=aspect, why="")
             if best is None or cand["area_mm2"] < best["area_mm2"]:
                 best = cand
     if best is None:

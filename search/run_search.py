@@ -21,8 +21,8 @@ lanes through switches, in the space and power of one HGX B300 server (10 rack u
 
 design() must return a dict with exactly these keys:
   memory: "gddr7" | "lpddr5x" | "ddr5_rdimm" | "socamm2"
-  pin_rate_gbps: per-pin data rate inside the sourced envelope (gddr7 28-30; lpddr5x and socamm2 8.533-10.7;
-                 ddr5_rdimm 4.8-8.0)
+  pin_rate_gbps: per-pin data rate inside the sourced envelope (gddr7 28-30, but at most 28 with 6 GB clamshell;
+                 lpddr5x 8.533-10.7, but at most 9.6 with 16 GB per channel; socamm2 8.533-9.6; ddr5_rdimm 4.8-8.0)
   units_per_chip: integer; x32 GDDR7 devices (max 16), x16 LPDDR5X channels (max 64), RDIMM channels (max 12) or
                   SOCAMM2 modules (max 8)
   capacity_gb_per_unit: gddr7 2/3/4/6, lpddr5x 2/4/8/16, ddr5_rdimm 16/32/64/128, socamm2 96/192/256
@@ -40,7 +40,9 @@ Or a custom memory die: memory "custom_dram" with a "device" dict instead of pin
   units_per_chip then counts DRAM dies per chip (max 64; the package area limits it further; the dies sit in rings
   around the chip within the link's reach, and the first ring cannot use the chip edge taken by SerDes lanes). The die-to-die link must
   fit on one edge of the DRAM die, and the evaluator prices the die by its area at the 2026 DRAM price per Gb with a
-  custom-die premium.
+  custom-die premium (no discount for densities above DDR5's). The DRAM-side link circuits are built on the DRAM process
+  and take 5.5x the logic-side PHY area; each die attached risks the package (0.2 % per die at mid), and outer-ring dies
+  must reach the chip within the link's reach, including any sideways offset past the chip's corners.
 Optionally, each chip may carry a second, different commodity memory type that holds the KV cache, while the first
 memory ("memory", which may be custom_dram) then holds only the weights:
   second_memory: {"memory": ..., "pin_rate_gbps": ..., "units_per_chip": ..., "capacity_gb_per_unit": ...} with the same

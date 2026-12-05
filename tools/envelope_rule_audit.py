@@ -4,9 +4,8 @@ For each design (seeds, and every scored program of a run's latest checkpoint) i
   * chip (package) power at mid and at unfavourable energy inputs, against cooled_device_power (1,000 W air ceiling,
     1,400 W liquid-cooled shipping parts);
   * die-edge use: memory + SerDes shoreline / usable perimeter (the evaluator grows the die to fit, so this is <= 1);
-  * custom DRAM die: chosen die-to-die edge density against the densest interface a DRAM-process die ships with
-    (HBM3E: 1,024 pins x 9.4-9.8 Gb/s over the host PHY's 5-7.5 mm of edge, hbm_phy_shoreline_mm), i.e. the envelope's
-    "logic on a DRAM die pays the DRAM-process penalty" rule applied to the DRAM side of the link;
+  * custom DRAM die: chosen die-to-die edge density against search/device.py DRAM_PROCESS_D2D_MAX (advanced package
+    only; the DRAM side of the link is on a DRAM process);
   * custom DRAM die floorplan: whether the ring-0 dies still fit when the logic die's SerDes edge is taken out of the
     ring-0 side length (v4.1 places DRAM dies on the whole logic-die perimeter).
 
@@ -28,9 +27,6 @@ from search import evaluator as EV  # noqa: E402
 from search import device as DV  # noqa: E402
 
 COOLED_W = dict(air=1000.0, liquid=1400.0)          # cooled_device_power low / high
-# Densest shipping DRAM-process die interface: HBM3E, 1,024 x 9.4 Gb/s (GUC PHY rating) = 9.6 Tb/s over 5-7.5 mm of
-# host edge (hbm_phy_shoreline_mm low-typical) = 1.3-1.9 Tb/s/mm. [estimate from envelope entries]
-DRAM_PROCESS_D2D_TBPS_PER_MM = 9.6 / 5.0
 
 
 def latest_checkpoint(run: pathlib.Path) -> pathlib.Path | None:
@@ -102,7 +98,8 @@ def audit(d: dict) -> dict:
     if d["memory"] == "custom_dram":
         dv = d["device"]
         out.update(package=dv["package"], d2d_tbps_per_mm=dv["d2d_tbps_per_mm"],
-                   d2d_above_dram_process=dv["d2d_tbps_per_mm"] > DRAM_PROCESS_D2D_TBPS_PER_MM + 1e-9,
+                   d2d_above_dram_process=(DV.DRAM_PROCESS_D2D_MAX[dv["package"]] is not None
+                                           and dv["d2d_tbps_per_mm"] > DV.DRAM_PROCESS_D2D_MAX[dv["package"]] + 1e-9),
                    floorplan_ok_minus_serdes=floorplan_minus_serdes(b["die_mm2"], d["units_per_chip"],
                                                                     x["dram_die_mm2"]["mid"], dv["package"],
                                                                     x["edge_mm"], serdes))

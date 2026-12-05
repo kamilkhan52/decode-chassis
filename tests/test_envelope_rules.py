@@ -27,7 +27,8 @@ SEED_GDDR7 = ROOT / "search" / "seeds" / "exp14" / "gddr7_exp10_best.py"       #
 # A distinctive fragment of each evaluator_rules line -> the test(s) that cover it ("n/a: reason" where the design
 # language has no such part; the n/a reasons are themselves pinned by tests below).
 RULES = {
-    "In-envelope test": ["test_r01_device_parameters_inside_envelope", "test_r01_commodity_pin_rates_inside_envelope"],
+    "In-envelope test": ["test_r01_device_parameters_inside_envelope", "test_r01_commodity_pin_rates_inside_envelope",
+                         "test_r01_pin_rate_coupled_to_package_build"],
     "High Bandwidth Flash": ["test_r02_null_bounded_entries_unavailable"],
     "Do not let a design set coupled quantities": ["test_r00_design_cannot_declare_derived_quantities"],
     "HBM stack bandwidth": ["test_r03_no_hbm_part_and_hbm_class_die_within_stack_share"],
@@ -36,10 +37,12 @@ RULES = {
                                         "test_r05_internal_to_pin_ratio_cannot_bind"],
     "NAND deliverable bandwidth": ["test_r06_r10_no_nand_in_design_language"],
     "Near-bank compute": ["test_r07_no_near_bank_compute"],
-    "Logic placed on a DRAM die": ["test_r08_dram_process_link_density_cap"],
+    "Logic placed on a DRAM die": ["test_r08_dram_process_link_density_cap", "test_r08_dram_side_phy_area_penalty"],
     "Any off-die memory interface consumes die edge": ["test_r09_shoreline_fits_usable_perimeter",
                                                        "test_r09_pad_limited_die_is_priced_at_grown_area",
-                                                       "test_r09_floorplan_ring0_excludes_serdes_edge"],
+                                                       "test_r09_floorplan_ring0_excludes_serdes_edge",
+                                                       "test_r09_floorplan_lateral_reach",
+                                                       "test_r09_rejects_exp14_winning_floorplan"],
     "Streaming weights or live KV from NAND": ["test_r06_r10_no_nand_in_design_language"],
     "Power: module or package power": ["test_r11_package_power_guard", "test_r11_language_cannot_exceed_liquid_ceiling",
                                        "test_r11_box_per_u_and_rack"],
@@ -121,10 +124,13 @@ def test_r04_custom_die_is_one_flat_die():
 
 
 def test_r05_activation_limit():
-    hi = ENV["dram_activation_limited_bandwidth_per_die_GBps"]["high"]
+    """The activation term (4 x page / tFAW) cannot bind: every column-path class is below its lowest sourced value, so
+    the column path (next test) is the binding term. Pinned so that a change to either table is noticed."""
+    act_lo = ENV["dram_activation_limited_bandwidth_per_die_GBps"]["low"]
+    assert max(bw for _, bw in dv.COLUMN_PATH) <= act_lo
     with pytest.raises(ValueError):
         ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "bit_density_gbit_mm2": 0.18,
-                                          "bandwidth_per_die_gbs": hi + 1}})
+                                          "bandwidth_per_die_gbs": ENV["dram_activation_limited_bandwidth_per_die_GBps"]["high"] + 1}})
 
 
 @pytest.mark.parametrize("dens,limit", [(0.17, 150.0), (0.198, 150.0), (0.2, 120.0), (0.25, 120.0), (0.3, 51.2),
@@ -211,13 +217,71 @@ def test_r09_pad_limited_die_is_priced_at_grown_area():
 
 def test_r09_floorplan_ring0_excludes_serdes_edge():
     """v4.2: ring-0 DRAM dies cannot face the logic-die edge that carries SerDes (or a second memory's PHYs)."""
-    # 4 dies of 162 mm2 (12.7 mm square) around an 11 mm logic die on an interposer: 4 slots without SerDes, 3 with.
+    # 4 dies of 162 mm2 around an 11 mm logic die on an interposer: only at aspect 3 (7.3 x 22 mm) do 4 fit in ring 0
+    # without SerDes; with 7.9 mm of SerDes edge, 3.
     assert dv.floorplan(122, 4, 162, "advanced", 2.0)["ok"]
     assert not dv.floorplan(122, 4, 162, "advanced", 2.0, reserved_edge_mm=7.9)["ok"]
     d = ev.validate(CUSTOM)
     _, I = ev.build_design(d)
     assert ev._reserved_edge(d, I, "mid") == pytest.approx(16 * I["fabric"]["serdes_shoreline_mm"]["mid"])
     assert ev._reserved_edge({**d, "chips": 1}, I, "mid") == 0.0
+
+
+def test_r09_floorplan_lateral_reach():
+    """v4.2 (review finding 1): outer-ring dies past the chip's corners must still reach the chip: the 45-degree-routed
+    distance from the die's near edge to the nearest chip-edge point must be within the link reach."""
+    # Ring 1 of 99 mm2 dies (aspect 3: 5.7 x 17.2 mm) around a 571 mm2 chip (23.9 mm): radial 19.2 mm; the end slots
+    # overhang the chip side by ~16 mm, so their routed distance is ~26 mm > 25 mm: only the middle slots count.
+    fp = dv.floorplan(571, 48, 99, "standard", 1.5)
+    assert not fp["ok"]
+    fp = dv.floorplan(571, 30, 99, "standard", 1.5)
+    assert fp["ok"]
+    assert fp["aspect"] in dv.ASPECTS
+    # A one-ring placement never overhangs, so the advanced package (2 mm reach) is unchanged.
+    assert dv.floorplan(800, 8, 60, "advanced", 0.5)["ok"]
+
+
+def test_r09_rejects_exp14_winning_floorplan():
+    # The v4.1 winner fit 54 small dies on paper by using radial distance alone and logic-process PHY area.
+    winner = dict(memory="custom_dram", device=dict(package="standard", die_capacity_gbit=18,
+                  bit_density_gbit_mm2=0.25, bandwidth_per_die_gbs=120, d2d_tbps_per_mm=1.79),
+                  units_per_chip=54, flop_per_byte=205, serdes_lanes=26, chips=16)
+    result = ev.score(ev.validate(winner), cases=ev.SEARCH[:1])
+    assert result["combined_score"] == 0
+    assert "54 DRAM dies" in result["error"] and "link reach" in result["error"]
+
+
+def test_r08_dram_side_phy_area_penalty():
+    """v4.2 (review finding 2): the DRAM-side link PHY is built on the DRAM process; its digital half pays the 10x
+    logic-density penalty (dram_process_logic_density_penalty), so it is 5.5x the logic-side PHY area."""
+    assert dv.DRAM_LOGIC_PENALTY == ENV["dram_process_logic_density_penalty"]["typical"]
+    x = dv.memory_entry(ev.validate(CUSTOM)["device"], ENV)
+    arr = CUSTOM["device"]["die_capacity_gbit"] / CUSTOM["device"]["bit_density_gbit_mm2"]
+    assert x["dram_die_mm2"]["mid"] == pytest.approx(arr + x["memory"]["phy_mm2"]["mid"] * 5.5)
+
+
+def test_r01_pin_rate_coupled_to_package_build():
+    """v4.2 (review finding 3): SOCAMM2 at most 9.6 GT/s; GDDR7 clamshell (6 GB) at most 28 Gb/s; 16 GB per x16
+    LPDDR5X at most 9.6."""
+    for mem, cap, ok, bad in (("socamm2", 192, 9.6, 10.7), ("gddr7", 6, 28.0, 30.0), ("lpddr5x", 16, 9.6, 10.7)):
+        base = {**GDDR7, "memory": mem, "capacity_gb_per_unit": cap, "units_per_chip": 4}
+        ev.validate({**base, "pin_rate_gbps": ok})
+        with pytest.raises(ValueError, match="package build"):
+            ev.validate({**base, "pin_rate_gbps": bad})
+    ev.validate({**GDDR7, "capacity_gb_per_unit": 3, "pin_rate_gbps": 30.0})        # non-clamshell keeps 30
+
+
+def test_custom_die_attach_yield_and_price_floor():
+    """v4.2 (review findings 4, 6): more dies per package cost more per die (attach yield); a die denser than D1b is not
+    priced below the DDR5 basis."""
+    base = {**CUSTOM, "units_per_chip": 8}
+    b8, _ = ev.build_design(ev.validate(base))
+    b16, _ = ev.build_design(ev.validate({**base, "units_per_chip": 16}))
+    per_gb = lambda b: b["parts"]["memory"] / b["mem_gb_total"]  # noqa: E731
+    assert per_gb(b16) > per_gb(b8)
+    dense = dv.memory_entry({**CUSTOM["device"], "bit_density_gbit_mm2": 0.565, "bandwidth_per_die_gbs": 51.2}, ENV)
+    ref = dv.memory_entry({**CUSTOM["device"], "bit_density_gbit_mm2": dv.REF_DENSITY, "bandwidth_per_die_gbs": 51.2}, ENV)
+    assert dense["memory"]["usd_per_gb"]["mid"] >= 0.99 * ref["memory"]["usd_per_gb"]["mid"]
 
 
 # ------------------------------------------------------------------ power
@@ -233,21 +297,32 @@ def test_r11_package_power_guard(monkeypatch):
 
 
 def test_r11_language_cannot_exceed_liquid_ceiling():
-    """Pins why the 1,400 W guard does not bind today. In the provisioning setting (mid areas, unfavourable energy) the
-    upper bound is a whole 800 mm2 die of compute, 64 lanes and the most memory power a chip can carry (64 custom dies at
-    150 GB/s, which exceeds 16 GDDR7 devices): about 1,330 W. (Mixing the densest compute with the worst energy would
-    reach about 1,450 W, which no scored setting does.) The 1,000 W air ceiling could bind; tools/envelope_rule_audit.py
-    reports it, and no seed or EXP14 design comes near (max 564 W)."""
+    """Bound every memory combination at the provisioning area's mid inputs and worst energy."""
     d = ev.validate(ev.load_design(str(SEED_GDDR7)))
-    _, I = ev.build_design(d)
-    S, F = I["silicon"], I["fabric"]
-    comp = (S["max_die_mm2"] - S["base_mm2"]["mid"]) * S["fp8_tflops_per_mm2"]["mid"] * S["fp8_w_per_tflops"]["high"]
-    lanes = 64 * 2 * F["lane_gbs"] * 1e9 * 8 * F["serdes_pj_per_bit"]["high"] * 1e-12
-    x = dv.memory_entry(dict(package="standard", die_capacity_gbit=8, bit_density_gbit_mm2=0.17,
-                             bandwidth_per_die_gbs=150, d2d_tbps_per_mm=1.79), ENV)
-    mem = max(64 * 150e9 * 8 * x["memory"]["io_pj_per_bit"]["high"],
-              16 * 120e9 * 8 * I["memory"]["gddr7"]["io_pj_per_bit"]["high"]) * 1e-12
-    bound = comp + lanes + mem + 20
+    _, inputs = ev.build_design(d)
+    silicon, fabric = inputs["silicon"], inputs["fabric"]
+    logic_w_per_mm2 = silicon["fp8_tflops_per_mm2"]["mid"] * silicon["fp8_w_per_tflops"]["high"]
+    compute_w = (silicon["max_die_mm2"] - silicon["base_mm2"]["mid"]) * logic_w_per_mm2
+    lane_w = 2 * fabric["lane_gbs"] * 1e9 * 8 * fabric["serdes_pj_per_bit"]["high"] * 1e-12
+    lane_delta = ev.LIMITS["serdes_lanes"][1] * max(0, lane_w - fabric["serdes_mm2_per_lane"]["mid"] * logic_w_per_mm2)
+
+    def memory_delta(memory, bandwidth_gbs):
+        # PHY area displaces compute. Start from a full die of compute and bound the extra watts per memory unit.
+        io_w = bandwidth_gbs * 1e9 * 8 * memory["io_pj_per_bit"]["high"] * 1e-12
+        return memory["max_units_per_chip"] * max(0, io_w - memory["phy_mm2"]["mid"] * logic_w_per_mm2)
+
+    commodity = []
+    for kind, spec in ev.MEM.items():
+        pin_rate = ENV[spec["rate"]]["high"] * spec.get("rate_scale", 1)
+        commodity.append(memory_delta(inputs["memory"][kind], spec["bits"] * pin_rate / 8))
+    custom = []
+    widest_datapath = max(bw for _, bw in dv.COLUMN_PATH)
+    for package, spec in dv.PKG.items():
+        density = min(ENV[spec["shore"]]["high"], dv.DRAM_PROCESS_D2D_MAX[package] or float("inf"))
+        entry = dv.memory_entry(dict(package=package, die_capacity_gbit=8, bit_density_gbit_mm2=0.17,
+                                     bandwidth_per_die_gbs=widest_datapath, d2d_tbps_per_mm=density), ENV)
+        custom.append(memory_delta(entry["memory"], widest_datapath))
+    bound = compute_w + lane_delta + max(commodity + custom) + max(commodity) + 20
     assert ENV["cooled_device_power"]["low"] < bound < ev.COOLED_DEVICE_W
 
 

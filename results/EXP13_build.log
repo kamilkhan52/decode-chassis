@@ -1,0 +1,34 @@
+Using CPython 3.12.13
+Creating virtual environment at: python/aisim/.venv
+Resolved 156 packages in 19ms
+   Building aisim @ file:///Users/kamil/decode-chassis/ext/aisim-chassis/python/aisim
+Downloading pygments (1.2MiB)
+Downloading scipy (19.4MiB)
+Downloading bokeh (6.1MiB)
+Downloading numpy (5.1MiB)
+Downloading pandas (9.4MiB)
+Downloading matplotlib (7.8MiB)
+Downloading pydantic-core (1.8MiB)
+Downloading sqlalchemy (2.1MiB)
+Downloading plotly (9.5MiB)
+Downloading hf-xet (3.4MiB)
+Downloading pyarrow (33.4MiB)
+Downloading grpcio (11.6MiB)
+Downloading grpcio-tools (5.7MiB)
+Downloading fonttools (2.7MiB)
+Downloading tensorstore (14.7MiB)
+ Downloaded pygments
+ Downloaded pydantic-core
+ Downloaded sqlalchemy
+ Downloaded fonttools
+ Downloaded hf-xet
+ Downloaded numpy
+ Downloaded bokeh
+ Downloaded grpcio-tools
+ Downloaded matplotlib
+ Downloaded pandas
+ Downloaded plotly
+ Downloaded grpcio
+ Downloaded tensorstore
+ Downloaded scipy
+ Downloaded pyarrow

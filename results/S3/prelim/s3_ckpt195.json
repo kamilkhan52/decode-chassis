@@ -1,0 +1,74 @@
+{
+ "design": {
+  "memory": "custom_dram",
+  "device": {
+   "package": "standard",
+   "die_capacity_gbit": 32.0,
+   "bit_density_gbit_mm2": 0.565,
+   "bandwidth_per_die_gbs": 281.1,
+   "d2d_tbps_per_mm": 1.79
+  },
+  "capacity_gb_per_unit": 4.0,
+  "pin_rate_gbps": null,
+  "units_per_chip": 35,
+  "serdes_lanes": 24,
+  "chips": 12,
+  "flop_per_byte": 197.0
+ },
+ "score": {
+  "combined_score": 1.3674,
+  "ratio_deepseek_v3_35": 0.9624,
+  "ratio_qwen3_235b_35": 1.7169,
+  "ratio_llama31_70b_35": 2.0591,
+  "ratio_deepseek_v32_35_128k": 1.0275,
+  "feasible_unfavourable": false,
+  "capacity_tb": 1.68,
+  "bandwidth_tbs": 118.06,
+  "price_usd": 146545,
+  "power_kw": 10.92,
+  "power_kw_provisioned": 13.97,
+  "die_mm2": 794.9,
+  "usd_per_gbs": 1.24,
+  "capacity_bin": 0.6126546408629314,
+  "cost_bw_bin": 0.2969301397703359
+ },
+ "typical": {
+  "device.die_capacity_gbit 32.0 -> typical 24": {
+   "score": 1.3384,
+   "error": null
+  },
+  "device.bit_density_gbit_mm2 0.565 -> typical 0.431": {
+   "score": 1.2889,
+   "error": null
+  },
+  "device.d2d_tbps_per_mm 1.79 -> typical 0.9": {
+   "score": 0.0,
+   "error": "infeasible: die 2891 mm2 > 800 mm2"
+  },
+  "all of the above": {
+   "score": 0.0,
+   "error": "infeasible: die 2891 mm2 > 800 mm2"
+  }
+ },
+ "unfavourable_tech_feasible": false,
+ "unfavourable_tech_why": "die 1010 mm2 > 800 mm2",
+ "prices_high": 0.9455,
+ "prices_low": 1.9025,
+ "nre": {
+  "NRE low $123M": {
+   "1,000 boxes": 0.8702492359512142,
+   "5,000 boxes": 1.2271878922374655,
+   "20,000 boxes": 1.3294266556800958
+  },
+  "NRE mid $330M": {
+   "1,000 boxes": 0.5399010427130168,
+   "5,000 boxes": 1.0465832333101939,
+   "20,000 boxes": 1.2700691199588072
+  },
+  "NRE high $775M": {
+   "1,000 boxes": 0.29729378741309875,
+   "5,000 boxes": 0.7950470866540803,
+   "20,000 boxes": 1.1588385693611039
+  }
+ }
+}

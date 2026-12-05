@@ -42,3 +42,48 @@ Report median and 90th-percentile absolute log error (as a percentage) on train 
 
 ## Cost
 CPU only, minutes on the Mac. No GPU time.
+
+---
+
+## Results (2026-12-04, session 3) `[model]` model/gpu_step.py, tools/calibrate_gpu.py; data `[benchmark]` InferenceX snapshot 2026-12-04
+
+1,220 rows (NVIDIA, no multi-token prediction, latest run per configuration): 861 fitted, 83 GB300 held out,
+276 gpt-oss-120b held out.
+
+| Fit | Free parameters | Fitted rows, median abs. error | GB300 held out | gpt-oss held out |
+|---|---|---|---|---|
+| As preregistered (7 parameters, unweighted) | η_mem 0.74, η_gemm 0.57, η_attn 0.19, η_prefill 0.46, η_link 0.15, τ_layer 55 µs, τ_coll 10 µs | 11 % (90th pct 34 %) | 14 % (29 %) | 18 % (49 %) |
+| **Final** (9 parameters, equal weight per hardware/model/mode group, prefill tied to GEMM) | η_mem 0.76, η_gemm = η_prefill 0.45, η_attn (Blackwell, FP8) 0.32, η_attn (Hopper, BF16) 0.61, η_link 0.18, τ_layer 53 µs, τ_allreduce 14 µs, τ_all-to-all 50 µs | 12 % (31 %) | **7 % (18 %)** | 18 % (49 %) |
+
+Deviations from the preregistration, decided after seeing the first fit (recorded honestly):
+1. Blackwell attention runs at FP8 rate when the KV cache is FP8 (the first fit put η_attn at 0.19 of the BF16 rate,
+   which would be implausible).
+2. Workers wider than one NVLink domain (H100 tensor-parallel 16) use the scale-out NIC bandwidth.
+3. Separate latency for expert-parallel all-to-all and for all-reduce, and a separate Hopper attention efficiency.
+   This removed a batch-dependent bias (−20 % at small batch, +15 % at large batch for data-parallel attention).
+4. Prefill efficiency tied to GEMM efficiency (it was unidentified: η_gemm ran to its bound of 1.0).
+5. Equal weight per (hardware, model, serving mode) group, so the 400+ aggregated Llama rows do not dominate.
+The preregistered 7-parameter fit already met the accuracy criterion; the changes mainly make the parameters physical.
+
+**Verdict against the preregistered criteria.** Accuracy: met (held-out medians 7 % and 18 %, both ≤ 25 %).
+Plausibility: partly met. η_link = 0.18 is below the 0.3 floor that was set: the all-to-all term is a lumped proxy
+that also absorbs expert load imbalance and synchronisation, not a physical NVLink efficiency. η_attn (Hopper) 0.61
+matches FlashMLA's published ~660 TFLOPS on H800 (≈ 67 % of BF16 peak) `[paper]`.
+
+**What dominates the GPU step.** The fixed overheads: 53 µs per layer plus 50 µs per expert-parallel all-to-all.
+For DeepSeek-R1 with data-parallel attention on 8 GPUs that is about **9 ms of fixed cost per step** (61 layers,
+116 all-to-alls), against a 20 ms step at 50 tok/s per user. Setting the overheads to 10 µs and 5 µs raises the
+error from 12 % to 39 %, so they are real, not a fitting artefact. At the measured HGX B300 point of 47 tok/s per
+user (21.1 ms measured, 23.7 ms modelled), the model splits the step into: expert weights 7.5 ms, replicated
+non-expert weights 2.8 ms, attention 3.3 ms, all-to-all data 1.1 ms, fixed overheads 9.1 ms. Memory sweeps are
+only about 57 % of the step. This is why the memory-only roofline over-predicted GPU throughput by 3–7×.
+
+**Frontier check** (results/EXP01/frontier.csv, frontier.svg). Near the knee of the throughput–speed curve a
+10–20 % step-time error becomes a 30–50 % throughput error, because throughput rises steeply with batch there. At
+25–55 tok/s per user the model gives HGX B300 and B200 **0.5–0.8× the measured decode throughput** (pessimistic for
+the GPU), and at >100 tok/s per user it gives 1.2–3× (optimistic; the measured frontier there is sparse).
+
+**Consequence for EXP02 (decision recorded).** The GPU baseline is the *better* of the measured InferenceX
+frontier and the model at each per-user speed, so a model error can never weaken the GPU. The model is used alone
+only where no measurement exists (other models, contexts), and the chassis model carries the same overhead terms
+with link latencies appropriate to its interconnect.

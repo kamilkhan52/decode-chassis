@@ -20,7 +20,10 @@ from model.gpu_step import HW, MODEL_KEY, Params, max_batch, step_time  # noqa: 
 RAW = ROOT / "data" / "external" / "inferencex_2026-12-04"
 OUT = ROOT / "results" / "EXP01"
 NVIDIA = set(HW)
-FIT_NAMES = ["eta_mem", "eta_gemm", "eta_attn", "eta_prefill", "eta_link", "tau_layer", "tau_coll"]
+FIT_NAMES = ["eta_mem", "eta_gemm", "eta_attn", "eta_attn_hopper", "eta_prefill", "eta_link", "tau_layer", "tau_coll",
+             "tau_a2a"]
+if "--prereg" in sys.argv:   # the 7-parameter model exactly as preregistered
+    FIT_NAMES = ["eta_mem", "eta_gemm", "eta_attn", "eta_prefill", "eta_link", "tau_layer", "tau_coll"]
 TIE = "--free-prefill" not in sys.argv     # default: prefill and decode GEMMs share one efficiency
 if TIE:
     FIT_NAMES.remove("eta_prefill")
@@ -69,12 +72,30 @@ def to_params(v) -> Params:
     d = dict(zip(FIT_NAMES, np.exp(v)))
     if TIE:
         d["eta_prefill"] = d["eta_gemm"]
+    if "eta_attn_hopper" not in d:
+        d["eta_attn_hopper"] = d["eta_attn"]
+    if "tau_a2a" not in d:
+        d["tau_a2a"] = d["tau_coll"]
     return Params(**d)
 
 
-def residuals(v, pts):
+def group_weights(pts):
+    """Each (hardware, model, serving mode) group counts equally, so the many aggregated Llama rows do not
+    drown out the disaggregated DeepSeek rows that the chassis comparison depends on. Off with --unweighted."""
+    if "--unweighted" in sys.argv:
+        return np.ones(len(pts))
+    key = lambda r: (r["hw"], r["model"], r["disagg"])
+    n = {}
+    for r in pts:
+        n[key(r)] = n.get(key(r), 0) + 1
+    w = np.array([1 / math.sqrt(n[key(r)]) for r in pts])
+    return w / w.mean()
+
+
+def residuals(v, pts, w=None):
     P = to_params(v)
-    return np.array([math.log(predict(r, P).tpot / r["tpot"]) for r in pts])
+    res = np.array([math.log(predict(r, P).tpot / r["tpot"]) for r in pts])
+    return res if w is None else res * w
 
 
 def is_holdout(r) -> str:
@@ -96,14 +117,15 @@ def main():
     pts = load_points()
     train = [r for r in pts if is_holdout(r) == "train"]
     v0 = np.log([getattr(Params(), k) for k in FIT_NAMES])
-    bounds = dict(eta_mem=(0.05, 1.0), eta_gemm=(0.05, 1.0), eta_attn=(0.05, 1.0), eta_prefill=(0.05, 1.0),
+    bounds = dict(eta_mem=(0.05, 1.0), eta_gemm=(0.05, 1.0), eta_attn=(0.05, 1.0), eta_attn_hopper=(0.05, 1.0), tau_a2a=(1e-7, 1e-3), eta_prefill=(0.05, 1.0),
                   eta_link=(0.05, 1.0), tau_layer=(1e-7, 1e-3), tau_coll=(1e-7, 1e-3))
     lo = np.log([bounds[k][0] for k in FIT_NAMES])
     hi = np.log([bounds[k][1] for k in FIT_NAMES])
-    fit = least_squares(residuals, v0, args=(train,), bounds=(lo, hi), loss="soft_l1", f_scale=0.2)
+    fit = least_squares(residuals, v0, args=(train, group_weights(train)), bounds=(lo, hi), loss="soft_l1", f_scale=0.2)
     P = to_params(fit.x)
     OUT.mkdir(parents=True, exist_ok=True)
-    tag = "" if TIE else "_free_prefill"
+    tag = (("" if TIE else "_free_prefill") + ("_prereg" if "--prereg" in sys.argv else "")
+           + ("_unweighted" if "--unweighted" in sys.argv else ""))
     groups = {}
     with open(OUT / f"points{tag}.csv", "w", newline="") as fh:
         w = csv.writer(fh)

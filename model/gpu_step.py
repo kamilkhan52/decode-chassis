@@ -55,7 +55,9 @@ class Params:
     eta_prefill: float = 0.4   # attained / peak tensor throughput in prefill (aggregated serving only)
     eta_link: float = 0.6      # attained / peak NVLink bandwidth in collectives
     tau_layer: float = 20e-6   # fixed time per transformer layer per step (s)
-    tau_coll: float = 10e-6    # fixed time per collective (s)
+    tau_coll: float = 10e-6    # fixed time per tensor-parallel all-reduce (s)
+    tau_a2a: float = 30e-6     # fixed time per expert-parallel dispatch or combine (s)
+    eta_attn_hopper: float = 0.4  # as eta_attn, for Hopper (FlashMLA BF16 / FlashAttention kernels)
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -210,7 +212,8 @@ def step_time(hw_key: str, model_key: str, prec: str, tp: int, ep: int, dpattn: 
     a_flops = B * attn_decode_flops(m, ctx) / n
     # FP8 KV on Blackwell runs FP8 attention math (TRT-LLM / FlashInfer MLA generation kernels); else BF16.
     a_rate = hw["fp8"] if (pr.kv_b == 1.0 and not hw["hopper"]) else hw["bf16"]
-    tm, tc = kv_bytes / bw, a_flops / (a_rate * P.eta_attn)
+    eta_a = P.eta_attn_hopper if hw["hopper"] else P.eta_attn
+    tm, tc = kv_bytes / bw, a_flops / (a_rate * eta_a)
     t_at = max(tm, tc)
     bound["attn"] = "mem" if tm >= tc else "compute"
 
@@ -219,19 +222,19 @@ def step_time(hw_key: str, model_key: str, prec: str, tp: int, ep: int, dpattn: 
     link_peak = hw["link"] if tp <= hw.get("nvl_domain", 8) else hw["scaleout"]
     link = link_peak * P.eta_link
     h = m["hidden"]
-    t_comm, n_coll = 0.0, 0
+    t_comm, n_coll, n_a2a = 0.0, 0, 0
     if tp > 1 and not dpattn:
         n_coll = 2 * m["layers"]
         msg = B * h * 2.0
         t_comm = n_coll * (2 * (tp - 1) / tp * msg / link)
     elif dpattn and tp > 1 and m["type"] == "moe":
-        n_coll = 2 * p.n_moe_layers
+        n_a2a = 2 * p.n_moe_layers
         k = m["active_experts"]
         ranks = n * (1 - (1 - 1 / n) ** k) * (n - 1) / n    # distinct remote GPUs per token (dispatch is deduplicated)
         disp_b = 0.5625 if pr.expert_rate == "fp4" else 1.0  # activations sent in the expert GEMM precision
         per_layer = B / n * ranks * h * (disp_b + 2.0)       # dispatch + BF16 combine
         t_comm = p.n_moe_layers * per_layer / link
-    t_fixed = m["layers"] * P.tau_layer + n_coll * P.tau_coll
+    t_fixed = m["layers"] * P.tau_layer + n_coll * P.tau_coll + n_a2a * P.tau_a2a
 
     # Prefill interference in aggregated serving.
     t_pf = 0.0

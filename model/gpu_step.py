@@ -212,6 +212,11 @@ def max_batch(hw_key, model_key: str, prec: str, tp: int, dpattn: bool, ctx_max:
     # the KV (and recurrent state) per device is the full per-sequence amount (review 1, finding 8).
     kv_seq = kv_bytes_per_token(m, pr.kv_b, ctx_max) * ctx_max
     groups = tp // a
+    if m["attention"] == "mla" and hw.get("kv_tier") and m.get("index_topk"):
+        # NAND latent-KV tier (EXP09): DRAM keeps the index keys, the tier the latent rows.
+        idx_seq = index_bytes_per_token(m) * ctx_max
+        from model.nand_tier import FILL
+        return groups * min(free / idx_seq, hw["kv_tier"]["cap"] * FILL / (kv_seq - idx_seq))
     if m["attention"] == "mla":
         return groups * free / kv_seq                 # latent KV is replicated on every rank of an attention group
     per_dev = kv_seq / min(a, m["kv_heads"]) + state_bytes_per_seq(m) / a
@@ -298,6 +303,12 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
         if m.get("index_topk"):   # DSA: read the selected tokens' latent KV plus every token's index key (Plan 2.6)
             idx = index_bytes_per_token(m)
             kv_bytes = seqs_per_group * (min(ctx, m["index_topk"]) * (kv_tok - idx) + ctx * idx)
+            if hw.get("kv_tier"):  # EXP09: the latent rows come from the NAND tier, in parallel with DRAM
+                from model import nand_tier as NT
+                kv_bytes = seqs_per_group * ctx * idx
+                senses = seqs_per_group * m["layers"] * min(ctx, m["index_topk"])
+                t_nand = senses / NT.sense_rate(hw["kv_tier"], (kv_tok - idx) / m["layers"])
+                t_nand_lat = NT.exposed_latency(hw["kv_tier"], m["layers"])
     else:
         kv_bytes = seqs_per_group * ctx * kv_tok / min(a, m["kv_heads"])
         kv_bytes += seqs_per_group * 2 * state_bytes_per_seq(m) / a   # recurrent state read and written each step
@@ -310,6 +321,10 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
     tm, tc = kv_bytes / bw, a_flops / (a_rate * eta_a)
     t_at = max(tm, tc)
     bound["attn"] = "mem" if tm >= tc else "compute"
+    if m["attention"] == "mla" and m.get("index_topk") and hw.get("kv_tier"):
+        if t_nand > t_at:
+            bound["attn"] = "nand"
+        t_at = max(t_at, t_nand) + t_nand_lat
 
     # Collectives.
     # Workers larger than the NVLink domain (HGX: 8 GPUs) cross the scale-out network instead.

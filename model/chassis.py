@@ -54,10 +54,12 @@ class Design:
     flop_per_byte: float
     lanes: int
     chips: int
+    nand: tuple | None = None          # (kind, channels per chip, dies per channel): NAND latent-KV tier (EXP09)
 
     def label(self) -> str:
+        t = f", NAND {self.nand[0]} {self.nand[1]} ch x {self.nand[2]} dies" if self.nand else ""
         return (f"{self.chips} chips x {self.units} {self.mem} units of {self.cap_gb:g} GB, "
-                f"{self.flop_per_byte:g} FLOP/B, {self.lanes} lanes")
+                f"{self.flop_per_byte:g} FLOP/B, {self.lanes} lanes{t}")
 
 
 def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
@@ -74,6 +76,13 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
             + fp8 / 1e12 / g(S["fp8_tflops_per_mm2"]))
     # Pad-limited dies: memory interfaces and SerDes need die edge. Grow the die until its usable perimeter fits.
     shore = d.units * g(M["shoreline_mm"]) + lanes * g(F["serdes_shoreline_mm"])
+    kv, nx = None, dict(usd=0.0, mm2=0.0, shore_mm=0.0, board_mm2=0.0, w=0.0)
+    if d.nand:                                                 # NAND latent-KV tier (model/nand_tier.py, EXP09)
+        from model import nand_tier as NT
+        kv = NT.tier(d.nand[0], d.nand[1], d.nand[2], scen)
+        nx = NT.cost_power_area(kv, scen)
+        area += nx["mm2"]
+        shore += nx["shore_mm"]
     side_min = shore / (4 * S["usable_perimeter"])
     pad_limited = side_min ** 2 > area
     area = max(area, side_min ** 2)
@@ -86,15 +95,15 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
     die_usd = g(S["wafer_usd"]) / (dpw * yld)
     chip_usd = (die_usd + g(S["package_usd"])) / (1 - g(S["silicon_margin"]))
     mem_gb = d.units * d.cap_gb
-    mem_usd = mem_gb * g(M["usd_per_gb"])
+    mem_usd = mem_gb * g(M["usd_per_gb"]) + nx["usd"]
     # Power at full load: compute, memory traffic at peak, SerDes both directions, 20 W misc per chip.
     p_compute = fp8 / 1e12 * g(S["fp8_w_per_tflops"])
     p_mem = bw * 8 * g(M["io_pj_per_bit"]) * 1e-12
     p_link = lanes * 2 * F["lane_gbs"] * 1e9 * 8 * g(F["serdes_pj_per_bit"]) * 1e-12
-    chip_w = p_compute + p_mem + p_link + 20
+    chip_w = p_compute + p_mem + p_link + 20 + nx["w"]
     # Board area: package (die + 25 mm margin each side) plus memory footprint.
     pkg_mm2 = (math.sqrt(area) + 50) ** 2
-    board_mm2 = pkg_mm2 + d.units * g(M["board_mm2_per_unit"])
+    board_mm2 = pkg_mm2 + d.units * g(M["board_mm2_per_unit"]) + nx["board_mm2"]
     n = d.chips
     switch_lanes = n * lanes
     power = n * chip_w + switch_lanes * g(F["switch_w_per_lane"]) + g(Y["host_w"])
@@ -115,6 +124,8 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
     dev = dict(bw=bw, cap=mem_gb * 1e9, fp4=2 * fp8, fp8=fp8, bf16=fp8 / 2,
                link=max(lanes, 1) * F["lane_gbs"] * 1e9, scaleout=max(lanes, 1) * F["lane_gbs"] * 1e9,
                nvl_domain=n, hopper=False)
+    if kv:
+        dev["kv_tier"] = kv
     return dict(design=d, scen=scen, die_mm2=area, pad_limited=pad_limited, die_usd=die_usd, chip_usd=chip_usd, chip_w=chip_w,
                 mem_gb_total=n * mem_gb, bw_total_tbs=n * bw / 1e12, fp8_total_pf=n * fp8 / 1e15,
                 power_w=power, board_m2=board_m2, parts=parts, bom_usd=bom, price_usd=price, device=dev)
@@ -142,10 +153,13 @@ def _widths(n: int):
 
 
 def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target: float, P: Params,
-             moe: bool | None = None, drafts: tuple = (0,)) -> dict | None:
+             moe: bool | None = None, drafts: tuple = (0,), d_tokens: float | None = None) -> dict | None:
     """Best layout of one built design at a per-user speed. Returns tokens/s for the whole chassis.
-    drafts: MTP draft depths to try (EXP03); the best depth wins for each layout."""
+    drafts: MTP draft depths to try (EXP03); the best depth wins for each layout.
+    d_tokens: with a NAND latent-KV tier, decode tokens per write of a sequence's KV (EXP09; default 1,024)."""
     dev, n = b["device"], b["design"].chips
+    if dev.get("kv_tier") and d_tokens:
+        dev = {**dev, "kv_tier": {**dev["kv_tier"], "d_tokens": d_tokens}}
     ctx, ctx_max = isl + osl / 2, isl + osl
     if moe is None:
         moe = model_key not in ("llama31_70b", "llama31_405b")
@@ -159,6 +173,8 @@ def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target
             # Replicas of width gw if the model fits in gw chips; otherwise pipeline the layers over all groups.
             for pp, dr in itertools.product(sorted({1, groups}), drafts):
                 bmax = max_batch(dev, model_key, prec, gw, dp, ctx_max, pp=pp, attn_tp=a)
+                if dev.get("kv_tier"):
+                    bmax = min(bmax, _tier_life_batch(dev, model_key, prec, gw, ep, dp, a, ctx, tpot_target, P, dr))
                 if bmax < 1:
                     continue
                 hop = (pp - 1) * P.tau_coll if pp > 1 else 0.0
@@ -188,6 +204,23 @@ def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target
                                         attn=s.t_attn * 1e3, comm=s.t_comm * 1e3, fixed=s.t_fixed * 1e3,
                                         draft=s.t_draft * pp * 1e3, pp_hops=hop * 1e3))
     return best
+
+
+def _tier_life_batch(dev, model_key, prec, gw, ep, dp, a, ctx, tpot_target, P, dr) -> float:
+    """Largest batch per microbatch whose NAND writes and read reclaims the tier survives (model/nand_tier.py)."""
+    from model import nand_tier as NT
+    from model.arch import index_bytes_per_token, kv_bytes_per_token
+    from model.gpu_step import W, _attn_width, precision_plan
+    m = W["models"][model_key]
+    if not m.get("index_topk"):
+        return float("inf")
+    pr = precision_plan(model_key, prec, dev)
+    latent_tok = kv_bytes_per_token(m, pr.kv_b, int(ctx)) - index_bytes_per_token(m)
+    acc = step_time(dev, model_key, prec, gw, ep, dp, 1.0, ctx, P, attn_tp=a, draft=dr).accept
+    u = 1 / tpot_target
+    s_max = NT.max_seqs_lifetime(dev["kv_tier"], latent_tok * ctx, m["layers"] * min(ctx, m["index_topk"]), u / acc, u)
+    aw = _attn_width(gw, dp, a)
+    return s_max * gw / aw                        # per-device sequences = batch x attention width / group width
 
 
 def design_space(I: dict = INPUTS):

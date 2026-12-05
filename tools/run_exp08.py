@@ -25,14 +25,19 @@ def jobs():
 
 
 def job(args):
-    model, isl, u, setting = args
+    model, isl, u, setting = args[:4]
+    eta = args[4] if len(args) > 4 else None
     import calibrate_gpu as C
     import model.chassis as Ch
     import run_exp02 as R2
     import run_exp06 as E6
     from run_exp04 import _setup
     C.set_lengths("measured")
-    R = _setup(Ch.load_inputs(3), OUT / f"isl_{isl}")
+    R = _setup(Ch.load_inputs(3), OUT / (f"isl_{isl}" if eta is None else f"eta_{eta:.3f}/isl_{isl}"))
+    if eta is not None:
+        from dataclasses import replace
+        base = R.params_for
+        R.params_for = lambda s: (lambda sc_p: (sc_p[0], replace(sc_p[1], eta_attn=eta)))(base(s))
 
     def gpu_side(mk, prec, uu, P):
         from model.gpu_baseline import best_at_target
@@ -54,7 +59,7 @@ def job(args):
     b = r["best"]
     per = b["tok_s_per_kusd"] / r["gpu_tok_s_per_kusd"] if b else None
     thr = b["tok_s"] / r["gpu_tok_s"] if b else None
-    return dict(model=model, isl=isl, u=u, setting=setting, per_usd=round(per, 3) if per else None,
+    return dict(model=model, isl=isl, u=u, setting=setting, eta_attn=eta, per_usd=round(per, 3) if per else None,
                 throughput=round(thr, 3) if thr else None, correction=round(r["model_correction"], 3),
                 per_usd_shared=round(per * r["model_correction"], 3) if per else None,
                 throughput_shared=round(thr * r["model_correction"], 3) if thr else None,
@@ -68,12 +73,18 @@ def job(args):
 
 def main():
     workers = int(sys.argv[sys.argv.index("--workers") + 1]) if "--workers" in sys.argv else 2
+    js = jobs()
+    out = OUT / "summary.json"
+    if "--eta" in sys.argv:
+        etas = [float(x) for x in sys.argv[sys.argv.index("--eta") + 1].split(",")]
+        js = [(m, 131072, 35, "gpu_equal_overheads", e) for e in etas for m in ("deepseek_v32", "deepseek_v3")]
+        out = OUT / "summary_eta.json"
     rows = []
     with ProcessPoolExecutor(workers) as ex:
-        for r in ex.map(job, jobs()):
+        for r in ex.map(job, js):
             print(json.dumps(r), flush=True)
             rows.append(r)
-    (OUT / "summary.json").write_text(json.dumps(rows, indent=1))
+    out.write_text(json.dumps(rows, indent=1))
 
 
 if __name__ == "__main__":

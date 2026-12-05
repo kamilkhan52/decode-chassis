@@ -50,5 +50,40 @@ MLA) to stay below parity because every token's latent KV is read each step.
 ## Budget
 20 cases × about 5 min of one Mac core ≈ 2 CPU-hours, 2 niced workers (Part A of EXP07 holds the other 2). No GPU.
 
-## Results
-(to be filled in after the run)
+## Results (2026-12-05, session 6) `[model]` tools/run_exp08.py → results/EXP08/summary.json (20 cases, about 50 min on 2 Mac cores)
+Chassis ÷ HGX B300, tokens/s per dollar of four-year cost (throughput), as fitted; "shared" = shared-error reading.
+
+| DeepSeek-V3.2, input context | 20 tok/s per user | **35 tok/s per user** | 50 tok/s per user |
+|---|---|---|---|
+| 32k, GPU-equal / reference | 1.20 (0.43) / 1.12 | **0.94 (0.49) / 0.82**; shared 1.45 | 0.70 (0.29) / 0.59 |
+| 64k, GPU-equal / reference | 1.24 (0.45) / 1.17 | **1.08 (0.50) / 0.93**; shared 1.67 | 0.71 (0.33) / 0.59 |
+| 128k, GPU-equal / reference | 1.35 (0.49) / 1.25 | **1.30 (0.47) / 1.10**; shared 2.01 | 0.86 (0.27) / 0.76 |
+| *Contrast: DeepSeek-R1 (dense MLA), 128k* | | **1.82 (0.39) / 1.58**; shared 2.81 | |
+
+B300 at 35 tok/s per user (model × DeepSeek-R1's 8k correction 1.55): V3.2 63.8k / 42.5k / 24.8k tok/s per server at
+32k / 64k / 128k (capacity-bound at batch 976 / 496 / 250); R1 at 128k 3.9k tok/s (batch 72). **Every winning chassis
+uses GDDR7**, mostly 32 chips × 16 devices × 6 GB (3.1 TB, about $153k). The best LPDDR5X design reaches 0.59–0.83× at
+35 tok/s per user and 0.95–1.25× at 20; SOCAMM2 and DDR5 stay at or below 0.63×.
+
+**Against the criteria: conditional.** V3.2 at 128k, 35 tok/s per user, GPU-equal: 1.30× with 0.47× throughput, below
+the 1.5× / 0.5× support bar, and the winning memory is GDDR7, which fails the "capacity pays" condition. Not refuted
+(1.10× in the reference setting). The shared-error reading (2.01×) would support it.
+
+**What was learned.**
+1. Long context helps the chassis, but not through cheap capacity. The ratio rises with context (0.94 → 1.08 → 1.30) because
+   the B300 becomes capacity-bound and its compute idles, while the chassis buys capacity in the same GDDR7 parts (6 GB
+   devices instead of 2–3 GB) that already give it bandwidth. The cost per GB of LPDDR5X does not beat that, because the
+   index keys of every token are still read every step (about 1 GB per sequence per step at 128k), so bandwidth still
+   matters.
+2. **Sparse attention helps the GPU more than the chassis.** At 128k the model puts V3.2's B300 throughput at 6.4× R1's
+   (24.8k vs 3.9k tok/s), so the dense R1 comparison (1.82×) is better for the chassis than V3.2's (1.30×). The prior that
+   dense R1 would stay below parity was wrong: at 128k the B300's dense attention is the bottleneck, and the chassis is
+   cheaper per unit of it.
+3. **It all rests on attention efficiency (EXP07).** Post-hoc sensitivity (added after EXP07, not preregistered;
+   results/EXP08/summary_eta.json), 128k, 35 tok/s per user, GPU-equal: with the chassis's attention efficiency at
+   EXP07's launch-day values 0.078 / 0.162, V3.2 falls to 0.60× / 0.94× and R1 to 0.77× / 1.13×.
+
+**Prior vs result.** Expected 1.3–2.5× at 128k with LPDDR5X or SOCAMM2: got 1.30× with GDDR7. Expected about parity at 32k:
+0.94×. Expected R1 at 128k below parity: 1.82×.
+
+**Deviations.** The `--eta` option of tools/run_exp08.py was added after the run, for the post-hoc sensitivity only.

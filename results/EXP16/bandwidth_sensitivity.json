@@ -1,0 +1,74 @@
+{
+ "reference": "results/EXP06/run/cases/deepseek_v3_fp4_35_reference.json",
+ "rows": [
+  {
+   "scenario": "observed_low",
+   "assumed_eta_mem": 0.2319386526900078,
+   "result": {
+    "per_usd": 0.28503688194063814,
+    "throughput": 0.10772717449815296,
+    "symmetric_per_usd": 0.44060434491666345,
+    "symmetric_throughput": 0.1665225244758566,
+    "gpu_factor": 1.5457801177056931,
+    "per_kw": 0.11271901666473404,
+    "four_year": 0.22574860651966108,
+    "gpu_tok_s": 45281.05394691881,
+    "gpu_source": "measured+model",
+    "design": "32 chips x 16 gddr7 x 2 GB, 500 FLOP/B, 16 lanes",
+    "bw_tbs": 61.44,
+    "price_usd": 160625,
+    "power_kw": 13.38,
+    "draft": 3,
+    "comm_ms": 8.85,
+    "attn_ms": 11.96,
+    "fabric_usd": 71168
+   }
+  },
+  {
+   "scenario": "observed_high",
+   "assumed_eta_mem": 0.3174857624421809,
+   "result": {
+    "per_usd": 0.5096480485030856,
+    "throughput": 0.19261698303719563,
+    "symmetric_per_usd": 0.7878038204035765,
+    "symmetric_throughput": 0.29774350271135175,
+    "gpu_factor": 1.5457801177056931,
+    "per_kw": 0.2015424336712062,
+    "four_year": 0.40364017449853057,
+    "gpu_tok_s": 45281.05394691881,
+    "gpu_source": "measured+model",
+    "design": "32 chips x 16 gddr7 x 2 GB, 500 FLOP/B, 16 lanes",
+    "bw_tbs": 61.44,
+    "price_usd": 160625,
+    "power_kw": 13.38,
+    "draft": 3,
+    "comm_ms": 15.83,
+    "attn_ms": 15.63,
+    "fabric_usd": 71168
+   }
+  },
+  {
+   "scenario": "reference",
+   "assumed_eta_mem": 0.62,
+   "result": {
+    "per_usd": 0.8905503483428241,
+    "throughput": 0.33657564635897913,
+    "symmetric_per_usd": 1.3765950222842167,
+    "symmetric_throughput": 0.5202719422456524,
+    "gpu_factor": 1.5457801177056931,
+    "per_kw": 0.35217182728144303,
+    "four_year": 0.7053139888607821,
+    "gpu_tok_s": 45281.05394691881,
+    "gpu_source": "measured+model",
+    "design": "32 chips x 16 gddr7 x 2 GB, 500 FLOP/B, 16 lanes",
+    "bw_tbs": 61.44,
+    "price_usd": 160625,
+    "power_kw": 13.38,
+    "draft": 2,
+    "comm_ms": 12.54,
+    "attn_ms": 19.6,
+    "fabric_usd": 71168
+   }
+  }
+ ]
+}

@@ -16,6 +16,11 @@ export HF_HOME=$ROOT/hf HF_HUB_OFFLINE=1 VLLM_WORKER_MULTIPROC_METHOD=spawn
 export CUDA_HOME=/usr/local/cuda-12.4 PATH=/home/kamil/decode-chassis/exp07/cxxbin:/usr/local/cuda-12.4/bin:$PATH
 cd $ROOT
 nvidia-smi --query-gpu=name,power.limit,clocks.max.sm,memory.total --format=csv
+if [ "${1:-}" = --profile ]; then
+  python code/profile_decode.py Qwen/Qwen3-8B-FP8 "results/profile_${SLURM_JOB_ID}_dense"
+  python code/profile_decode.py Qwen/Qwen3-30B-A3B-FP8 "results/profile_${SLURM_JOB_ID}_moe"
+  exit
+fi
 if [ "$#" -gt 0 ]; then
   python code/bench_vllm_decode.py "$@"
   exit

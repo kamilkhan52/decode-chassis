@@ -81,3 +81,81 @@ end-to-end effective bandwidth fractions for batches 1–16 to the archived Deep
 Permit the existing serving-layout selection for that hardware. Report this as a stress test since end-to-end
 effective bandwidth includes overhead and comes from a different workload and memory system. Keep the frozen GPU
 fit and the central chassis estimate.
+
+### Batch-one GPU profiling diagnostic, recorded before submission (2026-12-05)
+
+Profile one short-context request for each checkpoint in the recovered V1 graph protocol after a warm-up on the
+same input. Use the engine's CPU/CUDA trace profiler and mark each worker model call with `record_function`, since
+piecewise graph capture can replay several graphs per step. Estimate GPU busy time and gaps between model calls.
+Identify the largest kernel-time contributors by kernel name. Compare timing attribution with the
+original copy-based residual. Graph capture can affect profiler visibility and profiler overhead can stretch host
+gaps, so treat this as a diagnostic and use the unprofiled rows for model acceptance. Cap the diagnostic at eight
+GPU-minutes [estimate] and check the original one-GPU-hour cumulative budget before any further retry.
+
+Job 840233 exited during initialization because vLLM calls Python source inspection on the cloudpickled worker
+override [measured, `results/EXP16/bench_840233.out`]. Preregistered retry uses the same profiler and method with a
+module-qualified worker class that inspection can load. The retry is capped at six GPU-minutes, within the original
+budget even when accounting for the repeatability check below.
+
+### Repeatability check, recorded before submission (2026-12-05)
+
+The recovered mixture-of-experts cell at 8,192 input tokens and batch four crossed the 5% repeat-spread flag
+[measured, Cashew 840225]. Retime that shape in the same graph protocol and prompt sequence in a clean process,
+cap the retest at six GPU-minutes and preserve both results. Report the original grid verdict and whether substituting
+this reproducibility check changes it. Archive the individual short and long run totals to expose the source of jitter.
+
+## Analysis of the frozen model
+
+The analysis uses the published [H100 NVL specifications](https://www.nvidia.com/en-eu/data-center/h100/)
+and the pinned [dense FP8 config](https://huggingface.co/Qwen/Qwen3-8B-FP8/blob/220b46e3b2180893580a4454f21f22d3ebb187d3/config.json)
+and [MoE FP8 config](https://huggingface.co/Qwen/Qwen3-30B-A3B-FP8/blob/d206ba732169f29bb77fbf80fc2c4b81d4d30782/config.json).
+The frozen model is `model/gpu_step.py` at `b0ce6ea`, with the EXP01 fit and the existing width exponent from EXP03.
+The reported per-layer residual uses the original preregistered width exponent of 0.8 [model]. Prediction error is
+predicted divided by measured step time minus one.
+
+**Dense model.** The original Qwen3-8B grid missed the preregistered 15% limit. Median absolute error was **53.4%**.
+Each prediction was faster than measured, by 48.8–55.1%. Measured steps were 9.16–32.11 ms and two-repeat spread
+stayed below 2% [measured and model, `results/EXP16/{decode.jsonl,analysis.json}`].
+
+- End-to-end effective bandwidth is calculated payload bytes divided by measured step time. It reached **23–32%**
+  of the 3.9 TB/s specification at batches 1–16, and up to 34% over the dense grid [model and measured, same files].
+  The device copy reached **2.876 TB/s**, or about 74% of spec [measured, `decode.jsonl`; vendor spec, NVIDIA].
+- At batch one, the residual after subtracting the payload at the measured copy rate is **174–181 µs per layer**,
+  or **273–283 µs** at DeepSeek-R1 width under the preregistered scaling [model and measured, `analysis.json`].
+  This residual includes time spent beyond an ideal payload copy, including compute, layout and kernel work, and
+  serving overhead. It cannot identify a chassis per-layer constant by itself.
+- The dense long-minus-short context costs correspond to **1.28–1.88 TB/s** for the additional KV payload at
+  batches 1, 4 and 16, versus 2.97 TB/s in the fitted bandwidth term [model and measured, `analysis.json`,
+  EXP01 fit]. Comparing contexts at the same batch cancels a shared fixed term. The model misses both the
+  batch-one step and the extra time for longer context.
+
+**Matched dense sampler control.** Job 840232 completed all nine cells. Disabling minimum-token masking changed
+step times by −1.30% to +0.12% (median −0.69%). The median absolute model error stayed at **52.7%**, and the
+dense effective bandwidth range stayed at **23–32%** for batches 1–16 [measured and model,
+`results/EXP16/{dense_graph_no_min_tokens.jsonl,analysis.json}`]. Both dense grids had zero cells with more
+than 5% repeat spread. The timing miss persisted with the sampler operation disabled.
+
+**MoE recovery.** Cashew 840225 completed the full Qwen3-30B-A3B grid with CUDA graphs and minimum-token masking
+disabled. The original short batch-one cell was 8.55 ms and the matching retry 8.44 ms. Median absolute error was
+**46.1%** in the new grid, with all predictions faster than measured [measured and model, `results/EXP16/analysis.json`].
+The long-context batch-four cell was flagged for 53.3% repeat spread and kept in that result. The default fused MoE
+configuration was used. The change removed the crashing code path from the run. CUDA's asynchronous report leaves
+the original faulting kernel unresolved.
+
+For the MoE checkpoint, the input embeddings and LM head are distinct. The [model card](https://huggingface.co/Qwen/Qwen3-30B-A3B-FP8)
+reports 3.3B active parameters [vendor spec]. The config gives 3.042B for the parameters streamed for one decode
+token and 3.353B if the input table is included [model, `model/arch.py`]. The latter is consistent with the
+card within about 2%. The validation test follows that inferred counting convention while the traffic model
+counts a lookup of an input row. The checkpoint stores unquantized tensors in FP32 for MoE. The engine loads them
+as BF16 and keeps routed FP8 block scales in FP32. This follows the installed loader and is consistent with the
+reported 29.0445 GiB model load [measured, `bench_840225.out`; checkpoint headers, `checkpoint_breakdown.json`].
+The estimated MoE payload assumes uniformly selected experts. Real routing on the generated tokens can vary with
+prompt length. The MoE context deltas therefore give a weaker bandwidth diagnostic than paired dense timings.
+
+**Chassis stress test.** At 35 output tokens/s per user, applying the dense run's low and high effective shares to
+the fixed EXP06 GDDR7 reference chassis reduces it from **0.71× to 0.23–0.40×** HGX B300 in decode tokens per
+four-year dollar, or **0.89× to 0.29–0.51×** per purchase dollar [model, `results/EXP16/bandwidth_sensitivity.json`,
+v3 chassis inputs and EXP06 reference case]. The stress treats end-to-end effective bandwidth as a kernel
+efficiency input, so some elapsed work charged by the measurement can also be charged by the model. This is a
+downside case for transfer across workloads and devices. The small single-GPU Qwen stack has no measured correction
+for the GDDR7 chassis or the tuned B300 DeepSeek-R1 frontier.

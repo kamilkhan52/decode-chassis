@@ -99,10 +99,24 @@ def summarise(rows: list[dict]) -> dict:
     return dict(
         n=len(rows), complete=complete, median_abs_err=err,
         model_check_pass=(err <= MAX_MEDIAN_ERROR if complete else None),
+        bw_share_spec=[min(r["bw_share_spec"] for r in rows), max(r["bw_share_spec"] for r in rows)],
         bw_share_spec_b1_16=[min(small), max(small)] if small else None,
         flagged_spread=[(r["ctx"], r["batch"]) for r in rows if r["spread"] > 0.05],
         context_deltas=deltas,
     )
+
+
+def compare_sampler(cohorts: dict) -> dict:
+    original = {(r["model"], r["ctx"], r["batch"]): r["measured_ms"]
+                for r in cohorts["original"]["rows"]}
+    changes = defaultdict(list)
+    for row in cohorts.get("graph_no_min_tokens", {}).get("rows", []):
+        mk = row["model"]
+        previous = original.get((mk, row["ctx"], row["batch"]))
+        if previous is not None:
+            changes[mk].append(row["measured_ms"] / previous - 1)
+    return {mk: dict(n=len(values), min=min(values), max=max(values), median=statistics.median(values))
+            for mk, values in changes.items()}
 
 
 def main():
@@ -133,7 +147,17 @@ def main():
     output = dict(
         max_median_error=MAX_MEDIAN_ERROR, low_share=LOW_SHARE, reference_share=REFERENCE_SHARE,
         width_exponent=WIDTH_EXPONENT, fitted_eta_mem=calibration.eta_mem, cohorts=cohorts,
+        paired_sampler_change=compare_sampler(cohorts),
     )
+    repeat = RESULTS / "moe_repeatability.jsonl"
+    if repeat.exists():
+        raw = [json.loads(line) for line in repeat.read_text().splitlines() if line.strip()]
+        copy = next(r["copy_bytes_per_s"] for r in raw if r["kind"] == "copy")
+        row, = analyse(raw, checkpoints, copy, calibration)
+        mk, ctx, batch = row["model"], row["ctx"], row["batch"]
+        previous = {(r["ctx"], r["batch"]): r for r in cohorts["graph_no_min_tokens"]["rows"] if r["model"] == mk}
+        previous[ctx, batch] = row
+        output["repeatability"] = dict(row=row, with_replacement=summarise(list(previous.values())))
     (RESULTS / "analysis.json").write_text(json.dumps(output, indent=1) + "\n")
 
 

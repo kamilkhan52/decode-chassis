@@ -40,8 +40,12 @@ def main():
     parser.add_argument("out")
     parser.add_argument("--no-min-tokens", action="store_true")
     parser.add_argument("--eager", action="store_true")
+    parser.add_argument("--cell", nargs=2, type=int, metavar=("CONTEXT", "BATCH"))
     args = parser.parse_args()
     model, out = args.model, args.out
+    selected = tuple(args.cell) if args.cell else None
+    if selected and selected[1] not in GRID.get(selected[0], ()):
+        parser.error("--cell must name a context and batch from the experiment grid")
     protocol = dict(min_tokens=not args.no_min_tokens, enforce_eager=args.eager)
     done = set()
     if os.path.exists(out):
@@ -61,7 +65,7 @@ def main():
     vocab = AutoTokenizer.from_pretrained(model).vocab_size
     rng = random.Random(0)
     for ctx, batches in GRID.items():
-        todo = [b for b in batches if (model, ctx, b, "decode") not in done]
+        todo = [b for b in batches if (model, ctx, b, "decode") not in done and selected in (None, (ctx, b))]
         if todo:
             t0 = time.time()
             llm = LLM(model=model, kv_cache_dtype="fp8", max_num_seqs=max(batches), max_model_len=ctx + T2 + 64,
@@ -74,6 +78,7 @@ def main():
                 continue
             print(f"Timing {model} at context {ctx}, batch {B}", flush=True)
             reps = []
+            wall_s = []
             for _ in range(2):
                 ts = {}
                 for T in (T1, T2):
@@ -84,10 +89,11 @@ def main():
                     torch.cuda.synchronize(); ts[T] = time.perf_counter() - s
                     assert len(outs) == B and all(len(o.outputs[0].token_ids) == T for o in outs)
                 reps.append((ts[T2] - ts[T1]) / (T2 - T1))
+                wall_s.append([ts[T1], ts[T2]])
             reps.sort()
             r = dict(model=model, ctx=ctx, batch=B, kind="decode", step_s=sum(reps) / 2, reps=reps,
                      spread=(reps[1] - reps[0]) / reps[0], mean_ctx=ctx + (T1 + T2) / 2, load_s=round(load_s, 1),
-                     vllm=__import__("vllm").__version__, protocol=protocol)
+                     vllm=__import__("vllm").__version__, protocol=protocol, wall_s=wall_s)
             f.write(json.dumps(r) + "\n"); f.flush()
             print(json.dumps(r), flush=True)
         if todo:

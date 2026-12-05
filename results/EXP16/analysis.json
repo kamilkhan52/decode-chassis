@@ -174,6 +174,10 @@
      "complete": true,
      "median_abs_err": 0.5335981374317367,
      "model_check_pass": false,
+     "bw_share_spec": [
+      0.2319386526900078,
+      0.3362631081310965
+     ],
      "bw_share_spec_b1_16": [
       0.2319386526900078,
       0.3174857624421809
@@ -206,6 +210,10 @@
      "complete": false,
      "median_abs_err": 0.7190210572848981,
      "model_check_pass": null,
+     "bw_share_spec": [
+      0.1027712673291934,
+      0.1027712673291934
+     ],
      "bw_share_spec_b1_16": [
       0.1027712673291934,
       0.1027712673291934
@@ -214,6 +222,385 @@
      "context_deltas": []
     }
    }
+  },
+  "graph_no_min_tokens": {
+   "sources": [
+    "moe_graph_no_min_tokens.jsonl",
+    "dense_graph_no_min_tokens.jsonl"
+   ],
+   "rows": [
+    {
+     "model": "qwen3_30b_a3b",
+     "ctx": 1024,
+     "batch": 1,
+     "measured_ms": 8.439682431344409,
+     "predicted_ms": 2.402940113873384,
+     "err": -0.7152807426794843,
+     "spread": 0.004951983240585337,
+     "bytes_gb": 3.427721216,
+     "kv_gb": 0.061341696,
+     "bw_share_spec": 0.10413933024698302,
+     "bw_share_copy": 0.1412629424520807,
+     "predicted_fixed_ms": 1.2538181621314526,
+     "unexplained_ms": 6.036742317471025,
+     "copy_residual_per_layer_us": 150.98891786940763,
+     "copy_residual_per_layer_deepseek_us": 411.33864019582626
+    },
+    {
+     "model": "qwen3_30b_a3b",
+     "ctx": 1024,
+     "batch": 4,
+     "measured_ms": 9.724671741423663,
+     "predicted_ms": 4.075123646583995,
+     "err": -0.5809500047980634,
+     "spread": 0.01249305188190876,
+     "bytes_gb": 8.397124244,
+     "kv_gb": 0.245366784,
+     "bw_share_spec": 0.22140683385140278,
+     "bw_share_copy": 0.30033399249515735,
+     "predicted_fixed_ms": 1.2538181621314526,
+     "unexplained_ms": 5.649548094839668
+    },
+    {
+     "model": "qwen3_30b_a3b",
+     "ctx": 1024,
+     "batch": 16,
+     "measured_ms": 12.693403805315029,
+     "predicted_ms": 8.385984175276377,
+     "err": -0.3393431498834877,
+     "spread": 6.267306157592817e-05,
+     "bytes_gb": 21.208096312800873,
+     "kv_gb": 0.981467136,
+     "bw_share_spec": 0.4284093925430527,
+     "bw_share_copy": 0.5811288705353794,
+     "predicted_fixed_ms": 1.2538181621314526,
+     "unexplained_ms": 4.307419630038651
+    },
+    {
+     "model": "qwen3_30b_a3b",
+     "ctx": 1024,
+     "batch": 64,
+     "measured_ms": 17.394803966453765,
+     "predicted_ms": 12.694586229055371,
+     "err": -0.2702081464363071,
+     "spread": 0.0003940696328637957,
+     "bytes_gb": 34.01181743836141,
+     "kv_gb": 3.925868544,
+     "bw_share_spec": 0.5013553959658106,
+     "bw_share_copy": 0.6800786819003979,
+     "predicted_fixed_ms": 1.2538181621314526,
+     "unexplained_ms": 4.700217737398393
+    },
+    {
+     "model": "qwen3_30b_a3b",
+     "ctx": 1024,
+     "batch": 256,
+     "measured_ms": 31.75164643471362,
+     "predicted_ms": 17.125747251813955,
+     "err": -0.4606343552285648,
+     "spread": 0.008370432054588942,
+     "bytes_gb": 46.25557719950488,
+     "kv_gb": 15.703474176,
+     "bw_share_spec": 0.3735366742167626,
+     "bw_share_copy": 0.5066951130613101,
+     "predicted_fixed_ms": 1.2538181621314526,
+     "unexplained_ms": 14.625899182899666
+    },
+    {
+     "model": "qwen3_30b_a3b",
+     "ctx": 8192,
+     "batch": 1,
+     "measured_ms": 8.823622258205432,
+     "predicted_ms": 2.52152272314405,
+     "err": -0.7142304317482328,
+     "spread": 0.002270493060921849,
+     "bytes_gb": 3.780042752,
+     "kv_gb": 0.413663232,
+     "bw_share_spec": 0.10984624034428893,
+     "bw_share_copy": 0.1490042531628655,
+     "predicted_fixed_ms": 1.2538181621314526,
+     "unexplained_ms": 6.302099535061383,
+     "copy_residual_per_layer_us": 156.43468777979783,
+     "copy_residual_per_layer_deepseek_us": 426.17453425592345
+    },
+    {
+     "model": "qwen3_30b_a3b",
+     "ctx": 8192,
+     "batch": 4,
+     "measured_ms": 8.434685340034775,
+     "predicted_ms": 4.549454083666659,
+     "err": -0.46062551236227833,
+     "spread": 0.5331043789903156,
+     "bytes_gb": 9.806410388,
+     "kv_gb": 1.654652928,
+     "bw_share_spec": 0.29811001841604146,
+     "bw_share_copy": 0.40438034579268867,
+     "predicted_fixed_ms": 1.2538181621314526,
+     "unexplained_ms": 3.885231256368116
+    },
+    {
+     "model": "qwen3_30b_a3b",
+     "ctx": 8192,
+     "batch": 16,
+     "measured_ms": 13.777996173303109,
+     "predicted_ms": 10.283305923607037,
+     "err": -0.2536428523958766,
+     "spread": 0.005514885509835675,
+     "bytes_gb": 26.845240888800873,
+     "kv_gb": 6.618611712,
+     "bw_share_spec": 0.4995933380377997,
+     "bw_share_copy": 0.6776884851602086,
+     "predicted_fixed_ms": 1.2538181621314526,
+     "unexplained_ms": 3.494690249696073
+    },
+    {
+     "model": "qwen3_30b_a3b",
+     "ctx": 8192,
+     "batch": 48,
+     "measured_ms": 26.297061165678315,
+     "predicted_ms": 17.77255127440041,
+     "err": -0.32416207414095743,
+     "spread": 0.009258421238607133,
+     "bytes_gb": 49.098785552683076,
+     "kv_gb": 19.855835136,
+     "bw_share_spec": 0.4787391303415605,
+     "bw_share_copy": 0.6494001647466737,
+     "predicted_fixed_ms": 1.2538181621314526,
+     "unexplained_ms": 8.524509891277905
+    },
+    {
+     "model": "qwen3_8b",
+     "ctx": 1024,
+     "batch": 1,
+     "measured_ms": 9.088973063626327,
+     "predicted_ms": 4.177168941121478,
+     "err": -0.5404135415651823,
+     "spread": 0.006160342597833659,
+     "bytes_gb": 8.283904,
+     "kv_gb": 0.092012544,
+     "bw_share_spec": 0.23369834345955057,
+     "bw_share_copy": 0.3168034648273896,
+     "predicted_fixed_ms": 1.3895070810718535,
+     "unexplained_ms": 4.911804122504849,
+     "copy_residual_per_layer_us": 172.48763625963036,
+     "copy_residual_per_layer_deepseek_us": 269.8910044827414
+    },
+    {
+     "model": "qwen3_8b",
+     "ctx": 1024,
+     "batch": 4,
+     "measured_ms": 9.036582065164112,
+     "predicted_ms": 4.270076297938451,
+     "err": -0.5274677674427889,
+     "spread": 0.0031181027507928808,
+     "bytes_gb": 8.559941632,
+     "kv_gb": 0.368050176,
+     "bw_share_spec": 0.2428857296808147,
+     "bw_share_copy": 0.3292579638388799,
+     "predicted_fixed_ms": 1.3895070810718535,
+     "unexplained_ms": 4.76650576722566
+    },
+    {
+     "model": "qwen3_8b",
+     "ctx": 1024,
+     "batch": 16,
+     "measured_ms": 9.782356501091272,
+     "predicted_ms": 4.641705725206342,
+     "err": -0.5255022933698504,
+     "spread": 0.0014526136811061328,
+     "bytes_gb": 9.66409216,
+     "kv_gb": 1.472200704,
+     "bw_share_spec": 0.2533103704042598,
+     "bw_share_copy": 0.34338969559135474,
+     "predicted_fixed_ms": 1.3895070810718535,
+     "unexplained_ms": 5.14065077588493
+    },
+    {
+     "model": "qwen3_8b",
+     "ctx": 1024,
+     "batch": 64,
+     "measured_ms": 13.28196856775321,
+     "predicted_ms": 6.128223434277907,
+     "err": -0.5386057870098873,
+     "spread": 0.0013433382030762055,
+     "bytes_gb": 14.080694272,
+     "kv_gb": 5.888802816,
+     "bw_share_spec": 0.2718297675755374,
+     "bw_share_copy": 0.3684947481284122,
+     "predicted_fixed_ms": 1.3895070810718535,
+     "unexplained_ms": 7.1537451334753035
+    },
+    {
+     "model": "qwen3_8b",
+     "ctx": 1024,
+     "batch": 256,
+     "measured_ms": 32.15158854436595,
+     "predicted_ms": 14.418801514079647,
+     "err": -0.551536886142246,
+     "spread": 0.002786594515737185,
+     "bytes_gb": 31.74710272,
+     "kv_gb": 23.555211264,
+     "bw_share_spec": 0.2531844651310208,
+     "bw_share_copy": 0.3432190173306034,
+     "predicted_fixed_ms": 1.3895070810718535,
+     "unexplained_ms": 17.7327870302863
+    },
+    {
+     "model": "qwen3_8b",
+     "ctx": 8192,
+     "batch": 1,
+     "measured_ms": 9.47400046425173,
+     "predicted_ms": 4.355042855027477,
+     "err": -0.5403163772832426,
+     "spread": 0.006106240154593917,
+     "bytes_gb": 8.812386304,
+     "kv_gb": 0.620494848,
+     "bw_share_spec": 0.23850391820445588,
+     "bw_share_copy": 0.32331794288117394,
+     "predicted_fixed_ms": 1.3895070810718535,
+     "unexplained_ms": 5.118957609224253,
+     "copy_residual_per_layer_us": 178.08017009151595,
+     "copy_residual_per_layer_deepseek_us": 278.64162920125386
+    },
+    {
+     "model": "qwen3_8b",
+     "ctx": 8192,
+     "batch": 4,
+     "measured_ms": 10.196688846917823,
+     "predicted_ms": 4.981571953562447,
+     "err": -0.5114519989429471,
+     "spread": 0.01918836491992221,
+     "bytes_gb": 10.673870848,
+     "kv_gb": 2.481979392,
+     "bw_share_spec": 0.2684096771132648,
+     "bw_share_copy": 0.3638584443684815,
+     "predicted_fixed_ms": 1.3895070810718535,
+     "unexplained_ms": 5.2151168933553755
+    },
+    {
+     "model": "qwen3_8b",
+     "ctx": 8192,
+     "batch": 16,
+     "measured_ms": 14.595587992516812,
+     "predicted_ms": 7.487688347702328,
+     "err": -0.48698960593151297,
+     "spread": 0.005068608624992471,
+     "bytes_gb": 18.119809024,
+     "kv_gb": 9.927917568,
+     "bw_share_spec": 0.3183225561266038,
+     "bw_share_copy": 0.431520768272258,
+     "predicted_fixed_ms": 1.3895070810718535,
+     "unexplained_ms": 7.107899644814484
+    },
+    {
+     "model": "qwen3_8b",
+     "ctx": 8192,
+     "batch": 48,
+     "measured_ms": 28.96892530407058,
+     "predicted_ms": 14.170665398742011,
+     "err": -0.5108322020923981,
+     "spread": 0.0007796588644758814,
+     "bytes_gb": 37.97564416,
+     "kv_gb": 29.783752704,
+     "bw_share_spec": 0.336130683282269,
+     "bw_share_copy": 0.45566161711818887,
+     "predicted_fixed_ms": 1.3895070810718535,
+     "unexplained_ms": 14.79825990532857
+    }
+   ],
+   "summaries": {
+    "qwen3_30b_a3b": {
+     "copy_tb_s": 2.875087980706659,
+     "n": 9,
+     "complete": true,
+     "median_abs_err": 0.46062551236227833,
+     "model_check_pass": false,
+     "bw_share_spec": [
+      0.10413933024698302,
+      0.5013553959658106
+     ],
+     "bw_share_spec_b1_16": [
+      0.10413933024698302,
+      0.4995933380377997
+     ],
+     "flagged_spread": [
+      [
+       8192,
+       4
+      ]
+     ],
+     "context_deltas": [
+      {
+       "batch": 1,
+       "measured_delta_ms": 0.3839398268610239,
+       "predicted_delta_ms": 0.11858260927066588,
+       "implied_marginal_kv_tb_s": 0.9176477962197215
+      },
+      {
+       "batch": 4,
+       "measured_delta_ms": -1.2899864013888873,
+       "predicted_delta_ms": 0.4743304370826644,
+       "implied_marginal_kv_tb_s": null
+      },
+      {
+       "batch": 16,
+       "measured_delta_ms": 1.0845923679880798,
+       "predicted_delta_ms": 1.8973217483306595,
+       "implied_marginal_kv_tb_s": 5.197477635267626
+      }
+     ]
+    },
+    "qwen3_8b": {
+     "copy_tb_s": 2.8769367784182425,
+     "n": 9,
+     "complete": true,
+     "median_abs_err": 0.5274677674427889,
+     "model_check_pass": false,
+     "bw_share_spec": [
+      0.23369834345955057,
+      0.336130683282269
+     ],
+     "bw_share_spec_b1_16": [
+      0.23369834345955057,
+      0.3183225561266038
+     ],
+     "flagged_spread": [],
+     "context_deltas": [
+      {
+       "batch": 1,
+       "measured_delta_ms": 0.38502740062540397,
+       "predicted_delta_ms": 0.17787391390599971,
+       "implied_marginal_kv_tb_s": 1.3725836216892116
+      },
+      {
+       "batch": 4,
+       "measured_delta_ms": 1.1601067817537114,
+       "predicted_delta_ms": 0.7114956556239962,
+       "implied_marginal_kv_tb_s": 1.8221850343848633
+      },
+      {
+       "batch": 16,
+       "measured_delta_ms": 4.81323149142554,
+       "predicted_delta_ms": 2.8459826224959857,
+       "implied_marginal_kv_tb_s": 1.7567650504787293
+      }
+     ]
+    }
+   }
+  }
+ },
+ "paired_sampler_change": {
+  "qwen3_30b_a3b": {
+   "n": 1,
+   "min": -0.01313685150984778,
+   "max": -0.01313685150984778,
+   "median": -0.01313685150984778
+  },
+  "qwen3_8b": {
+   "n": 9,
+   "min": -0.012973443008896912,
+   "max": 0.0011771748542246385,
+   "median": -0.006877357959003461
   }
  }
 }

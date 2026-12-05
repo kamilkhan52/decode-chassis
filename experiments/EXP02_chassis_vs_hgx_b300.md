@@ -102,3 +102,19 @@ GDDR7 part puts at 0.49.
 * One fixed chassis design evaluated across all models (per-case optimisation flatters by up to 29 %, median ~9 %).
 * Checking the grouped-query models against measured decode-only runs (InferenceX has GB200 disaggregated gpt-oss).
 * All measured B300 DeepSeek runs are dated 2026-01-28 (older software).
+
+### Addendum (same session): the model's GPU-frontier error is model-specific (start of Plan 3.2)
+`results/EXP02/frontier_factors.csv` compares the measured decode-only frontier with the model's best layout for
+every disaggregated InferenceX case. Measured ÷ model throughput at 20 / 35 / 50 tok/s per user, 8k/1k:
+* DeepSeek-R1 FP4: B300 1.27 / 1.65 / 1.94; GB300 1.11 / 1.37 / 1.49; GB200 1.15 / 1.30 / 1.37; B200 1.03 / 0.80 / 1.87.
+* DeepSeek-R1 FP8: 0.55–1.18 (the model is *optimistic* for FP8 on Blackwell).
+* **Qwen3.5-397B: GB300 FP4 2.03 / 2.83 / 3.77; GB300 FP8 1.17 / 2.02 / 2.91; GB200 FP8 1.35 / 2.03 / 2.41.**
+* **gpt-oss-120b: GB200 FP4 0.55 / 0.59 / 0.66.**
+
+So the transferred DeepSeek factor is not a safe GPU-favourable bound. For Qwen3.5 the model under-rates GPUs by about
+2–4×, and with Qwen3.5's own GB300 factor its chassis advantage at 35 tok/s per user drops from 2.32× to about
+**1.35×** (design case) and from 1.61× to about **0.94×** (reference). For gpt-oss the model over-rates GPUs, so the
+2.01× may understate the chassis, *if* the error does not apply equally to the chassis (it may: the same step model
+times both). Until the cause is known (candidates: the Gated DeltaNet state traffic, which the model reads and writes
+in float32 every step; gpt-oss sliding-window and attention-sink handling), **the grouped-query/hybrid results carry a
+±2× model uncertainty**, and only DeepSeek-R1 FP4 has a measured same-hardware GPU baseline.

@@ -163,9 +163,11 @@ def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target
                     continue
                 hop = (pp - 1) * P.tau_coll if pp > 1 else 0.0
 
-                def t(B, dr=dr, hop=hop):
+                def t(B, dr=dr, hop=hop, pp=pp):
                     s = step_time(dev, model_key, prec, gw, ep, dp, B, ctx, P, attn_tp=a, draft=dr)
-                    return (s.t_step + hop) / s.accept
+                    # MTP drafting runs on the last pipeline stage, so with pp microbatches in flight it adds
+                    # (pp - 1) x t_draft to the cycle (EXP03 independent review, finding 7; applies from EXP06).
+                    return (s.t_step + hop + (pp - 1) * s.t_draft) / s.accept
                 if t(1) > tpot_target:
                     continue
                 lo, hi = 1.0, float(bmax)
@@ -184,7 +186,7 @@ def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target
                                 tpot_ms=tp * 1e3, kv_limited=lo >= bmax - 1e-6,
                                 ms=dict(nonexpert=s.t_nonexpert * 1e3, expert=s.t_expert * 1e3,
                                         attn=s.t_attn * 1e3, comm=s.t_comm * 1e3, fixed=s.t_fixed * 1e3,
-                                        draft=s.t_draft * 1e3, pp_hops=hop * 1e3))
+                                        draft=s.t_draft * pp * 1e3, pp_hops=hop * 1e3))
     return best
 
 

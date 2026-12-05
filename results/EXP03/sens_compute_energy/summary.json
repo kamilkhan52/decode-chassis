@@ -1,0 +1,130 @@
+[
+ [
+  "typical_0.23",
+  35,
+  "base",
+  1.01,
+  0.28,
+  "32x16 500F/B 13.4kW d2"
+ ],
+ [
+  "typical_0.23",
+  35,
+  "gpu_equal_overheads",
+  0.95,
+  0.27,
+  "32x16 500F/B 13.4kW d2"
+ ],
+ [
+  "typical_0.23",
+  35,
+  "optimistic_overheads",
+  1.16,
+  0.33,
+  "32x16 500F/B 13.4kW d1"
+ ],
+ [
+  "typical_0.23",
+  35,
+  "reference",
+  0.87,
+  0.24,
+  "32x16 500F/B 13.4kW d2"
+ ],
+ [
+  "typical_0.23",
+  75,
+  "base",
+  0.78,
+  0.22,
+  "32x16 500F/B 13.4kW d3"
+ ],
+ [
+  "typical_0.23",
+  75,
+  "gpu_equal_overheads",
+  0.66,
+  0.18,
+  "32x16 500F/B 13.4kW d3"
+ ],
+ [
+  "typical_0.23",
+  75,
+  "optimistic_overheads",
+  1.16,
+  0.33,
+  "32x16 500F/B 13.4kW d3"
+ ],
+ [
+  "typical_0.23",
+  75,
+  "reference",
+  0.54,
+  0.21,
+  "48x16 250F/B 13.85kW d3"
+ ],
+ [
+  "high_0.30",
+  35,
+  "base",
+  0.87,
+  0.21,
+  "24x16 500F/B 12.07kW d2"
+ ],
+ [
+  "high_0.30",
+  35,
+  "gpu_equal_overheads",
+  0.82,
+  0.26,
+  "24x16 500F/B 12.54kW d2"
+ ],
+ [
+  "high_0.30",
+  35,
+  "optimistic_overheads",
+  1.0,
+  0.32,
+  "24x16 500F/B 12.54kW d1"
+ ],
+ [
+  "high_0.30",
+  35,
+  "reference",
+  0.72,
+  0.23,
+  "24x16 500F/B 12.54kW d2"
+ ],
+ [
+  "high_0.30",
+  75,
+  "base",
+  0.64,
+  0.2,
+  "24x16 500F/B 12.54kW d3"
+ ],
+ [
+  "high_0.30",
+  75,
+  "gpu_equal_overheads",
+  0.52,
+  0.16,
+  "24x16 500F/B 12.54kW d3"
+ ],
+ [
+  "high_0.30",
+  75,
+  "optimistic_overheads",
+  0.95,
+  0.29,
+  "24x16 500F/B 12.54kW d3"
+ ],
+ [
+  "high_0.30",
+  75,
+  "reference",
+  0.39,
+  0.11,
+  "32x16 250F/B 10.78kW d3"
+ ]
+]

@@ -174,3 +174,21 @@ Kimi K2 0.26. Kimi K2's 1T parameters crowd the KV cache out of 1.15 TB.
   The winning designs sit at 500 FLOP per byte, so compute power matters. Sensitivity below.
 * The GPU's measured MTP runs are dated 2026-01-28. Newer software would raise the GPU further.
 * MTP acceptance on InferenceX's data may not match production traffic. It is the same for both sides here.
+
+### Sensitivity (post hoc): FP8 compute energy at the sourced envelope `[model]` tools/exp03_sens_compute_energy.py
+The chassis inputs used 0.10 / 0.15 / 0.22 W per TFLOPS (= pJ per FLOP). The sourced envelope (data/tech_envelope.yaml,
+derived from B300 and MI355X board power less HBM, PHY and SerDes) gives 0.18–0.30, typical 0.23. DeepSeek-R1 FP4, chassis ÷ B300
+tokens per dollar (throughput ratio in brackets):
+
+| Setting | Inputs as run (0.15) | 0.23 pJ/FLOP | 0.30 pJ/FLOP |
+|---|---|---|---|
+| 35 tok/s, optimistic overheads | 1.18 (0.33) | 1.16 (0.33) | **1.00** (0.32) |
+| 35 tok/s, design case | 1.02 (0.28) | 1.01 (0.28) | 0.87 (0.21) |
+| 35 tok/s, GPU-equal overheads | **0.97** (0.27) | **0.95** (0.27) | **0.82** (0.26) |
+| 35 tok/s, reference | 0.88 (0.29) | 0.87 (0.24) | 0.72 (0.23) |
+| 75 tok/s, GPU-equal overheads | 0.74 (0.28) | 0.66 (0.18) | 0.52 (0.16) |
+
+At 0.30 the 500-FLOP-per-byte designs no longer fit 32 chips in 14 kW and drop to 24 chips. **With sourced compute
+energy the headline is 0.82–0.95× at GPU-equal overheads, and at the high end even the optimistic case only reaches
+parity (1.00×), the refutation boundary.** The verdict is still conditional by the letter of the preregistration, now
+leaning refute again. Plan 3.5 folds the envelope into the chassis inputs.

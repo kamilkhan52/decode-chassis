@@ -2,7 +2,8 @@
 Ratios are chassis ÷ HGX B300 tokens/s per dollar of capital (as EXP03's headline), plus throughput, per kW and
 four-year cost. Model-only GPU cases use EXP03's GPU-favourable rule (DeepSeek's measured ÷ model factor; Qwen3.5 its own).
 Writes results/EXP04/analysis.csv, attribution.csv, summary.json and slide_rows.json.
-Usage: python3 -B tools/exp04_analyze.py
+Usage: python3 -B tools/exp04_analyze.py [results/EXP06/run]   (EXP06 adds the symmetric ratio: chassis throughput
+       x the GPU's measured / model factor at the same speed, i.e. the model error treated as shared)
 """
 from __future__ import annotations
 
@@ -17,6 +18,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 from exp03_analyze import GPU_KW, PER_KW_4YR, qwen_factors  # noqa: E402
 
 R4, R3 = ROOT / "results" / "EXP04", ROOT / "results" / "EXP03"
+if len(sys.argv) > 1:
+    R4 = (ROOT / sys.argv[1]).resolve()
 
 
 def load(d):
@@ -33,7 +36,10 @@ def ratios(c, ds_factor, qf):
     f = 1.0 if meas else (max(ds_factor.get(u, 1.0), qf.get(u, 1.0)) if c["model"] == "qwen35_397b" else ds_factor.get(u, 1.0))
     gpu = max(c["gpu_tok_s"], c["gpu_model_tok_s"] * f)
     gp = c["gpu_price_usd"]
+    sym = ds_factor.get(u, 1.0) if not meas else c["model_correction"]
     return dict(per_usd=b["tok_s"] / b["price_usd"] / (gpu / gp), throughput=b["tok_s"] / gpu,
+                symmetric_per_usd=b["tok_s"] * sym / b["price_usd"] / (gpu / gp), symmetric_throughput=b["tok_s"] * sym / gpu,
+                gpu_factor=sym,
                 per_kw=b["tok_s"] / b["power_kw"] / (gpu / GPU_KW),
                 four_year=(b["tok_s"] / (b["price_usd"] + b["power_kw"] * PER_KW_4YR)) / (gpu / (gp + GPU_KW * PER_KW_4YR)),
                 gpu_tok_s=gpu, gpu_source="measured+model" if meas else "model only",
@@ -46,6 +52,9 @@ def ratios(c, ds_factor, qf):
 def main():
     v3, v2 = load(R4), load(R3)
     ds3 = {u: c["model_correction"] for (m, u, s), c in v2.items() if m == "deepseek_v3" and s == "base"}
+    ds_own = {u: c["model_correction"] for (m, u, s), c in v3.items() if m == "deepseek_v3" and s == "base"}
+    if R4 != ROOT / "results" / "EXP04" and ds_own:     # EXP06: its own (corrected-frontier) DeepSeek factors
+        ds3 = ds_own
     qf = qwen_factors()
     rows = []
     for key in sorted(v3):
@@ -89,7 +98,8 @@ def main():
     for r in rows:
         if r["feasible"]:
             print(f"  {r['model']:14s} {r['tok_s_user']:3d} {r['setting']:22s} {r['per_usd']:.2f} / {r.get('exp03_per_usd', float('nan')):.2f}"
-                  f" / {r['throughput']:.2f} / {r['four_year']:.2f}  {r['design']}  d{r['draft']}")
+                  f" / {r['throughput']:.2f} / {r['four_year']:.2f}  sym {r['symmetric_per_usd']:.2f} ({r['symmetric_throughput']:.2f})"
+                  f"  {r['design']}  d{r['draft']}")
         else:
             print(f"  {r['model']:14s} {r['tok_s_user']:3d} {r['setting']:22s} infeasible")
     json.dump(dict(rows=rows, attribution=attr), open(R4 / "summary.json", "w"), indent=1)

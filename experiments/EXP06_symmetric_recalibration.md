@@ -98,3 +98,44 @@ None explains the gap. A high attention efficiency fits those runs and contradic
 is a kernel effect specific to large batch × long context in TensorRT-LLM on B300, or the batch estimate for those runs.
 Only a measurement can separate them: MLA decode attention at 1–4k query tokens and 8k context on a Blackwell GPU
 (Plan 6.2, needs its own preregistration and GPU time).
+
+## Results (2026-12-05, fallback 2) `[model]` tools/run_exp06.py, tools/exp04_analyze.py results/EXP06/run → results/EXP06/run/{analysis.csv,summary.json}
+55 cases, about 40 min on 4 Mac cores. Step model: EXP01's, with EXP03's α and hidden-size scaling. GPU: the measured B300 MTP
+frontier with mean lengths and whole-request Little's law: 45,281 tok/s per server at 35 tok/s per user (48,193 before).
+"Symmetric" multiplies the chassis's throughput by the GPU's measured ÷ model factor at the same speed (1.55 at 35 tok/s
+per user), which treats the model's error as shared by both sides.
+
+**DeepSeek-R1 FP4 at 35 tok/s per user, chassis ÷ HGX B300:**
+
+| Setting | Tokens/s per $ as fitted (EXP04) | Throughput | 4-year cost | **Symmetric** per $ (throughput) |
+|---|---|---|---|---|
+| Optimistic overheads (8 µs) | 1.23 (1.16) | 0.40 | 0.93 | 1.90 (0.61) |
+| Design case (20 µs) | 1.08 (1.03) | 0.35 | 0.82 | 1.68 (0.54) |
+| **GPU-equal overheads (53 µs)** | **1.01 (0.96)** | **0.33** | **0.77** | **1.57 (0.51)** |
+| Reference (53 µs, memory efficiency 0.62) | 0.89 (0.84) | 0.34 | 0.70 | 1.38 (0.52) |
+| Sober (reference, 1.5× collectives) | 0.79 (0.74) | 0.30 | 0.63 | 1.22 (0.46) |
+| Reference, α 0.62 / 0.79 | 0.74 / 1.09 | 0.28 / 0.35 | | 1.24 / 1.56 |
+| As measured on RTX PRO 6000 | 0.43 (0.41) | 0.17 | 0.34 | 0.67 (0.25) |
+
+Best design at GPU-equal overheads: 24 chips × 16 GDDR7 × 3 GB at 750 FLOP per byte, 16 lanes (as EXP04).
+By speed, GPU-equal overheads, as fitted / symmetric: 20 tok/s 1.30 / 1.93; 35: 1.01 / 1.57; 50: 0.83 / 1.34; 75: 0.71 / 1.17;
+100: 0.70 / 0.87. At 20 tok/s the model-shaped GPU extrapolation is nearly flat (the model has B300 KV-capacity-limited below
+about 26 tok/s at 8k context), so the review's −6–11 % there did not materialise.
+
+**Other models at 35 tok/s per user** (GPU side model-only, raised by DeepSeek's corrected factor; Qwen3.5 by its own),
+GPU-equal overheads, as fitted / symmetric: Kimi K2 0.76 / 1.17, Qwen3-235B 1.47 / 2.27, gpt-oss-120b 1.95 / 3.01,
+Llama-3.3-70B 0.94 / 1.46, Qwen3.5-397B 1.33 / 2.06.
+
+**Verdict against the preregistered criteria: conditional.** As fitted, DeepSeek-R1 reaches 1.01× at GPU-equal overheads
+with 0.33× throughput: not support (needs ≥ 1.5× and ≥ 0.5×), and not refuted (optimistic 1.23× ≥ 1.0×). With the model
+error treated as shared, the GPU-equal case reaches 1.57× at 0.51× throughput, **which crosses both support thresholds**.
+The reference setting (1.38×, 0.52×) and the sober setting (1.22×) do not. So the hypothesis is supported in its central
+setting only if the chassis would get the B300's unexplained large-batch speed-up. The exploratory diagnosis above could
+not attribute that speed-up to anything a chassis would share, or to anything it would not. **Plan 3.8 decides the
+answer.** Both directions are shown on the deck.
+
+**Prior:** I expected a passing refit and 1.1–1.3×. Neither refit passed. As fitted the headline is 1.01× (inside what I
+expected for that case), and the symmetric bound is higher than I expected (1.57×).
+**Remaining GPU-favourable bias:** the chassis is still evaluated at the nominal 8,192/1,024 lengths, while the GPU's
+measured runs averaged 0.90 × nominal (+3–7 % for the chassis if matched). **Remaining chassis-favourable risk:** the B300's
+measured runs use January 2026 software (−10–20 % for the chassis if newer software is that much faster, unverified).

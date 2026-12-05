@@ -29,7 +29,7 @@ def timing_chart(ax, mobile):
         rows = [row for row in cohorts.get(protocol, {}).get("rows", []) if row["model"] == model]
         if rows:
             ax.scatter([r["measured_ms"] for r in rows], [r["predicted_ms"] for r in rows],
-                       color=color, label=label, s=size, marker=marker)
+                       color=color, label=label, s=size * (0.45 if marker == "x" else 1), marker=marker)
     ax.set(xlim=(0, limit), ylim=(0, limit), xlabel="Measured decode step (ms)", ylabel="Predicted decode step (ms)")
     ax.set_aspect("equal", adjustable="box")
     ax.grid(color=GRID)
@@ -52,22 +52,37 @@ def sensitivity_chart(ax, mobile):
     ax.grid(axis="y", color=GRID)
 
 
+def profile_chart(ax, mobile):
+    data = json.loads((RESULTS / "profile_summary.json").read_text())
+    labels = ["Qwen3-8B", "Qwen3-30B-A3B"]
+    rows = [data[f"profile_{model}.json.gz"] for model in ("dense", "moe")]
+    active = [row["mean_gpu_active_ms"] for row in rows]
+    inactive = [row["mean_gpu_inactive_ms"] for row in rows]
+    bars = ax.barh(labels, active, color=ORANGE, height=0.38, label="GPU active")
+    ax.barh(labels, inactive, left=active, color=GRID, height=0.38, label="GPU inactive")
+    ax.bar_label(bars, labels=[f"{v:.1f} ms" for v in active], label_type="center", color=INK)
+    ax.set(xlabel="Mean time per traced step (ms)", ylim=(1.55, -0.55))
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1), ncols=2)
+    ax.grid(axis="x", color=GRID)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("chart", choices=("timing", "sensitivity"))
+    charts = {"timing": timing_chart, "sensitivity": sensitivity_chart, "profile": profile_chart}
+    parser.add_argument("chart", choices=charts)
     parser.add_argument("output", type=Path)
     parser.add_argument("--mobile", action="store_true")
     args = parser.parse_args()
 
     apply()
     if args.mobile:
-        plt.rcParams.update({"font.size": 11, "axes.labelsize": 12, "legend.fontsize": 9,
+        plt.rcParams.update({"font.size": 11, "axes.labelsize": 12, "legend.fontsize": 10,
                              "xtick.labelsize": 11, "ytick.labelsize": 11})
     plt.rcParams["svg.fonttype"] = "none"
     plt.rcParams["svg.hashsalt"] = f"decode-chassis-h100-{args.chart}"
-    fig, ax = plt.subplots(figsize=(4.4, 4.1) if args.mobile else (12.8, 8.5), layout="constrained")
-    chart = timing_chart if args.chart == "timing" else sensitivity_chart
-    chart(ax, args.mobile)
+    fig, ax = plt.subplots(figsize=(4.4, 2.8 if args.chart == "profile" else 4.1) if args.mobile else (12.8, 8.5),
+                           layout="constrained")
+    charts[args.chart](ax, args.mobile)
     fig.savefig(args.output, dpi=180, metadata={"Date": None} if args.output.suffix == ".svg" else None)
     plt.close(fig)
 

@@ -1,0 +1,2 @@
+{"model": "Qwen/Qwen3-30B-A3B-FP8", "ctx": null, "batch": null, "kind": "copy", "copy_bytes_per_s": 2875210961101.396, "gpu": "NVIDIA H100 NVL"}
+{"model": "Qwen/Qwen3-30B-A3B-FP8", "ctx": 8192, "batch": 4, "kind": "decode", "step_s": 0.010169192079047207, "reps": [0.010049625954707153, 0.01028875820338726], "spread": 0.023795139217902925, "mean_ctx": 8416.0, "load_s": 64.4, "vllm": "0.8.5.post1", "protocol": {"min_tokens": false, "enforce_eager": false}, "wall_s": [[1.912619672715664, 4.485323917120695], [1.87901796028018, 4.512940060347319]]}

@@ -142,6 +142,11 @@ The long-context batch-four cell was flagged for 53.3% repeat spread and kept in
 configuration was used. The change removed the crashing code path from the run. CUDA's asynchronous report leaves
 the original faulting kernel unresolved.
 
+**Flagged MoE shape.** The repeatability check measured **10.17 ms with 2.38% spread** at 8,192 input tokens and
+batch four, versus 8.43 ms with 53.3% spread in the recovered grid. The new repeats are close to the slower earlier
+repeat (10.21 ms). Substituting the check changes the grid's median absolute error by less than 0.01 percentage points
+[measured] [model] `results/EXP16/{moe_repeatability.jsonl,analysis.json}`. The original flagged row remains archived.
+
 For the MoE checkpoint, the input embeddings and LM head are distinct. The [model card](https://huggingface.co/Qwen/Qwen3-30B-A3B-FP8)
 reports 3.3B active parameters [vendor spec]. The config gives 3.042B for the parameters streamed for one decode
 token and 3.353B if the input table is included [model, `model/arch.py`]. The latter is consistent with the
@@ -159,3 +164,20 @@ v3 chassis inputs and EXP06 reference case]. The stress treats end-to-end effect
 efficiency input, so some elapsed work charged by the measurement can also be charged by the model. This is a
 downside case for transfer across workloads and devices. The small single-GPU Qwen stack has no measured correction
 for the GDDR7 chassis or the tuned B300 DeepSeek-R1 frontier.
+
+**Batch-one trace.** The corrected profiling job 840245 recorded both checkpoints at a 1,024-token prompt.
+Over 27 steady intervals per model, GPU activity occupied **8.33 of 9.78 ms** on average for Qwen3-8B and
+**7.56 of 10.35 ms** for Qwen3-30B-A3B, or **85% and 73%**, respectively [measured, Torch profiler,
+`results/EXP16/profile_summary.json`]. For the dense model, block-FP8 CUTLASS matrix multiplies took
+**6.09 ms/step** on average. In the MoE trace, fused experts plus expert-block alignment took **2.25 ms/step**,
+and block-FP8 CUTLASS matrix multiplies took **1.83 ms/step**. These GPU durations show that host-side gaps alone
+cannot account for the miss. A trace mixes memory, compute and device-side software costs and adds some overhead.
+The unprofiled timings remain the calibration result. Raw compressed traces are on Cashew under
+`~/decode-chassis/exp16/results/profile_840245_{dense,moe}/`. The summary records their hashes, and
+`tools/exp16_profile_summary.py` reproduces it.
+
+**Closeout.** All two-repeat timing data and Slurm logs are archived. Both model checks reject the frozen fit
+under these Qwen/vLLM conditions. The completed experiment used **0.495 H100 GPU-hours** across all original
+and follow-up jobs [measured, Slurm jobs 840190, 840197, 840225, 840232–840234 and 840245]. Keep the H100
+finding as a held-out miss and chassis downside case. A new measurement with phase-level streaming and device
+overhead can support a transferable fit.

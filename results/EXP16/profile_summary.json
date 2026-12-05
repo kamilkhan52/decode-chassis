@@ -1,0 +1,98 @@
+{
+ "profile_dense.json.gz": {
+  "trace_sha256": "38e4fd678d793fcaab314ac2e942645bc5bf52c88f8b95ad347ef0625ba48ce5",
+  "graph_launches": 1147,
+  "profiled_steps": 32,
+  "steady_intervals": 27,
+  "median_step_ms": 9.739150390625,
+  "median_worker_call_ms": 9.643355999999999,
+  "median_gpu_active_ms": 8.33339453125,
+  "median_gpu_inactive_ms": 1.411412109375,
+  "mean_gpu_active_ms": 8.326814489293982,
+  "mean_gpu_inactive_ms": 1.4545363859953704,
+  "median_memcpy_ms": 0.0066560000000000005,
+  "median_kernels": 768,
+  "largest_kernels": [
+   {
+    "name": "void cutlass::device_kernel<vllm::cutlass_3x_gemm_fp8_blockwise<cutlass::gemm::PersistentScheduler, cutlass::bfloat16_t, 1, 128, 128, 128, cute::tuple<cute::C<1>, cute::C<2>, cute::C<1> > >::GemmKernel>(vllm::cutlass_3x_gemm_fp8_blockwise<cutlass::gemm::PersistentScheduler, cutlass::bfloat16_t, 1, 128, 128, 128, cute::tuple<cute::C<1>, cute::C<2>, cute::C<1> > >::GemmKernel::Params)",
+    "mean_ms_per_step": 6.094413194444444
+   },
+   {
+    "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<160>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<160> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, true, true>, flash::VarlenDynamicPersistentTileScheduler<128, 256, 128, true, true, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<160>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<160> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, true, true>, flash::VarlenDynamicPersistentTileScheduler<128, 256, 128, true, true, true> > >::Params)",
+    "mean_ms_per_step": 0.5316748408564815
+   },
+   {
+    "name": "sm90_xmma_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize64x128x64_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas",
+    "mean_ms_per_step": 0.34382385706018515
+   },
+   {
+    "name": "_per_token_group_quant_fp8_colmajor",
+    "mean_ms_per_step": 0.2791141131365741
+   },
+   {
+    "name": "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, true, cutlass::bfloat16_t, float, cutlass::arch::Sm90> >(flash::FlashAttnFwdCombine<cute::tuple<cute::C<8>, cute::C<128> >, 5, 256, 1, false, true, cutlass::bfloat16_t, float, cutlass::arch::Sm90>::Params)",
+    "mean_ms_per_step": 0.12768948929398147
+   },
+   {
+    "name": "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, unsigned char, (vllm::Fp8KVCacheDataType)1>(__nv_bfloat16 const*, __nv_bfloat16 const*, unsigned char*, unsigned char*, long const*, long, long, long, long, long, int, int, int, float const*, float const*)",
+    "mean_ms_per_step": 0.1270130570023148
+   },
+   {
+    "name": "triton_red_fused__to_copy_add_apply_w8a8_block_fp8_linear_mean_mul_pow_rsqrt_2",
+    "mean_ms_per_step": 0.11772171585648149
+   },
+   {
+    "name": "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<long>, std::array<char*, 1ul> >(int, at::native::FillFunctor<long>, std::array<char*, 1ul>)",
+    "mean_ms_per_step": 0.11310923032407408
+   }
+  ]
+ },
+ "profile_moe.json.gz": {
+  "trace_sha256": "ebbca2fea675c840e20bba49466cfe1acf66b56d31c33958946c0cd2d27569e2",
+  "graph_launches": 1519,
+  "profiled_steps": 32,
+  "steady_intervals": 27,
+  "median_step_ms": 10.1249111328125,
+  "median_worker_call_ms": 10.027364,
+  "median_gpu_active_ms": 7.5646318359375,
+  "median_gpu_inactive_ms": 2.5701689453125,
+  "mean_gpu_active_ms": 7.561394639756944,
+  "mean_gpu_inactive_ms": 2.7871998697916665,
+  "median_memcpy_ms": 0.0066560000000000005,
+  "median_kernels": 1404,
+  "largest_kernels": [
+   {
+    "name": "void cutlass::device_kernel<vllm::cutlass_3x_gemm_fp8_blockwise<cutlass::gemm::PersistentScheduler, cutlass::bfloat16_t, 1, 128, 128, 128, cute::tuple<cute::C<1>, cute::C<2>, cute::C<1> > >::GemmKernel>(vllm::cutlass_3x_gemm_fp8_blockwise<cutlass::gemm::PersistentScheduler, cutlass::bfloat16_t, 1, 128, 128, 128, cute::tuple<cute::C<1>, cute::C<2>, cute::C<1> > >::GemmKernel::Params)",
+    "mean_ms_per_step": 1.8258332609953705
+   },
+   {
+    "name": "fused_moe_kernel",
+    "mean_ms_per_step": 1.2088487774884258
+   },
+   {
+    "name": "void vllm::moe::moe_align_block_size_kernel<int, int>(int*, int*, int*, int*, int, int, unsigned long)",
+    "mean_ms_per_step": 1.0380825737847221
+   },
+   {
+    "name": "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<160>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<160> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, true, true>, flash::VarlenDynamicPersistentTileScheduler<128, 256, 128, true, true, true> > > >(flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<2, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cute::tuple<cute::C<128>, cute::C<160>, cute::C<128> >, 128, cutlass::float_e4m3_t, float, cutlass::arch::Sm90, true, false, false, true, true, false, false, true, true, true, true, false>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<128>, cute::C<128>, cute::C<160> >, cute::tuple<cute::C<1>, cute::C<1>, cute::C<1> >, cutlass::bfloat16_t, cutlass::arch::Sm90, 256, true, true, true, true>, flash::VarlenDynamicPersistentTileScheduler<128, 256, 128, true, true, true> > >::Params)",
+    "mean_ms_per_step": 0.750923828125
+   },
+   {
+    "name": "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<c10::BFloat16, at::native::func_wrapper_t<c10::BFloat16, at::native::sum_functor<c10::BFloat16, float, c10::BFloat16>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, c10::BFloat16, 4> >(at::native::ReduceOp<c10::BFloat16, at::native::func_wrapper_t<c10::BFloat16, at::native::sum_functor<c10::BFloat16, float, c10::BFloat16>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, c10::BFloat16, 4>)",
+    "mean_ms_per_step": 0.25693077256944447
+   },
+   {
+    "name": "_per_token_group_quant_fp8_colmajor",
+    "mean_ms_per_step": 0.18861798321759257
+   },
+   {
+    "name": "void vllm::moe::topkGatingSoftmax<4, 128, 4, 16>(float const*, bool const*, float*, int, int*, int*, int, int, int)",
+    "mean_ms_per_step": 0.18670124421296297
+   },
+   {
+    "name": "sm90_xmma_gemm_bf16bf16_bf16f32_f32_tn_n_tilesize64x128x64_warpgroupsize1x1x1_execute_segment_k_off_kernel__5x_cublas",
+    "mean_ms_per_step": 0.18299092158564814
+   }
+  ]
+ }
+}

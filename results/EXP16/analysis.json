@@ -602,5 +602,57 @@
    "max": 0.0011771748542246385,
    "median": -0.006877357959003461
   }
+ },
+ "repeatability": {
+  "row": {
+   "model": "qwen3_30b_a3b",
+   "ctx": 8192,
+   "batch": 4,
+   "measured_ms": 10.169192079047207,
+   "predicted_ms": 4.549454083666659,
+   "err": -0.5526238418644447,
+   "spread": 0.023795139217902925,
+   "bytes_gb": 9.806410388,
+   "kv_gb": 1.654652928,
+   "bw_share_spec": 0.24726292733049374,
+   "bw_share_copy": 0.3353929258183981,
+   "predicted_fixed_ms": 1.2538181621314526,
+   "unexplained_ms": 5.6197379953805475
+  },
+  "with_replacement": {
+   "n": 9,
+   "complete": true,
+   "median_abs_err": 0.4606343552285648,
+   "model_check_pass": false,
+   "bw_share_spec": [
+    0.10413933024698302,
+    0.5013553959658106
+   ],
+   "bw_share_spec_b1_16": [
+    0.10413933024698302,
+    0.4995933380377997
+   ],
+   "flagged_spread": [],
+   "context_deltas": [
+    {
+     "batch": 1,
+     "measured_delta_ms": 0.3839398268610239,
+     "predicted_delta_ms": 0.11858260927066588,
+     "implied_marginal_kv_tb_s": 0.9176477962197215
+    },
+    {
+     "batch": 4,
+     "measured_delta_ms": 0.44452033762354404,
+     "predicted_delta_ms": 0.4743304370826644,
+     "implied_marginal_kv_tb_s": 3.1703524557148564
+    },
+    {
+     "batch": 16,
+     "measured_delta_ms": 1.0845923679880798,
+     "predicted_delta_ms": 1.8973217483306595,
+     "implied_marginal_kv_tb_s": 5.197477635267626
+    }
+   ]
+  }
  }
 }

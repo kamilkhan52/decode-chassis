@@ -1,0 +1,103 @@
+{
+  "logic_mm2": 461.982,
+  "old_dram_mm2": 73.07262569832402,
+  "new_dram_mm2": 77.89944134078212,
+  "serdes_edge_mm": 8.58,
+  "requested_dies": 54,
+  "package_area_limit_mm2": 10000,
+  "radial_source": "b045e19",
+  "rows": [
+    {
+      "lateral_reach": false,
+      "dram_process_phy_area": false,
+      "reserve_serdes_edge": false,
+      "largest_passing_die_count": 60,
+      "requested_dies_fit": true,
+      "requested_layout": {
+        "ok": true,
+        "rings": 3,
+        "side_mm": 90.31033909444072,
+        "area_mm2": 8155.957347352868,
+        "aspect": 1.5,
+        "why": ""
+      }
+    },
+    {
+      "lateral_reach": false,
+      "dram_process_phy_area": false,
+      "reserve_serdes_edge": true,
+      "largest_passing_die_count": 58,
+      "requested_dies_fit": true,
+      "requested_layout": {
+        "ok": true,
+        "rings": 3,
+        "side_mm": 90.31033909444072,
+        "area_mm2": 8155.957347352868,
+        "aspect": 1.5,
+        "why": ""
+      }
+    },
+    {
+      "lateral_reach": false,
+      "dram_process_phy_area": true,
+      "reserve_serdes_edge": false,
+      "largest_passing_die_count": 60,
+      "requested_dies_fit": true,
+      "requested_layout": {
+        "ok": true,
+        "rings": 3,
+        "side_mm": 92.35184107334419,
+        "area_mm2": 8528.862549636224,
+        "aspect": 1.5,
+        "why": ""
+      }
+    },
+    {
+      "lateral_reach": false,
+      "dram_process_phy_area": true,
+      "reserve_serdes_edge": true,
+      "largest_passing_die_count": 58,
+      "requested_dies_fit": true,
+      "requested_layout": {
+        "ok": true,
+        "rings": 3,
+        "side_mm": 92.35184107334419,
+        "area_mm2": 8528.862549636224,
+        "aspect": 1.5,
+        "why": ""
+      }
+    },
+    {
+      "lateral_reach": true,
+      "dram_process_phy_area": false,
+      "reserve_serdes_edge": false,
+      "largest_passing_die_count": 48,
+      "requested_dies_fit": false,
+      "requested_layout": null
+    },
+    {
+      "lateral_reach": true,
+      "dram_process_phy_area": false,
+      "reserve_serdes_edge": true,
+      "largest_passing_die_count": 47,
+      "requested_dies_fit": false,
+      "requested_layout": null
+    },
+    {
+      "lateral_reach": true,
+      "dram_process_phy_area": true,
+      "reserve_serdes_edge": false,
+      "largest_passing_die_count": 48,
+      "requested_dies_fit": false,
+      "requested_layout": null
+    },
+    {
+      "lateral_reach": true,
+      "dram_process_phy_area": true,
+      "reserve_serdes_edge": true,
+      "largest_passing_die_count": 47,
+      "requested_dies_fit": false,
+      "requested_layout": null
+    }
+  ]
+}

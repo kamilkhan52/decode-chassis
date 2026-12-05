@@ -12,8 +12,8 @@ under all-unfavourable technology inputs, then reports the best point under each
   robust + typical edge - both.
 
 For each best point it also applies S3 adders the search model lacks (all [estimate], docs/lit/G):
-  * package yield with N DRAM dies at known-good-die assembly yield y per die (0.999 / 0.997 / 0.99): every failed
-    package scraps its logic die and DRAM, so chips + memory cost / y^N;
+  * package yield with N DRAM dies at known-good-die assembly yield y per die (0.999 / 0.997 / 0.99): this replaces
+    v4.2's built-in mid yield, because chips and memory already carry that assembly charge;
   * refresh above 85 C: bandwidth loss 1 / 2 / 5 % (d-Matrix holds < 1.4 % at 8x refresh; DDR5 doubles refresh > 85 C);
   * DRAM background power 0.05 / 0.10 / 0.20 W per die (standby plus refresh), checked against the provisioning margin;
   * custom-die price premium 2x and 3x over commodity $/Gb (docs/lit/G: 1.5-3x plausible; the evaluator uses
@@ -115,15 +115,16 @@ def adders(d: dict) -> dict:
     pkg_usd = b["parts"]["chips"] + b["parts"]["memory"]
     prov_w = E.provisioned_power_w(v)
     out = dict(base=base["combined_score"])
+    base_yield = D.ATTACH_YIELD["mid"] ** n_dies
     for s in ("low", "mid", "high"):
         y = KGD[s] ** n_dies
-        d_price = pkg_usd * (1 / y - 1) * margin
+        d_price = pkg_usd * (base_yield / y - 1) * margin
         bg_w = BG_W[s] * n_dies * v["chips"]
         # ratio = tok/s / (price + kW * PER_KW_4YR); scale tok/s by (1 - refresh), cost by the adders
         cost0 = b["price_usd"] + b["power_w"] / 1e3 * E.PER_KW_4YR
         cost1 = cost0 + d_price + bg_w / 1e3 * E.PER_KW_4YR
         f = (1 - REFRESH[s]) * cost0 / cost1
-        feasible = prov_w + bg_w * (1.0 if s != "high" else 1.0) <= I["envelope"]["power_w"]
+        feasible = prov_w + bg_w <= I["envelope"]["power_w"]
         out[s] = dict(package_yield=round(y, 3), price_adder_usd=round(d_price), background_w=round(bg_w),
                       factor=round(f, 4), score=round(base["combined_score"] * f, 4),
                       within_provisioning=feasible, provisioned_kw_with_background=round((prov_w + bg_w) / 1e3, 2))

@@ -1,0 +1,16 @@
+{
+  "memory": "custom_dram",
+  "device": {
+    "package": "standard",
+    "die_capacity_gbit": 18.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.79
+  },
+  "capacity_gb_per_unit": 2.25,
+  "pin_rate_gbps": null,
+  "units_per_chip": 48,
+  "serdes_lanes": 24,
+  "chips": 13,
+  "flop_per_byte": 365.0
+}

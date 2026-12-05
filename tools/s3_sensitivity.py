@@ -87,6 +87,13 @@ def main():
     out["nre"] = nre_adjusted(d, s)
     for k, v in out["nre"].items():
         print(f"  four-year + NRE, {k}: " + ", ".join(f"{n} {x:.3f}" for n, x in v.items()))
+    if d["memory"] == "custom_dram" and s["combined_score"] > 0:
+        out["extra_substrate_cost"] = substrate_cost_sensitivity(d, s)
+        out["link_power_margin"] = link_power_margin(d)
+        for label, result in out["extra_substrate_cost"].items():
+            print(f"  {label}: {result['score']:.4f} (with mid NRE at 5,000 boxes {result['score_with_mid_nre_5000']:.4f})")
+    if s["combined_score"] > 0:
+        out["operating_points"] = operating_points(d)
     if len(sys.argv) > 2:
         pathlib.Path(sys.argv[2]).write_text(json.dumps(out, indent=1, default=str))
 
@@ -106,6 +113,60 @@ def nre_adjusted(d: dict, s: dict) -> dict:
     kind = "custom_dram" if d["memory"] == "custom_dram" else "commodity"
     return {f"NRE {lvl} ${v / 1e6:.0f}M": {f"{n:,} boxes": s["combined_score"] * c4 / (c4 + v / n) for n in VOLUMES}
             for lvl, v in NRE_USD[kind].items()}
+
+
+def substrate_cost_sensitivity(d: dict, score: dict) -> dict:
+    """Vary the unpriced large-substrate premium using the earlier S3 review's two cost increments."""
+    from search.device import ATTACH_YIELD
+
+    _, inputs = E.build_design(d)
+    silicon_margin = inputs["silicon"]["silicon_margin"]["mid"]
+    oem_markup = 1 + inputs["system"]["oem_margin"]["mid"]
+    attach_yield = ATTACH_YIELD["mid"] ** d["units_per_chip"]
+    cost = score["price_usd"] + score["power_kw"] * E.PER_KW_4YR
+    nre_per_box = NRE_USD["custom_dram"]["mid"] / 5000
+    out = {}
+    for dollars_per_package in (300, 1000):
+        box_adder = d["chips"] * dollars_per_package * oem_markup / (attach_yield * (1 - silicon_margin))
+        out[f"+${dollars_per_package} per package"] = {
+            "purchase_price_adder_usd": round(box_adder),
+            "score": score["combined_score"] * cost / (cost + box_adder),
+            "score_with_mid_nre_5000": score["combined_score"] * cost / (cost + box_adder + nre_per_box),
+        }
+    return out
+
+
+def link_power_margin(d: dict) -> dict:
+    """Spend the provisioned box headroom on extra peak-rate link energy and DRAM background power."""
+    from s3_reoptimise import BG_W
+
+    box, inputs = E.build_design(d)
+    bandwidth_gbs = d["chips"] * d["units_per_chip"] * d["device"]["bandwidth_per_die_gbs"]
+    watts_per_pj = bandwidth_gbs * 8 / 1e3
+    margin_w = inputs["envelope"]["power_w"] - E.provisioned_power_w(d)
+    background_w = d["chips"] * d["units_per_chip"] * BG_W["mid"]
+    return dict(chassis_bandwidth_gbs=box["bw_total_tbs"] * 1e3, headroom_w=margin_w, background_w=background_w,
+                extra_link_pj_per_bit_to_hit_cap=margin_w / watts_per_pj,
+                extra_link_pj_per_bit_to_hit_cap_with_background=(margin_w - background_w) / watts_per_pj)
+
+
+def operating_points(d: dict) -> list[dict]:
+    """Expose raw throughput so the four-year value score cannot be read as a speed ratio."""
+    from model.chassis import chassis_params
+
+    chassis, inputs = E.build_design(d)
+    scenario, overhead_us, collective_factor, memory_efficiency = E.SETTING
+    params = chassis_params(scenario, tau_layer_us=overhead_us, coll_factor=collective_factor,
+                            eta_mem=memory_efficiency, I=inputs)
+    rows = []
+    for case in E.SEARCH:
+        model, prec, target, input_length = E._case(case)
+        value, performance = E._ratio(chassis, model, prec, target, params, scenario, input_length)
+        gpu = E.gpu_reference(model, prec, target, scenario, input_length)
+        rows.append(dict(model=model, target_tokens_per_user_s=target, input_tokens=input_length,
+                         chassis_tok_s=performance["tok_s"], b300_tok_s=gpu["tok_s"],
+                         throughput_ratio=performance["tok_s"] / gpu["tok_s"], four_year_value_ratio=value))
+    return rows
 
 
 if __name__ == "__main__":

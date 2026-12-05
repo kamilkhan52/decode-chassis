@@ -46,4 +46,10 @@ dense model, lower for the MoE at batch 1 (small expert matrices: 768 × 2,048 p
 10–25 µs on vLLM with CUDA graphs, i.e. well below the chassis's 53 µs reference.
 
 ## Result
-(to be filled)
+
+**Partial data archived.** Cashew job 840190 exited without usable timing rows after the tokenizer failed.
+The retry after the tokenizer dependency fix was job 840197 [measured]. It produced all nine dense-model cells
+and one MoE cell before a CUDA illegal-memory-access error in the MoE run. Slurm reports the batch job as
+completed because the wrapper continued after the model process failed.
+The measurements and job output are in `results/EXP16/decode.jsonl`, `checkpoint_bytes.json`, and `bench_840197.out`.
+Analyse the dense grid against the preregistered model before refitting, and recover the missing MoE cells separately.

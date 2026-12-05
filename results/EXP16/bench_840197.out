@@ -1,0 +1,253 @@
+name, power.limit [W], clocks.max.sm [MHz], memory.total [MiB]
+NVIDIA H100 NVL, 400.00 W, 1785 MHz, 95830 MiB
+INFO 12-05 13:20:51 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-05 13:20:59 [config.py:717] This model supports multiple tasks: {'reward', 'score', 'classify', 'embed', 'generate'}. Defaulting to 'generate'.
+INFO 12-05 13:21:00 [config.py:1403] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+INFO 12-05 13:21:00 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=16384.
+WARNING 12-05 13:21:00 [fp8.py:63] Detected fp8 checkpoint. Please note that the format is experimental and subject to change.
+INFO 12-05 13:21:03 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-05 13:21:05 [core.py:58] Initializing a V1 LLM engine (v0.8.5.post1) with config: model='Qwen/Qwen3-8B-FP8', speculative_config=None, tokenizer='Qwen/Qwen3-8B-FP8', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=1440, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=fp8, enforce_eager=False, kv_cache_dtype=fp8,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=Qwen/Qwen3-8B-FP8, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=False, chunked_prefill_enabled=True, use_async_output_proc=True, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"level":3,"custom_ops":["none"],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output"],"use_inductor":true,"compile_sizes":[],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"max_capture_size":512}
+WARNING 12-05 13:21:05 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x151cfae47580>
+INFO 12-05 13:21:06 [parallel_state.py:1004] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 12-05 13:21:06 [cuda.py:221] Using Flash Attention backend on V1 engine.
+WARNING 12-05 13:21:06 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 12-05 13:21:06 [gpu_model_runner.py:1329] Starting to load model Qwen/Qwen3-8B-FP8...
+INFO 12-05 13:21:06 [weight_utils.py:265] Using model weights format ['*.safetensors', '*.bin', '*.pt']
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:06<00:06,  6.35s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:14<00:00,  7.28s/it]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:14<00:00,  7.14s/it]
+
+INFO 12-05 13:21:20 [loader.py:458] Loading weights took 14.40 seconds
+WARNING 12-05 13:21:20 [kv_cache.py:85] Checkpoint does not provide a q scaling factor. Setting it to k_scale. This only matters for the flash-attn backend.
+WARNING 12-05 13:21:20 [kv_cache.py:98] Using KV cache scaling factor 1.0 for fp8_e4m3. This may cause accuracy issues. Please make sure k/v_scale scaling factors are available in the fp8 checkpoint.
+WARNING 12-05 13:21:20 [kv_cache.py:128] Using Q scale 1.0 and prob scale 1.0 with fp8 attention. This may cause accuracy issues. Please make sure Q/prob scaling factors are available in the fp8 checkpoint.
+INFO 12-05 13:21:21 [gpu_model_runner.py:1347] Model loading took 8.8011 GiB and 14.616120 seconds
+INFO 12-05 13:21:29 [backends.py:420] Using cache directory: /home/kamil/.cache/vllm/torch_compile_cache/f04c524c81/rank_0_0 for vLLM's torch.compile
+INFO 12-05 13:21:29 [backends.py:430] Dynamo bytecode transform time: 8.23 s
+INFO 12-05 13:21:32 [backends.py:136] Cache the graph of shape None for later use
+INFO 12-05 13:21:55 [backends.py:148] Compiling a graph for general shape takes 25.40 s
+INFO 12-05 13:22:30 [monitor.py:33] torch.compile takes 33.62 s in total
+INFO 12-05 13:22:31 [kv_cache_utils.py:634] GPU KV cache size: 1,051,952 tokens
+INFO 12-05 13:22:31 [kv_cache_utils.py:637] Maximum concurrency for 1,440 tokens per request: 730.52x
+INFO 12-05 13:22:58 [gpu_model_runner.py:1686] Graph capturing finished in 28 secs, took 0.77 GiB
+INFO 12-05 13:22:58 [core.py:159] init engine (profile, create kv cache, warmup model) took 97.68 seconds
+INFO 12-05 13:22:58 [core_client.py:439] Core engine process 0 ready.
+{"model": "Qwen/Qwen3-8B-FP8", "ctx": 1024, "batch": 1, "kind": "decode", "step_s": 0.009157930013316218, "reps": [0.009071075881365687, 0.009244784145266749], "spread": 0.01914968700216736, "mean_ctx": 1248.0, "load_s": 125.2, "vllm": "0.8.5.post1"}
+{"model": "Qwen/Qwen3-8B-FP8", "ctx": 1024, "batch": 4, "kind": "decode", "step_s": 0.009155358588031959, "reps": [0.009153956052614376, 0.009156761123449542], "spread": 0.00030643263077110243, "mean_ctx": 1248.0, "load_s": 125.2, "vllm": "0.8.5.post1"}
+{"model": "Qwen/Qwen3-8B-FP8", "ctx": 1024, "batch": 16, "kind": "decode", "step_s": 0.009850099158938974, "reps": [0.009845082618994638, 0.00985511569888331], "spread": 0.0010190955502307605, "mean_ctx": 1248.0, "load_s": 125.2, "vllm": "0.8.5.post1"}
+{"model": "Qwen/Qwen3-8B-FP8", "ctx": 1024, "batch": 64, "kind": "decode", "step_s": 0.013370749875321053, "reps": [0.013356466646655463, 0.013385033103986643], "spread": 0.0021387735309722636, "mean_ctx": 1248.0, "load_s": 125.2, "vllm": "0.8.5.post1"}
+{"model": "Qwen/Qwen3-8B-FP8", "ctx": 1024, "batch": 256, "kind": "decode", "step_s": 0.03211378500418505, "reps": [0.03205979311314877, 0.03216777689522132], "spread": 0.00336819959166436, "mean_ctx": 1248.0, "load_s": 125.2, "vllm": "0.8.5.post1"}
+[rank0]:[W1205 13:24:50.033283258 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+INFO 12-05 13:24:51 [config.py:717] This model supports multiple tasks: {'reward', 'score', 'classify', 'embed', 'generate'}. Defaulting to 'generate'.
+INFO 12-05 13:24:51 [config.py:1403] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+INFO 12-05 13:24:51 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=16384.
+WARNING 12-05 13:24:51 [fp8.py:63] Detected fp8 checkpoint. Please note that the format is experimental and subject to change.
+INFO 12-05 13:24:55 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-05 13:24:58 [core.py:58] Initializing a V1 LLM engine (v0.8.5.post1) with config: model='Qwen/Qwen3-8B-FP8', speculative_config=None, tokenizer='Qwen/Qwen3-8B-FP8', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8608, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=fp8, enforce_eager=False, kv_cache_dtype=fp8,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=Qwen/Qwen3-8B-FP8, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=False, chunked_prefill_enabled=True, use_async_output_proc=True, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"level":3,"custom_ops":["none"],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output"],"use_inductor":true,"compile_sizes":[],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"max_capture_size":512}
+WARNING 12-05 13:24:58 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x14a5f52c3700>
+INFO 12-05 13:24:59 [parallel_state.py:1004] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 12-05 13:24:59 [cuda.py:221] Using Flash Attention backend on V1 engine.
+WARNING 12-05 13:24:59 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 12-05 13:24:59 [gpu_model_runner.py:1329] Starting to load model Qwen/Qwen3-8B-FP8...
+INFO 12-05 13:24:59 [weight_utils.py:265] Using model weights format ['*.safetensors', '*.bin', '*.pt']
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:00<00:00,  2.56it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  2.11it/s]
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:00<00:00,  2.16it/s]
+
+INFO 12-05 13:25:00 [loader.py:458] Loading weights took 1.05 seconds
+WARNING 12-05 13:25:00 [kv_cache.py:85] Checkpoint does not provide a q scaling factor. Setting it to k_scale. This only matters for the flash-attn backend.
+WARNING 12-05 13:25:00 [kv_cache.py:98] Using KV cache scaling factor 1.0 for fp8_e4m3. This may cause accuracy issues. Please make sure k/v_scale scaling factors are available in the fp8 checkpoint.
+WARNING 12-05 13:25:00 [kv_cache.py:128] Using Q scale 1.0 and prob scale 1.0 with fp8 attention. This may cause accuracy issues. Please make sure Q/prob scaling factors are available in the fp8 checkpoint.
+INFO 12-05 13:25:00 [gpu_model_runner.py:1347] Model loading took 8.8011 GiB and 1.220893 seconds
+INFO 12-05 13:25:07 [backends.py:420] Using cache directory: /home/kamil/.cache/vllm/torch_compile_cache/2cc63ce02b/rank_0_0 for vLLM's torch.compile
+INFO 12-05 13:25:07 [backends.py:430] Dynamo bytecode transform time: 6.89 s
+INFO 12-05 13:25:10 [backends.py:136] Cache the graph of shape None for later use
+INFO 12-05 13:25:33 [backends.py:148] Compiling a graph for general shape takes 25.51 s
+INFO 12-05 13:26:08 [monitor.py:33] torch.compile takes 32.40 s in total
+INFO 12-05 13:26:09 [kv_cache_utils.py:634] GPU KV cache size: 1,045,440 tokens
+INFO 12-05 13:26:09 [kv_cache_utils.py:637] Maximum concurrency for 8,608 tokens per request: 121.45x
+INFO 12-05 13:26:36 [gpu_model_runner.py:1686] Graph capturing finished in 27 secs, took 0.77 GiB
+INFO 12-05 13:26:36 [core.py:159] init engine (profile, create kv cache, warmup model) took 95.98 seconds
+INFO 12-05 13:26:36 [core_client.py:439] Core engine process 0 ready.
+{"model": "Qwen/Qwen3-8B-FP8", "ctx": 8192, "batch": 1, "kind": "decode", "step_s": 0.00957098414801294, "reps": [0.009562044710037299, 0.009579923585988581], "spread": 0.0018697753977781745, "mean_ctx": 8416.0, "load_s": 104.6, "vllm": "0.8.5.post1"}
+{"model": "Qwen/Qwen3-8B-FP8", "ctx": 8192, "batch": 4, "kind": "decode", "step_s": 0.010281340226356406, "reps": [0.010245448720525019, 0.010317231732187793], "spread": 0.007006331652313939, "mean_ctx": 8416.0, "load_s": 104.6, "vllm": "0.8.5.post1"}
+{"model": "Qwen/Qwen3-8B-FP8", "ctx": 8192, "batch": 16, "kind": "decode", "step_s": 0.014634057421062607, "reps": [0.014611116290325299, 0.014656998551799916], "spread": 0.0031402297102376504, "mean_ctx": 8416.0, "load_s": 104.6, "vllm": "0.8.5.post1"}
+{"model": "Qwen/Qwen3-8B-FP8", "ctx": 8192, "batch": 48, "kind": "decode", "step_s": 0.028957516959053464, "reps": [0.02881517964124214, 0.02909985427686479], "spread": 0.009879328852602596, "mean_ctx": 8416.0, "load_s": 104.6, "vllm": "0.8.5.post1"}
+[rank0]:[W1205 13:28:58.136565261 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+INFO 12-05 13:29:04 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-05 13:29:11 [config.py:717] This model supports multiple tasks: {'classify', 'score', 'embed', 'generate', 'reward'}. Defaulting to 'generate'.
+INFO 12-05 13:29:12 [config.py:1403] Using fp8 data type to store kv cache. It reduces the GPU memory footprint and boosts the performance. Meanwhile, it may cause accuracy drop without a proper scaling factor
+INFO 12-05 13:29:12 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=16384.
+WARNING 12-05 13:29:12 [fp8.py:63] Detected fp8 checkpoint. Please note that the format is experimental and subject to change.
+INFO 12-05 13:29:15 [__init__.py:239] Automatically detected platform cuda.
+INFO 12-05 13:29:17 [core.py:58] Initializing a V1 LLM engine (v0.8.5.post1) with config: model='Qwen/Qwen3-30B-A3B-FP8', speculative_config=None, tokenizer='Qwen/Qwen3-30B-A3B-FP8', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=1440, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=fp8, enforce_eager=False, kv_cache_dtype=fp8,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=0, served_model_name=Qwen/Qwen3-30B-A3B-FP8, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=False, chunked_prefill_enabled=True, use_async_output_proc=True, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"level":3,"custom_ops":["none"],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output"],"use_inductor":true,"compile_sizes":[],"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"max_capture_size":512}
+WARNING 12-05 13:29:17 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x1548a70b75b0>
+INFO 12-05 13:29:18 [parallel_state.py:1004] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 12-05 13:29:18 [cuda.py:221] Using Flash Attention backend on V1 engine.
+WARNING 12-05 13:29:18 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 12-05 13:29:18 [gpu_model_runner.py:1329] Starting to load model Qwen/Qwen3-30B-A3B-FP8...
+WARNING 12-05 13:29:18 [utils.py:168] The model class Qwen3MoeForCausalLM has not defined `packed_modules_mapping`, this may lead to incorrect mapping of quantized or ignored modules
+INFO 12-05 13:29:18 [weight_utils.py:265] Using model weights format ['*.safetensors', '*.bin']
+Loading safetensors checkpoint shards:   0% Completed | 0/7 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  14% Completed | 1/7 [00:07<00:43,  7.21s/it]
+Loading safetensors checkpoint shards:  29% Completed | 2/7 [00:10<00:23,  4.68s/it]
+Loading safetensors checkpoint shards:  43% Completed | 3/7 [00:15<00:19,  4.92s/it]
+Loading safetensors checkpoint shards:  57% Completed | 4/7 [00:21<00:16,  5.45s/it]
+Loading safetensors checkpoint shards:  71% Completed | 5/7 [00:28<00:11,  5.84s/it]
+Loading safetensors checkpoint shards:  86% Completed | 6/7 [00:34<00:06,  6.16s/it]
+Loading safetensors checkpoint shards: 100% Completed | 7/7 [00:41<00:00,  6.29s/it]
+Loading safetensors checkpoint shards: 100% Completed | 7/7 [00:41<00:00,  5.92s/it]
+
+INFO 12-05 13:30:00 [loader.py:458] Loading weights took 41.61 seconds
+WARNING 12-05 13:30:00 [kv_cache.py:85] Checkpoint does not provide a q scaling factor. Setting it to k_scale. This only matters for the flash-attn backend.
+WARNING 12-05 13:30:00 [kv_cache.py:98] Using KV cache scaling factor 1.0 for fp8_e4m3. This may cause accuracy issues. Please make sure k/v_scale scaling factors are available in the fp8 checkpoint.
+WARNING 12-05 13:30:00 [kv_cache.py:128] Using Q scale 1.0 and prob scale 1.0 with fp8 attention. This may cause accuracy issues. Please make sure Q/prob scaling factors are available in the fp8 checkpoint.
+INFO 12-05 13:30:00 [gpu_model_runner.py:1347] Model loading took 29.0445 GiB and 41.829650 seconds
+INFO 12-05 13:30:09 [backends.py:420] Using cache directory: /home/kamil/.cache/vllm/torch_compile_cache/8c3d0a9075/rank_0_0 for vLLM's torch.compile
+INFO 12-05 13:30:09 [backends.py:430] Dynamo bytecode transform time: 9.15 s
+INFO 12-05 13:30:13 [backends.py:136] Cache the graph of shape None for later use
+INFO 12-05 13:30:43 [backends.py:148] Compiling a graph for general shape takes 33.82 s
+WARNING 12-05 13:30:47 [fused_moe.py:668] Using default MoE config. Performance might be sub-optimal! Config file not found at /home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/model_executor/layers/fused_moe/configs/E=128,N=768,device_name=NVIDIA_H100_NVL,dtype=fp8_w8a8,block_shape=[128,128].json
+INFO 12-05 13:31:38 [monitor.py:33] torch.compile takes 42.97 s in total
+INFO 12-05 13:31:39 [kv_cache_utils.py:634] GPU KV cache size: 1,147,104 tokens
+INFO 12-05 13:31:39 [kv_cache_utils.py:637] Maximum concurrency for 1,440 tokens per request: 796.60x
+INFO 12-05 13:32:13 [gpu_model_runner.py:1686] Graph capturing finished in 35 secs, took 1.28 GiB
+INFO 12-05 13:32:13 [core.py:159] init engine (profile, create kv cache, warmup model) took 133.42 seconds
+INFO 12-05 13:32:13 [core_client.py:439] Core engine process 0 ready.
+{"model": "Qwen/Qwen3-30B-A3B-FP8", "ctx": 1024, "batch": 1, "kind": "decode", "step_s": 0.008552029168640729, "reps": [0.008500589377945289, 0.008603468959336169], "spread": 0.01210264098367112, "mean_ctx": 1248.0, "load_s": 187.8, "vllm": "0.8.5.post1"}
+ERROR 12-05 13:32:24 [core.py:398] EngineCore encountered a fatal error.
+ERROR 12-05 13:32:24 [core.py:398] Traceback (most recent call last):
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 389, in run_engine_core
+ERROR 12-05 13:32:24 [core.py:398]     engine_core.run_busy_loop()
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 413, in run_busy_loop
+ERROR 12-05 13:32:24 [core.py:398]     self._process_engine_step()
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 438, in _process_engine_step
+ERROR 12-05 13:32:24 [core.py:398]     outputs = self.step_fn()
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 203, in step
+ERROR 12-05 13:32:24 [core.py:398]     output = self.model_executor.execute_model(scheduler_output)
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/executor/abstract.py", line 86, in execute_model
+ERROR 12-05 13:32:24 [core.py:398]     output = self.collective_rpc("execute_model",
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/executor/uniproc_executor.py", line 56, in collective_rpc
+ERROR 12-05 13:32:24 [core.py:398]     answer = run_method(self.driver_worker, method, args, kwargs)
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/utils.py", line 2456, in run_method
+ERROR 12-05 13:32:24 [core.py:398]     return func(*args, **kwargs)
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+ERROR 12-05 13:32:24 [core.py:398]     return func(*args, **kwargs)
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 268, in execute_model
+ERROR 12-05 13:32:24 [core.py:398]     output = self.model_runner.execute_model(scheduler_output)
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+ERROR 12-05 13:32:24 [core.py:398]     return func(*args, **kwargs)
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 1119, in execute_model
+ERROR 12-05 13:32:24 [core.py:398]     sampler_output = self.sampler(
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+ERROR 12-05 13:32:24 [core.py:398]     return self._call_impl(*args, **kwargs)
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+ERROR 12-05 13:32:24 [core.py:398]     return forward_call(*args, **kwargs)
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 47, in forward
+ERROR 12-05 13:32:24 [core.py:398]     logits = self.apply_penalties(logits, sampling_metadata)
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 188, in apply_penalties
+ERROR 12-05 13:32:24 [core.py:398]     apply_min_token_penalties(logits,
+ERROR 12-05 13:32:24 [core.py:398]   File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/sample/ops/penalties.py", line 22, in apply_min_token_penalties
+ERROR 12-05 13:32:24 [core.py:398]     logits[tuple(zip(*min_tokens_logits_to_penalize))] = -float("inf")
+ERROR 12-05 13:32:24 [core.py:398] RuntimeError: CUDA error: an illegal memory access was encountered
+ERROR 12-05 13:32:24 [core.py:398] CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+ERROR 12-05 13:32:24 [core.py:398] For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+ERROR 12-05 13:32:24 [core.py:398] Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+ERROR 12-05 13:32:24 [core.py:398] 
+Process EngineCore_0:
+Traceback (most recent call last):
+  File "/usr/local/mambaforge-24.1.2/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/local/mambaforge-24.1.2/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 400, in run_engine_core
+    raise e
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 389, in run_engine_core
+    engine_core.run_busy_loop()
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 413, in run_busy_loop
+    self._process_engine_step()
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 438, in _process_engine_step
+    outputs = self.step_fn()
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 203, in step
+    output = self.model_executor.execute_model(scheduler_output)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/executor/abstract.py", line 86, in execute_model
+    output = self.collective_rpc("execute_model",
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/executor/uniproc_executor.py", line 56, in collective_rpc
+    answer = run_method(self.driver_worker, method, args, kwargs)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/utils.py", line 2456, in run_method
+    return func(*args, **kwargs)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 268, in execute_model
+    output = self.model_runner.execute_model(scheduler_output)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 1119, in execute_model
+    sampler_output = self.sampler(
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 47, in forward
+    logits = self.apply_penalties(logits, sampling_metadata)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 188, in apply_penalties
+    apply_min_token_penalties(logits,
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/sample/ops/penalties.py", line 22, in apply_min_token_penalties
+    logits[tuple(zip(*min_tokens_logits_to_penalize))] = -float("inf")
+RuntimeError: CUDA error: an illegal memory access was encountered
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Traceback (most recent call last):
+  File "/home/kamil/decode-chassis/exp16/code/bench_vllm_decode.py", line 84, in <module>
+    main()
+  File "/home/kamil/decode-chassis/exp16/code/bench_vllm_decode.py", line 69, in main
+    outs = llm.generate(prompts, sp, use_tqdm=False)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/utils.py", line 1196, in inner
+    return fn(*args, **kwargs)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/entrypoints/llm.py", line 473, in generate
+    outputs = self._run_engine(use_tqdm=use_tqdm)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/entrypoints/llm.py", line 1423, in _run_engine
+    step_outputs = self.llm_engine.step()
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 218, in step
+    outputs = self.engine_core.get_output()
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 558, in get_output
+    raise self._format_exception(outputs) from None
+vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.
+Exception ignored in atexit callback: <function shutdown at 0x1548a700df30>
+Traceback (most recent call last):
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/ray/_private/client_mode_hook.py", line 134, in wrapper
+    return func(*args, **kwargs)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/ray/_private/worker.py", line 1178, in wrapper
+    return func(*args, **kwargs)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/ray/_private/worker.py", line 2123, in shutdown
+    from ray.dag.compiled_dag_node import _shutdown_all_compiled_dags
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/ray/dag/__init__.py", line 1, in <module>
+    from ray.dag.dag_node import DAGNode
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/ray/dag/dag_node.py", line 20, in <module>
+    from ray.dag.compiled_dag_node import build_compiled_dag_from_ray_dag
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/ray/dag/compiled_dag_node.py", line 38, in <module>
+    from ray.dag.dag_operation_future import DAGOperationFuture, GPUFuture, ResolvedFuture
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/ray/dag/dag_operation_future.py", line 4, in <module>
+    from ray.experimental.channel.accelerator_context import AcceleratorContext
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/ray/experimental/channel/__init__.py", line 1, in <module>
+    from ray.experimental.channel.cached_channel import CachedChannel
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/ray/experimental/channel/cached_channel.py", line 4, in <module>
+    from ray.experimental.channel.common import ChannelInterface
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/ray/experimental/channel/common.py", line 122, in <module>
+    class ChannelContext:
+  File "/usr/local/mambaforge-24.1.2/lib/python3.10/dataclasses.py", line 1184, in dataclass
+    return wrap(cls)
+  File "/usr/local/mambaforge-24.1.2/lib/python3.10/dataclasses.py", line 1175, in wrap
+    return _process_class(cls, init, repr, eq, order, unsafe_hash,
+  File "/usr/local/mambaforge-24.1.2/lib/python3.10/dataclasses.py", line 911, in _process_class
+    base_fields = getattr(b, _FIELDS, None)
+  File "/home/kamil/decode-chassis/exp16/venv/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 371, in signal_handler
+    raise SystemExit()
+SystemExit: 
+[rank0]:[W1205 13:32:25.620277811 ProcessGroupNCCL.cpp:1496] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+FAILED Qwen/Qwen3-30B-A3B-FP8
+BENCH_DONE

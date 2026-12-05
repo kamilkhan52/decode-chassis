@@ -224,3 +224,14 @@ the old 1.2 × summed die area and the outer square of the rings. Effect: an int
 dies); an organic substrate holds two rings of 2:1 dies (≈ 30–40 dies of ~130 mm²) around a 500 mm² chip, on a ~91 mm
 substrate. Routing outer rings under inner dies is assumed possible [estimate]. Edge density at the envelope top (1.79 Tb/s/mm) is the UCIe-S spec
 maximum, not a demonstrated value (0.448 and 0.896 measured); S3 reports scores at 0.9.
+
+**v4.2, reviewed package and envelope checks.** The evaluator now checks the lateral component of the route from
+outer DRAM dies, reserves first-ring space for SerDes and a second memory, accounts for DRAM-side logic area, and
+compounds attach yield across all dies in a package. The validator couples each commodity memory's pin rate to its
+package capacity, caps advanced packages at the DRAM-process link density, limits package power, and adds a held-out
+pre-2025 DRAM price scenario. A dense custom die receives no price credit below the DDR5 price basis.
+
+Every coupled rule in `data/tech_envelope.yaml` has a mapped test or a tested explanation for why it cannot bind in the
+design language. The 54-die EXP14 winner is also a regression case. Sources: `search/device.py`,
+`search/evaluator.py`, and `tests/test_envelope_rules.py` at `c3b1c4e`. A route-distance check still leaves detailed
+signal escape, PHY placement and package pricing open. Results and sensitivity are in `experiments/EXP14_search_s2_v41.md`.

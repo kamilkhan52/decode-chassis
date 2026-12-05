@@ -47,3 +47,12 @@ Unchanged (docs/lit/G): "partly new". Moot while it does not win.
 ## 4. Grid v3 (stopped)
 `results/S3/reopt` holds 348 of 1,920 columns of the v3 grid, run before the gap was confirmed. At the typical edge density
 its best was 0.85; those points also exceed the column-path limit.
+
+## 5. Follow-up on the finished restart
+
+EXP14's final v4.1 leader requested 54 memory dies per logic die and scored 0.903× HGX B300 [model]. The lateral
+distance from the outside of a ring to the logic die limits that geometry to 48 dies. Reserving the SerDes edge
+reduces it to 47 [model, `results/EXP14/package_ablation.json`, `c3b1c4e`]. It also used the standard-package
+maximum link density. The admissible leader in the saved population uses 48 dies around a larger logic die and
+scores 0.739×, or 0.593× with mid design cost at 5,000 chassis [model and estimate]. Its base score is conditional
+on the link and package assumptions. See `experiments/EXP14_search_s2_v41.md` for the price, power, and held-out results.

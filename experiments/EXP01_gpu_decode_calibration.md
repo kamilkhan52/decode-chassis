@@ -72,10 +72,10 @@ matches FlashMLA's published ~660 TFLOPS on H800 (≈ 67 % of BF16 peak) `[paper
 
 **What dominates the GPU step.** The fixed overheads: 53 µs per layer plus 50 µs per expert-parallel all-to-all.
 For DeepSeek-R1 with data-parallel attention on 8 GPUs that is about **9 ms of fixed cost per step** (61 layers,
-116 all-to-alls), against a 20 ms step at 50 tok/s per user. Setting the overheads to 10 µs and 5 µs raises the
-error from 12 % to 39 %, so they are real, not a fitting artefact. At the measured HGX B300 point of 47 tok/s per
-user (21.1 ms measured, 23.7 ms modelled), the model splits the step into: expert weights 7.5 ms, replicated
-non-expert weights 2.8 ms, attention 3.3 ms, all-to-all data 1.1 ms, fixed overheads 9.1 ms. Memory sweeps are
+116 all-to-alls), against a 20 ms step at 50 tok/s per user. Setting the overheads to 10 µs per layer and 5 µs per collective raises the
+fitted-row error from 12 % to 46 %, so they are real, not a fitting artefact. At the measured HGX B300 point of 47 tok/s per
+user (21.1 ms measured, 23.8 ms modelled), the model splits the step into: expert weights 7.5 ms, replicated
+non-expert weights 2.8 ms, attention 3.3 ms, all-to-all data 1.0 ms, fixed overheads 9.1 ms. Memory sweeps are
 only about 57 % of the step. This is why the memory-only roofline over-predicted GPU throughput by 3–7×.
 
 **Frontier check** (results/EXP01/frontier.csv, frontier.svg). Near the knee of the throughput–speed curve a

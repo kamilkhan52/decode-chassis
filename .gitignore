@@ -1,0 +1,6 @@
+ops/state/
+__pycache__/
+*.pyc
+.venv/
+data/external/raw/
+.DS_Store

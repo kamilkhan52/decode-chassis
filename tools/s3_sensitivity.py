@@ -84,8 +84,28 @@ def main():
         r = E.score(d, **kw)
         out[tag] = r["combined_score"]
         print(f"  {tag}: {r['combined_score']:.4f}")
+    out["nre"] = nre_adjusted(d, s)
+    for k, v in out["nre"].items():
+        print(f"  four-year + NRE, {k}: " + ", ".join(f"{n} {x:.3f}" for n, x in v.items()))
     if len(sys.argv) > 2:
         pathlib.Path(sys.argv[2]).write_text(json.dumps(out, indent=1, default=str))
+
+
+# Total NRE (logic die incl. software, custom DRAM die, large organic package), USD: docs/lit/H_nre_custom_chip_and_dram.md
+# [estimate built on press/analyst anchors]. Commodity-memory designs still need the logic die (and no DRAM die).
+NRE_USD = {"custom_dram": dict(low=123e6, mid=330e6, high=775e6), "commodity": dict(low=80e6, mid=200e6, high=450e6)}
+VOLUMES = (1000, 5000, 20000)
+
+
+def nre_adjusted(d: dict, s: dict) -> dict:
+    """Score with NRE spread over a production volume: every workload ratio scales by four-year cost / (four-year
+    cost + NRE per box), so the geometric mean does too (Decisions 2026-12-04: S3 reports the four-year-plus-NRE ratio)."""
+    if not s.get("combined_score"):
+        return {}
+    c4 = s["price_usd"] + s["power_kw"] * E.PER_KW_4YR
+    kind = "custom_dram" if d["memory"] == "custom_dram" else "commodity"
+    return {f"NRE {lvl} ${v / 1e6:.0f}M": {f"{n:,} boxes": s["combined_score"] * c4 / (c4 + v / n) for n in VOLUMES}
+            for lvl, v in NRE_USD[kind].items()}
 
 
 if __name__ == "__main__":

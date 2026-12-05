@@ -1,15 +1,35 @@
 # Literature cluster B: attention offload and near-/in-memory processing for LLM decode
 
 Access date for all sources: 2026-12-04. Provenance tags: [paper], [vendor spec], [press], [estimate].
-Status: IN PROGRESS (file created early; sections appended as sources are read).
+Status: complete first pass, 2026-12-04 (Claude Opus 5.5 literature worker, cluster B).
 
 ## What this cluster tells us
 
-(pending)
+1. **The attention/FFN split is established practice, and the link between the halves is cheap.** Attention (bound by KV reads)
+   and FFN/experts (bound by weight reads, compute-bound at large batch) run on different hardware in production (MegaScale-Infer,
+   ~10k GPUs; Step-3 AFD) and in nearly every PIM proposal. Traffic between them is <=20-30 GB/s per GPU (Lamina), or ordinary 200-400 Gb/s
+   NICs at 50-150 ms TBT [paper, S2, S14, S15].
+2. **Everyone keeps weights on the FLOPS side.** Lamina, AttAcc, NeuPIMs, SK hynix (2024), PNM-KV and MegaScale-Infer put FC/expert
+   weights on GPUs. Only the GPU-free designs (CENT, Samsung CXL-PNM) put weights in memory-side compute, and only in simulation or as concepts.
+3. **Attention/KV is the expensive part of long-context decode.** Step-3's cost model: attention $0.040 of $0.055 per million tokens at 8K,
+   and $0.114 of $0.129 at 32K [paper, S15]. That is the most promising entry point for a DRAM-capacity chassis.
+4. **Most PIM headline gains (2-20x) are against A100 FP16 at small batch** and rest on in-bank bandwidth (6-16x pin bandwidth)
+   that DDR5 RDIMMs do not expose. None compares against B200/B300 with FP4/FP8 and modern serving. These numbers must not enter our model.
+5. **Plain host DDR was too slow for attention** in the one published head-to-head (AttAcc's DGX_CPU) [paper, S3]. A commodity CXL DDR5 pool
+   measured ~1 TB/s for 8 TB and 26 GB/s per GPU (Beluga) [paper, S17]. CXL helps only as a link to devices that compute locally.
+6. **Per-user latency is the binding constraint, and the literature mostly dodges it.** Pipelined and ping-pong designs report equal or worse
+   TBT. CENT gives no absolute TPOT. Step-3's 50 ms TPOT leaves ~270 us per layer per role, and a 300 GB/s device is "unlikely usable"
+   for attention [paper, S15]. Pope et al. show that collective time does not shrink with chip count as fast as weight-read time [paper, S21].
+7. **Capacity alone does not win at interactive speed.** At matched bandwidth, disaggregated LPDDR5X beats HBM on tokens per joule only below
+   ~6 tokens/s per user; HBM is 25-29 % better above 20 tokens/s per user (TokenJoule model) [paper, S24]. We must win on bandwidth per dollar
+   and per watt.
+8. **Closest analogue to our design:** Samsung CXL-PNM, an LPDDR5X node with 512 GB, 1.1 TB/s and ~150 W, compute in the controller
+   (HPCA 2024; the 1M-token follow-up). The claimed 8-device result is +31 % throughput and -30 % hardware cost vs 8xA100 [abstract, S6, S18].
+9. **Flash:** keep KV off NAND. Flash pays off for weights, prefill and low load only [paper, S27].
 
 ## Per-work notes
 
-### 1. Lamina: attention offloading / model-attention disaggregation (Tsinghua and others; arXiv 2405.01814, v1 May 2024, v2 April 2025)
+### 1. Lamina: attention offloading / model-attention disaggregation (Chen, Zhang, Wu et al.; arXiv 2405.01814, v1 May 2024, v2 April 2025)
 
 **Read:** full text of v1 and v2 (arXiv HTML) [S1, S2].
 
@@ -90,7 +110,7 @@ far more DDR channels per token than a CPU socket does. (d) The per-token latenc
 constraint on GPU batch size for long contexts. That favours a memory tier which removes attention time from the GPU's
 critical path.
 
-### 3. NeuPIMs: NPU-PIM heterogeneous acceleration for batched LLM inference (KAIST and others; ASPLOS 2024, arXiv 2403.00579)
+### 3. NeuPIMs: NPU-PIM heterogeneous acceleration for batched LLM inference (Heo, ..., J. Park; ASPLOS 2024, arXiv 2403.00579)
 
 **Read:** full text (arXiv HTML) [S4].
 
@@ -222,7 +242,7 @@ all stages serially, so TPOT is roughly the sum of stage times. CENT reports onl
 (iii) Their bandwidth comes from in-bank PIM (~16 TB/s per 16 GB device). A DDR5 RDIMM chassis has ~1/50th of that
 bandwidth per GB, so CENT's tokens/s per GB do not transfer to our design.
 
-### 7. IANUS: integrated accelerator based on an NPU-PIM unified memory system (KAIST, SK hynix, SAPEON; ASPLOS 2024, arXiv 2410.15008)
+### 7. IANUS: integrated accelerator based on an NPU-PIM unified memory system (Seo et al., with SK hynix and SAPEON co-authors; ASPLOS 2024, arXiv 2410.15008)
 
 **Read:** full text (arXiv HTML) [S12].
 
@@ -323,3 +343,221 @@ exactly where a capacity- and bandwidth-rich DRAM chassis could compete. Weight 
 GPU is weak. (c) Model architecture moves the target: MLA's intensity of 512 suits GPUs, while GQA at 32 suits bandwidth-heavy
 hardware.
 
+### 11. Helix Parallelism (NVIDIA; arXiv 2507.07120, July 2025)
+
+**Read:** full text (arXiv HTML) [S16]. (Grouped here with MegaScale-Infer because it also re-maps attention and FFN onto
+different shardings. It is *not* a hardware disaggregation paper.)
+
+**What was proposed.** On the *same* GPUs, attention is sharded by sequence (KV parallelism, KVP) times tensor parallelism across
+KV heads. After attention, an all-to-all exchanges partial outputs and the GPUs are re-provisioned as TP (dense) or TPxEP (MoE)
+for the FFN. HOP-B overlaps the all-to-all with attention compute [paper, S16].
+
+**Evaluation.** An in-house GB200 NVL72 simulator with FP4 weights and KV (8,000 GB/s HBM in the roofline) [paper, S16].
+
+**Headline numbers.** Up to 1.5x lower token-to-token latency at fixed batch, and up to 32x larger batch at the same latency budget for
+DeepSeek-R1 at 1M-token context. Llama-405B: 1.13x higher maximum interactivity and 4x throughput vs TP. The all-to-all volume
+is independent of context length and scales with batch x hidden size [paper, S16].
+
+**Implications.** This is the GPU side's answer to long-context decode, and it sets a strong baseline: on GB300 NVL72 the
+GPU rack can shard one user's KV across many GPUs to cut per-user latency, using a 72-GPU NVLink domain. A chassis of
+DDR-attached chips can do the same sequence-sharding (attention partials combine via a small all-to-all), but it needs a
+low-latency fabric. Helix's existence means our comparison must be against *Helix-style* B300/GB300 decode at long context,
+not plain TP.
+
+### 12. CXL memory for KV cache and CXL-PNM for attention (2025-2026)
+
+**12a. Beluga (Alibaba Cloud; arXiv 2511.20172, SIGMOD 2026).** *Read:* full text, first ~100k of 142k characters [S17].
+A real CXL 2.0 memory pool: an XConn XC50256 switch (256 PCIe 5.0 lanes, ~2 TB/s forwarding) connecting up to 16 servers to
+8 TB of DDR5 in 32x256 GB devices, about **1 TB/s aggregate, ~22.5 GB/s per 256 GB device**. Switch latency ~750 ns per 64 B.
+GPUs reach the pool by P2P copy through the CPU root complex: **26 GB/s per GPU** measured (vs 55.4 GB/s for PCIe), and the root
+complex is the stated bottleneck [paper/measured, S17]. Attention is *not* computed in the pool; KV is copied to GPU HBM. The
+use case is prefix and KV caching for prefill reuse: cache-hit TTFT 13.0 s to 1.36 s and QPS 7.35x vs Mooncake (RDMA). The
+introduction says "up to 4.79x", an internal inconsistency [paper, S17]. **Implication:** this is a hard, measured number on
+commodity CXL DRAM pools. Bandwidth per GB is tiny (~0.09 GB/s per GB), so a CXL-pooled DDR5 tier is a *capacity* tier for
+cold KV and prefixes. It is not a decode-bandwidth tier unless compute sits on the device side of the link.
+
+**12b. Scalable PNM for 1M-token inference (Hanyang University and Samsung; arXiv 2511.00321).** *Read:* full text [S18].
+The KV cache lives in CXL-PNM modules (LPDDR5X, **512 GB and 1.1 TB/s per module, 8 TFLOPS FP16, ~150 W per module of which
+~90 W is the 7 nm controller**, CXL 3.0 x8 per device). PNM selects token pages and computes attention. The GPU does the FC layers
+("PNM-KV"), or the GPU also computes attention over a "steady" subset of tokens ("PnG-KV"). Only batched FC activations cross the
+link, so traffic is context-independent [paper, S18]. Simulation (cycle-level, from synthesised 7 nm timing and power). Llama-3.1
+8B/70B/405B at 128K-1M context. Baseline is **8xA100 with FasterTransformer** plus CXL memory expansion. Up to 21.9x throughput,
+60x lower energy per token, 7.3x cost efficiency. Server-level averages are 2.7x throughput and 4.9x energy [paper, S18]. No
+absolute TPOT reported. Hourly cost model: A100 $0.761/h hardware vs CXL-PNM $0.266/h [paper, S18]. **Implication:** this
+confirms the Samsung CXL-PNM device class (512 GB, 1.1 TB/s) as the reference "memory-node" for long-context attention. Its
+~150 W per 1.1 TB/s module is a useful power anchor: ~136 W per TB/s, against B300 HBM3E at 8 TB/s per ~1.1-1.4 kW GPU
+[estimate, from S18 and NVIDIA's B300 spec; B300 numbers to be checked in the GPU-baseline note]. The A100 baseline makes the
+21.9x headline unusable as is.
+
+**12c. CXL-SpecKV (arXiv 2512.11920; comments say FPGA'26 oral).** *Read:* **abstract only** [S19]. KV caches go to FPGA memory
+over CXL, with speculative prefetch and FPGA (de)compression ("up to 4x" bandwidth reduction). It claims up to 3.2x throughput
+vs GPU-only and 2.8x lower memory cost [paper abstract, S19]. Two authors, no hardware details in the abstract. Treat as
+weak evidence.
+
+**12d. HPU (arXiv 2504.16112, 6-page preprint).** *Read:* **abstract only** [S20]. A PCIe FPGA add-in card as a "high-bandwidth
+processing unit" taking memory-bound attention/KV work from the GPU. It claims up to 4.1x performance and 4.6x energy efficiency vs
+GPU-only [paper abstract, S20]. Memory type is not stated in the abstract.
+
+### 13. Hardware analyses of decode: per-user latency, rooflines and memory economics
+
+**13a. Pope et al., "Efficiently Scaling Transformer Inference" (Google; arXiv 2211.05102, MLSys 2023).** *Read:* full text
+(ar5iv) [S21]. TPU v4: 275 TFLOPS, 32 GiB HBM at 1,200 GB/s, 270 GB/s ICI in a 3D torus. Analytical partitioning model plus
+measurements on PaLM 540B over 64 chips. **28.5 ms/token at batch 64 with int8 weights (36.9 ms in bf16)**. Generate MFU
+only 33 % even at batch 512. Lowest cost per token needs batch above ~512, and minimum latency is ~3x lower than the batch-512
+latency [paper, S21]. Mechanisms: at small batch the time to load weights dominates. 1D weight-stationary communication time
+(2BLE / bandwidth) is roughly *constant* in chip count, while 2D weight-stationary scales as 1/sqrt(n_chips) and wins above ~16
+chips. Eventually all layouts become communication-limited [paper, S21]. Multi-query attention is what makes long context
+feasible: at batch 512 the maximum context is 330 tokens for multi-head vs 10,700 for optimised multi-query [paper, S21].
+**Implications:** (i) Per-user latency has a floor set by *per-chip interconnect bandwidth and latency*, not just aggregate
+memory bandwidth. Spreading weights over many chips cuts weight-read time as 1/n, but the per-layer collectives do not
+shrink as fast. This is the central risk for "many small chips". (ii) The latency-versus-cost Pareto frontier is
+explicit: cheap tokens need big batches, and big batches cost per-user speed.
+
+**13b. "LLM Inference Unveiled: Survey and Roofline Model Insights" (arXiv 2402.16363, 2024).** *Read:* **abstract only**
+[S22]. A survey with an open roofline tool, LLM-Viewer, for memory-bound decode analysis. It is useful as a cross-check tool for our
+analytical model. No numbers were extracted.
+
+**13c. Ma and Patterson, "Challenges and Research Directions for LLM Inference Hardware" (arXiv 2601.05047; IEEE Computer
+2026).** *Read:* **abstract only** [S23]. They argue that decode is limited by memory and interconnect, not compute, and propose four directions:
+high-bandwidth flash (~10x capacity at HBM-like bandwidth), processing-near-memory, 3D memory-logic stacking, and low-latency
+interconnect. This is an authoritative statement that our premise (decode is memory and interconnect bound) is mainstream.
+It also says that low-latency interconnect is a first-class problem.
+
+**13d. TokenJoule (UCLA and imec; arXiv 2611.31509, Nov 2026).** *Read:* relevant section of full text [S24]. An analytical
+energy model (validated on A100/H100) compares A100-class compute with HBM (40 GB, 13.1 pJ/b total), direct GDDR7 (128 GB,
+18.5 pJ/b) and *disaggregated LPDDR5X* (640 GB, 24.0 pJ/b), all at a matched 1.555 TB/s, serving Qwen3-235B-A22B. **Above
+~20 tokens/s per user all three run the same batch, and HBM gives 25-29 % more tokens per joule than LPDDR5X. LPDDR5X wins only
+below ~6 tokens/s per user**, where its capacity admits bigger batches [paper, S24]. **Threat:** at matched bandwidth,
+capacity buys nothing at interactive speeds. Our design wins only if it buys *more bandwidth per dollar*, not just more capacity.
+
+**13e. "HBM Is Not All You Need" (SJTU; arXiv 2606.29986, June 2026).** *Read:* relevant parts of full text [S25]. Real
+testbed: Tenstorrent Blackhole (GDDR6) for prefill, A100-80GB for decode, 100 Gb RoCE. Up to 4.8x goodput per dollar vs
+homogeneous disaggregation. It states that HBM3e is "roughly $15/GB", about 3x GDDR, and that HBM is 35-45 % of accelerator
+manufacturing cost (unsourced; the introduction says 18 % for A100 and 45 % for B200). It concludes that GDDR parts are "too
+bandwidth-starved to decode on their own" [paper, S25]. Note that this paper moves the *cheap memory to prefill*, the
+opposite of our direction.
+
+**13f. SPAD (Princeton; arXiv 2510.08544).** *Read:* **abstract only** [S26]. Specialised chips: prefill chips with large
+systolic arrays and GDDR (8 % faster than H100 at 52 % lower hardware cost); *decode chips keep high memory bandwidth with
+reduced compute* (97 % of H100 decode performance at 28 % lower TDP). Cluster hardware cost falls 19-41 % in simulation
+[paper abstract, S26]. This supports "compute sized to the knee" for decode. Their decode chip still keeps HBM-class bandwidth.
+
+**13g. "Is High-Bandwidth Flash Cost-Effective?" (Li et al.; arXiv 2612.03685, 2 Dec 2026).** *Read:* relevant parts of full
+text [S27]. Model parameters: an HBF stack at 1.5 TB/s and 512 GB, 2 us read and 75 us program latency. Key results: **keeping KV off flash
+is the strongest lever** (weight-only or hierarchical placement is 75 % cheaper than placing KV on HBF). In decode, HBM gives >15 %
+lower cost per token and <50 % of the P95 TPOT. Placing HBF in prefill instead of decode gives 33.9 % lower cost per token. Read
+disturb and endurance matter: lowering the read-disturb threshold from 10^6 to 10^5 costs 15-23 % throughput [paper, S27].
+**Implication for our SLC NAND tier:** use it for cold weights only, never for KV, and expect it to help mainly at low load.
+
+## Comparison table
+
+| Work | Venue / year | Memory on the "memory side" | Evaluation | Headline result (as claimed) | Key assumption that flatters it |
+|---|---|---|---|---|---|
+| Lamina | arXiv 2024/2025 | H20 HBM3 (v2); consumer GDDR6X cost model (v1) | Real H100+H20 cluster, decode only | +16-90 % throughput at equal hourly cost; 2.39x batch; higher TBT | Estimated H20 price; vLLM TP baseline; gains shrink with GQA |
+| AttAcc | ASPLOS 2024 | HBM3-PIM, 40 stacks, 242 TB/s internal | Ramulator sim, validated on DGX A100 | Up to 2.81x perf, 2.67x energy vs same-capacity DGX A100 | Multi-head attention; FP16; no cost model |
+| NeuPIMs | ASPLOS 2024 | HBM-PIM (Newton-like), 1 GB/channel | Cycle-level sim | 3x vs A100, 1.6x vs naive NPU+PIM | MHA, short sequences, no latency reported |
+| Samsung HBM-PIM | Hot Chips 2023 | HBM2-PIM on MI100 (24 GB) | Vendor silicon (96-GPU cluster) | ~2x speed, 1.8-3.6x energy (GPT-J, T5-MoE) | Batch-1 / small models |
+| Samsung CXL-PNM | Hot Chips 2023; HPCA 2024 | LPDDR5X, 512 GB, 1.1 TB/s per device | Concept device; HPCA paper not read beyond abstract | 8 devices vs 8 A100: +31 % throughput, 2.8x energy, -30 % HW cost | A100 FP16 small-batch baseline; concept device |
+| SK hynix AiM/AiMX | ISSCC 2022; HC 2023/24 | GDDR6-AiM, 16-32 GB/card, 170 GB/s (FPGA-limited) | FPGA prototype plus performance model | ">10x faster, 1/5 power" vs GPU (OPT-13B) | Batch 1; assumes future ASIC hub |
+| CENT | ASPLOS 2025 | GDDR6-PIM, 32 CXL devices, 512 GB, 512 TB/s internal | Ramulator2 plus analytical CXL | 2.3x throughput, 5.2x tokens per dollar vs 4xA100 vLLM | PIM at 10x DRAM price; A100 at $10k; no absolute TPOT |
+| IANUS | ASPLOS 2024 | GDDR6-AiM as unified NPU memory, 8 GB | Sim plus FPGA PIM-controller prototype | 5.7 vs 29.9 ms/token (GPT-2 2.5B) vs A100 | Batch 1, small models, dynamic energy only |
+| Duplex | MICRO 2024 | HBM3 Logic-PIM (~4x BW via extra TSVs) | Ramulator sim | Up to 2.67x throughput, -42 % energy vs H100 | 4x TSVs free; uniform expert routing |
+| MegaScale-Infer | arXiv 2025 (ByteDance) | H20 for attention, L40S for experts | Production plus testbed | 1.9x per-GPU, up to 3.24x per-cost decode; 1.5-2x cost cut in production | 150 ms TBT SLO; normalised prices |
+| Step-3 AFD | arXiv 2025 (StepFun) | Hopper (H800/H20) | Real deployment plus cost model | 4,039 tok/s/GPU at 50 ms TPOT (4K ctx) | Model designed for AFD (MFA attention) |
+| Helix | arXiv 2025 (NVIDIA) | GB200 HBM3E (sharded KV) | In-house simulator | 1.5x lower TTL; 32x batch at same latency (1M ctx) | NVL72 NVLink domain |
+| Beluga | SIGMOD 2026 (Alibaba) | CXL 2.0 DDR5 pool, 8 TB, ~1 TB/s | Real hardware | 7.35x QPS, -89.6 % TTFT vs Mooncake (prefix hits) | Prefix-cache workload; not decode attention |
+| PNM-KV / PnG-KV | arXiv 2025 (Hanyang + Samsung) | CXL-PNM LPDDR5X 512 GB, 1.1 TB/s | Cycle-level sim | Up to 21.9x throughput, 60x energy/token (1M ctx) | 8xA100 FasterTransformer baseline |
+| CXL-SpecKV | FPGA'26 (per arXiv comment) | FPGA memory over CXL | Not checked (abstract only) | 3.2x throughput, 2.8x lower memory cost | Unknown |
+| Pope et al. | MLSys 2023 (arXiv 2022) | TPU v4 HBM | Analytical plus measured | 28.5 ms/token PaLM 540B int8 on 64 chips | Multi-query attention |
+| TokenJoule | arXiv Nov 2026 | HBM vs GDDR7 vs disaggregated LPDDR5X at equal BW | Analytical model (validated A100/H100) | HBM +25-29 % tokens/J above 20 tok/s/user; LPDDR5X wins below ~6 | Matched bandwidth, A100-class compute |
+| HBF cost study | arXiv Dec 2026 | HBF (NAND) vs HBM | Simulator (2 % error vs GPU) | KV on flash is the worst placement; HBM cheaper per token in decode | Price ratio swept, not fixed |
+
+## Implications and threats for the decode chassis
+
+**What supports the hypothesis.**
+1. *The split is now mainstream.* Attention/KV and FFN/expert work have different arithmetic intensities and are run on
+   different hardware in production (MegaScale-Infer on ~10k GPUs, Step-3 AFD) and in most PIM proposals. The bandwidth
+   needed between the two sides is modest: <=20-30 GB/s per GPU for dense-model attention offload (Lamina). AFD and
+   MegaScale-Infer use 200-400 Gb/s NICs at 50-150 ms TBT. A chassis that serves as the KV/attention tier behind GPUs
+   is well supported by published evidence.
+2. *Attention/KV is where decode money goes at long context.* In Step-3's cost model, attention is ~$0.040 of $0.055 per
+   million tokens at 8K and ~$0.114 of $0.129 at 32K, while FFN costs only $0.015 on H800 [paper, S15]. AttAcc shows a
+   30 ms SLO capping a DGX at batch 1 for 2K/2K GPT-3 because of attention time [paper, S3].
+3. *A DRAM vendor's own concept is close to our design.* Samsung's CXL-PNM (512 GB LPDDR5X, 1.1 TB/s, ~150 W, compute in the
+   controller) is a GPU-free capacity-plus-bandwidth node. CENT shows GPU-free decode over CXL with only ~16 KB per token at
+   pipeline boundaries.
+4. *Compute sized to the knee is plausible:* SPAD's decode chip keeps 97 % of H100 decode performance with reduced compute
+   [paper abstract, S26]. Duplex puts the decode knee for GQA/MoE at ~4-32 Op/B.
+
+**What threatens it.**
+1. **Almost every headline is against A100 FP16 at small batch** (AttAcc, NeuPIMs, CENT, CXL-PNM, PNM-KV, SK hynix, IANUS).
+   None compares against B200/B300 FP4/FP8 with TensorRT-LLM/SGLang, disaggregated prefill, and Helix or wide-EP. Treat every
+   2-20x claim as an upper bound for 2026-era comparisons. Our model must not import them.
+2. **PIM's advantage is internal bank bandwidth (6-16x the pins), which RDIMMs do not have.** AttAcc, CENT, AiM and Duplex all
+   rely on it. A DDR5-RDIMM chassis gets only pin bandwidth, roughly 0.4-0.6 TB/s per 12-channel node, versus ~8 TB/s per B300.
+   The only published attempt at plain host-DDR attention (AttAcc's DGX_CPU) was *slower than the GPU baseline* [paper, S3].
+3. **Capacity alone does not win at interactive speed.** TokenJoule finds that at matched bandwidth, LPDDR5X's capacity helps only
+   below ~6 tokens/s per user, and HBM is 25-29 % more energy-efficient above 20 tokens/s per user [paper, S24]. Our design must win on
+   *bandwidth per dollar and per watt*, with capacity as a side benefit.
+4. **The per-layer time budget forces wide parallelism, and the collectives do not shrink.** At a 50 ms TPOT, Step-3 gives each
+   role ~270 us per layer and judges a 300 GB/s device unusable for attention [paper, S15]. Pope et al. show that communication time is
+   constant (1D) or falls only as 1/sqrt(n) (2D) with chip count [paper, S21]. Rough sizing [estimate]: to hold a
+   ~700 GB FP8 MoE whose experts are all touched each step at large batch, at a 20 ms TPOT, with ~0.43 TB/s attained per node
+   (12x DDR5-6400 at ~70 %), each node may read at most ~8.6 GB per step. That means **>=80 nodes** before any KV, and every one of the
+   ~60 layers needs 1-2 cross-node collectives inside ~150-300 us. This is the Pope/Helix regime, and it needs an NVLink-class
+   low-latency fabric, which is exactly what a cheap chassis lacks.
+5. **Weights belong on FLOPS at large batch.** MegaScale-Infer puts experts on L40S (cheap FLOPS) and attention on H20
+   (cheap bandwidth). Lamina, AttAcc, NeuPIMs, SK hynix 2024 and the PNM-KV paper all keep FC/FFN on the GPU. Our "weights on DDR
+   too" plan is out of step with the literature. It is defensible only for sparse MoE, where per-expert token counts are small
+   (Duplex), or for a strict per-user-speed regime where the GPU's batch is SLO-capped.
+6. **Pipelining costs per-user latency.** CENT, Lamina and MegaScale-Infer gain throughput with deep pipelines or ping-pong micro-batches,
+   and every one reports equal or worse per-token latency (CENT reports no absolute TPOT). Our matched-TPOT comparison is the right test,
+   and the literature mostly avoids it.
+7. **Model architecture is moving against bandwidth-heavy hardware.** MLA (DeepSeek) attention has arithmetic intensity ~512, above
+   an H800's roofline. GQA is ~32, MFA ~128 [paper, S15]. As KV compression improves, attention becomes GPU-friendly, and the KV-tier
+   argument weakens. The AttAcc authors concede that their benefit "diminishes" as GQA group size grows.
+8. **CXL as a remote pool is slow.** Beluga measured ~1 TB/s for 8 TB and 26 GB/s per GPU through the root complex [paper, S17].
+   CXL works only as a *host link to devices that compute locally* (CENT, CXL-PNM), not as a remote bandwidth source.
+9. **NAND for KV is a bad idea.** The HBF study finds KV-on-flash placements cost far more than weight-only placements [paper, S27].
+
+**Design consequences to carry into the model.**
+- Model at least two chassis roles: (A) a *KV/attention tier* behind GPU FFN (Lamina, AFD-style; ~20-30 GB/s per GPU of
+  traffic), and (B) a *full GPU-free decode box* (CENT-style). Compare both against Helix-style B300/GB300 at matched TPOT.
+- Charge ping-pong idle time or require >=3 micro-batches (MegaScale-Infer, NeuPIMs, Lamina).
+- Use per-layer time budgets (Step-3: TPOT / pipeline stages / layers) as the feasibility check for each node's bandwidth.
+- Size compute per node at ~8-32 Op/B for GQA/MoE decode (Duplex, Step-3), not ~1 Op/B.
+- Keep KV in DRAM, and put only cold weights on SLC NAND.
+
+## Sources (all accessed 2026-12-04)
+
+1. [S1] Chen et al., "Efficient and Economic Large Language Model Inference with Attention Offloading" (Lamina v1), arXiv 2405.01814v1. https://arxiv.org/html/2405.01814v1 (full text read)
+2. [S2] Chen et al., "Efficient Heterogeneous Large Language Model Decoding with Model-Attention Disaggregation" (Lamina v2), arXiv 2405.01814v2. https://arxiv.org/html/2405.01814v2 (full text read)
+3. [S3] Park, Kwon, Kim, Ahn et al., "AttAcc! Unleashing the Power of PIM for Batched Transformer-based Generative Model Inference", ASPLOS 2024. https://doi.org/10.1145/3620665.3640422 (ACM open-access PDF read via a public mirror, since dl.acm.org blocked automated download: https://drahfegbijaczmxmhopc.supabase.co/storage/v1/object/public/blog-figures/pdf-019d6c0ce0d478bd90e734fcf97da5a1/source.pdf). Simulator: https://gh.ali360.cloudns.ch/scale-snu/attacc_simulator
+4. [S4] Heo et al., "NeuPIMs: NPU-PIM Heterogeneous Acceleration for Batched LLM Inferencing", ASPLOS 2024, arXiv 2403.00579. https://arxiv.org/abs/2403.00579 (full text read)
+5. [S5] Kim et al. (Samsung), "Samsung PIM/PNM for Transformer based AI: Energy Efficiency on PIM/PNM Cluster", Hot Chips 35 (2023). https://hc2023.hotchips.org/assets/program/conference/day1/PIM/23_HC35_PIM_PNM_Samsung_final.pdf (slides read)
+6. [S6] Park et al. (Samsung), "An LPDDR-based CXL-PNM Platform for TCO-efficient Inference of Transformer-based Large Language Models", HPCA 2024, DOI 10.1109/HPCA57654.2024.00078. https://ieeexplore.ieee.org/document/10477465 (abstract only, via search-index text; full text paywalled)
+7. [S7] Kwon et al. (SK hynix), "Memory-Centric Computing with SK hynix's Domain-Specific Memory", Hot Chips 35 (2023). https://www.hc2023.hotchips.org/assets/program/conference/day1/PIM/HC35_SKhynix_DSM_YongkeeKwon_rev3.pdf (slides read)
+8. [S8] Kim et al. (SK hynix), "SK hynix AI-Specific Computing Memory Solution: From AiM Device to Heterogeneous AiMX-xPU System for Comprehensive LLM Inference", Hot Chips 2024. https://www.hc2024.hotchips.org/assets/program/conference/day1/11_HC2024.SKhynix.GuhyunKim.rev920240822.pdf (slides read)
+9. [S9] SK hynix, "Cost effective LLM inference solution using SK hynix's AiM", SC23 Exhibitor Forum. https://sc23.supercomputing.org/proceedings/exhibitor_forum/exhibitor_forum_files/exforum133s2-file2.pdf (slides read)
+10. [S10] SK hynix Newsroom, "SK hynix Debuts First GDDR6-AiM Accelerator Card 'AiMX' for Generative AI", 2023-09-18. https://news.skhynix.com/sk-hynix-debuts-first-gddr6-aim-accelerator-card-aimx-for-generative-ai/ [press]
+11. [S11] Gu, Khadem et al., "PIM Is All You Need: A CXL-Enabled GPU-Free System for Large Language Model Inference" (CENT), ASPLOS 2025, arXiv 2502.07578. https://arxiv.org/html/2502.07578v3 (full text read, first ~100k of 128k characters)
+12. [S12] Seo et al., "IANUS: Integrated Accelerator based on NPU-PIM Unified Memory System", ASPLOS 2024, arXiv 2410.15008. https://arxiv.org/html/2410.15008v1 (full text read)
+13. [S13] Yun et al., "Duplex: A Device for Large Language Models with Mixture of Experts, Grouped Query Attention, and Continuous Batching", MICRO 2024, arXiv 2409.01141. https://arxiv.org/html/2409.01141v1 (full text read)
+14. [S14] Zhu et al. (ByteDance Seed, PKU), "MegaScale-Infer: Serving Mixture-of-Experts at Scale with Disaggregated Expert Parallelism", arXiv 2504.02263. https://arxiv.org/html/2504.02263 (full text read, first ~100k of 144k characters)
+15. [S15] StepFun, "Step-3 is Large yet Affordable: Model-system Co-design for Cost-effective Decoding", arXiv 2507.19427. https://arxiv.org/html/2507.19427 (full text read)
+16. [S16] Bhatia et al. (NVIDIA), "Helix Parallelism: Rethinking Sharding Strategies for Interactive Multi-Million-Token LLM Decoding", arXiv 2507.07120. https://arxiv.org/html/2507.07120v1 (full text read)
+17. [S17] Yang et al. (Alibaba Cloud), "Beluga: A CXL-Based Memory Architecture for Scalable and Efficient LLM KVCache Management", SIGMOD 2026, arXiv 2511.20172. https://arxiv.org/html/2511.20172v2 (full text read, first ~100k of 142k characters)
+18. [S18] (Hanyang University and Samsung), "Scalable Processing-Near-Memory for 1M-Token LLM Inference: CXL-Enabled KV-Cache Management Beyond GPU Limits", arXiv 2511.00321. https://arxiv.org/html/2511.00321v1 (full text read)
+19. [S19] Liu and Yu, "CXL-SpecKV: A Disaggregated FPGA Speculative KV-Cache for Datacenter LLM Serving", arXiv 2512.11920 (comments: FPGA'26). https://arxiv.org/abs/2512.11920 (abstract only)
+20. [S20] Rhee et al. (affiliation not verified), "HPU: High-Bandwidth Processing Unit for Scalable, Cost-effective LLM Inference via GPU Co-processing", arXiv 2504.16112. https://arxiv.org/abs/2504.16112 (abstract only)
+21. [S21] Pope et al. (Google), "Efficiently Scaling Transformer Inference", arXiv 2211.05102 (MLSys 2023). https://arxiv.org/abs/2211.05102 ; full text via https://ar5iv.labs.arxiv.org/html/2211.05102
+22. [S22] Yuan et al., "LLM Inference Unveiled: Survey and Roofline Model Insights", arXiv 2402.16363. https://arxiv.org/abs/2402.16363 (abstract only)
+23. [S23] Ma and Patterson, "Challenges and Research Directions for Large Language Model Inference Hardware", arXiv 2601.05047 (IEEE Computer 2026). https://arxiv.org/abs/2601.05047 (abstract only)
+24. [S24] Karfakis et al. (UCLA, imec), "TokenJoule: Energy Modeling for Distributed Training and Inference of LLMs", arXiv 2611.31509. https://arxiv.org/html/2611.31509 (memory-comparison section read)
+25. [S25] Wei et al. (SJTU), "HBM Is Not All You Need: Efficient Disaggregated LLM Serving across Memory-heterogeneous Accelerators", arXiv 2606.29986. https://arxiv.org/html/2606.29986 (relevant parts read)
+26. [S26] Zhang, Patel, Ning, Wentzlaff, "SPAD: Specialized Prefill and Decode Hardware for Disaggregated LLM Inference", arXiv 2510.08544. https://arxiv.org/abs/2510.08544 (abstract only)
+27. [S27] Li et al., "Is High-Bandwidth Flash Cost-Effective? A Cross-Layer Analysis of When and Where It Pays Off in LLM Serving", arXiv 2612.03685. https://arxiv.org/html/2612.03685 (relevant parts read)
+
+**Not found or not verified:** no paper titled exactly "Helix" from ByteDance exists. The ByteDance work is MegaScale-Infer [S14],
+and "Helix Parallelism" is NVIDIA's [S16]. Exact AiMX tokens/s values appear only in charts and were not extractable. The
+HPU authors' affiliation was not verified.

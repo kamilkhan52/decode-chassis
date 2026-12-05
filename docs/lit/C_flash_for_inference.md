@@ -1,11 +1,19 @@
 # Literature cluster C: flash / NAND for LLM inference
 
 Access date for all sources: 2026-12-04. Provenance tags: [paper], [vendor spec], [press], [estimate].
-Vendor figures are **claims** unless stated otherwise. Status: IN PROGRESS (file created early; sections appended as sources are read).
+Vendor figures are **claims** unless stated otherwise. Status: first pass complete (2026-12-04). Sources marked "search summary only" or "abstract only" in the source list were not read in full.
 
 ## Summary
 
-(pending)
+- **Latency is not the problem; bandwidth density, energy and read-disturb are.** A 60–70 µs TLC read (or 3–5 µs SLC/XL-FLASH read) fits easily inside a 30 ms decode step if reads are issued ahead, so the "latency does not matter" hypothesis holds for prefetchable weight streams [estimate, section 11]. It does not hold for MoE expert fetches through an NVMe stack (≈3 ms per expert load on a consumer SSD [paper, FlashMoE]).
+- **1 TB/s from NAND takes ≈65 MB in flight (≈4,000 concurrent 16 KB TLC page reads), ≈510–760 TLC dies or ≈280 channels at 4.8 GT/s, or ≈36 PCIe Gen6 SSDs at 28 GB/s, and ≈0.8–0.9 kW** [estimate from vendor specs and a 102 pJ/bit flash read energy, paper]. An HGX B300 has 64 TB/s of HBM [vendor spec], so NAND can only be a capacity tier with a small bandwidth share.
+- **Read-disturb is the decisive constraint for streaming weights or live KV from NAND.** Reading every page of a block once per decode step trips a 10⁶-senses-per-block SLC limit every ≈30 s; at 10⁵ P/E cycles the NAND lasts about a month (FLINT simulation: 29 days on average) [paper; estimate]. TLC would last under an hour [estimate].
+- **Energy: NAND weight reads cost ≈25× HBM per bit** (102.4 vs 4.2 pJ/bit); DeepSeek-R1 with experts on SSD uses ≈4.9× the energy per token of HBM-resident experts [paper, Seoul National University 2025].
+- **"Cold experts on flash" is an edge-device idea.** At batch 256 with 8-of-256 routing, the chance an expert is untouched in a step is 0.03 %, so at server batch every expert is hot [estimate].
+- **SanDisk/SK hynix High Bandwidth Flash (HBF)** targets 512 GB and 1.6 TB/s per 16-die stack (OCP spec: up to 3.0 TB/s, UCIe), samples 2027, volume about 2028 [press]. It is a co-packaged part for GPU/ASIC makers, not a chassis component; if it ships, it strengthens the GPU baseline's capacity per dollar (FLINT simulates 2.2× decode throughput per GPU) [paper].
+- **Industry practice puts SSD under KV only for reuse of idle-session/prefix KV**, loaded during prefill (CachedAttention, Mooncake, LMCache, NVIDIA Dynamo G3, DeepSeek 3FS); no production system reads NAND inside a decode step [paper, vendor spec].
+- **Edge flash-inference results (LLM in a flash, PowerInfer-2, Cambricon-LLM) do not transfer**: they rely on batch-1 activation sparsity or custom in-flash compute, and report a few to ≈10 tokens/s for one user [paper].
+- **Recommendation:** model NAND as capacity only (model images, idle-session KV), and carry an "SLC-in-the-loop" design only as a sensitivity case with explicit read-disturb lifetime accounting.
 
 ## Per-work notes
 
@@ -124,7 +132,7 @@ These systems all use SSD for *reuse of finished KV* (prefix caching across turn
 | Samsung TLC (2018 table) | 45–60 µs | 16 KB | n/s | ≈0.3 GB/s | n/s | n/s | n/s | [press] src 29 |
 | pSLC mode of 3D TLC | n/s (faster than TLC) | as TLC | as TLC | – | as TLC | 30,000 (older) to 100,000 (current) claimed; Kioxia: "up to 10×" TLC; half the density of MLC/TLC base | n/s | [vendor] src 36, 38 |
 | SLC (as assumed by FLINT for HBF) | 1–2 µs (2 µs used) | 4 KB | 32 | ≈2 GB/s | custom wide (HBF) | 10⁵ (commodity floor) | 10⁵–10⁶ page senses per block (10⁶ used) | [paper] src 20 |
-| Kioxia XL-FLASH gen 1/2 (SLC; gen 2 MLC-capable) | < 5 µs | 4 KB | 16 | ≈0.8 GB/s at 5 µs [estimate] | "standard interface" | n/s | n/s | [vendor spec] src 39, 40 |
+| Kioxia XL-FLASH gen 1/2 (SLC; gen 2 MLC-capable) | < 5 µs | 4 KB | 16 | ≈0.8 GB/s at 5 µs [estimate] | "standard interface" | n/s | n/s | [vendor spec] src 32, 39 |
 | Kioxia XL-FLASH gen 3 (prototype, Nov 2026) | 3 µs average (< 1/10 of BiCS8 TLC) | n/s | n/s | ≈1.4 GB/s if 4 KB [estimate] | n/s | "higher than typical NAND" | n/s | [vendor spec] src 41 |
 | Samsung Z-NAND gen 1 (2018) | 3 µs tR; 12–20 µs drive random read | 2–4 KB | n/s | ≈0.7–1.4 GB/s [estimate] | n/s | n/s | n/s | [press/vendor] src 29 |
 | HBF gen 1 (target) | "microseconds" | n/s | "many" sub-arrays | – | UCIe; 1.6 TB/s per 16-die stack ⇒ 100 GB/s per die [estimate] | not published | not published | [press] src 3, 4, 20 |
@@ -155,3 +163,63 @@ n/s = not stated in the public source I read. Page size for commodity TLC: Cambr
 **"Cold MoE experts" are not cold at server batch.** DeepSeek-V3/R1 routes each token to 8 of 256 experts per layer. At batch B, the probability an expert receives no token in a step is (1 − 8/256)^B: at B = 64, 13 %; at B = 256, 0.03 % [estimate]. So at the batches a B300 runs, almost every expert is read every step, and the NAND tier sees the full read-disturb rate above. Cold experts exist only at small batch (edge, PowerInfer-2, FlashMoE), which is not our regime — unless expert-level skew in real traffic is extreme; FLINT reports the most-read block refreshes 1.1–7.9× more often than average [paper, src 20], i.e. skew makes wear worse, not better.
 
 **KV cache in NAND.** Writes: a Llama-3-70B-class model with grouped-query attention stores 2 × 80 layers × 8 KV heads × 128 × 2 bytes ≈ 320 KB per token at FP16 [estimate]. At batch 256 × 30 tokens/s ≈ 7,700 tokens/s → ≈2.5 GB/s of appends ≈ 216 TB/day. On 10 TB of TLC at 3,000 P/E (30 PB total writes, ignoring write amplification) that is ≈**140 days**; on 10 TB of SLC at 10⁵ P/E, ≈12 years. Writes are therefore survivable on SLC, but live KV is read in full every step, so it suffers the same read-disturb refresh as weights, and the refresh rewrites add to the write load. Idle-session KV (the CachedAttention/Mooncake/Dynamo G3 use) is read once per turn and is a good fit for NAND.
+
+## Implications and threats for the decode chassis
+
+1. **Latency is not what breaks NAND; bandwidth density, energy and read-disturb are.** The hypothesis that tens-of-microsecond reads are harmless at tens-of-millisecond decode steps is supported for prefetchable weight streams (section 11). It fails for serialized MoE expert fetches through an NVMe stack (milliseconds per layer). It is irrelevant to the three binding limits: (a) ≈0.8–0.9 kW per TB/s of NAND read [estimate, from src 18 and drive power], about 25× HBM per bit; (b) ≈36 Gen6 drives per TB/s, so NAND can supply only a few TB/s per chassis against the B300's 64 TB/s; (c) read-disturb refresh that wears commodity-endurance SLC out in about a month when weights are streamed every step [paper, src 20; estimate].
+2. **Recommended placement for the model.** Treat NAND as *capacity-only*: model images and checkpoints, idle-session KV (prefix/turn reuse, as CachedAttention, Mooncake, LMCache, Dynamo G3 and 3FS do), and genuinely cold data read far less often than once per step. Do not count NAND bandwidth toward decode-step bandwidth in the baseline design. Record this as an agent decision with the read-disturb arithmetic as the reason.
+3. **If we want a NAND-in-the-loop variant, model it with these parameters:** SLC/XL-FLASH-class tR 3–5 µs, 4 KB pages, 16–32 planes, ≤4.8 GB/s per channel, 0.8–0.9 kW per TB/s, 10⁵ P/E, read-disturb 10⁵–10⁶ senses per block, and a lifetime constraint that bytes streamed per step × steps per second × service life ≤ capacity × P/E × (read-disturb threshold / pages per block) [estimate]. Include it as a sensitivity case, not the main design.
+4. **Threat from the GPU side: HBF.** If HBF arrives (samples 2027, volume 2028 per analysts [press, src 7]), a GPU package gains ≈512 GB per stack at 1.6 TB/s for weights, making 4 TB per GPU plausible [press, src 6]. FLINT simulates 2.2× decode throughput per GPU and 3.1× fewer packages with HBF [paper, src 20]. That attacks our main argument (capacity per dollar) directly, though HBF's own endurance problem (29 days at 10⁵ P/E in FLINT's model) applies to it too. Our comparison should state which year's GPU it is against and include an "HBF-equipped GPU" sensitivity in 2028.
+5. **Threat from MoE batch statistics.** "Cold experts on flash" is an edge-device idea. At server batch nearly every expert is touched every step (section 11), so expert offload to NAND buys capacity only by giving up batch, which is the GPU's main lever for throughput.
+6. **Small reads are expensive on NAND.** Measured consumer-flash bandwidth fell from 6.1 GB/s (dense) to 1.25 GB/s (sparse small reads) [paper, src 9] and from 4 GB/s (512 KB) to 0.45 GB/s (4 KB sequential) [paper, src 11]. Any KV layout in NAND must use large page-aligned runs; sparse attention (InstInfer's SparF) fights this.
+7. **Accuracy risk.** Raw TLC bit error rates of 10⁻⁴ (new) to 10⁻² (aged) would destroy model accuracy without strong ECC; LLMs degrade beyond ≈10⁻⁵ unprotected [paper, src 8]. Controllers normally correct this, but any design that computes on raw page buffers (in-flash compute) must budget for it.
+8. **Cost lever that does survive.** NAND remains far cheaper per byte than DRAM (prices belong to the pricing cluster and `assets/prices.csv`), so a NAND tier for idle-session KV can raise prefix-cache hit rates and cut prefill cost (up to 70 % end-to-end in CachedAttention [paper, src 13]). This benefits the GPU baseline equally, so it does not differentiate our chassis unless our chassis has a cheaper path from NAND to DRAM than the GPU server's PCIe-to-HBM path.
+
+## Sources
+
+Access date for all: 2026-12-04. "Search summary only" means I saw a search-engine summary of the page, not the page itself; numbers from those should be rechecked before they go on a slide.
+
+1. SanDisk press release, "Sandisk to Collaborate with SK hynix to Drive Standardization of High Bandwidth Flash Memory Technology", August 2025. https://www.nasdaq.com/press-release/sandisk-collaborate-sk-hynix-drive-standardization-high-bandwidth-flash-memory (search summary only)
+2. Blocks & Files, "Sandisk and SK hynix working to standardize High Bandwidth Flash", 2025-08-07. https://www.blocksandfiles.com/ai-ml/2025/08/07/sandisk-and-sk-hynix-working-to-standardize-high-bandwidth-flash/1587711
+3. T. Mann, "GPUs could explode to multiple TB with new storage-inspired memory tech", The Register, 2026-07-30. https://assets.theregister.com/2026/07/30/202619/
+4. StorageReview, "High Bandwidth Flash gets its first open spec: 512GB stacks and up to 3.0TB/s", 2026-08-04. https://www.storagereview.com/news/high-bandwidth-flash-gets-its-first-open-spec-512gb-stacks-and-up-to-3-0tb-s
+5. M. S. Smith, "The Memory in Your Thumb Drive Could Fix AI's Big Problem", IEEE Spectrum, 2026-07-14. https://spectrum.ieee.org/high-bandwidth-flash
+6. Tom's Hardware, "SanDisk's new HBF memory enables up to 4TB of VRAM on GPUs", February 2025. https://www.tomshardware.com/pc-components/dram/sandisks-new-hbf-memory-enables-up-to-4tb-of-vram-on-gpus-matches-hbm-bandwidth-at-higher-capacity (search summary only)
+7. StorageReview, "Sandisk tapes out its first HBF memory die, targets 2027 for inference product samples", and TrendForce, 2026-08-14. https://www.storagereview.com/news/sandisk-tapes-out-its-first-hbf-memory-die-targets-2027-for-inference-product-samples ; https://www.trendforce.com/news/2026/08/14/news-sandisk-reportedly-tapes-out-first-hbf-product-targets-2027-samples-and-2028-production/ (search summary only)
+8. Z. Yu et al., "Cambricon-LLM: A Chiplet-Based Hybrid Architecture for On-Device Inference of 70B LLM", MICRO 2024. https://arxiv.org/abs/2409.15654 (full text, HTML v1)
+9. K. Alizadeh et al., "LLM in a flash: Efficient Large Language Model Inference with Limited Memory", ACL 2024. https://arxiv.org/abs/2312.11514 (full text, HTML v3)
+10. Y. Sheng et al., "FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU", ICML 2023. https://arxiv.org/abs/2303.06865 (abstract only)
+11. Z. Xue et al., "PowerInfer-2: Fast Large Language Model Inference on a Smartphone", 2024. https://arxiv.org/abs/2406.06282 (full text, HTML v3)
+12. X. Pan et al., "InstInfer: In-Storage Attention Offloading for Cost-Effective Long-Context LLM Inference", 2024. https://arxiv.org/abs/2409.04992 (full text, HTML v1, first 100k characters)
+13. B. Gao et al., "Cost-Efficient Large Language Model Serving for Multi-turn Conversations with CachedAttention" (formerly AttentionStore), USENIX ATC 2024. https://arxiv.org/abs/2403.19708 (full text, HTML v3)
+14. R. Qin et al., "Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving", FAST 2025. https://arxiv.org/abs/2407.00079 (full text, HTML v4)
+15. Y. Cheng et al., "LMCache: An Efficient KV Cache Layer for Enterprise-Scale LLM Inference", 2025. https://arxiv.org/abs/2510.09665 (abstract only)
+16. NVIDIA Dynamo documentation, "KVBM Design" (v1.3.0). https://docs.nvidia.com/dynamo/v1.3.0/design-docs/component-design/kvbm-design
+17. DeepSeek, 3FS (Fire-Flyer File System) repository README. https://github.com/deepseek-ai/3FS
+18. K. Kyung, S. Yun, J. H. Ahn, "SSD Offloading for LLM Mixture-of-Experts Weights Considered Harmful in Energy Efficiency", 2025. https://arxiv.org/abs/2508.06978 (full text, HTML v1)
+19. "FlashMoE: Reducing SSD I/O Bottlenecks via ML-Based Cache Replacement for Mixture-of-Experts Inference on Edge Devices", 2026. https://arxiv.org/abs/2601.17063 (full text, HTML v1)
+20. G. F. Oliveira et al. (Huawei, ETH Zürich, HUST), "FLINT: Efficiently Leveraging High Bandwidth Flash for Capacity-Scalable LLM Inference Acceleration", 2026. https://arxiv.org/abs/2608.25062 (full text, HTML)
+21. X. Wang et al., "FlashAccel: Leveraging High-Bandwidth Flash (HBF) for High-Throughput LLM Inference", 2026. https://arxiv.org/abs/2607.10186 (abstract only; endurance figure from search snippet only)
+22. "KVNAND: Efficient On-Device Large Language Model Inference Using DRAM-Free In-Flash Computing", 2025. https://arxiv.org/abs/2512.03608 (search snippet only)
+23. "Synapse: An HBM-Coordinated HBF Near-Memory Computing Architecture for Pipelined Agentic AI Execution", 2026. https://arxiv.org/abs/2611.29901 (search snippet only)
+24. Kioxia, "Super High IOPS SSD" insight page, April 2026. https://www.kioxia.com/en-jp/insights/super-high-iops-ssd-202604.html
+25. Kioxia news, "KIOXIA GP2 Series SSD Delivers New Levels of Performance for GPU Memory Expansion", 2026-11-26. https://www.kioxia.com/en-jp/business/news/2026/20261126-2.html
+26. Tom's Hardware, "Nvidia and Kioxia target 100 million IOPS SSD in 2027". https://www.tomshardware.com/tech-industry/nvidia-and-kioxia-target-100-million-iops-ssd-in-2027-33-times-more-than-existing-drives-for-exclusive-use-in-ai-servers (search summary only)
+27. Tom's Hardware, "SK hynix unveils AI NAND strategy…", October 2025; SK hynix newsroom. https://www.tomshardware.com/pc-components/ssds/sk-hynix-unveils-ai-nand-strategy-including-gargantuan-petabyte-class-qlc-ssds-ultra-fast-hbf-and-100m-iops-ssds-also-in-the-pipeline ; https://news.skhynix.com/en/sk-hynix-presents-next-generation-nand-storage-product-strategy-at-ocp-2025/ (search summary only)
+28. Tom's Hardware, "Samsung's revived Z-NAND targets 15x performance increase…", August 2025; TrendForce on zHBM. https://www.tomshardware.com/pc-components/storage/samsungs-revived-z-nand-targets-15x-performance-increase-over-traditional-nand-once-a-competitor-to-intels-optane-z-nand-makes-a-play-for-ai-datacenters (search summary only)
+29. AnandTech, "The Samsung 983 ZET (Z-NAND) SSD Review: What Is Z-NAND?" and Samsung SZ985 brochure. https://www.anandtech.com/show/13951/the-samsung-983-zet-znand-ssd-review/2 ; https://download.semiconductor.samsung.com/resources/brochure/Brochure_Samsung_S-ZZD_SZ985_1804.pdf (search summary only)
+30. Micron 9550 NVMe SSD product brief and technical product specification. https://in.micron.com/content/dam/micron/global/public/products/data-sheet/ssd/9550-nvme-ssd-tech-prod-spec.pdf (search summary only)
+31. A. Toledo, "Micron G9 NAND-based SSDs set the pace for AI and cloud", Micron blog, 2025-07-29. https://www.micron.com/about/blog/storage/ssd/micron-g9-nand-based-ssds-set-the-pace-for-ai-and-cloud
+32. Kioxia (Toshiba Memory) press release, "XL-FLASH" storage class memory, 2019-08-05. https://americas.kioxia.com/en-ca/business/news/2019/memory-20190805-1.html
+33. Micron, "G9 QLC NAND" product page. https://www.micron.com/products/storage/nand-flash/qlc-nand/g9-qlc-nand
+34. Kioxia R&D topic, "Development of a 1Tb 3b/Cell BiCS FLASH generation 10 product" (ISSCC 2025 paper 30.2, Yanagidaira et al.). https://www.kioxia.com/en-jp/rd/technology/topics/topics-83.html
+35. Blocks & Files, "Kioxia and Sandisk sample shipping 332-layer 3D NAND", 2026-07-03. https://www.blocksandfiles.com/flash/2026/07/03/kioxia-and-sandisk-sample-shipping-332-layer-3d-nand/5266362 (search summary only)
+36. Swissbit blog, "4 reasons to use industrial 3D TLC NAND flash as pseudo-SLC", 2023. https://www.swissbit.com/en/news/blog/4-reasons-to-use-industrial-3d-tlc-nand-flash-as-pseudo-slc (search summary only)
+37. Y. Cai, Y. Luo, S. Ghose, O. Mutlu, "Read Disturb Errors in MLC NAND Flash Memory: Characterization, Mitigation, and Recovery", DSN 2015. https://arxiv.org/abs/1805.03283 (search summary only)
+38. Kioxia, "pSLC for IoT Devices" tech brief. https://kioxia.com/content/dam/kioxia/en-us/business/memory/mlc-nand/asset/KIOXIA_pSLC_for_IoT_Devices_Tech_Brief.pdf (search summary only)
+39. Kioxia, "XL-FLASH" product page. https://kioxia.com/en-jp/business/memory/xlflash.html
+40. (unused)
+41. Kioxia news, XL-FLASH generation 3 prototype, 2026-11-25. https://www.kioxia.com/en-jp/business/news/2026/20261125-1.html
+42. JEDEC press release, "JEDEC Announces Enhanced NAND Flash Interface Standard With Increased Speeds and Efficiency" (JESD230G), 2024-11-18. https://www.businesswire.com/news/home/20241118637716/en/ (search summary only)
+43. NVIDIA, HGX AI Factory reference architecture, components (B300: 288 GB HBM3e per GPU, 2.30 TB per node). https://docs.nvidia.com/reference-architectures/hgx-ai-factory/components (search summary only)
+44. The Register, "Nvidia's Blackwell Ultra GPUs will have 288 GB of [HBM]" (8 TB/s), 2025-03-18. https://www.theregister.com/2025/03/18/nvidia_blackwell_ultra/ (search summary only)

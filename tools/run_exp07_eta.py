@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
 OUT = ROOT / "results" / "EXP07" / "eta"
-ETAS = (0.078, 0.10, 0.15, 0.18, 0.25, 0.318, 0.40, 0.50, 0.60, 0.80)
+ETAS = (0.047, 0.078, 0.10, 0.15, 0.18, 0.25, 0.318, 0.40, 0.50, 0.60, 0.80)
 SETTINGS = ("gpu_equal_overheads", "reference")
 
 

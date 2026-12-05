@@ -1,0 +1,16 @@
+{"kernel": "triton_sglang", "B": 256, "ctx": 8192, "sq": 1, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 10941.15161895752, "tflops": 53.38702657624398, "eta_c_spec": 0.06389829632105803}
+{"kernel": "triton_sglang", "B": 256, "ctx": 8192, "sq": 2, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 20468.191146850586, "tflops": 57.07544433850737, "eta_c_spec": 0.0683129196152093}
+{"kernel": "triton_sglang", "B": 256, "ctx": 8192, "sq": 3, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 30319.32830810547, "tflops": 57.79635481896654, "eta_c_spec": 0.06917576878392165}
+{"kernel": "triton_sglang", "B": 256, "ctx": 8192, "sq": 4, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 39900.95901489258, "tflops": 58.556542667356496, "eta_c_spec": 0.07008562856655474}
+{"kernel": "triton_sglang", "B": 128, "ctx": 8192, "sq": 1, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 5722.4321365356445, "tflops": 51.037350755689616, "eta_c_spec": 0.06108599731381163}
+{"kernel": "triton_sglang", "B": 128, "ctx": 8192, "sq": 2, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 10358.719825744629, "tflops": 56.38877796504273, "eta_c_spec": 0.06749105681034438}
+{"kernel": "triton_sglang", "B": 128, "ctx": 8192, "sq": 3, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 15051.360130310059, "tflops": 58.21223602374537, "eta_c_spec": 0.06967353204517698}
+{"kernel": "triton_sglang", "B": 128, "ctx": 8192, "sq": 4, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 20012.96043395996, "tflops": 58.37372778340332, "eta_c_spec": 0.06986681960910032}
+{"kernel": "triton_sglang", "B": 64, "ctx": 8192, "sq": 1, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 2613.7280464172363, "tflops": 55.869962548004516, "eta_c_spec": 0.06687009281628309}
+{"kernel": "triton_sglang", "B": 64, "ctx": 8192, "sq": 2, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 5063.90380859375, "tflops": 57.67443205227563, "eta_c_spec": 0.06902984087645198}
+{"kernel": "triton_sglang", "B": 64, "ctx": 8192, "sq": 3, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 7546.91219329834, "tflops": 58.04846445424674, "eta_c_spec": 0.06947751580400567}
+{"kernel": "triton_sglang", "B": 64, "ctx": 8192, "sq": 4, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 9866.304397583008, "tflops": 59.20307429386563, "eta_c_spec": 0.07085945457075479}
+{"kernel": "triton_sglang", "B": 32, "ctx": 8192, "sq": 1, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 1338.3359909057617, "tflops": 54.556138763469356, "eta_c_spec": 0.06529759277494837}
+{"kernel": "triton_sglang", "B": 32, "ctx": 8192, "sq": 2, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 2534.1761112213135, "tflops": 57.62381210105531, "eta_c_spec": 0.06896925445967123}
+{"kernel": "triton_sglang", "B": 32, "ctx": 8192, "sq": 3, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 3746.9120025634766, "tflops": 58.45969479564504, "eta_c_spec": 0.06996971250226815}
+{"kernel": "triton_sglang", "B": 32, "ctx": 8192, "sq": 4, "device": "NVIDIA H100 NVL", "splits": 8, "t_us": 4877.535820007325, "tflops": 59.878140705804476, "eta_c_spec": 0.07166743351981386}

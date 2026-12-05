@@ -1,0 +1,34 @@
+{
+ "NVIDIA_H100_NVL": {
+  "n": 16,
+  "R_sgl": 0.149,
+  "R_sgl_q1": 0.157,
+  "R_sgl_chassis": 0.142,
+  "sglang_vs_ours": 0.573,
+  "eta": 0.0474,
+  "per_usd_gpu_equal": [
+   0.313,
+   0.074
+  ],
+  "per_usd_reference": [
+   0.276,
+   0.065
+  ]
+ },
+ "NVIDIA_L40S": {
+  "n": 16,
+  "R_sgl": 0.408,
+  "R_sgl_q1": 0.321,
+  "R_sgl_chassis": 0.436,
+  "sglang_vs_ours": 0.721,
+  "eta": 0.1296,
+  "per_usd_gpu_equal": [
+   0.604,
+   0.159
+  ],
+  "per_usd_reference": [
+   0.538,
+   0.141
+  ]
+ }
+}

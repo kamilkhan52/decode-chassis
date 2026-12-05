@@ -1,0 +1,16 @@
+{"kernel": "triton_sglang", "B": 256, "ctx": 8192, "sq": 1, "device": "NVIDIA L40S", "splits": 8, "t_us": 29364.22348022461, "tflops": 19.892082371916754, "eta_c_spec": 0.05494291498941239}
+{"kernel": "triton_sglang", "B": 256, "ctx": 8192, "sq": 2, "device": "NVIDIA L40S", "splits": 8, "t_us": 31244.28749084473, "tflops": 37.39023028943508, "eta_c_spec": 0.10327366465801706}
+{"kernel": "triton_sglang", "B": 256, "ctx": 8192, "sq": 3, "device": "NVIDIA L40S", "splits": 8, "t_us": 39231.48727416992, "tflops": 44.66684233818859, "eta_c_spec": 0.12337202689735834}
+{"kernel": "triton_sglang", "B": 256, "ctx": 8192, "sq": 4, "device": "NVIDIA L40S", "splits": 8, "t_us": 51120.92971801758, "tflops": 45.70461104506309, "eta_c_spec": 0.12623839537374143}
+{"kernel": "triton_sglang", "B": 128, "ctx": 8192, "sq": 1, "device": "NVIDIA L40S", "splits": 8, "t_us": 14242.815971374514, "tflops": 20.50562028709655, "eta_c_spec": 0.05663753704487377}
+{"kernel": "triton_sglang", "B": 128, "ctx": 8192, "sq": 2, "device": "NVIDIA L40S", "splits": 8, "t_us": 15284.223556518555, "tflops": 38.21689404738398, "eta_c_spec": 0.10555695082829439}
+{"kernel": "triton_sglang", "B": 128, "ctx": 8192, "sq": 3, "device": "NVIDIA L40S", "splits": 8, "t_us": 19525.60043334961, "tflops": 44.87305429478631, "eta_c_spec": 0.12394159451674162}
+{"kernel": "triton_sglang", "B": 128, "ctx": 8192, "sq": 4, "device": "NVIDIA L40S", "splits": 8, "t_us": 25740.28778076172, "tflops": 45.385316374944935, "eta_c_spec": 0.1253564877087279}
+{"kernel": "triton_sglang", "B": 64, "ctx": 8192, "sq": 1, "device": "NVIDIA L40S", "splits": 8, "t_us": 3449.8560428619385, "tflops": 42.328980180534444, "eta_c_spec": 0.11691473603241112}
+{"kernel": "triton_sglang", "B": 64, "ctx": 8192, "sq": 2, "device": "NVIDIA L40S", "splits": 8, "t_us": 6295.551776885987, "tflops": 46.39113241833468, "eta_c_spec": 0.12813460134880453}
+{"kernel": "triton_sglang", "B": 64, "ctx": 8192, "sq": 3, "device": "NVIDIA L40S", "splits": 8, "t_us": 9246.72031402588, "tflops": 47.377518656802955, "eta_c_spec": 0.1308590489070652}
+{"kernel": "triton_sglang", "B": 64, "ctx": 8192, "sq": 4, "device": "NVIDIA L40S", "splits": 8, "t_us": 12319.744110107422, "tflops": 47.412961424805665, "eta_c_spec": 0.1309569435846034}
+{"kernel": "triton_sglang", "B": 32, "ctx": 8192, "sq": 1, "device": "NVIDIA L40S", "splits": 8, "t_us": 1562.399983406067, "tflops": 46.73223553985637, "eta_c_spec": 0.12907674503481942}
+{"kernel": "triton_sglang", "B": 32, "ctx": 8192, "sq": 2, "device": "NVIDIA L40S", "splits": 8, "t_us": 3054.5918941497803, "tflops": 47.80634962846515, "eta_c_spec": 0.13204350125249317}
+{"kernel": "triton_sglang", "B": 32, "ctx": 8192, "sq": 3, "device": "NVIDIA L40S", "splits": 8, "t_us": 4540.287971496582, "tflops": 48.24436984418817, "eta_c_spec": 0.13325333474433965}
+{"kernel": "triton_sglang", "B": 32, "ctx": 8192, "sq": 4, "device": "NVIDIA L40S", "splits": 8, "t_us": 6015.999794006348, "tflops": 48.546839449524725, "eta_c_spec": 0.1340887707485837}

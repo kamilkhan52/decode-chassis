@@ -229,3 +229,20 @@ GPU, and separately for q_len 1. eta = R_sgl × 0.318, read from Part A (interpo
 **Use:** it becomes a row of the at-launch range. If R_sgl,H100 ≥ 0.5 the range's lower end moves up to its value (our plain
 kernel then stops being the bottom of the range); otherwise the range stands. Budget: two jobs of ≤ 15 min (≤ 0.5 GPU-hours).
 **Prior:** R_sgl,H100 ≈ 0.3–0.45 at q_len 1, lower at q_len 2–4 (KV re-read per draft).
+
+### Follow-up B2 results (2026-12-05 ~02:40) `[measured]` jobs 839781 (H100 NVL), 839782 (L40S); tools/exp07_sglang.py → results/EXP07/sglang_followup.json
+SGLang's kernel is correct (max error 0.24–0.34 % of the reference's largest output on both GPUs).
+
+| | H100 NVL | L40S |
+|---|---|---|
+| R_sgl = best ÷ SGLang Triton, 16 headline cells (q_len 1 only) | **0.149** (0.157) | **0.408** (0.321) |
+| SGLang Triton time ÷ our plain kernel's time (median) | 1.75× slower | 1.39× slower |
+| eta = R_sgl × 0.318 → DeepSeek-R1 per $ (throughput), GPU-equal / reference | 0.047 → 0.31× (0.07×) / 0.28× | 0.130 → 0.60× (0.16×) / 0.54× |
+
+**Reading.** The review's concern (finding 1) was that R ≈ 0.25 says more about our weak kernel than about launch-day
+kernels. A production portable Triton kernel, the one SGLang shipped and vLLM adapted, is slower still on both GPUs. Our
+plain kernel is therefore not an outlier at the bottom; it sits above the public portable kernel. Under the preregistered
+rule (R_sgl,H100 < 0.5) the at-launch range **stands at 0.45–0.78×**, and the public kernel's reading (0.31×, H100) is
+reported as a further, lower data point. Prior (0.3–0.45 at q_len 1): wrong, the result is 0.16. Limitation: the vendored
+SGLang version is from early 2025; vLLM's current version adds tensor descriptors and other tuning that may be faster.
+The 0.047 point was computed exactly in Part A (outside the grid, as preregistered).

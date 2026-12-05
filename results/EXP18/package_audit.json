@@ -1,0 +1,1256 @@
+{
+  "sources": {
+    "ucie_1_1": "https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/99231699/tmdocument/20250612064611159321SPE0011.pdf",
+    "ucie_2_0": "https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/99231699/tmdocument/20250612064611159321SPE0012.pdf",
+    "ayar_hc2025": "https://hc2025.hotchips.org/assets/program/conference/day2/83_Ayar_Labs_Stojanovic_final.pdf",
+    "on_package_memory": "https://arxiv.org/abs/2510.06513",
+    "ucie_4_0_white_paper": "https://www.uciexpress.org/_files/ugd/0c1418_55e50874214047c3b5474016aa5a4784.pdf"
+  },
+  "frozen_evaluator": "c3b1c4e",
+  "checkpoint": "results/EXP14/openevolve/checkpoints/checkpoint_600",
+  "survivor": {
+    "program": "results/EXP14/openevolve/checkpoints/checkpoint_600/programs/2083b01b-e664-461d-9d12-11dfc9bde305.json",
+    "source_sha256": "d0fcc515fa191a2d664fb42da8fa2beb14cbf46157eb10cc078c7d043f8c796a",
+    "iteration": 159,
+    "island": 3,
+    "design": {
+      "memory": "custom_dram",
+      "device": {
+        "package": "standard",
+        "die_capacity_gbit": 18.0,
+        "bit_density_gbit_mm2": 0.25,
+        "bandwidth_per_die_gbs": 120.0,
+        "d2d_tbps_per_mm": 1.79
+      },
+      "capacity_gb_per_unit": 2.25,
+      "pin_rate_gbps": null,
+      "units_per_chip": 48,
+      "serdes_lanes": 24,
+      "chips": 13,
+      "flop_per_byte": 365.0
+    },
+    "score": {
+      "combined_score": 0.7391,
+      "ratio_deepseek_v3_35": 0.7474,
+      "ratio_qwen3_235b_35": 0.8617,
+      "ratio_llama31_70b_35": 0.7507,
+      "ratio_deepseek_v32_35_128k": 0.6171,
+      "feasible_unfavourable": false,
+      "capacity_tb": 1.404,
+      "bandwidth_tbs": 74.88,
+      "price_usd": 200438,
+      "power_kw": 10.69,
+      "power_kw_provisioned": 13.78,
+      "die_mm2": 648.1,
+      "usd_per_gbs": 2.68,
+      "capacity_bin": 0.5736835538968932,
+      "cost_bw_bin": 0.46380704388114313
+    },
+    "heldout_workloads": {
+      "combined_score": 0.7128,
+      "ratio_kimi_k2_35": 0.4495,
+      "ratio_qwen35_397b_35": 0.7528,
+      "ratio_gpt_oss_120b_35": 1.0125,
+      "ratio_deepseek_v3_20": 0.9098,
+      "ratio_deepseek_v3_75": 0.5679,
+      "ratio_deepseek_v32_35_64k": 0.6172,
+      "ratio_deepseek_v3_35_128k": 0.8555,
+      "feasible_unfavourable": false,
+      "capacity_tb": 1.404,
+      "bandwidth_tbs": 74.88,
+      "price_usd": 200438,
+      "power_kw": 10.69,
+      "power_kw_provisioned": 13.78,
+      "die_mm2": 648.1,
+      "usd_per_gbs": 2.68,
+      "capacity_bin": 0.5736835538968932,
+      "cost_bw_bin": 0.46380704388114313
+    }
+  },
+  "original_leader_rejected": {
+    "program": "results/EXP14/openevolve/checkpoints/checkpoint_600/programs/3a119ef8-87a0-444a-985c-4998c3db6eae.json",
+    "source_sha256": "4eee32ecbd424d5c80d3d2fef51be6af10856b78299f92682d637da578398f56",
+    "iteration": 171,
+    "island": 0,
+    "design": {
+      "memory": "custom_dram",
+      "device": {
+        "package": "standard",
+        "die_capacity_gbit": 18.0,
+        "bit_density_gbit_mm2": 0.25,
+        "bandwidth_per_die_gbs": 120.0,
+        "d2d_tbps_per_mm": 1.79
+      },
+      "capacity_gb_per_unit": 2.25,
+      "pin_rate_gbps": null,
+      "units_per_chip": 54,
+      "serdes_lanes": 26,
+      "chips": 16,
+      "flop_per_byte": 205.0
+    },
+    "score": {
+      "combined_score": 0.0,
+      "error": "infeasible: 54 DRAM dies of 78 mm2 do not fit within the 25 mm link reach around a 462 mm2 chip (standard package; 8.6 mm of its edge holds SerDes or other PHYs)",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "heldout_workloads": {
+      "combined_score": 0.0,
+      "error": "infeasible: 54 DRAM dies of 78 mm2 do not fit within the 25 mm link reach around a 462 mm2 chip (standard package; 8.6 mm of its edge holds SerDes or other PHYs)",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    }
+  },
+  "alternative": {
+    "program": "results/EXP14/openevolve/checkpoints/checkpoint_600/programs/2a5a3a6d-adcd-4957-adb7-d7e120c4aecc.json",
+    "source_sha256": "1ccaa6c77530e42f6b9fbbc026507aeccb36ec88800616a46fb9fdf424dccbde",
+    "iteration": 141,
+    "island": 3,
+    "design": {
+      "memory": "custom_dram",
+      "device": {
+        "package": "standard",
+        "die_capacity_gbit": 18.0,
+        "bit_density_gbit_mm2": 0.25,
+        "bandwidth_per_die_gbs": 120.0,
+        "d2d_tbps_per_mm": 1.2
+      },
+      "capacity_gb_per_unit": 2.25,
+      "pin_rate_gbps": null,
+      "units_per_chip": 48,
+      "serdes_lanes": 24,
+      "chips": 13,
+      "flop_per_byte": 365.0
+    },
+    "score": {
+      "combined_score": 0.7288,
+      "ratio_deepseek_v3_35": 0.7369,
+      "ratio_qwen3_235b_35": 0.8497,
+      "ratio_llama31_70b_35": 0.7402,
+      "ratio_deepseek_v32_35_128k": 0.6085,
+      "feasible_unfavourable": false,
+      "capacity_tb": 1.404,
+      "bandwidth_tbs": 74.88,
+      "price_usd": 204904,
+      "power_kw": 10.58,
+      "power_kw_provisioned": 13.67,
+      "die_mm2": 673.4,
+      "usd_per_gbs": 2.74,
+      "capacity_bin": 0.5736835538968932,
+      "cost_bw_bin": 0.46859275303103026
+    },
+    "heldout_workloads": {
+      "combined_score": 0.7029,
+      "ratio_kimi_k2_35": 0.4432,
+      "ratio_qwen35_397b_35": 0.7423,
+      "ratio_gpt_oss_120b_35": 0.9984,
+      "ratio_deepseek_v3_20": 0.8972,
+      "ratio_deepseek_v3_75": 0.5599,
+      "ratio_deepseek_v32_35_64k": 0.6086,
+      "ratio_deepseek_v3_35_128k": 0.8436,
+      "feasible_unfavourable": false,
+      "capacity_tb": 1.404,
+      "bandwidth_tbs": 74.88,
+      "price_usd": 204904,
+      "power_kw": 10.58,
+      "power_kw_provisioned": 13.67,
+      "die_mm2": 673.4,
+      "usd_per_gbs": 2.74,
+      "capacity_bin": 0.5736835538968932,
+      "cost_bw_bin": 0.46859275303103026
+    }
+  },
+  "density_cases": [
+    {
+      "density_tbps_per_mm": 0.896,
+      "tensor_mm2": 525.6,
+      "base_mm2": 60,
+      "serdes_phy_mm2": 11.040000000000001,
+      "memory_phy_mm2": 102.85714285714286,
+      "circuit_mm2": 699.4971428571429,
+      "edge_mm": 110.77714285714286,
+      "serdes_edge_mm": 7.92,
+      "memory_edge_per_die_mm": 2.142857142857143,
+      "perimeter_area_mm2": 1061.5549636325122,
+      "logic_mm2": 1061.5549636325122,
+      "logic_cap_mm2": 800,
+      "usable_perimeter_mm": 110.77714285714288,
+      "edge_at_logic_cap_mm": 96.16652224137046,
+      "min_density_at_logic_cap_tbps_per_mm": 1.0443471046703172,
+      "dram_die_mm2": 83.78571428571428,
+      "modeled_link_pj_per_bit": 0.7259770114942529,
+      "floorplan": {
+        "ok": true,
+        "rings": 3,
+        "side_mm": 93.50223468956777,
+        "area_mm2": 8742.66789194301,
+        "aspect": 1.0,
+        "why": ""
+      },
+      "score": {
+        "combined_score": 0.0,
+        "error": "infeasible: die 1062 mm2 > 800 mm2",
+        "capacity_bin": 0.0,
+        "cost_bw_bin": 0.0
+      }
+    },
+    {
+      "density_tbps_per_mm": 0.9,
+      "tensor_mm2": 525.6,
+      "base_mm2": 60,
+      "serdes_phy_mm2": 11.040000000000001,
+      "memory_phy_mm2": 102.4,
+      "circuit_mm2": 699.04,
+      "edge_mm": 110.32000000000001,
+      "serdes_edge_mm": 7.92,
+      "memory_edge_per_die_mm": 2.1333333333333333,
+      "perimeter_area_mm2": 1052.8116262975782,
+      "logic_mm2": 1052.8116262975782,
+      "logic_cap_mm2": 800,
+      "usable_perimeter_mm": 110.32000000000002,
+      "edge_at_logic_cap_mm": 96.16652224137046,
+      "min_density_at_logic_cap_tbps_per_mm": 1.0443471046703172,
+      "dram_die_mm2": 83.73333333333333,
+      "modeled_link_pj_per_bit": 0.7272030651340996,
+      "floorplan": {
+        "ok": true,
+        "rings": 3,
+        "side_mm": 93.35061062120458,
+        "area_mm2": 8714.336503351753,
+        "aspect": 1.0,
+        "why": ""
+      },
+      "score": {
+        "combined_score": 0.0,
+        "error": "infeasible: die 1053 mm2 > 800 mm2",
+        "capacity_bin": 0.0,
+        "cost_bw_bin": 0.0
+      }
+    },
+    {
+      "density_tbps_per_mm": 1.2,
+      "tensor_mm2": 525.6,
+      "base_mm2": 60,
+      "serdes_phy_mm2": 11.040000000000001,
+      "memory_phy_mm2": 76.80000000000001,
+      "circuit_mm2": 673.44,
+      "edge_mm": 84.72000000000001,
+      "serdes_edge_mm": 7.92,
+      "memory_edge_per_die_mm": 1.6,
+      "perimeter_area_mm2": 620.8891349480971,
+      "logic_mm2": 673.44,
+      "logic_cap_mm2": 800,
+      "usable_perimeter_mm": 88.23245661319876,
+      "edge_at_logic_cap_mm": 96.16652224137046,
+      "min_density_at_logic_cap_tbps_per_mm": 1.0443471046703172,
+      "dram_die_mm2": 80.8,
+      "modeled_link_pj_per_bit": 0.8191570881226053,
+      "floorplan": {
+        "ok": true,
+        "rings": 2,
+        "side_mm": 92.22752399258515,
+        "area_mm2": 8505.91618180287,
+        "aspect": 3.0,
+        "why": ""
+      },
+      "score": {
+        "combined_score": 0.7288,
+        "ratio_deepseek_v3_35": 0.7369,
+        "ratio_qwen3_235b_35": 0.8497,
+        "ratio_llama31_70b_35": 0.7402,
+        "ratio_deepseek_v32_35_128k": 0.6085,
+        "feasible_unfavourable": false,
+        "capacity_tb": 1.404,
+        "bandwidth_tbs": 74.88,
+        "price_usd": 204904,
+        "power_kw": 10.58,
+        "power_kw_provisioned": 13.67,
+        "die_mm2": 673.4,
+        "usd_per_gbs": 2.74,
+        "capacity_bin": 0.5736835538968932,
+        "cost_bw_bin": 0.46859275303103026
+      }
+    },
+    {
+      "density_tbps_per_mm": 1.344,
+      "tensor_mm2": 525.6,
+      "base_mm2": 60,
+      "serdes_phy_mm2": 11.040000000000001,
+      "memory_phy_mm2": 68.57142857142856,
+      "circuit_mm2": 665.2114285714285,
+      "edge_mm": 76.49142857142856,
+      "serdes_edge_mm": 7.92,
+      "memory_edge_per_die_mm": 1.4285714285714284,
+      "perimeter_area_mm2": 506.1365609773319,
+      "logic_mm2": 665.2114285714285,
+      "logic_cap_mm2": 800,
+      "usable_perimeter_mm": 87.69175625043503,
+      "edge_at_logic_cap_mm": 96.16652224137046,
+      "min_density_at_logic_cap_tbps_per_mm": 1.0443471046703172,
+      "dram_die_mm2": 79.85714285714286,
+      "modeled_link_pj_per_bit": 0.8632950191570882,
+      "floorplan": {
+        "ok": true,
+        "rings": 2,
+        "side_mm": 91.70407349840802,
+        "area_mm2": 8409.63709620142,
+        "aspect": 3.0,
+        "why": ""
+      },
+      "score": {
+        "combined_score": 0.7323,
+        "ratio_deepseek_v3_35": 0.7405,
+        "ratio_qwen3_235b_35": 0.8537,
+        "ratio_llama31_70b_35": 0.7438,
+        "ratio_deepseek_v32_35_128k": 0.6115,
+        "feasible_unfavourable": false,
+        "capacity_tb": 1.404,
+        "bandwidth_tbs": 74.88,
+        "price_usd": 203442,
+        "power_kw": 10.61,
+        "power_kw_provisioned": 13.7,
+        "die_mm2": 665.2,
+        "usd_per_gbs": 2.72,
+        "capacity_bin": 0.5736835538968932,
+        "cost_bw_bin": 0.46703686805618316
+      }
+    },
+    {
+      "density_tbps_per_mm": 1.79,
+      "tensor_mm2": 525.6,
+      "base_mm2": 60,
+      "serdes_phy_mm2": 11.040000000000001,
+      "memory_phy_mm2": 51.486033519553075,
+      "circuit_mm2": 648.1260335195531,
+      "edge_mm": 59.40603351955308,
+      "serdes_edge_mm": 7.92,
+      "memory_edge_per_die_mm": 1.0726256983240223,
+      "perimeter_area_mm2": 305.28346181023045,
+      "logic_mm2": 648.1260335195531,
+      "logic_cap_mm2": 800,
+      "usable_perimeter_mm": 86.55828641722313,
+      "edge_at_logic_cap_mm": 96.16652224137046,
+      "min_density_at_logic_cap_tbps_per_mm": 1.0443471046703172,
+      "dram_die_mm2": 77.89944134078212,
+      "modeled_link_pj_per_bit": 1.0,
+      "floorplan": {
+        "ok": true,
+        "rings": 2,
+        "side_mm": 90.60709862578503,
+        "area_mm2": 8209.646321382736,
+        "aspect": 3.0,
+        "why": ""
+      },
+      "score": {
+        "combined_score": 0.7391,
+        "ratio_deepseek_v3_35": 0.7474,
+        "ratio_qwen3_235b_35": 0.8617,
+        "ratio_llama31_70b_35": 0.7507,
+        "ratio_deepseek_v32_35_128k": 0.6171,
+        "feasible_unfavourable": false,
+        "capacity_tb": 1.404,
+        "bandwidth_tbs": 74.88,
+        "price_usd": 200438,
+        "power_kw": 10.69,
+        "power_kw_provisioned": 13.78,
+        "die_mm2": 648.1,
+        "usd_per_gbs": 2.68,
+        "capacity_bin": 0.5736835538968932,
+        "cost_bw_bin": 0.46380704388114313
+      }
+    }
+  ],
+  "geometry": {
+    "logic_side_mm": 25.45831953447739,
+    "dram_tangential_mm": 5.095731590942303,
+    "dram_radial_mm": 15.287194772826908,
+    "model_package_side_mm": 90.60709862578503,
+    "channel_reach_mm": 25.0,
+    "outer_min_radial_mm": 17.287194772826908,
+    "geometric_slot_sensitivity": [
+      {
+        "additional_length_mm": 0.0,
+        "inner_slots": 14,
+        "outer_slots": 36,
+        "total_slots": 50
+      },
+      {
+        "additional_length_mm": 0.5,
+        "inner_slots": 14,
+        "outer_slots": 36,
+        "total_slots": 50
+      },
+      {
+        "additional_length_mm": 1.0,
+        "inner_slots": 14,
+        "outer_slots": 36,
+        "total_slots": 50
+      },
+      {
+        "additional_length_mm": 2.0,
+        "inner_slots": 14,
+        "outer_slots": 36,
+        "total_slots": 50
+      }
+    ],
+    "illustrative_assignment": {
+      "north": {
+        "serdes_reserve_mm": 3.96,
+        "worst_centreline_mm": 24.193885737335833,
+        "routes": [
+          {
+            "ring": 1,
+            "x_mm": -25.968488744594453,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -10.083136985306817,
+            "centreline_mm": 23.867122914591153
+          },
+          {
+            "ring": 1,
+            "x_mm": -19.87275715365215,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -8.609839351614669,
+            "centreline_mm": 21.952448078324203
+          },
+          {
+            "ring": 1,
+            "x_mm": -13.777025562709845,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -7.136541717922521,
+            "centreline_mm": 20.037773242057252
+          },
+          {
+            "ring": 0,
+            "x_mm": -9.681293971767543,
+            "radial_mm": 1.0,
+            "port_mm": -5.663244084230372,
+            "centreline_mm": 4.432263449910266
+          },
+          {
+            "ring": 1,
+            "x_mm": -7.681293971767541,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -4.189946450538224,
+            "centreline_mm": 18.73335826707778
+          },
+          {
+            "ring": 0,
+            "x_mm": -3.585562380825241,
+            "radial_mm": 1.0,
+            "port_mm": -2.7166488168460745,
+            "centreline_mm": 1.359915782730113
+          },
+          {
+            "ring": 1,
+            "x_mm": -1.585562380825241,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -1.2433511831539263,
+            "centreline_mm": 17.428943292098307
+          },
+          {
+            "ring": 0,
+            "x_mm": 2.5101692101170627,
+            "radial_mm": 1.0,
+            "port_mm": 0.22994645053822182,
+            "centreline_mm": 2.694436321951936
+          },
+          {
+            "ring": 1,
+            "x_mm": 4.510169210117066,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 1.70324408423037,
+            "centreline_mm": 18.449861228534985
+          },
+          {
+            "ring": 1,
+            "x_mm": 10.605900801059367,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 3.176541717922518,
+            "centreline_mm": 20.364536064801932
+          },
+          {
+            "ring": 1,
+            "x_mm": 16.701632392001667,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 4.649839351614666,
+            "centreline_mm": 22.279210901068883
+          },
+          {
+            "ring": 1,
+            "x_mm": 22.797363982943974,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 6.123136985306816,
+            "centreline_mm": 24.193885737335833
+          }
+        ]
+      },
+      "south": {
+        "serdes_reserve_mm": 3.96,
+        "worst_centreline_mm": 24.193885737335833,
+        "routes": [
+          {
+            "ring": 1,
+            "x_mm": -25.968488744594453,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -10.083136985306817,
+            "centreline_mm": 23.867122914591153
+          },
+          {
+            "ring": 1,
+            "x_mm": -19.87275715365215,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -8.609839351614669,
+            "centreline_mm": 21.952448078324203
+          },
+          {
+            "ring": 1,
+            "x_mm": -13.777025562709845,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -7.136541717922521,
+            "centreline_mm": 20.037773242057252
+          },
+          {
+            "ring": 0,
+            "x_mm": -9.681293971767543,
+            "radial_mm": 1.0,
+            "port_mm": -5.663244084230372,
+            "centreline_mm": 4.432263449910266
+          },
+          {
+            "ring": 1,
+            "x_mm": -7.681293971767541,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -4.189946450538224,
+            "centreline_mm": 18.73335826707778
+          },
+          {
+            "ring": 0,
+            "x_mm": -3.585562380825241,
+            "radial_mm": 1.0,
+            "port_mm": -2.7166488168460745,
+            "centreline_mm": 1.359915782730113
+          },
+          {
+            "ring": 1,
+            "x_mm": -1.585562380825241,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -1.2433511831539263,
+            "centreline_mm": 17.428943292098307
+          },
+          {
+            "ring": 0,
+            "x_mm": 2.5101692101170627,
+            "radial_mm": 1.0,
+            "port_mm": 0.22994645053822182,
+            "centreline_mm": 2.694436321951936
+          },
+          {
+            "ring": 1,
+            "x_mm": 4.510169210117066,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 1.70324408423037,
+            "centreline_mm": 18.449861228534985
+          },
+          {
+            "ring": 1,
+            "x_mm": 10.605900801059367,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 3.176541717922518,
+            "centreline_mm": 20.364536064801932
+          },
+          {
+            "ring": 1,
+            "x_mm": 16.701632392001667,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 4.649839351614666,
+            "centreline_mm": 22.279210901068883
+          },
+          {
+            "ring": 1,
+            "x_mm": 22.797363982943974,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 6.123136985306816,
+            "centreline_mm": 24.193885737335833
+          }
+        ]
+      },
+      "east": {
+        "serdes_reserve_mm": 0.0,
+        "worst_centreline_mm": 22.621945268129938,
+        "routes": [
+          {
+            "ring": 1,
+            "x_mm": -19.87275715365215,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -9.918136985306816,
+            "centreline_mm": 21.41053345482829
+          },
+          {
+            "ring": 1,
+            "x_mm": -13.777025562709845,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -8.114839351614668,
+            "centreline_mm": 19.63254909414446
+          },
+          {
+            "ring": 0,
+            "x_mm": -9.681293971767543,
+            "radial_mm": 1.0,
+            "port_mm": -6.31154171792252,
+            "centreline_mm": 3.7839658162181182
+          },
+          {
+            "ring": 1,
+            "x_mm": -7.681293971767541,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -4.5082440842303715,
+            "centreline_mm": 18.601515070331228
+          },
+          {
+            "ring": 0,
+            "x_mm": -3.585562380825241,
+            "radial_mm": 1.0,
+            "port_mm": -2.7049464505382232,
+            "centreline_mm": 1.3647630615666828
+          },
+          {
+            "ring": 1,
+            "x_mm": -1.585562380825241,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -0.901648816846075,
+            "centreline_mm": 17.570481046517997
+          },
+          {
+            "ring": 0,
+            "x_mm": 2.5101692101170627,
+            "radial_mm": 1.0,
+            "port_mm": 0.9016488168460732,
+            "centreline_mm": 2.0227339556440844
+          },
+          {
+            "ring": 1,
+            "x_mm": 4.510169210117066,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 2.7049464505382215,
+            "centreline_mm": 18.034942522949052
+          },
+          {
+            "ring": 0,
+            "x_mm": 8.605900801059367,
+            "radial_mm": 1.0,
+            "port_mm": 4.5082440842303715,
+            "centreline_mm": 4.51187027920209
+          },
+          {
+            "ring": 1,
+            "x_mm": 10.605900801059367,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 6.311541717922518,
+            "centreline_mm": 19.06597654676228
+          },
+          {
+            "ring": 1,
+            "x_mm": 16.701632392001667,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 8.114839351614668,
+            "centreline_mm": 20.843960907446107
+          },
+          {
+            "ring": 1,
+            "x_mm": 22.797363982943974,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 9.918136985306814,
+            "centreline_mm": 22.621945268129938
+          }
+        ]
+      },
+      "west": {
+        "serdes_reserve_mm": 0.0,
+        "worst_centreline_mm": 22.621945268129938,
+        "routes": [
+          {
+            "ring": 1,
+            "x_mm": -19.87275715365215,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -9.918136985306816,
+            "centreline_mm": 21.41053345482829
+          },
+          {
+            "ring": 1,
+            "x_mm": -13.777025562709845,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -8.114839351614668,
+            "centreline_mm": 19.63254909414446
+          },
+          {
+            "ring": 0,
+            "x_mm": -9.681293971767543,
+            "radial_mm": 1.0,
+            "port_mm": -6.31154171792252,
+            "centreline_mm": 3.7839658162181182
+          },
+          {
+            "ring": 1,
+            "x_mm": -7.681293971767541,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -4.5082440842303715,
+            "centreline_mm": 18.601515070331228
+          },
+          {
+            "ring": 0,
+            "x_mm": -3.585562380825241,
+            "radial_mm": 1.0,
+            "port_mm": -2.7049464505382232,
+            "centreline_mm": 1.3647630615666828
+          },
+          {
+            "ring": 1,
+            "x_mm": -1.585562380825241,
+            "radial_mm": 17.287194772826908,
+            "port_mm": -0.901648816846075,
+            "centreline_mm": 17.570481046517997
+          },
+          {
+            "ring": 0,
+            "x_mm": 2.5101692101170627,
+            "radial_mm": 1.0,
+            "port_mm": 0.9016488168460732,
+            "centreline_mm": 2.0227339556440844
+          },
+          {
+            "ring": 1,
+            "x_mm": 4.510169210117066,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 2.7049464505382215,
+            "centreline_mm": 18.034942522949052
+          },
+          {
+            "ring": 0,
+            "x_mm": 8.605900801059367,
+            "radial_mm": 1.0,
+            "port_mm": 4.5082440842303715,
+            "centreline_mm": 4.51187027920209
+          },
+          {
+            "ring": 1,
+            "x_mm": 10.605900801059367,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 6.311541717922518,
+            "centreline_mm": 19.06597654676228
+          },
+          {
+            "ring": 1,
+            "x_mm": 16.701632392001667,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 8.114839351614668,
+            "centreline_mm": 20.843960907446107
+          },
+          {
+            "ring": 1,
+            "x_mm": 22.797363982943974,
+            "radial_mm": 17.287194772826908,
+            "port_mm": 9.918136985306814,
+            "centreline_mm": 22.621945268129938
+          }
+        ]
+      }
+    },
+    "outer_ring_min_dies": 34,
+    "signal_conductors_total": {
+      "data_toward_logic": 1536,
+      "data_toward_dram": 1536,
+      "clock_wires": 384,
+      "valid": 192,
+      "track": 192,
+      "sideband": 384,
+      "repair": 0
+    },
+    "outer_ring_signal_conductors_lower_bound": {
+      "data_toward_logic": 1088,
+      "data_toward_dram": 1088,
+      "clock_wires": 272,
+      "valid": 136,
+      "track": 136,
+      "sideband": 272,
+      "repair": 0
+    }
+  },
+  "module_cases": [
+    {
+      "rate_gts": 16,
+      "x16_modules_per_die": 4,
+      "raw_gbs_per_direction": 128.0,
+      "min_payload_fraction": 0.9375,
+      "ave_width_per_die_mm": 2.286,
+      "lower_bound_edge_mm": 117.64800000000001,
+      "whole_x32_footprint_edge_mm": 117.64800000000001
+    },
+    {
+      "rate_gts": 24,
+      "x16_modules_per_die": 3,
+      "raw_gbs_per_direction": 144.0,
+      "min_payload_fraction": 0.8333333333333334,
+      "ave_width_per_die_mm": 1.7145000000000001,
+      "lower_bound_edge_mm": 90.21600000000001,
+      "whole_x32_footprint_edge_mm": 117.64800000000001
+    },
+    {
+      "rate_gts": 32,
+      "x16_modules_per_die": 2,
+      "raw_gbs_per_direction": 128.0,
+      "min_payload_fraction": 0.9375,
+      "ave_width_per_die_mm": 1.143,
+      "lower_bound_edge_mm": 62.784000000000006,
+      "whole_x32_footprint_edge_mm": 62.784000000000006
+    }
+  ],
+  "x32_phy_depth_mm": 1.54,
+  "x32_footprint": {
+    "logic_mm2": 681.13056,
+    "dram_die_mm2": 81.68121,
+    "geometry": {
+      "logic_side_mm": 26.09847811654925,
+      "dram_tangential_mm": 5.217956496560698,
+      "dram_radial_mm": 15.653869489682094,
+      "model_package_side_mm": 92.71395607527762,
+      "channel_reach_mm": 25.0,
+      "outer_min_radial_mm": 17.653869489682094,
+      "geometric_slot_sensitivity": [
+        {
+          "additional_length_mm": 0.0,
+          "inner_slots": 14,
+          "outer_slots": 36,
+          "total_slots": 50
+        },
+        {
+          "additional_length_mm": 0.5,
+          "inner_slots": 14,
+          "outer_slots": 36,
+          "total_slots": 50
+        },
+        {
+          "additional_length_mm": 1.0,
+          "inner_slots": 14,
+          "outer_slots": 36,
+          "total_slots": 50
+        },
+        {
+          "additional_length_mm": 2.0,
+          "inner_slots": 14,
+          "outer_slots": 36,
+          "total_slots": 50
+        }
+      ],
+      "illustrative_assignment": {
+        "north": {
+          "serdes_reserve_mm": 3.96,
+          "worst_centreline_mm": 24.603126106708828,
+          "routes": [
+            {
+              "ring": 1,
+              "x_mm": -26.59413029967637,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -10.332532099572312,
+              "centreline_mm": 24.38964401002711
+            },
+            {
+              "ring": 1,
+              "x_mm": -20.37617380311567,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -8.813889899650073,
+              "centreline_mm": 22.443124294505676
+            },
+            {
+              "ring": 1,
+              "x_mm": -14.15821730655497,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -7.295247699727835,
+              "centreline_mm": 20.496604578984243
+            },
+            {
+              "ring": 0,
+              "x_mm": -9.940260809994275,
+              "radial_mm": 1.0,
+              "port_mm": -5.776605499805596,
+              "centreline_mm": 4.5778688725617735
+            },
+            {
+              "ring": 1,
+              "x_mm": -7.940260809994271,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -4.257963299883357,
+              "centreline_mm": 19.179127059062715
+            },
+            {
+              "ring": 0,
+              "x_mm": -3.722304313433577,
+              "radial_mm": 1.0,
+              "port_mm": -2.739321099961119,
+              "centreline_mm": 1.4071649786053797
+            },
+            {
+              "ring": 1,
+              "x_mm": -1.7223043134335754,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -1.2206789000388802,
+              "centreline_mm": 17.861649539141187
+            },
+            {
+              "ring": 0,
+              "x_mm": 2.495652183127122,
+              "radial_mm": 1.0,
+              "port_mm": 0.29796329988335835,
+              "centreline_mm": 2.6119024456168587
+            },
+            {
+              "ring": 1,
+              "x_mm": 4.495652183127127,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 1.8166054998055952,
+              "centreline_mm": 18.76356696014453
+            },
+            {
+              "ring": 1,
+              "x_mm": 10.713608679687823,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 3.3352476997278337,
+              "centreline_mm": 20.710086675665963
+            },
+            {
+              "ring": 1,
+              "x_mm": 16.93156517624852,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 4.853889899650072,
+              "centreline_mm": 22.656606391187395
+            },
+            {
+              "ring": 1,
+              "x_mm": 23.14952167280922,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 6.372532099572313,
+              "centreline_mm": 24.603126106708828
+            }
+          ]
+        },
+        "south": {
+          "serdes_reserve_mm": 3.96,
+          "worst_centreline_mm": 24.603126106708828,
+          "routes": [
+            {
+              "ring": 1,
+              "x_mm": -26.59413029967637,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -10.332532099572312,
+              "centreline_mm": 24.38964401002711
+            },
+            {
+              "ring": 1,
+              "x_mm": -20.37617380311567,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -8.813889899650073,
+              "centreline_mm": 22.443124294505676
+            },
+            {
+              "ring": 1,
+              "x_mm": -14.15821730655497,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -7.295247699727835,
+              "centreline_mm": 20.496604578984243
+            },
+            {
+              "ring": 0,
+              "x_mm": -9.940260809994275,
+              "radial_mm": 1.0,
+              "port_mm": -5.776605499805596,
+              "centreline_mm": 4.5778688725617735
+            },
+            {
+              "ring": 1,
+              "x_mm": -7.940260809994271,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -4.257963299883357,
+              "centreline_mm": 19.179127059062715
+            },
+            {
+              "ring": 0,
+              "x_mm": -3.722304313433577,
+              "radial_mm": 1.0,
+              "port_mm": -2.739321099961119,
+              "centreline_mm": 1.4071649786053797
+            },
+            {
+              "ring": 1,
+              "x_mm": -1.7223043134335754,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -1.2206789000388802,
+              "centreline_mm": 17.861649539141187
+            },
+            {
+              "ring": 0,
+              "x_mm": 2.495652183127122,
+              "radial_mm": 1.0,
+              "port_mm": 0.29796329988335835,
+              "centreline_mm": 2.6119024456168587
+            },
+            {
+              "ring": 1,
+              "x_mm": 4.495652183127127,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 1.8166054998055952,
+              "centreline_mm": 18.76356696014453
+            },
+            {
+              "ring": 1,
+              "x_mm": 10.713608679687823,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 3.3352476997278337,
+              "centreline_mm": 20.710086675665963
+            },
+            {
+              "ring": 1,
+              "x_mm": 16.93156517624852,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 4.853889899650072,
+              "centreline_mm": 22.656606391187395
+            },
+            {
+              "ring": 1,
+              "x_mm": 23.14952167280922,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 6.372532099572313,
+              "centreline_mm": 24.603126106708828
+            }
+          ]
+        },
+        "east": {
+          "serdes_reserve_mm": 0.0,
+          "worst_centreline_mm": 23.031185637502933,
+          "routes": [
+            {
+              "ring": 1,
+              "x_mm": -20.37617380311567,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -10.16753209957231,
+              "centreline_mm": 21.882427336697333
+            },
+            {
+              "ring": 1,
+              "x_mm": -14.15821730655497,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -8.318889899650072,
+              "centreline_mm": 20.07259809675902
+            },
+            {
+              "ring": 0,
+              "x_mm": -9.940260809994275,
+              "radial_mm": 1.0,
+              "port_mm": -6.470247699727834,
+              "centreline_mm": 3.884226672639535
+            },
+            {
+              "ring": 1,
+              "x_mm": -7.940260809994271,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -4.621605499805596,
+              "centreline_mm": 19.028501528003734
+            },
+            {
+              "ring": 0,
+              "x_mm": -3.722304313433577,
+              "radial_mm": 1.0,
+              "port_mm": -2.772963299883358,
+              "centreline_mm": 1.393229923129521
+            },
+            {
+              "ring": 1,
+              "x_mm": -1.7223043134335754,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -0.9243210999611193,
+              "centreline_mm": 17.98440495924845
+            },
+            {
+              "ring": 0,
+              "x_mm": 2.495652183127122,
+              "radial_mm": 1.0,
+              "port_mm": 0.9243210999611193,
+              "centreline_mm": 1.985544645539098
+            },
+            {
+              "ring": 1,
+              "x_mm": 4.495652183127127,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 2.772963299883358,
+              "centreline_mm": 18.367430588871024
+            },
+            {
+              "ring": 0,
+              "x_mm": 8.713608679687821,
+              "radial_mm": 1.0,
+              "port_mm": 4.621605499805597,
+              "centreline_mm": 4.50621674225532
+            },
+            {
+              "ring": 1,
+              "x_mm": 10.713608679687823,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 6.4702476997278335,
+              "centreline_mm": 19.41152715762631
+            },
+            {
+              "ring": 1,
+              "x_mm": 16.93156517624852,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 8.318889899650072,
+              "centreline_mm": 21.22135639756462
+            },
+            {
+              "ring": 1,
+              "x_mm": 23.14952167280922,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 10.16753209957231,
+              "centreline_mm": 23.031185637502933
+            }
+          ]
+        },
+        "west": {
+          "serdes_reserve_mm": 0.0,
+          "worst_centreline_mm": 23.031185637502933,
+          "routes": [
+            {
+              "ring": 1,
+              "x_mm": -20.37617380311567,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -10.16753209957231,
+              "centreline_mm": 21.882427336697333
+            },
+            {
+              "ring": 1,
+              "x_mm": -14.15821730655497,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -8.318889899650072,
+              "centreline_mm": 20.07259809675902
+            },
+            {
+              "ring": 0,
+              "x_mm": -9.940260809994275,
+              "radial_mm": 1.0,
+              "port_mm": -6.470247699727834,
+              "centreline_mm": 3.884226672639535
+            },
+            {
+              "ring": 1,
+              "x_mm": -7.940260809994271,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -4.621605499805596,
+              "centreline_mm": 19.028501528003734
+            },
+            {
+              "ring": 0,
+              "x_mm": -3.722304313433577,
+              "radial_mm": 1.0,
+              "port_mm": -2.772963299883358,
+              "centreline_mm": 1.393229923129521
+            },
+            {
+              "ring": 1,
+              "x_mm": -1.7223043134335754,
+              "radial_mm": 17.653869489682094,
+              "port_mm": -0.9243210999611193,
+              "centreline_mm": 17.98440495924845
+            },
+            {
+              "ring": 0,
+              "x_mm": 2.495652183127122,
+              "radial_mm": 1.0,
+              "port_mm": 0.9243210999611193,
+              "centreline_mm": 1.985544645539098
+            },
+            {
+              "ring": 1,
+              "x_mm": 4.495652183127127,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 2.772963299883358,
+              "centreline_mm": 18.367430588871024
+            },
+            {
+              "ring": 0,
+              "x_mm": 8.713608679687821,
+              "radial_mm": 1.0,
+              "port_mm": 4.621605499805597,
+              "centreline_mm": 4.50621674225532
+            },
+            {
+              "ring": 1,
+              "x_mm": 10.713608679687823,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 6.4702476997278335,
+              "centreline_mm": 19.41152715762631
+            },
+            {
+              "ring": 1,
+              "x_mm": 16.93156517624852,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 8.318889899650072,
+              "centreline_mm": 21.22135639756462
+            },
+            {
+              "ring": 1,
+              "x_mm": 23.14952167280922,
+              "radial_mm": 17.653869489682094,
+              "port_mm": 10.16753209957231,
+              "centreline_mm": 23.031185637502933
+            }
+          ]
+        }
+      },
+      "outer_ring_min_dies": 34,
+      "signal_conductors_total": {
+        "data_toward_logic": 1536,
+        "data_toward_dram": 1536,
+        "clock_wires": 384,
+        "valid": 192,
+        "track": 192,
+        "sideband": 384,
+        "repair": 0
+      },
+      "outer_ring_signal_conductors_lower_bound": {
+        "data_toward_logic": 1088,
+        "data_toward_dram": 1088,
+        "clock_wires": 272,
+        "valid": 136,
+        "track": 136,
+        "sideband": 272,
+        "repair": 0
+      }
+    }
+  },
+  "geometry_is_centreline_only": true,
+  "original_substrate_model_chassis_board_area_m2": 0.14693533092554686,
+  "board_area_extra_if_square_package_replaces_placeholder_m2": 0.032703948347400744,
+  "board_area_cap_m2": 2.0,
+  "power": {
+    "rows": [
+      {
+        "link_pj_per_bit": 0.75,
+        "power_w": 13630.976000000002,
+        "power_including_standby_w": 13693.376000000002
+      },
+      {
+        "link_pj_per_bit": 1.0,
+        "power_w": 13780.736000000003,
+        "power_including_standby_w": 13843.136000000002
+      },
+      {
+        "link_pj_per_bit": 1.25,
+        "power_w": 13930.496000000003,
+        "power_including_standby_w": 13992.896000000002
+      }
+    ],
+    "provisioned_w": 13780.736000000003,
+    "package_provisioned_w": 884.6720000000001,
+    "assumed_standby_w": 62.400000000000006,
+    "cap_w": 14000,
+    "power_at_1_25_raw_pj_and_93_75_pct_payload_w": 14042.816000000003,
+    "link_energy_limit_with_standby_pj_per_bit": 1.26185897435897
+  }
+}

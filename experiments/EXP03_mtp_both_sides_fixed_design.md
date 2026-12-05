@@ -102,3 +102,75 @@ CPU only, on the Mac (4 niced workers, about 1 h). No GPU time.
    GB300 factor (1.93 / 2.59 / 3.25 / 3.24 at 20 / 35 / 50 / 75 tok/s per user), not by DeepSeek's. A "GPU-strongest" column
    applies the larger of the two factors to every model-only case.
    The state stays float32, as the checkpoint config says (`mamba_ssm_dtype`).
+
+---
+
+## Results (2026-12-04, session 4) `[model]` tools/run_exp03.py, tools/exp03_analyze.py; GPU `[benchmark]` + `[model]`
+190 cases (6 models × 5 speeds × 6 settings, plus 10 acceptance-sensitivity cases), about 48 min on 4 Mac cores, and the
+fixed-design phase (180 cases). Files: results/EXP03/analysis.csv, fixed_vs_best.csv, cases/, fixed/.
+
+### Primary case: DeepSeek-R1 FP4 at 35 tok/s per user, MTP on both sides (chassis ÷ HGX B300)
+The B300 side is the measured MTP frontier: 48,190 tok/s per server (31,640 without MTP in EXP02).
+
+| Setting | Tokens/s per $ | Throughput per box | Tokens/s per kW | 4-year cost | 4-year + NRE (10k / 2k chassis) | EXP02 (no MTP) per $ |
+|---|---|---|---|---|---|---|
+| Optimistic overheads (5 µs, 0.5× collectives) | 1.18 | 0.33 | 0.42 | 0.90 | 0.79 / 0.54 | 1.39 |
+| Design case (20 µs) | 1.02 | 0.28 | 0.37 | 0.78 | 0.69 / 0.47 | 0.88 |
+| **GPU-equal overheads (53 µs)** | **0.97** | **0.27** | 0.35 | 0.74 | 0.65 / 0.44 | 0.72 |
+| Reference (53 µs, memory efficiency 0.62) | 0.88 | 0.29 | 0.33 | 0.68 | 0.61 / 0.43 | 0.55 |
+| Sober (reference, 1.5× collectives) | 0.80 | 0.30 | 0.37 | 0.67 | 0.60 / 0.43 | 0.33 |
+| As measured on RTX PRO 6000 | 0.44 | 0.17 | 0.21 | 0.37 | 0.33 / 0.24 | 0.22 |
+| Reference, α = 0.62 (B200 fit) | 0.74 | 0.28 | 0.35 | 0.62 | | |
+| Reference, α = 0.79 (GB300 fit) | 1.03 | 0.29 | 0.37 | 0.79 | | |
+
+Best design at GPU-equal overheads: 32 chips × 16 GDDR7 devices of 2 GB (1 TB, 65.5 TB/s), 500 FLOP per byte (the top
+of the grid), 8 SerDes lanes, about $118k and 10.8 kW; draft depth 2 (2.21 tokens per step). Per step: scale-up
+communication 21 ms, attention 16 ms, fixed overheads 11 ms, experts 7 ms, non-expert weights 5 ms, drafting 2 ms;
+63 ms per step and 28.6 ms per token. The largest cost items are the fabric ($36k), the chips ($21k) and the host ($20k).
+
+**Verdict against the preregistered criteria: conditional.** Support needed ≥ 1.5× at GPU-equal overheads and
+≥ 0.5× throughput: 0.97× and 0.27×, so not supported. Refutation needed < 1.0× even with optimistic overheads: 1.18×, so
+not refuted. However, the optimistic setting's 5 µs per layer lies below the sourced range (8 µs is the lowest seen
+outside all-on-chip-SRAM systems, docs/lit/F_chassis_overheads.md). The only shipping many-small-chip Ethernet system
+(Tenstorrent Galaxy) behaves like our GPU-equal setting (docs/anchor_tenstorrent_galaxy.md). At the defensible setting the
+chassis reaches **parity in capital per token, at about a quarter of the B300's throughput per box and a third of its
+throughput per kW**. It loses on four-year cost (0.74×) and clearly once design cost is spread over realistic volumes.
+
+**My prior was wrong.** I expected MTP to move the ratio by less than ±20 %. It moved +35 % at GPU-equal overheads
+(0.72 → 0.97) and +60 % in the reference setting, but −15 % with optimistic overheads. The mechanism: the chassis's best
+designs carry spare compute (500 FLOP per byte) and a step dominated by per-step costs (fixed overheads, collective
+latency, KV reads), which MTP spreads over 2.2 tokens. The GPU at 35 tok/s per user gains 1.52×. With optimistic
+overheads there is less per-step cost to spread, so the GPU gains more.
+
+**Speed ceiling:** with MTP, DeepSeek-R1 has a feasible chassis at every speed up to 100 tok/s per user, in every setting.
+GPU-equal ratio: 1.29 / 0.97 / 0.85 / 0.74 / 0.73 at 20 / 35 / 50 / 75 / 100 tok/s per user. Infeasible cases appear
+only in the RTX-measured setting (Llama-3.3-70B at 75 and 100, Qwen3-235B at 100).
+
+### Other models at 35 tok/s per user (GPU side model-only, no MTP for either side)
+| Model | Design case | GPU-equal | Reference | GPU-strongest (design case) | Throughput ÷ B300 (design case) |
+|---|---|---|---|---|---|
+| Kimi K2 (INT4) | 1.07 | 0.81 | 0.62 | 0.68 | 0.57 |
+| Qwen3-235B (FP8) | 1.71 | 1.46 | 1.13 | 1.09 | 0.82 |
+| gpt-oss-120b (MXFP4) | 1.96 | 1.91 | 1.66 | 1.25 | 0.59 |
+| Llama-3.3-70B (FP8) | 1.25 | 0.98 | 0.79 | 0.80 | 0.60 |
+| Qwen3.5-397B (FP4), own GPU factor | 1.53 | 1.40 | 1.14 | 1.53 | 0.73 |
+
+These remain unverified: their GPU side is modelled, and the "GPU-strongest" column (the larger of DeepSeek's and
+Qwen3.5's measured ÷ model factors) cuts them by about 35 %. At 75 tok/s per user, several model-only cases rise
+(Kimi K2 2.6×, Qwen3-235B 1.4×) because the modelled GPU throughput falls faster than the chassis's there. Those are the
+least trustworthy numbers in the table.
+
+### Fixed design (Plan 3.3)
+The fixed design is the best DeepSeek-R1 design at 35 tok/s per user in the reference setting: 48 chips × 12 GDDR7 of 2 GB,
+500 FLOP per byte, 8 lanes, 1.15 TB, 74 TB/s, $139k, 12.5 kW. Across all models, speeds and settings it is feasible in
+176 of 180 cases and keeps a **median 0.71** (minimum 0.37) of the per-case best tokens per dollar. **That fails the
+preregistered 0.8 test: per-case optimisation carried about 30 % of the per-case advantage.** Reference setting,
+35 tok/s per user, fixed design ÷ B300: DeepSeek 0.88, gpt-oss 1.44, Qwen3.5 0.82, Qwen3-235B 0.70, Llama 0.65,
+Kimi K2 0.26. Kimi K2's 1T parameters crowd the KV cache out of 1.15 TB.
+
+### Not yet done / threats
+* The chassis inputs conflict with the new sourced envelope (data/tech_envelope.yaml): FP8 compute energy (ours
+  0.10–0.22 W per TFLOPS; sourced 0.18–0.30), GDDR7 at 32 Gb/s (only sampling; 30 Gb/s ships), and the SerDes energy low.
+  The winning designs sit at 500 FLOP per byte, so compute power matters. Sensitivity below.
+* The GPU's measured MTP runs are dated 2026-01-28. Newer software would raise the GPU further.
+* MTP acceptance on InferenceX's data may not match production traffic. It is the same for both sides here.

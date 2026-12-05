@@ -28,6 +28,10 @@ def f(x):
         return float("nan")
 
 
+def dash(da):
+    return f' stroke-dasharray="{da}"' if da else ""
+
+
 def load(p):
     return {(r["model"], int(r["tok_s_user"]), r["setting"]): r for r in csv.DictReader(open(p))}
 
@@ -56,7 +60,7 @@ def chart(A, A2):
         if len(pts) > 1:
             d = " ".join(f"{'M' if i == 0 else 'L'}{X(u):.1f},{Y(v):.1f}" for i, (u, v) in enumerate(pts))
             s.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-opacity="{op}" stroke-width="2.5"'
-                     f'{f" stroke-dasharray=\"{da}\"" if da else ""}/>')
+                     f'{dash(da)}/>')
         for u, v in pts:
             s.append(f'<circle cx="{X(u):.1f}" cy="{Y(v):.1f}" r="4" fill="{c}" fill-opacity="{op}"><title>{lab}, {u} tok/s per user: {v:.2f}×</title></circle>')
         for u in SPEEDS:
@@ -64,7 +68,7 @@ def chart(A, A2):
             if r is not None and r.get("feasible") == "False":
                 s.append(f'<text x="{X(u):.1f}" y="{Y(lo)-4:.1f}" text-anchor="middle" font-size="16" fill="{c}" fill-opacity="{op}">×<title>{lab}: no feasible chassis at {u} tok/s per user</title></text>')
         s.append(f'<line x1="{W-Rr+16}" x2="{W-Rr+44}" y1="{ly}" y2="{ly}" stroke="{c}" stroke-opacity="{op}" stroke-width="2.5"'
-                 f'{f" stroke-dasharray=\"{da}\"" if da else ""}/><text x="{W-Rr+50}" y="{ly+5}" font-size="13" fill="var(--ink)">{lab}</text>')
+                 f'{dash(da)}/><text x="{W-Rr+50}" y="{ly+5}" font-size="13" fill="var(--ink)">{lab}</text>')
         ly += 24
     s.append(f'<text x="{W-Rr+16}" y="{ly+8}" font-size="13" fill="var(--mute)">× at the bottom: no feasible chassis</text>')
     s.append("</svg>")

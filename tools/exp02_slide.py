@@ -104,8 +104,8 @@ def main():
             "about ±2×: it under-rates GPUs on Qwen3.5 by 2–4×, which cuts Qwen3.5's advantage to about 1.35×, and over-rates "
             "them on gpt-oss. "
             "An independent review found one capacity bug, now fixed, and pushed the GPU baseline harder (volume price, linear "
-            "interpolation, energy, design cost). Next: speculative decoding on both sides, and checking the grouped-query models "
-            "against measured decode-only GPU runs.")
+            "interpolation, energy, design cost). The next slide (EXP03) adds speculative decoding on both sides and the "
+            "GPU-model fixes.")
     return html.replace("TITLE_PLACEHOLDER", T).replace("LEAD_PLACEHOLDER", LEAD).replace("MEANING_PLACEHOLDER", MEAN)
 
 

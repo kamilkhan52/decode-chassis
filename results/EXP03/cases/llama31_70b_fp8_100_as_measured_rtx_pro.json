@@ -1,0 +1,20 @@
+{
+ "model": "llama31_70b",
+ "prec": "fp8",
+ "tok_s_user": 100,
+ "setting": "as_measured_rtx_pro",
+ "scen": "mid",
+ "mtp_alpha": 0.7083542960042344,
+ "n_feasible": 0,
+ "best": null,
+ "best_by_mem": {},
+ "best_throughput": null,
+ "gpu_price_usd": 425000.0,
+ "gpu_tok_s": 2615.4511547383877,
+ "gpu_model_tok_s": 2615.4511547383877,
+ "gpu_measured_tok_s": 0.0,
+ "model_correction": 1.0,
+ "gpu_draft": 0,
+ "gpu_layout": "tp8 ep1 dp=False attn_tp=8 d=0",
+ "gpu_tok_s_per_kusd": 6.1540027170315
+}

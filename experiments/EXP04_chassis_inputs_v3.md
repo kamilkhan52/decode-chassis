@@ -1,6 +1,6 @@
 # EXP04: the EXP03 headline cases on chassis inputs v3 (checked against the sourced technology envelope)
 
-Preregistered 2026-12-04 23:45 PT (Claude Opus 5.5, session 5), before any v3 case ran. Plan item 3.5.
+Preregistered 2026-12-04 23:22 PT (Claude Opus 5.5, session 5), before any v3 case ran. Plan item 3.5.
 
 ## Why
 EXP03's chassis inputs (data/chassis_inputs.yaml, v2) were set before the sourced technology envelope

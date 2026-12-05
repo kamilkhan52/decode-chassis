@@ -1,0 +1,249 @@
+"""Search track S1 evaluator, system level (v1, 2026-12-04 session 5). Design: docs/S1_evaluator_design.md.
+
+OpenEvolve calls `evaluate(program_path)`. The candidate program's `design()` returns a dict describing a decode
+chassis built from contemporary parts:
+
+    {"memory": "gddr7" | "lpddr5x" | "ddr5_rdimm" | "socamm2",
+     "pin_rate_gbps": float,          # per data pin (DDR5: MT/s / 1000); must lie inside the sourced envelope
+     "units_per_chip": int,           # x32 GDDR7 devices, x16 LPDDR5X channels, RDIMM channels or SOCAMM2 modules
+     "capacity_gb_per_unit": float,   # must be one of the memory type's buildable capacities
+     "flop_per_byte": float,          # FP8 FLOP/s per byte/s of the chip's memory bandwidth (10..2000)
+     "serdes_lanes": int,             # 112G scale-up lanes per chip (1..64)
+     "chips": int}                    # chips in the 10U, 14 kW box (1..256)
+
+Everything else (die area, shoreline, cost, power, board area, bandwidth, the parallel layout and the step time) is
+derived by model/chassis.py from data/chassis_inputs_v3.yaml, whose values the test suite pins inside
+data/tech_envelope.yaml. The candidate cannot declare a cost, a power or a bandwidth.
+
+Score (combined_score): geometric mean over the SEARCH workloads of
+    (chassis decode tokens/s per dollar of 4-year cost) / (HGX B300's)
+at 35 tok/s per user, 8k in / 1k out, in the *reference* setting (53 us per layer at DeepSeek's width, collective
+latency as NVLink, memory efficiency 0.62), MTP for DeepSeek on both sides. The GPU side is the better of the measured
+B300 frontier and the calibrated model raised by DeepSeek's measured / model factor (GPU-favourable, as EXP03).
+Any failure or out-of-envelope value scores 0.0.
+
+`heldout(design)` re-scores a design on workloads, speeds and prices the search never sees (S3).
+MAP-Elites features: capacity_bin (log capacity per chassis) and cost_bw_bin (log $ per GB/s of chassis bandwidth).
+"""
+from __future__ import annotations
+
+import copy
+import json
+import math
+import pathlib
+import re
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+
+ISL, OSL = 8192, 1024
+PER_KW_4YR = 3364 + 2933      # USD per kW over 4 years: electricity + facility (EXP02/EXP03 [estimate])
+GPU_KW = 14.0
+SEARCH = [("deepseek_v3", "fp4", 35), ("qwen3_235b", "fp8", 35), ("llama31_70b", "fp8", 35)]
+HELDOUT = [("kimi_k2", "int4", 35), ("qwen35_397b", "fp4", 35), ("gpt_oss_120b", "mxfp4", 35),
+           ("deepseek_v3", "fp4", 20), ("deepseek_v3", "fp4", 75)]
+SETTING = ("mid", 53, 1.0, 0.62)          # reference: cost scenario, us per layer, collective factor, memory eff.
+CACHE = ROOT / "results" / "S1" / "gpu_ref.json"
+MAX_SRC_BYTES = 20_000
+FORBIDDEN = re.compile(r"\b(import\s+(os|sys|subprocess|socket|shutil|pathlib|requests|urllib|ctypes|importlib)|"
+                       r"from\s+(os|sys|subprocess|socket|shutil|pathlib|requests|urllib|ctypes|importlib)\b|"
+                       r"__import__|\beval\s*\(|\bexec\s*\(|\bopen\s*\(|\bcompile\s*\(|globals\s*\(|getattr\s*\()")
+
+# Memory types: data bits per unit, envelope entry for the pin rate, buildable capacities per unit (GB).
+MEM = {
+    "gddr7": dict(bits=32, rate="gddr7_pin_rate", caps=(2, 3, 4, 6)),
+    "lpddr5x": dict(bits=16, rate="lpddr5x_pin_rate", caps=(2, 4, 8, 16)),
+    "ddr5_rdimm": dict(bits=64, rate="ddr5_rdimm_pin_rate_1dpc", caps=(16, 32, 64, 128), rate_scale=1e-3),
+    "socamm2": dict(bits=128, rate="lpddr5x_pin_rate", caps=(96, 192, 256)),
+}
+LIMITS = dict(flop_per_byte=(10, 2000), serdes_lanes=(1, 64), chips=(1, 256))
+
+
+def envelope() -> dict:
+    import yaml
+    E = yaml.safe_load((ROOT / "data" / "tech_envelope.yaml").read_text())
+    return {e["name"]: e for sec, rows in E.items() if sec != "meta" for e in rows}
+
+
+# ---------------------------------------------------------------- candidate loading (sandboxed, subprocess)
+
+_RUNNER = r"""
+import json, sys
+src = open(sys.argv[1]).read()
+ns = {"__name__": "candidate"}
+exec(compile(src, "candidate", "exec"), ns)
+print(json.dumps(ns["design"]()))
+"""
+
+
+def load_design(program_path: str, timeout: float = 20.0) -> dict:
+    src = pathlib.Path(program_path).read_text()
+    if len(src.encode()) > MAX_SRC_BYTES:
+        raise ValueError(f"program larger than {MAX_SRC_BYTES} bytes")
+    m = FORBIDDEN.search(src)
+    if m:
+        raise ValueError(f"forbidden construct: {m.group(0)!r}")
+    out = subprocess.run([sys.executable, "-I", "-c", _RUNNER, str(pathlib.Path(program_path).resolve())], capture_output=True, text=True,
+                         timeout=timeout, cwd="/tmp")
+    if out.returncode != 0:
+        raise RuntimeError(out.stderr.strip().splitlines()[-1][:200] if out.stderr.strip() else "design() failed")
+    return json.loads(out.stdout.strip().splitlines()[-1])
+
+
+# ---------------------------------------------------------------- validation and build
+
+def validate(d: dict, E: dict | None = None) -> dict:
+    """Check types, ranges and envelope; return a normalised design. Raises ValueError on any violation."""
+    E = E or envelope()
+    mem = d.get("memory")
+    if mem not in MEM:
+        raise ValueError(f"memory must be one of {sorted(MEM)}")
+    spec = MEM[mem]
+    rate = float(d["pin_rate_gbps"])
+    env = E[spec["rate"]]
+    lo, hi = env["low"] * spec.get("rate_scale", 1), env["high"] * spec.get("rate_scale", 1)
+    if not (lo - 1e-9 <= rate <= hi + 1e-9):
+        raise ValueError(f"pin_rate_gbps {rate} outside the envelope [{lo}, {hi}] ({spec['rate']})")
+    cap = float(d["capacity_gb_per_unit"])
+    if cap not in spec["caps"]:
+        raise ValueError(f"capacity_gb_per_unit must be one of {spec['caps']} for {mem}")
+    out = dict(memory=mem, pin_rate_gbps=rate, capacity_gb_per_unit=cap)
+    for k in ("units_per_chip", "serdes_lanes", "chips"):
+        v = d[k]
+        if int(v) != v:
+            raise ValueError(f"{k} must be an integer")
+        out[k] = int(v)
+    out["flop_per_byte"] = float(d["flop_per_byte"])
+    for k, (a, b) in LIMITS.items():
+        if not (a <= out[k] <= b):
+            raise ValueError(f"{k} = {out[k]} outside [{a}, {b}]")
+    if out["units_per_chip"] < 1:
+        raise ValueError("units_per_chip must be >= 1")
+    return out
+
+
+def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0):
+    """Build with v3 inputs, the candidate's pin rate and (held-out) a DRAM price multiplier. None if infeasible."""
+    import model.chassis as Ch
+    I = copy.deepcopy(Ch.load_inputs(3))
+    M = I["memory"][d["memory"]]
+    M["unit_gbs"] = MEM[d["memory"]]["bits"] * d["pin_rate_gbps"] / 8
+    if price_shock != 1.0:
+        M["usd_per_gb"] = {k: (v * price_shock if k in ("low", "mid", "high") else v) for k, v in M["usd_per_gb"].items()}
+    lanes = d["serdes_lanes"]
+    D = Ch.Design(d["memory"], d["units_per_chip"], d["capacity_gb_per_unit"], d["flop_per_byte"], lanes, d["chips"])
+    return Ch.build(D, scen, I), I
+
+
+# ---------------------------------------------------------------- GPU reference (cached)
+
+def gpu_reference(model: str, prec: str, u: int, scen: str = "mid") -> dict:
+    """HGX B300 tokens/s per server and price at u tok/s per user (GPU-favourable rule of EXP03)."""
+    key = f"{model}|{prec}|{u}|{scen}"
+    cache = json.loads(CACHE.read_text()) if CACHE.exists() else {}
+    if key in cache:
+        return cache[key]
+    import run_exp03 as R
+    from run_exp02 import GPU_PRICE
+    from model.gpu_baseline import fitted_params
+    g = R.gpu_side(model, prec, u, fitted_params())
+    tok = g["gpu_tok_s"]
+    if g["gpu_measured_tok_s"] <= 0:          # model-only: raise by DeepSeek's measured / model factor at this speed
+        ds = R.gpu_side("deepseek_v3", "fp4", u, fitted_params())
+        f = ds["model_correction"]
+        if model == "qwen35_397b":            # Qwen3.5 uses its own, larger GB300 factor (EXP03, Plan 3.2)
+            from exp03_analyze import qwen_factors
+            f = max(f, qwen_factors().get(u, 1.0))
+        tok = max(tok, g["gpu_model_tok_s"] * f)
+    res = dict(tok_s=tok, price_usd=GPU_PRICE[scen], measured=g["gpu_measured_tok_s"] > 0)
+    cache[key] = res
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    CACHE.write_text(json.dumps(cache, indent=1))
+    return res
+
+
+# ---------------------------------------------------------------- scoring
+
+def _ratio(b: dict, model: str, prec: str, u: int, P, scen: str) -> tuple[float, dict | None]:
+    from model.chassis import evaluate as ev_layout
+    from model.gpu_baseline import drafts_for
+    ev = ev_layout(b, model, prec, ISL, OSL, 1 / u, P, drafts=drafts_for(model, True))
+    if not ev:
+        return 0.0, None
+    g = gpu_reference(model, prec, u, scen)
+    ch = ev["tok_s"] / (b["price_usd"] + b["power_w"] / 1e3 * PER_KW_4YR)
+    gp = g["tok_s"] / (g["price_usd"] + GPU_KW * PER_KW_4YR)
+    return ch / gp, ev
+
+
+def _why_infeasible(d: dict, I: dict, scen: str) -> str:
+    """Name the hard limit a design breaks, so the proposer gets a useful error message."""
+    import model.chassis as Ch
+    J = copy.deepcopy(I)
+    J["envelope"]["power_w"], J["envelope"]["rack_units"], J["silicon"]["max_die_mm2"] = 1e12, 1e9, 1e9
+    if d["units_per_chip"] > I["memory"][d["memory"]]["max_units_per_chip"]:
+        return f"units_per_chip above {I['memory'][d['memory']]['max_units_per_chip']} for {d['memory']}"
+    b = Ch.build(Ch.Design(d["memory"], d["units_per_chip"], d["capacity_gb_per_unit"], d["flop_per_byte"],
+                           d["serdes_lanes"], d["chips"]), scen, J)
+    why = []
+    if b["die_mm2"] > I["silicon"]["max_die_mm2"]:
+        why.append(f"die {b['die_mm2']:.0f} mm2 > {I['silicon']['max_die_mm2']} mm2")
+    if b["power_w"] > I["envelope"]["power_w"]:
+        why.append(f"power {b['power_w'] / 1e3:.1f} kW > {I['envelope']['power_w'] / 1e3:.0f} kW")
+    lim = I["envelope"]["rack_units"] * Ch._pick(I["envelope"]["board_m2_per_u"], scen)
+    if b["board_m2"] > lim:
+        why.append(f"board area {b['board_m2']:.2f} m2 > {lim:.2f} m2")
+    return "; ".join(why) or "unknown"
+
+
+def score(d: dict, cases=SEARCH, scen: str = "mid", price_shock: float = 1.0) -> dict:
+    from model.chassis import chassis_params
+    b, I = build_design(d, scen, price_shock)
+    if b is None:
+        return dict(combined_score=0.0, error=f"infeasible: {_why_infeasible(d, I, scen)}", capacity_bin=0.0, cost_bw_bin=0.0)
+    _, tau, cf, em = SETTING
+    P = chassis_params(scen, tau_layer_us=tau, coll_factor=cf, eta_mem=em, I=I)
+    per, logs = {}, []
+    for model, prec, u in cases:
+        r, ev = _ratio(b, model, prec, u, P, scen)
+        per[f"{model}_{u}"] = round(r, 4)
+        logs.append(math.log(max(r, 1e-6)))
+    gm = math.exp(sum(logs) / len(logs)) if all(v > 0 for v in per.values()) else 0.0
+    cap_tb = b["mem_gb_total"] / 1e3
+    usd_per_gbs = b["price_usd"] / (b["bw_total_tbs"] * 1e3)
+    return dict(combined_score=round(gm, 4), **{f"ratio_{k}": v for k, v in per.items()},
+                capacity_tb=round(cap_tb, 3), bandwidth_tbs=round(b["bw_total_tbs"], 2), price_usd=round(b["price_usd"]),
+                power_kw=round(b["power_w"] / 1e3, 2), die_mm2=round(b["die_mm2"], 1), usd_per_gbs=round(usd_per_gbs, 2),
+                # MAP-Elites features in [0, 1]: capacity 0.1-10 TB and $/(GB/s) 0.3-30, both on log scales
+                capacity_bin=min(1.0, max(0.0, (math.log10(cap_tb) + 1) / 2)),
+                cost_bw_bin=min(1.0, max(0.0, (math.log10(usd_per_gbs) + 0.5) / 2)))
+
+
+def evaluate(program_path: str) -> dict:
+    """OpenEvolve entry point."""
+    try:
+        d = validate(load_design(program_path))
+    except Exception as e:  # noqa: BLE001 - every failure scores 0
+        return dict(combined_score=0.0, error=f"{type(e).__name__}: {e}"[:300], capacity_bin=0.0, cost_bw_bin=0.0)
+    try:
+        return score(d)
+    except Exception as e:  # noqa: BLE001
+        return dict(combined_score=0.0, error=f"evaluation failed: {type(e).__name__}: {e}"[:300],
+                    capacity_bin=0.0, cost_bw_bin=0.0)
+
+
+def heldout(d: dict) -> dict:
+    """S3 re-scoring: held-out workloads and speeds, plus the low and high price vectors and a +50 % DRAM price shock
+    on the search workloads. Never called by the search."""
+    d = validate(d)
+    return dict(heldout_workloads=score(d, HELDOUT), prices_low=score(d, SEARCH, "low"),
+                prices_high=score(d, SEARCH, "high"), dram_shock_1p5=score(d, SEARCH, "mid", 1.5))
+
+
+if __name__ == "__main__":
+    print(json.dumps(evaluate(sys.argv[1]), indent=1))

@@ -1,0 +1,17 @@
+{
+ "deepseek_v3|fp4|35|mid": {
+  "tok_s": 48193.20737897506,
+  "price_usd": 425000.0,
+  "measured": true
+ },
+ "qwen3_235b|fp8|35|mid": {
+  "tok_s": 32624.75560787278,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "llama31_70b|fp8|35|mid": {
+  "tok_s": 27171.174668959644,
+  "price_usd": 425000.0,
+  "measured": false
+ }
+}

@@ -1,0 +1,239 @@
+{
+ "best": {
+  "combined_score": 0.903,
+  "ratio_deepseek_v3_35": 0.6666,
+  "ratio_qwen3_235b_35": 1.2012,
+  "ratio_llama31_70b_35": 1.0852,
+  "ratio_deepseek_v32_35_128k": 0.7652,
+  "feasible_unfavourable": true,
+  "capacity_tb": 1.944,
+  "bandwidth_tbs": 103.68,
+  "price_usd": 230444,
+  "power_kw": 10.44,
+  "power_kw_provisioned": 13.43,
+  "die_mm2": 462.0,
+  "usd_per_gbs": 2.22,
+  "capacity_bin": 0.6443481302951279,
+  "cost_bw_bin": 0.4234356010035023
+ },
+ "best_code": "\"\"\"Custom GDDR7-class die (0.25 Gb/mm2, 120 GB/s), UCIe-S d2d 1.79, 16 chips.\nMeasured best: 48 x 20 Gbit, 26 lanes @ FLOP/B 262 -> 0.8477 (13.89 kW prov).\nLanes@FLOP/B (48x20): 24@266 0.8458, 27@260 0.8469, 28@258 0.8455. 22/32 Gbit dies worse.\nTrying 54 x 18 Gbit: same capacity (1.94 TB) and DRAM area, +12.5% BW; FLOP/B cut to 205\nto hold power. Untested -- if infeasible lower FLOP/B to ~190, else revert to 48x20 @ 262.\nSplit weight-die + GDDR7-KV designs on 48 chips score ~0.33 -- avoid.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 18, \"bit_density_gbit_mm2\": 0.25,\n                       \"bandwidth_per_die_gbs\": 120.0, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 54, \"flop_per_byte\": 205, \"serdes_lanes\": 26, \"chips\": 16}\n",
+ "islands": [
+  34,
+  28,
+  26,
+  43
+ ],
+ "n_programs": 131,
+ "top": [
+  {
+   "score": 0.903,
+   "metrics": {
+    "combined_score": 0.903,
+    "ratio_deepseek_v3_35": 0.6666,
+    "ratio_qwen3_235b_35": 1.2012,
+    "ratio_llama31_70b_35": 1.0852,
+    "ratio_deepseek_v32_35_128k": 0.7652,
+    "feasible_unfavourable": true,
+    "capacity_tb": 1.944,
+    "bandwidth_tbs": 103.68,
+    "price_usd": 230444,
+    "power_kw": 10.44,
+    "power_kw_provisioned": 13.43,
+    "die_mm2": 462.0,
+    "usd_per_gbs": 2.22,
+    "capacity_bin": 0.6443481302951279,
+    "cost_bw_bin": 0.4234356010035023
+   },
+   "code": "\"\"\"Custom GDDR7-class die (0.25 Gb/mm2, 120 GB/s), UCIe-S d2d 1.79, 16 chips.\nMeasured best: 48 x 20 Gbit, 26 lanes @ FLOP/B 262 -> 0.8477 (13.89 kW prov).\nLanes@FLOP/B (48x20): 24@266 0.8458, 27@260 0.8469, 28@258 0.8455. 22/32 Gbit dies worse.\nTrying 54 x 18 Gbit: same capacity (1.94 TB) and DRAM area, +12.5% BW; FLOP/B cut to 205\nto hold power. Untested -- if infeasible lower FLOP/B to ~190, else revert to 48x20 @ 262.\nSplit weight-die + GDDR7-KV designs on 48 chips score ~0.33 -- avoid.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 18, \"bit_density_gbit_mm2\": 0.25,\n                       \"bandwidth_per_die_gbs\": 120.0, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 54, \"flop_per_byte\": 205, \"serdes_lanes\": 26, \"chips\": 16}\n"
+  },
+  {
+   "score": 0.8959,
+   "metrics": {
+    "combined_score": 0.8959,
+    "ratio_deepseek_v3_35": 0.7691,
+    "ratio_qwen3_235b_35": 1.1751,
+    "ratio_llama31_70b_35": 1.175,
+    "ratio_deepseek_v32_35_128k": 0.6067,
+    "feasible_unfavourable": false,
+    "capacity_tb": 1.344,
+    "bandwidth_tbs": 100.8,
+    "price_usd": 204311,
+    "power_kw": 10.89,
+    "power_kw_provisioned": 13.98,
+    "die_mm2": 574.6,
+    "usd_per_gbs": 2.03,
+    "capacity_bin": 0.5641996343589032,
+    "cost_bw_bin": 0.4034153376760165
+   },
+   "code": "\"\"\"HBM-class custom DRAM (0.198 Gb/mm2, 150 GB/s/die), UCIe-S, 48 dies/chip, 24 lanes, 14 chips @244.\nMeasured (18 Gbit dies): d2d 1.79 -> 0.8874 (13.98 kW prov.), d2d 1.6 -> 0.8870; 14@238 0.8856;\n15@215 0.8799; 13@250 0.8573. GDDR7 commodity best 0.5591; GDDR7-class custom best 0.8037.\nGDDR7-class custom 20->24 Gbit (+20% capacity) lost 2.7%: DRAM area cost outweighs KV capacity.\nExperiment: 16 Gbit dies (-11% DRAM area/price, 1.34 TB still holds weights+KV). Unverified;\nfallback 18 Gbit.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 16, \"bit_density_gbit_mm2\": 0.198,\n                       \"bandwidth_per_die_gbs\": 150.0, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 48, \"flop_per_byte\": 244, \"serdes_lanes\": 24, \"chips\": 14}\n"
+  },
+  {
+   "score": 0.8959,
+   "metrics": {
+    "combined_score": 0.8959,
+    "ratio_deepseek_v3_35": 0.7691,
+    "ratio_qwen3_235b_35": 1.1751,
+    "ratio_llama31_70b_35": 1.175,
+    "ratio_deepseek_v32_35_128k": 0.6067,
+    "feasible_unfavourable": false,
+    "capacity_tb": 1.344,
+    "bandwidth_tbs": 100.8,
+    "price_usd": 204311,
+    "power_kw": 10.89,
+    "power_kw_provisioned": 13.98,
+    "die_mm2": 574.6,
+    "usd_per_gbs": 2.03,
+    "capacity_bin": 0.5641996343589032,
+    "cost_bw_bin": 0.4034153376760165
+   },
+   "code": "\"\"\"HBM-class custom DRAM (0.198 Gb/mm2, 150 GB/s/die), UCIe-S @1.79, 48 x 16 Gbit dies/chip,\n24 lanes, 14 chips @ FLOP/B 244 -> measured 0.8959 (13.98 kW prov., 1.34 TB, 100.8 TB/s).\nOther measurements: 18 Gbit d2d 1.79 0.8874; 18 Gbit 14@238 0.8856, 15@215 0.8799, 13@250 0.8573.\nGDDR7-class custom (0.25 Gb/mm2) best 0.8037; commodity GDDR7 best 0.5591 (32 chips @323).\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 16, \"bit_density_gbit_mm2\": 0.198,\n                       \"bandwidth_per_die_gbs\": 150.0, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 48, \"flop_per_byte\": 244, \"serdes_lanes\": 24, \"chips\": 14}\n"
+  },
+  {
+   "score": 0.8799,
+   "metrics": {
+    "combined_score": 0.8799,
+    "ratio_deepseek_v3_35": 0.6965,
+    "ratio_qwen3_235b_35": 1.1848,
+    "ratio_llama31_70b_35": 1.0804,
+    "ratio_deepseek_v32_35_128k": 0.6722,
+    "feasible_unfavourable": false,
+    "capacity_tb": 1.62,
+    "bandwidth_tbs": 108.0,
+    "price_usd": 228712,
+    "power_kw": 10.81,
+    "power_kw_provisioned": 13.89,
+    "die_mm2": 552.5,
+    "usd_per_gbs": 2.12,
+    "capacity_bin": 0.6047575072713155,
+    "cost_bw_bin": 0.4129324163052277
+   },
+   "code": "\"\"\"HBM-class custom DRAM, 48 x 18 Gbit/chip, 24 lanes. 13@250 0.8573, 14@238 0.8856.\nTry 15@215 (~13.92 kW prov. est.). Fallback 14@238.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 18, \"bit_density_gbit_mm2\": 0.198,\n                       \"bandwidth_per_die_gbs\": 150.0, \"d2d_tbps_per_mm\": 1.6},\n            \"units_per_chip\": 48, \"flop_per_byte\": 215, \"serdes_lanes\": 24, \"chips\": 15}\n"
+  },
+  {
+   "score": 0.8477,
+   "metrics": {
+    "combined_score": 0.8477,
+    "ratio_deepseek_v3_35": 0.6968,
+    "ratio_qwen3_235b_35": 1.0483,
+    "ratio_llama31_70b_35": 0.93,
+    "ratio_deepseek_v32_35_128k": 0.7602,
+    "feasible_unfavourable": true,
+    "capacity_tb": 1.92,
+    "bandwidth_tbs": 92.16,
+    "price_usd": 229446,
+    "power_kw": 10.78,
+    "power_kw_provisioned": 13.89,
+    "die_mm2": 500.7,
+    "usd_per_gbs": 2.49,
+    "capacity_bin": 0.6416506143517748,
+    "cost_bw_bin": 0.44806911599999644
+   },
+   "code": "\"\"\"Custom GDDR7-class die (0.25 Gb/mm2, 120 GB/s), UCIe-S d2d 1.79, 48 x 20 Gbit/chip, 16 chips.\nLanes@FLOP/B: 20@266 0.8356, 24@266 0.8458, 26@262 0.8477 (best), 27@260 0.8469, 28@258 0.8455.\n16 chips optimal (15: 0.80, 17: 0.817); 22 Gbit dies 0.823; d2d 1.2 worse than 1.79.\nSplit weight-die + GDDR7-KV designs on 48 small chips score only ~0.33 -- avoid.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 20, \"bit_density_gbit_mm2\": 0.25,\n                       \"bandwidth_per_die_gbs\": 120.0, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 48, \"flop_per_byte\": 262, \"serdes_lanes\": 26, \"chips\": 16}\n"
+  },
+  {
+   "score": 0.8477,
+   "metrics": {
+    "combined_score": 0.8477,
+    "ratio_deepseek_v3_35": 0.6968,
+    "ratio_qwen3_235b_35": 1.0483,
+    "ratio_llama31_70b_35": 0.93,
+    "ratio_deepseek_v32_35_128k": 0.7602,
+    "feasible_unfavourable": true,
+    "capacity_tb": 1.92,
+    "bandwidth_tbs": 92.16,
+    "price_usd": 229446,
+    "power_kw": 10.78,
+    "power_kw_provisioned": 13.89,
+    "die_mm2": 500.7,
+    "usd_per_gbs": 2.49,
+    "capacity_bin": 0.6416506143517748,
+    "cost_bw_bin": 0.44806911599999644
+   },
+   "code": "\"\"\"Custom GDDR7-class die (0.25 Gb/mm2, 120 GB/s), UCIe-S d2d 1.79, 48 x 20 Gbit/chip, 16 chips.\nLanes@FLOP/B: 24@266 0.8458, 26@262 0.8477 (best), 27@260 0.8469, 28@258 0.8455.\nSplit weight-die + GDDR7-KV designs on 48 chips score ~0.33 -- avoid.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 20, \"bit_density_gbit_mm2\": 0.25,\n                       \"bandwidth_per_die_gbs\": 120.0, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 48, \"flop_per_byte\": 262, \"serdes_lanes\": 26, \"chips\": 16}\n"
+  },
+  {
+   "score": 0.8477,
+   "metrics": {
+    "combined_score": 0.8477,
+    "ratio_deepseek_v3_35": 0.6968,
+    "ratio_qwen3_235b_35": 1.0483,
+    "ratio_llama31_70b_35": 0.93,
+    "ratio_deepseek_v32_35_128k": 0.7602,
+    "feasible_unfavourable": true,
+    "capacity_tb": 1.92,
+    "bandwidth_tbs": 92.16,
+    "price_usd": 229446,
+    "power_kw": 10.78,
+    "power_kw_provisioned": 13.89,
+    "die_mm2": 500.7,
+    "usd_per_gbs": 2.49,
+    "capacity_bin": 0.6416506143517748,
+    "cost_bw_bin": 0.44806911599999644
+   },
+   "code": "\"\"\"Custom GDDR7-class die (0.25 Gb/mm2, 120 GB/s), UCIe-S d2d 1.79, 48 x 20 Gbit/chip, 16 chips.\nLanes@FLOP/B: 20@266 0.8356, 24@266 0.8458, 26@262 0.8477 (best), 27@260 0.8469, 28@258 0.8455.\n16 chips optimal (15: 0.80, 17: 0.817); 22 Gbit dies 0.823; d2d 1.2 worse than 1.79.\n32 Gbit x 32 dies @ d2d 0.9 on 20 chips: 0.644. Split weight+GDDR7-KV: ~0.33. Commodity GDDR7: 0.559.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 20, \"bit_density_gbit_mm2\": 0.25,\n                       \"bandwidth_per_die_gbs\": 120.0, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 48, \"flop_per_byte\": 262, \"serdes_lanes\": 26, \"chips\": 16}\n"
+  },
+  {
+   "score": 0.8477,
+   "metrics": {
+    "combined_score": 0.8477,
+    "ratio_deepseek_v3_35": 0.6968,
+    "ratio_qwen3_235b_35": 1.0483,
+    "ratio_llama31_70b_35": 0.93,
+    "ratio_deepseek_v32_35_128k": 0.7602,
+    "feasible_unfavourable": true,
+    "capacity_tb": 1.92,
+    "bandwidth_tbs": 92.16,
+    "price_usd": 229446,
+    "power_kw": 10.78,
+    "power_kw_provisioned": 13.89,
+    "die_mm2": 500.7,
+    "usd_per_gbs": 2.49,
+    "capacity_bin": 0.6416506143517748,
+    "cost_bw_bin": 0.44806911599999644
+   },
+   "code": "\"\"\"Custom GDDR7-class die (0.25 Gb/mm2, 120 GB/s), UCIe-S d2d 1.79, 48 x 20 Gbit/chip, 16 chips.\nMeasured: 26 lanes @ FLOP/B 262 -> 0.8477 (best; 13.89 kW provisioned, die 500.7 mm2).\nLanes@FLOP/B: 20@266 0.8356, 24@266 0.8458, 27@260 0.8469, 28@258 0.8455.\n16 chips optimal (15: 0.80, 17: 0.817); 22 Gbit dies 0.823; d2d 1.2 worse than 1.79.\nCommodity GDDR7 x16 @ 32 chips: 0.559. Split weight-die + GDDR7-KV: ~0.33.\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 20, \"bit_density_gbit_mm2\": 0.25,\n                       \"bandwidth_per_die_gbs\": 120.0, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 48, \"flop_per_byte\": 262, \"serdes_lanes\": 26, \"chips\": 16}\n"
+  },
+  {
+   "score": 0.8469,
+   "metrics": {
+    "combined_score": 0.8469,
+    "ratio_deepseek_v3_35": 0.6942,
+    "ratio_qwen3_235b_35": 1.0532,
+    "ratio_llama31_70b_35": 0.9317,
+    "ratio_deepseek_v32_35_128k": 0.7551,
+    "feasible_unfavourable": true,
+    "capacity_tb": 1.92,
+    "bandwidth_tbs": 92.16,
+    "price_usd": 231877,
+    "power_kw": 10.77,
+    "power_kw_provisioned": 13.89,
+    "die_mm2": 498.3,
+    "usd_per_gbs": 2.52,
+    "capacity_bin": 0.6416506143517748,
+    "cost_bw_bin": 0.45035757867311266
+   },
+   "code": "\"\"\"Custom GDDR7-class die (0.25 Gb/mm2, 120 GB/s), UCIe-S d2d 1.79, 48 x 20 Gbit/chip, 16 chips.\nLanes@FLOP/B: 20@266 0.8356, 24@266 0.8458, 26@262 0.8477 (best), 28@258 0.8455.\nTrying 27@260 (same provisioned power ~13.89 kW). Revert to 26@262 if worse.\n16 chips optimal (15: 0.80, 17: 0.817); 22 Gbit dies worse (0.823).\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 20, \"bit_density_gbit_mm2\": 0.25,\n                       \"bandwidth_per_die_gbs\": 120.0, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 48, \"flop_per_byte\": 260, \"serdes_lanes\": 27, \"chips\": 16}\n"
+  },
+  {
+   "score": 0.8455,
+   "metrics": {
+    "combined_score": 0.8455,
+    "ratio_deepseek_v3_35": 0.6911,
+    "ratio_qwen3_235b_35": 1.0573,
+    "ratio_llama31_70b_35": 0.9327,
+    "ratio_deepseek_v32_35_128k": 0.7499,
+    "feasible_unfavourable": true,
+    "capacity_tb": 1.92,
+    "bandwidth_tbs": 92.16,
+    "price_usd": 234308,
+    "power_kw": 10.77,
+    "power_kw_provisioned": 13.9,
+    "die_mm2": 495.9,
+    "usd_per_gbs": 2.54,
+    "capacity_bin": 0.6416506143517748,
+    "cost_bw_bin": 0.452622520861123
+   },
+   "code": "\"\"\"Custom GDDR7-class die (0.25 Gb/mm2, 120 GB/s), UCIe-S d2d 1.79, 48 x 20 Gbit/chip, 16 chips.\nLanes@FLOP/B: 20@266 0.8356, 24@266 0.8458, 26@262 0.8477 (best, 13.89 kW prov).\nMore lanes: R1/Qwen/Llama up, V3.2 slightly down. Try 28@258 (~same power).\nUntested; revert to 26@262 if worse. 16 chips is the optimum (15: 0.80, 17: 0.817).\"\"\"\n\n\ndef design():\n    return {\"memory\": \"custom_dram\",\n            \"device\": {\"package\": \"standard\", \"die_capacity_gbit\": 20, \"bit_density_gbit_mm2\": 0.25,\n                       \"bandwidth_per_die_gbs\": 120.0, \"d2d_tbps_per_mm\": 1.79},\n            \"units_per_chip\": 48, \"flop_per_byte\": 258, \"serdes_lanes\": 28, \"chips\": 16}\n"
+  }
+ ]
+}

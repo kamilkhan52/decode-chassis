@@ -54,6 +54,10 @@ v4.2]. Two directions imply 1.92 Tb/s per interface. At the typical 0.9 Tb/s/mm,
 perimeter has 96.17 mm available. The circuitry would fit at 699 mm². The perimeter pushes it to
 1,053 mm². The edge alone requires at least 1.044 Tb/s/mm on this square die, independent of
 whether a package can route those links [model, `tools/exp18_package_audit.py`, evaluator `c3b1c4e`].
+As a follow-up to the square assumption, the largest-perimeter 800 mm² rectangle within a
+26 × 33 mm single-exposure field is 24.24 × 33 mm. The same 85% fraction gives 97.31 mm
+of usable edge, below the 110.32 mm required. The rectangle would need 96.36% usable edge.
+[Model, EXP18 reticle sensitivity] [Vendor spec, ASML NXE:3400B exposure field](https://www.asml.com/en/en/products/euv-lithography-systems/twinscan-nxe3400b)
 The Ayar Labs 16 GT/s logic-chip reference reports 0.896 Tb/s/mm. At that density the model needs
 1,062 mm². [Vendor spec, Ayar Labs Hot Chips 2025, slide 8](https://hc2025.hotchips.org/assets/program/conference/day2/83_Ayar_Labs_Stojanovic_final.pdf#page=8)
 

@@ -4,7 +4,8 @@
     "ucie_2_0": "https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/99231699/tmdocument/20250612064611159321SPE0012.pdf",
     "ayar_hc2025": "https://hc2025.hotchips.org/assets/program/conference/day2/83_Ayar_Labs_Stojanovic_final.pdf",
     "on_package_memory": "https://arxiv.org/abs/2510.06513",
-    "ucie_4_0_white_paper": "https://www.uciexpress.org/_files/ugd/0c1418_55e50874214047c3b5474016aa5a4784.pdf"
+    "ucie_4_0_white_paper": "https://www.uciexpress.org/_files/ugd/0c1418_55e50874214047c3b5474016aa5a4784.pdf",
+    "asml_nxe3400b_exposure_field": "https://www.asml.com/en/en/products/euv-lithography-systems/twinscan-nxe3400b"
   },
   "frozen_evaluator": "c3b1c4e",
   "checkpoint": "results/EXP14/openevolve/checkpoints/checkpoint_600",
@@ -805,6 +806,19 @@
     }
   ],
   "x32_phy_depth_mm": 1.54,
+  "reticle_shape_sensitivity": {
+    "field_mm": [
+      26.0,
+      33.0
+    ],
+    "max_perimeter_rectangle_mm": [
+      24.242424242424242,
+      33.0
+    ],
+    "usable_mm": 97.31212121212121,
+    "required_typical_edge_mm": 110.32000000000001,
+    "min_usable_fraction_at_typical": 0.963620963472737
+  },
   "x32_footprint": {
     "logic_mm2": 681.13056,
     "dram_die_mm2": 81.68121,

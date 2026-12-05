@@ -19,7 +19,9 @@ changes the feasibility ruling or the four-year comparison.
 
 1. Check whether 120 GB/s per die is plausible after control, refresh, framing and skew costs.
    Derive logic/DRAM PHY area and energy separately. Check the square logic-die assumption
-   and whether a rectangular reticle geometry could change the typical-density conclusion.
+   and verify the rectangular sensitivity. Under the same available fraction, a single
+   26 × 33 mm exposure field still falls short [model and vendor spec, EXP18]. Check whether
+   a substantially larger edge-use fraction is realistic with these PHYs and power rails.
 2. Try to falsify the illustrative 48-die allocation. Account for channel reach from bump
    to bump, centreline crossing, escape underneath the inner dies, reference layers and
    network PHY reservation on the same edge. State which constraints you can bound from

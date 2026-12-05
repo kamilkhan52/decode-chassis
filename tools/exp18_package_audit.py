@@ -24,6 +24,7 @@ SOURCE = {
     "ayar_hc2025": "https://hc2025.hotchips.org/assets/program/conference/day2/83_Ayar_Labs_Stojanovic_final.pdf",
     "on_package_memory": "https://arxiv.org/abs/2510.06513",
     "ucie_4_0_white_paper": "https://www.uciexpress.org/_files/ugd/0c1418_55e50874214047c3b5474016aa5a4784.pdf",
+    "asml_nxe3400b_exposure_field": "https://www.asml.com/en/en/products/euv-lithography-systems/twinscan-nxe3400b",
 }
 X16_WIDTH_MM = 0.5715  # Normalized stacked x32 geometry, UCIe 1.1 Table 5-1.
 X32_DEPTH_MM = 1.54
@@ -241,10 +242,24 @@ def main():
         power_rows.append(dict(link_pj_per_bit=link, power_w=provisioned_w + link_increment_w,
                                power_including_standby_w=provisioned_w + link_increment_w + background_w))
 
+    # Maximum rectangle perimeter is at a boundary, since x + area/x is
+    # convex. This aspect-ratio sensitivity is separate from the square model.
+    field = (26.0, 33.0)
+    area_cap = end["logic_cap_mm2"]
+    long_edge = max(field)
+    short_edge = area_cap / long_edge
+    assert short_edge <= min(field) and area_cap >= min(field) ** 2
+    rectangular_perimeter = 2 * (long_edge + short_edge)
+    typical = next(r for r in densities if r["density_tbps_per_mm"] == 0.9)
+
     output = dict(
         sources=SOURCE, frozen_evaluator="c3b1c4e", checkpoint=str(checkpoint.relative_to(ROOT)),
         survivor=survivor, original_leader_rejected=rejected, alternative=alternative, density_cases=densities,
         geometry=geometry, module_cases=modules, x32_phy_depth_mm=X32_DEPTH_MM,
+        reticle_shape_sensitivity=dict(field_mm=field, max_perimeter_rectangle_mm=(short_edge, long_edge),
+                                      usable_mm=rectangular_perimeter * usable,
+                                      required_typical_edge_mm=typical["edge_mm"],
+                                      min_usable_fraction_at_typical=typical["edge_mm"] / rectangular_perimeter),
         x32_footprint=dict(logic_mm2=ref_area, dram_die_mm2=dram_ref_area, geometry=ref_geometry),
         geometry_is_centreline_only=True,
         original_substrate_model_chassis_board_area_m2=built["board_m2"],

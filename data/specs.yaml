@@ -116,6 +116,17 @@ gpu_systems:
     rack_units: {value: 48, tag: estimate, note: "one full MGX rack (48U class incl. switch trays and power shelves); refine in Phase 7"}
     rent_usd_per_gpu_hr: {low: 2.31, high: 5.00, tag: benchmark_site, src: ix_gb300}
 
+  per_gpu_dense_peaks_used_by_model:
+    note: >
+      model/gpu_step.py HW table (added 2026-12-04, session 3). Dense (no sparsity) per-GPU figures derived from
+      NVIDIA system tables: H100/H200 FP8 1,979 TF, BF16 989 TF; HGX B200 FP4 9 PF, FP8 4.5 PF, BF16 2.25 PF;
+      HGX B300 FP4 13.5 PF (108/8); GB200 NVL72 FP4 10 PF, FP8 5 PF (rack/72); GB300 NVL72 FP4 15 PF, FP8 5 PF;
+      HBM 3.35 / 4.8 / 8 TB/s; NVLink 450 GB/s (Hopper) and 900 GB/s (Blackwell) per direction. B200, H100 and
+      GB200 figures were taken from NVIDIA's product pages from memory, not re-fetched this session [vendor spec,
+      re-verify]. RTX PRO 6000 Blackwell Server Edition: 96 GB GDDR7, 600 W, PCIe 5.0 only; CDW lists "up to
+      1.6 TB/s" (workstation edition 1.79 TB/s); FP4 ~2 PF dense from NVIDIA's 4,000 "AI TOPS" (sparse) [estimate].
+    srcs: [nv_hgx, nv_h200, nv_gb300_nvl72, "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/", "https://www.cdw.com/product/nvidia-rtx-pro-6000-blackwell-server-edition-graphics-card-rtx-pro-60/8426124"]
+
 # ---------------------------------------------------------------------------------------------
 host_and_compute_chips:
   amd_epyc_9005:

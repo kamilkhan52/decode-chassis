@@ -150,6 +150,49 @@ models:
     published_active_params_b: 22
     native_precision: bf16
     deploy_precisions: [fp8, fp4]
+  # EXP16 (session 10): small public models for whole-model decode timing on one H100 NVL (calibration only).
+  qwen3_8b:
+    name: Qwen3-8B
+    src: https://huggingface.co/Qwen/Qwen3-8B-FP8/blob/220b46e3b2180893580a4454f21f22d3ebb187d3/config.json
+    type: dense
+    attention: gqa
+    layers: 36
+    hidden: 4096
+    ffn: 12288
+    q_heads: 32
+    kv_heads: 8
+    head_dim: 128
+    vocab: 151936
+    tied_embeddings: false
+    max_context: 40960
+    published_total_params_b: 8.2
+    native_precision: bf16
+    deploy_precisions: [fp8]
+  qwen3_30b_a3b:
+    name: Qwen3-30B-A3B
+    src: https://huggingface.co/Qwen/Qwen3-30B-A3B-FP8/blob/d206ba732169f29bb77fbf80fc2c4b81d4d30782/config.json
+    type: moe
+    attention: gqa
+    layers: 48
+    dense_layers: 0
+    hidden: 2048
+    q_heads: 32
+    kv_heads: 4
+    head_dim: 128
+    routed_experts: 128
+    active_experts: 8
+    shared_experts: 0
+    expert_ffn: 768
+    vocab: 151936
+    tied_embeddings: false
+    max_context: 40960
+    published_total_params_b: 30.5
+    # The model-card figure agrees with active weights plus the input embedding table.
+    # Decode only gathers one row, so keep that table out of ParamBreakdown.active.
+    published_active_params_b: 3.3
+    published_active_includes_input_embedding: true
+    native_precision: bf16
+    deploy_precisions: [fp8]
   qwen35_397b:
     name: Qwen3.5-397B-A17B (hybrid Gated DeltaNet + gated attention, MoE)
     src: https://huggingface.co/Qwen/Qwen3.5-397B-A17B/blob/main/config.json

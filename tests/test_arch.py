@@ -16,8 +16,11 @@ def test_total_params_match_published(key):
 @pytest.mark.parametrize("key", [k for k, m in W.items() if m.get("published_active_params_b")])
 def test_active_params_match_published(key):
     m = W[key]
-    got = params(m).active / 1e9
-    assert got == pytest.approx(m["published_active_params_b"], rel=0.05)
+    breakdown = params(m)
+    got = breakdown.active
+    if m.get("published_active_includes_input_embedding"):
+        got += breakdown.embed
+    assert got / 1e9 == pytest.approx(m["published_active_params_b"], rel=0.05)
 
 
 def test_kv_llama70b_fp16_is_320kB():

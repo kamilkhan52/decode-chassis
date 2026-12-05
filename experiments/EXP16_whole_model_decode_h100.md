@@ -53,3 +53,31 @@ and one MoE cell before a CUDA illegal-memory-access error in the MoE run. Slurm
 completed because the wrapper continued after the model process failed.
 The measurements and job output are in `results/EXP16/decode.jsonl`, `checkpoint_bytes.json`, and `bench_840197.out`.
 Analyse the dense grid against the preregistered model before refitting, and recover the missing MoE cells separately.
+
+### MoE recovery protocol, recorded before submission (2026-12-05)
+
+The first failed cell started after the MoE batch-one result at 1,024 input tokens. The asynchronous CUDA error surfaced
+at vLLM's minimum-token penalty index assignment. That identifies a path to remove for the first retry, with the actual
+faulting kernel still undetermined. Keep the checkpoint, FP8 KV, V1 engine, graphs, prompt seed, shape grid and two
+timing repeats. Set `min_tokens=0` while keeping `ignore_eos=True` and the same `max_tokens` values. Verify that every
+request emits the requested length. Retime the original MoE batch-one cell to quantify the protocol change. Keep the
+original rows and report the graph retry as its own cohort since the sampler work and token paths may change.
+
+Use one H100 NVL at `coe_gpu`, with an 18-minute wall limit for this retry [estimate, 0.30 GPU-hours maximum]. If it
+fails again, allow one separately labelled V1 eager-mode probe on the missing cells, capped at 20 GPU-minutes.
+The original jobs consumed 0.203 GPU-hours [measured, Slurm jobs 840190 and 840197]. Both retry caps fit within the
+original experiment's one-GPU-hour budget. Eager results diagnose the stack and cannot complete the graph cohort.
+
+### Dense sampler control and chassis sensitivity, recorded before running (2026-12-05)
+
+Repeat the dense grid with the same graph retry settings on one H100 NVL within nine GPU-minutes. The original dense
+grid has 53.4% median absolute prediction error [model and measured, `results/EXP16/analysis.json`, initial dense
+analysis]. Compare each repeated shape with its original timing to see how much of that gap the sampler can explain.
+The two retries and the optional eager probe fit within the remaining original GPU budget even at their wall limits.
+
+The original dense grid triggers the preregistered low-bandwidth sensitivity. Apply the low and high observed
+end-to-end effective bandwidth fractions for batches 1–16 to the archived DeepSeek-R1 reference chassis at
+35 output tokens/s per user. Hold chassis hardware, other timing inputs, and the measured B300 comparison fixed.
+Permit the existing serving-layout selection for that hardware. Report this as a stress test since end-to-end
+effective bandwidth includes overhead and comes from a different workload and memory system. Keep the frozen GPU
+fit and the central chassis estimate.

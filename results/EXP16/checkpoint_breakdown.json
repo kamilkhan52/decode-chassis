@@ -1,0 +1,30 @@
+{
+ "Qwen/Qwen3-8B-FP8": {
+  "revision": "220b46e3b2180893580a4454f21f22d3ebb187d3",
+  "tensors": {
+   "other": {
+    "BF16": 1246124032,
+    "F8_E4M3": 6945767424
+   },
+   "embedding": {
+    "BF16": 1244659712
+   }
+  }
+ },
+ "Qwen/Qwen3-30B-A3B-FP8": {
+  "revision": "d206ba732169f29bb77fbf80fc2c4b81d4d30782",
+  "tensors": {
+   "other": {
+    "F32": 1296056320,
+    "F8_E4M3": 905969664
+   },
+   "routed_experts": {
+    "F32": 7077888,
+    "F8_E4M3": 28991029248
+   },
+   "embedding": {
+    "F32": 1244659712
+   }
+  }
+ }
+}

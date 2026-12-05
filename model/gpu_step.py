@@ -36,6 +36,9 @@ W = load_workloads()
 #   on B300 and GB300); nvl_domain = GPUs that share NVLink (8 on HGX, 72 on NVL72).
 HW = {
     "h100":  dict(bw=3.35e12, cap=80e9,  fp4=None,   fp8=1.979e15, bf16=0.989e15, link=450e9, scaleout=50e9, hopper=True),
+    # H100 NVL (EXP16): NVIDIA H100 datasheet, NVL column. Halve sparse FLOPS and bidirectional bridge BW.
+    "h100nvl": dict(bw=3.9e12, cap=94e9, fp4=None, fp8=1.6705e15, bf16=0.8355e15,
+                    link=300e9, scaleout=50e9, nvl_domain=2, hopper=True),
     "h200":  dict(bw=4.8e12,  cap=141e9, fp4=None,   fp8=1.979e15, bf16=0.989e15, link=450e9, scaleout=50e9, hopper=True),
     "b200":  dict(bw=8.0e12,  cap=180e9, fp4=9.0e15, fp8=4.5e15,   bf16=2.25e15,  link=900e9, scaleout=50e9, hopper=False),
     "b300":  dict(bw=8.0e12,  cap=268e9, fp4=13.5e15, fp8=4.5e15,  bf16=2.25e15,  link=900e9, scaleout=100e9, hopper=False,

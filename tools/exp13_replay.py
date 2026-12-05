@@ -47,10 +47,17 @@ def yaml_dump(obj, ind=0) -> str:
 
 def chassis_decode(table_path: pathlib.Path, t: dict, max_seq: int) -> dict:
     prov = table_path.with_suffix(".provider.json")
-    return dict(parallelism=dict(tensor=1, replicas=int(t["replicas"])),
+    grouped = t["provider_config"].get("grouped_attention")
+    capacity = t["kv_capacity_tokens_per_replica"]
+    parallelism = dict(tensor=1, replicas=int(t["replicas"]))
+    if grouped:
+        parallelism.update(tensor=t["attn_tp"], attention_data=grouped["groups"], moe_expert=t["ep"])
+        # AISim's fixed capacity is rank-local. Divide into complete blocks per group.
+        capacity = capacity // (64 * grouped["groups"]) * 64
+    return dict(parallelism=parallelism,
                 scheduler=dict(max_sequences=max_seq, max_batched_tokens=max(8192, max_seq)),
                 kv_cache=dict(block_size=64, prefix_caching=False, bytes_per_token=KV_BYTES,
-                              capacity=dict(type="fixed", bytes=int(t["kv_capacity_tokens_per_replica"] * KV_BYTES))),
+                              capacity=dict(type="fixed", bytes=int(capacity * KV_BYTES))),
                 timing={"type": "chassis_table", "chassis_table_path": str(prov)})
 
 
@@ -160,7 +167,7 @@ def part_b(target: str, trace: str, concs, mean_lengths: bool = False):
 TPOT_MS = 1000 / 35
 
 
-def goodput(target: str, trace: str, mean: bool, c0: int) -> dict:
+def goodput(target: str, trace: str, mean: bool, c0: int, *, include_runs=False) -> dict:
     """Largest closed-loop concurrency whose median TPOT <= 28.6 ms (bracket x1.5, then bisect to ~3 %)."""
     seen = {}
 
@@ -190,7 +197,8 @@ def goodput(target: str, trace: str, mean: bool, c0: int) -> dict:
         lo, hi = (mid, hi) if ok(mid) else (lo, mid)
     r = at(lo)
     return dict(target=target, trace=trace, mean=mean, concurrency=lo, output_tok_s=r["output_tok_s"],
-                median_tpot_ms=r["median_tpot_ms"], p90_tpot_ms=r["p90_tpot_ms"], n_runs=len(seen))
+                median_tpot_ms=r["median_tpot_ms"], p90_tpot_ms=r["p90_tpot_ms"], n_runs=len(seen),
+                **({"selected": r, "runs": seen} if include_runs else {}))
 
 
 def main():

@@ -48,3 +48,16 @@ these designs. A value below 0.90 or above 1.10 flags a traffic-specific change,
 goodput drop over 10% indicates materially uneven group work. Report failures and mixed results by trace
 and design, with no aggregation across models. No design search is involved. Budget two niced build jobs
 and one niced Mac replay process, at most two Mac CPU-hours, no GPUs or paid compute.
+
+## Longer-window sensitivity registered 2026-12-05 06:38 PT
+
+The exact B300 reproduction showed that the selected original Bailian chat and coding cells spend
+0.306 and 0.356 of simulated time in the steady window [sim, AISim, `results/EXP20/gpu_dep8/runs/`].
+These cells fail the preregistered half-window rule. Retain both original results as diagnostics.
+Before inspecting the paired Bailian result and before running the extension, fix the extension to
+the **first 8,000 consecutive requests** from each of the same cleaned public CSV files named in EXP15.
+Use the same converter and confirm that the first 2,000 converted rows match the original input byte for
+byte. Rerun both grouped chassis timings and the original B300 data-parallel timing. Recompute the
+synthetic controls at the longer window's mean lengths. Use the original search starts, metric and
+half-window rule. This is a length and sample sensitivity within the same trace families. Report it
+alongside the original Bailian diagnostics and keep the original Mooncake results primary.

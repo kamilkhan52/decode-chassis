@@ -23,9 +23,28 @@ over batch 1 … 1.3 × max batch and context 256 … 135k. It also writes the r
 replica = one chassis replica (attention-DP 1, tensor 1 in AISim's bookkeeping; the chip-level parallelism is inside the
 table).
 
+## Synchronous attention groups for linear KV work (EXP20)
+
+An optional `grouped_attention` object enables group-wide iteration pricing. The replay represents each attention
+group with one AISim scheduling rank and gives it its share of the frozen KV capacity, rounded down to complete
+cache blocks. The chassis keeps one shared expert pass. Each group keeps its sequence assignments across decode steps.
+Every group waits for the same forward pass to finish.
+
+The table still prices the total scheduled batch at its batch-weighted context length. When `charge_skew` is enabled,
+the provider adds `ms_per_kv_token × (largest group KV total − mean group KV total)`. Idle groups count in the mean.
+EXP20 derives the coefficient from the frozen Qwen3 FP8 table: the per-replica slope in milliseconds per context token
+per sequence, times the group count. It verifies linearity throughout the table before replay. The balanced control
+uses the same groups and capacity with the extra charge set to zero. Configurations without this option keep the
+original table behavior.
+
+This timing option covers decode-only passes with one output token per sequence, linear KV work, and zero overlap
+between the original step components. Expert routing, projections and inter-chip traffic retain the replica-wide
+model. See `experiments/EXP20_qwen3_attention_group_replay.md`.
+
 ## Build
 `cd ext/aisim-chassis && CARGO_BUILD_JOBS=2 nice uv sync --project python/aisim --python 3.12` (Rust from `~/.cargo`);
 the CLI is then `ext/aisim-chassis/python/aisim/.venv/bin/aisim`. `tools/exp13_replay.py` drives the runs.
+After editing the Rust provider, rerun the command with `--reinstall-package aisim` to rebuild the editable extension.
 
 ## Limits
 * No MTP on the chassis side (the table has no draft passes); compare against GPU runs without MTP.

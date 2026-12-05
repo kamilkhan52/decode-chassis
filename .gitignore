@@ -10,4 +10,6 @@ ext/
 # AISim per-run event logs (10-16 MB each, reproducible; prediction.json and the run JSONs are kept). Session 10.
 results/EXP*/**/out_*/execution-events.jsonl
 results/EXP*/**/out_*/prediction.json
+results/EXP20/**/out_*/requests.jsonl
+results/EXP20/**/*.tmp
 .deck_pub/

@@ -1,9 +1,9 @@
 diff --git a/crates/core/src/chassis_table.rs b/crates/core/src/chassis_table.rs
 new file mode 100644
-index 00000000..77e6eb58
+index 00000000..e97ffecb
 --- /dev/null
 +++ b/crates/core/src/chassis_table.rs
-@@ -0,0 +1,138 @@
+@@ -0,0 +1,234 @@
 +//! Decode-chassis project (not upstream): a lookup-table timing provider.
 +//!
 +//! The decode chassis is not a GPU, so AISim has no operation data for it. This provider prices passes
@@ -18,13 +18,22 @@ index 00000000..77e6eb58
 +use anyhow::{Result, ensure};
 +use serde::Deserialize;
 +
-+use crate::engine::TimingModel;
++use crate::engine::{IterationMs, RankWork, TimingModel};
++
++/// Optional synchronous attention groups for a model with linear KV attention.
++#[derive(Debug, Clone, Deserialize)]
++struct GroupedAttention {
++    groups: usize,
++    ms_per_kv_token: f64,
++    charge_skew: bool,
++}
 +
 +#[derive(Debug, Clone, Deserialize)]
 +pub struct ChassisTableConfig {
 +    pub batch: Vec<f64>,
 +    pub context: Vec<f64>,
 +    pub decode_ms: Vec<Vec<f64>>,
++    grouped_attention: Option<GroupedAttention>,
 +    #[serde(default)]
 +    pub prefill_ms_per_token: f64,
 +    #[serde(default)]
@@ -65,6 +74,13 @@ index 00000000..77e6eb58
 +        for row in &cfg.decode_ms {
 +            ensure!(row.len() == cfg.context.len(), "chassis_table: decode_ms columns != context axis");
 +            ensure!(row.iter().all(|x| x.is_finite() && *x > 0.0), "chassis_table: decode_ms must be finite and > 0");
++        }
++        if let Some(grouped) = &cfg.grouped_attention {
++            ensure!(grouped.groups > 1, "chassis_table: need multiple attention groups");
++            ensure!(
++                grouped.ms_per_kv_token.is_finite() && grouped.ms_per_kv_token > 0.0,
++                "chassis_table: invalid linear KV coefficient"
++            );
 +        }
 +        ensure!(
 +            cfg.prefill_ms_per_token.is_finite() && cfg.prefill_ms_per_token >= 0.0
@@ -109,6 +125,43 @@ index 00000000..77e6eb58
 +        }
 +        Ok(self.decode_ms_at(batch_size as f64, mean_context_length as f64))
 +    }
++
++    fn predict_iteration_ms(&self, ranks: &[RankWork]) -> Result<Option<IterationMs>> {
++        let Some(grouped) = &self.cfg.grouped_attention else {
++            return Ok(None);
++        };
++        ensure!(ranks.len() == grouped.groups, "chassis_table: wrong attention group count");
++        ensure!(
++            ranks.iter().all(|rank| rank.prefill.is_none()),
++            "chassis_table: grouped timing only supports decode-only passes"
++        );
++        let mut batch = 0;
++        let mut total_kv = 0;
++        let mut max_kv = 0;
++        for decode in ranks.iter().filter_map(|rank| rank.decode.as_ref()) {
++            ensure!(decode.verify_width == 1, "chassis_table: grouped timing excludes speculation");
++            batch += decode.batch_size;
++            total_kv += decode.active_kv_tokens;
++            max_kv = max_kv.max(decode.active_kv_tokens);
++        }
++        if batch == 0 {
++            return Ok(None);
++        }
++        let context = total_kv as f64 / batch as f64;
++        ensure!(
++            batch as f64 <= *self.cfg.batch.last().unwrap()
++                && context <= *self.cfg.context.last().unwrap(),
++            "chassis_table: grouped pass outside the upper table bounds"
++        );
++        let balanced_ms = self.decode_ms_at(batch as f64, context);
++        let extra_ms = if grouped.charge_skew {
++            let mean_kv = total_kv as f64 / grouped.groups as f64;
++            (max_kv as f64 - mean_kv) * grouped.ms_per_kv_token
++        } else {
++            0.0
++        };
++        Ok(Some(IterationMs::new(balanced_ms + extra_ms)))
++    }
 +}
 +
 +#[cfg(test)]
@@ -140,6 +193,49 @@ index 00000000..77e6eb58
 +            "batch": [2.0, 1.0], "context": [1.0], "decode_ms": [[1.0], [1.0]]})).is_err());
 +        assert!(ChassisTableTimingModel::from_value(&serde_json::json!({
 +            "batch": [1.0], "context": [1.0], "decode_ms": [[0.0]]})).is_err());
++    }
++
++    #[test]
++    fn grouped_timing_charges_only_excess_kv_on_the_slowest_rank() {
++        use crate::engine::DecodeWork;
++
++        let rank = |dp_rank, lengths: Vec<usize>| {
++            let batch_size = lengths.len();
++            let active_kv_tokens = lengths.iter().sum();
++            RankWork {
++                dp_rank,
++                prefill: None,
++                decode: Some(DecodeWork {
++                    batch_size,
++                    active_kv_tokens,
++                    mean_context_length: active_kv_tokens / batch_size,
++                    kv_bound_tokens: 32768,
++                    widths: vec![1; batch_size],
++                    lengths,
++                    verify_width: 1,
++                }),
++            }
++        };
++        let balanced = [rank(0, vec![2000]), rank(1, vec![2000])];
++        let uneven = [rank(0, vec![1000]), rank(1, vec![3000])];
++        let idle = [rank(0, vec![2000, 2000]), RankWork::idle(1)];
++        let legacy = model();
++        assert!(legacy.predict_iteration_ms(&balanced).unwrap().is_none());
++        let control = legacy.decode_ms_at(2.0, 2000.0);
++        for charge_skew in [false, true] {
++            let mut grouped = legacy.clone();
++            grouped.cfg.grouped_attention = Some(GroupedAttention {
++                groups: 2,
++                ms_per_kv_token: 0.001,
++                charge_skew,
++            });
++            for (ranks, excess_ms) in [(&balanced, 0.0), (&uneven, 1.0), (&idle, 2.0)] {
++                let ms = grouped.predict_iteration_ms(ranks).unwrap().unwrap().total_ms;
++                let expected = control + if charge_skew { excess_ms } else { 0.0 };
++                assert!((ms - expected).abs() < 1e-12);
++            }
++            assert!(grouped.predict_iteration_ms(&balanced[..1]).is_err());
++        }
 +    }
 +}
 diff --git a/crates/core/src/lib.rs b/crates/core/src/lib.rs

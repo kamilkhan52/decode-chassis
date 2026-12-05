@@ -124,5 +124,46 @@ All are environment or resource changes; none changes a shape, a kernel's code, 
 New hashes: bench.sbatch b265a443…50b9, env_build.sbatch 7e889962…5ad56. Jobs 839556 (coe_gpu, H100 NVL) and 839557
 (all, barnes/chiu Ada) submitted 01:13; 839557 started on barnes-gpu1 (L40S) at once, 839556 waits for engineering-gpu1 (free about 02:25).
 
-## Results
-(to be filled in after the runs)
+## Results (2026-12-05, session 6) `[measured]` Cashew jobs 839556 (H100 NVL, engineering-gpu1) and 839557 (L40S, barnes-gpu1); tools/exp07_analyze.py → results/EXP07/analysis.json
+**Attained peaks** (same jobs): H100 NVL 486 TFLOPS BF16 GEMM (0.58 of the 835.5 spec; the NVL card is power-capped at
+400 W) and 2.88 TB/s copy; L40S 198 TFLOPS (0.55 of spec, 350 W cap) and 673 GB/s.
+
+**Correctness.** FlashInfer fa2/fa3, the generic Triton kernel and the unfused path match the fp32 reference within
+1.1 × 10⁻³. FlashMLA showed 0.047–0.057 and was excluded by the preregistered 0.05 rule. Cause: bench_mla.py did not pass
+`softmax_scale`, so FlashMLA used its default 1/√576 while the reference used 1/√192 (a harness bug, not a kernel error).
+Job 839600 reruns FlashMLA's check with the scale passed (see the addendum). FlashMLA's exclusion barely matters: it is
+within ±10 % of FlashInfer fa3 in every headline cell, and R is 0.246 with it and 0.252 without.
+
+**Headline cells (8k context, batch 32–256 per GPU, 1–4 query tokens per sequence):**
+
+| | H100 NVL | L40S |
+|---|---|---|
+| Fastest kernel (all 16 cells) | FlashInfer fa3 | FlashInfer fa2 |
+| **R = generic Triton ÷ fastest, median** | **0.25** | **0.51** |
+| R at chassis batches (32–64) / B300 batches (128–256) | 0.25 / 0.26 | 0.63 / 0.41 |
+| R by query tokens 1 / 2 / 3 / 4 | 0.29 / 0.25 / 0.25 / 0.25 | 0.55 / 0.49 / 0.50 / 0.50 |
+| Fastest kernel, share of BF16 spec peak (of attained GEMM) | 0.45 (0.77) | 0.31 (0.57) |
+| Generic Triton, share of BF16 spec peak | 0.11 | 0.15 |
+| Time for 4 vs 1 query tokens, fastest kernel (model) | 3.35 (4.0) | 3.46 (4.0) |
+| Other kernels ÷ fastest: FlashInfer fa2 / unfused cuBLAS | 0.53 / 0.27 | — / 0.27 |
+
+L40S R at 2k and 16k context: 0.48 and 0.51 (8k is representative).
+
+**Against the preregistered rules.**
+1. **R_H100 = 0.25 < 0.5: maturity costs real speed, and it is a first-order risk.** A textbook kernel in a portable language
+   reaches a quarter of the best public MLA decode kernel on the same Hopper silicon. Even FlashInfer's portable fa2 kernel
+   (mature software, but not specialised for Hopper) reaches only 0.53 of its own Hopper-specialised fa3 path.
+2. **New-chip attention efficiency** eta_new = 0.252 × 0.318 = **0.080** of FP8 peak. Part A's grid starts at 0.10, so the
+   case was computed directly at 0.080 instead of extrapolated (deviation; see the addendum for the numbers).
+3. **Draft-depth ratio 3.35 / 3.46 > 3.0:** the best kernels gain somewhat from sharing the latent KV across 2–4 query
+   tokens, but not enough to require a structural change to the attention term under the preregistered rule.
+4. **Model check:** the fastest Hopper kernel attains 0.45 of BF16 spec peak at the headline cells, against the model's
+   Hopper value of 0.60 (EXP01). The H100 NVL's power cap explains most of it: relative to attained GEMM it is 0.77.
+
+**Prior vs result.** I expected R_H100 0.4–0.6 and R_Ada 0.6–0.9; both came out lower (0.25 and 0.51). Draft-depth ratio
+expected 3.2–3.8: 3.35–3.46. Best-kernel efficiency expected 0.5–0.65: 0.45 (0.77 of attained GEMM).
+
+**Limitations that bite.** R depends on how good the generic kernel is, and ours is plain by design (each 16–64-row tile of
+heads rereads the KV; no warp specialisation). A chip team would hand-tune its own MLA kernel, so R is a launch-day lower
+bound, not a steady state. The other side of that bound: FlashInfer fa2, a well-engineered portable kernel, still reaches
+only 0.53 of the specialised one on H100. Hopper and Ada stand in for Blackwell, and TensorRT-LLM itself was not measured.

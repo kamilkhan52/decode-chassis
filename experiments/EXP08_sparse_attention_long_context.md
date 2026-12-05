@@ -1,6 +1,6 @@
 # EXP08: long-context decode with sparse attention (DeepSeek-V3.2), where capacity beyond bandwidth × time should pay
 
-Preregistered 2026-12-05 01:35 PT (Claude Opus 5.5, session 6), before any case ran. Plan item 2.6 (sparse-read workloads).
+Preregistered 2026-12-05 01:22 PT (Claude Opus 5.5, session 6), before any case ran. Plan item 2.6 (sparse-read workloads).
 
 ## Why
 Every comparison so far (EXP02–EXP06) is dense decode at 8k context: each resident byte is read every step, so useful

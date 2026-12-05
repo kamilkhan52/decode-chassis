@@ -192,3 +192,21 @@ At 0.30 the 500-FLOP-per-byte designs no longer fit 32 chips in 14 kW and drop t
 energy the headline is 0.82–0.95× at GPU-equal overheads, and at the high end even the optimistic case only reaches
 parity (1.00×), the refutation boundary.** The verdict is still conditional by the letter of the preregistration, now
 leaning refute again. Plan 3.5 folds the envelope into the chassis inputs.
+
+---
+
+## Independent review (2026-12-05) and correction of the summary
+A fresh-agent adversarial review (results/EXP03/review_independent.md; its scripts are in results/EXP03/review_scripts/)
+confirmed the MTP mechanics, the fixed-design test and the verdict logic as run. It found one blocker. The shared step
+model is 40–44 % too slow at the measured B300 8k/1k points that bracket 35 tok/s per user, and its B300 frontier there
+is 1.65× below the measurement. The GPU is rescued by its measurement and the chassis is not. Refitting only the
+attention efficiency on those B300 runs (0.32 → 0.72) closes the gap and moves the headline to 1.24–1.51×. The review
+also found smaller issues: Little's-law batch (+3–4 % for the chassis), context mismatch (+3–7 %), flat GPU extrapolation
+at 20 tok/s (−6–11 %), the pipeline drafting bottleneck (5 off-headline cases), possibly stale GPU software (−10–20 %,
+unverified), and GDDR7 grade (−4–6 %, run in EXP04).
+
+**Correction.** The summary "leaning refute, 0.82–0.97×" used only the post-hoc sensitivity that hurts the chassis. The
+evidence that the model is pessimistic in this regime was on file and not used. The corrected statement is
+**conditional; between about 0.8× and 1.5× tokens per dollar at GPU-equal overheads and 0.27–0.6× throughput, with the
+direction set by an attention or overlap term that the model gets wrong on the GPU.** EXP06 (preregistered) tests
+whether a refit of the whole model removes the gap and retimes both sides.

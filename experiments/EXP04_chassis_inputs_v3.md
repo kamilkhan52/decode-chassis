@@ -47,3 +47,60 @@ case falls from 1.18× to 1.00–1.10×, which puts the verdict at the refutatio
 
 ## Cost
 CPU only, on the Mac (4 niced workers, about 45 min). No GPU time.
+
+---
+
+## Results (2026-12-05, session 5) `[model]` tools/run_exp04.py, tools/exp04_analyze.py → results/EXP04/
+63 cases on 4 Mac cores in about 50 min. The v2 control case reproduces EXP03 exactly (0.966×, throughput 0.268×), so
+switching inputs works.
+
+**DeepSeek-R1 FP4 at 35 tok/s per user, MTP on both sides, chassis ÷ HGX B300 (B300 = measured MTP frontier, 48,190 tok/s):**
+
+| Setting | Tokens/s per $ (EXP03) | Throughput | Tokens/s per kW | 4-year cost |
+|---|---|---|---|---|
+| Optimistic overheads (8 µs; EXP03 used 5 µs) | 1.16 (1.18) | 0.37 | 0.40 | 0.88 |
+| Design case (20 µs) | 1.03 (1.02) | 0.33 | 0.35 | 0.78 |
+| **GPU-equal overheads (53 µs)** | **0.96 (0.97)** | **0.31** | 0.33 | **0.73** |
+| Reference (53 µs, memory efficiency 0.62) | 0.84 (0.88) | 0.27 | 0.29 | 0.63 |
+| Sober | 0.74 (0.80) | 0.28 | 0.29 | 0.59 |
+| Reference, α 0.62 / 0.79 | 0.69 / 1.03 | 0.26 / 0.33 | 0.27 / 0.36 | |
+| Cheap parts / dear parts (20 µs) | 2.13 / 0.40 | 0.47 / 0.20 | 0.51 / 0.21 | |
+| As measured on RTX PRO 6000 | 0.41 (0.44) | 0.15 | 0.16 | 0.32 |
+
+The best design changes: **24 chips × 16 GDDR7 devices of 3 GB, 750 FLOP per byte, 16 SerDes lanes** (1.15 TB, 46 TB/s,
+$136k, 13.0 kW), against EXP03's 32 chips × 16 × 2 GB at 500 FLOP per byte with 8 lanes. Per step: attention 17 ms,
+communication 16 ms (21 ms in EXP03), fixed 11 ms, experts 11 ms. Other speeds at GPU-equal overheads: 1.32 / 0.96 / 0.79 /
+0.67 / 0.66 at 20 / 35 / 50 / 75 / 100 tok/s per user (EXP03: 1.29 / 0.97 / 0.85 / 0.74 / 0.73). Every case is feasible;
+the chassis can still follow to 100 tok/s per user.
+
+**Attribution** (35 tok/s per user, GPU-equal, each v3 change alone on v2 inputs; results/EXP04/attribution.csv):
+
+| Change | Tokens/s per $ ÷ B300 | Throughput |
+|---|---|---|
+| v2 (EXP03) | 0.966 | 0.268 |
+| Sourced compute energy | 0.954 | 0.268 |
+| GDDR7 at 30 Gb/s | 0.918 | 0.254 |
+| Sourced SerDes energy and die edge | 0.976 | 0.268 |
+| LPDDR5X die edge | 0.966 | 0.268 |
+| FLOP-per-byte grid to 1,000 | **1.195** | **0.484** |
+| All together (v3) | 0.963 | 0.309 |
+
+The grid extension alone is worth +24 %: a 750-FLOP-per-byte die is faster on MLA attention, which the step model makes
+compute-bound. Combined with sourced compute energy, that die costs power, the 14 kW cap allows only 24 chips, and the
+gain disappears. So the chassis optimum sits on a compute-energy × attention-efficiency ridge, and the attention term
+is the one the EXP03 independent review found the model gets wrong on the GPU (results/EXP03/review_independent.md).
+
+**Other models at 35 tok/s per user (GPU side model-only, GPU-favourable rule):** GPU-equal / reference: Kimi K2 0.71 / 0.57,
+Qwen3-235B 1.38 / 1.04, gpt-oss-120b 1.83 / 1.57, Llama-3.3-70B 0.89 / 0.75, Qwen3.5-397B 1.33 / 1.07. All are 4–13 % below EXP03,
+mostly from GDDR7 at 30 Gb/s.
+
+**Verdict against the preregistered criteria: conditional, unchanged.** It is 0.96× at GPU-equal overheads (support needs
+≥ 1.5× and ≥ 0.5× throughput) and 1.16× with optimistic overheads at the sourced 8 µs (refutation needs < 1.0×).
+**My prior was wrong:** I expected 0.85–0.92× at GPU-equal overheads. The penalties (−5 %) came in as expected, but I did
+not foresee that extending the grid would offset them almost exactly.
+
+**Deviations:** EXP04 ran with the GDDR7 PHY area of v2 (4/6/9 mm²). The envelope verification that finished during the run
+corrected it to 6.4/7.7/9; that raises the winning design's price by 1 % ($1.4k of $136k) and is applied from EXP06.
+**Caveat that outranks this experiment:** the independent review of EXP03, which arrived during this run, shows that the
+shared step model is 1.6× pessimistic on the measured B300 in this regime, and only the GPU side is corrected. EXP04
+inherits that. EXP06 addresses it.

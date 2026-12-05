@@ -39,7 +39,9 @@ def adjustment(result, mobile):
         for y, trace in enumerate(TRACES):
             row = traces[trace][design]
             balanced, slowest = [row[mode]["adjustment"] for mode in ("balanced", "slowest")]
-            ax.plot([balanced, slowest], [y, y], color=color, alpha=0.55)
+            qualified = row["balanced"]["trace"]["qualified"]
+            ax.plot([balanced, slowest], [y, y], color=color, alpha=0.55,
+                    linestyle="-" if qualified else ":")
             ax.scatter(balanced, y, edgecolor=color, facecolor=SURFACE, zorder=3)
             ax.scatter(slowest, y, edgecolor=color, facecolor=color, zorder=4)
         ratio_axis(ax, "Serving adjustment (chassis ÷ B300)" if ax is axes[-1] or not mobile else "", high, low)
@@ -59,7 +61,9 @@ def economics(result, mobile):
     traces = result["traces"]
     maximum = 1.0
     for number, (design, (label, color)) in enumerate(DESIGNS.items()):
-        ratios = [traces[t][design]["slowest"]["projected_ratios"] for t in TRACES]
+        ratios = [traces[t][design]["slowest"]["projected_ratios"] for t in TRACES
+                  if traces[t]["gpu_qualified"] and traces[t][design]["slowest"]["trace"]["qualified"]
+                  and traces[t][design]["slowest"]["mean"]["qualified"]]
         values = ([r["throughput"] for r in ratios],
                   [r["per_purchase_dollar"]["mid"] for r in ratios],
                   [r["per_budget_watt"] for r in ratios])
@@ -88,6 +92,8 @@ def main():
                              "lines.markersize": 6, "lines.linewidth": 2, "scatter.marker": "o"})
     plt.rcParams.update({"svg.fonttype": "none", "svg.hashsalt": f"decode-chassis-qwen-{args.figure}"})
     results = json.loads((RES / "EXP20/analysis.json").read_text())
+    longer = json.loads((RES / "EXP20/bailian_extended/analysis.json").read_text())
+    results["traces"].update(longer["traces"])
     draw = {"adjustment": adjustment, "economics": economics}[args.figure]
     fig = draw(results, args.mobile)
     fig.savefig(args.output, dpi=180, metadata={"Date": None} if args.output.suffix == ".svg" else None)

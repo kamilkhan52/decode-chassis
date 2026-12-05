@@ -195,3 +195,27 @@ prompt says so); memory **background (refresh and standby) power is not modelled
 capacity looks cheaper in power than it is. A DDR5 RDIMM draws a few watts at idle [estimate], about 0.05 W/GB, so 2–6 TB
 adds 0.1–0.3 kW (1–2 % of the 14 kW cap); S3 must add it for any winner with more than 4 TB. LPDDR5X paired with SOCAMM2
 (the same DRAM in two packagings) is allowed; each carries its own PHY, edge and cost.
+
+## Evaluator v4: column-path limit on a custom DRAM die (2026-12-05, session 9)
+**What was wrong.** The envelope's own coupled-quantity rule (`data/tech_envelope.yaml`, evaluator_rules: internal bandwidth
+per die ≤ min(internal-to-pin ratio × pin bandwidth, 4 × page / tFAW, bank groups × column access bits / tCCD_L)) was never
+implemented. `search/device.py` checked only the activation limit (4 × page / tFAW, 256–410 GB/s). A DDR5-class die's column
+path gives about 51 GB/s (8 bank groups × 32 B / 5 ns), so the search (EXP10) and even our seeds (256 and 410 GB/s) used
+5–8× more per-die bandwidth than such a die can deliver. Found by the fresh-agent S3 review
+(results/S3/review_custom_die_feasibility.md), confirmed against the envelope text.
+
+**Rule now.** A wider datapath costs area, so the datapath class follows the die's bit density, anchored on shipping dies:
+| Density (Gb/mm²) | Max GB/s per die | Anchor |
+|---|---|---|
+| ≤ 0.198 | 150 | HBM core die (0.17–0.198): HBM3E 1.2 TB/s per 8-high stack |
+| ≤ 0.25 | 120 | GDDR7 die (~0.25 [estimate]): 32 pins × 30 Gb/s |
+| above | 51.2 | DDR5-class datapath: 8 bank groups × 256-bit column access / tCCD_L 5 ns |
+
+The density floor for a custom die drops from 0.213 to 0.17 so that the HBM-class datapath is reachable. A flat die needs no
+TSVs, so taking HBM density for it errs against the chassis [estimate]. `COLUMN_PATH_FAVOURABLE` (233 / 128 / 64 GB/s: HBM4
+2.8 TB/s on 12-high, GDDR7 at 32 Gb/s, tCCD_L 4 ns) exists for S3 sensitivity only. Prices follow automatically: the
+device's $/GB scales with 0.431 / density, so an HBM-class die costs 2.3× per bit before the premium.
+
+**Not yet checked (review, open):** the package floorplan and UCIe-S reach (≤ 25 mm) for 30–60 dies around one logic die;
+the package-area rule is 1.2 × the sum of die areas. Edge density at the envelope top (1.79 Tb/s/mm) is the UCIe-S spec
+maximum, not a demonstrated value (0.448 and 0.896 measured); S3 reports scores at 0.9.

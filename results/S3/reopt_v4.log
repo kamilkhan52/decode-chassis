@@ -1,1 +1,8 @@
 768 columns, 768 to do
+0/768
+144 columns, 136 to do
+0/136
+as searched              0.728  adders low/mid/high 0.702/0.659/0.520  premium 2x 0.568 3x 0.440  die 583.3 mm2  prov 13.64 kW  {'memory': 'custom_dram', 'device': {'package': 'standard', 'die_capacity_gbit': 32, 'bit_density_gbit_mm2': 0.25, 'bandwidth_per_die_gbs': 120.0, 'd2d_tbps_per_mm': 1.79}, 'units_per_chip': 48, 'flop_per_byte': 320, 'serdes_lanes': 24, 'chips': 14}
+typical edge             0.655  adders low/mid/high 0.637/0.609/0.518  premium 2x 0.517 3x 0.404  die 752.3 mm2  prov 13.19 kW  {'memory': 'custom_dram', 'device': {'package': 'standard', 'die_capacity_gbit': 32, 'bit_density_gbit_mm2': 0.198, 'bandwidth_per_die_gbs': 150.0, 'd2d_tbps_per_mm': 0.9}, 'units_per_chip': 32, 'flop_per_byte': 320, 'serdes_lanes': 24, 'chips': 16}
+robust                   0.681  adders low/mid/high 0.655/0.612/0.476  premium 2x 0.516 3x 0.390  die 338.5 mm2  prov 12.96 kW  {'memory': 'custom_dram', 'device': {'package': 'standard', 'die_capacity_gbit': 32, 'bit_density_gbit_mm2': 0.25, 'bandwidth_per_die_gbs': 120.0, 'd2d_tbps_per_mm': 1.79}, 'units_per_chip': 48, 'flop_per_byte': 150, 'serdes_lanes': 24, 'chips': 20}
+robust + typical edge    0.644  adders low/mid/high 0.627/0.601/0.515  premium 2x 0.513 3x 0.403  die 502.1 mm2  prov 13.63 kW  {'memory': 'custom_dram', 'device': {'package': 'standard', 'die_capacity_gbit': 32, 'bit_density_gbit_mm2': 0.25, 'bandwidth_per_die_gbs': 120.0, 'd2d_tbps_per_mm': 0.9}, 'units_per_chip': 32, 'flop_per_byte': 320, 'serdes_lanes': 24, 'chips': 20}

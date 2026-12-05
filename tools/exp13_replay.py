@@ -23,7 +23,8 @@ KV_BYTES = 35136
 KV_GBS = 400
 TRACES = {"conv": pathlib.Path.home() / "vidur-rl-aisim/data/Conv_0_2000_s4.8.jsonl",
           "tool": pathlib.Path.home() / "vidur-rl-aisim/data/Tool_4000_2000_s4.0.jsonl"}
-PREFILL = dict(parallelism=dict(tensor=8, moe_expert=8, replicas=8))
+# 32 B300 prefill servers: with 8, the GPU decode side was prefill-bound on the Conv lengths (TPOT flat at 23.8 ms).
+PREFILL = dict(parallelism=dict(tensor=8, moe_expert=8, replicas=32))
 
 
 def yaml_dump(obj, ind=0) -> str:
@@ -53,7 +54,8 @@ def gpu_decode(max_seq: int) -> dict:
 
 
 def config(decode: dict, source: dict, conc: int, n_req: int) -> dict:
-    return dict(traffic=dict(source=source, load=dict(type="concurrency", concurrency=conc), stop=dict(requests=n_req)),
+    stop = (dict(max_virtual_time_seconds=1e6) if source.get("type") == "trace" else dict(requests=n_req))
+    return dict(traffic=dict(source=source, load=dict(type="concurrency", concurrency=conc), stop=stop),
                 engine=dict(model=MODEL, hardware="b300_sxm", **GPU_BACKEND, mode="disaggregated",
                             kv_transfer=dict(bytes_per_token=KV_BYTES, bandwidth_gb_per_second=KV_GBS),
                             workers=dict(prefill=PREFILL, decode=decode)))
@@ -67,13 +69,19 @@ def run(name: str, cfg: dict) -> dict:
     y.write_text(yaml_dump(cfg) + "\n")
     env = dict(os.environ)
     p = subprocess.run(["nice", "-n", "10", str(AISIM), "predict", "-c", str(y), "--stack", "engine", "--output-dir",
-                        str(RUNS / f"out_{name}"), "--overwrite", "--format", "json"],
+                        str(RUNS / f"out_{name}"), "--overwrite", "--format", "json", "--capture-per-request"],
                        capture_output=True, text=True, env=env, timeout=3600)
     e.write_text(p.stderr[-20000:])
     if p.returncode != 0:
         raise RuntimeError(f"{name}: exit {p.returncode}: {p.stderr[-1500:]}")
     txt = p.stdout
     r = json.loads(txt[txt.index("{"):])
+    # Steady-window metrics (tools/exp13_window.py): whole-run throughput is dominated by the drain when concurrency is
+    # a large share of the request count (found on the first Part B runs; see the EXP13 note, deviations).
+    sys.path.insert(0, str(ROOT / "tools"))
+    from exp13_window import window_stats
+    r["window"] = window_stats(str(RUNS / f"out_{name}" / "requests.jsonl"))
+    (RUNS / f"out_{name}" / "requests.jsonl").unlink()          # 4 MB each; the window summary is kept
     j.write_text(json.dumps(r))
     return r
 
@@ -130,23 +138,68 @@ def part_b(target: str, trace: str, concs, mean_lengths: bool = False):
             tp = pathlib.Path(target)
             dec, tag = chassis_decode(tp, json.loads(tp.read_text()), max(conc, 64)), tp.stem
         name = f"B_{tag}_{trace}{'_mean' if mean_lengths else ''}_c{conc}"
-        n_req = 2000 if not mean_lengths else max(3 * conc, 96)
+        n_req = 2000 if not mean_lengths else max(10 * conc, 400)
         r = run(name, config(dec, src, conc, n_req))
-        rows.append(dict(run=name, concurrency=conc, median_tpot_ms=r["median_tpot_ms"], p90_tpot_ms=r.get("p90_tpot_ms"),
-                         output_tok_s=r["output_throughput_tok_s"]))
+        w = r["window"]
+        rows.append(dict(run=name, concurrency=conc, median_tpot_ms=w["median_tpot_ms"], p90_tpot_ms=w["p90_tpot_ms"],
+                         output_tok_s=w["tok_s"], window_share=w.get("window_share"),
+                         wholerun_tok_s=r["output_throughput_tok_s"], wholerun_median_tpot_ms=r["median_tpot_ms"]))
         print(json.dumps(rows[-1]), flush=True)
     return rows
 
 
+TPOT_MS = 1000 / 35
+
+
+def goodput(target: str, trace: str, mean: bool, c0: int) -> dict:
+    """Largest closed-loop concurrency whose median TPOT <= 28.6 ms (bracket x1.5, then bisect to ~3 %)."""
+    seen = {}
+
+    def at(c):
+        if c not in seen:
+            seen[c] = part_b(target, trace, [c], mean)[0]
+        return seen[c]
+    ok = lambda c: at(c)["median_tpot_ms"] <= TPOT_MS
+    c = max(1, c0)
+    if ok(c):
+        lo, hi = c, None
+        while hi is None:
+            n = int(lo * 1.5) + 1
+            if n > 8192:
+                hi = n
+                break
+            lo, hi = (n, None) if ok(n) else (lo, n)
+    else:
+        hi, lo = c, None
+        while lo is None:
+            n = max(1, int(hi / 1.5))
+            if n == hi:
+                return dict(target=target, trace=trace, mean=mean, concurrency=0, output_tok_s=0.0, runs=seen)
+            lo, hi = (n, hi) if ok(n) else (None, n)
+    while hi - lo > max(1, int(0.03 * lo)):
+        mid = (lo + hi) // 2
+        lo, hi = (mid, hi) if ok(mid) else (lo, mid)
+    r = at(lo)
+    return dict(target=target, trace=trace, mean=mean, concurrency=lo, output_tok_s=r["output_tok_s"],
+                median_tpot_ms=r["median_tpot_ms"], p90_tpot_ms=r["p90_tpot_ms"], n_runs=len(seen))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("part", choices=["partA", "partB"])
+    ap.add_argument("part", choices=["partA", "partB", "goodput"])
     ap.add_argument("target")
     ap.add_argument("--mult", default="0.5,1,1.5")
     ap.add_argument("--trace", default="conv")
     ap.add_argument("--conc", default="64,128,256")
     ap.add_argument("--mean", action="store_true")
+    ap.add_argument("--c0", type=int, default=64)
     a = ap.parse_args()
+    if a.part == "goodput":
+        r = goodput(a.target, a.trace, a.mean, a.c0)
+        print(json.dumps(r))
+        with (ROOT / "results" / "EXP13" / "goodput.jsonl").open("a") as f:
+            f.write(json.dumps(r) + "\n")
+        return
     out = ROOT / "results" / "EXP13" / "summary.jsonl"
     rows = (part_a(pathlib.Path(a.target), [float(x) for x in a.mult.split(",")]) if a.part == "partA"
             else part_b(a.target, a.trace, [int(x) for x in a.conc.split(",")], a.mean))

@@ -37,14 +37,14 @@ from multiprocessing import Pool
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-STD_EDGE = (0.9, 1.34, 1.79)        # standard package: typical, midway, envelope top
+STD_EDGE = (0.9, 1.79)              # standard package: typical, envelope top
 ADV_EDGE = (5.27,)                  # advanced package: typical
 CAPS = (32,)
 # Evaluator v4: per-die bandwidth is capped by the column path (search/device.py COLUMN_PATH), so each density is
 # paired with its class's maximum bandwidth (a lower bandwidth only adds dies for the same GB/s).
 DEV_PAIRS = ((0.565, 51.2), (0.431, 51.2), (0.25, 120.0), (0.213, 120.0), (0.198, 150.0), (0.17, 150.0))
-UNITS = (8, 16, 24, 32, 40, 48, 56, 64)
-FPB = (100, 150, 220, 320)
+UNITS = (16, 32, 48, 64)
+FPB = (150, 320)
 CHIPS = (4, 6, 8, 10, 12, 14, 16, 20, 24, 32, 40, 48)
 LANES = 24
 TYPICAL_EDGE = {"standard": 0.9, "advanced": 5.27}

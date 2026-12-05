@@ -1,0 +1,6 @@
+usage: aisim [-h] [--version]
+             {predict,recommend,onboard,perf-model,data,init,fetch} ...
+aisim: error: /Users/kamil/decode-chassis/results/EXP13/runs/B_gpu_conv_c128.yaml: 1 validation error for CorePredictionConfig
+traffic
+  Value error, trace traffic only accepts max_virtual_time_seconds [type=value_error, input_value={'source': {'type': 'trac...op': {'requests': 2000}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.12/v/value_error

@@ -1,0 +1,8 @@
+{"target": "results/EXP13/tables/gddr7_exp10_r1.json", "trace": "conv", "mean": true, "concurrency": 62, "output_tok_s": 2103.58601836858, "median_tpot_ms": 28.517522643874603, "p90_tpot_ms": 28.529596492877495, "n_runs": 7}
+{"target": "results/EXP13/tables/gddr7_exp10_r1.json", "trace": "conv", "mean": false, "concurrency": 59, "output_tok_s": 2002.7812067689306, "median_tpot_ms": 28.516103807691923, "p90_tpot_ms": 29.023165251851903, "n_runs": 7}
+{"target": "gpu", "trace": "conv", "mean": true, "concurrency": 463, "output_tok_s": 15745.975314177107, "median_tpot_ms": 28.468616601138613, "p90_tpot_ms": 28.474015065527055, "n_runs": 9}
+{"target": "gpu", "trace": "conv", "mean": false, "concurrency": 408, "output_tok_s": 13711.388304065456, "median_tpot_ms": 28.540551162430905, "p90_tpot_ms": 28.7957962272726, "n_runs": 8}
+{"target": "results/EXP13/tables/gddr7_exp10_r1.json", "trace": "tool", "mean": true, "concurrency": 81, "output_tok_s": 2702.257065813126, "median_tpot_ms": 28.48657103846155, "p90_tpot_ms": 28.509039252747264, "n_runs": 6}
+{"target": "results/EXP13/tables/gddr7_exp10_r1.json", "trace": "tool", "mean": false, "concurrency": 66, "output_tok_s": 2226.5404438658015, "median_tpot_ms": 28.50279772222307, "p90_tpot_ms": 29.27890087114099, "n_runs": 7}
+{"target": "gpu", "trace": "tool", "mean": true, "concurrency": 531, "output_tok_s": 17866.80021672788, "median_tpot_ms": 28.466882164835166, "p90_tpot_ms": 28.47513510989036, "n_runs": 9}
+{"target": "gpu", "trace": "tool", "mean": false, "concurrency": 436, "output_tok_s": 13833.610652001766, "median_tpot_ms": 28.348221949999605, "p90_tpot_ms": 28.995710235294236, "n_runs": 9}

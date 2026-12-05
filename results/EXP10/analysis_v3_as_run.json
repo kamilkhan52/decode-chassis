@@ -1,0 +1,1089 @@
+{
+ "verdict": {
+  "best": 1.3961,
+  "best_family": "custom_dram:standard",
+  "best_heldout": 1.1984,
+  "seed_best": 0.7382,
+  "seed_best_name": "custom_dram_d2d",
+  "seed_best_heldout": 0.7644,
+  "threshold": 0.812,
+  "search_ratio": 1.8912,
+  "heldout_ratio": 1.5678,
+  "retention": 0.829,
+  "adds_value": false,
+  "s3_candidates": [
+   {
+    "name": "top1 it315 isl3",
+    "family": "custom_dram:standard",
+    "search": 1.3961,
+    "heldout": 1.1984
+   },
+   {
+    "name": "top2 it307 isl3",
+    "family": "custom_dram:standard",
+    "search": 1.3952,
+    "heldout": 1.202
+   },
+   {
+    "name": "top3 it314 isl2",
+    "family": "custom_dram:standard",
+    "search": 1.3951,
+    "heldout": 1.1922
+   },
+   {
+    "name": "top4 it305 isl2",
+    "family": "custom_dram:standard",
+    "search": 1.393,
+    "heldout": 1.1827
+   },
+   {
+    "name": "top5 it301 isl0",
+    "family": "custom_dram:standard",
+    "search": 1.3929,
+    "heldout": 1.1826
+   },
+   {
+    "name": "family best it97",
+    "family": "custom_dram:advanced",
+    "search": 1.1134,
+    "heldout": 0.9405
+   }
+  ],
+  "top10_families": [
+   "custom_dram:standard"
+  ],
+  "diversity_ok": false,
+  "top10_memory_types": [
+   "custom_dram"
+  ],
+  "n_programs": 265,
+  "n_distinct": 80,
+  "family_counts": {
+   "custom_dram:standard": 56,
+   "custom_dram:advanced": 9,
+   "gddr7": 14,
+   "lpddr5x": 1
+  },
+  "proposals": {
+   "calls": 316,
+   "failed": 0,
+   "failure_kinds": {},
+   "output_tokens": 752204,
+   "usage_limit": false
+  }
+ },
+ "rows": [
+  {
+   "kind": "seed",
+   "name": "custom_dram_d2d",
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 24.0,
+     "bit_density_gbit_mm2": 0.431,
+     "bandwidth_per_die_gbs": 256.0,
+     "d2d_tbps_per_mm": 0.9
+    },
+    "capacity_gb_per_unit": 3.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 16,
+    "serdes_lanes": 8,
+    "chips": 24,
+    "flop_per_byte": 200.0
+   },
+   "search": 0.7382,
+   "search_ratios": {
+    "deepseek_v3_35": 0.6818,
+    "qwen3_235b_35": 1.0663,
+    "llama31_70b_35": 0.9157,
+    "deepseek_v32_35_128k": 0.4462
+   },
+   "heldout_workloads": 0.7644,
+   "heldout_ratios": {
+    "kimi_k2_35": 0.5838,
+    "qwen35_397b_35": 0.9392,
+    "gpt_oss_120b_35": 1.3882,
+    "deepseek_v3_20": 0.8559,
+    "deepseek_v3_75": 0.5295,
+    "deepseek_v32_35_64k": 0.463,
+    "deepseek_v3_35_128k": 0.9545
+   },
+   "prices_low": 1.027,
+   "prices_high": 0.5287,
+   "dram_shock": 0.6648,
+   "launch_day": {
+    "0.078": 0.4896,
+    "0.162": 0.6362
+   },
+   "all_favourable": 1.2068,
+   "all_unfavourable": 0.4678,
+   "power_kw": 9.31,
+   "power_kw_provisioned": 11.85,
+   "capacity_tb": 1.152,
+   "bandwidth_tbs": 98.3,
+   "cost": {
+    "die_mm2": 492.55,
+    "pad_limited": true,
+    "chip_w": 325.769,
+    "mem_gb_total": 1152.0,
+    "bw_total_tbs": 98.304,
+    "fp8_total_pf": 19.661,
+    "power_w": 9306.467,
+    "board_m2": 0.16,
+    "price_usd": 126329.842,
+    "package_mm2": 1747.583
+   },
+   "edges": []
+  },
+  {
+   "kind": "seed",
+   "name": "custom_dram_interposer",
+   "family": "custom_dram:advanced",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "advanced",
+     "die_capacity_gbit": 24.0,
+     "bit_density_gbit_mm2": 0.431,
+     "bandwidth_per_die_gbs": 410.0,
+     "d2d_tbps_per_mm": 5.0
+    },
+    "capacity_gb_per_unit": 3.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 8,
+    "serdes_lanes": 8,
+    "chips": 28,
+    "flop_per_byte": 150.0
+   },
+   "search": 0.3985,
+   "search_ratios": {
+    "deepseek_v3_35": 0.2645,
+    "qwen3_235b_35": 0.7286,
+    "llama31_70b_35": 0.7411,
+    "deepseek_v32_35_128k": 0.1766
+   },
+   "heldout_workloads": 0.3888,
+   "heldout_ratios": {
+    "kimi_k2_35": 0.242,
+    "qwen35_397b_35": 0.7712,
+    "gpt_oss_120b_35": 1.0374,
+    "deepseek_v3_20": 0.2412,
+    "deepseek_v3_75": 0.3446,
+    "deepseek_v32_35_64k": 0.1496,
+    "deepseek_v3_35_128k": 0.5579
+   },
+   "prices_low": 0.5418,
+   "prices_high": 0.296,
+   "dram_shock": 0.3785,
+   "launch_day": {
+    "0.078": 0.3103,
+    "0.162": 0.373
+   },
+   "all_favourable": 0.7159,
+   "all_unfavourable": 0.247,
+   "power_kw": 7.71,
+   "power_kw_provisioned": 9.85,
+   "capacity_tb": 0.672,
+   "bandwidth_tbs": 91.84,
+   "cost": {
+    "die_mm2": 197.176,
+    "pad_limited": false,
+    "chip_w": 220.527,
+    "mem_gb_total": 672.0,
+    "bw_total_tbs": 91.84,
+    "fp8_total_pf": 13.776,
+    "power_w": 7710.768,
+    "board_m2": 0.134,
+    "price_usd": 164428.116,
+    "package_mm2": 783.777
+   },
+   "edges": [
+    "device.bandwidth_per_die_gbs=410.0 at envelope bound [256, 410] (dram_activation_limited_bandwidth_per_die_GBps)"
+   ]
+  },
+  {
+   "kind": "seed",
+   "name": "gddr7_chassis",
+   "family": "gddr7",
+   "design": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 6.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 8,
+    "chips": 24,
+    "flop_per_byte": 500.0
+   },
+   "search": 0.4291,
+   "search_ratios": {
+    "deepseek_v3_35": 0.4608,
+    "qwen3_235b_35": 0.2524,
+    "llama31_70b_35": 0.3957,
+    "deepseek_v32_35_128k": 0.7366
+   },
+   "heldout_workloads": 0.4253,
+   "heldout_ratios": {
+    "kimi_k2_35": 0.1627,
+    "qwen35_397b_35": 0.3581,
+    "gpt_oss_120b_35": 0.8284,
+    "deepseek_v3_20": 0.7036,
+    "deepseek_v3_75": 0.1643,
+    "deepseek_v32_35_64k": 0.5634,
+    "deepseek_v3_35_128k": 0.8007
+   },
+   "prices_low": 0.5508,
+   "prices_high": 0.312,
+   "dram_shock": 0.3879,
+   "launch_day": {
+    "0.078": 0.2814,
+    "0.162": 0.3614
+   },
+   "all_favourable": 0.6627,
+   "all_unfavourable": 0.2452,
+   "power_kw": 9.86,
+   "power_kw_provisioned": 12.94,
+   "capacity_tb": 2.304,
+   "bandwidth_tbs": 46.08,
+   "cost": {
+    "die_mm2": 481.932,
+    "pad_limited": true,
+    "chip_w": 348.64,
+    "mem_gb_total": 2304.0,
+    "bw_total_tbs": 46.08,
+    "fp8_total_pf": 23.04,
+    "power_w": 9855.36,
+    "board_m2": 0.316,
+    "price_usd": 121609.512
+   },
+   "edges": [
+    "pin_rate_gbps=30.0 at envelope high 30"
+   ]
+  },
+  {
+   "kind": "seed",
+   "name": "lpddr5x_chassis",
+   "family": "lpddr5x",
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 48,
+    "serdes_lanes": 8,
+    "chips": 32,
+    "flop_per_byte": 250.0
+   },
+   "search": 0.1291,
+   "search_ratios": {
+    "deepseek_v3_35": 0.1327,
+    "qwen3_235b_35": 0.0688,
+    "llama31_70b_35": 0.1387,
+    "deepseek_v32_35_128k": 0.2195
+   },
+   "heldout_workloads": 0.1515,
+   "heldout_ratios": {
+    "kimi_k2_35": 0.0726,
+    "qwen35_397b_35": 0.1017,
+    "gpt_oss_120b_35": 0.3911,
+    "deepseek_v3_20": 0.2097,
+    "deepseek_v3_75": 0.0734,
+    "deepseek_v32_35_64k": 0.177,
+    "deepseek_v3_35_128k": 0.2323
+   },
+   "prices_low": 0.1719,
+   "prices_high": 0.0955,
+   "dram_shock": 0.1034,
+   "launch_day": {
+    "0.078": 0.0767,
+    "0.162": 0.1011
+   },
+   "all_favourable": 0.1877,
+   "all_unfavourable": 0.0763,
+   "power_kw": 5.12,
+   "power_kw_provisioned": 6.5,
+   "capacity_tb": 6.144,
+   "bandwidth_tbs": 29.49,
+   "cost": {
+    "die_mm2": 313.915,
+    "pad_limited": true,
+    "chip_w": 110.483,
+    "mem_gb_total": 6144.0,
+    "bw_total_tbs": 29.491,
+    "fp8_total_pf": 7.373,
+    "power_w": 5119.462,
+    "board_m2": 0.377,
+    "price_usd": 204855.099
+   },
+   "edges": []
+  },
+  {
+   "kind": "top",
+   "name": "top1 it315 isl3",
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 313.1,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 20,
+    "chips": 13,
+    "flop_per_byte": 170.5
+   },
+   "search": 1.3961,
+   "search_ratios": {
+    "deepseek_v3_35": 0.9217,
+    "qwen3_235b_35": 1.7564,
+    "llama31_70b_35": 2.3339,
+    "deepseek_v32_35_128k": 1.0054
+   },
+   "heldout_workloads": 1.1984,
+   "heldout_ratios": {
+    "kimi_k2_35": 1.3423,
+    "qwen35_397b_35": 1.3951,
+    "gpt_oss_120b_35": 1.863,
+    "deepseek_v3_20": 1.0175,
+    "deepseek_v3_75": 0.9764,
+    "deepseek_v32_35_64k": 0.9514,
+    "deepseek_v3_35_128k": 1.0764
+   },
+   "prices_low": 1.9339,
+   "prices_high": 0.9765,
+   "dram_shock": 1.2663,
+   "launch_day": {
+    "0.078": 0.8464,
+    "0.162": 1.154
+   },
+   "all_favourable": 2.2691,
+   "all_unfavourable": 0.0,
+   "power_kw": 10.98,
+   "power_kw_provisioned": 14.0,
+   "capacity_tb": 1.664,
+   "bandwidth_tbs": 130.25,
+   "cost": {
+    "die_mm2": 799.843,
+    "pad_limited": true,
+    "chip_w": 722.257,
+    "mem_gb_total": 1664.0,
+    "bw_total_tbs": 130.25,
+    "fp8_total_pf": 22.208,
+    "power_w": 10979.347,
+    "board_m2": 0.117,
+    "price_usd": 143737.381,
+    "package_mm2": 3242.148
+   },
+   "edges": [
+    "device.die_capacity_gbit=32.0 at envelope bound [8, 32] (dram_die_capacity_Gb)",
+    "device.bit_density_gbit_mm2=0.565 at envelope bound [0.213, 0.565] (ddr5_bit_density_Gb_per_mm2)",
+    "device.d2d_tbps_per_mm=1.79 at envelope bound [0.224, 1.79] (d2d_shoreline_standard_package)"
+   ],
+   "iteration": 315,
+   "island": 3,
+   "program_id": "e1d8821b-5aca-463e-8aec-c39878ff937f"
+  },
+  {
+   "kind": "top",
+   "name": "top2 it307 isl3",
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 323.1,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 31,
+    "serdes_lanes": 20,
+    "chips": 13,
+    "flop_per_byte": 170.0
+   },
+   "search": 1.3952,
+   "search_ratios": {
+    "deepseek_v3_35": 0.9264,
+    "qwen3_235b_35": 1.769,
+    "llama31_70b_35": 2.3498,
+    "deepseek_v32_35_128k": 0.984
+   },
+   "heldout_workloads": 1.202,
+   "heldout_ratios": {
+    "kimi_k2_35": 1.3499,
+    "qwen35_397b_35": 1.4049,
+    "gpt_oss_120b_35": 1.8747,
+    "deepseek_v3_20": 1.0226,
+    "deepseek_v3_75": 0.9814,
+    "deepseek_v32_35_64k": 0.939,
+    "deepseek_v3_35_128k": 1.0818
+   },
+   "prices_low": 1.9285,
+   "prices_high": 0.9757,
+   "dram_shock": 1.2681,
+   "launch_day": {
+    "0.078": 0.8508,
+    "0.162": 1.155
+   },
+   "all_favourable": 2.2636,
+   "all_unfavourable": 0.0,
+   "power_kw": 10.96,
+   "power_kw_provisioned": 13.97,
+   "capacity_tb": 1.612,
+   "bandwidth_tbs": 130.21,
+   "cost": {
+    "die_mm2": 799.382,
+    "pad_limited": true,
+    "chip_w": 720.894,
+    "mem_gb_total": 1612.0,
+    "bw_total_tbs": 130.209,
+    "fp8_total_pf": 22.136,
+    "power_w": 10961.628,
+    "board_m2": 0.116,
+    "price_usd": 142282.52,
+    "package_mm2": 3173.597
+   },
+   "edges": [
+    "device.die_capacity_gbit=32.0 at envelope bound [8, 32] (dram_die_capacity_Gb)",
+    "device.bit_density_gbit_mm2=0.565 at envelope bound [0.213, 0.565] (ddr5_bit_density_Gb_per_mm2)",
+    "device.d2d_tbps_per_mm=1.79 at envelope bound [0.224, 1.79] (d2d_shoreline_standard_package)"
+   ],
+   "iteration": 307,
+   "island": 3,
+   "program_id": "430dfe2b-93e1-4620-a79f-af474d4d6860"
+  },
+  {
+   "kind": "top",
+   "name": "top3 it314 isl2",
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 303.5,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 33,
+    "serdes_lanes": 20,
+    "chips": 13,
+    "flop_per_byte": 170.0
+   },
+   "search": 1.3951,
+   "search_ratios": {
+    "deepseek_v3_35": 0.9141,
+    "qwen3_235b_35": 1.7455,
+    "llama31_70b_35": 2.3184,
+    "deepseek_v32_35_128k": 1.0242
+   },
+   "heldout_workloads": 1.1922,
+   "heldout_ratios": {
+    "kimi_k2_35": 1.3319,
+    "qwen35_397b_35": 1.3862,
+    "gpt_oss_120b_35": 1.8496,
+    "deepseek_v3_20": 1.009,
+    "deepseek_v3_75": 0.9683,
+    "deepseek_v32_35_64k": 0.9613,
+    "deepseek_v3_35_128k": 1.0673
+   },
+   "prices_low": 1.9377,
+   "prices_high": 0.9758,
+   "dram_shock": 1.2626,
+   "launch_day": {
+    "0.078": 0.8395,
+    "0.162": 1.1512
+   },
+   "all_favourable": 2.2721,
+   "all_unfavourable": 0.0,
+   "power_kw": 10.96,
+   "power_kw_provisioned": 13.97,
+   "capacity_tb": 1.716,
+   "bandwidth_tbs": 130.2,
+   "cost": {
+    "die_mm2": 799.293,
+    "pad_limited": true,
+    "chip_w": 720.854,
+    "mem_gb_total": 1716.0,
+    "bw_total_tbs": 130.202,
+    "fp8_total_pf": 22.134,
+    "power_w": 10961.098,
+    "board_m2": 0.118,
+    "price_usd": 145123.574,
+    "package_mm2": 3309.412
+   },
+   "edges": [
+    "device.die_capacity_gbit=32.0 at envelope bound [8, 32] (dram_die_capacity_Gb)",
+    "device.bit_density_gbit_mm2=0.565 at envelope bound [0.213, 0.565] (ddr5_bit_density_Gb_per_mm2)",
+    "device.d2d_tbps_per_mm=1.79 at envelope bound [0.224, 1.79] (d2d_shoreline_standard_package)"
+   ],
+   "iteration": 314,
+   "island": 2,
+   "program_id": "44cb4299-27ae-466f-9ab5-a1c32124e10d"
+  },
+  {
+   "kind": "top",
+   "name": "top4 it305 isl2",
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 286.25,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 35,
+    "serdes_lanes": 20,
+    "chips": 13,
+    "flop_per_byte": 170.0
+   },
+   "search": 1.393,
+   "search_ratios": {
+    "deepseek_v3_35": 0.9022,
+    "qwen3_235b_35": 1.7227,
+    "llama31_70b_35": 2.289,
+    "deepseek_v32_35_128k": 1.0584
+   },
+   "heldout_workloads": 1.1827,
+   "heldout_ratios": {
+    "kimi_k2_35": 1.3148,
+    "qwen35_397b_35": 1.3681,
+    "gpt_oss_120b_35": 1.826,
+    "deepseek_v3_20": 0.9959,
+    "deepseek_v3_75": 0.9558,
+    "deepseek_v32_35_64k": 0.9829,
+    "deepseek_v3_35_128k": 1.0535
+   },
+   "prices_low": 1.9439,
+   "prices_high": 0.9743,
+   "dram_shock": 1.2554,
+   "launch_day": {
+    "0.078": 0.8287,
+    "0.162": 1.1462
+   },
+   "all_favourable": 2.2771,
+   "all_unfavourable": 0.0,
+   "power_kw": 10.96,
+   "power_kw_provisioned": 13.98,
+   "capacity_tb": 1.82,
+   "bandwidth_tbs": 130.24,
+   "cost": {
+    "die_mm2": 799.776,
+    "pad_limited": true,
+    "chip_w": 721.075,
+    "mem_gb_total": 1820.0,
+    "bw_total_tbs": 130.244,
+    "fp8_total_pf": 22.141,
+    "power_w": 10963.97,
+    "board_m2": 0.12,
+    "price_usd": 147993.68,
+    "package_mm2": 3445.956
+   },
+   "edges": [
+    "device.die_capacity_gbit=32.0 at envelope bound [8, 32] (dram_die_capacity_Gb)",
+    "device.bit_density_gbit_mm2=0.565 at envelope bound [0.213, 0.565] (ddr5_bit_density_Gb_per_mm2)",
+    "device.d2d_tbps_per_mm=1.79 at envelope bound [0.224, 1.79] (d2d_shoreline_standard_package)"
+   ],
+   "iteration": 305,
+   "island": 2,
+   "program_id": "ded11528-688f-4e6d-acbf-8aa2cdb42a01"
+  },
+  {
+   "kind": "top",
+   "name": "top5 it301 isl0",
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 286.2,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 35,
+    "serdes_lanes": 20,
+    "chips": 13,
+    "flop_per_byte": 170.0
+   },
+   "search": 1.3929,
+   "search_ratios": {
+    "deepseek_v3_35": 0.9021,
+    "qwen3_235b_35": 1.7227,
+    "llama31_70b_35": 2.2885,
+    "deepseek_v32_35_128k": 1.0584
+   },
+   "heldout_workloads": 1.1826,
+   "heldout_ratios": {
+    "kimi_k2_35": 1.3146,
+    "qwen35_397b_35": 1.3681,
+    "gpt_oss_120b_35": 1.8257,
+    "deepseek_v3_20": 0.9958,
+    "deepseek_v3_75": 0.9557,
+    "deepseek_v32_35_64k": 0.9829,
+    "deepseek_v3_35_128k": 1.0534
+   },
+   "prices_low": 1.9437,
+   "prices_high": 0.9743,
+   "dram_shock": 1.2554,
+   "launch_day": {
+    "0.078": 0.8286,
+    "0.162": 1.1461
+   },
+   "all_favourable": 2.2769,
+   "all_unfavourable": 0.0,
+   "power_kw": 10.96,
+   "power_kw_provisioned": 13.97,
+   "capacity_tb": 1.82,
+   "bandwidth_tbs": 130.22,
+   "cost": {
+    "die_mm2": 799.516,
+    "pad_limited": true,
+    "chip_w": 720.956,
+    "mem_gb_total": 1820.0,
+    "bw_total_tbs": 130.221,
+    "fp8_total_pf": 22.138,
+    "power_w": 10962.424,
+    "board_m2": 0.12,
+    "price_usd": 147978.627,
+    "package_mm2": 3445.625
+   },
+   "edges": [
+    "device.die_capacity_gbit=32.0 at envelope bound [8, 32] (dram_die_capacity_Gb)",
+    "device.bit_density_gbit_mm2=0.565 at envelope bound [0.213, 0.565] (ddr5_bit_density_Gb_per_mm2)",
+    "device.d2d_tbps_per_mm=1.79 at envelope bound [0.224, 1.79] (d2d_shoreline_standard_package)"
+   ],
+   "iteration": 301,
+   "island": 0,
+   "program_id": "dc89d051-8751-491d-a214-ad5d38f72fb3"
+  },
+  {
+   "kind": "family",
+   "name": "family best it97",
+   "family": "custom_dram:advanced",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "advanced",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 410.0,
+     "d2d_tbps_per_mm": 4.0
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 28,
+    "serdes_lanes": 10,
+    "chips": 20,
+    "flop_per_byte": 63.6
+   },
+   "search": 1.1134,
+   "search_ratios": {
+    "deepseek_v3_35": 0.5498,
+    "qwen3_235b_35": 1.5477,
+    "llama31_70b_35": 2.1437,
+    "deepseek_v32_35_128k": 0.8425
+   },
+   "heldout_workloads": 0.9405,
+   "heldout_ratios": {
+    "kimi_k2_35": 1.0029,
+    "qwen35_397b_35": 1.4177,
+    "gpt_oss_120b_35": 2.1275,
+    "deepseek_v3_20": 0.604,
+    "deepseek_v3_75": 0.659,
+    "deepseek_v32_35_64k": 0.7269,
+    "deepseek_v3_35_128k": 0.7436
+   },
+   "prices_low": 1.5471,
+   "prices_high": 0.8407,
+   "dram_shock": 0.999,
+   "launch_day": {
+    "0.078": 0.5308,
+    "0.162": 0.8453
+   },
+   "all_favourable": 1.9169,
+   "all_unfavourable": 0.7125,
+   "power_kw": 10.95,
+   "power_kw_provisioned": 13.99,
+   "capacity_tb": 2.24,
+   "bandwidth_tbs": 229.6,
+   "cost": {
+    "die_mm2": 293.052,
+    "pad_limited": false,
+    "chip_w": 472.621,
+    "mem_gb_total": 2240.0,
+    "bw_total_tbs": 229.6,
+    "fp8_total_pf": 14.603,
+    "power_w": 10952.418,
+    "board_m2": 0.139,
+    "price_usd": 182624.045,
+    "package_mm2": 2309.775
+   },
+   "edges": [
+    "device.die_capacity_gbit=32.0 at envelope bound [8, 32] (dram_die_capacity_Gb)",
+    "device.bit_density_gbit_mm2=0.565 at envelope bound [0.213, 0.565] (ddr5_bit_density_Gb_per_mm2)",
+    "device.bandwidth_per_die_gbs=410.0 at envelope bound [256, 410] (dram_activation_limited_bandwidth_per_die_GBps)"
+   ],
+   "iteration": 97,
+   "island": 1,
+   "program_id": "5d3daecc-3065-4763-8754-901d3c57921c"
+  },
+  {
+   "kind": "family",
+   "name": "family best it0",
+   "family": "gddr7",
+   "design": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 323.0
+   },
+   "search": 0.5591,
+   "search_ratios": {
+    "deepseek_v3_35": 0.5363,
+    "qwen3_235b_35": 0.5278,
+    "llama31_70b_35": 0.5548,
+    "deepseek_v32_35_128k": 0.6222
+   },
+   "heldout_workloads": 0.5234,
+   "heldout_ratios": {
+    "kimi_k2_35": 0.1832,
+    "qwen35_397b_35": 0.5624,
+    "gpt_oss_120b_35": 1.043,
+    "deepseek_v3_20": 0.7219,
+    "deepseek_v3_75": 0.3194,
+    "deepseek_v32_35_64k": 0.6316,
+    "deepseek_v3_35_128k": 0.6873
+   },
+   "prices_low": 0.7376,
+   "prices_high": 0.375,
+   "dram_shock": 0.5185,
+   "launch_day": {
+    "0.078": 0.358,
+    "0.162": 0.4591
+   },
+   "all_favourable": 0.894,
+   "all_unfavourable": 0.2901,
+   "power_kw": 10.56,
+   "power_kw_provisioned": 13.98,
+   "capacity_tb": 2.048,
+   "bandwidth_tbs": 61.44,
+   "cost": {
+    "die_mm2": 499.128,
+    "pad_limited": true,
+    "chip_w": 274.477,
+    "mem_gb_total": 2048.0,
+    "bw_total_tbs": 61.44,
+    "fp8_total_pf": 19.845,
+    "power_w": 10559.258,
+    "board_m2": 0.423,
+    "price_usd": 155048.689
+   },
+   "edges": [
+    "pin_rate_gbps=30.0 at envelope high 30"
+   ],
+   "iteration": 0,
+   "island": 0,
+   "program_id": "9ce32561-9ba2-4fc5-a7f7-9227bdbe83ca"
+  },
+  {
+   "kind": "family",
+   "name": "family best it0",
+   "family": "lpddr5x",
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 48,
+    "serdes_lanes": 8,
+    "chips": 32,
+    "flop_per_byte": 250.0
+   },
+   "search": 0.1291,
+   "search_ratios": {
+    "deepseek_v3_35": 0.1327,
+    "qwen3_235b_35": 0.0688,
+    "llama31_70b_35": 0.1387,
+    "deepseek_v32_35_128k": 0.2195
+   },
+   "heldout_workloads": 0.1515,
+   "heldout_ratios": {
+    "kimi_k2_35": 0.0726,
+    "qwen35_397b_35": 0.1017,
+    "gpt_oss_120b_35": 0.3911,
+    "deepseek_v3_20": 0.2097,
+    "deepseek_v3_75": 0.0734,
+    "deepseek_v32_35_64k": 0.177,
+    "deepseek_v3_35_128k": 0.2323
+   },
+   "prices_low": 0.1719,
+   "prices_high": 0.0955,
+   "dram_shock": 0.1034,
+   "launch_day": {
+    "0.078": 0.0767,
+    "0.162": 0.1011
+   },
+   "all_favourable": 0.1877,
+   "all_unfavourable": 0.0763,
+   "power_kw": 5.12,
+   "power_kw_provisioned": 6.5,
+   "capacity_tb": 6.144,
+   "bandwidth_tbs": 29.49,
+   "cost": {
+    "die_mm2": 313.915,
+    "pad_limited": true,
+    "chip_w": 110.483,
+    "mem_gb_total": 6144.0,
+    "bw_total_tbs": 29.491,
+    "fp8_total_pf": 7.373,
+    "power_w": 5119.462,
+    "board_m2": 0.377,
+    "price_usd": 204855.099
+   },
+   "edges": [],
+   "iteration": 0,
+   "island": 3,
+   "program_id": "4eb4efe0-1542-48a2-9bea-7b3e09d2c404"
+  }
+ ],
+ "top10": [
+  {
+   "score": 1.3961,
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 313.1,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 20,
+    "chips": 13,
+    "flop_per_byte": 170.5
+   },
+   "iteration": 315,
+   "island": 3
+  },
+  {
+   "score": 1.3952,
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 323.1,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 31,
+    "serdes_lanes": 20,
+    "chips": 13,
+    "flop_per_byte": 170.0
+   },
+   "iteration": 307,
+   "island": 3
+  },
+  {
+   "score": 1.3951,
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 303.5,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 33,
+    "serdes_lanes": 20,
+    "chips": 13,
+    "flop_per_byte": 170.0
+   },
+   "iteration": 314,
+   "island": 2
+  },
+  {
+   "score": 1.393,
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 286.25,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 35,
+    "serdes_lanes": 20,
+    "chips": 13,
+    "flop_per_byte": 170.0
+   },
+   "iteration": 305,
+   "island": 2
+  },
+  {
+   "score": 1.3929,
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 286.2,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 35,
+    "serdes_lanes": 20,
+    "chips": 13,
+    "flop_per_byte": 170.0
+   },
+   "iteration": 301,
+   "island": 0
+  },
+  {
+   "score": 1.3824,
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 286.2,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 35,
+    "serdes_lanes": 20,
+    "chips": 14,
+    "flop_per_byte": 145.0
+   },
+   "iteration": 0,
+   "island": 0
+  },
+  {
+   "score": 1.3797,
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 286.25,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 35,
+    "serdes_lanes": 20,
+    "chips": 12,
+    "flop_per_byte": 197.0
+   },
+   "iteration": 313,
+   "island": 1
+  },
+  {
+   "score": 1.3796,
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 286.2,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 35,
+    "serdes_lanes": 20,
+    "chips": 12,
+    "flop_per_byte": 197.0
+   },
+   "iteration": 272,
+   "island": 1
+  },
+  {
+   "score": 1.3795,
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 294.5,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 34,
+    "serdes_lanes": 20,
+    "chips": 12,
+    "flop_per_byte": 197.0
+   },
+   "iteration": 295,
+   "island": 2
+  },
+  {
+   "score": 1.3792,
+   "family": "custom_dram:standard",
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 294.6,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 34,
+    "serdes_lanes": 20,
+    "chips": 12,
+    "flop_per_byte": 196.0
+   },
+   "iteration": 266,
+   "island": 3
+  }
+ ]
+}

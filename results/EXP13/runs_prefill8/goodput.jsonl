@@ -1,0 +1,2 @@
+{"target": "results/EXP13/tables/gddr7_exp10_r1.json", "trace": "conv", "mean": true, "concurrency": 63, "output_tok_s": 2017.8183223407407, "median_tpot_ms": 28.526099729344725, "p90_tpot_ms": 28.540831396011377, "n_runs": 6}
+{"target": "results/EXP13/tables/gddr7_exp10_r1.json", "trace": "conv", "mean": true, "concurrency": 63, "output_tok_s": 2017.8183223407407, "median_tpot_ms": 28.526099729344725, "p90_tpot_ms": 28.540831396011377, "n_runs": 6}

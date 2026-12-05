@@ -1,0 +1,1 @@
+{"memory": "custom_dram", "device": {"package": "standard", "die_capacity_gbit": 32, "bit_density_gbit_mm2": 0.25, "bandwidth_per_die_gbs": 120.0, "d2d_tbps_per_mm": 0.9}, "units_per_chip": 32, "flop_per_byte": 320, "serdes_lanes": 24, "chips": 20}

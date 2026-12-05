@@ -51,5 +51,29 @@ Part B: 0.9–1.1 on both traces. Neither side should be KV-limited at 35 tok/s 
 27M tokens of KV per replica after weights, the B300 server more), so the trace mostly changes the mean context, which
 both step models price; the chassis's step is somewhat more attention-heavy, which leans slightly below 1 on Conv.
 
+## Amendments and deviations (recorded before the Part B numbers were read, except where stated)
+1. **Designs (04:20, before Part B).** EXP10's best custom-die design became inadmissible under evaluator v4 (per-die column
+   path; see docs/S1_evaluator_design.md), so design (a) is the best v4 custom-die design from the S3 grid
+   (`results/S3/reopt_v4`), and (b) is EXP10's best GDDR7 design (0.559, `results/EXP13/tables/exp10_best_gddr7.py`).
+   Part A used the GDDR7 seed's table (any valid design tests the plumbing).
+2. **Estimator label (Part A).** AISim's report needs an estimator name for every role; the provider config carries
+   `estimation_mode: chassis_table` (ignored by the provider).
+3. **Prefill servers 8 → 32 (Part B, after the first GPU runs were read).** With 8 B300 prefill servers the GPU decode side
+   was prefill-bound on the Conv lengths (TPOT flat at 23.8 ms, ~9.5k tok/s, from concurrency 655 to 2,213), which the
+   method forbids. All Part B runs were redone with 32; the first runs are kept in `results/EXP13/runs_prefill8/`.
+4. **Trace stop.** AISim accepts only a virtual-time stop for trace traffic; all 2,000 requests complete (checked).
+5. **Steady-window metric (Part B, after the first trace numbers were read).** Whole-run output throughput includes the
+   ramp and the drain; with concurrency ~400 and 2,000 requests the B300's drain is ~5 waves deep, and its whole-run
+   throughput was 8.95k tok/s against 13.7k in the window where the closed loop is full. That would have flattered the
+   chassis (concurrency ~60) by about 1.5×. Goodput and TPOT now come from the window [10 % of requests finished, last
+   arrival] (`tools/exp13_window.py`), and synthetic steady-state runs use 10× concurrency requests. Whole-run numbers are
+   kept in each run's JSON and the first runs in `results/EXP13/runs_wholerun/`.
+
 ## Result
-(not yet run)
+
+**Part A passes** (2026-12-05 04:15). GDDR7 seed table (3 replicas × 8 chips), synthetic 8,192 / 1,024, concurrency 0.5×, 1×,
+1.5× and 3× the model's operating batch: AISim's median TPOT is −0.47 %, −0.45 %, −0.40 % and −0.34 % from the table's step
+time at that batch and the mean context. The small negative bias is AISim's mean context in a running batch being slightly
+below isl + osl/2. The provider and its plumbing are correct.
+
+**Part B:** (running)

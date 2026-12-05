@@ -1,0 +1,54 @@
+{
+ "design": {
+  "memory": "gddr7",
+  "pin_rate_gbps": 30.0,
+  "capacity_gb_per_unit": 4.0,
+  "units_per_chip": 16,
+  "serdes_lanes": 12,
+  "chips": 32,
+  "flop_per_byte": 323.0
+ },
+ "score": {
+  "combined_score": 0.5591,
+  "ratio_deepseek_v3_35": 0.5363,
+  "ratio_qwen3_235b_35": 0.5278,
+  "ratio_llama31_70b_35": 0.5548,
+  "ratio_deepseek_v32_35_128k": 0.6222,
+  "feasible_unfavourable": true,
+  "capacity_tb": 2.048,
+  "bandwidth_tbs": 61.44,
+  "price_usd": 155049,
+  "power_kw": 10.56,
+  "power_kw_provisioned": 13.98,
+  "die_mm2": 499.1,
+  "usd_per_gbs": 2.52,
+  "capacity_bin": 0.6556649761518966,
+  "cost_bw_bin": 0.45100844526556766
+ },
+ "typical": {
+  "gddr7 pin rate 30.0 -> typical 28": {
+   "score": 0.5254,
+   "error": null
+  }
+ },
+ "unfavourable_tech_feasible": true,
+ "prices_high": 0.375,
+ "prices_low": 0.7376,
+ "nre": {
+  "NRE low $80M": {
+   "1,000 boxes": 0.41077072067309817,
+   "5,000 boxes": 0.5214415018237362,
+   "20,000 boxes": 0.5491844761487403
+  },
+  "NRE mid $200M": {
+   "1,000 boxes": 0.2938378924761874,
+   "5,000 boxes": 0.4735928305350675,
+   "20,000 boxes": 0.5349535391689195
+  },
+  "NRE high $450M": {
+   "1,000 boxes": 0.18444918715538067,
+   "5,000 boxes": 0.3975857779279111,
+   "20,000 boxes": 0.507553221721277
+  }
+ }
+}

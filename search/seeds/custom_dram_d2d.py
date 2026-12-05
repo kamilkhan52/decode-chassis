@@ -1,11 +1,12 @@
-"""Seed: a custom DRAM die (DDR5-class process, 24 Gb) attached to the chip by a UCIe-S-class die-to-die link on an
-organic substrate, 256 GB/s per die (the activation-limited ceiling of a 1 KB-page die), 16 dies per chip.
-v2 (2026-12-05): 200 FLOP per byte instead of 300, to meet the power-provisioning rule (11.9 kW with unfavourable
-energy inputs; v1 in seeds/v1/)."""
+"""Seed: a custom DRAM die on a UCIe-S-class die-to-die link (organic substrate).
+v4 (2026-12-05 session 9): per-die bandwidth is capped by the column path (search/device.py COLUMN_PATH), so the die
+trades density for a GDDR7-class datapath: 0.25 Gb/mm2, 120 GB/s, 32 dies per chip, edge density at the typical 0.9.
+The best point of the S3 v4 grid that is also buildable under unfavourable inputs (results/S3/reopt_v4, 0.644).
+Earlier versions (256 GB/s from a DDR5-density die, inadmissible under v4) are in seeds/v3/ and seeds/v1/."""
 
 
 def design():
     return {"memory": "custom_dram",
-            "device": {"package": "standard", "die_capacity_gbit": 24, "bit_density_gbit_mm2": 0.431,
-                       "bandwidth_per_die_gbs": 256, "d2d_tbps_per_mm": 0.9},
-            "units_per_chip": 16, "flop_per_byte": 200, "serdes_lanes": 8, "chips": 24}
+            "device": {"package": "standard", "die_capacity_gbit": 32, "bit_density_gbit_mm2": 0.25,
+                       "bandwidth_per_die_gbs": 120.0, "d2d_tbps_per_mm": 0.9},
+            "units_per_chip": 32, "flop_per_byte": 320, "serdes_lanes": 24, "chips": 20}

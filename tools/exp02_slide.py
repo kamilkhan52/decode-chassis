@@ -100,6 +100,9 @@ def main():
             "design cost at realistic volume (0.48× at 2,000 chassis) and per-kW throughput (0.39×) all count against it. The "
             "grouped-query and hybrid models (gpt-oss, Qwen3.5) still show 1.6–2.3×, because 98 TB/s of GDDR7 costs far less than "
             "64 TB/s of HBM. But their GPU side is modelled, not measured, and the gain shrinks with the attained memory efficiency. "
+            "A first check against measured GB200 and GB300 decode-only runs shows the model's GPU error for these models is "
+            "about ±2×: it under-rates GPUs on Qwen3.5 by 2–4×, which cuts Qwen3.5's advantage to about 1.35×, and over-rates "
+            "them on gpt-oss. "
             "An independent review found one capacity bug, now fixed, and pushed the GPU baseline harder (volume price, linear "
             "interpolation, energy, design cost). Next: speculative decoding on both sides, and checking the grouped-query models "
             "against measured decode-only GPU runs.")

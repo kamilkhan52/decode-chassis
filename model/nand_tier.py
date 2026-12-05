@@ -44,20 +44,24 @@ CHANNEL = dict(gtps=(4.8, 3.6, 2.4), cmd_s=(0.1e-6, 0.2e-6, 0.4e-6), ecc_s=(1e-6
                arr_pj_bit=(8.0, 20.0, 102.4), io_pj_bit=(0.87, 2.85, 3.69))  # envelope nand_array_read_energy, nand_io_energy
 
 
-def tier(kind: str, channels: int, dies_per_channel: int, scen: str = "mid", d_tokens: float = 1024) -> dict:
-    """Physical description of one chip's tier, in the units the step model uses."""
+def tier(kind: str, channels: int, dies_per_channel: int, scen: str = "mid", d_tokens: float = 1024,
+         cluster: float = 1.0) -> dict:
+    """Physical description of one chip's tier, in the units the step model uses. cluster: selected rows read per page
+    sense (1 = scattered, the preregistered assumption; > 1 = selected tokens share pages, a post-hoc sensitivity)."""
     t, c, i = TYPES[kind], CHANNEL, SCEN[scen]
     dies = channels * dies_per_channel
     return dict(kind=kind, channels=channels, dies=dies, cap=dies * t["die_gbit"] / 8 * 1e9, page=t["page"],
                 tR=t["tR"][i], planes=t["planes"], pe=t["pe"][i], rd=t["rd"][i], ppb=t["ppb"][i],
                 chan_Bps=c["gtps"][i] * 1e9 * 0.75, cmd_s=c["cmd_s"][i], ecc_s=c["ecc_s"][i], wa=c["wa"][i],
-                arr_pj_bit=c["arr_pj_bit"][i], io_pj_bit=c["io_pj_bit"][i], usd_gb=t["usd_gb"][i], d_tokens=d_tokens)
+                arr_pj_bit=c["arr_pj_bit"][i], io_pj_bit=c["io_pj_bit"][i], usd_gb=t["usd_gb"][i], d_tokens=d_tokens,
+                cluster=cluster)
 
 
 def sense_rate(kv: dict, row_bytes: float) -> float:
-    """Usable page senses per second for one chip (die limit vs channel limit, derated by UTIL)."""
+    """Usable page senses per second for one chip (die limit vs channel limit, derated by UTIL). Each sense delivers
+    kv['cluster'] rows of row_bytes."""
     die = kv["dies"] * kv["planes"] / kv["tR"]
-    chan = kv["channels"] / (row_bytes / kv["chan_Bps"] + kv["cmd_s"])
+    chan = kv["channels"] / (row_bytes * kv.get("cluster", 1.0) / kv["chan_Bps"] + kv["cmd_s"])
     return UTIL * min(die, chan)
 
 
@@ -79,7 +83,7 @@ def cost_power_area(kv: dict, scen: str, row_bytes: float = 576.0) -> dict:
     """Per-chip adders: NAND dies and attach (USD), die area and shoreline for the channels, board area, peak power."""
     c, i = CHANNEL, SCEN[scen]
     s = sense_rate(kv, row_bytes)
-    w = s * (kv["page"] * 8 * kv["arr_pj_bit"] + row_bytes * 8 * kv["io_pj_bit"]) * 1e-12 + kv["dies"] * 0.05
+    w = s * (kv["page"] * 8 * kv["arr_pj_bit"] + row_bytes * kv.get("cluster", 1.0) * 8 * kv["io_pj_bit"]) * 1e-12 + kv["dies"] * 0.05  # 0.05 W idle per die [estimate]
     return dict(usd=kv["cap"] / 1e9 * kv["usd_gb"] + kv["dies"] * c["attach_usd"][i],
                 mm2=kv["channels"] * c["mm2"][i], shore_mm=kv["channels"] * c["shore_mm"][i],
                 board_mm2=kv["dies"] * c["board_mm2_per_die"][i], w=w)

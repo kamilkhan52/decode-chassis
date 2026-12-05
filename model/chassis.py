@@ -79,8 +79,9 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
     kv, nx = None, dict(usd=0.0, mm2=0.0, shore_mm=0.0, board_mm2=0.0, w=0.0)
     if d.nand:                                                 # NAND latent-KV tier (model/nand_tier.py, EXP09)
         from model import nand_tier as NT
-        kv = NT.tier(d.nand[0], d.nand[1], d.nand[2], scen)
-        nx = NT.cost_power_area(kv, scen)
+        ts = d.nand[3] if len(d.nand) > 3 else scen            # optional: tier scenario and clustering (sensitivity)
+        kv = NT.tier(d.nand[0], d.nand[1], d.nand[2], ts, cluster=d.nand[4] if len(d.nand) > 4 else 1.0)
+        nx = NT.cost_power_area(kv, ts)
         area += nx["mm2"]
         shore += nx["shore_mm"]
     side_min = shore / (4 * S["usable_perimeter"])
@@ -218,7 +219,8 @@ def _tier_life_batch(dev, model_key, prec, gw, ep, dp, a, ctx, tpot_target, P, d
     latent_tok = kv_bytes_per_token(m, pr.kv_b, int(ctx)) - index_bytes_per_token(m)
     acc = step_time(dev, model_key, prec, gw, ep, dp, 1.0, ctx, P, attn_tp=a, draft=dr).accept
     u = 1 / tpot_target
-    s_max = NT.max_seqs_lifetime(dev["kv_tier"], latent_tok * ctx, m["layers"] * min(ctx, m["index_topk"]), u / acc, u)
+    s_max = NT.max_seqs_lifetime(dev["kv_tier"], latent_tok * ctx,
+                                 m["layers"] * min(ctx, m["index_topk"]) / dev["kv_tier"].get("cluster", 1.0), u / acc, u)
     aw = _attn_width(gw, dp, a)
     return s_max * gw / aw                        # per-device sequences = batch x attention width / group width
 

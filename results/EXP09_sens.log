@@ -1,0 +1,4 @@
+isl 131072 D  4096 gpu_equal_overheads  best 1.030 (0.47) none 1.030  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl 131072 D 65536 gpu_equal_overheads  best 1.030 (0.47) none 1.030  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl 131072 D  4096 reference            best 0.873 (0.40) none 0.873  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl 131072 D 65536 reference            best 0.873 (0.40) none 0.873  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes

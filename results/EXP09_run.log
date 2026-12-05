@@ -1,0 +1,16 @@
+isl 131072 D  1024 gpu_equal_overheads  best 1.030 (0.47) none 1.030  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl 131072 D  4096 gpu_equal_overheads  best 1.030 (0.47) none 1.030  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl 131072 D 16384 gpu_equal_overheads  best 1.030 (0.47) none 1.030  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl 131072 D 65536 gpu_equal_overheads  best 1.030 (0.47) none 1.030  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl 131072 D  1024 reference            best 0.873 (0.40) none 0.873  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl 131072 D  4096 reference            best 0.873 (0.40) none 0.873  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl 131072 D 16384 reference            best 0.873 (0.40) none 0.873  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl 131072 D 65536 reference            best 0.873 (0.40) none 0.873  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl  65536 D  1024 gpu_equal_overheads  best 0.790 (0.36) none 0.790  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl  65536 D  4096 gpu_equal_overheads  best 0.790 (0.36) none 0.790  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl  65536 D 16384 gpu_equal_overheads  best 0.790 (0.36) none 0.790  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl  65536 D 65536 gpu_equal_overheads  best 0.790 (0.36) none 0.790  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl  65536 D  1024 reference            best 0.656 (0.30) none 0.656  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl  65536 D  4096 reference            best 0.656 (0.30) none 0.656  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl  65536 D 16384 reference            best 0.656 (0.30) none 0.656  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes
+isl  65536 D 65536 reference            best 0.656 (0.30) none 0.656  gain 1.000  32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes

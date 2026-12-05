@@ -1,0 +1,730 @@
+{
+ "verdict": "does not pay",
+ "gains_128k_reference_D_le_16k": [
+  0.416,
+  0.583,
+  0.627
+ ],
+ "rows": [
+  {
+   "isl": 131072,
+   "setting": "gpu_equal_overheads",
+   "d_tokens": 1024,
+   "dram_only_4yr": 1.0303,
+   "dram_only_purchase": 1.3021,
+   "dram_only_throughput": 0.4673,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.4363,
+     "gain_4yr": 0.423,
+     "ratio_purchase": 0.457,
+     "gain_purchase": 0.351,
+     "design": "32 chips x 12 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes, NAND ll_slc 32 ch x 4 dies",
+     "batch": 208.8,
+     "nand_tb": 65.54,
+     "throughput": 0.295,
+     "attn_ms": 19.29
+    },
+    "slc": {
+     "ratio_4yr": 0.1978,
+     "gain_4yr": 0.192,
+     "ratio_purchase": 0.2186,
+     "gain_purchase": 0.168,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 77.0,
+     "nand_tb": 24.58,
+     "throughput": 0.1088,
+     "attn_ms": 29.6
+    },
+    "pslc": {
+     "ratio_4yr": 0.1978,
+     "gain_4yr": 0.192,
+     "ratio_purchase": 0.2105,
+     "gain_purchase": 0.162,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 76.2,
+     "nand_tb": 174.59,
+     "throughput": 0.1274,
+     "attn_ms": 15.16
+    }
+   }
+  },
+  {
+   "isl": 131072,
+   "setting": "gpu_equal_overheads",
+   "d_tokens": 4096,
+   "dram_only_4yr": 1.0303,
+   "dram_only_purchase": 1.3021,
+   "dram_only_throughput": 0.4673,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.6069,
+     "gain_4yr": 0.589,
+     "ratio_purchase": 0.7054,
+     "gain_purchase": 0.542,
+     "design": "32 chips x 12 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes, NAND ll_slc 32 ch x 1 dies",
+     "batch": 208.8,
+     "nand_tb": 16.38,
+     "throughput": 0.295,
+     "attn_ms": 19.29
+    },
+    "slc": {
+     "ratio_4yr": 0.1978,
+     "gain_4yr": 0.192,
+     "ratio_purchase": 0.2186,
+     "gain_purchase": 0.168,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 77.0,
+     "nand_tb": 24.58,
+     "throughput": 0.1088,
+     "attn_ms": 29.6
+    },
+    "pslc": {
+     "ratio_4yr": 0.2294,
+     "gain_4yr": 0.223,
+     "ratio_purchase": 0.2459,
+     "gain_purchase": 0.189,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 94.8,
+     "nand_tb": 174.59,
+     "throughput": 0.1478,
+     "attn_ms": 18.53
+    }
+   }
+  },
+  {
+   "isl": 131072,
+   "setting": "gpu_equal_overheads",
+   "d_tokens": 16384,
+   "dram_only_4yr": 1.0303,
+   "dram_only_purchase": 1.3021,
+   "dram_only_throughput": 0.4673,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.6393,
+     "gain_4yr": 0.62,
+     "ratio_purchase": 0.7416,
+     "gain_purchase": 0.57,
+     "design": "32 chips x 16 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND ll_slc 16 ch x 1 dies",
+     "batch": 190.5,
+     "nand_tb": 8.19,
+     "throughput": 0.2692,
+     "attn_ms": 27.82
+    },
+    "slc": {
+     "ratio_4yr": 0.1978,
+     "gain_4yr": 0.192,
+     "ratio_purchase": 0.2186,
+     "gain_purchase": 0.168,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 77.0,
+     "nand_tb": 24.58,
+     "throughput": 0.1088,
+     "attn_ms": 29.6
+    },
+    "pslc": {
+     "ratio_4yr": 0.2392,
+     "gain_4yr": 0.232,
+     "ratio_purchase": 0.2567,
+     "gain_purchase": 0.197,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 500 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 101.0,
+     "nand_tb": 174.59,
+     "throughput": 0.1626,
+     "attn_ms": 16.01
+    }
+   }
+  },
+  {
+   "isl": 131072,
+   "setting": "gpu_equal_overheads",
+   "d_tokens": 65536,
+   "dram_only_4yr": 1.0303,
+   "dram_only_purchase": 1.3021,
+   "dram_only_throughput": 0.4673,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.6393,
+     "gain_4yr": 0.62,
+     "ratio_purchase": 0.7416,
+     "gain_purchase": 0.57,
+     "design": "32 chips x 16 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND ll_slc 16 ch x 1 dies",
+     "batch": 190.5,
+     "nand_tb": 8.19,
+     "throughput": 0.2692,
+     "attn_ms": 27.82
+    },
+    "slc": {
+     "ratio_4yr": 0.1978,
+     "gain_4yr": 0.192,
+     "ratio_purchase": 0.2186,
+     "gain_purchase": 0.168,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 77.0,
+     "nand_tb": 24.58,
+     "throughput": 0.1088,
+     "attn_ms": 29.6
+    },
+    "pslc": {
+     "ratio_4yr": 0.2419,
+     "gain_4yr": 0.235,
+     "ratio_purchase": 0.2596,
+     "gain_purchase": 0.199,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 500 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 102.6,
+     "nand_tb": 174.59,
+     "throughput": 0.1644,
+     "attn_ms": 16.25
+    }
+   }
+  },
+  {
+   "isl": 131072,
+   "setting": "reference",
+   "d_tokens": 1024,
+   "dram_only_4yr": 0.8731,
+   "dram_only_purchase": 1.1035,
+   "dram_only_throughput": 0.396,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.3636,
+     "gain_4yr": 0.416,
+     "ratio_purchase": 0.3893,
+     "gain_purchase": 0.353,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND ll_slc 16 ch x 4 dies",
+     "batch": 162.8,
+     "nand_tb": 49.15,
+     "throughput": 0.2307,
+     "attn_ms": 20.05
+    },
+    "slc": {
+     "ratio_4yr": 0.1558,
+     "gain_4yr": 0.178,
+     "ratio_purchase": 0.1721,
+     "gain_purchase": 0.156,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 60.6,
+     "nand_tb": 24.58,
+     "throughput": 0.0857,
+     "attn_ms": 23.66
+    },
+    "pslc": {
+     "ratio_4yr": 0.1765,
+     "gain_4yr": 0.202,
+     "ratio_purchase": 0.1869,
+     "gain_purchase": 0.169,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 76.2,
+     "nand_tb": 174.59,
+     "throughput": 0.1137,
+     "attn_ms": 15.16
+    }
+   }
+  },
+  {
+   "isl": 131072,
+   "setting": "reference",
+   "d_tokens": 4096,
+   "dram_only_4yr": 0.8731,
+   "dram_only_purchase": 1.1035,
+   "dram_only_throughput": 0.396,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.5091,
+     "gain_4yr": 0.583,
+     "ratio_purchase": 0.5749,
+     "gain_purchase": 0.521,
+     "design": "32 chips x 16 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND ll_slc 16 ch x 2 dies",
+     "batch": 163.1,
+     "nand_tb": 16.38,
+     "throughput": 0.2305,
+     "attn_ms": 23.87
+    },
+    "slc": {
+     "ratio_4yr": 0.1558,
+     "gain_4yr": 0.178,
+     "ratio_purchase": 0.1721,
+     "gain_purchase": 0.156,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 60.6,
+     "nand_tb": 24.58,
+     "throughput": 0.0857,
+     "attn_ms": 23.66
+    },
+    "pslc": {
+     "ratio_4yr": 0.2049,
+     "gain_4yr": 0.235,
+     "ratio_purchase": 0.2199,
+     "gain_purchase": 0.199,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 500 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 94.8,
+     "nand_tb": 174.59,
+     "throughput": 0.1393,
+     "attn_ms": 15.11
+    }
+   }
+  },
+  {
+   "isl": 131072,
+   "setting": "reference",
+   "d_tokens": 16384,
+   "dram_only_4yr": 0.8731,
+   "dram_only_purchase": 1.1035,
+   "dram_only_throughput": 0.396,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.5474,
+     "gain_4yr": 0.627,
+     "ratio_purchase": 0.6349,
+     "gain_purchase": 0.575,
+     "design": "32 chips x 16 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND ll_slc 16 ch x 1 dies",
+     "batch": 163.1,
+     "nand_tb": 8.19,
+     "throughput": 0.2305,
+     "attn_ms": 23.87
+    },
+    "slc": {
+     "ratio_4yr": 0.1558,
+     "gain_4yr": 0.178,
+     "ratio_purchase": 0.1721,
+     "gain_purchase": 0.156,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 60.6,
+     "nand_tb": 24.58,
+     "throughput": 0.0857,
+     "attn_ms": 23.66
+    },
+    "pslc": {
+     "ratio_4yr": 0.2143,
+     "gain_4yr": 0.245,
+     "ratio_purchase": 0.23,
+     "gain_purchase": 0.208,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 500 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 101.0,
+     "nand_tb": 174.59,
+     "throughput": 0.1457,
+     "attn_ms": 16.01
+    }
+   }
+  },
+  {
+   "isl": 131072,
+   "setting": "reference",
+   "d_tokens": 65536,
+   "dram_only_4yr": 0.8731,
+   "dram_only_purchase": 1.1035,
+   "dram_only_throughput": 0.396,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.5474,
+     "gain_4yr": 0.627,
+     "ratio_purchase": 0.6349,
+     "gain_purchase": 0.575,
+     "design": "32 chips x 16 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND ll_slc 16 ch x 1 dies",
+     "batch": 163.1,
+     "nand_tb": 8.19,
+     "throughput": 0.2305,
+     "attn_ms": 23.87
+    },
+    "slc": {
+     "ratio_4yr": 0.1558,
+     "gain_4yr": 0.178,
+     "ratio_purchase": 0.1721,
+     "gain_purchase": 0.156,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 60.6,
+     "nand_tb": 24.58,
+     "throughput": 0.0857,
+     "attn_ms": 23.66
+    },
+    "pslc": {
+     "ratio_4yr": 0.2168,
+     "gain_4yr": 0.248,
+     "ratio_purchase": 0.2327,
+     "gain_purchase": 0.211,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 500 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 102.6,
+     "nand_tb": 174.59,
+     "throughput": 0.1474,
+     "attn_ms": 16.25
+    }
+   }
+  },
+  {
+   "isl": 65536,
+   "setting": "gpu_equal_overheads",
+   "d_tokens": 1024,
+   "dram_only_4yr": 0.7903,
+   "dram_only_purchase": 0.9989,
+   "dram_only_throughput": 0.3585,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.3699,
+     "gain_4yr": 0.468,
+     "ratio_purchase": 0.4122,
+     "gain_purchase": 0.413,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND ll_slc 32 ch x 2 dies",
+     "batch": 304.4,
+     "nand_tb": 49.15,
+     "throughput": 0.2509,
+     "attn_ms": 17.09
+    },
+    "slc": {
+     "ratio_4yr": 0.1154,
+     "gain_4yr": 0.146,
+     "ratio_purchase": 0.1275,
+     "gain_purchase": 0.128,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 77.0,
+     "nand_tb": 24.58,
+     "throughput": 0.0634,
+     "attn_ms": 29.6
+    },
+    "pslc": {
+     "ratio_4yr": 0.1335,
+     "gain_4yr": 0.169,
+     "ratio_purchase": 0.1366,
+     "gain_purchase": 0.137,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 87.6,
+     "nand_tb": 174.59,
+     "throughput": 0.086,
+     "attn_ms": 14.07
+    }
+   }
+  },
+  {
+   "isl": 65536,
+   "setting": "gpu_equal_overheads",
+   "d_tokens": 4096,
+   "dram_only_4yr": 0.7903,
+   "dram_only_purchase": 0.9989,
+   "dram_only_throughput": 0.3585,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.4301,
+     "gain_4yr": 0.544,
+     "ratio_purchase": 0.5123,
+     "gain_purchase": 0.513,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND ll_slc 32 ch x 1 dies",
+     "batch": 304.4,
+     "nand_tb": 24.58,
+     "throughput": 0.2509,
+     "attn_ms": 17.09
+    },
+    "slc": {
+     "ratio_4yr": 0.1154,
+     "gain_4yr": 0.146,
+     "ratio_purchase": 0.1275,
+     "gain_purchase": 0.128,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 77.0,
+     "nand_tb": 24.58,
+     "throughput": 0.0634,
+     "attn_ms": 29.6
+    },
+    "pslc": {
+     "ratio_4yr": 0.1451,
+     "gain_4yr": 0.184,
+     "ratio_purchase": 0.1485,
+     "gain_purchase": 0.149,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 98.8,
+     "nand_tb": 174.59,
+     "throughput": 0.0935,
+     "attn_ms": 15.69
+    }
+   }
+  },
+  {
+   "isl": 65536,
+   "setting": "gpu_equal_overheads",
+   "d_tokens": 16384,
+   "dram_only_4yr": 0.7903,
+   "dram_only_purchase": 0.9989,
+   "dram_only_throughput": 0.3585,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.4301,
+     "gain_4yr": 0.544,
+     "ratio_purchase": 0.5123,
+     "gain_purchase": 0.513,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND ll_slc 32 ch x 1 dies",
+     "batch": 304.4,
+     "nand_tb": 24.58,
+     "throughput": 0.2509,
+     "attn_ms": 17.09
+    },
+    "slc": {
+     "ratio_4yr": 0.1154,
+     "gain_4yr": 0.146,
+     "ratio_purchase": 0.1275,
+     "gain_purchase": 0.128,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 77.0,
+     "nand_tb": 24.58,
+     "throughput": 0.0634,
+     "attn_ms": 29.6
+    },
+    "pslc": {
+     "ratio_4yr": 0.1483,
+     "gain_4yr": 0.188,
+     "ratio_purchase": 0.1518,
+     "gain_purchase": 0.152,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 102.1,
+     "nand_tb": 174.59,
+     "throughput": 0.0956,
+     "attn_ms": 16.17
+    }
+   }
+  },
+  {
+   "isl": 65536,
+   "setting": "gpu_equal_overheads",
+   "d_tokens": 65536,
+   "dram_only_4yr": 0.7903,
+   "dram_only_purchase": 0.9989,
+   "dram_only_throughput": 0.3585,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.4301,
+     "gain_4yr": 0.544,
+     "ratio_purchase": 0.5123,
+     "gain_purchase": 0.513,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND ll_slc 32 ch x 1 dies",
+     "batch": 304.4,
+     "nand_tb": 24.58,
+     "throughput": 0.2509,
+     "attn_ms": 17.09
+    },
+    "slc": {
+     "ratio_4yr": 0.1154,
+     "gain_4yr": 0.146,
+     "ratio_purchase": 0.1275,
+     "gain_purchase": 0.128,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 77.0,
+     "nand_tb": 24.58,
+     "throughput": 0.0634,
+     "attn_ms": 29.6
+    },
+    "pslc": {
+     "ratio_4yr": 0.1492,
+     "gain_4yr": 0.189,
+     "ratio_purchase": 0.1526,
+     "gain_purchase": 0.153,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 102.9,
+     "nand_tb": 174.59,
+     "throughput": 0.0961,
+     "attn_ms": 16.29
+    }
+   }
+  },
+  {
+   "isl": 65536,
+   "setting": "reference",
+   "d_tokens": 1024,
+   "dram_only_4yr": 0.656,
+   "dram_only_purchase": 0.8291,
+   "dram_only_throughput": 0.2976,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.2916,
+     "gain_4yr": 0.445,
+     "ratio_purchase": 0.3329,
+     "gain_purchase": 0.402,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 500 FLOP/B, 8 lanes, NAND ll_slc 32 ch x 2 dies",
+     "batch": 181.0,
+     "nand_tb": 32.77,
+     "throughput": 0.1492,
+     "attn_ms": 13.4
+    },
+    "slc": {
+     "ratio_4yr": 0.0909,
+     "gain_4yr": 0.139,
+     "ratio_purchase": 0.1004,
+     "gain_purchase": 0.121,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 60.6,
+     "nand_tb": 24.58,
+     "throughput": 0.05,
+     "attn_ms": 23.66
+    },
+    "pslc": {
+     "ratio_4yr": 0.1191,
+     "gain_4yr": 0.182,
+     "ratio_purchase": 0.1218,
+     "gain_purchase": 0.147,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 87.6,
+     "nand_tb": 174.59,
+     "throughput": 0.0767,
+     "attn_ms": 14.07
+    }
+   }
+  },
+  {
+   "isl": 65536,
+   "setting": "reference",
+   "d_tokens": 4096,
+   "dram_only_4yr": 0.656,
+   "dram_only_purchase": 0.8291,
+   "dram_only_throughput": 0.2976,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.3562,
+     "gain_4yr": 0.543,
+     "ratio_purchase": 0.4053,
+     "gain_purchase": 0.489,
+     "design": "48 chips x 12 gddr7 units of 2 GB, 250 FLOP/B, 8 lanes, NAND ll_slc 32 ch x 1 dies",
+     "batch": 240.9,
+     "nand_tb": 24.58,
+     "throughput": 0.201,
+     "attn_ms": 23.5
+    },
+    "slc": {
+     "ratio_4yr": 0.0909,
+     "gain_4yr": 0.139,
+     "ratio_purchase": 0.1004,
+     "gain_purchase": 0.121,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 60.6,
+     "nand_tb": 24.58,
+     "throughput": 0.05,
+     "attn_ms": 23.66
+    },
+    "pslc": {
+     "ratio_4yr": 0.1299,
+     "gain_4yr": 0.198,
+     "ratio_purchase": 0.1329,
+     "gain_purchase": 0.16,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 98.8,
+     "nand_tb": 174.59,
+     "throughput": 0.0837,
+     "attn_ms": 15.69
+    }
+   }
+  },
+  {
+   "isl": 65536,
+   "setting": "reference",
+   "d_tokens": 16384,
+   "dram_only_4yr": 0.656,
+   "dram_only_purchase": 0.8291,
+   "dram_only_throughput": 0.2976,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.3562,
+     "gain_4yr": 0.543,
+     "ratio_purchase": 0.4053,
+     "gain_purchase": 0.489,
+     "design": "48 chips x 12 gddr7 units of 2 GB, 250 FLOP/B, 8 lanes, NAND ll_slc 32 ch x 1 dies",
+     "batch": 240.9,
+     "nand_tb": 24.58,
+     "throughput": 0.201,
+     "attn_ms": 23.5
+    },
+    "slc": {
+     "ratio_4yr": 0.0909,
+     "gain_4yr": 0.139,
+     "ratio_purchase": 0.1004,
+     "gain_purchase": 0.121,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 60.6,
+     "nand_tb": 24.58,
+     "throughput": 0.05,
+     "attn_ms": 23.66
+    },
+    "pslc": {
+     "ratio_4yr": 0.133,
+     "gain_4yr": 0.203,
+     "ratio_purchase": 0.136,
+     "gain_purchase": 0.164,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 102.1,
+     "nand_tb": 174.59,
+     "throughput": 0.0856,
+     "attn_ms": 16.17
+    }
+   }
+  },
+  {
+   "isl": 65536,
+   "setting": "reference",
+   "d_tokens": 65536,
+   "dram_only_4yr": 0.656,
+   "dram_only_purchase": 0.8291,
+   "dram_only_throughput": 0.2976,
+   "dram_only_design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "best_tier": "ll_slc",
+   "tiers": {
+    "ll_slc": {
+     "ratio_4yr": 0.3562,
+     "gain_4yr": 0.543,
+     "ratio_purchase": 0.4053,
+     "gain_purchase": 0.489,
+     "design": "48 chips x 12 gddr7 units of 2 GB, 250 FLOP/B, 8 lanes, NAND ll_slc 32 ch x 1 dies",
+     "batch": 240.9,
+     "nand_tb": 24.58,
+     "throughput": 0.201,
+     "attn_ms": 23.5
+    },
+    "slc": {
+     "ratio_4yr": 0.0909,
+     "gain_4yr": 0.139,
+     "ratio_purchase": 0.1004,
+     "gain_purchase": 0.121,
+     "design": "48 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND slc 32 ch x 4 dies",
+     "batch": 60.6,
+     "nand_tb": 24.58,
+     "throughput": 0.05,
+     "attn_ms": 23.66
+    },
+    "pslc": {
+     "ratio_4yr": 0.1337,
+     "gain_4yr": 0.204,
+     "ratio_purchase": 0.1368,
+     "gain_purchase": 0.165,
+     "design": "32 chips x 12 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+     "batch": 102.9,
+     "nand_tb": 174.59,
+     "throughput": 0.0861,
+     "attn_ms": 16.29
+    }
+   }
+  }
+ ]
+}

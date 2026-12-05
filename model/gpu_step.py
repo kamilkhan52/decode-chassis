@@ -306,7 +306,7 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
             if hw.get("kv_tier"):  # EXP09: the latent rows come from the NAND tier, in parallel with DRAM
                 from model import nand_tier as NT
                 kv_bytes = seqs_per_group * ctx * idx
-                senses = seqs_per_group * m["layers"] * min(ctx, m["index_topk"])
+                senses = seqs_per_group * m["layers"] * min(ctx, m["index_topk"]) / hw["kv_tier"].get("cluster", 1.0)
                 t_nand = senses / NT.sense_rate(hw["kv_tier"], (kv_tok - idx) / m["layers"])
                 t_nand_lat = NT.exposed_latency(hw["kv_tier"], m["layers"])
     else:

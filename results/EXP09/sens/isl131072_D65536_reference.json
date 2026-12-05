@@ -1,0 +1,323 @@
+{
+ "isl": 131072,
+ "d_tokens": 65536,
+ "setting": "reference",
+ "gpu_tok_s": 24770,
+ "best": {
+  "design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+  "mem": "gddr7",
+  "nand": null,
+  "ratio": 0.8731,
+  "ratio_purchase": 1.1035,
+  "throughput": 0.396,
+  "tok_s": 9810,
+  "price_usd": 152526,
+  "power_kw": 12.74,
+  "dram_tb": 3.072,
+  "nand_tb": 0.0,
+  "batch": 280.3,
+  "layout": "w32 pp1 d2",
+  "ms": {
+   "nonexpert": 14.38,
+   "expert": 9.66,
+   "attn": 14.29,
+   "comm": 11.05,
+   "fixed": 9.04,
+   "draft": 4.73,
+   "pp_hops": 0.0
+  }
+ },
+ "best_by_tier": {
+  "ll_slc_c1": {
+   "design": "32 chips x 16 gddr7 units of 3 GB, 500 FLOP/B, 8 lanes, NAND ll_slc 32 ch x 1 dies",
+   "mem": "gddr7",
+   "nand": [
+    "ll_slc",
+    32,
+    1,
+    "low",
+    1
+   ],
+   "ratio": 0.8004,
+   "ratio_purchase": 1.0053,
+   "throughput": 0.39,
+   "tok_s": 9660,
+   "price_usd": 164853,
+   "power_kw": 13.53,
+   "dram_tb": 1.536,
+   "nand_tb": 16.38,
+   "batch": 276.0,
+   "layout": "w32 pp1 d2",
+   "ms": {
+    "nonexpert": 14.38,
+    "expert": 9.66,
+    "attn": 14.32,
+    "comm": 10.88,
+    "fixed": 9.04,
+    "draft": 4.87,
+    "pp_hops": 0.0
+   }
+  },
+  "ll_slc_c4": {
+   "design": "32 chips x 16 gddr7 units of 3 GB, 500 FLOP/B, 8 lanes, NAND ll_slc 16 ch x 1 dies",
+   "mem": "gddr7",
+   "nand": [
+    "ll_slc",
+    16,
+    1,
+    "low",
+    4
+   ],
+   "ratio": 0.8657,
+   "ratio_purchase": 1.1212,
+   "throughput": 0.3802,
+   "tok_s": 9418,
+   "price_usd": 144123,
+   "power_kw": 12.9,
+   "dram_tb": 1.536,
+   "nand_tb": 8.19,
+   "batch": 269.1,
+   "layout": "w32 pp1 d3",
+   "ms": {
+    "nonexpert": 14.38,
+    "expert": 9.66,
+    "attn": 18.54,
+    "comm": 14.14,
+    "fixed": 9.04,
+    "draft": 7.54,
+    "pp_hops": 0.0
+   }
+  },
+  "pslc_c1": {
+   "design": "32 chips x 16 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+   "mem": "gddr7",
+   "nand": [
+    "pslc",
+    32,
+    4,
+    "low",
+    1
+   ],
+   "ratio": 0.4005,
+   "ratio_purchase": 0.4252,
+   "throughput": 0.2375,
+   "tok_s": 5882,
+   "price_usd": 237371,
+   "power_kw": 10.62,
+   "dram_tb": 1.536,
+   "nand_tb": 174.59,
+   "batch": 168.1,
+   "layout": "w32 pp1 d3",
+   "ms": {
+    "nonexpert": 14.38,
+    "expert": 9.66,
+    "attn": 23.83,
+    "comm": 8.83,
+    "fixed": 9.04,
+    "draft": 7.56,
+    "pp_hops": 0.0
+   }
+  },
+  "pslc_c4": {
+   "design": "32 chips x 16 gddr7 units of 3 GB, 500 FLOP/B, 8 lanes, NAND pslc 16 ch x 4 dies",
+   "mem": "gddr7",
+   "nand": [
+    "pslc",
+    16,
+    4,
+    "low",
+    4
+   ],
+   "ratio": 0.7176,
+   "ratio_purchase": 0.8697,
+   "throughput": 0.3715,
+   "tok_s": 9202,
+   "price_usd": 181526,
+   "power_kw": 13.36,
+   "dram_tb": 1.536,
+   "nand_tb": 87.3,
+   "batch": 262.9,
+   "layout": "w32 pp1 d3",
+   "ms": {
+    "nonexpert": 14.38,
+    "expert": 9.66,
+    "attn": 18.85,
+    "comm": 13.82,
+    "fixed": 9.04,
+    "draft": 7.56,
+    "pp_hops": 0.0
+   }
+  },
+  "none": {
+   "design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "mem": "gddr7",
+   "nand": null,
+   "ratio": 0.8731,
+   "ratio_purchase": 1.1035,
+   "throughput": 0.396,
+   "tok_s": 9810,
+   "price_usd": 152526,
+   "power_kw": 12.74,
+   "dram_tb": 3.072,
+   "nand_tb": 0.0,
+   "batch": 280.3,
+   "layout": "w32 pp1 d2",
+   "ms": {
+    "nonexpert": 14.38,
+    "expert": 9.66,
+    "attn": 14.29,
+    "comm": 11.05,
+    "fixed": 9.04,
+    "draft": 4.73,
+    "pp_hops": 0.0
+   }
+  }
+ },
+ "best_by_tier_purchase": {
+  "ll_slc_c1": {
+   "design": "24 chips x 16 gddr7 units of 3 GB, 750 FLOP/B, 8 lanes, NAND ll_slc 32 ch x 1 dies",
+   "mem": "gddr7",
+   "nand": [
+    "ll_slc",
+    32,
+    1,
+    "low",
+    1
+   ],
+   "ratio": 0.7631,
+   "ratio_purchase": 1.0255,
+   "throughput": 0.3196,
+   "tok_s": 7916,
+   "price_usd": 132442,
+   "power_kw": 13.09,
+   "dram_tb": 1.152,
+   "nand_tb": 12.29,
+   "batch": 226.2,
+   "layout": "w24 pp1 d3",
+   "ms": {
+    "nonexpert": 14.38,
+    "expert": 13.28,
+    "attn": 13.91,
+    "comm": 15.13,
+    "fixed": 9.04,
+    "draft": 7.56,
+    "pp_hops": 0.0
+   }
+  },
+  "ll_slc_c4": {
+   "design": "32 chips x 16 gddr7 units of 3 GB, 500 FLOP/B, 8 lanes, NAND ll_slc 16 ch x 1 dies",
+   "mem": "gddr7",
+   "nand": [
+    "ll_slc",
+    16,
+    1,
+    "low",
+    4
+   ],
+   "ratio": 0.8657,
+   "ratio_purchase": 1.1212,
+   "throughput": 0.3802,
+   "tok_s": 9418,
+   "price_usd": 144123,
+   "power_kw": 12.9,
+   "dram_tb": 1.536,
+   "nand_tb": 8.19,
+   "batch": 269.1,
+   "layout": "w32 pp1 d3",
+   "ms": {
+    "nonexpert": 14.38,
+    "expert": 9.66,
+    "attn": 18.54,
+    "comm": 14.14,
+    "fixed": 9.04,
+    "draft": 7.54,
+    "pp_hops": 0.0
+   }
+  },
+  "pslc_c1": {
+   "design": "32 chips x 16 gddr7 units of 3 GB, 250 FLOP/B, 8 lanes, NAND pslc 32 ch x 4 dies",
+   "mem": "gddr7",
+   "nand": [
+    "pslc",
+    32,
+    4,
+    "low",
+    1
+   ],
+   "ratio": 0.4005,
+   "ratio_purchase": 0.4252,
+   "throughput": 0.2375,
+   "tok_s": 5882,
+   "price_usd": 237371,
+   "power_kw": 10.62,
+   "dram_tb": 1.536,
+   "nand_tb": 174.59,
+   "batch": 168.1,
+   "layout": "w32 pp1 d3",
+   "ms": {
+    "nonexpert": 14.38,
+    "expert": 9.66,
+    "attn": 23.83,
+    "comm": 8.83,
+    "fixed": 9.04,
+    "draft": 7.56,
+    "pp_hops": 0.0
+   }
+  },
+  "pslc_c4": {
+   "design": "32 chips x 16 gddr7 units of 3 GB, 500 FLOP/B, 8 lanes, NAND pslc 16 ch x 4 dies",
+   "mem": "gddr7",
+   "nand": [
+    "pslc",
+    16,
+    4,
+    "low",
+    4
+   ],
+   "ratio": 0.7176,
+   "ratio_purchase": 0.8697,
+   "throughput": 0.3715,
+   "tok_s": 9202,
+   "price_usd": 181526,
+   "power_kw": 13.36,
+   "dram_tb": 1.536,
+   "nand_tb": 87.3,
+   "batch": 262.9,
+   "layout": "w32 pp1 d3",
+   "ms": {
+    "nonexpert": 14.38,
+    "expert": 9.66,
+    "attn": 18.85,
+    "comm": 13.82,
+    "fixed": 9.04,
+    "draft": 7.56,
+    "pp_hops": 0.0
+   }
+  },
+  "none": {
+   "design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 8 lanes",
+   "mem": "gddr7",
+   "nand": null,
+   "ratio": 0.8731,
+   "ratio_purchase": 1.1035,
+   "throughput": 0.396,
+   "tok_s": 9810,
+   "price_usd": 152526,
+   "power_kw": 12.74,
+   "dram_tb": 3.072,
+   "nand_tb": 0.0,
+   "batch": 280.3,
+   "layout": "w32 pp1 d2",
+   "ms": {
+    "nonexpert": 14.38,
+    "expert": 9.66,
+    "attn": 14.29,
+    "comm": 11.05,
+    "fixed": 9.04,
+    "draft": 4.73,
+    "pp_hops": 0.0
+   }
+  }
+ },
+ "tier_gain": 1.0
+}

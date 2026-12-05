@@ -110,3 +110,40 @@ GDDR7 seed from 0.50 to 0.53 (40 chips at 350 FLOP per byte). The pipeline works
 **Next (S2):** preregister the first search run (EXP05): four islands (GDDR7, LPDDR5X, custom die on UCIe-S, an HBM-like
 seed on UCIe-A), the budget (for example 120 proposals and 3 h), and the held-out re-scoring (`heldout()`) of the top
 five before anything is reported.
+
+---
+
+## Evaluator v2 (2026-12-05, session 7)
+What changed, and why (each item follows from EXP05, EXP07 or EXP08):
+1. **Search workloads:** DeepSeek-V3.2 (sparse attention) at 128k input context, 35 tok/s per user, joins DeepSeek-R1,
+   Qwen3-235B and Llama-3.3-70B at 8k (`SEARCH`; `SEARCH_V1` keeps the old three). It is the one workload found so far where
+   resident bytes are not all read every step (EXP08), so capacity can pay; without it the search could only ever reward
+   cost per unit of bandwidth. GPU side: model-only, raised by DeepSeek-R1's measured ÷ model factor at 8k (EXP08's rule;
+   24.8k tok/s per B300 server, reproduced). Held out: V3.2 at 64k and dense R1 at 128k.
+2. **Power-provisioning rule (hard):** a design must also stay within 14 kW with every energy input (pJ per FLOP, pJ per bit
+   of memory and SerDes, switch and host watts) at its unfavourable envelope value; it is scored at mid inputs. EXP05's
+   winners drew 13.8 kW at mid inputs and 17.5 kW at unfavourable ones, so their gain was partly bought with zero margin.
+   In practice the mid-input power must stay below about 11 kW. `score(..., provisioning=False)` gives the old rule.
+3. **Held-out "launch-day attention":** `heldout()` re-scores the search set with the chassis's decode-attention efficiency at
+   EXP07's measured portable-kernel values (0.078 and 0.162; the GPU keeps its fitted TensorRT-LLM-grade 0.318). A design
+   that wins only with mature kernels is exposed before S3.
+4. **Seeds resized** to meet the rule (old ones in `search/seeds/v1/`): custom die on UCIe-S at 200 FLOP per byte; custom die
+   on an interposer with 28 chips at 150 FLOP per byte; GDDR7 with 24 chips and 6 GB devices; LPDDR5X unchanged.
+5. **Proposer prompt** now describes the `custom_dram` option (EXP05's prompt listed only the four commodity memories; the
+   proposers learned the custom die from seed code only), the provisioning rule and the four workloads.
+
+**Re-scored** (`tools/s1_v2_rescore.py` → `results/S1/v2/rescore.json`; v1 rule / v2 without provisioning / v2):
+
+| Design | v1 | v2, no provisioning | v2 | power at mid / unfavourable energy (kW) | V3.2 128k ratio |
+|---|---|---|---|---|---|
+| EXP05 best (custom die, 44 chips, 145 FLOP/B) | 1.010 | 0.900 | 0 | 13.8 / 17.5 | 0.64 |
+| v1 seed: custom die UCIe-S | 0.866 | 0.729 | 0 | 11.6 / 14.8 | 0.44 |
+| v1 seed: GDDR7 (32 × 16 × 2 GB) | 0.530 | 0.421 | 0 | 12.7 / 16.8 | 0.21 |
+| v2 seed: custom die UCIe-S (200 FLOP/B) | 0.873 | 0.738 | **0.738** | 9.3 / 11.9 | 0.45 |
+| v2 seed: custom die, interposer | 0.523 | 0.399 | 0.399 | 7.7 / 9.9 | 0.18 |
+| v2 seed: GDDR7 (24 × 16 × 6 GB) | 0.358 | 0.429 | 0.429 | 9.9 / 12.9 | 0.74 |
+| LPDDR5X seed | 0.108 | 0.129 | 0.129 | 5.1 / 6.5 | 0.22 |
+
+The 128k workload lowers every seed (the small-capacity seeds hold few long sequences), and the provisioning rule removes
+EXP05's winners. The best v2 seed scores 0.74. Held out, it keeps 0.76 on the held-out workloads and falls to 0.49 / 0.64
+with launch-day attention.

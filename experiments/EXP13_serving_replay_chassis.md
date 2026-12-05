@@ -76,4 +76,23 @@ both step models price; the chassis's step is somewhat more attention-heavy, whi
 time at that batch and the mean context. The small negative bias is AISim's mean context in a running batch being slightly
 below isl + osl/2. The provider and its plumbing are correct.
 
-**Part B:** (running)
+**Part B: serving dynamics do not change the steady-state verdict** (`results/EXP13/part_b.json`, `goodput.jsonl`).
+Goodput = steady-window output tokens/s at the largest closed-loop concurrency with median TPOT ≤ 28.6 ms; one decode
+server; no MTP on either side; prefill on 32 B300 servers.
+
+| | Conv trace (14.0k in / 352 out mean, up to 122k) | Tool trace (9.4k / 183) |
+|---|---|---|
+| B300 (TensorRT-LLM, DEP8): steady → trace tok/s | 15,746 → 13,711, factor **0.871** | 17,867 → 13,834, factor **0.774** |
+| GDDR7 chassis (EXP10 best GDDR7, 32 chips) | 2,104 → 2,003, factor 0.952 | 2,702 → 2,227, factor 0.824 |
+| → serving-adjusted ratio | **1.093** | **1.064** |
+| Custom-die chassis (S3 v4 best buildable, 20 chips) | 5,412 → 5,167, factor 0.955 | 7,227 → 5,697, factor 0.788 |
+| → serving-adjusted ratio | **1.096** | **1.018** |
+
+All four ratios lie inside the preregistered 0.9–1.1 band, as the prior expected; three lean slightly towards the chassis.
+The likely reason (not tested): the B300 runs at 6–7× the chassis's batch, so a heavy-tailed mix of context lengths moves its
+per-step attention time, and therefore the batch it can hold at 28.6 ms, more than it moves a small batch's. p90 TPOT at the
+goodput point: 28.8–29.3 ms on every side. Absolute AISim throughputs are not used for a ratio (AISim is 27–30 % pessimistic
+for the B300 at large batch, EXP12), only each side's own trace ÷ steady-state factor. Compute: < 0.5 Mac core-hours.
+
+**What follows.** Steady-state ratios can be carried to serving level with a factor of about 1.0–1.1 for DeepSeek-R1 on
+these traces. Still open (Plan 4.3): Bailian and AgentX traces, other models, MTP on both sides.

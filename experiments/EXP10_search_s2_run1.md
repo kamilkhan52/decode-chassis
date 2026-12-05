@@ -35,3 +35,33 @@ and does any design reach parity (score ≥ 1.0) with HGX B300 per four-year dol
 ## Prior
 Best about 0.85–0.95, again from the custom-die family, with more capacity per die for the 128k workload and less compute per
 byte to fit the power rule; no design at 1.0. The GDDR7 island improves to about 0.5–0.6.
+
+## Result (2026-12-05 04:30 PT, session 9)
+
+**Stopped early, and its winners rest on an evaluator gap.** The run was stopped at iteration 310 of 600 (about 1 h 50 min of
+3 h) after the fresh-agent S3 review found that every leading design takes 281–313 GB/s from one DDR5-density DRAM die. The
+envelope's own coupled-quantity rule caps a die at bank groups × column access / tCCD_L, about 51 GB/s for a DDR5-class
+datapath; `search/device.py` checked only the activation limit (410 GB/s). Continuing would have spent proposals optimising
+the gap. Proposals: 316 calls, 0 failures, 752k output tokens, no usage limit.
+
+**As run (evaluator v3, `results/EXP10/analysis_v3_as_run.json`):**
+* Best 1.396 (custom DRAM die: 13 chips × 32 dies, 313 GB/s per die, edge density 1.79 Tb/s/mm at the envelope top, 14.0 kW
+  provisioned, not buildable under unfavourable inputs). Best seed 0.738 (the custom-die seed, itself at 256 GB/s per die).
+* **Value test fails:** 1.89× the best seed, but held-out retention 0.83 (< 0.9): held-out 1.198 vs the seed's 0.764.
+* S3 candidates existed (score ≥ 1.0, held-out ≥ 0.9), all from the custom-die family; none survives v4.
+* **Diversity fails:** all top ten are custom die on a standard package (family counts over 80 distinct designs: custom
+  standard 56, custom interposer 9, GDDR7 14, LPDDR5X 1).
+* Exploit (the preregistered "failures to report"): the per-die bandwidth above. The search also pushed every other free
+  parameter to the envelope edge (edge density 1.79, density 0.565, provisioned power 13.97–14.0 of 14 kW).
+
+**Under evaluator v4 (post hoc):** every custom-die design of the run is inadmissible. The best admissible design is GDDR7
+(30 Gb/s, 16 × 4 GB per chip, 32 chips, 323 FLOP/B, 12 lanes): **0.559**, buildable under unfavourable inputs, held-out
+0.523. Against the best admissible seed (GDDR7, 0.429 / held-out 0.425) that is 1.30× with retention 0.945, so within the
+GDDR7 family the search did add value. The prior (GDDR7 island 0.5–0.6) held; the custom-die prior did not apply.
+
+**What follows.** The S3 re-optimisation of the custom-die family under v4 (`results/S3/reopt_v4`, a coarse sensitivity
+grid) gives 0.73 as searched and **0.644** for a design buildable under unfavourable inputs at the typical edge density
+(32 GDDR7-class custom dies of 120 GB/s per chip, 20 chips), 0.60 with mid package-yield/refresh/background adders, 0.51 with
+a 2× custom-die premium, and **0.54 with mid NRE over 5,000 boxes** (GDDR7: 0.47). No admissible design reaches parity with
+the B300 per four-year dollar on the search workloads. EXP11 (preregistered on v3, seeded from this run) is withdrawn; the
+next search runs on v4 after the package floorplan and reach check the review also asked for.

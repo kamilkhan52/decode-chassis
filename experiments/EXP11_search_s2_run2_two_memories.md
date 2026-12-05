@@ -42,3 +42,8 @@ survive held-out re-scoring?
 ## Prior
 A second memory does not pay: the best two-memory design ends 0.8–0.95 × EXP10's best, mostly as the EXP10 winner plus a small
 LPDDR5X or GDDR7 pool used for V3.2's latent rows. No layout picks the overlap schedule at the reference overheads.
+
+## Withdrawn (2026-12-05 04:30 PT, session 9), not run
+Its seeds were to come from EXP10 by rule, and EXP10's winners became inadmissible under evaluator v4 (per-die column-path
+limit; docs/S1_evaluator_design.md). The question (does a second memory for the KV cache pay?) remains; it will be asked
+again in a new, separately preregistered search on v4 once the package floorplan and reach check is in the evaluator.

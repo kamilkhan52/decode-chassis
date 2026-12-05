@@ -73,3 +73,18 @@
 2026-12-05 03:18:05,826 - INFO - New MAP-Elites cell occupied in island 3: {'capacity_bin': 2, 'cost_bw_bin': 3}
 2026-12-05 03:18:05,826 - INFO - Iteration 9: Program 75cba410-6d44-469c-be56-d171581d745a (parent: bede5f5c-9d47-41d4-bfe5-8971987c5df8) completed in 17.24s
 2026-12-05 03:18:05,826 - INFO - Metrics: combined_score=0.4148, ratio_deepseek_v3_35=0.3275, ratio_qwen3_235b_35=0.4461, ratio_llama31_70b_35=0.5048, ratio_deepseek_v32_35_128k=0.4015, feasible_unfavourable=0.0000, capacity_tb=1.7920, bandwidth_tbs=53.7600, price_usd=194796.0000, power_kw=8.7100, power_kw_provisioned=11.7100, die_mm2=552.5000, usd_per_gbs=3.6200, capacity_bin=0.6267, cost_bw_bin=0.5296
+2026-12-05 03:18:11,507 - INFO - Island 1 MAP-Elites cell replaced: {'capacity_bin': 2, 'cost_bw_bin': 1} (fitness: 0.675 -> 0.870)
+2026-12-05 03:18:11,507 - INFO - New best program b6f4d362-dd4f-4aee-a9a8-4c0f62cc0d47 replaces 0938f96e-170f-4b7a-a693-82ef1f29e939 (combined_score: 0.8679 → 0.8702, +0.0023)
+2026-12-05 03:18:11,507 - INFO - Cleaned up 1 stale island best program references
+2026-12-05 03:18:11,507 - INFO - Iteration 10: Program b6f4d362-dd4f-4aee-a9a8-4c0f62cc0d47 (parent: 89b45241-3913-4d37-b13b-97a9e37c86f4) completed in 21.40s
+2026-12-05 03:18:11,507 - INFO - Metrics: combined_score=0.8702, ratio_deepseek_v3_35=0.5294, ratio_qwen3_235b_35=1.3272, ratio_llama31_70b_35=1.3404, ratio_deepseek_v32_35_128k=0.6089, feasible_unfavourable=1.0000, capacity_tb=1.7920, bandwidth_tbs=183.6800, price_usd=207271.0000, power_kw=10.6400, power_kw_provisioned=13.5700, die_mm2=208.3000, usd_per_gbs=1.1300, capacity_bin=0.6267, cost_bw_bin=0.2762
+2026-12-05 03:18:11,507 - INFO - 🌟 New best solution found at iteration 10: b6f4d362-dd4f-4aee-a9a8-4c0f62cc0d47
+2026-12-05 03:18:11,507 - INFO - Checkpoint interval reached at iteration 10
+2026-12-05 03:18:11,507 - INFO - Island Status:
+2026-12-05 03:18:11,507 - INFO -  * Island 0: 3 programs, best=0.8679, avg=0.8147, diversity=25.80, gen=3 (best: 0938f96e-170f-4b7a-a693-82ef1f29e939)
+2026-12-05 03:18:11,508 - INFO -    Island 1: 3 programs, best=0.8702, avg=0.6011, diversity=0.00, gen=3 (best: b6f4d362-dd4f-4aee-a9a8-4c0f62cc0d47)
+2026-12-05 03:18:11,508 - INFO -    Island 2: 2 programs, best=0.4756, avg=0.4561, diversity=19.70, gen=2 (best: b15cc47b-395f-46d6-a77c-74b296242706)
+2026-12-05 03:18:11,508 - INFO -    Island 3: 3 programs, best=0.4148, avg=0.1813, diversity=58.67, gen=2 (best: 75cba410-6d44-469c-be56-d171581d745a)
+2026-12-05 03:18:11,509 - INFO - Saved database with 11 programs to /Users/kamil/decode-chassis/results/EXP10/openevolve/checkpoints/checkpoint_10
+2026-12-05 03:18:11,510 - INFO - Saved best program at checkpoint 10 with metrics: combined_score=0.8702, ratio_deepseek_v3_35=0.5294, ratio_qwen3_235b_35=1.3272, ratio_llama31_70b_35=1.3404, ratio_deepseek_v32_35_128k=0.6089, feasible_unfavourable=True, capacity_tb=1.7920, bandwidth_tbs=183.6800, price_usd=207271.0000, power_kw=10.6400, power_kw_provisioned=13.5700, die_mm2=208.3000, usd_per_gbs=1.1300, capacity_bin=0.6267, cost_bw_bin=0.2762
+2026-12-05 03:18:11,510 - INFO - Saved checkpoint at iteration 10 to /Users/kamil/decode-chassis/results/EXP10/openevolve/checkpoints/checkpoint_10

@@ -64,6 +64,9 @@ class Params:
     tau_a2a: float = 30e-6     # fixed time per expert-parallel dispatch or combine (s)
     eta_attn_hopper: float = 0.4  # as eta_attn, for Hopper (FlashMLA BF16 / FlashAttention kernels)
     mtp_alpha: float = 0.7     # MTP chain acceptance per draft position (EXP03 fit; tools/fit_mtp.py)
+    # Fixed overheads scale as (hidden / 7168)^tau_hidden_exp (Plan 3.2: per-model refits give 58 / 37 / 28 us per
+    # layer for DeepSeek / Qwen3.5 / gpt-oss, i.e. ~hidden^0.8). 0 = EXP01 (no scaling). tools/fit_tau_scaling.py.
+    tau_hidden_exp: float = 0.0
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -304,7 +307,7 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
         disp_b = 0.5625 if pr.expert_rate == "fp4" else 1.0  # activations sent in the expert GEMM precision
         per_layer = T / n * ranks * h * (disp_b + 2.0)       # dispatch + BF16 combine
         t_comm += p.n_moe_layers * per_layer / link
-    t_fixed = m["layers"] * P.tau_layer + n_coll * P.tau_coll + n_a2a * P.tau_a2a
+    t_fixed = (m["layers"] * P.tau_layer + n_coll * P.tau_coll + n_a2a * P.tau_a2a) * (h / 7168) ** P.tau_hidden_exp
 
     # Prefill interference in aggregated serving.
     t_pf = 0.0

@@ -14,6 +14,7 @@ from model.gpu_step import HW, Params, max_batch, step_time
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FIT = ROOT / "results" / "EXP01" / "fit.json"
 MTP_FIT = ROOT / "results" / "EXP03" / "mtp_fit.json"
+TAU_FIT = ROOT / "results" / "EXP03" / "tau_scaling.json"
 # Models whose public checkpoints ship an MTP head that serving stacks use for speculative decoding (EXP03).
 MTP_MODELS = {"deepseek_v3"}
 
@@ -22,6 +23,8 @@ def fitted_params() -> Params:
     P = Params(**json.loads(FIT.read_text())["params"]) if FIT.exists() else Params()
     if MTP_FIT.exists():
         P.mtp_alpha = json.loads(MTP_FIT.read_text())["alpha"]
+    if TAU_FIT.exists():
+        P.tau_hidden_exp = json.loads(TAU_FIT.read_text())["tau_hidden_exp"]
     return P
 
 

@@ -56,8 +56,9 @@ def make_table(design: dict, model: str, prec: str, isl: int, osl: int, u: float
     batches = sorted({1, 2, 4, 8, 16, 32, 64, 96, 128, 192, 256, 384, 512, 768, 1024, 1536, 2048, 3072, 4096}
                      | {int(round(bmax)), int(round(bmax * 1.25)) + 1})
     batches = [x for x in batches if x <= max(2, bmax * 1.3)]
-    contexts = sorted({256, 1024, 2048, 4096, 6144, 8192, 8704, 9216, 12288, 16384, 32768, 65536, 131072})
-    contexts = [c for c in contexts if c <= max(2 * ctx_max, 4096)]
+    # Up to 128k + 4k so that trace replays (Mooncake windows reach 122k-token prompts) never clamp.
+    contexts = sorted({256, 1024, 2048, 4096, 6144, 8192, 8704, 9216, 12288, 16384, 24576, 32768, 49152, 65536,
+                       98304, 135168} | {isl + osl // 2})
     tab = [[step_time(dev, model, prec, gw, ep, dp, float(B), float(c), P, attn_tp=a).t_step * 1e3 for c in contexts]
            for B in batches]
     mean_ctx = isl + osl / 2

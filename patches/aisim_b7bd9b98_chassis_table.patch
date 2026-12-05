@@ -1,0 +1,212 @@
+diff --git a/crates/core/src/chassis_table.rs b/crates/core/src/chassis_table.rs
+new file mode 100644
+index 00000000..77e6eb58
+--- /dev/null
++++ b/crates/core/src/chassis_table.rs
+@@ -0,0 +1,138 @@
++//! Decode-chassis project (not upstream): a lookup-table timing provider.
++//!
++//! The decode chassis is not a GPU, so AISim has no operation data for it. This provider prices passes
++//! from a table that the project's analytical step model writes: decode step time over (batch size,
++//! mean context length), bilinear in both, clamped to the table's edges, plus a linear prefill model
++//! (only used if a chassis role is ever asked to prefill). The provider never extrapolates; callers
++//! should cover the batch and context range the replay can reach (the role's KV capacity bounds it).
++//!
++//! Config: {"batch": [b0 < b1 < ...], "context": [c0 < c1 < ...],
++//!          "decode_ms": [[ms for each context] for each batch],
++//!          "prefill_ms_per_token": f64, "prefill_fixed_ms": f64, "label": str}
++use anyhow::{Result, ensure};
++use serde::Deserialize;
++
++use crate::engine::TimingModel;
++
++#[derive(Debug, Clone, Deserialize)]
++pub struct ChassisTableConfig {
++    pub batch: Vec<f64>,
++    pub context: Vec<f64>,
++    pub decode_ms: Vec<Vec<f64>>,
++    #[serde(default)]
++    pub prefill_ms_per_token: f64,
++    #[serde(default)]
++    pub prefill_fixed_ms: f64,
++    #[serde(default)]
++    pub label: String,
++}
++
++#[derive(Debug, Clone)]
++pub struct ChassisTableTimingModel {
++    cfg: ChassisTableConfig,
++}
++
++fn strictly_increasing(v: &[f64]) -> bool {
++    v.windows(2).all(|w| w[0] < w[1]) && v.iter().all(|x| x.is_finite())
++}
++
++/// Index i and weight t such that x lies in [v[i], v[i+1]] (clamped to the ends).
++fn bracket(v: &[f64], x: f64) -> (usize, f64) {
++    if v.len() == 1 || x <= v[0] {
++        return (0, 0.0);
++    }
++    let last = v.len() - 1;
++    if x >= v[last] {
++        return (last - 1, 1.0);
++    }
++    let i = v.partition_point(|&y| y <= x) - 1;
++    (i, (x - v[i]) / (v[i + 1] - v[i]))
++}
++
++impl ChassisTableTimingModel {
++    pub fn from_value(value: &serde_json::Value) -> Result<Self> {
++        let cfg: ChassisTableConfig = serde_json::from_value(value.clone())?;
++        ensure!(!cfg.batch.is_empty() && !cfg.context.is_empty(), "chassis_table: empty axes");
++        ensure!(strictly_increasing(&cfg.batch), "chassis_table: batch must be strictly increasing");
++        ensure!(strictly_increasing(&cfg.context), "chassis_table: context must be strictly increasing");
++        ensure!(cfg.decode_ms.len() == cfg.batch.len(), "chassis_table: decode_ms rows != batch axis");
++        for row in &cfg.decode_ms {
++            ensure!(row.len() == cfg.context.len(), "chassis_table: decode_ms columns != context axis");
++            ensure!(row.iter().all(|x| x.is_finite() && *x > 0.0), "chassis_table: decode_ms must be finite and > 0");
++        }
++        ensure!(
++            cfg.prefill_ms_per_token.is_finite() && cfg.prefill_ms_per_token >= 0.0
++                && cfg.prefill_fixed_ms.is_finite() && cfg.prefill_fixed_ms >= 0.0,
++            "chassis_table: prefill terms must be finite and >= 0"
++        );
++        Ok(Self { cfg })
++    }
++
++    pub fn decode_ms_at(&self, batch: f64, context: f64) -> f64 {
++        let (i, ti) = if self.cfg.batch.len() == 1 { (0, 0.0) } else { bracket(&self.cfg.batch, batch) };
++        let (j, tj) = if self.cfg.context.len() == 1 { (0, 0.0) } else { bracket(&self.cfg.context, context) };
++        let g = |a: usize, b: usize| {
++            let a = a.min(self.cfg.batch.len() - 1);
++            let b = b.min(self.cfg.context.len() - 1);
++            self.cfg.decode_ms[a][b]
++        };
++        let lo = g(i, j) * (1.0 - tj) + g(i, j + 1) * tj;
++        let hi = g(i + 1, j) * (1.0 - tj) + g(i + 1, j + 1) * tj;
++        lo * (1.0 - ti) + hi * ti
++    }
++}
++
++impl TimingModel for ChassisTableTimingModel {
++    fn predict_prefill_ms(&self, batch_size: usize, mean_isl: usize, mean_prefix: usize) -> Result<f64> {
++        if batch_size == 0 {
++            return Ok(0.0);
++        }
++        let tokens = (batch_size * mean_isl.saturating_sub(mean_prefix)) as f64;
++        Ok(self.cfg.prefill_fixed_ms + self.cfg.prefill_ms_per_token * tokens)
++    }
++
++    fn predict_decode_ms(
++        &self,
++        batch_size: usize,
++        _active_kv_tokens: usize,
++        mean_context_length: usize,
++        _total_kv_tokens: usize,
++    ) -> Result<f64> {
++        if batch_size == 0 {
++            return Ok(0.0);
++        }
++        Ok(self.decode_ms_at(batch_size as f64, mean_context_length as f64))
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn model() -> ChassisTableTimingModel {
++        ChassisTableTimingModel::from_value(&serde_json::json!({
++            "batch": [1.0, 101.0], "context": [1000.0, 3000.0],
++            "decode_ms": [[10.0, 12.0], [20.0, 30.0]],
++            "prefill_ms_per_token": 0.01, "prefill_fixed_ms": 5.0
++        }))
++        .unwrap()
++    }
++
++    #[test]
++    fn bilinear_and_clamped() {
++        let m = model();
++        assert!((m.predict_decode_ms(1, 0, 1000, 0).unwrap() - 10.0).abs() < 1e-12);
++        assert!((m.predict_decode_ms(51, 0, 2000, 0).unwrap() - 18.0).abs() < 1e-12);
++        assert!((m.predict_decode_ms(500, 0, 9000, 0).unwrap() - 30.0).abs() < 1e-12);
++        assert_eq!(m.predict_decode_ms(0, 0, 9000, 0).unwrap(), 0.0);
++        assert!((m.predict_prefill_ms(2, 100, 0).unwrap() - 7.0).abs() < 1e-12);
++    }
++
++    #[test]
++    fn rejects_bad_tables() {
++        assert!(ChassisTableTimingModel::from_value(&serde_json::json!({
++            "batch": [2.0, 1.0], "context": [1.0], "decode_ms": [[1.0], [1.0]]})).is_err());
++        assert!(ChassisTableTimingModel::from_value(&serde_json::json!({
++            "batch": [1.0], "context": [1.0], "decode_ms": [[0.0]]})).is_err());
++    }
++}
+diff --git a/crates/core/src/lib.rs b/crates/core/src/lib.rs
+index 2e7ed5a6..eef207d0 100644
+--- a/crates/core/src/lib.rs
++++ b/crates/core/src/lib.rs
+@@ -21,6 +21,7 @@
+ #[global_allocator]
+ static GLOBAL: tikv_jemallocator::Jemalloc = tikv_jemallocator::Jemalloc;
+ 
++pub mod chassis_table;
+ pub mod engine;
+ // The mirror contains compatibility and diagnostics helpers that are reached
+ // only from the optional Python surface or parity harnesses.
+diff --git a/crates/core/src/python.rs b/crates/core/src/python.rs
+index 0bee6167..44fb0cef 100644
+--- a/crates/core/src/python.rs
++++ b/crates/core/src/python.rs
+@@ -3260,6 +3260,17 @@ fn resolve_role_timing(
+             Some(provenance),
+         ));
+     }
++    if provider == "chassis_table" {
++        // Decode-chassis project (not upstream): decode step times from a table written by the
++        // project's analytical model. The chassis has no GPU memory model, so KV capacity must be
++        // given explicitly (num_gpu_blocks).
++        ensure!(
++            capacity_is_explicit,
++            "the chassis_table timing provider needs an explicit num_gpu_blocks"
++        );
++        let timing = crate::chassis_table::ChassisTableTimingModel::from_value(&config)?;
++        return Ok((Some(Arc::new(timing)), None));
++    }
+     ensure!(
+         provider == "aic",
+         "native timing provider {provider:?} is not installed; only \"aic\" and \"afd\" are \
+diff --git a/python/aisim/src/aisim/compiler.py b/python/aisim/src/aisim/compiler.py
+index c5026b6a..b9ce3659 100644
+--- a/python/aisim/src/aisim/compiler.py
++++ b/python/aisim/src/aisim/compiler.py
+@@ -1108,6 +1108,14 @@ def _worker_engine_args(
+         }
+     elif worker.timing.type == "polynomial":
+         payload["timing_model"] = {"type": "polynomial"}
++    elif worker.timing.type == "chassis_table":
++        # Decode-chassis project (not upstream): native provider crates/core/src/chassis_table.rs.
++        import json as _json
++
++        if capacity.type != "fixed" or not worker.timing.chassis_table_path:
++            raise ValueError("timing.type chassis_table needs chassis_table_path and capacity.type fixed")
++        with open(worker.timing.chassis_table_path) as _f:
++            payload["timing_model"] = {"type": "external", "provider": "chassis_table", "config": _json.load(_f)}
+     if worker.timing.type != "default":
+         if capacity.type == "default" and cache.state_cache is None:
+             payload = materialize_aic_num_gpu_blocks(payload)
+diff --git a/python/aisim/src/aisim/config/engine.py b/python/aisim/src/aisim/config/engine.py
+index 232a2a70..53edb3d7 100644
+--- a/python/aisim/src/aisim/config/engine.py
++++ b/python/aisim/src/aisim/config/engine.py
+@@ -631,7 +631,9 @@ class TimingConfig(StrictModel):
+     kvcache_quant_mode: str | None = None
+     comm_quant_mode: str | None = None
+     attention_backend: str | None = None
+-    type: Literal["default", "fixed", "polynomial"] = "default"
++    type: Literal["default", "fixed", "polynomial", "chassis_table"] = "default"
++    # Decode-chassis project (not upstream): JSON table of decode step times for timing.type chassis_table.
++    chassis_table_path: str | None = None
+     forward_model: Literal["op_level", "fpm"] = Field(default="op_level", exclude=True)
+     fpm_parquet_path: str | None = None
+     estimation_mode: ReplayEstimationMode | None = None

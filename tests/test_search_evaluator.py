@@ -78,7 +78,7 @@ def test_custom_device_scores_and_prices_area():
 
 
 def test_advanced_package_area_limit():
-    d = ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "package": "advanced", "d2d_tbps_per_mm": 5.0},
+    d = ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "package": "advanced", "d2d_tbps_per_mm": 3.2},
                      "units_per_chip": 48, "flop_per_byte": 120, "chips": 8})
     r = ev.score(d)
     assert r["combined_score"] == 0.0 and "package area" in r["error"]

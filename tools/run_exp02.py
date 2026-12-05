@@ -32,8 +32,14 @@ SETTINGS = {  # name: (cost scenario, per-layer overhead µs, collective latency
     # Added after preregistration (anchor check): what the RTX PRO 6000 attains in InferenceX —
     # memory efficiency 0.49 and PCIe all-reduce latency ~3x NVLink, GPU per-layer overhead.
     "as_measured_rtx_pro": ("mid", 53, 3.0, 0.49),
+    # Added after review 1: sober reference cases (GPU per-layer overhead; GDDR7 efficiency between HBM's 0.76 and
+    # the RTX PRO 6000's 0.49; Ethernet collectives at 1x and 1.5x NVLink latency).
+    "reference": ("mid", 53, 1.0, 0.62),
+    "sober": ("mid", 53, 1.5, 0.62),
 }
-GPU_PRICE = {"low": 420e3, "mid": 500e3, "high": 650e3}   # HGX B300 server only, assets/prices.csv (prices_notes.md)
+# HGX B300 server only. Volume new price (American Compute $400-450k, Oct 2026) as mid, because the chassis is costed
+# at volume (review 1, finding 4); $500k (synthesis mid) as high. assets/prices.csv.
+GPU_PRICE = {"low": 400e3, "mid": 425e3, "high": 500e3}
 GPU_POWER_W = 14000
 
 
@@ -51,9 +57,9 @@ def measured_frontier(model, prec):
 
 
 def interp_frontier(front, u):
-    """Throughput at speed u, interpolating log(throughput) linearly between the two bracketing Pareto points
-    (intermediate batch sizes exist between measured configurations). 0 outside the measured range."""
-    import math
+    """Throughput at speed u, interpolated linearly between the two bracketing Pareto points (for one layout
+    TPOT ~ a + bB, so throughput is close to linear in per-user speed; linear sits above log-linear, which favours
+    the GPU; review 1, finding 6). 0 outside the measured range."""
     if not front or u > front[-1][0]:
         return 0.0
     if u <= front[0][0]:
@@ -61,7 +67,7 @@ def interp_frontier(front, u):
     for (u0, g0), (u1, g1) in zip(front, front[1:]):
         if u0 <= u <= u1:
             f = (u - u0) / (u1 - u0)
-            return math.exp(math.log(g0) * (1 - f) + math.log(g1) * f)
+            return g0 * (1 - f) + g1 * f
     return 0.0
 
 

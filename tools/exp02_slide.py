@@ -6,7 +6,7 @@ import math
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SUM = ROOT / "results" / "EXP02" / "summary.csv"
+SUM = ROOT / "results" / "EXP02" / "analysis.csv"
 SLIDE = pathlib.Path.home() / "hermes-memories/20_Research/Decode_Chassis/deck/slides/08d_exp02.html"
 NAMES = {"deepseek_v3": "DeepSeek-R1 (FP4)", "kimi_k2": "Kimi K2 (INT4)", "qwen3_235b": "Qwen3-235B (FP8)",
          "gpt_oss_120b": "gpt-oss-120b (MXFP4)", "llama31_70b": "Llama-3.3-70B (FP8)", "qwen35_397b": "Qwen3.5-397B (FP4)"}
@@ -42,7 +42,7 @@ def chart(R, speed):
     for i, m in enumerate(models):
         y = T + 20 + 40 * i
         s.append(f'<text x="{L-12}" y="{y+5}" text-anchor="end" font-size="15" fill="var(--ink)">{NAMES[m]}</text>')
-        vals = [(k, fnum(R.get((m, speed, k), {}).get("ratio_tok_s_per_usd"))) for k, _ in SETTINGS]
+        vals = [(k, fnum(R.get((m, speed, k), {}).get("ratio_gpu_favourable"))) for k, _ in SETTINGS]
         good = [v for _, v in vals if not math.isnan(v)]
         if good:
             s.append(f'<line x1="{X(min(good)):.1f}" x2="{X(max(good)):.1f}" y1="{y}" y2="{y}" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>')
@@ -65,10 +65,10 @@ def main():
             b = key(m, u, "base")
             if not b:
                 continue
-            cells = [NAMES[m] if u == 20 else "", f"{u}", f"{fnum(b['gpu_tok_s']):,.0f}", f"{fnum(b['chassis_tok_s']):,.0f}",
+            cells = [NAMES[m] if u == 20 else "", f"{u}", f"{fnum(b['gpu_tok_s_favourable']):,.0f}", f"{fnum(b['chassis_tok_s']):,.0f}",
                      f"${fnum(b['chassis_price_usd'])/1e3:,.0f}k"]
             for k, _ in SETTINGS:
-                v = fnum(key(m, u, k).get("ratio_tok_s_per_usd"))
+                v = fnum(key(m, u, k).get("ratio_gpu_favourable"))
                 cells.append("—" if math.isnan(v) else f"{v:.2f}×")
             cells.append(b.get("chassis_design", ""))
             rows_html.append("<tr>" + "".join(f"<td{' class=n' if 0 < j < 9 else ''}>{c}</td>" for j, c in enumerate(cells)) + "</tr>")

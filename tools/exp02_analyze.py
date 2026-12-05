@@ -15,6 +15,13 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CASES = ROOT / "results" / "EXP02" / "cases"
 OUT = ROOT / "results" / "EXP02" / "analysis.csv"
+# Four-year running cost per kW of IT load [estimate, review 1 finding 2]: electricity $0.08/kWh x PUE 1.2 x 35,040 h
+# = $3,364; facility capital ~$11k/kW amortised over 15 years, 4 of them = $2,933.
+PER_KW_4YR = 3364 + 2933
+GPU_KW = 14.0
+# Design, masks, IP and software for a new decode chip [estimate, review 1 finding 3], spread over chassis sold.
+NRE_USD = 250e6
+VOLUMES = (2000, 10000)
 
 
 def main():
@@ -39,8 +46,14 @@ def main():
             chassis_tok_s=round(b["tok_s"]), chassis_price_usd=b["price_usd"], chassis_kw=b["power_kw"],
             ratio=round(b["tok_s_per_kusd"] / gpu_per_k, 2),
             ratio_gpu_favourable=round(b["tok_s_per_kusd"] / gpu_fav_per_k, 2),
-            ratio_symmetric=round(b["tok_s_per_kusd"] * c["model_correction"] / gpu_per_k, 2) if gpu_meas else "",
+            ratio_symmetric_upper_bound=round(b["tok_s_per_kusd"] * c["model_correction"] / gpu_per_k, 2) if gpu_meas else "",
             throughput_ratio=round(b["tok_s"] / c["gpu_tok_s"], 2),
+            tok_s_per_kw_ratio=round(b["tok_s"] / b["power_kw"] / (gpu_fav / GPU_KW), 2),
+            ratio_4yr_cost=round((b["tok_s"] / (b["price_usd"] + b["power_kw"] * PER_KW_4YR))
+                                 / (gpu_fav / (c["gpu_price_usd"] + GPU_KW * PER_KW_4YR)), 2),
+            **{f"ratio_4yr_cost_nre_{n // 1000}k": round((b["tok_s"] / (b["price_usd"] + b["power_kw"] * PER_KW_4YR + NRE_USD / n))
+                                                          / (gpu_fav / (c["gpu_price_usd"] + GPU_KW * PER_KW_4YR)), 2)
+               for n in VOLUMES},
             design=f"{b['chips']} chips x {b['units']} {b['mem']} x {b['cap_gb']:g} GB, {b['flop_per_byte']:g} FLOP/B, "
                    f"{b['lanes']} lanes, die {b['die_mm2']:.0f} mm2{' (pad-limited)' if b.get('pad_limited') else ''}",
             layout=f"width {b['width']}, ep {b['ep']}, dp-attn {b['dpattn']}, attn-tp {b['attn_tp']}, pp {b['pp']}",
@@ -58,9 +71,10 @@ def main():
         w.writerows(rows)
     print("corrections", corr)
     for r in rows:
-        if r.get("feasible") and r["setting"] in ("base", "gpu_equal_overheads", "optimistic_overheads", "as_measured_rtx_pro"):
-            print(f"{r['model'][:11]:11} {r['tok_s_user']:3} {r['setting'][:20]:20} ratio {r['ratio']:5.2f} fav {r['ratio_gpu_favourable']:5.2f} "
-                  f"sym {r['ratio_symmetric']!s:5} thr {r['throughput_ratio']:5.2f} {r['gpu_source']:15} | {r['top_costs']}")
+        if r.get("feasible") and r["setting"] in ("base", "reference", "sober", "optimistic_overheads", "as_measured_rtx_pro"):
+            print(f"{r['model'][:11]:11} {r['tok_s_user']:3} {r['setting'][:20]:20} fav {r['ratio_gpu_favourable']:5.2f} "
+                  f"4yr {r['ratio_4yr_cost']:5.2f} nre2k {r['ratio_4yr_cost_nre_2k']:5.2f} nre10k {r['ratio_4yr_cost_nre_10k']:5.2f} "
+                  f"thr {r['throughput_ratio']:5.2f} perkW {r['tok_s_per_kw_ratio']:5.2f} {r['gpu_source']:15} | {r['top_costs']}")
 
 
 if __name__ == "__main__":

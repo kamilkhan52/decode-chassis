@@ -180,11 +180,13 @@ def max_batch(hw_key, model_key: str, prec: str, tp: int, dpattn: bool, ctx_max:
     free = hw["cap"] * mem_fraction - w_per_gpu
     if free <= 0:
         return 0.0
-    kv_seq = kv_bytes_per_token(m, pr.kv_b, ctx_max) * ctx_max / pp   # each device keeps its stage's layers
+    # Each device keeps its stage's 1/pp of the layers, but for all pp microbatches in flight, so per microbatch
+    # the KV (and recurrent state) per device is the full per-sequence amount (review 1, finding 8).
+    kv_seq = kv_bytes_per_token(m, pr.kv_b, ctx_max) * ctx_max
     groups = tp // a
     if m["attention"] == "mla":
         return groups * free / kv_seq                 # latent KV is replicated on every rank of an attention group
-    per_dev = kv_seq / min(a, m["kv_heads"]) + state_bytes_per_seq(m) / pp / a
+    per_dev = kv_seq / min(a, m["kv_heads"]) + state_bytes_per_seq(m) / a
     return groups * free / per_dev
 
 
@@ -226,7 +228,8 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
         E, k = m["routed_experts"], m["active_experts"]
         q = 1 - (1 - k / E) ** B
         if ep > 1:
-            per_gpu_experts = _expected_max_binomial(E / ep, q, ep) / (tp / ep)
+            # the busiest rank holds ceil(E/ep) experts (review 1, finding 9)
+            per_gpu_experts = _expected_max_binomial(math.ceil(E / ep), q, ep) / (tp / ep)
         else:
             per_gpu_experts = E * q / tp
         ex_bytes = p.n_moe_layers * per_gpu_experts * p.expert_params * pr.expert_b

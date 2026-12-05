@@ -1,0 +1,28 @@
+{
+ "best": {
+  "combined_score": 2.4380952380952383,
+  "bandwidth": 1024,
+  "cost": 420,
+  "channels_bin": 1.0,
+  "chips_bin": 0.03125
+ },
+ "best_code": "# EVOLVE-BLOCK-START\ndef design():\n    \"\"\"Return a toy memory-system design: channels per chip and chips.\"\"\"\n    return {\"channels\": 16, \"chips\": 2}\n# EVOLVE-BLOCK-END\n",
+ "islands": [
+  6,
+  5
+ ],
+ "n_programs": 11,
+ "scores": [
+  0.0,
+  1.422,
+  1.969,
+  1.969,
+  1.969,
+  2.438,
+  2.438,
+  2.438,
+  2.438,
+  2.438,
+  2.438
+ ]
+}

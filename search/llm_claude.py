@@ -171,12 +171,12 @@ class ClaudeCLI(LLMInterface):
         rid, t0 = uuid.uuid4().hex[:16], time.time()
         rec = {"id": rid, "seed": seed, "t0": t0, "pid": os.getpid(), "user_chars": len(user)}
         try:
-            why = stop_reason(self.dir)
-            if why:
-                raise Stopped(why)
             with _Slot(self.dir / "slots"):
                 why = stop_reason(self.dir)
                 if why:
+                    # Let the coordinator observe the stop before OpenEvolve
+                    # can rapidly submit another skipped proposal.
+                    time.sleep(0.25)
                     raise Stopped(why)
                 use_codex = (self.dir / "USAGE_LIMIT").exists() and os.environ.get("OE_ALLOW_CODEX") == "1"
                 def check():

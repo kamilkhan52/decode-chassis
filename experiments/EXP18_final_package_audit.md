@@ -76,8 +76,8 @@ of 1.54 mm at 24–32 GT/s. A pair at 32 GT/s can send 128 GB/s in each directio
 93.75% of the raw rate. The 16 GT/s case needs four x16 modules and at least 117.65 mm of logic
 edge including the network reservation, over the 96.17 mm cap. Three x16 modules at 24 GT/s give
 a normalized 90.22 mm lower bound. The reference supports aggregating one, two or four modules
-per link. A single aggregated link at 24 GT/s therefore needs four modules and 117.65 mm. A PCB
-or substrate design using separately scheduled links with custom packing would need its own proof.
+per link. A single aggregated link at 24 GT/s therefore needs four modules and 117.65 mm. A substrate design using
+separately scheduled links with custom packing would need its own proof.
 [Vendor spec and model, UCIe 1.1 Table 5-1 and §5.7.3, EXP18](https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/99231699/tmdocument/20250612064611159321SPE0011.pdf#page=146)
 
 The 32 GT/s pair takes 62.78 mm of edge including the network links. Substituting the reference XY
@@ -108,7 +108,7 @@ The archived chassis provisions 13.781 kW of 14 kW at 1.00 pJ per modeled payloa
 at 0.1 W per DRAM die adds 62.4 W [estimate and model]. Charging 1.25 pJ per payload bit leaves
 7 W of chassis headroom. If the same 1.25 pJ is charged per raw bit and 93.75% is useful payload,
 the sensitivity reaches 14.043 kW. The max energy with standby is 1.262 pJ per payload bit.
-The 1.25 pJ/bit value is a UCIe logic-side technology target in a stated electrical configuration,
+The 1.25 pJ/bit value is a UCIe PHY target in a stated electrical configuration,
 and the conversion is a sensitivity. Real energy depends on traffic, termination and both
 endpoints. [Vendor spec, UCIe 1.1 Table 1-3](https://tmng-al.uspto.gov/resting2/api/casedoc/cms/case/99231699/tmdocument/20250612064611159321SPE0011.pdf#page=29)
 

@@ -76,12 +76,12 @@ async def run_until_budget(ctl, iterations, stop_reason):
     evolution = asyncio.create_task(ctl.run(iterations=iterations))
     reason = None
     while not evolution.done():
-        await asyncio.wait([evolution], timeout=0.25)
-        reason = stop_reason()
+        await asyncio.wait([evolution], timeout=0.05)
+        reason = reason or stop_reason()
         if reason and not evolution.done():
             # Give the proposer time to cancel and reap its CLI child before
             # OpenEvolve terminates the evaluation pool.
-            await asyncio.wait([evolution], timeout=1.0)
+            await asyncio.wait([evolution], timeout=0.5)
             parallel = ctl.parallel_controller
             if parallel is not None and not evolution.done():
                 parallel.request_shutdown()
@@ -89,7 +89,7 @@ async def run_until_budget(ctl, iterations, stop_reason):
     try:
         best = await evolution
     except EvolutionFailedError:
-        reason = stop_reason()
+        reason = reason or stop_reason()
         if reason is None:
             raise
         best = ctl.database.get_best_program()

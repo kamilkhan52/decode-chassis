@@ -55,10 +55,13 @@ Baselines: **HGX B300 8-GPU server** (main, same rack units and power), H200 HGX
   review, and deck polish.
 - Never ask Kamil anything. Where you would have asked, choose the most defensible option, write it in
   Decode_Chassis_Decisions.md ("Agent decisions": date, decision, why, how to revisit), and continue.
-- **Claude sign-in expiry:** the Claude Code sign-in on this Mac ends around 2026-12-11..14 unless renewed. If
-  Claude sessions fail with sign-in errors, the watchdog switches to Codex automatically and retries Claude every 6 h.
-  Keep Decode_Chassis_Status.md's blocker line about it current. Codex sessions cannot publish the claude.ai deck. They
-  keep the vault deck current instead.
+- **Claude sign-in (resolved 2026-12-04):** worker sessions authenticate with a one-year token from
+  `claude setup-token`. Kamil approved it on 2026-12-04, and it expires around 2027-12-04. The token is in
+  `~/.config/decode-chassis/claude_oauth_token` (mode 600, never commit or print it), and `ops/run_worker.sh` exports it as
+  `CLAUDE_CODE_OAUTH_TOKEN`. With the token set, headless sessions have the Artifact tool, and a republish was tested.
+  If a session finds no Artifact tool, check that this variable is set. If Claude fails with sign-in errors, the
+  watchdog switches to Codex and retries Claude every 6 h. Codex sessions cannot publish the claude.ai deck. They keep
+  the vault deck current instead.
 
 ## Providers and models
 - Primary: Claude Opus 5.5 (`claude-opus-5-5`). Subagents also Opus 5.5.

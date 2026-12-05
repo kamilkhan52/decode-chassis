@@ -15,10 +15,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 
-OUT = ROOT / "results" / "EXP02"
+import os
+OUT = pathlib.Path(os.environ.get("EXP02_OUT", ROOT / "results" / "EXP02"))
 CASES_DIR = OUT / "cases"
 MODELS = [("deepseek_v3", "fp4"), ("kimi_k2", "int4"), ("qwen3_235b", "fp8"), ("gpt_oss_120b", "mxfp4"),
-          ("llama31_70b", "fp8")]
+          ("llama31_70b", "fp8"), ("qwen35_397b", "fp4")]
 SPEEDS = [20, 35, 50]
 ISL, OSL = 8192, 1024
 SETTINGS = {  # name: (cost scenario, per-layer overhead µs, collective latency factor, attained memory efficiency)

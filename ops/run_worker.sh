@@ -36,6 +36,9 @@ $(cat "$ST/session_context.md")"
 
 # ---- run the agent under a time cap -----------------------------------------------------
 cd "$REPO"
+# One-year token from `claude setup-token` (created 2026-12-04, kept outside the repo, mode 600).
+TOKF=/Users/kamil/.config/decode-chassis/claude_oauth_token
+[ -s "$TOKF" ] && export CLAUDE_CODE_OAUTH_TOKEN="$(cat "$TOKF")"
 if [ "$provider" = claude ]; then
   perl -e 'alarm shift; exec @ARGV' "$SESSION_CAP" \
     claude --dangerously-skip-permissions -p "$prompt" --model claude-opus-5-5 \

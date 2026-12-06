@@ -44,6 +44,7 @@ MAP-Elites features: capacity_bin (log capacity per chassis) and cost_bw_bin (lo
 from __future__ import annotations
 
 import copy
+import functools
 import json
 import math
 import pathlib
@@ -111,6 +112,12 @@ def _case_key(model: str, u: int, isl: int) -> str:
 
 
 def envelope() -> dict:
+    """The sourced envelope by entry name (a fresh copy; parsing the YAML was most of a score's time)."""
+    return copy.deepcopy(_envelope_cached((ROOT / "data" / "tech_envelope.yaml").stat().st_mtime_ns))
+
+
+@functools.lru_cache(maxsize=2)
+def _envelope_cached(_mtime: int) -> dict:
     import yaml
     E = yaml.safe_load((ROOT / "data" / "tech_envelope.yaml").read_text())
     return {e["name"]: e for sec, rows in E.items() if sec != "meta" for e in rows}

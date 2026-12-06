@@ -34,6 +34,8 @@ Returns a memory entry in chassis_inputs format plus package adders, so model/ch
 """
 from __future__ import annotations
 
+import copy
+import functools
 import math
 
 PKG = {
@@ -369,6 +371,17 @@ def _ports_floorplan(a: float, units: int, w: float, L: float, link_edge_mm: flo
 
 def floorplan(logic_mm2: float, units: int, dram_mm2: float, package: str, link_edge_mm: float,
               reserved_edge_mm: float = 0.0, usable: float = USABLE_PERIMETER) -> dict:
+    """Memoised (a score builds the same package up to six times): returns a copy of _floorplan's result."""
+    return copy.deepcopy(_floorplan_cached(logic_mm2, units, dram_mm2, package, link_edge_mm, reserved_edge_mm, usable))
+
+
+@functools.lru_cache(maxsize=4096)
+def _floorplan_cached(logic_mm2, units, dram_mm2, package, link_edge_mm, reserved_edge_mm, usable):
+    return _floorplan(logic_mm2, units, dram_mm2, package, link_edge_mm, reserved_edge_mm, usable)
+
+
+def _floorplan(logic_mm2: float, units: int, dram_mm2: float, package: str, link_edge_mm: float,
+               reserved_edge_mm: float = 0.0, usable: float = USABLE_PERIMETER) -> dict:
     """Best ring placement of `units` DRAM dies around a square logic die. Returns dict(ok, rings, side_mm,
     area_mm2, aspect, why). v4.2: `reserved_edge_mm` of the logic die's edge (its SerDes and any second memory's PHYs)
     cannot face a ring-0 DRAM die; it removes whole ring-0 slots. v5: the standard package uses assigned port windows

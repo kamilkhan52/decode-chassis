@@ -58,7 +58,7 @@ close(launch[1][1], 0.78, 0.006, "launch-day high per $")
 
 apply()
 fig, ax = plt.subplots(figsize=(17, 6.4))
-X0, X1, Y0, Y1 = 0.0, 0.8, 0.2, 2.0
+X0, X1, Y0, Y1 = 0.0, 0.97, 0.2, 2.0
 ax.add_patch(Rectangle((0.5, 1.5), X1 - 0.5, Y1 - 1.5, color="#fbe3e2", lw=0, zorder=0))
 ax.plot([0.5, 0.5, X1], [Y1, 1.5, 1.5], color=RED, lw=2.4, ls=(0, (5, 3)), zorder=1)
 ax.text(0.006, 1.97, "Shaded: support bar, ≥ 1.5× per purchase $\nand ≥ 0.5× throughput", color=RED, fontsize=24,
@@ -66,11 +66,14 @@ ax.text(0.006, 1.97, "Shaded: support bar, ≥ 1.5× per purchase $\nand ≥ 0.5
 ax.axhline(1.0, color=INK2, lw=2.0, zorder=1)
 ax.text(0.006, 1.02, "parity", color=INK2, fontsize=24, ha="left", va="bottom")
 
+ax.text(0.006, 1.62, "Hollow: same speed-up given to both sides", color=BLUE, fontsize=24, ha="left",
+        va="center")
+
 # launch-day range (EXP07): red segment
 (lx0, ly0), (lx1, ly1) = launch
 ax.plot([lx0, lx1], [ly0, ly1], color=RED, lw=6, solid_capstyle="round", zorder=2)
 ax.text(0.006, 0.70, f"At launch (attention\nsoftware): {ly0:.2f}–{ly1:.2f}×", color=RED, fontsize=24,
-        ha="left", va="bottom")
+        ha="left", va="bottom", bbox=dict(fc="#FBFBF8", ec="none", pad=1), zorder=6)
 
 # shared-error reading of the headline setting
 ax.annotate("", (ge["symmetric_throughput"], ge["symmetric_per_usd"]), (ge["throughput"], ge["per_usd"]),
@@ -78,20 +81,20 @@ ax.annotate("", (ge["symmetric_throughput"], ge["symmetric_per_usd"]), (ge["thro
                             connectionstyle="arc3,rad=-0.35"), zorder=3)
 ax.scatter([ge["symmetric_throughput"]], [ge["symmetric_per_usd"]], s=420, facecolors=SURFACE, edgecolors=BLUE,
            linewidths=3.5, zorder=4)
-ax.text(ge["symmetric_throughput"] + 0.016, ge["symmetric_per_usd"] - 0.16,
-        f"Shared speed-up (hollow): {ge['symmetric_per_usd']:.2f}× at {ge['symmetric_throughput']:.2f}×", color=BLUE, fontsize=24,
-        va="center", ha="left")
+ax.annotate(f"GPU-equal: {ge['symmetric_per_usd']:.2f}× at {ge['symmetric_throughput']:.2f}×",
+            (ge["symmetric_throughput"], ge["symmetric_per_usd"]), xytext=(0.635, 1.40), ha="left", va="center",
+            fontsize=24, color=BLUE, linespacing=1.0,
+            arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.3, shrinkA=4, shrinkB=12), zorder=6)
 
 # shared-error readings of the design case and optimistic settings (the only other readings inside the support region):
 # full-size hollow markers at their real throughput, labels on leader lines (review r1 visual 15).
-for k, name, xy in (("base", "Design case, shared", (0.635, 1.60)), ("optimistic_overheads", "Optimistic, shared", (0.635, 1.86))):
+for k, name, xy in (("base", "Design case", (0.635, 1.70)), ("optimistic_overheads", "Optimistic", (0.635, 1.90))):
     r = S[k]
     ax.scatter([r["symmetric_throughput"]], [r["symmetric_per_usd"]], s=420, facecolors=SURFACE, edgecolors=BLUE,
                linewidths=3.5, zorder=4)
-    ax.annotate(f"{name}:\n{r['symmetric_per_usd']:.2f}× at {r['symmetric_throughput']:.2f}×",
+    ax.annotate(f"{name}: {r['symmetric_per_usd']:.2f}× at {r['symmetric_throughput']:.2f}×",
                 (r["symmetric_throughput"], r["symmetric_per_usd"]), xytext=xy, ha="left", va="center", fontsize=24,
-                color=BLUE, arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.3, shrinkA=4, shrinkB=12),
-                bbox=dict(fc="#FBFBF8", ec="none", pad=1), zorder=6)
+                color=BLUE, arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.3, shrinkA=4, shrinkB=12), zorder=6)
 
 # settings (as fitted)
 others = [k for k in SETTING_NAMES if k != "gpu_equal_overheads"]
@@ -103,7 +106,7 @@ ax.annotate(f"GPU-equal (headline):\n{ge['per_usd']:.2f}× at {ge['throughput']:
             ha="right", va="center", arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.4, shrinkA=4, shrinkB=12))
 
 lab = {  # setting -> (text x, text y, ha)
-    "optimistic_overheads": (0.44, 1.26, "left"),
+    "optimistic_overheads": (0.44, 1.235, "left"),
     "base": (0.44, 1.10, "left"),
     "reference": (0.44, 0.92, "left"),
     "sober": (0.44, 0.76, "left"),
@@ -128,7 +131,7 @@ for k, (tx, ty, ha) in lab.items():
 
 ax.set_xlim(X0, X1)
 ax.set_ylim(Y0, Y1)
-ax.set_xticks([0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7], ["0", "0.1×", "0.2×", "0.3×", "0.4×", "0.5×", "0.6×", "0.7×"])
+ax.set_xticks([0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], ["0"] + [f"{v / 10:.1f}×" for v in range(1, 10)])
 ax.set_yticks([0.5, 1.0, 1.5, 2.0], ["0.5×", "1.0×", "1.5×", "2.0×"])
 ax.set_xlabel("Throughput per box (same 10U, 14 kW), chassis ÷ HGX B300")
 ax.set_ylabel("Tokens/s per purchase $,\nchassis ÷ HGX B300")

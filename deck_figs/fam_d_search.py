@@ -152,11 +152,12 @@ def fig_search_history():
     ax.text(end05 + 3, p05[-1][1] + 0.03, f"pilot search {p05[-1][1]:.2f}", ha="left", va="bottom",
             fontsize=24, color=MUTED)
     # run 3 stop
-    ax.axvline(end14, color=AMBER, lw=2.4, ymax=0.78, zorder=1)
+    ax.axvline(end14, color=INK2, lw=2.2, ymax=0.78, zorder=1)
     ax.text(end14 + 4, 1.22, f"third search: proposer quota hit\nafter {end14} of {slots} proposals", fontsize=24,
-            color="#9a6a1c", va="center", ha="left")
-    ax.text(end14 + 5, p14[-1][1], f"third search as run {p14[-1][1]:.2f}", ha="left", va="center", fontsize=24,
-            color=VIOLET_M, weight="bold")
+            color=INK2, va="center", ha="left")
+    x14 = next(it for it, v in p14 if v == p14[-1][1])   # iteration where the 0.90 step starts
+    ax.text(x14 + 9, p14[-1][1], f"third search as run {p14[-1][1]:.2f}", ha="left", va="center",
+            fontsize=24, color=VIOLET_M, weight="bold", zorder=6)
     # v4.2 re-score: rejected (as-run score, crossed) and survivors (corrected score)
     ax.scatter([r[0] for r in rej], [r[1] for r in rej], marker="x", s=110, linewidths=2.6, color=RED, zorder=4,
                alpha=0.85)
@@ -165,16 +166,16 @@ def fig_search_history():
     # right-hand labels for lines
     xr = 324
     ax.text(xr, 1.0, "parity", va="center", ha="left", fontsize=24, color=INK2)
-    ax.text(xr, surv, f"{surv:.3f}", va="center", ha="left", fontsize=24, color=VIOLET, weight="bold")
-    ax.text(xr, gddr, f"{gddr:.3f}", va="center", ha="left", fontsize=24, color=BLUE, weight="bold")
-    ax.text(318, surv + 0.015, "best after re-score", va="bottom", ha="right", fontsize=24, color=VIOLET)
-    ax.text(318, gddr + 0.015, "GDDR7 chassis", va="bottom", ha="right", fontsize=24, color=BLUE)
+    ax.text(318, surv - 0.02, f"best after re-score {surv:.3f}", va="top", ha="right", fontsize=24,
+            color=VIOLET, weight="bold")
+    ax.text(318, gddr + 0.012, f"GDDR7 chassis {gddr:.3f}", va="bottom", ha="right", fontsize=24, color=BLUE,
+            weight="bold")
     # key for marks (direct, in the empty lower right)
     kx, ky = 186, [0.40, 0.29, 0.18]
     ax.scatter([kx], [ky[0]], s=300, color=VIOLET, edgecolor="white", linewidth=2)
     ax.text(kx + 7, ky[0], "re-scored with corrected rules", va="center", fontsize=24, color=INK)
     ax.scatter([kx], [ky[1]], marker="x", s=110, linewidths=2.6, color=RED)
-    ax.text(kx + 7, ky[1], f"rejected by them ({len(a['rejected'])}), at as-run score", va="center", fontsize=24,
+    ax.text(kx + 7, ky[1], f"rejected: {len(a['rejected'])} programs, repeats counted", va="center", fontsize=24,
             color=INK)
     ax.plot([kx - 6, kx + 4], [ky[2], ky[2]], color=VIOLET_M, lw=3.4)
     ax.text(kx + 7, ky[2], "best so far, as the search saw it", va="center", fontsize=24, color=INK)
@@ -289,6 +290,13 @@ def program_family(code):
     return "custom" if mems and mems[0] == "custom_dram" else "gddr7" if mems and mems[0] == "gddr7" else "other"
 
 
+def by_id_score(progs, d):
+    """As-run score of the program whose metrics are d (for the ring size)."""
+    return next(p["metrics"]["combined_score"] for p in progs
+                if p["metrics"].get("capacity_tb") == d["capacity_tb"] and p["metrics"].get("usd_per_gbs") ==
+                d["usd_per_gbs"])
+
+
 def fig_search_map():
     progdir = RES / "EXP14/openevolve/checkpoints/checkpoint_600/programs"
     progs = [json.loads(p.read_text()) for p in sorted(progdir.glob("*.json"))]
@@ -317,6 +325,12 @@ def fig_search_map():
     gd = dict(by_id[grow["program_id"]], combined_score=grow["search"])
     close(surv["combined_score"], 0.739, 0.0005, "survivor v4.2")
     close(gd["combined_score"], 0.559, 0.0005, "GDDR7 v4.2")
+    trow = next(r for r in a["rows"] if r["kind"] == "family" and r["family"] == a["verdict"]["second_memory"]
+                ["best_two_family"])
+    two = dict(by_id[trow["program_id"]], combined_score=trow["search"])
+    close(two["combined_score"], 0.312, 0.001, "two-memory best v4.2")
+    close(a["verdict"]["second_memory"]["best_two"], two["combined_score"], 1e-4, "best_two vs family row")
+    msize = lambda sc: 140 + 1100 * sc ** 2   # floor 140 pt² = 11.8 pt ≈ 16 px on the slide
 
     apply()
     fig, ax = plt.subplots(figsize=(17, 6.2))
@@ -325,21 +339,27 @@ def fig_search_map():
     ax.grid(color=GRID, which="major")
     for (fam, cap, upg), r in sorted(pts.items(), key=lambda kv: kv[1]["score"]):
         name, c = FAMILY[fam]
-        size = 60 + 900 * r["score"] ** 2
+        size = msize(r["score"])
         if r["rejected"]:
             ax.scatter(cap, upg, s=size, facecolor="none", edgecolor=c, linewidth=2.0, alpha=0.8, zorder=3)
             ax.scatter(cap, upg, s=size * 0.35, marker="x", color=RED, linewidth=2.4, zorder=4)
         else:
             ax.scatter(cap, upg, s=size, color=c, edgecolor="white", linewidth=1.8, alpha=0.9, zorder=5)
-    # name the two survivors (ringed)
-    for d, c in ((surv, VIOLET), (gd, BLUE)):
-        ax.scatter(d["capacity_tb"], d["usd_per_gbs"], s=1100, facecolor="none", edgecolor=c, linewidth=3.2, zorder=7)
+    # ring and name the labelled designs (best custom die, best GDDR7, best two-memory)
+    for d, c in ((surv, VIOLET), (gd, BLUE), (two, INK2)):
+        ax.scatter(d["capacity_tb"], d["usd_per_gbs"], s=max(1100, 2.2 * msize(by_id_score(progs, d))),
+                   facecolor="none", edgecolor=c, linewidth=3.2, zorder=7)
+    ax.annotate(f"{two['combined_score']:.2f}× (best two-memory design)", xy=(two["capacity_tb"], two["usd_per_gbs"]),
+                xytext=(2.88, 1.58), fontsize=24, color=INK2, weight="bold", ha="left", va="center",
+                bbox=dict(fc=SURFACE, ec="none", pad=1),
+                arrowprops=dict(arrowstyle="-", color=INK2, lw=2, shrinkB=17))
     ax.annotate(f"best after re-score: {surv['combined_score']:.3f}\n(custom die, ceiling links)",
                 xy=(surv["capacity_tb"], surv["usd_per_gbs"]), xytext=(0.9, 1.45), fontsize=24, color=VIOLET,
                 weight="bold", ha="left", va="center",
                 arrowprops=dict(arrowstyle="-", color=VIOLET, lw=2, shrinkB=19))
     ax.annotate(f"GDDR7: {gd['combined_score']:.3f}", xy=(gd["capacity_tb"], gd["usd_per_gbs"]),
-                xytext=(2.95, 1.6), fontsize=24, color=BLUE, weight="bold", ha="left", va="center",
+                xytext=(2.36, 2.93), fontsize=24, color=BLUE, weight="bold", ha="left", va="center",
+                bbox=dict(fc=SURFACE, ec="none", pad=1),
                 arrowprops=dict(arrowstyle="-", color=BLUE, lw=2, shrinkB=19))
     ax.set_xlim(0.8, 5.0)
     ax.set_ylim(1.3, 8.0)
@@ -354,10 +374,17 @@ def fig_search_map():
     # direct legend, top right
     handles = [Line2D([], [], marker="o", ls="", ms=17, color=c, mec="white", label=n) for n, c in FAMILY.values()]
     handles.append(Line2D([], [], marker="x", ls="", ms=15, mew=2.6, color=RED, label="rejected by corrected rules"))
+    handles.append(Line2D([], [], marker="o", ls="", ms=22, mfc="none", mec=INK2, mew=3, label="ring: labelled best, "
+                          "score after re-score"))
     ax.legend(handles=handles, loc="upper left", fontsize=24, handletextpad=0.3, borderaxespad=0.2,
               labelspacing=0.35)
     ax.text(0.99, 0.97, "dot area: score as run\n(tokens per four-year $ ÷ B300)", transform=ax.transAxes,
             ha="right", va="top", fontsize=24, color=INK2)
+    for xk, sc in ((0.745, 0.3), (0.835, 0.5), (0.935, 0.75)):   # size key
+        ax.scatter([xk], [0.69], s=msize(sc), color=MUTED, edgecolor="white", linewidth=1.8, transform=ax.transAxes,
+                   zorder=6, clip_on=False)
+        ax.text(xk + 0.012 + 0.0004 * msize(sc) ** 0.5 * 2, 0.69, f"{sc:g}×", transform=ax.transAxes, va="center",
+                ha="left", fontsize=24, color=INK2)
     save(fig, "fig_search_map")
     fams = {}
     for (fam, *_), r in pts.items():

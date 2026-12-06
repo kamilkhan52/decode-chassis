@@ -142,35 +142,56 @@ def fig_split_decode():
 
 
 # ------------------------------------------------------------------------------------------------ split results
+EXP22_AUDIT = RES / "EXP22" / "audit.json"
+
+
+def exp22_serial():
+    """Serial batches (no batch overlap, preregistered stress s1): {workload index: ratio} from EXP22's audit."""
+    a = json.loads(EXP22_AUDIT.read_text())
+    out = {}
+    for w in a["workloads"]:
+        i = next(k for k, (mk, isl, _) in enumerate(WL) if mk == w["model"] and isl == w["isl"])
+        out[i] = w["settings"]["s1_no_pingpong"]["best_ratio_4yr"]
+    for i, v in zip(range(4), (0.843, 0.891, 0.879, 0.977)):   # r1_decisions.md A1 / ORCH_NOTES
+        close(out[i], v, 0.0051, f"EXP22 serial batches {WL[i][2]}")
+    return out
+
+
 def fig_split_results():
     R = exp21_ratios()
+    S = exp22_serial()
     apply()
-    fig, axes = plt.subplots(1, 2, figsize=(17, 6.4), sharey=True, gridspec_kw=dict(wspace=0.06))
+    fig, axes = plt.subplots(1, 2, figsize=(17, 6.9), sharey=True, gridspec_kw=dict(wspace=0.06))
+    VCOL = 1.62   # fixed value column, right of every band and line
     for ax, (split, title) in zip(axes, (("attention", "Attention on the chassis"),
                                          ("experts", "Experts on the chassis"))):
         d = R[split]
-        ax.grid(axis="x", color=GRID)
+        ax.grid(axis="x", color=GRID, zorder=0)
         ax.axvline(1.0, color=INK2, lw=2.6, zorder=1)
         ax.axvline(1.10, color=RED, lw=2.4, ls=(0, (5, 3)), zorder=1)
         for i in range(len(WL)):
             if i not in d:
                 ax.text(0.05, i, "dense model: no experts", va="center", fontsize=24, color=MUTED,
-                        bbox=dict(facecolor=SURFACE, edgecolor="none", pad=2), zorder=3)
+                        bbox=dict(fc=SURFACE, ec="none", pad=1), zorder=6)
                 continue
             r = d[i]
             ax.plot([r["adversarial"], r["favourable"]], [i, i], color=BLUE_L, lw=11, solid_capstyle="round",
                     zorder=2)
             ax.plot([r["neteq"]], [i], marker="D", ms=14, mfc="white", mec=INK, mew=2.4, zorder=4, ls="")
+            if split == "experts":
+                ax.plot([S[i]], [i], marker="s", ms=15, mfc="white", mec=RED, mew=2.8, zorder=4, ls="")
             ax.plot([r["central"]], [i], marker="o", ms=19, color=BLUE, mec="white", mew=2, zorder=5, ls="")
-            ax.text(max(r["favourable"], r["central"]) + 0.05, i, f"{r['central']:.2f}×", va="center", fontsize=25,
-                    color=INK, weight="bold", bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1), zorder=3)
+            ax.text(VCOL, i, f"{r['central']:.2f}×", va="center", ha="left", fontsize=25, color=INK,
+                    weight="bold", bbox=dict(fc=SURFACE, ec="none", pad=1), zorder=6)
         ax.set_title(title, fontsize=28, weight="bold", color=INK, loc="left", pad=8)
-        ax.set_xlim(0, 1.82)
+        ax.set_xlim(0, 1.98)
         ax.set_xticks([0, 0.5, 1.0, 1.5])
         ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}×"))
-        ax.text(0.98, -0.5, "parity", ha="right", va="bottom", fontsize=24, color=INK2)
+        ax.text(0.98, -0.5, "parity", ha="right", va="bottom", fontsize=24, color=INK2,
+                bbox=dict(fc=SURFACE, ec="none", pad=1), zorder=6)
         ax.text(1.075, -1.02, "preregistered bar 1.10×", ha="right", va="bottom", fontsize=24, color=RED,
-                bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1), zorder=6)
+                bbox=dict(fc=SURFACE, ec="none", pad=1), zorder=6)
+        ax.text(VCOL, -0.6, "central", ha="left", va="bottom", fontsize=24, color=INK2)
         ax.tick_params(axis="y", length=0)
     axes[0].set_yticks(range(len(WL)), [w[2] for w in WL])
     axes[0].tick_params(axis="y", labelsize=25, labelcolor=INK)
@@ -181,12 +202,14 @@ def fig_split_results():
     handles = [Line2D([], [], marker="o", ls="", ms=17, color=BLUE, mec="white", label="central"),
                Line2D([], [], color=BLUE_L, lw=11, solid_capstyle="butt", label="adversarial to favourable"),
                Line2D([], [], marker="D", ls="", ms=13, mfc="white", mec=INK, mew=2.2,
-                      label="network at B300's own collective efficiency")]
-    fig.legend(handles=handles, loc="upper right", ncol=3, fontsize=24, bbox_to_anchor=(0.995, 1.0),
-               handlelength=1.8, handletextpad=0.7, columnspacing=1.8)
-    fig.subplots_adjust(left=0.215, right=0.99, top=0.80, bottom=0.17)
+                      label="network at B300's own collective efficiency"),
+               Line2D([], [], marker="s", ls="", ms=14, mfc="white", mec=RED, mew=2.6,
+                      label="serial batches (exp. 22)")]
+    fig.legend(handles=handles, loc="upper right", ncol=2, fontsize=24, bbox_to_anchor=(0.995, 1.0),
+               handlelength=1.8, handletextpad=0.7, columnspacing=1.8, labelspacing=0.3)
+    fig.subplots_adjust(left=0.215, right=0.99, top=0.74, bottom=0.16)
     save(fig, "fig_split_results", tight=False)
-    return R
+    return dict(R=R, serial=S)
 
 
 # ------------------------------------------------------------------------------------------------ plan progress

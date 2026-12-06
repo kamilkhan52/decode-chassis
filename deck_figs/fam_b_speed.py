@@ -23,20 +23,28 @@ apply()
 fig, ax = plt.subplots(figsize=(17, 6.0))
 ax.axhline(1.0, color=INK2, lw=2.0, zorder=1)
 ax.axhline(1.5, color=RED, lw=2.2, ls=(0, (5, 3)), zorder=1)
-ax.text(15.5, 1.53, "support bar 1.5×", color=RED, fontsize=24, ha="left", va="bottom")
+ax.text(104, 1.53, "support bar 1.5×", color=RED, fontsize=24, ha="left", va="bottom")
 ax.text(15.5, 0.97, "parity", color=INK2, fontsize=24, ha="left", va="top")
 ax.plot(U, shr, color=BLUE, lw=3.0, ls=(0, (4, 2.5)), zorder=2)
 ax.scatter(U, shr, s=230, facecolors=SURFACE, edgecolors=BLUE, linewidths=3, zorder=3)
 ax.plot(U, fit, color=BLUE, lw=3.5, zorder=2)
 ax.scatter(U, fit, s=260, color=BLUE, edgecolors=SURFACE, linewidths=2, zorder=4)
-for u, f, s in zip(U, fit, shr):
-    ax.text(u + 1.6, s + (0.05 if u < 100 else -0.02), f"{s:.2f}×", color=BLUE, fontsize=24, ha="left",
-            va="bottom" if u < 100 else "top")
-    ax.text(u, f - 0.08, f"{f:.2f}×", color=BLUE, fontsize=24, ha="center", va="top", fontweight="bold")
-ax.text(69, 1.33, "shared speed-up", color=BLUE, fontsize=26, ha="center", va="bottom")
-ax.text(62, 0.6, "as fitted (central)", color=BLUE, fontsize=26, ha="center", va="top", fontweight="bold")
+BB = dict(fc="#FBFBF8", ec="none", pad=1)
+for u, f, s in list(zip(U, fit, shr))[:-1]:   # last point is labelled by the series label; hollow (shared) values above their points, filled (as fitted) values below
+    # place each hollow label where the dashed line is not (it falls left to right)
+    off, ha, va = {35: ((16, 12), "left", "bottom"), 50: ((-16, -12), "right", "top"),
+                   100: ((-16, -12), "right", "top")}.get(u, ((0, 16), "center", "bottom"))
+    ax.annotate(f"{s:.2f}×", (u, s), xytext=off, textcoords="offset points", color=BLUE, fontsize=24,
+                ha=ha, va=va, bbox=BB, zorder=5)
+    ax.annotate(f"{f:.2f}×", (u, f), xytext=(0, -16), textcoords="offset points", color=BLUE, fontsize=24,
+                ha="center", va="top", fontweight="bold", bbox=BB, zorder=5)
+# series labels at the right end of each line
+ax.annotate(f"{shr[-1]:.2f}×  shared speed-up", (U[-1], shr[-1]), xytext=(22, 0), textcoords="offset points", color=BLUE,
+            fontsize=26, ha="left", va="center", bbox=BB, zorder=5)
+ax.annotate(f"{fit[-1]:.2f}×  as fitted (central)", (U[-1], fit[-1]), xytext=(22, -14), textcoords="offset points", color=BLUE,
+            fontsize=26, ha="left", va="center", fontweight="bold", bbox=BB, zorder=5)
 
-ax.set_xlim(14, 108)
+ax.set_xlim(14, 140)
 ax.set_ylim(0.35, 2.15)
 ax.set_xticks(U, [str(u) for u in U])
 ax.set_yticks([0.5, 1.0, 1.5, 2.0], ["0.5×", "1.0×", "1.5×", "2.0×"])

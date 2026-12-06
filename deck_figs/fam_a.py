@@ -158,32 +158,32 @@ def answer_rows():
          f"{srch:.2f}× ({srch_nre:.2f}× with design cost)"),
         ("Search, typical links", F, "search", [g7["heldout_workloads"], g7["heldout_workloads"], g7["search"]],
          VIOLET, f"{g7['search']:.2f}× GDDR7 ({g7['heldout_workloads']:.2f}× held out)"),
-        ("R1, experts on a chassis beside B300", F, "split", list(split) + [bar22], BLUE,
-         f"{split[2]:.2f}× central: failed robustness test"),
+        ("R1, experts beside B300", F, "split", list(split) + [bar22], BLUE,
+         f"{split[2]:.2f}× central,\nfailed robustness test"),
     ]
 
 
 def fig_answer():
     rows = answer_rows()
     apply()
-    fig, ax = plt.subplots(figsize=(17, 8.0))
+    fig, ax = plt.subplots(figsize=(17, 8.8))
     n = len(rows)
     two = ["\n" in r[0] for r in rows]
     kinds = [r[2] for r in rows]
     yl, cur = [], 0.0
     for i in range(n):  # wider gaps between metric groups and before the different-ratio row; air around two-line labels
         if i:
-            gap = 1.0
+            gap = 1.12
             if rows[i][1] != rows[i - 1][1]:
                 gap += 0.45
             if kinds[i] == "split":
-                gap += 0.75
+                gap += 1.35
             if two[i] or two[i - 1]:
-                gap += 0.35
+                gap += 0.55
             cur -= gap
         yl.append(cur)
     ys = np.array(yl) - min(yl)
-    BG = dict(boxstyle="square,pad=0.1", fc=SURFACE, ec="none")
+    BG = dict(boxstyle="square,pad=0.25", fc=SURFACE, ec="none")
     for y, (label, metric, kind, v, col, txt) in zip(ys, rows):
         mk = "o" if metric.endswith("purchase $") else "D"
         ms = 330 if mk == "o" else 250
@@ -201,7 +201,7 @@ def fig_answer():
                        linewidths=2)
             ax.scatter([mid], [y], s=ms, marker=mk, color=col, zorder=5, edgecolors=SURFACE, linewidths=2.5)
             ax.plot([bar, bar], [y - 0.42, y + 0.42], color=RED, lw=2.6, ls=(0, (3, 2)), zorder=2)
-            ax.text(bar, y + 0.45, f"its bar {bar:.2f}×", ha="center", va="bottom", fontsize=24, color=RED, zorder=6,
+            ax.text(bar * 1.02, y - 0.45, f"its bar {bar:.2f}×", ha="right", va="top", fontsize=24, color=RED, zorder=6,
                     bbox=BG)
             ax.text(comb / 1.06, y, f"{serial:.2f}× serial batches,\n{comb:.2f}× combined stress", ha="right",
                     va="center", fontsize=24, color=RED, linespacing=1.05, zorder=6, bbox=BG)
@@ -219,39 +219,44 @@ def fig_answer():
             ax.scatter([nre, ho], [y, y], s=ms * 0.55, marker=mk, color=col, alpha=0.6, zorder=4, edgecolors=SURFACE)
             ax.scatter([best], [y], s=ms, marker=mk, color=col, zorder=5, edgecolors=SURFACE, linewidths=2.5)
             xr = best
-        ax.text(xr * 1.06, y, txt, va="center", ha="left", fontsize=25, color=INK, zorder=6, bbox=BG)
+        # per-purchase-$ values sit in a fixed column right of the 1.5× support bar so the bar is never covered
+        xt = max(1.7, xr * 1.08) if metric.endswith("purchase $") else xr * 1.06
+        ax.text(xt, y, txt, va="center", ha="left", fontsize=25, color=INK, zorder=6, bbox=BG, linespacing=1.0)
     ip = [i for i, r in enumerate(rows) if r[1].endswith("purchase $")]
     isp = [i for i, r in enumerate(rows) if r[2] == "split"]
     y_top = ys[0] + 0.75
     y_p0 = ys[max(ip)] - 0.55                       # support bar spans only the per-purchase-$ rows
-    y_div = (ys[isp[0]] + ys[isp[0] - 1]) / 2 + 0.05  # divider above the different-ratio row
+    y_div = ys[isp[0] - 1] - 0.72                    # divider above the different-ratio row
     ax.plot([1.0, 1.0], [y_div, y_top], color=INK2, lw=2.2, zorder=1)
-    ax.plot([1.0, 1.0], [ys[-1] - 0.6, y_div], color=INK2, lw=2.2, zorder=1)
-    ax.plot([1.5, 1.5], [y_p0, y_top], color=RED, lw=2.6, ls=(0, (6, 4)), zorder=1)
+    ax.plot([1.0, 1.0], [ys[-1] - 1.35, y_div], color=INK2, lw=2.2, zorder=1)
+    ax.plot([1.5, 1.5], [y_p0, y_top], color=RED, lw=3, ls=(0, (6, 4)), zorder=7)
     ax.axhline(y_div, color=MUTED, lw=1.4, zorder=1)
-    ax.text(0.205, y_div - 0.06, "different ratio: B300 + chassis ÷ B300 alone", ha="left", va="top", fontsize=24,
-            color=INK2, style="italic", zorder=6, bbox=BG)
+    from matplotlib.transforms import blended_transform_factory
+    ax.text(-0.012, y_div - 0.1, "Different ratio: B300 + chassis ÷ B300 alone", ha="right", va="top", fontsize=24,
+            color=INK2, style="italic", transform=blended_transform_factory(ax.transAxes, ax.transData), clip_on=False)
+    ax.plot([-0.42, 0], [y_div, y_div], color=MUTED, lw=1.4, transform=blended_transform_factory(ax.transAxes,
+            ax.transData), clip_on=False)
     ax.text(0.97, y_top, "parity", ha="right", va="bottom", fontsize=25, color=INK2)
-    ax.text(1.55, y_top, "support bar 1.5×\n(per purchase $ only)", ha="left", va="bottom", fontsize=24, color=RED,
+    ax.text(1.55, y_top, "support bar 1.5×\n(purchase \\$ only)", ha="left", va="bottom", fontsize=24, color=RED,
             linespacing=1.0)
-    fig.text(0.012, 0.015, "Circles: per purchase $ (brackets: throughput per box, chassis ÷ B300); diamonds: per "
-             "four-year $;\nhollow grey: earlier unstressed value; red: experiment 22 stresses; faint: held out or "
+    fig.text(0.012, 0.01, "Circles: per purchase \\$ (brackets: throughput per box, chassis ÷ B300); diamonds: per "
+             "four-year \\$;\nhollow grey: earlier unstressed value; red: experiment 22 stresses; faint: held out or "
              "with design cost", ha="left", va="bottom", fontsize=24, color=INK2, linespacing=1.05)
     ax.set_xscale("log")
     ax.set_xlim(0.2, 3.5)
     ax.xaxis.set_major_locator(FixedLocator([0.2, 0.3, 0.5, 0.7, 1, 1.5, 2]))
     ax.xaxis.set_minor_locator(NullLocator())
     ax.xaxis.set_major_formatter(FuncFormatter(xfmt))
-    ax.set_ylim(ys[-1] - 0.6, y_top + 0.95)
+    ax.set_ylim(ys[-1] - 1.35, y_top + 1.45)
     ax.set_yticks(ys, [f"{lab} · {met}" for lab, met, *_ in rows], fontsize=24, linespacing=1.0)
     ax.tick_params(axis="y", length=0, pad=10)
     for t in ax.get_yticklabels():
         t.set_color(INK)
     ax.grid(axis="x", color=GRID, lw=1, zorder=0)
     ax.spines["left"].set_visible(False)
-    ax.set_xlabel("Tokens/s per $ (purchase or four-year: see row), chassis ÷ HGX B300, log scale", fontsize=26,
+    ax.set_xlabel("Tokens/s per \\$ (purchase or four-year: see row),\nchassis ÷ HGX B300, log scale", linespacing=1.05, fontsize=26,
                   labelpad=4)
-    fig.subplots_adjust(left=0.425, right=0.975, top=0.975, bottom=0.215)
+    fig.subplots_adjust(left=0.425, right=0.975, top=0.975, bottom=0.255)
     return save(fig, "fig_answer", tight=False)
 
 
@@ -475,46 +480,55 @@ def fig_capacity_bandwidth():
     eta = load("EXP01/fit.json")["params"]["eta_mem"]
 
     apply()
-    fig, ax = plt.subplots(figsize=(17, 6.6))
+    fig, ax = plt.subplots(figsize=(17, 7.2))
     xs = np.logspace(0, 3.2, 50)
+    BG = dict(boxstyle="square,pad=0.12", fc=SURFACE, ec="none")
     for t_ms in (10, 100, 1000, 10000):
         ax.plot(xs, xs * t_ms / 1e3, color=LIGHT, lw=1.8, zorder=1)
-    for t_ms, txt in ((10000, "read all memory: 10 s"), (1000, "1 s")):
-        ax.text(200 / (t_ms / 1e3) * 1.08, 170, txt, fontsize=24, color=MUTED, ha="left", va="center")
-    ax.text(1450, 150 * 0.86, "100 ms", fontsize=24, color=MUTED, ha="right", va="top")
-    ax.text(1450, 15 * 0.86, "10 ms", fontsize=24, color=MUTED, ha="right", va="top")
+    # iso-line labels sit on their own line, on a background box (contour-label style)
+    for t_ms, txt, x_at in ((10000, "read all memory: 10 s", 11), (1000, "1 s", 130), (100, "100 ms", 1050),
+                            (10, "10 ms", 1050)):
+        ax.text(x_at, x_at * t_ms / 1e3, txt, fontsize=24, color=MUTED, ha="center", va="center", zorder=2, bbox=BG)
     ax.fill_between(xs, 0.3, xs * step_ms / 1e3, color=BLUE_L, alpha=0.45, lw=0, zorder=0)
     ax.plot(xs, xs * step_ms / 1e3, color=BLUE, lw=2.5, ls=(0, (6, 3)), zorder=1)
     ax.text(1450, 0.33, f"Shaded: all memory read within one decode step\n({step_ms:.1f} ms at 35 tok/s per user)",
             fontsize=24, color=BLUE, ha="right", va="bottom", linespacing=1.05)
 
+    DDR = MUTED   # hypothetical DDR5 builds: neutral grey (red is reserved for loss / thresholds)
     pts = [  # (bw, cap, label, colour, marker, ha, dx, dy)
         (*b300, "HGX B300", ORANGE, "o", "left", 1.12, 1.0),
         (*h200, "HGX H200", ORANGE, "o", "right", 0.88, 1.0),
-        (*nvl, "GB300 NVL72\n(one rack)", ORANGE, "o", "center", 1.0, 0.55),
-        (*gd, "GDDR7 chassis", BLUE, "o", "center", 1.0, 0.68),
+        (*nvl, "GB300 NVL72 (one rack)", ORANGE, "o", "right", 0.88, 1.0),
+        (*gd, "GDDR7 chassis", BLUE, "o", "left", 1.08, 0.72),
         (*lp, "LPDDR5X chassis", BLUE, "o", "left", 1.12, 1.0),
         (*so, "SOCAMM2 chassis", BLUE, "o", "left", 1.12, 1.0),
-        (*srch, "Search's best (dense links)", VIOLET, "D", "left", 1.12, 0.86),
-        (*ddr_match, f"DDR5-6400 at B300 bandwidth:\n{n_ch:,.0f} channels", RED, "s", "left", 1.12, 1.0),
-        (*ddr_10u, f"DDR5 in 10U of servers\n({n10:.0f} channels)", RED, "s", "left", 1.12, 1.0),
+        (*srch, "Search's best (dense links)", VIOLET, "D", "left", 1.12, 1.0),
+        (*ddr_match, f"DDR5-6400 at B300 bandwidth:\n{n_ch:,.0f} channels", DDR, "s", "left", 1.12, 1.0),
+        (*ddr_10u, f"DDR5 in 10U of servers\n({n10:.0f} channels)", DDR, "s", "left", 1.12, 1.0),
     ]
     for bw, cap, lab, col, mk, ha, dx, dy in pts:
         ax.scatter([bw], [cap], s=300, color=col, marker=mk, zorder=5, edgecolors=SURFACE, linewidths=2.5)
-        ax.text(bw * dx, cap * dy, lab, ha=ha, va="center", fontsize=24, color=INK, zorder=6, linespacing=1.05)
+        ax.text(bw * dx, cap * dy, lab, ha=ha, va="center", fontsize=24, color=INK, zorder=6, linespacing=1.05,
+                bbox=BG)
+    from matplotlib.lines import Line2D
+    key = [("GPU systems", ORANGE, "o"), ("our chassis designs", BLUE, "o"), ("DDR5 builds (what-if)", DDR, "s"),
+           ("search track", VIOLET, "D")]
+    fig.legend(handles=[Line2D([], [], ls="none", marker=m, ms=16, color=c, label=l) for l, c, m in key],
+               loc="lower left", bbox_to_anchor=(0.0, 0.0), ncol=4, fontsize=24, frameon=False, handletextpad=0.3,
+               columnspacing=1.6, labelcolor=INK2)
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(3, 1500)
     ax.set_ylim(0.3, 200)
     ax.xaxis.set_major_locator(FixedLocator([3, 10, 30, 100, 300, 1000]))
-    ax.yaxis.set_major_locator(FixedLocator([0.3, 1, 3, 10, 30, 100]))
+    ax.yaxis.set_major_locator(FixedLocator([1, 3, 10, 30, 100]))
     for a in (ax.xaxis, ax.yaxis):
         a.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
         a.set_minor_locator(NullLocator())
     ax.set_xlabel("Peak memory bandwidth, TB/s (log scale)")
     ax.set_ylabel("Memory capacity, TB (log scale)")
     ax.grid(color=GRID, lw=1, zorder=0)
-    fig.subplots_adjust(left=0.085, right=0.99, top=0.98, bottom=0.15)
+    fig.subplots_adjust(left=0.085, right=0.99, top=0.98, bottom=0.215)
     path = save(fig, "fig_capacity_bandwidth", tight=False)
     print(f"  B300 reads {b300[1]} TB in {b300[1] / b300[0] * 1e3:.1f} ms at peak, "
           f"{b300[1] / (b300[0] * eta) * 1e3:.1f} ms at EXP01 fitted eta_mem {eta:.2f}; "
@@ -561,21 +575,33 @@ def fig_cost_per_bw():
             x += r[k]
         ax.text(x + 0.18, y, f"${r['usd_per_gbs_total']:.2f}", va="center", ha="left", fontsize=26, color=INK,
                 fontweight="bold")
-    # best-chassis column, once per memory type (first row of the type)
-    xc = 19.6
-    seen = set()
-    ax.text(xc, ys[0] + 0.72, "Best chassis of this memory,\nper purchase $ ÷ B300", ha="center", va="bottom",
-            fontsize=24, color=INK2, linespacing=1.05, clip_on=False)
-    for y, (r, lab, mem) in zip(ys, rows):
-        if mem in seen:
-            continue
-        seen.add(mem)
-        yy = y - 0.5 if mem in ("gddr7", "lpddr5x") else y
+    # Best-chassis column: one entry per memory type, a bracket spanning that type's rows, and the device size the
+    # best chassis of that memory actually uses (EXP06 central case best_by_mem cap_gb; GDDR7 uses 3 GB devices,
+    # between the two GDDR7 rows plotted).
+    xc = 20.4
+    fig.text(0.99, 0.985, "Best chassis of this memory,\nper purchase \\$ ÷ B300; its device size", ha="right",
+            va="top",
+            fontsize=24, color=INK2, linespacing=1.05)
+    bm = cc["best_by_mem"]
+    unit_word = {"gddr7": "devices", "lpddr5x": "devices", "socamm2": "modules", "ddr5_rdimm": "RDIMMs"}
+    for mem in dict.fromkeys(m for _, _, m in rows):
+        yy = [y for y, (_, _, m) in zip(ys, rows) if m == mem]
+        top, bot = max(yy), min(yy)
+        xb = 18.0
+        if top != bot:
+            ax.plot([xb + 0.25, xb, xb, xb + 0.25], [top + 0.28, top + 0.28, bot - 0.28, bot - 0.28], color=MUTED,
+                    lw=2, clip_on=False)
+        ym = (top + bot) / 2
         col = BLUE if ratio[mem] >= 1 else RED
-        ax.text(xc, yy, f"{ratio[mem]:.2f}×", ha="center", va="center", fontsize=28, color=col, fontweight="bold",
+        ax.text(xc + 0.2, ym, f"{ratio[mem]:.2f}×", ha="right", va="center", fontsize=28, color=col,
+                fontweight="bold", clip_on=False)
+        ax.text(xc + 0.5, ym, f"{bm[mem]['cap_gb']:g} GB", ha="left", va="center", fontsize=25, color=INK2,
                 clip_on=False)
+    check("GDDR7 best uses 3 GB devices", bm["gddr7"]["cap_gb"], 3, 0)
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(fc=c, ec="none", label=l) for _, l, c in parts], loc="upper right",
+    bmax = max(r["usd_per_gbs_board"] for r, _, _ in rows)
+    labs = ["memory devices", "compute-chip share", f"board (thin: at most \\${bmax:.2f})"]
+    ax.legend(handles=[Patch(fc=c, ec="none", label=l) for (_, _, c), l in zip(parts, labs)], loc="upper right",
               bbox_to_anchor=(1.0, 1.02), fontsize=24, handlelength=1.2, labelcolor=INK2)
     ax.text(6.0, ys[2] + 0.05, f"GDDR7: {fold:.0f}× cheaper\nper GB/s than DDR5", fontsize=26, color=BLUE,
             va="center", fontweight="bold", linespacing=1.05)
@@ -587,7 +613,7 @@ def fig_cost_per_bw():
     ax.set_ylim(-0.6, n - 0.1)
     ax.grid(axis="x", color=GRID, lw=1)
     ax.set_xlabel("Dollars per GB/s of memory bandwidth, one chip with its memory and board")
-    fig.subplots_adjust(left=0.255, right=0.80, top=0.86, bottom=0.15)
+    fig.subplots_adjust(left=0.255, right=0.785, top=0.86, bottom=0.15)
     return save(fig, "fig_cost_per_bw", tight=False)
 
 

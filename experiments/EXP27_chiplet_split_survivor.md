@@ -52,3 +52,41 @@ review covers that.
 
 One local niced process, under 0.5 CPU-hour, zero GPU. Archive inputs, outputs and a rerun command in
 `results/EXP27/`.
+
+## Result (2026-12-06 08:44 PT, Claude)
+
+Run: `python3 -B tools/exp27_chiplet_split.py` → `results/EXP27/analysis.json` (upstream `42dd5de`, clean;
+Python 3.12.13 and pandas 2.2.3 in `ext/exp27-venv`; under one CPU-minute, zero GPU).
+
+**Anchor: passes, with a caveat.** AMD's chart is ISSCC 2020 paper 2.2, slide 22 ("2nd Gen AMD EPYC
+Chiplet Performance vs. Cost", normalized die cost, 64-core chiplet = 1). The ISCA 2021 paper was not
+reachable as a public full text; the DATE 2021 Naffziger–Lepak paper gives only the first-generation
+statement that chiplets "could be 41% less expensive to manufacture". Two extraction paths: a visual
+reading and a pixel scan of the bar tops. Monolithic ÷ chiplet die cost, AMD (pixel / visual) versus
+tool: 32 cores 2.23 / 2.17 versus 2.10 (−6.1% / −3.5%); 48 cores 2.16 / 2.16 versus 2.34 (+8.2% / +8.3%).
+16 and 24 cores are also within 8%. **Deviation:** the prereg named 32 and 64 cores, but AMD shows no
+64-core monolithic bar, so 48 is used. **Caveat:** the Chiplet Actuary paper validated against this same
+AMD comparison, so the pass shows a faithful build, not transfer to an N4-class accelerator. The tool
+is admitted for *relative* split-versus-monolithic recurring cost only.
+
+**Edge geometry (our rule).** With square chiplets, a 10% D2D area allowance, and sibling-facing sides
+carrying no external I/O: 1×2 needs 468 mm² chiplets (edge-bound, 936 mm² total); 2×2 needs 263 mm²
+(edge-bound, 1,053 mm² total); 1×4 needs only the 192 mm² of circuitry (117.8 mm usable edge, 769 mm²
+total), but the row is 55.5 mm long. All fit under 800 mm² per die [model].
+
+**Cost and score (mid wafer $18,500, D0 0.10/cm²; organic substrate).** The baseline is the tool's cost of
+the 648 mm² die the evaluator priced: $482. Monolithic 1,053 mm² would add $749 per package → 0.676×
+(and exceeds the field). Split 1×2: +$108 per package, +$14.7M design → **0.722×**. 2×2: +$53, +$17.5M →
+**0.725×**. 1×4: −$122, +$10.7M → **0.744×**. Fan-out and silicon interposer cost more: 0.691–0.731×.
+Across all wafer/D0 variants, D2D allowances of 5–20% and packages, splits give 0.689–0.763×. With the mid
+$330M custom-DRAM program cost at 5,000 chassis they give 0.560–0.608× (baseline 0.593×) [model and
+sim, Chiplet Actuary; score scaling from `results/EXP14/s3_best_survivor.json`].
+
+**Ruling under the preregistered rule: rescued on edge and recurring cost** (≥ 0.70× at mid inputs on
+organic substrate). Edge padding is costed as defect-sensitive logic, which is conservative.
+
+**What this does not settle.** (1) The 25 mm memory-channel reach. EXP18's optimistic single-die
+assignment left 0.40 mm of slack. A 55 mm row, or two 21.6 mm dies, changes the geometry of 48 DRAM
+sites and was not routed. (2) D2D power and latency across the cut. (3) Whether the DRAM-side
+interface is buildable. That is with the independent package review now running. The search ranking
+stays frozen until G4. A rule for chiplet splits in the evaluator would need the reach check first.

@@ -210,15 +210,15 @@ def fig_search_feasibility():
     n_dies = next(r for r in a["rejected"] if r["as_run_score"] == as_run["best"])["design"]["units_per_chip"]
     # (label, value, held-out, note, kind)
     rows = [
-        ("Run 3 leader, as run", as_run["best"], None, f"{n_dies} dies per chip do not fit the link reach", "fail"),
+        ("Run 3 leader, as run", as_run["best"], None, f"{n_dies} dies per chip: out of link reach", "fail"),
         ("Best after re-score", a["verdict"]["best"], a["verdict"]["best_heldout"],
-         f"links at envelope ceiling {ceil:g} Tb/s/mm", "search"),
+         f"links {ceil:g} Tb/s/mm", "search"),
         ("… with design cost", surv["nre"]["NRE mid $330M"]["5,000 boxes"], None, "mid estimate, 5,000 boxes",
          "light"),
         ("Same, typical links", 0.0, None,
          f"logic die {typ['logic_mm2']:,.0f} mm² > {typ['logic_cap_mm2']:g} mm² limit", "zero"),
-        ("Custom die for typical links", reopt["score"], None, "fixed grid", "search"),
-        ("GDDR7 chassis", gfam["search"], gfam["heldout_workloads"], "feasible at typical inputs", "gddr"),
+        ("Custom die for typical links", reopt["score"], None, "best of a fixed grid", "search"),
+        ("GDDR7 chassis", gfam["search"], gfam["heldout_workloads"], "typical inputs", "gddr"),
         ("Two memory types", a["verdict"]["second_memory"]["best_two"], None, "custom die + GDDR7", "grey"),
     ]
     close(as_run["best"], 0.903, 0.0005, "as-run leader")
@@ -251,10 +251,15 @@ def fig_search_feasibility():
         if h:
             ax.plot([h], [yv], marker="D", ms=13, color="white", mec=INK, mew=2.2, zorder=5)
         val = "0" if kind == "zero" else r3(v)
-        held = f" (held out {r3(h)})" if h else ""
-        ax.text(v + 0.012, yv, f"{val}{held}", va="center", fontsize=25, zorder=4, bbox=bg,
-                color=RED if kind in ("fail", "zero") else INK, weight="bold")
-        ax.text(1.03, yv, note, va="center", fontsize=24, color=RED if kind in ("fail", "zero") else INK2, zorder=4)
+        if kind == "fail":
+            ax.text(v - 0.012, yv, val, va="center", ha="right", fontsize=25, zorder=4, bbox=bg, color=RED,
+                    weight="bold")
+        else:
+            ax.text(v + 0.012, yv, val, va="center", fontsize=25, zorder=4, color=RED if kind == "zero" else INK,
+                    weight="bold")
+        if h:
+            note = f"held out {r3(h)} · {note}"
+        ax.text(1.04, yv, note, va="center", fontsize=24, color=RED if kind in ("fail", "zero") else INK2, zorder=4)
     ax.set_yticks(ys, [r[0] for r in rows])
     ax.tick_params(axis="y", length=0, labelsize=25, labelcolor=INK)
     ax.set_ylim(n - 0.5, -0.95)
@@ -304,8 +309,14 @@ def fig_search_map():
         rec["rejected"] = rec["rejected"] and p["id"] in rejected
         if p["id"] in top_ids:
             rec["v42"] = top_ids[p["id"]]
-    surv = load("EXP14/s3_best_survivor.json")["score"]
-    gd = load("EXP14/s3_best_gddr7.json")["score"]
+    # the two survivors, at their as-run position (the map plots as-run metrics) with their v4.2 score
+    by_id = {p["id"]: p["metrics"] for p in progs}
+    srow = next(r for r in a["rows"] if r["name"].startswith("top1"))
+    grow = next(r for r in a["rows"] if r["kind"] == "family" and r["family"] == "gddr7")
+    surv = dict(by_id[srow["program_id"]], combined_score=srow["search"])
+    gd = dict(by_id[grow["program_id"]], combined_score=grow["search"])
+    close(surv["combined_score"], 0.739, 0.0005, "survivor v4.2")
+    close(gd["combined_score"], 0.559, 0.0005, "GDDR7 v4.2")
 
     apply()
     fig, ax = plt.subplots(figsize=(17, 6.2))
@@ -320,14 +331,16 @@ def fig_search_map():
             ax.scatter(cap, upg, s=size * 0.35, marker="x", color=RED, linewidth=2.4, zorder=4)
         else:
             ax.scatter(cap, upg, s=size, color=c, edgecolor="white", linewidth=1.8, alpha=0.9, zorder=5)
-    # name the two survivors
+    # name the two survivors (ringed)
+    for d, c in ((surv, VIOLET), (gd, BLUE)):
+        ax.scatter(d["capacity_tb"], d["usd_per_gbs"], s=1100, facecolor="none", edgecolor=c, linewidth=3.2, zorder=7)
     ax.annotate(f"best after re-score: {surv['combined_score']:.3f}\n(custom die, ceiling links)",
                 xy=(surv["capacity_tb"], surv["usd_per_gbs"]), xytext=(0.9, 1.45), fontsize=24, color=VIOLET,
                 weight="bold", ha="left", va="center",
-                arrowprops=dict(arrowstyle="-", color=VIOLET, lw=2, shrinkB=14))
+                arrowprops=dict(arrowstyle="-", color=VIOLET, lw=2, shrinkB=19))
     ax.annotate(f"GDDR7: {gd['combined_score']:.3f}", xy=(gd["capacity_tb"], gd["usd_per_gbs"]),
-                xytext=(2.6, 1.55), fontsize=24, color=BLUE, weight="bold", ha="left", va="center",
-                arrowprops=dict(arrowstyle="-", color=BLUE, lw=2, shrinkB=14))
+                xytext=(2.95, 1.6), fontsize=24, color=BLUE, weight="bold", ha="left", va="center",
+                arrowprops=dict(arrowstyle="-", color=BLUE, lw=2, shrinkB=19))
     ax.set_xlim(0.8, 5.0)
     ax.set_ylim(1.3, 8.0)
     ax.xaxis.set_major_locator(FixedLocator([1, 1.5, 2, 3, 4]))
@@ -341,10 +354,10 @@ def fig_search_map():
     # direct legend, top right
     handles = [Line2D([], [], marker="o", ls="", ms=17, color=c, mec="white", label=n) for n, c in FAMILY.values()]
     handles.append(Line2D([], [], marker="x", ls="", ms=15, mew=2.6, color=RED, label="rejected by corrected rules"))
-    ax.legend(handles=handles, loc="upper right", fontsize=24, handletextpad=0.3, borderaxespad=0.2,
+    ax.legend(handles=handles, loc="upper left", fontsize=24, handletextpad=0.3, borderaxespad=0.2,
               labelspacing=0.35)
-    ax.text(0.99, 0.02, "dot area: score as run (tokens per four-year $ ÷ B300)", transform=ax.transAxes,
-            ha="right", va="bottom", fontsize=24, color=INK2)
+    ax.text(0.99, 0.97, "dot area: score as run\n(tokens per four-year $ ÷ B300)", transform=ax.transAxes,
+            ha="right", va="top", fontsize=24, color=INK2)
     save(fig, "fig_search_map")
     fams = {}
     for (fam, *_), r in pts.items():
@@ -381,7 +394,7 @@ def fig_package_edge():
                     alpha=0.10, lw=0)
     ax.plot(dens, mem_tbps / dens + serdes, color=VIOLET, lw=3.6)
     ax.axhline(have_sq, color=INK2, lw=2.6)
-    ax.text(1.9, have_sq + 1.5, f"edge of an 800 mm² die: {have_sq:.1f} mm", ha="right", va="bottom", fontsize=24,
+    ax.text(1.9, have_sq + 1.5, f"edge of an 800 mm² die: {have_sq:.1f} mm\n(best rectangle {have_rect:.1f} mm)", ha="right", va="bottom", fontsize=24,
             color=INK2)
     for d in cases:
         if d["density_tbps_per_mm"] == 0.896:
@@ -393,10 +406,11 @@ def fig_package_edge():
                 xy=(0.9, typ["edge_mm"]), xytext=(0.98, 121), fontsize=24, color=RED, weight="bold",
                 ha="left", va="center", arrowprops=dict(arrowstyle="-", color=RED, lw=2))
     sc = {round(d["density_tbps_per_mm"], 3): d["score"]["combined_score"] for d in cases}
-    ax.text(1.2, 84.7 - 6.5, f"1.2: {sc[1.2]:.3f}", ha="center", va="top", fontsize=24, color=VIOLET)
-    ax.text(1.79, 59.4 + 5, f"ceiling 1.79:\n{sc[1.79]:.3f}", ha="center", va="bottom", fontsize=24, color=VIOLET)
+    ax.text(1.22, 86.5, f"1.2: {sc[1.2]:.3f}×", ha="left", va="bottom", fontsize=24, color=VIOLET)
+    ax.text(1.07, 71, f"1.34: {sc[1.344]:.3f}×", ha="left", va="top", fontsize=24, color=VIOLET)
+    ax.text(1.79, 59.4 + 5, f"ceiling 1.79:\n{sc[1.79]:.3f}×", ha="center", va="bottom", fontsize=24, color=VIOLET)
     ax.axvline(breakeven, color=INK2, lw=1.8, ls=(0, (3, 3)), ymax=0.56)
-    ax.text(breakeven + 0.02, 64, f"break-even\n{breakeven:.2f}", fontsize=24, color=INK2, va="center")
+    ax.text(breakeven - 0.02, 64, f"break-even\n{breakeven:.2f}", fontsize=24, color=INK2, va="center", ha="right")
     ax.set_xlim(0.8, 1.9)
     ax.set_ylim(50, 130)
     ax.set_xlabel("Die-to-die link density, Tb/s per mm of edge")
@@ -455,7 +469,7 @@ def fig_package_layout():
     notes = [
         (BLUE, f"{n_dies} DRAM dies in\ntwo rings\n({slots['inner_slots']} + {slots['outer_slots']} slots)"),
         (RED, f"longest route\n{longest:.2f} mm of\n{g['channel_reach_mm']:g} mm reach"),
-        (INK2, f"package\n{2 * hp:.1f} mm a side"),
+        (INK2, f"package\n{2 * hp:.1f} mm a side;\ndrawn with the\noptimistic 32 GT/s\nlinks"),
     ]
     y = 0.93
     for c, s in notes:

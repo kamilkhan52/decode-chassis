@@ -125,6 +125,15 @@ def answer_rows():
     check("search GDDR7 typical", g7["search"], 0.559)
     check("search GDDR7 held-out", g7["heldout_workloads"], 0.523)
 
+    # Split decode (EXP21 reverse split): routed experts on one GDDR7 chassis beside a B300 that keeps attention;
+    # ratio = (B300 + expert chassis) ÷ B300 alone per four-year $, DeepSeek-R1 8k, 35 tok/s per user.
+    rv = {r["setting"]: r for r in load("EXP21/reverse_summary.json")
+          if r["model"] == "deepseek_v3" and r["isl"] == 8192 and r["u"] == 35}
+    split = (rv["adversarial"]["ratio_4yr"], rv["central"]["ratio_4yr"], rv["favourable"]["ratio_4yr"])
+    check("EXP21 reverse adversarial", split[0], 0.76, 0.01)
+    check("EXP21 reverse central", split[1], 1.25, 0.01)
+    check("EXP21 reverse favourable", split[2], 1.26, 0.01)
+
     P, F = "per purchase $", "per four-year $"
     # (label, metric, kind, values, colour, value text)
     return [
@@ -134,6 +143,8 @@ def answer_rows():
         ("R1, launch-day attention", P, "range", [launch_lo["per_usd"], launch_hi], BLUE,
          f"{launch_lo['per_usd']:.2f}–{launch_hi:.2f}×"),
         ("V3.2, 128k context", P, "dot", [v32_p], BLUE, f"{v32_p:.2f}× ({e8[0]['throughput']:.2f}×)"),
+        ("R1, experts on a chassis beside B300,\nB300 + chassis ÷ B300", F, "split", list(split), BLUE,
+         f"{split[1]:.2f}× · {split[0]:.2f}–{split[2]:.2f}"),
         ("DeepSeek-R1 central", F, "dot", [r1["four_year"]], BLUE, f"{r1['four_year']:.2f}×"),
         ("R1 reference setting,\nH100-measured bandwidth", F, "stress", [stress[0], stress[1], unstressed], BLUE,
          f"{stress[0]:.2f}–{stress[1]:.2f}× (was {unstressed:.2f}×)"),
@@ -149,7 +160,7 @@ def answer_rows():
 def fig_answer():
     rows = answer_rows()
     apply()
-    fig, ax = plt.subplots(figsize=(17, 7.4))
+    fig, ax = plt.subplots(figsize=(17, 7.6))
     n = len(rows)
     two = ["\n" in r[0] for r in rows]
     yl, cur = [], 0.0
@@ -168,6 +179,12 @@ def fig_answer():
             ax.plot(v, [y, y], color=col, lw=7, solid_capstyle="round", zorder=3, alpha=0.9)
             ax.scatter(v, [y, y], s=ms * 0.7, marker=mk, color=col, zorder=4, edgecolors=SURFACE, linewidths=2)
             xr = max(v)
+        elif kind == "split":
+            lo, mid, hi = v
+            ax.plot([lo, hi], [y, y], color=col, lw=7, solid_capstyle="round", zorder=3, alpha=0.45)
+            ax.scatter([lo, hi], [y, y], s=ms * 0.55, marker=mk, color=col, alpha=0.6, zorder=4, edgecolors=SURFACE)
+            ax.scatter([mid], [y], s=ms, marker=mk, color=col, zorder=5, edgecolors=SURFACE, linewidths=2.5)
+            xr = hi
         elif kind == "stress":
             lo, hi, before = v
             ax.plot([hi, before], [y, y], color=MUTED, lw=2, ls=(0, (2, 3)), zorder=2)

@@ -1,6 +1,6 @@
 # EXP21: an attention-only chassis beside HGX B300 (Plan G1)
 
-Preregistered 2026-12-06 03:10 PT (Claude research session) before any split-decode result was computed. Inputs are
+Preregistered 2026-12-06 02:32 PT (Claude research session, commit `c855cf9`) before any split-decode result was computed. Inputs are
 frozen at `eddc804`: the EXP01/EXP03 GPU fit (`results/EXP01/fit.json`, `results/EXP03/*.json`), chassis inputs v3
 (`data/chassis_inputs_v3.yaml`) and the workloads in `data/workloads.yaml`. The only number seen before writing this note
 is the B300 step-time breakdown of part 1, which is descriptive (attention is 29–62 % of the modeled step).
@@ -49,7 +49,7 @@ attention share caps the step-time gain at a fixed batch (Amdahl). Lifting the K
   $3,331 / $4,501 / $8,268 (low / mid / high) [vendor listing and estimate: ConnectX-8 C8180 retail $2,031 / $2,281 /
   $2,768 (Newegg, SHI, 2026-12); switch port and cable from `data/chassis_inputs_v3.yaml` fabric]. Each link draws
   60 W (NIC, two switch ports, optics) [estimate]. The chassis fabric must carry the ingress (chips × lanes × 12.5 GB/s).
-  (Amended 03:25 PT, before any run: the port price was first written as a rounded $3,500. It now uses the repo's
+  (Amended before any run, after `c855cf9`: the port price was first written as a rounded $3,500. It now uses the repo's
   own switch-port and cable prices.)
 - *Timing.* With no overlap (conservative), the step time is GPU dense time + network + chassis attention. With
   ping-pong (two micro-batches, as in MegaScale-Infer and Step-3), it is 2 × max(GPU(B/2), network(B/2) +

@@ -70,3 +70,14 @@ whole-number port counts per face leave the short faces just under the needed wi
 plus two DRAM rings (≈ 55 + 2 × 2 × (15.3 + gap) ≈ 120 mm on the long side), so substrate size and
 warpage become the next risk. Charge them through `extra_substrate_cost` in G4. This remains
 centreline geometry, not a routed substrate.
+
+## Addendum after the independent package review (2026-12-06 08:50 PT)
+
+The fresh review (`results/EXP18/independent_review_2026-12-06.md`) reads the 25 mm UCIe-S reach as bump to
+bump, so a centreline must stay within 25 − 2 × 1.54 = 21.92 mm (its correction C1). Re-checked with the
+same code (post-hoc, not the preregistered threshold). At exact EXP27 sizing no layout passes: 1×2 at
+22.04 mm, the row at 22.44 mm, and 2×2 only under the x16 minimum (21.69 mm). Scaled up, 1×2 passes at
+1.10× chiplet area (≈ 516 mm², 21.76 mm), 2×2 at 1.02× (≈ 268 mm², 21.71 mm) and the row at 1.12× (≈ 216 mm²,
+21.72 mm). Each has about 0.2 mm of slack. **Split logic stays viable only with ~2–12% more chiplet area
+and almost no reach margin.** The review's die-shape limit (DRAM aspect ≤ 2.5:1 versus the 3:1 used here)
+would tighten this further and was not rerun.

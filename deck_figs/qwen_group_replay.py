@@ -33,6 +33,7 @@ def adjustment(result, mobile):
     rows, cols = (2, 1) if mobile else (1, 2)
     size = (4.5, 5.4) if mobile else (16.2, 4.7)
     fig, axes = plt.subplots(rows, cols, figsize=size, layout="constrained", sharex=True)
+    fig.get_layout_engine().set(h_pad=0.15, w_pad=0.14)
     traces = result["traces"]
     values = [traces[key][design][mode]["adjustment"] for key in TRACES for design in DESIGNS
               for mode in ("balanced", "slowest")]
@@ -51,7 +52,7 @@ def adjustment(result, mobile):
                        alpha=1.0 if qualified[0] else 0.5, zorder=3)
             ax.scatter(slowest, y, edgecolor=color, facecolor=color,
                        alpha=1.0 if qualified[1] else 0.5, zorder=4)
-        ratio_axis(ax, "Serving adjustment (chassis ÷ B300)" if ax is axes[-1] or not mobile else "", high, low)
+        ratio_axis(ax, "Serving multiplier (chassis ÷ B300)" if ax is axes[-1] or not mobile else "", high, low)
         ax.set(title=label, yticks=range(len(TRACES)), yticklabels=list(TRACES.values()),
                ylim=(len(TRACES) - 0.45, -0.55))
     markers = [Line2D([], [], marker="o", linestyle="", color=INK2, markerfacecolor=SURFACE,

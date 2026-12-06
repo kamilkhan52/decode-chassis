@@ -1,0 +1,1267 @@
+[
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 32.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 0.9
+   },
+   "capacity_gb_per_unit": 4.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 32,
+   "serdes_lanes": 24,
+   "chips": 20,
+   "flop_per_byte": 335.0
+  },
+  "programs": [
+   "02bb6b9d-dd62-45eb-8306-b994bcb43bec",
+   "181eedb7-9bcc-4624-9b5f-416e0be247da",
+   "64837465-54cd-4e9e-8be6-23d43411421b",
+   "87382df9-0f91-4876-b922-da2a76c6240f",
+   "95931603-73c3-4c50-aaa3-0e7a2c407745"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 32 DRAM dies of 140 mm2 do not fit within the 25 mm link reach around a 502 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 20.0,
+    "bit_density_gbit_mm2": 0.198,
+    "bandwidth_per_die_gbs": 150.0,
+    "d2d_tbps_per_mm": 1.79
+   },
+   "capacity_gb_per_unit": 2.5,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 26,
+   "chips": 16,
+   "flop_per_byte": 190.0
+  },
+  "programs": [
+   "05920348-b613-41a5-83b9-5839308f49a9"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 108 mm2 do not fit within the 25 mm link reach around a 478 mm2 chip (standard package; 8.6 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 16,
+   "chips": 32,
+   "flop_per_byte": 300.0
+  },
+  "programs": [
+   "065039c7-21e5-42b4-8b93-64e8a342f055"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: power 14.0 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.6 kW at mid inputs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 20.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.2
+   },
+   "capacity_gb_per_unit": 2.5,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 24,
+   "chips": 13,
+   "flop_per_byte": 330.0
+  },
+  "programs": [
+   "0a708f19-2a6c-477f-97a0-4a0acc70def2"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 89 mm2 do not fit within the 25 mm link reach around a 623 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 12,
+   "chips": 32,
+   "flop_per_byte": 323.0
+  },
+  "programs": [
+   "0ce6c46e-82fb-4e74-b0c6-3adad230ede8",
+   "0eb57ed1-0554-4adc-9711-103e40320704",
+   "23c6b3aa-40ee-4cc8-8a13-c1331159768f",
+   "26c7b9bf-6c4a-47fa-a717-72c90e3377b4",
+   "3118da3c-acec-4178-b07f-37685a329371",
+   "33d7152b-8f6c-4054-b648-0bebaee817be",
+   "358fe6ce-421c-40a9-8fb2-86201124090d",
+   "379090ec-c235-46a5-ad37-74ed091ab304",
+   "40f7c96e-1d3c-4b14-ab3e-4bb4cf535c00",
+   "603dd194-9774-4024-867d-f6cb3b4bfdf0",
+   "67c59351-9255-42c5-a6fe-603940d612c6",
+   "70c555e9-8445-4cf6-93e5-1aa005ae79ac",
+   "7126eab9-a589-463c-a3c6-7215c6a19215",
+   "79106df1-b325-40c8-b06b-907feb50df84",
+   "8a0a970d-0e1d-4e33-8c12-c1a09410ce1d",
+   "a55a28eb-9e28-4a70-9290-c73a83e807de",
+   "a89e6695-b0a4-4fc4-b0be-da9cf3aa53f0",
+   "ae4158c0-3bd0-4dcb-bf73-b69afef7688d",
+   "b5521a43-00e4-4851-b697-ab3fa18fbc11",
+   "cdc5b5b2-be87-4fc7-ad72-f7a8ff2fb271",
+   "eb147402-1dbd-4e1a-8df1-a001412b5674",
+   "f934eed0-050d-45ce-8dae-e03e0b9fbd86",
+   "f957a4ba-4793-4654-b0c6-bc32560213d4"
+  ],
+  "v42": 0.5591,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 12,
+   "chips": 30,
+   "flop_per_byte": 355.0
+  },
+  "programs": [
+   "10fdef33-2147-40f8-b1ad-9a8dfa282bf0"
+  ],
+  "v42": 0.4931,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 18.0,
+    "bit_density_gbit_mm2": 0.198,
+    "bandwidth_per_die_gbs": 150.0,
+    "d2d_tbps_per_mm": 1.6
+   },
+   "capacity_gb_per_unit": 2.25,
+   "pin_rate_gbps": null,
+   "units_per_chip": 52,
+   "serdes_lanes": 24,
+   "chips": 14,
+   "flop_per_byte": 234.0
+  },
+  "programs": [
+   "11c43a2d-d642-4c05-9a31-a469c1aef030"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 52 DRAM dies of 99 mm2 do not fit within the 25 mm link reach around a 639 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 20.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.2
+   },
+   "capacity_gb_per_unit": 2.5,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 24,
+   "chips": 13,
+   "flop_per_byte": 365.0
+  },
+  "programs": [
+   "148f5dac-d62f-4b11-9d1d-1c11893b5389",
+   "268311cb-1b1a-4d3d-9004-0b5be13f3cf3",
+   "7f953cb9-acfa-451f-ac2b-110498ded0c5",
+   "9471009c-3ce7-46de-b2c6-23e0cd45ed5c",
+   "9ac5dae1-b24f-433b-9f4c-15e2e6e0f77b",
+   "faf6e387-2eab-4334-ba8b-e1ae235ab845",
+   "fcab229d-75f1-41c5-995e-da4d65cd21db"
+  ],
+  "v42": 0.7247,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 20.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.79
+   },
+   "capacity_gb_per_unit": 2.5,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 26,
+   "chips": 16,
+   "flop_per_byte": 262.0
+  },
+  "programs": [
+   "18b5abcb-fdaa-491f-8e88-7dd2372ee100",
+   "7dd8a32c-6a62-4008-bad0-2d995367f9d0",
+   "94e65c6c-d55b-4b67-a58e-c90458842c3c",
+   "d7c991f3-c600-401a-8d69-abfa27779b03"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 86 mm2 do not fit within the 25 mm link reach around a 501 mm2 chip (standard package; 8.6 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 12,
+   "chips": 36,
+   "flop_per_byte": 240.0
+  },
+  "programs": [
+   "1afbc985-8e31-40e1-9d87-3d1cef070a48"
+  ],
+  "v42": 0.5364,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 20.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.79
+   },
+   "capacity_gb_per_unit": 2.5,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 20,
+   "chips": 16,
+   "flop_per_byte": 266.0
+  },
+  "programs": [
+   "1c35e49e-e0d3-470e-93c3-b6b98a449066"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 86 mm2 do not fit within the 25 mm link reach around a 504 mm2 chip (standard package; 6.6 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 18.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.79
+   },
+   "capacity_gb_per_unit": 2.25,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 24,
+   "chips": 13,
+   "flop_per_byte": 365.0
+  },
+  "programs": [
+   "2083b01b-e664-461d-9d12-11dfc9bde305"
+  ],
+  "v42": 0.7391,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 22.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.2
+   },
+   "capacity_gb_per_unit": 2.75,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 24,
+   "chips": 16,
+   "flop_per_byte": 270.0
+  },
+  "programs": [
+   "279b32a0-1a79-4580-aecd-b5479666c46e"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 97 mm2 do not fit within the 25 mm link reach around a 621 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 18.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.2
+   },
+   "capacity_gb_per_unit": 2.25,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 24,
+   "chips": 13,
+   "flop_per_byte": 365.0
+  },
+  "programs": [
+   "2a5a3a6d-adcd-4957-adb7-d7e120c4aecc",
+   "37c1e5c3-94b8-4bb5-9d95-6d76791662f5",
+   "4330bbbf-46e2-427e-80a8-9fe37f2854e6",
+   "8edde415-221b-4f13-8261-e7e81060d316",
+   "963fd739-4929-4f66-8f1b-77a2bf7e32b7",
+   "a434fdd6-060b-4823-9590-722b52f8a946",
+   "c511543e-6644-43e0-a2b7-215844590831"
+  ],
+  "v42": 0.7288,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 10.0,
+    "bit_density_gbit_mm2": 0.565,
+    "bandwidth_per_die_gbs": 51.2,
+    "d2d_tbps_per_mm": 1.0
+   },
+   "capacity_gb_per_unit": 1.25,
+   "pin_rate_gbps": null,
+   "units_per_chip": 64,
+   "serdes_lanes": 12,
+   "chips": 32,
+   "flop_per_byte": 219.0
+  },
+  "programs": [
+   "2ff1a7d2-c9d4-4699-812e-6be34a1f6ccd"
+  ],
+  "v42": 0.6901,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 32.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 0.9
+   },
+   "capacity_gb_per_unit": 4.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 32,
+   "serdes_lanes": 28,
+   "chips": 20,
+   "flop_per_byte": 330.0
+  },
+  "programs": [
+   "330ae43d-3575-4de4-aeac-e292e9837717"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 32 DRAM dies of 140 mm2 do not fit within the 25 mm link reach around a 520 mm2 chip (standard package; 9.2 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 18.0,
+    "bit_density_gbit_mm2": 0.198,
+    "bandwidth_per_die_gbs": 150.0,
+    "d2d_tbps_per_mm": 1.6
+   },
+   "capacity_gb_per_unit": 2.25,
+   "pin_rate_gbps": null,
+   "units_per_chip": 53,
+   "serdes_lanes": 24,
+   "chips": 13,
+   "flop_per_byte": 230.0
+  },
+  "programs": [
+   "37daa099-bb1c-4329-be15-2092289891af"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 53 DRAM dies of 99 mm2 do not fit within the 25 mm link reach around a 661 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 18.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.79
+   },
+   "capacity_gb_per_unit": 2.25,
+   "pin_rate_gbps": null,
+   "units_per_chip": 54,
+   "serdes_lanes": 26,
+   "chips": 16,
+   "flop_per_byte": 205.0
+  },
+  "programs": [
+   "3a119ef8-87a0-444a-985c-4998c3db6eae"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 54 DRAM dies of 78 mm2 do not fit within the 25 mm link reach around a 462 mm2 chip (standard package; 8.6 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 20.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.79
+   },
+   "capacity_gb_per_unit": 2.5,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 28,
+   "chips": 16,
+   "flop_per_byte": 258.0
+  },
+  "programs": [
+   "40a39ff5-6140-4953-8879-e2e92774ee90"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 86 mm2 do not fit within the 25 mm link reach around a 496 mm2 chip (standard package; 9.2 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 12,
+   "chips": 30,
+   "flop_per_byte": 350.0
+  },
+  "programs": [
+   "481a8aea-5405-492d-bf5c-ae15c2c492eb"
+  ],
+  "v42": 0.4926,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 12,
+   "chips": 32,
+   "flop_per_byte": 330.0
+  },
+  "programs": [
+   "4c7163ac-b19c-4264-9ca6-674e8b33fd33"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: power 14.1 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.7 kW at mid inputs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 24.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.2
+   },
+   "capacity_gb_per_unit": 3.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 24,
+   "chips": 14,
+   "flop_per_byte": 335.0
+  },
+  "programs": [
+   "4ffcb5a2-6f9c-4d43-b60c-190acd2ea0e4"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 105 mm2 do not fit within the 25 mm link reach around a 630 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 16.0,
+    "bit_density_gbit_mm2": 0.198,
+    "bandwidth_per_die_gbs": 150.0,
+    "d2d_tbps_per_mm": 1.79
+   },
+   "capacity_gb_per_unit": 2.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 24,
+   "chips": 14,
+   "flop_per_byte": 244.0
+  },
+  "programs": [
+   "5362040a-05ea-4c7a-af89-6a6175e784fa",
+   "61f75c4a-a47a-4af0-ae2b-f378127eb13d"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 88 mm2 do not fit within the 25 mm link reach around a 575 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 14,
+   "chips": 32,
+   "flop_per_byte": 270.0
+  },
+  "programs": [
+   "5810c783-3815-4e3a-913a-7a1b44c2ce3c"
+  ],
+  "v42": 0.5482,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 32.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 0.9
+   },
+   "capacity_gb_per_unit": 4.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 32,
+   "serdes_lanes": 28,
+   "chips": 20,
+   "flop_per_byte": 328.0
+  },
+  "programs": [
+   "5ebe3e5e-a6b3-468e-a7b7-aa3a13bdc64c"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 32 DRAM dies of 140 mm2 do not fit within the 25 mm link reach around a 520 mm2 chip (standard package; 9.2 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 14,
+   "chips": 32,
+   "flop_per_byte": 305.0
+  },
+  "programs": [
+   "60b41c60-29ae-41ae-a1e2-0e03d14f5261",
+   "baeb19d5-0c9c-4257-b95c-143fc5fe76d9"
+  ],
+  "v42": 0.557,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 16,
+   "chips": 32,
+   "flop_per_byte": 308.0
+  },
+  "programs": [
+   "662c5afe-d3df-40c6-b07d-ce9132b515bf"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: power 14.2 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.7 kW at mid inputs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 20.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.2
+   },
+   "capacity_gb_per_unit": 2.5,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 24,
+   "chips": 16,
+   "flop_per_byte": 274.0
+  },
+  "programs": [
+   "6af36bea-36bf-404a-b26a-d34bd7a19369"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 89 mm2 do not fit within the 25 mm link reach around a 621 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 18.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.79
+   },
+   "capacity_gb_per_unit": 2.25,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 24,
+   "chips": 14,
+   "flop_per_byte": 300.0
+  },
+  "programs": [
+   "6c134da0-1e3f-48ee-b561-54c0ff015a28"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 78 mm2 do not fit within the 25 mm link reach around a 555 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 16.0,
+    "bit_density_gbit_mm2": 0.565,
+    "bandwidth_per_die_gbs": 51.2,
+    "d2d_tbps_per_mm": 1.0
+   },
+   "capacity_gb_per_unit": 2.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 64,
+   "serdes_lanes": 12,
+   "chips": 32,
+   "flop_per_byte": 219.0
+  },
+  "programs": [
+   "6c187a99-6ba0-4071-a1b7-405f53945f55"
+  ],
+  "v42": 0.6185,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 14,
+   "chips": 32,
+   "flop_per_byte": 315.0
+  },
+  "programs": [
+   "71490b70-041a-4415-bfc4-d05aa1dba652"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: power 14.1 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.6 kW at mid inputs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 32.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 0.9
+   },
+   "capacity_gb_per_unit": 4.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 32,
+   "serdes_lanes": 20,
+   "chips": 20,
+   "flop_per_byte": 337.0
+  },
+  "programs": [
+   "75fc2a8a-ee99-47d2-84d7-2371788f673b"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 32 DRAM dies of 140 mm2 do not fit within the 25 mm link reach around a 485 mm2 chip (standard package; 6.6 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 32.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 0.9
+   },
+   "capacity_gb_per_unit": 4.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 36,
+   "serdes_lanes": 24,
+   "chips": 18,
+   "flop_per_byte": 330.0
+  },
+  "programs": [
+   "761bcaa1-1682-4f6e-b025-93835e680fee"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 36 DRAM dies of 140 mm2 do not fit within the 25 mm link reach around a 621 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 8,
+   "chips": 32,
+   "flop_per_byte": 290.0
+  },
+  "programs": [
+   "82de73f1-1b03-4fba-989e-695ce49c8606",
+   "cf185626-c537-49ae-b16f-7dca4a86c668"
+  ],
+  "v42": 0.5281,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 32.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 0.9
+   },
+   "capacity_gb_per_unit": 4.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 32,
+   "serdes_lanes": 24,
+   "chips": 20,
+   "flop_per_byte": 320.0
+  },
+  "programs": [
+   "8cac8612-9cc5-496e-9389-206d2e3a76ca"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 32 DRAM dies of 140 mm2 do not fit within the 25 mm link reach around a 502 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 12,
+   "chips": 32,
+   "flop_per_byte": 260.0
+  },
+  "programs": [
+   "915a64a7-e8af-4218-8b0a-9e0b39903d29"
+  ],
+  "v42": 0.5457,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 24.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 0.9
+   },
+   "capacity_gb_per_unit": 3.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 16,
+   "serdes_lanes": 8,
+   "chips": 16,
+   "flop_per_byte": 150.0,
+   "second_memory": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 4
+   },
+   "placement": "latent"
+  },
+  "programs": [
+   "940a48b9-8940-44b8-a19a-c584cdebf5b1"
+  ],
+  "v42": 0.1671,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 12,
+   "chips": 34,
+   "flop_per_byte": 270.0
+  },
+  "programs": [
+   "952fb472-a926-4a5a-a825-4fee1cb9fea7"
+  ],
+  "v42": 0.5468,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 22.0,
+    "bit_density_gbit_mm2": 0.198,
+    "bandwidth_per_die_gbs": 150.0,
+    "d2d_tbps_per_mm": 1.2
+   },
+   "capacity_gb_per_unit": 2.75,
+   "pin_rate_gbps": null,
+   "units_per_chip": 38,
+   "serdes_lanes": 24,
+   "chips": 13,
+   "flop_per_byte": 365.0
+  },
+  "programs": [
+   "97cb56ca-96eb-4a14-bbcb-dcf560f36936"
+  ],
+  "v42": 0.678,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 13,
+   "chips": 32,
+   "flop_per_byte": 319.0
+  },
+  "programs": [
+   "9a153b96-758b-4414-b922-49c9d85c3194"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: power 14.0 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.6 kW at mid inputs)"
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 12,
+   "chips": 32,
+   "flop_per_byte": 280.0
+  },
+  "programs": [
+   "9bee5dda-6e4a-4c69-9612-752aa0b8ed92",
+   "c495c668-fdf0-4c2e-adb3-eadde212fb83"
+  ],
+  "v42": 0.5509,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 16.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.2
+   },
+   "capacity_gb_per_unit": 2.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 24,
+   "chips": 13,
+   "flop_per_byte": 365.0
+  },
+  "programs": [
+   "9e4325a5-2b4d-4ed2-b225-b6ceeeb69278"
+  ],
+  "v42": 0.7267,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 20.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.2
+   },
+   "capacity_gb_per_unit": 2.5,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 24,
+   "chips": 15,
+   "flop_per_byte": 300.0
+  },
+  "programs": [
+   "ac5fbe19-f6a4-4c6d-95a7-caf11e5f9b9a"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 89 mm2 do not fit within the 25 mm link reach around a 621 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 32.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 0.9
+   },
+   "capacity_gb_per_unit": 4.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 32,
+   "serdes_lanes": 24,
+   "chips": 18,
+   "flop_per_byte": 370.0
+  },
+  "programs": [
+   "ad4c46ed-41ab-42fa-b4af-94f4ad3f91ae"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 32 DRAM dies of 140 mm2 do not fit within the 25 mm link reach around a 502 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 12.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 0.9
+   },
+   "capacity_gb_per_unit": 1.5,
+   "pin_rate_gbps": null,
+   "units_per_chip": 14,
+   "serdes_lanes": 8,
+   "chips": 48,
+   "flop_per_byte": 150.0,
+   "second_memory": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 28.0,
+    "capacity_gb_per_unit": 6.0,
+    "units_per_chip": 6
+   },
+   "placement": "latent"
+  },
+  "programs": [
+   "b3ec1221-3611-4a15-8118-c6c1c8c04856"
+  ],
+  "v42": 0.3115,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 20.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.79
+   },
+   "capacity_gb_per_unit": 2.5,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 27,
+   "chips": 16,
+   "flop_per_byte": 260.0
+  },
+  "programs": [
+   "b81b0dd2-bbf0-45a3-9eed-5ceb534a8ed3"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 86 mm2 do not fit within the 25 mm link reach around a 498 mm2 chip (standard package; 8.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 18.0,
+    "bit_density_gbit_mm2": 0.198,
+    "bandwidth_per_die_gbs": 150.0,
+    "d2d_tbps_per_mm": 1.6
+   },
+   "capacity_gb_per_unit": 2.25,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 24,
+   "chips": 15,
+   "flop_per_byte": 215.0
+  },
+  "programs": [
+   "bc3611ab-37a5-46f6-babf-af9bb7c3d08c"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 99 mm2 do not fit within the 25 mm link reach around a 553 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 32.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.2
+   },
+   "capacity_gb_per_unit": 4.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 32,
+   "serdes_lanes": 24,
+   "chips": 20,
+   "flop_per_byte": 335.0
+  },
+  "programs": [
+   "c2c4374b-3f3d-4342-b0eb-f97d330c8b58"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 32 DRAM dies of 137 mm2 do not fit within the 25 mm link reach around a 444 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 20.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.2
+   },
+   "capacity_gb_per_unit": 2.5,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 24,
+   "chips": 17,
+   "flop_per_byte": 246.0
+  },
+  "programs": [
+   "c90eb557-35c9-4a8c-a73d-02efe45df590"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 89 mm2 do not fit within the 25 mm link reach around a 621 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 32.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 0.6
+   },
+   "capacity_gb_per_unit": 4.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 32,
+   "serdes_lanes": 24,
+   "chips": 20,
+   "flop_per_byte": 337.0
+  },
+  "programs": [
+   "c9e662cd-d9bb-4521-a604-46f91927272f"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: package area 10963 mm2 > 10000 mm2 (standard); die 1053 mm2 > 800 mm2"
+ },
+ {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 3.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 8,
+   "chips": 32,
+   "flop_per_byte": 250.0,
+   "second_memory": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 10.7,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16
+   },
+   "placement": "latent"
+  },
+  "programs": [
+   "cfb66133-07c5-485e-a497-4fe49ef2339a"
+  ],
+  "v42": 0.2506,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 32.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 0.9
+   },
+   "capacity_gb_per_unit": 4.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 40,
+   "serdes_lanes": 24,
+   "chips": 16,
+   "flop_per_byte": 335.0
+  },
+  "programs": [
+   "e5eb3b4a-9447-494a-9a82-d4c8bc450d5b"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 40 DRAM dies of 140 mm2 do not fit within the 25 mm link reach around a 752 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 20.0,
+    "bit_density_gbit_mm2": 0.565,
+    "bandwidth_per_die_gbs": 51.2,
+    "d2d_tbps_per_mm": 1.0
+   },
+   "capacity_gb_per_unit": 2.5,
+   "pin_rate_gbps": null,
+   "units_per_chip": 64,
+   "serdes_lanes": 12,
+   "chips": 32,
+   "flop_per_byte": 210.0
+  },
+  "programs": [
+   "f1452d5d-8eb7-4fb2-bf27-303b71f4e83a"
+  ],
+  "v42": 0.5557,
+  "v42_error": null
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 16.0,
+    "bit_density_gbit_mm2": 0.565,
+    "bandwidth_per_die_gbs": 51.2,
+    "d2d_tbps_per_mm": 1.79
+   },
+   "capacity_gb_per_unit": 2.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 64,
+   "serdes_lanes": 12,
+   "chips": 32,
+   "flop_per_byte": 216.0
+  },
+  "programs": [
+   "f7372c91-ab20-424a-9bf6-1c333a891442"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: power 14.1 kW with unfavourable energy inputs > 14 kW (provisioning rule; 11.0 kW at mid inputs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 20.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 1.6
+   },
+   "capacity_gb_per_unit": 2.5,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 24,
+   "chips": 16,
+   "flop_per_byte": 274.0
+  },
+  "programs": [
+   "fbb4bb95-3a1f-4430-9a3f-cc742bc49423"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 87 mm2 do not fit within the 25 mm link reach around a 523 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 20.0,
+    "bit_density_gbit_mm2": 0.198,
+    "bandwidth_per_die_gbs": 150.0,
+    "d2d_tbps_per_mm": 1.79
+   },
+   "capacity_gb_per_unit": 2.5,
+   "pin_rate_gbps": null,
+   "units_per_chip": 48,
+   "serdes_lanes": 26,
+   "chips": 16,
+   "flop_per_byte": 180.0
+  },
+  "programs": [
+   "fd4f8576-57aa-4316-b80b-45357675d1a0"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 48 DRAM dies of 108 mm2 do not fit within the 25 mm link reach around a 460 mm2 chip (standard package; 8.6 mm of its edge holds SerDes or other PHYs)"
+ },
+ {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 32.0,
+    "bit_density_gbit_mm2": 0.198,
+    "bandwidth_per_die_gbs": 150.0,
+    "d2d_tbps_per_mm": 0.9
+   },
+   "capacity_gb_per_unit": 4.0,
+   "pin_rate_gbps": null,
+   "units_per_chip": 32,
+   "serdes_lanes": 24,
+   "chips": 16,
+   "flop_per_byte": 335.0
+  },
+  "programs": [
+   "fd9e8e6f-1d5f-4c38-84c1-a19cd5261664"
+  ],
+  "v42": 0.0,
+  "v42_error": "infeasible: 32 DRAM dies of 176 mm2 do not fit within the 25 mm link reach around a 752 mm2 chip (standard package; 7.9 mm of its edge holds SerDes or other PHYs)"
+ }
+]

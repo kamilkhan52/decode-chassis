@@ -20,7 +20,7 @@ ENV = ev.envelope()
 GDDR7 = dict(memory="gddr7", pin_rate_gbps=30.0, units_per_chip=16, capacity_gb_per_unit=2, flop_per_byte=500,
              serdes_lanes=8, chips=32)
 CUSTOM = dict(memory="custom_dram", device=dict(package="standard", die_capacity_gbit=16, bit_density_gbit_mm2=0.25,
-                                                bandwidth_per_die_gbs=120.0, d2d_tbps_per_mm=0.9),
+                                                bandwidth_per_die_gbs=120.0, link_rate_gts=16),
               units_per_chip=24, flop_per_byte=300, serdes_lanes=16, chips=20)
 SEED_GDDR7 = ROOT / "search" / "seeds" / "exp14" / "gddr7_exp10_best.py"       # feasible, scores > 0
 
@@ -177,8 +177,9 @@ def test_r08_dram_process_link_density_cap():
     ev.validate({**adv, "device": {**adv["device"], "d2d_tbps_per_mm": 3.2}})
     with pytest.raises(ValueError, match="DRAM-process"):
         ev.validate({**adv, "device": {**adv["device"], "d2d_tbps_per_mm": 5.27}})
-    # The standard package's whole sourced range is below the cap (GDDR7 dies drive 30+ Gb/s per pin on DRAM processes).
-    ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "d2d_tbps_per_mm": ENV["d2d_shoreline_standard_package"]["high"]}})
+    # v5: on the standard package the density is derived from whole modules and the rate is capped (test_v5_c4).
+    with pytest.raises(ValueError, match="derived"):
+        ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "d2d_tbps_per_mm": 0.9}})
 
 
 # ------------------------------------------------------------------ die edge
@@ -217,8 +218,8 @@ def test_r09_pad_limited_die_is_priced_at_grown_area():
 
 def test_r09_floorplan_ring0_excludes_serdes_edge():
     """v4.2: ring-0 DRAM dies cannot face the logic-die edge that carries SerDes (or a second memory's PHYs)."""
-    # 4 dies of 162 mm2 around an 11 mm logic die on an interposer: only at aspect 3 (7.3 x 22 mm) do 4 fit in ring 0
-    # without SerDes; with 7.9 mm of SerDes edge, 3.
+    # 4 dies of 162 mm2 around an 11 mm logic die on an interposer: at aspect 2-2.5 (9.0 x 18 mm, 8.0 x 20 mm) one die
+    # fits per side of ring 0 without SerDes; with 7.9 mm of SerDes edge, 3.
     assert dv.floorplan(122, 4, 162, "advanced", 2.0)["ok"]
     assert not dv.floorplan(122, 4, 162, "advanced", 2.0, reserved_edge_mm=7.9)["ok"]
     d = ev.validate(CUSTOM)
@@ -228,15 +229,12 @@ def test_r09_floorplan_ring0_excludes_serdes_edge():
 
 
 def test_r09_floorplan_lateral_reach():
-    """v4.2 (review finding 1): outer-ring dies past the chip's corners must still reach the chip: the 45-degree-routed
-    distance from the die's near edge to the nearest chip-edge point must be within the link reach."""
-    # Ring 1 of 99 mm2 dies (aspect 3: 5.7 x 17.2 mm) around a 571 mm2 chip (23.9 mm): radial 19.2 mm; the end slots
-    # overhang the chip side by ~16 mm, so their routed distance is ~26 mm > 25 mm: only the middle slots count.
-    fp = dv.floorplan(571, 48, 99, "standard", 1.5)
-    assert not fp["ok"]
-    fp = dv.floorplan(571, 30, 99, "standard", 1.5)
-    assert fp["ok"]
-    assert fp["aspect"] in dv.ASPECTS
+    """v4.2 (review finding 1), kept in v5 as part of C1: a die past the chip's corner routes octilinearly, so the far
+    ends of an outer ring are out of reach; on the standard package the path now runs to an assigned port window."""
+    # 99 mm2 dies around a 571 mm2 chip (23.9 mm): 48 cannot all reach a window within 21.92 mm; 24 can.
+    assert not dv.floorplan(571, 48, 99, "standard", 1.143)["ok"]
+    fp = dv.floorplan(571, 24, 99, "standard", 1.143)
+    assert fp["ok"] and fp["aspect"] in dv.ASPECTS and fp["worst_centreline_mm"] <= dv.REACH_BUMP_MM
     # A one-ring placement never overhangs, so the advanced package (2 mm reach) is unchanged.
     assert dv.floorplan(800, 8, 60, "advanced", 0.5)["ok"]
 
@@ -244,11 +242,11 @@ def test_r09_floorplan_lateral_reach():
 def test_r09_rejects_exp14_winning_floorplan():
     # The v4.1 winner fit 54 small dies on paper by using radial distance alone and logic-process PHY area.
     winner = dict(memory="custom_dram", device=dict(package="standard", die_capacity_gbit=18,
-                  bit_density_gbit_mm2=0.25, bandwidth_per_die_gbs=120, d2d_tbps_per_mm=1.79),
+                  bit_density_gbit_mm2=0.25, bandwidth_per_die_gbs=120, link_rate_gts=24),
                   units_per_chip=54, flop_per_byte=205, serdes_lanes=26, chips=16)
     result = ev.score(ev.validate(winner), cases=ev.SEARCH[:1])
     assert result["combined_score"] == 0
-    assert "54 DRAM dies" in result["error"] and "link reach" in result["error"]
+    assert "54 DRAM dies" in result["error"] and "UCIe-S reach" in result["error"]
 
 
 def test_r08_dram_side_phy_area_penalty():
@@ -318,9 +316,10 @@ def test_r11_language_cannot_exceed_liquid_ceiling():
     custom = []
     widest_datapath = max(bw for _, bw in dv.COLUMN_PATH)
     for package, spec in dv.PKG.items():
-        density = min(ENV[spec["shore"]]["high"], dv.DRAM_PROCESS_D2D_MAX[package] or float("inf"))
+        link = (dict(link_rate_gts=max(dv.std_rates())) if package == "standard" else
+                dict(d2d_tbps_per_mm=min(ENV[spec["shore"]]["high"], dv.DRAM_PROCESS_D2D_MAX[package])))
         entry = dv.memory_entry(dict(package=package, die_capacity_gbit=8, bit_density_gbit_mm2=0.17,
-                                     bandwidth_per_die_gbs=widest_datapath, d2d_tbps_per_mm=density), ENV)
+                                     bandwidth_per_die_gbs=widest_datapath, **link), ENV)
         custom.append(memory_delta(entry["memory"], widest_datapath))
     bound = compute_w + lane_delta + max(commodity + custom) + max(commodity) + 20
     assert ENV["cooled_device_power"]["low"] < bound < ev.COOLED_DEVICE_W

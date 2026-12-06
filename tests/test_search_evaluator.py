@@ -50,7 +50,7 @@ def test_seed_scores_positive():
 
 
 CUSTOM = dict(memory="custom_dram", device=dict(package="standard", die_capacity_gbit=24, bit_density_gbit_mm2=0.431,
-                                                bandwidth_per_die_gbs=51.2, d2d_tbps_per_mm=0.9),
+                                                bandwidth_per_die_gbs=51.2, link_rate_gts=16),
               units_per_chip=16, flop_per_byte=200, serdes_lanes=8, chips=24)   # v2: meets the provisioning rule
 
 
@@ -58,10 +58,11 @@ CUSTOM = dict(memory="custom_dram", device=dict(package="standard", die_capacity
                                     dict(bandwidth_per_die_gbs=60),      # v4: above a DDR5-class column path
                                     dict(bit_density_gbit_mm2=0.25, bandwidth_per_die_gbs=130),   # above GDDR7-class
                                     dict(bit_density_gbit_mm2=0.16, bandwidth_per_die_gbs=100),   # below HBM density
-                                    dict(d2d_tbps_per_mm=3.0),           # above UCIe-S class on organic substrate
+                                    dict(d2d_tbps_per_mm=0.9),           # v5: derived on the standard package
+                                    dict(link_rate_gts=32),              # v5: no DRAM-process NRZ precedent above 24
                                     dict(bit_density_gbit_mm2=0.7), dict(die_capacity_gbit=64),
                                     dict(package="hybrid"),
-                                    dict(die_capacity_gbit=8, bit_density_gbit_mm2=0.25, bandwidth_per_die_gbs=120, d2d_tbps_per_mm=0.224)])  # link does not fit the die edge
+                                    dict(die_capacity_gbit=8, bit_density_gbit_mm2=0.25, bandwidth_per_die_gbs=150, link_rate_gts=16, bit_density_gbit_mm2=0.19)])  # above 4 modules at 16 GT/s
 def test_custom_device_rejects(change):
     with pytest.raises((ValueError, KeyError)):
         ev.validate({**CUSTOM, "device": {**CUSTOM["device"], **change}})
@@ -78,7 +79,8 @@ def test_custom_device_scores_and_prices_area():
 
 
 def test_advanced_package_area_limit():
-    d = ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "package": "advanced", "d2d_tbps_per_mm": 3.2},
+    adv = {k: v for k, v in CUSTOM["device"].items() if k != "link_rate_gts"}
+    d = ev.validate({**CUSTOM, "device": {**adv, "package": "advanced", "d2d_tbps_per_mm": 3.2},
                      "units_per_chip": 48, "flop_per_byte": 120, "chips": 8})
     r = ev.score(d)
     assert r["combined_score"] == 0.0 and "package area" in r["error"]
@@ -128,15 +130,15 @@ def test_column_path_limit_v4():
     # EXP10's leading design (281 GB/s from a 0.565 Gb/mm2 die) is no longer admissible
     with pytest.raises(ValueError, match="column-path"):
         ev.validate(dict(memory="custom_dram", device=dict(package="standard", die_capacity_gbit=32,
-                         bit_density_gbit_mm2=0.565, bandwidth_per_die_gbs=281.1, d2d_tbps_per_mm=1.79),
+                         bit_density_gbit_mm2=0.565, bandwidth_per_die_gbs=281.1, link_rate_gts=24),
                          units_per_chip=35, flop_per_byte=197, serdes_lanes=24, chips=12))
 
 
 def test_floorplan_reach_v41():
     """Evaluator v4.1: DRAM dies must sit within the link's reach (UCIe-S 25 mm, UCIe-A 2 mm) in rings around the chip."""
     from search.device import floorplan
-    ok = floorplan(500, 32, 130, "standard", 2.1)
+    ok = floorplan(500, 24, 130, "standard", 2.286)                    # v5: port windows, 21.92 mm bump to bump
     assert ok["ok"] and ok["rings"] == 2 and ok["side_mm"] < 100
-    assert not floorplan(583, 48, 129, "standard", 2.1)["ok"]          # a third ring would sit beyond 25 mm
+    assert not floorplan(583, 48, 129, "standard", 2.286)["ok"]        # a third ring would sit beyond reach
     assert not floorplan(207, 32, 57, "advanced", 0.5)["ok"]           # an interposer reaches only the first ring
     assert floorplan(800, 8, 60, "advanced", 0.5)["ok"]

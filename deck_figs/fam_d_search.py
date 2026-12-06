@@ -214,8 +214,8 @@ def fig_search_feasibility():
     rows = [
         ("Third search's leader, as run", as_run["best"], None, f"{n_dies} dies: beyond link reach", "fail"),
         ("Best after re-score", a["verdict"]["best"], a["verdict"]["best_heldout"],
-         f"{ceil:g} Tb/s per mm", "search"),
-        ("… with design cost", surv["nre"]["NRE mid $330M"]["5,000 boxes"], None, "mid estimate, 5,000 boxes",
+         "now infeasible", "search"),
+        ("… with design cost (old rules)", surv["nre"]["NRE mid $330M"]["5,000 boxes"], None, "mid estimate, 5,000 boxes",
          "light"),
         ("Same, typical links", 0.0, None,
          f"logic die {typ['logic_mm2']:,.0f} mm² > {typ['logic_cap_mm2']:g} mm² limit", "zero"),
@@ -496,8 +496,8 @@ def fig_package_layout():
     tx.axis("off")
     notes = [
         (BLUE, f"{n_dies} DRAM dies in\ntwo rings\n({slots['inner_slots']} + {slots['outer_slots']} slots)"),
-        (RED, f"longest route\n{longest:.2f} mm of\n{g['channel_reach_mm']:g} mm reach"),
-        (INK2, f"package\n{2 * hp:.1f} mm a side;\ndrawn with the\noptimistic 32 GT/s\nlinks"),
+        (RED, f"longest route\n{longest:.2f} mm: passes\nthe old {g['channel_reach_mm']:g} mm reading,\nfails the 21.92 mm\nrule (experiment 29)"),
+        (INK2, f"package\n{2 * hp:.1f} mm a side;\nold layout with\n32 GT/s links"),
     ]
     y = 0.93
     for c, s in notes:

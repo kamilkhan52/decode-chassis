@@ -131,6 +131,13 @@ def answer_rows():
     check("EXP29 best custom mid NRE 5k", c29[0], 0.501)
     check("EXP29 GDDR7 leader unchanged", e29["gddr7_leader"]["score"]["combined_score"], 0.559)
     assert e29["named_designs"]["survivor_48x13"]["score"] == 0.0
+    # Experiment 30 (evaluator v5.1): logic may split into chiplets; the 2x2 split is the current custom-memory best.
+    b30 = load("EXP30/analysis.json")["best_by_split"]["2x2"]
+    c30 = (b30["nre"]["NRE mid $330M"]["5,000 boxes"], b30["heldout_workloads"], b30["score"]["combined_score"])
+    check("EXP30 2x2 best", c30[2], 0.645)
+    check("EXP30 2x2 held-out", c30[1], 0.594)
+    check("EXP30 2x2 mid NRE 5k", c30[0], 0.544)
+    check("EXP30 one die equals EXP29", load("EXP30/analysis.json")["best_by_split"]["1x1"]["score"]["combined_score"], c29[2], 0.0005)
     g7 = next(r for r in load("EXP14/analysis_v42.json")["rows"] if r["kind"] == "family" and r["family"] == "gddr7")
     check("search GDDR7 typical", g7["search"], 0.559)
     check("search GDDR7 held-out", g7["heldout_workloads"], 0.523)
@@ -164,8 +171,8 @@ def answer_rows():
          f"{stress[0]:.2f}–{stress[1]:.2f}× (was {unstressed:.2f}×)"),
         ("V3.2, 128k context", F, "dot", [v32_4y], BLUE, f"{v32_4y:.2f}×"),
         ("V3.2 128k, NAND tier", F, "range", [min(tier), max(tier)], TEAL, f"{min(tier):.2f}–{max(tier):.2f}×"),
-        ("Search, custom memory\n(package rules applied)", F, "search", list(c29), VIOLET,
-         f"{c29[2]:.2f}× ({c29[0]:.2f}× with design cost;\nwas {srch:.2f}× before package rules)"),
+        ("Search, custom memory,\nsplit logic (package rules)", F, "search", list(c30), VIOLET,
+         f"{c30[2]:.2f}× ({c30[0]:.2f}× with design cost;\none logic die {c29[2]:.2f}×)"),
         ("Search, GDDR7", F, "search", [g7["heldout_workloads"], g7["heldout_workloads"], g7["search"]],
          VIOLET, f"{g7['search']:.2f}× GDDR7 ({g7['heldout_workloads']:.2f}× held out)"),
         ("R1, experts beside B300", F, "split", list(split) + [bar22], BLUE,

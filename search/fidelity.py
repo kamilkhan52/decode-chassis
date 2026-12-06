@@ -24,7 +24,12 @@ import time
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 CACHE = ROOT / "results" / "fidelity" / "cache"
 LOG = ROOT / "results" / "fidelity" / "log.jsonl"
-EVALUATOR_VERSION = "v5.1"
+
+
+def evaluator_version() -> str:
+    """Rule set of search/device.py (v5.1 for EXP31's cache, v5.3 from EXP33); part of every design hash."""
+    from search import device
+    return device.RULESET
 
 # Admission registry (G3 outcomes). Only "admitted" checks may change a score.
 ADMISSION = {
@@ -51,7 +56,7 @@ def canonical(design: dict) -> str:
 
 def design_hash(design: dict, check: str) -> str:
     v = ADMISSION[check]["version"]
-    return hashlib.sha256(f"{EVALUATOR_VERSION}|{check}|{v}|{canonical(design)}".encode()).hexdigest()[:16]
+    return hashlib.sha256(f"{evaluator_version()}|{check}|{v}|{canonical(design)}".encode()).hexdigest()[:16]
 
 
 def _validated(design: dict) -> dict:

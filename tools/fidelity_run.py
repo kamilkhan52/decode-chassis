@@ -20,6 +20,9 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 from search import evaluator as E  # noqa: E402
 from search import fidelity as F  # noqa: E402
+from search import device as _dv  # noqa: E402
+
+_dv.RULESET = "v5.1"          # EXP31 ran on evaluator v5.1; its cache is keyed by that rule set
 
 OUT = ROOT / "results" / "EXP31"
 

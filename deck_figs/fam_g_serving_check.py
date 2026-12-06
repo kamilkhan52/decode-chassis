@@ -35,7 +35,8 @@ def groups_text(key):
     r, b = R[key], best_row(key)
     own = f"{r['groups']} groups of ~{r['layout']['seqs_per_group']:.0f}"
     if b["grouped"]:
-        best = f"{int(b['layout'].split('_dp')[-1])} groups of ~{b['seqs_per_group']:.0f}"
+        width, per_group = int(b["layout"].split("_")[0][1:]), int(b["layout"].split("_dp")[-1])  # w<chips>_..._dp<chips per group>
+        best = f"{width // per_group} groups of ~{b['seqs_per_group']:.0f}"
     else:   # e.g. w8_ep1_tp8: replicas of 8 chips with tensor-parallel attention (no groups, no skew)
         best = f"replicas of {int(b['layout'].split('_')[0][1:])}, attention split"
     best += f" ({b['steady_rel'] * 100:.0f} % rate)"

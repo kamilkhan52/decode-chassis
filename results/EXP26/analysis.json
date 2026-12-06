@@ -1,0 +1,336 @@
+{
+ "area_admission": {
+  "B300_all_cases_within_gate": false,
+  "B300_is_diagnostic_only": true,
+  "H100_all_cases_within_gate": true,
+  "admitted": false,
+  "reason": "B300 uses proxy geometry (L2 from GB200 usable cache, FP64 lanes, unrepresented NV-HBI, special-function and decompression engines), so the preregistered rule cannot admit a whole-die estimate even if both errors pass."
+ },
+ "carry_forward": {
+  "fp8_tflops_per_mm2_tensor_plus_local_sram": [
+   2.5,
+   5.3
+  ],
+  "fp8_w_per_tflops_compute_only": [
+   0.18,
+   0.3
+  ]
+ },
+ "checkout_dirty": false,
+ "cpu_seconds_note": "well under one CPU-minute; zero GPU",
+ "experiment": "EXP26",
+ "figure6_build_control": {
+  "A100": {
+   "error_vs_covered_components": 0.056269872981487445,
+   "error_vs_whole_outline": 0.004914861654110592,
+   "real_components_mm2": [
+    476.25,
+    76.44,
+    119.31,
+    58.0,
+    31.77,
+    20.95,
+    0.0,
+    40.0
+   ],
+   "real_covered_components_mm2": 782.72,
+   "real_whole_outline_mm2": 822.72,
+   "sim_components_mm2": [
+    525.0800940888214,
+    58.88265835929387,
+    113.70604863787375,
+    62.699999999999996,
+    34.43881619937695,
+    22.656,
+    9.299937694704049,
+    0.0
+   ],
+   "sim_total_mm2": 826.7635549800699
+  },
+  "MI210": {
+   "error_vs_covered_components": -0.06953795350362058,
+   "error_vs_whole_outline": -0.07470697171950813,
+   "real_components_mm2": [
+    446.22,
+    33.0,
+    25.2,
+    83.26,
+    40.83,
+    45.52,
+    42.0,
+    4.0
+   ],
+   "real_covered_components_mm2": 716.0300000000001,
+   "real_whole_outline_mm2": 720.0300000000001,
+   "sim_components_mm2": [
+    414.95573937925167,
+    43.44658493870402,
+    15.606712558139536,
+    83.6,
+    38.72105078809107,
+    45.52,
+    24.388651488616464,
+    0.0
+   ],
+   "sim_total_mm2": 666.2387391528026
+  }
+ },
+ "gate_abs_error": 0.2,
+ "llmcompass_commit": "2e015fd2ee750e6cad8d7152df52551e5b41ef20",
+ "measured_whole_die_dense_fp8_tflops_per_mm2": {
+  "B300": 2.8125,
+  "H100": 2.4312039312039313
+ },
+ "power": {
+  "admitted": false,
+  "b300_cap_residual_archived_subtractions": {
+   "1100W": {
+    "residual_w": 724.0,
+    "w_per_dense_fp8_tflops": 0.1608888888888889
+   },
+   "1400W": {
+    "residual_w": 1024.0,
+    "w_per_dense_fp8_tflops": 0.22755555555555557
+   }
+  },
+  "llmcompass_active_power_model": "absent at pinned commit (no power/energy code in hardware_model, software_model or cost_model)"
+ },
+ "prereg_commit": "c5543c0",
+ "results": {
+  "B300": {
+   "array_16x32": {
+    "dense_fp8_tflops_per_mm2_tensor_plus_local_sram": 20.49449671579639,
+    "dense_fp8_tflops_per_mm2_whole_die": 4.424956323973569,
+    "dies": 2,
+    "error": -0.36440050611066777,
+    "package_silicon_mm2": 1016.9591902229315,
+    "per_die_mm2": {
+     "core_local_sram": 39.86980988593156,
+     "cores": 255.67529160321402,
+     "hbm_controller": 15.998350217076704,
+     "hbm_phy": 41.8,
+     "l2_global_buffer": 109.73469767441861,
+     "nvlink_controller": 5.641476121562953,
+     "nvlink_phy": 8.685,
+     "on_chip_crossbar": 25.64399421128799,
+     "pcie_controller": 0.3109753979739508,
+     "pcie_phy": 5.12,
+     "tensor_arrays": 30.045950042387766,
+     "tensor_memory_sram": 39.86980988593156
+    },
+    "per_die_total_mm2": 508.47959511146576,
+    "tensor_plus_local_sram_mm2": 219.57113962850175,
+    "within_gate": false
+   },
+   "central": {
+    "dense_fp8_tflops_per_mm2_tensor_plus_local_sram": 16.090792707586946,
+    "dense_fp8_tflops_per_mm2_whole_die": 4.178074782612565,
+    "dies": 2,
+    "error": -0.32684306855768297,
+    "package_silicon_mm2": 1077.0510903077072,
+    "per_die_mm2": {
+     "core_local_sram": 39.86980988593156,
+     "cores": 285.7212416456018,
+     "hbm_controller": 15.998350217076704,
+     "hbm_phy": 41.8,
+     "l2_global_buffer": 109.73469767441861,
+     "nvlink_controller": 5.641476121562953,
+     "nvlink_phy": 8.685,
+     "on_chip_crossbar": 25.64399421128799,
+     "pcie_controller": 0.3109753979739508,
+     "pcie_phy": 5.12,
+     "tensor_arrays": 60.09190008477553,
+     "tensor_memory_sram": 39.86980988593156
+    },
+    "per_die_total_mm2": 538.5255451538536,
+    "tensor_plus_local_sram_mm2": 279.66303971327727,
+    "within_gate": false
+   },
+   "io_x0.75": {
+    "dense_fp8_tflops_per_mm2_tensor_plus_local_sram": 16.090792707586946,
+    "dense_fp8_tflops_per_mm2_whole_die": 4.334119426149977,
+    "dies": 2,
+    "error": -0.35107925660037476,
+    "package_silicon_mm2": 1038.2731894394003,
+    "per_die_mm2": {
+     "core_local_sram": 39.86980988593156,
+     "cores": 285.7212416456018,
+     "hbm_controller": 11.998762662807527,
+     "hbm_phy": 31.349999999999998,
+     "l2_global_buffer": 109.73469767441861,
+     "nvlink_controller": 4.231107091172215,
+     "nvlink_phy": 6.51375,
+     "on_chip_crossbar": 25.64399421128799,
+     "pcie_controller": 0.2332315484804631,
+     "pcie_phy": 3.84,
+     "tensor_arrays": 60.09190008477553,
+     "tensor_memory_sram": 39.86980988593156
+    },
+    "per_die_total_mm2": 519.1365947197002,
+    "tensor_plus_local_sram_mm2": 279.66303971327727,
+    "within_gate": false
+   },
+   "io_x1.25": {
+    "dense_fp8_tflops_per_mm2_tensor_plus_local_sram": 16.090792707586946,
+    "dense_fp8_tflops_per_mm2_whole_die": 4.032876037086365,
+    "dies": 2,
+    "error": -0.3026068805149913,
+    "package_silicon_mm2": 1115.828991176014,
+    "per_die_mm2": {
+     "core_local_sram": 39.86980988593156,
+     "cores": 285.7212416456018,
+     "hbm_controller": 19.997937771345878,
+     "hbm_phy": 52.25,
+     "l2_global_buffer": 109.73469767441861,
+     "nvlink_controller": 7.0518451519536915,
+     "nvlink_phy": 10.856250000000001,
+     "on_chip_crossbar": 25.64399421128799,
+     "pcie_controller": 0.38871924746743847,
+     "pcie_phy": 6.4,
+     "tensor_arrays": 60.09190008477553,
+     "tensor_memory_sram": 39.86980988593156
+    },
+    "per_die_total_mm2": 557.914495588007,
+    "tensor_plus_local_sram_mm2": 279.66303971327727,
+    "within_gate": false
+   },
+   "node_6nm": {
+    "dense_fp8_tflops_per_mm2_tensor_plus_local_sram": 13.886399209659938,
+    "dense_fp8_tflops_per_mm2_whole_die": 3.6119487684191744,
+    "dies": 2,
+    "error": -0.22133447057973243,
+    "package_silicon_mm2": 1245.8648470724281,
+    "per_die_mm2": {
+     "core_local_sram": 44.654187072243346,
+     "cores": 342.1731701649441,
+     "hbm_controller": 19.360525394045535,
+     "hbm_phy": 41.8,
+     "l2_global_buffer": 122.90286139534885,
+     "nvlink_controller": 6.82707530647986,
+     "nvlink_phy": 8.685,
+     "on_chip_crossbar": 31.03327495621716,
+     "pcie_controller": 0.37632924693520137,
+     "pcie_phy": 5.12,
+     "tensor_arrays": 72.7206706805252,
+     "tensor_memory_sram": 44.654187072243346
+    },
+    "per_die_total_mm2": 622.9324235362141,
+    "tensor_plus_local_sram_mm2": 324.0580896500238,
+    "within_gate": false
+   }
+  },
+  "H100": {
+   "central": {
+    "dense_fp8_tflops_per_mm2_tensor_plus_local_sram": 15.72527346583435,
+    "dense_fp8_tflops_per_mm2_whole_die": 2.5765189781903746,
+    "dies": 1,
+    "error": -0.056399758052046445,
+    "package_silicon_mm2": 768.0905969456342,
+    "per_die_mm2": {
+     "core_local_sram": 71.7656577946768,
+     "cores": 491.20974312022815,
+     "hbm_controller": 23.997525325615054,
+     "hbm_phy": 62.699999999999996,
+     "l2_global_buffer": 104.50923588039868,
+     "nvlink_controller": 11.282952243125907,
+     "nvlink_phy": 17.37,
+     "on_chip_crossbar": 46.159189580318376,
+     "pcie_controller": 0.6219507959479016,
+     "pcie_phy": 10.24,
+     "tensor_arrays": 54.08271007629798,
+     "tensor_memory_sram": 0.0
+    },
+    "per_die_total_mm2": 768.0905969456342,
+    "tensor_plus_local_sram_mm2": 125.84836787097478,
+    "within_gate": true
+   },
+   "io_x0.75": {
+    "dense_fp8_tflops_per_mm2_tensor_plus_local_sram": 15.72527346583435,
+    "dense_fp8_tflops_per_mm2_whole_die": 2.6868964951003997,
+    "dies": 1,
+    "error": -0.09516278887658247,
+    "package_silicon_mm2": 736.5374898544619,
+    "per_die_mm2": {
+     "core_local_sram": 71.7656577946768,
+     "cores": 491.20974312022815,
+     "hbm_controller": 17.99814399421129,
+     "hbm_phy": 47.025,
+     "l2_global_buffer": 104.50923588039868,
+     "nvlink_controller": 8.46221418234443,
+     "nvlink_phy": 13.0275,
+     "on_chip_crossbar": 46.159189580318376,
+     "pcie_controller": 0.4664630969609262,
+     "pcie_phy": 7.68,
+     "tensor_arrays": 54.08271007629798,
+     "tensor_memory_sram": 0.0
+    },
+    "per_die_total_mm2": 736.5374898544619,
+    "tensor_plus_local_sram_mm2": 125.84836787097478,
+    "within_gate": true
+   },
+   "io_x1.25": {
+    "dense_fp8_tflops_per_mm2_tensor_plus_local_sram": 15.72527346583435,
+    "dense_fp8_tflops_per_mm2_whole_die": 2.474852224821506,
+    "dies": 1,
+    "error": -0.01763672722751064,
+    "package_silicon_mm2": 799.6437040368063,
+    "per_die_mm2": {
+     "core_local_sram": 71.7656577946768,
+     "cores": 491.20974312022815,
+     "hbm_controller": 29.99690665701882,
+     "hbm_phy": 78.375,
+     "l2_global_buffer": 104.50923588039868,
+     "nvlink_controller": 14.103690303907383,
+     "nvlink_phy": 21.712500000000002,
+     "on_chip_crossbar": 46.159189580318376,
+     "pcie_controller": 0.7774384949348769,
+     "pcie_phy": 12.8,
+     "tensor_arrays": 54.08271007629798,
+     "tensor_memory_sram": 0.0
+    },
+    "per_die_total_mm2": 799.6437040368063,
+    "tensor_plus_local_sram_mm2": 125.84836787097478,
+    "within_gate": true
+   },
+   "node_6nm": {
+    "dense_fp8_tflops_per_mm2_tensor_plus_local_sram": 13.570955079465193,
+    "dense_fp8_tflops_per_mm2_whole_die": 2.212065849797758,
+    "dies": 1,
+    "error": 0.09906489963949672,
+    "package_silicon_mm2": 894.6388283065504,
+    "per_die_mm2": {
+     "core_local_sram": 80.37753673003803,
+     "cores": 587.9709920014145,
+     "hbm_controller": 29.0407880910683,
+     "hbm_phy": 62.699999999999996,
+     "l2_global_buffer": 117.05034418604652,
+     "nvlink_controller": 13.65415061295972,
+     "nvlink_phy": 17.37,
+     "on_chip_crossbar": 55.859894921190886,
+     "pcie_controller": 0.7526584938704027,
+     "pcie_phy": 10.24,
+     "tensor_arrays": 65.44860361247268,
+     "tensor_memory_sram": 0.0
+    },
+    "per_die_total_mm2": 894.6388283065504,
+    "tensor_plus_local_sram_mm2": 145.8261403425107,
+    "within_gate": true
+   }
+  }
+ },
+ "targets": {
+  "B300": {
+   "cap_w": 1100.0,
+   "dense_fp8_tflops": 4500.0,
+   "measured_mm2": 1600.0,
+   "src": "OCP thermal whitepaper PDF p.74, reported silicon area (2 dies)"
+  },
+  "H100": {
+   "cap_w": 700.0,
+   "dense_fp8_tflops": 1979.0,
+   "measured_mm2": 814.0,
+   "src": "NVIDIA Hopper whitepaper Table 3 (GH100 814 mm2)"
+  }
+ },
+ "ttm_cas_commit": "d98ac0586faaf63f8f4eac94aa7cd50f37421c1f"
+}

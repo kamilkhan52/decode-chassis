@@ -14,6 +14,14 @@ import yaml
 from search import device as dv
 from search import evaluator as ev
 
+
+@pytest.fixture(autouse=True)
+def _ruleset_for_versioned_tests(request, monkeypatch):
+    """Tests named test_v5_* / test_v51_* pin the rule set they were written for (EXP29/EXP30); v5.3 is the default."""
+    name = request.node.name
+    if name.startswith("test_v5_") or name.startswith("test_v51_"):
+        monkeypatch.setattr(dv, "RULESET", "v5.1")
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ENV_RAW = yaml.safe_load((ROOT / "data" / "tech_envelope.yaml").read_text())
 ENV = ev.envelope()
@@ -512,3 +520,51 @@ def test_v51_split_cost_anchor_against_chiplet_actuary():
     for key, k, c, lo, hi in (("split2_OS_468", 2, 468, 0.7, 1.3), ("split4_OS_263", 4, 263, 1.0, 1.6)):
         rule = k * W * ev._die_cost_per_wafer_usd(c, d0) + dv.SPLIT_ASSEMBLY * (k - 1) * P - mono
         assert lo <= rule / a[key]["delta_re_per_package_usd"] <= hi
+
+
+# ---------------------------------------------------------------- v5.3 (EXP33): EXP30 review corrections R1-R7
+
+def test_v53_r1_no_port_window_crosses_a_seam():
+    """R1: on a 2x2 outline every port window lies inside one chiplet segment's usable strip."""
+    a, ns, n, edge = 40.0, 2, 7, 2.286
+    ports, hi, pitch = dv._segment_ports(a, n, ns, 0.85, 3.0, edge)
+    seg = a / ns
+    assert len(ports) == n and pitch >= edge - 1e-9
+    for p in ports:
+        j = int((p + a / 2) // seg)
+        lo_j, hi_j = -a / 2 + j * seg, -a / 2 + (j + 1) * seg
+        assert lo_j < p - pitch / 2 + 1e-9 and p + pitch / 2 < hi_j + 1e-9      # window inside its own segment
+        assert abs(p - (-a / 2 + j * seg + seg / 2)) <= 0.85 * seg / 2          # and inside the usable strip
+    assert hi == pytest.approx(a / 2 - seg / 2 + 0.85 * seg / 2 - 3.0)       # reserve at the corner end
+
+
+def test_v53_r1_square_unchanged():
+    """R1 leaves the one-die (1x1) placement exactly as v5 at the same reach."""
+    w, L = math.sqrt(99 / 2), math.sqrt(99 * 2)
+    assert dv._ports_floorplan_rect(26.0, 26.0, 36, w, L, 2.286, 7.9, 0.85, 21.0) == \
+        dv._ports_floorplan_rect(26.0, 26.0, 36, w, L, 2.286, 7.9, 0.85, 21.0, segs=(1, 1, 1, 1))
+
+
+def test_v53_r2_r6_limits():
+    assert dv.reach_mm() == pytest.approx(25 - 2 * 1.54 - 0.5)
+    assert dv.package_limits("standard", 10_000) == (8_100, 105.0)
+    assert dv.package_limits("advanced", 2_500) == (2_500, None)
+
+
+def test_v53_r4_d2d_energy():
+    assert dv.d2d_pj_per_memory_bit("mid") == pytest.approx(0.10 * 0.6 * (1 / 0.9375 + 0.15))
+    assert dv.d2d_pj_per_memory_bit("high") == pytest.approx(0.50 * 1.0 * (1 / 0.9375 + 0.15))
+
+
+def test_v53_commodity_scores_unchanged():
+    """GDDR7 leader keeps its v5.1 score (none of R1-R7 touches commodity memory)."""
+    import json
+    a29 = json.loads((pathlib.Path(__file__).resolve().parents[1] / "results/EXP29/analysis.json").read_text())
+    assert ev.score(ev.validate(a29["gddr7_leader"]["design"]))["combined_score"] == pytest.approx(0.5591, abs=1e-4)
+
+
+def test_v53_exp30_winner_infeasible_and_why_names_cause():
+    """The v5.1 2x2 winner (48 x 16) no longer builds under v5.3; the error names a package or reach cause."""
+    d = ev.validate(_split_design("2x2", u=48, c=16, fpb=225.0))
+    s = ev.score(d)
+    assert s["combined_score"] == 0 and ("package" in s["error"] or "reach" in s["error"] or "port" in s["error"])

@@ -277,6 +277,9 @@ def _chiplet_cost_ratio(area: float, k: int, f: float, d0: float) -> float:
     return k * _die_cost_per_wafer_usd(area * (1 + f) / k, d0) / _die_cost_per_wafer_usd(area, d0)
 
 
+SUBSTRATE_PREMIUM_SCALE = 1.0     # R3 (v5.3): reporting band only (0.5 / 2.0); never changed inside a search
+
+
 def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_scen: str | None = None,
                  energy_scen: str | None = None, uncapped: bool = False):
     """Build with v3 inputs, the candidate's pin rate and (held-out) a DRAM price multiplier or a price-only scenario.
@@ -289,8 +292,8 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
         I["memory"]["custom_dram"] = x["memory"]
         u = d["units_per_chip"]
         S = I["silicon"]
-        from search.device import SPLITS, SPLIT_ASSEMBLY, D2D_AREA_FRAC, D2D_TRAFFIC_FRAC, D2D_PJ_PER_BIT, \
-            split_perimeter_ratio
+        from search.device import SPLITS, SPLIT_ASSEMBLY, D2D_AREA_FRAC, split_perimeter_ratio, \
+            d2d_pj_per_memory_bit, v53, SPLIT_TEST_USD
         split = d.get("logic_split", "1x1")
         k = SPLITS[split][0]
         S["usable_perimeter_floorplan"] = S["usable_perimeter"]
@@ -301,13 +304,16 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
             f = D2D_AREA_FRAC[scen]
             S["max_die_mm2"] = S["max_die_mm2"] * k / (1 + f)
             S["usable_perimeter"] = S["usable_perimeter"] * split_perimeter_ratio(split) * math.sqrt(1 + f)
-            M["io_pj_per_bit"] = {s: v + (2 * D2D_TRAFFIC_FRAC[s] * D2D_PJ_PER_BIT if s in D2D_TRAFFIC_FRAC else 0)
-                                  if s in ("low", "mid", "high") else v for s, v in M["io_pj_per_bit"].items()}
+            M["io_pj_per_bit"] = {s: v + d2d_pj_per_memory_bit(s) if s in ("low", "mid", "high") else v
+                                  for s, v in M["io_pj_per_bit"].items()}
+            if v53():   # R5: known-good-die test of each chiplet
+                S["package_usd"] = {s: v + SPLIT_TEST_USD * k for s, v in S["package_usd"].items()}
         # v4.2 (review finding 4): a failed die attach scraps the package, so logic die, package and in-package DRAM
         # are paid for 1 / y^dies times (search/device.py ATTACH_YIELD).
         from search.device import ATTACH_YIELD
+        n_attach = u + (k if (k > 1 and v53()) else 0)          # R5 (v5.3): the logic chiplets are attached too
         for s in ("low", "mid", "high"):
-            f = ATTACH_YIELD[s] ** -u
+            f = ATTACH_YIELD[s] ** -n_attach
             S["package_usd"][s] *= f
             S["wafer_usd"][s] *= f
             M["usd_per_gb"][s] *= f
@@ -361,11 +367,15 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
         fp = floorplan(b["die_mm2"] * (1 + f) * grow, *args, usable=usable_fp, split=split)
         pkg_mm2 = max(1.2 * (b["die_mm2"] * (1 + f) * grow + d["units_per_chip"] * x["dram_die_mm2"][scen]),
                       fp["area_mm2"] or 0.0)
-        if not fp["ok"] or pkg_mm2 > x["package_area_limit"]:
+        from search.device import package_limits, v53
+        area_lim, side_lim = package_limits(d["device"]["package"], x["package_area_limit"])
+        if not fp["ok"] or pkg_mm2 > area_lim or (side_lim and max(fp["outline_mm"]) > side_lim + 1e-9):
             return None, I
         prem = substrate_premium_usd(pkg_mm2, price_scen or scen) if d["device"]["package"] == "standard" else 0.0
+        prem *= SUBSTRATE_PREMIUM_SCALE        # R3 reporting band (1.0 in scoring)
         if prem > 0:                     # v5 (C6): large organic substrate, paid through the attach-yield factor
-            I["silicon"]["package_usd"][scen] += prem * ATTACH_YIELD[scen] ** -d["units_per_chip"]
+            n_att = d["units_per_chip"] + (k if (k > 1 and v53()) else 0)
+            I["silicon"]["package_usd"][scen] += prem * ATTACH_YIELD[scen] ** -n_att
             b = Ch.build(D, scen, I)
             if b is None:
                 return None, I
@@ -454,16 +464,25 @@ def _why_infeasible(d: dict, I: dict, scen: str) -> str:
         from search.device import floorplan, SPLITS, D2D_AREA_FRAC
         split = d.get("logic_split", "1x1")
         f = D2D_AREA_FRAC[scen] if split != "1x1" else 0.0
-        fp = floorplan(b["die_mm2"] * (1 + f), d["units_per_chip"], x["dram_die_mm2"][scen], d["device"]["package"],
-                       x["edge_mm"], _reserved_edge(d, I, scen),
-                       usable=I["silicon"].get("usable_perimeter_floorplan", I["silicon"]["usable_perimeter"]),
-                       split=split)
+        from search.device import package_limits
+        kk = SPLITS[split][0]
+        usable_fp = I["silicon"].get("usable_perimeter_floorplan", I["silicon"]["usable_perimeter"])
+        grows = [1 + 0.02 * i for i in range(16)] if kk > 1 else [1.0]   # R7: the paid growth build_design allows
+        for g in grows:
+            fp = floorplan(b["die_mm2"] * (1 + f) * g, d["units_per_chip"], x["dram_die_mm2"][scen],
+                           d["device"]["package"], x["edge_mm"], _reserved_edge(d, I, scen), usable=usable_fp,
+                           split=split)
+            if fp["ok"]:
+                break
         if not fp["ok"]:
-            why.append(fp["why"])
-        pkg_mm2 = max(1.2 * (b["die_mm2"] * (1 + f) + d["units_per_chip"] * x["dram_die_mm2"][scen]),
+            why.append(fp["why"] + (" even with 30% chiplet growth" if kk > 1 else ""))
+        pkg_mm2 = max(1.2 * (b["die_mm2"] * (1 + f) * g + d["units_per_chip"] * x["dram_die_mm2"][scen]),
                       fp["area_mm2"] or 0.0)
-        if pkg_mm2 > x["package_area_limit"]:
-            why.append(f"package area {pkg_mm2:.0f} mm2 > {x['package_area_limit']} mm2 ({d['device']['package']})")
+        area_lim, side_lim = package_limits(d["device"]["package"], x["package_area_limit"])
+        if pkg_mm2 > area_lim:
+            why.append(f"package area {pkg_mm2:.0f} mm2 > {area_lim} mm2 ({d['device']['package']})")
+        if side_lim and fp["ok"] and max(fp["outline_mm"]) > side_lim:
+            why.append(f"package side {max(fp['outline_mm']):.1f} mm > {side_lim:.0f} mm (2026 organic substrate)")
     if b["die_mm2"] > I["silicon"]["max_die_mm2"]:
         why.append(f"die {b['die_mm2']:.0f} mm2 > {I['silicon']['max_die_mm2']} mm2")
     if b["power_w"] > I["envelope"]["power_w"]:

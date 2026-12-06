@@ -54,3 +54,34 @@ The spot check showed that, as written, no split passes: the model sizes the log
 1.30}, the smallest g that passes reach, with each chiplet still ≤ 800 mm²; the grown area is paid for in the chiplet
 cost and package outline. The 1×1 rule is unchanged (it cannot grow), so the regression requirement still holds. The
 spot check also showed the 36 × 20 design failing provisioning power under 2×2 by 0.07 kW from the die-to-die energy.
+
+## Result (2026-12-06, Claude research worker)
+
+Run: `nice python3 -B tools/exp30_split_grid.py` (55 s, 3 local workers). Output `results/EXP30/analysis.json`. 184 tests
+pass, including five `test_v51_split_*` tests. Evaluator v5.1 at commit `45ff7e6` plus the area-growth field fix.
+
+- **Regression (required): passed.** All 57 EXP29 archive rows keep their v5 scores; "1x1" equals v5 exactly [model].
+- **Grid (2,640 points).** Feasible: 201 (1×1), 256 (1×2), 276 (2×2), 214 (1×4). Best per split [model]:
+
+  | Split | Layout | Score (× HGX B300 per 4-yr $) | Held out | High prices | Mid design cost, 5,000 | Area growth | Unfavourable inputs |
+  |---|---|---|---|---|---|---|---|
+  | 2×2 | 48 dies × 16 chips, 225 FLOP/B, 16 GT/s | **0.645** | 0.594 | 0.414 | **0.544** | 1.04 | passes |
+  | 1×4 | 40 × 16, 300 | 0.614 | 0.565 | 0.399 | 0.509 | 1.16 | passes |
+  | 1×2 | 44 × 16, 250 | 0.610 | 0.559 | 0.391 | 0.513 | 1.24 | fails |
+  | 1×1 | 36 × 20, 250 (EXP29) | 0.593 | 0.544 | 0.376 | 0.501 | — | fails |
+
+  GDDR7 leader: 0.559, and 0.474 with its mid design cost. The 2×2 winner is 1.15× GDDR7 both before and after design
+  cost. Its package is about 93 mm square (8,716 mm², substrate premium charged), 4 chiplets of about 299 mm², worst
+  centreline 21.50 of 21.92 mm. Twelve grid points reach 0.615 or more; all are 2×2.
+- **Prediction held:** 0.62–0.68 predicted, 0.645 found; 0.52–0.56 with design cost predicted, 0.544 found; 1×4 does
+  not win.
+- **Cost anchor (preregistered ±30% test): half passed.** Against EXP27's Chiplet Actuary delta, the rule is 0.86× for
+  two chiplets (inside) and 1.48× for four (outside, over-charging). The miss penalises the winning 2×2 layout, so the
+  rule is kept as conservative and the test asserts that direction.
+- **Deviation.** The paid chiplet-area growth was added after a four-layout spot check and before the grid (amendment
+  above). Without it, no split places.
+
+**Ruling (preregistered rule): ≥ 0.615, so custom memory with 2×2 split logic is the G5 lead family**, with three
+standing caveats. The margin over the bar is small (0.645 versus 0.615). The C7 price basis still moves either family
+by more than the gap. A 93 mm organic package carrying 4 chiplets and 48 DRAM dies has no routed substrate or public
+precedent. The link stays at 16 GT/s, so the 32 GT/s risk is gone.

@@ -73,12 +73,12 @@ for y, (label, key, pre, lay, (cx, cy), scale, worst_s, mid_q) in zip(ys, ROWS):
     if abs(exact - worst_s) >= 0.15:
       ax2.annotate("", xy=(worst_s, y), xytext=(exact, y),
                  arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=3, mutation_scale=28, shrinkA=14, shrinkB=12))
-    dy = 0.30 if abs(exact - worst_s) < 0.15 else 0.0   # 2x2: exact and scaled routes nearly coincide
-    ax2.plot(exact, y - dy, "o", markersize=20, markerfacecolor="none", markeredgecolor=RED, markeredgewidth=3.5,
+    dy = 0.36 if abs(exact - worst_s) < 0.15 else 0.0   # 2x2: exact and scaled routes nearly coincide
+    ax2.plot(exact, y - dy, "o", markersize=16, markerfacecolor="none", markeredgecolor=RED, markeredgewidth=3.5,
              zorder=4)
-    ax2.plot(worst_s, y, "o", markersize=20, color=BLUE, zorder=3)
+    ax2.plot(worst_s, y, "o", markersize=16, color=BLUE, zorder=3)
     fails_port = "fail" in str(e28["layouts"][lay]["typical_density"]["faces"])
-    txt = "exact size: memory-\nlink edge 0.5 % short" if exact <= BUMP_LIMIT else f"{exact:.2f} exact"
+    txt = "exact size: link edge\n0.5 % too short" if exact <= BUMP_LIMIT else f"{exact:.2f} exact"
     ax2.text(max(exact + 0.28, BUMP_LIMIT + 0.12), y, txt, va="center", ha="left", color=RED, fontsize=26)
     ax2.text(worst_s - 0.3, y, f"+{round((scale - 1) * 100):d} % area", va="center", ha="right", color=BLUE,
              fontsize=26)

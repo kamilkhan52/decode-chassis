@@ -121,6 +121,16 @@ def answer_rows():
     typ = next(d for d in a18["density_cases"] if d["density_tbps_per_mm"] == 0.9)
     assert typ["score"]["combined_score"] == 0.0 and "800 mm2" in typ["score"]["error"]  # fails package test
     # Best design at typical link density: the GDDR7 family best under evaluator v4.2 (addendum §3 item 1).
+    # Experiment 29 (evaluator v5, package review corrections C1-C6 as scoring rules) supersedes the archived survivor
+    # as the current custom-memory standing: best custom design of the preregistered grid, typical link density.
+    e29 = load("EXP29/analysis.json")
+    bc = e29["best_custom_v5"]
+    c29 = (bc["nre"]["NRE mid $330M"]["5,000 boxes"], bc["heldout_workloads"], bc["score"]["combined_score"])
+    check("EXP29 best custom", c29[2], 0.593)
+    check("EXP29 best custom held-out", c29[1], 0.544)
+    check("EXP29 best custom mid NRE 5k", c29[0], 0.501)
+    check("EXP29 GDDR7 leader unchanged", e29["gddr7_leader"]["score"]["combined_score"], 0.559)
+    assert e29["named_designs"]["survivor_48x13"]["score"] == 0.0
     g7 = next(r for r in load("EXP14/analysis_v42.json")["rows"] if r["kind"] == "family" and r["family"] == "gddr7")
     check("search GDDR7 typical", g7["search"], 0.559)
     check("search GDDR7 held-out", g7["heldout_workloads"], 0.523)
@@ -154,9 +164,9 @@ def answer_rows():
          f"{stress[0]:.2f}–{stress[1]:.2f}× (was {unstressed:.2f}×)"),
         ("V3.2, 128k context", F, "dot", [v32_4y], BLUE, f"{v32_4y:.2f}×"),
         ("V3.2 128k, NAND tier", F, "range", [min(tier), max(tier)], TEAL, f"{min(tier):.2f}–{max(tier):.2f}×"),
-        ("Search, custom memory\n(needs denser links)", F, "search", [srch_nre, srch, srch], VIOLET,
-         f"{srch:.2f}× ({srch_nre:.2f}× with design cost)"),
-        ("Search, typical links", F, "search", [g7["heldout_workloads"], g7["heldout_workloads"], g7["search"]],
+        ("Search, custom memory\n(package rules applied)", F, "search", list(c29), VIOLET,
+         f"{c29[2]:.2f}× ({c29[0]:.2f}× with design cost;\nwas {srch:.2f}× before package rules)"),
+        ("Search, GDDR7", F, "search", [g7["heldout_workloads"], g7["heldout_workloads"], g7["search"]],
          VIOLET, f"{g7['search']:.2f}× GDDR7 ({g7['heldout_workloads']:.2f}× held out)"),
         ("R1, experts beside B300", F, "split", list(split) + [bar22], BLUE,
          f"{split[2]:.2f}× central,\nfailed robustness test"),

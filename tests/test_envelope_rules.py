@@ -498,3 +498,17 @@ def test_v51_split_charges_d2d_energy_and_grows_for_reach():
     b, _ = ev.build_design(ev.validate(_split_design("2x2", u=40, c=16, fpb=300.0)))
     if b is not None:
         assert b["chiplet_area_growth"] >= 1.0 and b["floorplan"]["split"] == "2x2"
+
+
+def test_v51_split_cost_anchor_against_chiplet_actuary():
+    """EXP30 cost anchor: the rule's split-minus-monolithic cost per package against EXP27's Chiplet Actuary delta
+    (organic, mid, 10% die-to-die area, versus the 648 mm2 evaluator die). Two chiplets within +-30%; four chiplets
+    are over-charged (+48%), which is conservative for splits and is recorded in the EXP30 note."""
+    import json
+    I = yaml.safe_load((ROOT / "data/chassis_inputs_v3.yaml").read_text())["silicon"]
+    W, d0, P = I["wafer_usd"]["mid"], I["defect_per_cm2"]["mid"], I["package_usd"]["mid"]
+    a = json.loads((ROOT / "results/EXP27/analysis.json").read_text())["variants"]["ours_mid"]["d2d_0.1"]
+    mono = W * ev._die_cost_per_wafer_usd(648, d0)
+    for key, k, c, lo, hi in (("split2_OS_468", 2, 468, 0.7, 1.3), ("split4_OS_263", 4, 263, 1.0, 1.6)):
+        rule = k * W * ev._die_cost_per_wafer_usd(c, d0) + dv.SPLIT_ASSEMBLY * (k - 1) * P - mono
+        assert lo <= rule / a[key]["delta_re_per_package_usd"] <= hi

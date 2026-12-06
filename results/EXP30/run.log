@@ -1,0 +1,63 @@
+regression: 57/57 archive rows identical
+grid 2640 points, 50 s
+{
+ "regression_mismatches": 0,
+ "feasible_by_split": {
+  "1x1": 201,
+  "1x2": 256,
+  "2x2": 276,
+  "1x4": 214
+ },
+ "best": {
+  "2x2": {
+   "split": "2x2",
+   "rate": 16,
+   "units": 48,
+   "chips": 16,
+   "fpb": 225.0,
+   "score": 0.6451,
+   "error": "",
+   "heldout": 0.5939,
+   "nre_mid_5000": 0.5442868956176657,
+   "growth": 1.04
+  },
+  "1x4": {
+   "split": "1x4",
+   "rate": 16,
+   "units": 40,
+   "chips": 16,
+   "fpb": 300.0,
+   "score": 0.614,
+   "error": "",
+   "heldout": 0.5647,
+   "nre_mid_5000": 0.5094205293960211,
+   "growth": 1.16
+  },
+  "1x2": {
+   "split": "1x2",
+   "rate": 16,
+   "units": 44,
+   "chips": 16,
+   "fpb": 250.0,
+   "score": 0.6099,
+   "error": "",
+   "heldout": 0.5585,
+   "nre_mid_5000": 0.5130663539464689,
+   "growth": 1.24
+  },
+  "1x1": {
+   "split": "1x1",
+   "rate": 16,
+   "units": 36,
+   "chips": 20,
+   "fpb": 250.0,
+   "score": 0.5933,
+   "error": "",
+   "heldout": 0.5438,
+   "nre_mid_5000": 0.5011384463117963,
+   "growth": null
+  }
+ },
+ "ruling": "custom memory with split logic leads G5 (>= 1.10 x GDDR7)",
+ "seconds": 54.8
+}

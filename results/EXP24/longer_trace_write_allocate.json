@@ -1,0 +1,114 @@
+{
+  "bus_gb_s": 328.41962368880405,
+  "issued_over_accepted": 0.9983444213867188,
+  "middle_window_channel_balance_min_over_max": 0.9994234538955299,
+  "middle_window_cycles": [
+    32490,
+    292412
+  ],
+  "middle_window_direction_changes": 11544,
+  "middle_window_opcodes": {
+    "ACT": 159684,
+    "PREab": 672,
+    "PREpb": 139048,
+    "RD": 312102,
+    "REFab": 672,
+    "WR": 104045
+  },
+  "middle_window_per_subchannel": [
+    {
+      "reads": 19495,
+      "writes": 6507
+    },
+    {
+      "reads": 19523,
+      "writes": 6492
+    },
+    {
+      "reads": 19501,
+      "writes": 6507
+    },
+    {
+      "reads": 19526,
+      "writes": 6491
+    },
+    {
+      "reads": 19499,
+      "writes": 6513
+    },
+    {
+      "reads": 19496,
+      "writes": 6513
+    },
+    {
+      "reads": 19491,
+      "writes": 6514
+    },
+    {
+      "reads": 19497,
+      "writes": 6514
+    },
+    {
+      "reads": 19513,
+      "writes": 6501
+    },
+    {
+      "reads": 19525,
+      "writes": 6488
+    },
+    {
+      "reads": 19504,
+      "writes": 6507
+    },
+    {
+      "reads": 19502,
+      "writes": 6503
+    },
+    {
+      "reads": 19505,
+      "writes": 6501
+    },
+    {
+      "reads": 19505,
+      "writes": 6501
+    },
+    {
+      "reads": 19508,
+      "writes": 6503
+    },
+    {
+      "reads": 19512,
+      "writes": 6490
+    }
+  ],
+  "middle_window_write_share": 0.2500198247253975,
+  "pattern": "write_allocate",
+  "pin_gb_s": 409.6,
+  "program_gb_s": 246.31471776660305,
+  "setup": {
+    "aligned_arrays": false,
+    "groups_per_subchannel": 8192,
+    "mapper": "MOP4CLXOR",
+    "org": "DDR5_16Gb_x8",
+    "queue_entries": 32,
+    "ranks": 2,
+    "source_ticks": 16
+  },
+  "setup_name": "longer_trace",
+  "stats": {
+    "accepted_reads": 393216,
+    "accepted_writes": 131072,
+    "cycles": 324902,
+    "tck_ns": 0.3120000064,
+    "transaction_bytes": 64
+  },
+  "target_write_share": 0.25,
+  "whole_trace_opcodes": {
+    "ACT": 201081,
+    "PREab": 800,
+    "PREpb": 175416,
+    "RD": 392815,
+    "REFab": 800,
+    "WR": 130605
+  }
+}

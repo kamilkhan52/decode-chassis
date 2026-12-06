@@ -100,3 +100,121 @@ checks. Upstream code generation reformats the tagged C++ sources,
 so the Linux build disables the Python binding build, restores the
 tagged C++ files and uses a small public-API replay driver. Python
 uses upstream component configs without rebuilding their wrappers.
+
+## Result on 2026-12-06
+
+**The DDR5 mixed-traffic anchor missed the admission limit.** The
+read-only cases agree with hardware. The central mixed pattern
+misses the EPYC observation by a narrow margin and the allocating
+STREAM case misses both hosts by a wider margin. Keep the existing
+analytic DDR5 bandwidth and power bounds for decode. The measured
+host streaming rates give a hardware cross-check for eight populated
+channels at this speed. They do not give end-to-end decode efficiency.
+
+| Workload and compared byte count | EPYC GB/s [measured] | Xeon GB/s [measured] | Replay GB/s [sim] | EPYC / Xeon signed error [sim and measured] |
+|---|---:|---:|---:|---:|
+| MLC all reads, bus bytes | 383.7 | 383.2 | 377.4 | −1.6% / −1.5% |
+| MLC Triad-like, 2:1 bus bytes | 331.7 | 328.0 | 280.9 | −15.3% / −14.4% |
+| STREAM Triad, non-temporal program bytes | 332.3 | 326.7 | 280.9 | −15.5% / −14.0% |
+| STREAM Triad, allocating program bytes | 332.3 | 326.7 | 247.8 | −25.4% / −24.2% |
+
+Hardware figures come from [Boston's source tables](https://boston.co.uk/content-hub/amd-epyc-and-intel-xeon-memory-bandwidth/).
+The [public copy of Intel's MLC README](https://studylib.net/doc/27955064/readme-mlc-v3.9a)
+describes the two-buffer non-temporal mode. Here [measured] denotes
+Boston's published benchmarks. Simulated figures and gates are in
+`results/EXP24/analysis.json`. The allocating variant moves 330.4 GB/s
+on the simulated bus. Its STREAM score counts only three of the four
+transferred cache lines, so comparing the bus rate directly with
+332.3 GB/s would give a misleading agreement [sim and measured;
+allocating case JSON and STREAM reference].
+
+### What the sensitivities show
+
+- The longest trace and fastest injector each shift central
+  bandwidth by less than 1.9%, inside the 3% check. All 24 cases
+  pass the preregistered read/write mix check. In the sampled window,
+  the least busy subchannel still issues at least 99.7% of the
+  busiest subchannel's bursts. All original headline rates and
+  counters reproduced exactly in a second full run with an additional
+  diagnostic counter [sim and measured, `results/EXP24/`].
+- Doubling the simulated read and write queues from 32 to 64 entries
+  raises the 2:1 mixed rate from 280.9 to 338.2 GB/s (+20.4%) and cuts
+  read/write changes from 30.3 to 14.6 per thousand issued data bursts.
+  Pure reads barely move, from 377.4 to 378.3 GB/s. The controller uses
+  fractional write watermarks, so bigger buffers also change its
+  write grouping. The diagnostic identifies a plausible cause of the
+  mixed discrepancy. The hosts' real queue depths and scheduling
+  policies are unknown [sim, central and deeper-queues case JSONs].
+- The single-rank cases give 251.3–259.4 GB/s on the same mixed trace.
+  Aligning all three arrays to 2 MiB gives 266.4 GB/s. The
+  column-first address mapping gives 97.9 GB/s and is a stress of
+  unknown relevance to the measured hosts. These are simulation
+  sensitivities, not calibrated bounds on real parts
+  [sim, `results/EXP24/analysis.json` and case JSONs].
+- The measured read-only tests give 93.6–93.7% of the 409.6 GB/s
+  named pin peak, and the measured Triad-like tests give 80.1–81.0%
+  [measured and vendor-spec arithmetic, Boston and anchor JSON].
+  The read agreement supports using the published measurement as a
+  device-streaming cross-check. Each decode layout still needs an
+  anchor for its access pattern before a simulator result can enter
+  the chassis model. There is no extrapolation to high-capacity,
+  two-DIMM-per-channel, paged KV or sparse-attention hardware here.
+
+### Energy and the next simulator
+
+Both vendor-pinned source trees had clean tracked files after the
+Linux builds. The native AppleClang build stopped on a dependent
+template in Ramulator and on the `vector<bool>` iterator cast in
+DRAMPower. GCC 13.3.0 in the existing Colima VM built both with no
+source changes [measured, build results]. An initial DRAMPower CLI
+call reported an invalid config. Repeating the upstream fixture with
+explicit paths succeeded and the exit status and JSON were checked.
+The full upstream CTest run passed all 369 tests. The dedicated DDR5
+filter passed 56 tests. The CLI fixture contains an activate and a
+precharge for a single test device. Its energy file is archived as
+software evidence only [measured and sim,
+`results/EXP24/drampower_fixture.json`]. The public review found
+DDR5 current tables, including the device spec cited in
+`data/tech_envelope.yaml`, but no matched idle and streaming rail
+measurement for the benchmark setup. Keep the analytic energy range.
+A next DDR5 run should log an exact DIMM part and speed, compiler and
+store policy, physical read/write counters and, for energy, the
+measurement boundary.
+
+The release already contains a GDDR7-28,000 PAM3 timing model as well
+as DDR5, LPDDR5 and HBM3. Reuse upstream support for a future memory
+anchor. Qualifying LPDDR5X or production-rate GDDR7 requires matching
+device timing, controller and measurement, and the DRAMPower release
+does not implement HBM3 or GDDR7. Continue G3 with a separately
+preregistered CACTI die-area anchor while those measurements are
+sourced.
+
+### Reproduce on Linux
+
+The actual build used Ubuntu 24.04 arm64
+(`ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391`),
+GCC 13.3, CMake 3.28 and Python 3.12 with PyYAML. The Ramulator
+configure resolved yaml-cpp to `56e3bb550c91fd7005566f19c079cb7a503223cf`
+and fmt to `e69e5f977d458f2650bb346dadf2ad30c5320281`. DRAMPower
+uses the dependency versions in its pinned CMake files.
+
+```bash
+cmake -S ext/ramulator2 -B ext/ramulator2/pinned-linux -G Ninja \
+  -DRAMULATOR_PYTHON_BINDINGS=OFF
+cmake --build ext/ramulator2/pinned-linux --parallel 3
+g++ -std=c++20 -O2 -Iext/ramulator2/src -Iext/ramulator2/ext/fmt/include \
+  calib/memory/exp24_replay.cpp -Lext/ramulator2 -Wl,-rpath,"$PWD/ext/ramulator2" \
+  -lramulator -o ext/ramulator2/pinned-linux/exp24_replay
+PYTHONPATH=ext/ramulator2/python python3 -B calib/memory/exp24_stream.py \
+  --driver ext/ramulator2/pinned-linux/exp24_replay --output ext/exp24-rerun
+cmake -S ext/DRAMPower -B ext/DRAMPower/linux-build -G Ninja \
+  -DOPTIMIZE_FOR_NATIVE=OFF -DDRAMPOWER_BUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build ext/DRAMPower/linux-build --parallel 3
+ctest --test-dir ext/DRAMPower/linux-build --output-on-failure
+res="$PWD/ext/DRAMPower/tests/tests_drampower/resources"
+ext/DRAMPower/linux-build/bin/cli -c "$res/cliconfig.json" \
+  -m "$res/ddr5.json" -t "$res/ddr5.csv"
+```
+
+The code, benchmarks, stats capture and verification use CPU only.
+No accelerator, cluster allocation or provider proposal was used.

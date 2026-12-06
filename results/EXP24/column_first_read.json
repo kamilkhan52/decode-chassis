@@ -1,0 +1,110 @@
+{
+  "bus_gb_s": 283.8669619818796,
+  "issued_over_accepted": 0.9921875,
+  "middle_window_channel_balance_min_over_max": 1.0,
+  "middle_window_cycles": [
+    4632,
+    41688
+  ],
+  "middle_window_direction_changes": 0,
+  "middle_window_opcodes": {
+    "ACT": 896,
+    "PREab": 96,
+    "RD": 51280,
+    "REFab": 96
+  },
+  "middle_window_per_subchannel": [
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    },
+    {
+      "reads": 3205,
+      "writes": 0
+    }
+  ],
+  "middle_window_write_share": 0.0,
+  "pattern": "read",
+  "pin_gb_s": 409.6,
+  "program_gb_s": 283.8669619818796,
+  "setup": {
+    "aligned_arrays": false,
+    "groups_per_subchannel": 4096,
+    "mapper": "RoBaRaCoCh",
+    "org": "DDR5_16Gb_x8",
+    "queue_entries": 32,
+    "ranks": 2,
+    "source_ticks": 16
+  },
+  "setup_name": "column_first",
+  "stats": {
+    "accepted_reads": 65536,
+    "accepted_writes": 0,
+    "cycles": 46320,
+    "tck_ns": 0.3120000064,
+    "transaction_bytes": 64
+  },
+  "target_write_share": 0.0,
+  "whole_trace_opcodes": {
+    "ACT": 1120,
+    "PREab": 96,
+    "RD": 65024,
+    "REFab": 96
+  }
+}

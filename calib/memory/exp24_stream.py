@@ -108,13 +108,20 @@ def simulation_config(trace, command_path, setup):
 def command_counts(command_path, first_cycle, end_cycle):
     counts = Counter()
     window = Counter()
+    direction_changes = 0
+    previous_direction = None
     with command_path.open() as stream:
         for row in csv.DictReader(stream):
             opcode = row["command"]
             counts[opcode] += 1
             if first_cycle <= int(row["clock"]) < end_cycle:
                 window[opcode] += 1
-    return counts, window
+                if opcode in READ_COMMANDS or opcode in WRITE_COMMANDS:
+                    direction = opcode in WRITE_COMMANDS
+                    if previous_direction is not None and direction != previous_direction:
+                        direction_changes += 1
+                    previous_direction = direction
+    return counts, window, direction_changes
 
 
 def data_counts(commands):
@@ -146,13 +153,15 @@ def run_case(driver, directory, name, pattern, setup):
     issued = Counter()
     window = Counter()
     by_channel = []
+    direction_changes = 0
     for channel in range(CHANNELS):
-        commands_for_channel, middle = command_counts(
+        commands_for_channel, middle, changes = command_counts(
             commands.with_suffix(f".csv.ch{channel}"), first_cycle, end_cycle
         )
         issued.update(commands_for_channel)
         window.update(middle)
         by_channel.append(data_counts(middle))
+        direction_changes += changes
 
     measured = data_counts(window)
     payload_by_channel = [sum(channel.values()) for channel in by_channel]
@@ -174,6 +183,7 @@ def run_case(driver, directory, name, pattern, setup):
         "whole_trace_opcodes": dict(issued),
         "middle_window_opcodes": dict(window),
         "middle_window_per_subchannel": by_channel,
+        "middle_window_direction_changes": direction_changes,
         "issued_over_accepted": (sum(issued_data.values()) / (expected_reads + expected_writes)),
         "middle_window_channel_balance_min_over_max": channel_balance,
         "middle_window_write_share": measured["writes"] / sum(measured.values()),

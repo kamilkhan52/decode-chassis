@@ -1,0 +1,150 @@
+{
+  "anchor": {
+    "capacity_gb_per_dimm": 32,
+    "channels": 8,
+    "convergence_limit": 0.03,
+    "dimms_per_channel": 1,
+    "error_limit": 0.15,
+    "hardware": {
+      "EPYC 9575F": {
+        "non_temporal": 331.7,
+        "read": 383.7,
+        "stream_triad": 332.3
+      },
+      "Xeon 6761P": {
+        "non_temporal": 328.0,
+        "read": 383.2,
+        "stream_triad": 326.7
+      }
+    },
+    "payload_bits_per_channel": 64,
+    "rate_mt_s": 6400,
+    "source": "https://boston.co.uk/content-hub/amd-epyc-and-intel-xeon-memory-bandwidth/",
+    "write_share_error_limit": 0.02
+  },
+  "comparisons": [
+    {
+      "benchmark": "MLC all reads",
+      "host": "EPYC 9575F",
+      "measured_gb_s": 383.7,
+      "relative_error": -0.016414623334221612,
+      "simulated_gb_s": 377.40170902665915,
+      "store_policy": "read",
+      "within_tolerance": true
+    },
+    {
+      "benchmark": "MLC Triad-like",
+      "host": "EPYC 9575F",
+      "measured_gb_s": 331.7,
+      "relative_error": -0.15316059169444218,
+      "simulated_gb_s": 280.89663173495353,
+      "store_policy": "non_temporal",
+      "within_tolerance": false
+    },
+    {
+      "benchmark": "STREAM Triad",
+      "host": "EPYC 9575F",
+      "measured_gb_s": 332.3,
+      "relative_error": -0.15468964268747065,
+      "simulated_gb_s": 280.89663173495353,
+      "store_policy": "non_temporal",
+      "within_tolerance": false
+    },
+    {
+      "benchmark": "STREAM Triad",
+      "host": "EPYC 9575F",
+      "measured_gb_s": 332.3,
+      "relative_error": -0.25439250767572696,
+      "simulated_gb_s": 247.76536969935594,
+      "store_policy": "write_allocate",
+      "within_tolerance": false
+    },
+    {
+      "benchmark": "MLC all reads",
+      "host": "Xeon 6761P",
+      "measured_gb_s": 383.2,
+      "relative_error": -0.01513123949201678,
+      "simulated_gb_s": 377.40170902665915,
+      "store_policy": "read",
+      "within_tolerance": true
+    },
+    {
+      "benchmark": "MLC Triad-like",
+      "host": "Xeon 6761P",
+      "measured_gb_s": 328.0,
+      "relative_error": -0.14360783007636124,
+      "simulated_gb_s": 280.89663173495353,
+      "store_policy": "non_temporal",
+      "within_tolerance": true
+    },
+    {
+      "benchmark": "STREAM Triad",
+      "host": "Xeon 6761P",
+      "measured_gb_s": 326.7,
+      "relative_error": -0.14020008651682414,
+      "simulated_gb_s": 280.89663173495353,
+      "store_policy": "non_temporal",
+      "within_tolerance": true
+    },
+    {
+      "benchmark": "STREAM Triad",
+      "host": "Xeon 6761P",
+      "measured_gb_s": 326.7,
+      "relative_error": -0.24161196908675864,
+      "simulated_gb_s": 247.76536969935594,
+      "store_policy": "write_allocate",
+      "within_tolerance": false
+    }
+  ],
+  "convergence_pass": true,
+  "convergence_relative_deltas": {
+    "faster_source/non_temporal": 0.01836095685716166,
+    "faster_source/read": 0.0,
+    "faster_source/write_allocate": 0.00038059162262427115,
+    "longer_trace/non_temporal": 0.006085219426700483,
+    "longer_trace/read": -0.01882390055356009,
+    "longer_trace/write_allocate": -0.005854942256511286
+  },
+  "mlc_anchor_pass": false,
+  "program_gb_s_ranges_with_valid_mix": {
+    "non_temporal": [
+      97.89307825714883,
+      338.1737925510972
+    ],
+    "read": [
+      283.8669619818796,
+      378.322769691799
+    ],
+    "write_allocate": [
+      82.80083196008607,
+      267.294559197193
+    ]
+  },
+  "store_policy_independent_stream_pass": false,
+  "valid_mix": {
+    "aligned_arrays/non_temporal": true,
+    "aligned_arrays/read": true,
+    "aligned_arrays/write_allocate": true,
+    "central/non_temporal": true,
+    "central/read": true,
+    "central/write_allocate": true,
+    "column_first/non_temporal": true,
+    "column_first/read": true,
+    "column_first/write_allocate": true,
+    "deeper_queues/non_temporal": true,
+    "deeper_queues/read": true,
+    "deeper_queues/write_allocate": true,
+    "faster_source/non_temporal": true,
+    "faster_source/read": true,
+    "faster_source/write_allocate": true,
+    "longer_trace/non_temporal": true,
+    "longer_trace/read": true,
+    "longer_trace/write_allocate": true,
+    "single_rank_x4/non_temporal": true,
+    "single_rank_x4/read": true,
+    "single_rank_x4/write_allocate": true,
+    "single_rank_x8/non_temporal": true,
+    "single_rank_x8/read": true,
+    "single_rank_x8/write_allocate": true
+  }
+}

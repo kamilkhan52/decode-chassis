@@ -1,0 +1,112 @@
+{
+  "bus_gb_s": 367.921709392003,
+  "issued_over_accepted": 0.9921875,
+  "middle_window_channel_balance_min_over_max": 1.0,
+  "middle_window_cycles": [
+    3549,
+    31943
+  ],
+  "middle_window_direction_changes": 0,
+  "middle_window_opcodes": {
+    "ACT": 2320,
+    "PREab": 32,
+    "PREpb": 1296,
+    "RD": 50928,
+    "REFab": 32
+  },
+  "middle_window_per_subchannel": [
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    },
+    {
+      "reads": 3183,
+      "writes": 0
+    }
+  ],
+  "middle_window_write_share": 0.0,
+  "pattern": "read",
+  "pin_gb_s": 409.6,
+  "program_gb_s": 367.921709392003,
+  "setup": {
+    "aligned_arrays": false,
+    "groups_per_subchannel": 4096,
+    "mapper": "MOP4CLXOR",
+    "org": "DDR5_32Gb_x8",
+    "queue_entries": 32,
+    "ranks": 1,
+    "source_ticks": 16
+  },
+  "setup_name": "single_rank_x8",
+  "stats": {
+    "accepted_reads": 65536,
+    "accepted_writes": 0,
+    "cycles": 35492,
+    "tck_ns": 0.3120000064,
+    "transaction_bytes": 64
+  },
+  "target_write_share": 0.0,
+  "whole_trace_opcodes": {
+    "ACT": 2832,
+    "PREab": 32,
+    "PREpb": 1296,
+    "RD": 65024,
+    "REFab": 32
+  }
+}

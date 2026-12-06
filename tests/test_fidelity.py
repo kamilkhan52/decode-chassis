@@ -63,3 +63,15 @@ def test_grouped_tables_exp20_construction():
 
 def test_only_registered_tools_can_be_admitted():
     assert {k for k, v in F.ADMISSION.items() if v["status"] == "admitted"} == {"serving_slowest", "chiplet_cost"}
+
+
+def test_skew_term_off_by_default_and_positive_for_groups():
+    from model.chassis import skew_extra, expected_max_normal
+    from model.gpu_step import Params
+    assert Params().skew_cv == 0.0
+    assert skew_extra(1.0, 16, True, 1, 160.0, 0.0) == 0.0          # default: every earlier result unchanged
+    assert skew_extra(1.0, 16, False, None, 160.0, 1.2) == 0.0      # tensor-parallel attention has no groups
+    assert skew_extra(1.0, 16, True, 16, 160.0, 1.2) == 0.0         # one group
+    x = skew_extra(1.0, 16, True, 1, 160.0, 1.2)
+    assert x == pytest.approx(1.2 * expected_max_normal(16) / (10 ** 0.5))
+    assert expected_max_normal(2) == pytest.approx(0.5642, abs=1e-3)

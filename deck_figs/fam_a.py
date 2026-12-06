@@ -186,7 +186,7 @@ def answer_rows():
         ("Search, custom memory,\nsplit logic (package rules)", F, "search", list(c30) + [(c31, c31b)], VIOLET,
          f"{c30[2]:.2f}×; real traffic {c31:.2f}–{c31b:.2f}×\n({c30[1]:.2f}× held out, {c30[0]:.2f}× design cost)"),
         ("Search, GDDR7", F, "search", [g7_nre, g7["heldout_workloads"], g7["search"], (g31, g31b)],
-         VIOLET, f"{g7['search']:.2f}×; real traffic {g31:.2f}–{g31b:.2f}×\n({g7['heldout_workloads']:.2f}× held out, {g7_nre:.2f}× design cost)"),
+         BLUE, f"{g7['search']:.2f}×; real traffic {g31:.2f}–{g31b:.2f}×\n({g7['heldout_workloads']:.2f}× held out, {g7_nre:.2f}× design cost)"),
         ("R1, experts beside B300", F, "split", list(split) + [bar22], BLUE,
          f"{split[2]:.2f}× central,\nfailed robustness test"),
     ]
@@ -195,7 +195,7 @@ def answer_rows():
 def fig_answer():
     rows = answer_rows()
     apply()
-    fig, ax = plt.subplots(figsize=(17, 10.3))
+    fig, ax = plt.subplots(figsize=(17, 9.9))
     n = len(rows)
     two = ["\n" in r[0] for r in rows]
     kinds = [r[2] for r in rows]
@@ -274,7 +274,7 @@ def fig_answer():
             color=INK2, style="italic", transform=blended_transform_factory(ax.transAxes, ax.transData), clip_on=False)
     ax.plot([-0.42, 0], [y_div, y_div], color=MUTED, lw=1.4, transform=blended_transform_factory(ax.transAxes,
             ax.transData), clip_on=False)
-    ax.text(-0.012, y_ds - 0.1, "Search: four-workload mean, reference setting", ha="right", va="top",
+    ax.text(-0.012, y_ds - 0.1, "Search score: 4-workload mean, reference", ha="right", va="top",
             fontsize=24, color=INK2, style="italic", transform=blended_transform_factory(ax.transAxes, ax.transData),
             clip_on=False)
     ax.plot([-0.42, 0], [y_ds, y_ds], color=MUTED, lw=1.4, transform=blended_transform_factory(ax.transAxes,
@@ -283,8 +283,8 @@ def fig_answer():
     ax.text(1.55, y_top, "support bar 1.5×\n(purchase \\$ only)", ha="left", va="bottom", fontsize=24, color=RED,
             linespacing=1.0)
     fig.text(0.012, 0.01, "Circles: per purchase \\$ (brackets: throughput per box, chassis ÷ B300); diamonds: per "
-             "four-year \\$;\nhollow grey: earlier unstressed value; hollow violet: held out; faint: with design cost;\n"
-             "red: stresses (experiment 22) or real traffic with the busiest attention group charged (experiment 31)", ha="left", va="bottom",
+             "four-year \\$;\nhollow grey: earlier unstressed value; hollow: held out; faint: with design cost;\n"
+             "red: stresses (exp. 22) or real traffic, busiest attention group charged (exp. 31)", ha="left", va="bottom",
              fontsize=24, color=INK2, linespacing=1.05)
     ax.set_xscale("log")
     ax.set_xlim(0.2, 3.5)
@@ -300,7 +300,7 @@ def fig_answer():
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("Tokens/s per \\$ (purchase or four-year: see row),\nchassis ÷ HGX B300, log scale", linespacing=1.05, fontsize=26,
                   labelpad=4)
-    fig.subplots_adjust(left=0.425, right=0.975, top=0.975, bottom=0.26)
+    fig.subplots_adjust(left=0.425, right=0.975, top=0.975, bottom=0.265)
     return save(fig, "fig_answer", tight=False)
 
 

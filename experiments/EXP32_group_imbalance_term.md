@@ -83,3 +83,18 @@ Form 2 replaces the normal approximation by the trace's own distribution and kee
 - If admitted, the evaluator uses e(G, n) from the pooled chat and tools distributions (equal weight) at the evaluator's
   own lengths' scale (the excess is in units of mean context, so it transfers) and β = 1 (the search cannot run AISim
   for every candidate; the hook supplies β for the top designs).
+
+## Result of form 2 (2026-12-06 15:15 PT)
+
+`nice python3 -B tools/exp32_form2.py` (34 s) → `results/EXP32/form2.json`, `excess_table.json`. **Not admitted, narrowly.**
+22 of 24 points within ±20%, median |error| 7.2% [model against sim]. The two misses are the smallest groups on the tools
+trace (+21% for 16 groups of 17, +32% for 20 groups of 11). Best layouts: one die −0.7%, 2×2 −4.3%, GDDR7 −10.8% (limit
+±10%). The GDDR7 miss is the non-skew part: its best layout is tensor-parallel (no groups), and the even-work adjustment
+of its data-parallel layout does not transfer to it (its two tensor-parallel layouts are 7–13% low).
+
+**Ruling (preregistered):** no analytic group term is admitted into scores. The term stays in the code, off by default
+(`Params.skew_cv = 0`, tested), so every existing result is unchanged. G5 may not launch on the steady-state objective
+alone: either the AISim hook runs on every candidate whose steady score could reach the top, or a third form passes the
+gate. Logged as a blocker in Status. What was learned: the loss is a heavy-tail effect (single long requests), best
+described by sampling the trace, and about a tenth of the AISim factor is a layout-dependent non-skew trace effect
+that a step-time term cannot see. 0.02 CPU-hours.

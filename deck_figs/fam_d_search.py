@@ -220,7 +220,7 @@ def fig_search_feasibility():
         ("… with design cost (old rules)", surv["nre"]["NRE mid $330M"]["5,000 boxes"], None, "mid estimate, 5,000 boxes",
          "light"),
         ("Same, typical links", 0.0, None,
-         f"logic die {typ['logic_mm2']:,.0f} mm² > {typ['logic_cap_mm2']:g} mm² limit", "zero"),
+         f"{typ['logic_mm2']:,.0f} mm² logic die > {typ['logic_cap_mm2']:g} mm²", "zero"),
         ("Custom die for typical links (old rules)", reopt["score"], None, "best of a fixed grid", "old"),
         ("Package rules (exp. 29), one logic die", c29["score"]["combined_score"], c29["heldout_workloads"],
          f"{c29['design']['units_per_chip']} dies × {c29['design']['chips']} chips", "search"),
@@ -253,7 +253,7 @@ def fig_search_feasibility():
     colour = dict(fail=RED, search=VIOLET, old=VIOLET, light=VIOLET, zero=RED, gddr=BLUE, grey=MUTED)
     bg = dict(facecolor=SURFACE, edgecolor="none", pad=2)
     ax.axvline(1.0, color=INK2, lw=2.6, zorder=1)
-    ax.text(0.985, -0.78, "parity", ha="right", va="bottom", fontsize=24, color=INK2)
+    ax.text(0.985, -0.78, "parity", ha="right", va="bottom", fontsize=26, color=INK2)
     for yv, (name, v, h, note, kind) in zip(ys, rows):
         c = colour[kind]
         if kind == "fail":
@@ -270,19 +270,20 @@ def fig_search_feasibility():
                     weight="bold")
         if h:
             note = f"held out {r3(h)} · {note}"
-        ax.text(1.04, yv, note, va="center", fontsize=24, color=RED if kind in ("fail", "zero") else INK2, zorder=4,
+        ax.text(1.04, yv, note, va="center", fontsize=26, color=RED if kind in ("fail", "zero") else INK2, zorder=4,
                 weight="bold" if kind == "fail" else "normal")
     ax.set_yticks(ys, [r[0] for r in rows])
-    ax.tick_params(axis="y", length=0, labelsize=25, labelcolor=INK)
+    ax.tick_params(axis="y", length=0, labelsize=26, labelcolor=INK)
     ax.set_ylim(n - 0.5, -0.95)
-    ax.set_xlim(0, 2.12)
+    ax.set_xlim(0, 2.2)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}×"))
     ax.spines["bottom"].set_bounds(0, 1.0)
     ax.grid(axis="x", color=GRID)
     for gl in ax.get_xgridlines():
         gl.set_zorder(0)
-    ax.set_xlabel("Tokens per four-year $, chassis ÷ HGX B300   (◇ held out)", x=0.0, ha="left")
+    ax.set_xlabel("Tokens per four-year $, chassis ÷ HGX B300   (◇ held out)", x=0.0, ha="left", fontsize=26)
+    ax.tick_params(axis="x", labelsize=26)
     save(fig, "fig_search_feasibility")
 
 

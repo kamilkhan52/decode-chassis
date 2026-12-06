@@ -31,10 +31,14 @@ fi
 [ -f "$ST/STOP_AT" ] || [ "${1:-}" != --at ] || exit 0
 rm -f "$ST/STOP_AT"
 echo "Paused by scheduled stop $(date '+%F %T %Z') (Kamil's request); no auto-resume." > "$ST/PAUSE"
+# Remember the provider back-off state: a session ended by this stop must not count as a usage limit.
+saved=$(cd "$ST" && for f in claude_backoff_until codex_backoff_until consecutive_fast_fails deck_consecutive_fast_fails; do echo "$f=$(cat $f 2>/dev/null)"; done)
 killtree() { local p=$1 c; for c in $(pgrep -P "$p"); do killtree "$c"; done; kill -TERM "$p" 2>/dev/null; }
 for pf in worker.pid deck_worker.pid; do
   [ -f "$ST/$pf" ] || continue
   for c in $(pgrep -P "$(cat "$ST/$pf")"); do killtree "$c"; done
 done
-echo "$(date '+%F %T') scheduled stop: PAUSE written, agent sessions terminated" >> "$LOG"
+sleep 15   # let run_worker.sh classify the ending, then undo any back-off it recorded
+for kv in $saved; do f=${kv%%=*}; v=${kv#*=}; if [ -n "$v" ]; then echo "$v" > "$ST/$f"; else rm -f "$ST/$f"; fi; done
+echo "$(date '+%F %T') scheduled stop: PAUSE written, agent sessions terminated, back-off state restored" >> "$LOG"
 if [ "${1:-}" = --at ]; then rm -f "$PLIST"; launchctl bootout gui/$(id -u)/$LABEL 2>/dev/null; fi

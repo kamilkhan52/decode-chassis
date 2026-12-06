@@ -35,15 +35,21 @@ Or a custom memory die: memory "custom_dram" with a "device" dict instead of pin
            "die_capacity_gbit": 8-32, "bit_density_gbit_mm2": 0.17-0.565 (DRAM process; a wider datapath costs density),
            "bandwidth_per_die_gbs": up to the die's column-path limit, set by its density: 150 at <= 0.198 Gb/mm2
            (HBM-class datapath), 120 at <= 0.25 (GDDR7-class), 51.2 above (DDR5-class),
-           "d2d_tbps_per_mm": link edge density inside the package class's sourced range (standard 0.224-1.79,
-           advanced 1.3-3.2: the DRAM side of the link is on a DRAM process, whose transistors limit it to about
-           HBM3E's 9.8 Gb/s per pin)}
+           standard package: "link_rate_gts": 16 or 24 (NRZ; no DRAM-process die has shown more); the evaluator uses
+           the fewest whole UCIe-S x16 modules (1, 2 or 4; 0.5715 mm of edge and 1.54 mm deep each; payload at most
+           93.75 % of raw) that carry the die's bandwidth, so 120 GB/s takes 4 modules at either rate and 90 GB/s takes
+           2 at 24 GT/s;
+           advanced package: "d2d_tbps_per_mm": 1.3-3.2 (the DRAM side of the link is on a DRAM process, whose
+           transistors limit it to about HBM3E's 9.8 Gb/s per pin)}
   units_per_chip then counts DRAM dies per chip (max 64; the package area limits it further; the dies sit in rings
   around the chip within the link's reach, and the first ring cannot use the chip edge taken by SerDes lanes). The die-to-die link must
   fit on one edge of the DRAM die, and the evaluator prices the die by its area at the 2026 DRAM price per Gb with a
   custom-die premium (no discount for densities above DDR5's). The DRAM-side link circuits are built on the DRAM process
   and take 5.5x the logic-side PHY area; each die attached risks the package (0.2 % per die at mid), and outer-ring dies
-  must reach the chip within the link's reach, including any sideways offset past the chip's corners.
+  must reach the chip within the link's reach, including any sideways offset past the chip's corners. On the standard
+  package every die needs its own port window on its face of the chip, within 21.92 mm of routed centreline (25 mm bump
+  to bump); DRAM dies are at most 2.5:1. Link energy is charged per raw bit in both directions (idle lanes at 15 % of
+  peak) plus 0.1 W standby per die, and packages above 50 x 50 mm pay a substrate premium.
 Optionally, each chip may carry a second, different commodity memory type that holds the KV cache, while the first
 memory ("memory", which may be custom_dram) then holds only the weights:
   second_memory: {"memory": ..., "pin_rate_gbps": ..., "units_per_chip": ..., "capacity_gb_per_unit": ...} with the same

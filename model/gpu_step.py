@@ -81,6 +81,10 @@ class Params:
     # Decode-attention efficiency of TensorRT-LLM runs (calibration only; 0 = same as eta_attn). Plan 3.8, exploratory:
     # the large-batch residual is a TensorRT-LLM effect on every Blackwell part, absent from SGLang runs.
     eta_attn_trt: float = 0.0
+    # EXP32 (evaluator v5.2): coefficient of variation of context length in the served traffic. > 0 charges each step
+    # of a data-parallel attention layout for its busiest group (model/chassis.py evaluate). 0 = steady state with equal
+    # contexts (every result before EXP32). Chassis layouts only; the B300 reference is unchanged.
+    skew_cv: float = 0.0
 
     def as_dict(self) -> dict:
         return asdict(self)

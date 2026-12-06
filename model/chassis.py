@@ -12,6 +12,7 @@ Numbers come from data/chassis_inputs.yaml; `scen` picks the low / mid / high va
 from __future__ import annotations
 
 import itertools
+from functools import lru_cache
 import math
 import pathlib
 from dataclasses import dataclass, asdict, replace
@@ -202,6 +203,36 @@ def _widths(n: int):
     return out
 
 
+@lru_cache(maxsize=None)
+def expected_max_normal(g: int) -> float:
+    """E[max of g independent standard normals] (m_2 = 0.564, m_4 = 1.029, m_8 = 1.424, m_16 = 1.766)."""
+    if g <= 1:
+        return 0.0
+    n, lo, hi = 4000, -10.0, 10.0
+    h = (hi - lo) / n
+    tot = 0.0
+    for i in range(n + 1):
+        x = lo + i * h
+        cdf = 0.5 * (1 + math.erf(x / math.sqrt(2)))
+        pdf = math.exp(-x * x / 2) / math.sqrt(2 * math.pi)
+        w = 1 if i in (0, n) else (4 if i % 2 else 2)
+        tot += w * x * g * pdf * cdf ** (g - 1)
+    return tot * h / 3
+
+
+def skew_extra(t_attn: float, width: int, dpattn: bool, attn_tp, batch: float, cv: float) -> float:
+    """EXP32: extra step time from waiting for the busiest data-parallel attention group.
+    Each group holds n = batch / G sequences; its KV exceeds the mean by about cv * m_G * sqrt(n) contexts, so the step
+    adds t_attn * cv * m_G / sqrt(n). Tensor-parallel attention (no groups) and separate replicas add nothing."""
+    if cv <= 0 or not dpattn:
+        return 0.0
+    groups = width // (attn_tp or 1)
+    if groups < 2:
+        return 0.0
+    n = max(batch / groups, 1.0)
+    return t_attn * cv * expected_max_normal(groups) / math.sqrt(n)
+
+
 def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target: float, P: Params,
              moe: bool | None = None, drafts: tuple = (0,), d_tokens: float | None = None) -> dict | None:
     """Best layout of one built design at a per-user speed. Returns tokens/s for the whole chassis.
@@ -241,7 +272,7 @@ def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target
                     s = step_time(dev, model_key, prec, gw, ep, dp, B, ctx, P, attn_tp=a, draft=dr)
                     # MTP drafting runs on the last pipeline stage, so with pp microbatches in flight it adds
                     # (pp - 1) x t_draft to the cycle (EXP03 independent review, finding 7; applies from EXP06).
-                    return (s.t_step + hop + (pp - 1) * s.t_draft) / s.accept
+                    return (s.t_step + skew_extra(s.t_attn, gw, dp, a, B, P.skew_cv) + hop + (pp - 1) * s.t_draft) / s.accept
                 if t(1) > tpot_target:
                     continue
                 lo, hi = 1.0, float(bmax)

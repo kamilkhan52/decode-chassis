@@ -149,6 +149,10 @@ def answer_rows():
     check("EXP31 2x2 corrected", c31, 0.322)
     check("EXP31 GDDR7 corrected", g31, 0.361)
     check("EXP31 2x2 score is EXP30", e31["custom_2x2_48x16"]["score"], c30[2], 0.0005)
+    l31 = load("EXP31/layouts.json")   # post hoc: best layout with the busiest group charged
+    c31b, g31b = l31["custom_2x2_48x16"]["corrected_best_layout"], l31["gddr7_leader"]["corrected_best_layout"]
+    check("EXP31 2x2 best layout", c31b, 0.571)
+    check("EXP31 GDDR7 best layout", g31b, 0.582)
 
     # Split decode, experts on a GDDR7 chassis beside a B300 that keeps attention; ratio = (B300 + expert chassis) ÷
     # B300 alone per four-year $, DeepSeek-R1 8k, 35 tok/s per user. Experiment 22 (robustness audit) supersedes the
@@ -179,10 +183,10 @@ def answer_rows():
          f"{stress[0]:.2f}–{stress[1]:.2f}× (was {unstressed:.2f}×)"),
         ("V3.2, 128k context", F, "dot", [v32_4y], BLUE, f"{v32_4y:.2f}×"),
         ("V3.2 128k, NAND tier", F, "range", [min(tier), max(tier)], TEAL, f"{min(tier):.2f}–{max(tier):.2f}×"),
-        ("Search, custom memory,\nsplit logic (package rules)", F, "search", list(c30) + [c31], VIOLET,
-         f"{c30[2]:.2f}×; {c31:.2f}× slowest group charged\n({c30[1]:.2f}× held out, {c30[0]:.2f}× design cost)"),
-        ("Search, GDDR7", F, "search", [g7_nre, g7["heldout_workloads"], g7["search"], g31],
-         VIOLET, f"{g7['search']:.2f}×; {g31:.2f}× slowest group charged\n({g7['heldout_workloads']:.2f}× held out, {g7_nre:.2f}× design cost)"),
+        ("Search, custom memory,\nsplit logic (package rules)", F, "search", list(c30) + [(c31, c31b)], VIOLET,
+         f"{c30[2]:.2f}×; real traffic {c31:.2f}–{c31b:.2f}×\n({c30[1]:.2f}× held out, {c30[0]:.2f}× design cost)"),
+        ("Search, GDDR7", F, "search", [g7_nre, g7["heldout_workloads"], g7["search"], (g31, g31b)],
+         VIOLET, f"{g7['search']:.2f}×; real traffic {g31:.2f}–{g31b:.2f}×\n({g7['heldout_workloads']:.2f}× held out, {g7_nre:.2f}× design cost)"),
         ("R1, experts beside B300", F, "split", list(split) + [bar22], BLUE,
          f"{split[2]:.2f}× central,\nfailed robustness test"),
     ]
@@ -241,14 +245,15 @@ def fig_answer():
             ax.scatter([lo, hi], [y, y], s=ms * 0.7, marker=mk, color=col, zorder=4, edgecolors=SURFACE, linewidths=2)
             xr = before
         elif kind == "search":
-            nre, ho, best, served = v
-            ax.plot([served, nre], [y, y], color=RED, lw=2, ls=(0, (2, 3)), zorder=2)
-            ax.scatter([served], [y], s=ms * 0.7, marker=mk, color=RED, zorder=4, edgecolors=SURFACE, linewidths=2)
+            nre, ho, best, (srv_own, srv_best) = v
+            ax.scatter([srv_own, srv_best], [y - 0.32, y - 0.32], s=ms * 0.6, marker=mk, color=RED, zorder=4,
+                       edgecolors=SURFACE, linewidths=2)
+            ax.plot([srv_own, srv_best], [y - 0.32, y - 0.32], color=RED, lw=3, zorder=3)
             ax.plot([nre, best], [y, y], color=col, lw=7, solid_capstyle="round", zorder=3, alpha=0.45)
             ax.scatter([nre], [y], s=ms * 0.55, marker=mk, color=col, alpha=0.55, zorder=4, edgecolors=SURFACE)
             ax.scatter([ho], [y], s=ms * 0.6, marker=mk, facecolors=SURFACE, edgecolors=col, linewidths=2.5, zorder=4)
             ax.scatter([best], [y], s=ms, marker=mk, color=col, zorder=5, edgecolors=SURFACE, linewidths=2.5)
-            xr = best
+            xr = max(best, srv_best)
         # per-purchase-$ values sit in a fixed column right of the 1.5× support bar so the bar is never covered
         xt = max(1.7, xr * 1.08) if metric.endswith("purchase $") else xr * 1.06
         ax.text(xt, y, txt, va="center", ha="left", fontsize=25, color=INK, zorder=6, bbox=BG, linespacing=1.0)
@@ -279,7 +284,7 @@ def fig_answer():
             linespacing=1.0)
     fig.text(0.012, 0.01, "Circles: per purchase \\$ (brackets: throughput per box, chassis ÷ B300); diamonds: per "
              "four-year \\$;\nhollow grey: earlier unstressed value; hollow violet: held out; faint: with design cost;\n"
-             "red: stresses (experiment 22) or slowest attention group charged (experiment 31)", ha="left", va="bottom",
+             "red: stresses (experiment 22) or real traffic with the busiest attention group charged (experiment 31)", ha="left", va="bottom",
              fontsize=24, color=INK2, linespacing=1.05)
     ax.set_xscale("log")
     ax.set_xlim(0.2, 3.5)

@@ -54,3 +54,32 @@ the chassis. The B300 reference is not changed.
 ## Budget
 
 Local, niced, at most 3 workers, under 1 CPU-hour. Zero GPU. Outputs `results/EXP32/`.
+
+## Result of the preregistered form (2026-12-06 15:05 PT)
+
+`nice python3 -B tools/exp32_validate.py` → `results/EXP32/validation.json`. **Not admitted.** Zero-parameter term
+(cv 1.234 / 1.229): 18 of 24 points within ±20%, median |error| 12%; best-layout factors 0.80 vs 0.89 (2×2), 0.85 vs
+0.89 (one die), 0.86 vs 1.04 (GDDR7, −17%). The one-multiplier fallback fits k = 1.25 overall (1.20–1.35 leave-one-out)
+and also fails (21 of 24; GDDR7 best −17%). Two systematic misses: (1) tensor-parallel layouts, which have no skew, are
+13–18% low, so part of the AISim factor is a non-skew trace effect; (2) the smallest groups (11–17 sequences) lose
+more than the normal approximation allows (up to +59% error), because single 100k-token requests dominate.
+Post-hoc diagnostic (`tools/exp32_posthoc.py`, `results/EXP32/posthoc_beta.json`): multiplying by the even-work
+adjustment of the evaluator's own layout (EXP31 balanced arm) brings the median to 8% and two of three best layouts
+within 4%, but the small-group points stay +26% to +60%.
+
+## Amendment: second form, registered after the first failed and before it was computed
+
+Form 2 replaces the normal approximation by the trace's own distribution and keeps the non-skew trace effect separate:
+
+- **Excess.** e(G, n) = E[max over G groups of the group's summed context − mean over groups] ÷ mean context, by Monte
+  Carlo (4,000 trials; fixed seed) with n sequences per group drawn from the trace's in-flight contexts: a request is
+  drawn with probability proportional to its output length (time in flight) and its context is input + U(0, 1) × output.
+  Non-integer n is interpolated linearly between ⌊n⌋ and ⌈n⌉. The step adds t_attn × e(G, n) ÷ n.
+- **Non-skew trace effect β** = the AISim even-work adjustment of the evaluator's own layout on that trace (EXP31), a
+  per-design hook measurement, not fitted.
+- Same 24 points, same gate (every point within ±20%; best layouts within ±10%). Because the form was chosen after
+  seeing the data, a pass admits it only **provisionally**: the next AISim hook run on a design outside EXP31 must also
+  fall within ±20%, otherwise it is withdrawn.
+- If admitted, the evaluator uses e(G, n) from the pooled chat and tools distributions (equal weight) at the evaluator's
+  own lengths' scale (the excess is in units of mean context, so it transfers) and β = 1 (the search cannot run AISim
+  for every candidate; the hook supplies β for the top designs).

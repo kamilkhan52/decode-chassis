@@ -69,3 +69,65 @@ not run.
 
 Local Mac, one niced AISim process at a time, under 2 CPU-hours. Zero GPU. Outputs `results/EXP31/` and
 `results/fidelity/`.
+
+## Result (2026-12-06 14:30 PT, Claude research worker)
+
+Run: `nice python3 -B tools/fidelity_run.py all` (detached, one AISim process; about 7 min in all). Output
+`results/EXP31/analysis.json`, `regression.json`, cache `results/fidelity/cache/`. Five new tests (`tests/test_fidelity.py`).
+
+- **Hook regression: passed.** The GDDR7 leader's freshly built table equals EXP13's archived table exactly, and the
+  pooled replay reproduces EXP13's GDDR7 goodput on both traces exactly (2,002.8 and 2,226.5 tok/s) [sim, AISim].
+- **Preregistered result.** Every cell qualifies (steady-window share 0.52–0.86). Adjustments, chassis ÷ B300
+  [sim, AISim, `results/EXP31/analysis.json`]:
+
+  | Design (evaluator layout) | Sequences per attention group | Even work, chat / tools | Busiest group charged, chat / tools | Factor | Score → corrected |
+  |---|---|---|---|---|---|
+  | Custom, 2×2 split, 48 × 16 (16 groups of 1 chip) | 17 | 1.078 / 0.989 | **0.509 / 0.488** | 0.499 | 0.645 → **0.322** |
+  | Custom, one die, 36 × 20 (10 groups of 2 chips) | 24 | 1.093 / 1.002 | 0.705 / 0.652 | 0.678 | 0.593 → 0.402 |
+  | GDDR7 leader, 32 chips (8 groups of 4 chips) | 11 | 1.094 / 1.062 | 0.662 / 0.629 | 0.645 | 0.559 → 0.361 |
+
+  The even-work arm reproduces the earlier R1 picture (0.99–1.09). Charging the busiest group roughly halves the 2×2
+  design's goodput on real traces. **Preregistered ruling: corrected(2×2) ÷ corrected(GDDR7) = 0.89 < 1.00, so GDDR7
+  leads G5; and since every adjustment is below 0.90, the evaluator must carry a group-imbalance term before G5.**
+  My prediction (0.75–0.97) was wrong: the losses are 0.49–0.71.
+- **Mechanism.** On the chassis, MLA attention per cached token is expensive relative to the step (low FLOP per byte),
+  and each data-parallel attention group holds only 11–24 sequences, so one long Mooncake request makes its group much
+  slower than the mean. The B300's eight groups hold about 50 sequences each and lose only 13–23% to the same traffic.
+
+### Post-hoc sensitivity: may the chassis choose its layout knowing the busiest group is charged?
+
+Registered after seeing the 0.50 factor (`tools/exp31_layouts.py`, `results/EXP31/layouts.json`). The evaluator picks the
+layout fastest at mean context; the serving software would pick the one fastest on real traffic. Every single-stage
+layout within 60% of the best steady rate was replayed with its busiest group charged (tensor-parallel attention has no
+groups and so no skew). factor = (trace goodput ÷ the evaluator layout's synthetic goodput) ÷ B300's trace factor
+[sim, AISim]:
+
+| Design | Layout (width, attention) | Steady rate vs best | Sequences per group | Factor |
+|---|---|---|---|---|
+| 2×2 custom | 16 chips, 16 groups | 1.00 | 17 | 0.499 |
+| | 16 chips, 8 groups | 0.95 | 33 | 0.728 |
+| | 16 chips, **4 groups** | 0.87 | 60 | **0.886** |
+| One-die custom | 20 chips, 10 groups | 1.00 | 24 | 0.678 |
+| | 20 chips, **5 groups** | 0.96 | 47 | **0.893** |
+| | 20 chips, 20 groups | 0.91 | 11 | 0.343 |
+| GDDR7 leader | 32 chips, 8 groups | 1.00 | 11 | 0.645 |
+| | **4 replicas of 8 chips, tensor-parallel attention** | 0.77 | — | **1.041** |
+| | 2 replicas of 16, tensor-parallel | 0.68 | — | 0.842 |
+| | 32 chips, 4 groups | 0.73 | 16 | 0.598 |
+
+Best-layout corrected scores: **2×2 custom 0.571, GDDR7 0.582, one-die custom 0.530; 2×2 ÷ GDDR7 = 0.98**, inside the
+"not separated" band. All cells qualify. Fewer, larger attention groups (or tensor-parallel attention where MLA's
+replicated latent cache is affordable) recover most of the loss, at 4–23% of steady-state rate.
+
+### Reading
+
+The steady-state evaluator overstates every chassis on real DeepSeek-R1 traffic, by 0.50–0.68× at its own layout
+choice and by 0.89–1.04× when the layout may adapt. Group imbalance is a first-order term, larger than the gaps between
+families, and must be inside the search objective, together with the layout choice it drives. The independent review
+of EXP30 (`results/EXP30/independent_review.md`, same day) separately puts the 2×2 design at 0.62 (0.57–0.66). Both
+results re-rule EXP30: custom memory with split logic is a seed, not separated from GDDR7.
+
+Caveats: AISim's default decode routing is used on both sides; a context-aware router would shrink skew on both, more
+on the side with fewer sequences per group. Two Mooncake traces only (the Bailian 2,000-request windows failed the
+half-window rule in EXP20). B300 denominators are EXP13's archived cells (same build path; the pooled chassis replay
+reproduced exactly). 0.25 CPU-hours, zero GPU.

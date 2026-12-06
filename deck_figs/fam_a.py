@@ -143,6 +143,12 @@ def answer_rows():
     check("search GDDR7 held-out", g7["heldout_workloads"], 0.523)
     g7_nre = e29["gddr7_leader"]["nre"]["NRE mid $200M"]["5,000 boxes"]   # GDDR7 leader with mid design cost, 5,000 chassis
     check("GDDR7 leader mid NRE 5k", g7_nre, 0.474)
+    # Experiment 31 (serving check): score x slowest-attention-group factor on DeepSeek-R1 traces [sim, AISim]
+    e31 = load("EXP31/analysis.json")["rows"]
+    c31, g31 = e31["custom_2x2_48x16"]["corrected"], e31["gddr7_leader"]["corrected"]
+    check("EXP31 2x2 corrected", c31, 0.322)
+    check("EXP31 GDDR7 corrected", g31, 0.361)
+    check("EXP31 2x2 score is EXP30", e31["custom_2x2_48x16"]["score"], c30[2], 0.0005)
 
     # Split decode, experts on a GDDR7 chassis beside a B300 that keeps attention; ratio = (B300 + expert chassis) ÷
     # B300 alone per four-year $, DeepSeek-R1 8k, 35 tok/s per user. Experiment 22 (robustness audit) supersedes the
@@ -173,10 +179,10 @@ def answer_rows():
          f"{stress[0]:.2f}–{stress[1]:.2f}× (was {unstressed:.2f}×)"),
         ("V3.2, 128k context", F, "dot", [v32_4y], BLUE, f"{v32_4y:.2f}×"),
         ("V3.2 128k, NAND tier", F, "range", [min(tier), max(tier)], TEAL, f"{min(tier):.2f}–{max(tier):.2f}×"),
-        ("Search, custom memory,\nsplit logic (package rules)", F, "search", list(c30), VIOLET,
-         f"{c30[2]:.2f}× ({c30[1]:.2f}× held out,\n{c30[0]:.2f}× with design cost)"),
-        ("Search, GDDR7", F, "search", [g7_nre, g7["heldout_workloads"], g7["search"]],
-         VIOLET, f"{g7['search']:.2f}× ({g7['heldout_workloads']:.2f}× held out,\n{g7_nre:.2f}× with design cost)"),
+        ("Search, custom memory,\nsplit logic (package rules)", F, "search", list(c30) + [c31], VIOLET,
+         f"{c30[2]:.2f}×; {c31:.2f}× slowest group charged\n({c30[1]:.2f}× held out, {c30[0]:.2f}× design cost)"),
+        ("Search, GDDR7", F, "search", [g7_nre, g7["heldout_workloads"], g7["search"], g31],
+         VIOLET, f"{g7['search']:.2f}×; {g31:.2f}× slowest group charged\n({g7['heldout_workloads']:.2f}× held out, {g7_nre:.2f}× design cost)"),
         ("R1, experts beside B300", F, "split", list(split) + [bar22], BLUE,
          f"{split[2]:.2f}× central,\nfailed robustness test"),
     ]
@@ -185,7 +191,7 @@ def answer_rows():
 def fig_answer():
     rows = answer_rows()
     apply()
-    fig, ax = plt.subplots(figsize=(17, 9.8))
+    fig, ax = plt.subplots(figsize=(17, 10.3))
     n = len(rows)
     two = ["\n" in r[0] for r in rows]
     kinds = [r[2] for r in rows]
@@ -235,7 +241,9 @@ def fig_answer():
             ax.scatter([lo, hi], [y, y], s=ms * 0.7, marker=mk, color=col, zorder=4, edgecolors=SURFACE, linewidths=2)
             xr = before
         elif kind == "search":
-            nre, ho, best = v
+            nre, ho, best, served = v
+            ax.plot([served, nre], [y, y], color=RED, lw=2, ls=(0, (2, 3)), zorder=2)
+            ax.scatter([served], [y], s=ms * 0.7, marker=mk, color=RED, zorder=4, edgecolors=SURFACE, linewidths=2)
             ax.plot([nre, best], [y, y], color=col, lw=7, solid_capstyle="round", zorder=3, alpha=0.45)
             ax.scatter([nre], [y], s=ms * 0.55, marker=mk, color=col, alpha=0.55, zorder=4, edgecolors=SURFACE)
             ax.scatter([ho], [y], s=ms * 0.6, marker=mk, facecolors=SURFACE, edgecolors=col, linewidths=2.5, zorder=4)
@@ -270,8 +278,9 @@ def fig_answer():
     ax.text(1.55, y_top, "support bar 1.5×\n(purchase \\$ only)", ha="left", va="bottom", fontsize=24, color=RED,
             linespacing=1.0)
     fig.text(0.012, 0.01, "Circles: per purchase \\$ (brackets: throughput per box, chassis ÷ B300); diamonds: per "
-             "four-year \\$;\nhollow grey: earlier unstressed value; red: experiment 22 stresses; hollow violet: held out; "
-             "faint: with design cost", ha="left", va="bottom", fontsize=24, color=INK2, linespacing=1.05)
+             "four-year \\$;\nhollow grey: earlier unstressed value; hollow violet: held out; faint: with design cost;\n"
+             "red: stresses (experiment 22) or slowest attention group charged (experiment 31)", ha="left", va="bottom",
+             fontsize=24, color=INK2, linespacing=1.05)
     ax.set_xscale("log")
     ax.set_xlim(0.2, 3.5)
     ax.xaxis.set_major_locator(FixedLocator([0.2, 0.3, 0.5, 0.7, 1, 1.5, 2]))
@@ -286,7 +295,7 @@ def fig_answer():
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("Tokens/s per \\$ (purchase or four-year: see row),\nchassis ÷ HGX B300, log scale", linespacing=1.05, fontsize=26,
                   labelpad=4)
-    fig.subplots_adjust(left=0.425, right=0.975, top=0.975, bottom=0.23)
+    fig.subplots_adjust(left=0.425, right=0.975, top=0.975, bottom=0.26)
     return save(fig, "fig_answer", tight=False)
 
 

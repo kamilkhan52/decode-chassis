@@ -61,3 +61,8 @@ exists. One OMI link drives each of the twelve modules. Procurement availability
 unverified. Gen7 gets a link-only calculation across the same channels. Timing uses the documented
 evaluator setting of 0.62 DRAM efficiency, 53 µs per layer and a 1× collective factor. The window
 calculation also shows the saturated bandwidth-delay product at nominal DRAM timing.
+
+Supplementary native-design check, added after the central comparison. For every fixed native
+design, calculate a floor on serial replacement power using the minimum endpoint count, original
+compute and fabric, and the host PHY and endpoint budgets. Exclude DRAM module watts from the
+floor. This bounds the alternatives whose edge condition passes.

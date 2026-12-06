@@ -125,9 +125,16 @@ def attach_bounds(native: dict, reference_score: float, serial_inputs: dict) -> 
     pool = dev.get("pool2", {"bw": 0.0, "cap": 0.0})
     bw_needed = (attained_memory_bw(dev, DRAM_EFFICIENCY) + attained_memory_bw(pool, DRAM_EFFICIENCY)) / 1e9
     capacity_needed = (dev["cap"] + pool["cap"]) / 1e9
-    fabric_edge = native["serdes_lanes"] * inputs["fabric"]["serdes_shoreline_mm"]["mid"]
+    lanes = native["serdes_lanes"]
+    fabric = inputs["fabric"]
+    fabric_edge = lanes * fabric["serdes_shoreline_mm"]["mid"]
     silicon = inputs["silicon"]
     die_edge_cap = 4 * silicon["usable_perimeter"] * math.sqrt(silicon["max_die_mm2"])
+    base_power_w_per_chip = (
+        dev["fp8"] / 1e12 * silicon["fp8_w_per_tflops"]["mid"] + 20
+        + lanes * (2 * fabric["lane_gbs"] * 8 * fabric["serdes_pj_per_bit"]["mid"] / 1000
+                   + fabric["switch_w_per_lane"]["mid"])
+    )
     bounds = {}
     for name, p in serial_inputs["profiles"].items():
         slots = p["dram_channels"] * p["dimms_per_channel"]
@@ -138,16 +145,20 @@ def attach_bounds(native: dict, reference_score: float, serial_inputs: dict) -> 
         read_cap = memory_attach.read_limits(port, DRAM_EFFICIENCY)["attained_gbs"]
         endpoints = max(math.ceil(bw_needed / read_cap), math.ceil(capacity_needed / (max(p["module_cap_gb"]) * slots)))
         edge = fabric_edge + endpoints * port["host_edge_mm"]
+        endpoint_stack_w = port["host_phy_w"] + port["host_protocol_w"] + port["endpoint_w"]
+        minimum_power = native["chips"] * (base_power_w_per_chip + endpoints * endpoint_stack_w)
+        minimum_power += inputs["system"]["host_w"]["mid"]
         bounds[name] = dict(min_endpoints=endpoints, min_host_lanes=endpoints * p["lanes_per_endpoint"],
-                            min_total_edge_mm=edge, passes_edge_bound=edge <= die_edge_cap)
+                            min_total_edge_mm=edge, passes_edge_bound=edge <= die_edge_cap,
+                            min_power_before_dimms_w=minimum_power,
+                            passes_power_bound=minimum_power <= inputs["envelope"]["power_w"])
     for name in ("ddr5_rdimm", "lpddr5x", "gddr7"):
-        mem = inputs["memory"][name]
         # Use technology defaults for the alternatives, not the native candidate's potentially changed pin rate.
         base = chassis.load_inputs(3)["memory"][name]
         max_units = base["max_units_per_chip"]
         units = max(math.ceil(bw_needed / (base["unit_gbs"] * DRAM_EFFICIENCY)),
                     math.ceil(capacity_needed / max(base["cap_gb_options"])))
-        edge = fabric_edge + units * mem["shoreline_mm"]["mid"]
+        edge = fabric_edge + units * base["shoreline_mm"]["mid"]
         bounds[name] = dict(min_units=units, max_units=max_units, min_total_edge_mm=edge,
                             passes_edge_bound=edge <= die_edge_cap, passes_unit_bound=units <= max_units)
     return dict(native=native, native_b300_value=reference_score, native_die_edge_mm=box["die_edge_mm"],

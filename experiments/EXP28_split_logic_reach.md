@@ -40,3 +40,33 @@ only and does not replace a routed substrate or PHY characterisation.
 
 One local niced process, under 0.5 CPU-hour (the combinations search is the cost; cap combinations per
 side at 10⁶ and report if capped). Zero GPU. Outputs to `results/EXP28/`.
+
+## Result (2026-12-06 08:48 PT, Claude)
+
+Run: `python3 -B tools/exp28_split_reach.py` → `results/EXP28/analysis.json`. It used seconds of CPU and no GPU.
+
+**Regression passes.** With EXP18's own rule of 12 ports per face, the square 648 mm² die reproduces the
+archived 14 inner and 36 outer slots and the 24.194 mm worst centreline exactly.
+
+**Implementation note (not a rule change).** The prereg's "x16 landing-window minimum" (1.14 mm per port)
+is EXP18's check at the candidate's own 1.79 Tb/s/mm. EXP27 sized the splits at the typical
+0.9 Tb/s/mm, where each 120 GB/s interface needs 2.13 mm of edge. Both checks are reported. The
+typical-density one is the consistent test for the EXP27 layouts.
+
+| Layout (outline) | Inner / outer slots in reach | Worst centreline, x16 minimum | Typical-density port width | Ruling |
+|---|---|---|---|---|
+| 1×2, 43.27 × 21.63 mm | 18 / 40 | 22.04 mm (pass) | E/W faces 2.04 < 2.13 mm | **fail** (port width) |
+| 2×2, 32.45 × 32.45 mm | 18 / 40 | 21.69 mm (pass) | E/W faces 2.12 < 2.13 mm | **fail** (port width, by 0.5%) |
+| 1×4, 55.46 × 13.86 mm | 20 / 42 | 22.44 mm (pass) | all faces fit | **pass**, 22.44 mm (2.56 mm slack) |
+
+The prediction was wrong on both counts. The 1×4 row passes, because its long faces carry 17 ports each
+within reach. The 1×2 and 2×2 layouts fail only because they were sized exactly at the edge limit, and
+whole-number port counts per face leave the short faces just under the needed width. Post-hoc
+(not preregistered): 1×2 passes at 1.092× chiplet area (511 mm², worst 21.84 mm) and 2×2 at 1.02×
+(268 mm², worst 21.71 mm). Both remain under 800 mm².
+
+**Consequence.** A split-logic survivor is geometrically consistent at the centreline level with
+≥ 2 mm slack. The 1×4 row costs 0.744× at mid inputs [EXP27]. The package grows to roughly 55 mm of logic
+plus two DRAM rings (≈ 55 + 2 × 2 × (15.3 + gap) ≈ 120 mm on the long side), so substrate size and
+warpage become the next risk. Charge them through `extra_substrate_cost` in G4. This remains
+centreline geometry, not a routed substrate.

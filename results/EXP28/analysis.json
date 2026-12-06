@@ -1,0 +1,356 @@
+{
+ "experiment": "EXP28",
+ "prereg_commit": "5e8ed10",
+ "inputs": {
+  "dram_tangential_mm": 5.095731590942303,
+  "dram_radial_mm": 15.287194772826908,
+  "reach_mm": 25.0,
+  "network_reserve_mm": 7.92,
+  "usable_fraction": 0.85,
+  "typical_port_mm": 2.1333333333333333,
+  "gap_mm": 1.0
+ },
+ "layouts": {
+  "square_648_regression": {
+   "outline_mm": [
+    25.45831953447739,
+    25.45831953447739
+   ],
+   "x16_minimum": {
+    "faces": {
+     "north": {
+      "ports": 11,
+      "pitch_mm": 1.6072337822096165,
+      "worst_centreline_mm": 23.89486199919513,
+      "outer_ring_ports": 8
+     },
+     "south": {
+      "ports": 11,
+      "pitch_mm": 1.6072337822096165,
+      "worst_centreline_mm": 23.89486199919513,
+      "outer_ring_ports": 8
+     },
+     "east": {
+      "ports": 13,
+      "pitch_mm": 1.664582431100445,
+      "worst_centreline_mm": 23.906739293272306,
+      "outer_ring_ports": 9
+     },
+     "west": {
+      "ports": 13,
+      "pitch_mm": 1.664582431100445,
+      "worst_centreline_mm": 23.906739293272306,
+      "outer_ring_ports": 9
+     }
+    },
+    "worst_centreline_mm": 23.906739293272306,
+    "ruling": "pass"
+   },
+   "typical_density": {
+    "faces": {
+     "north": {
+      "ports": 11,
+      "pitch_mm": 1.6072337822096165,
+      "fail": "pitch 1.61 < 2.13 mm"
+     },
+     "south": {
+      "ports": 11,
+      "pitch_mm": 1.6072337822096165,
+      "fail": "pitch 1.61 < 2.13 mm"
+     },
+     "east": {
+      "ports": 13,
+      "pitch_mm": 1.664582431100445,
+      "fail": "pitch 1.66 < 2.13 mm"
+     },
+     "west": {
+      "ports": 13,
+      "pitch_mm": 1.664582431100445,
+      "fail": "pitch 1.66 < 2.13 mm"
+     }
+    },
+    "worst_centreline_mm": Infinity,
+    "ruling": "fail"
+   },
+   "setback_sensitivity": {
+    "0.0": {
+     "inner_slots_in_reach": 14,
+     "outer_slots_in_reach": 36
+    },
+    "0.5": {
+     "inner_slots_in_reach": 14,
+     "outer_slots_in_reach": 36
+    },
+    "1.0": {
+     "inner_slots_in_reach": 14,
+     "outer_slots_in_reach": 36
+    },
+    "2.0": {
+     "inner_slots_in_reach": 14,
+     "outer_slots_in_reach": 36
+    }
+   }
+  },
+  "1x2_468": {
+   "outline_mm": [
+    43.27,
+    21.63
+   ],
+   "x16_minimum": {
+    "faces": {
+     "north": {
+      "ports": 15,
+      "pitch_mm": 2.1879666666666666,
+      "worst_centreline_mm": 22.043538991380437,
+      "outer_ring_ports": 9
+     },
+     "south": {
+      "ports": 15,
+      "pitch_mm": 2.1879666666666666,
+      "worst_centreline_mm": 22.043538991380437,
+      "outer_ring_ports": 9
+     },
+     "east": {
+      "ports": 9,
+      "pitch_mm": 2.0428333333333333,
+      "worst_centreline_mm": 21.34121228213936,
+      "outer_ring_ports": 6
+     },
+     "west": {
+      "ports": 9,
+      "pitch_mm": 2.0428333333333333,
+      "worst_centreline_mm": 21.34121228213936,
+      "outer_ring_ports": 6
+     }
+    },
+    "worst_centreline_mm": 22.043538991380437,
+    "ruling": "pass"
+   },
+   "typical_density": {
+    "faces": {
+     "north": {
+      "ports": 15,
+      "pitch_mm": 2.1879666666666666,
+      "worst_centreline_mm": 22.043538991380437,
+      "outer_ring_ports": 9
+     },
+     "south": {
+      "ports": 15,
+      "pitch_mm": 2.1879666666666666,
+      "worst_centreline_mm": 22.043538991380437,
+      "outer_ring_ports": 9
+     },
+     "east": {
+      "ports": 9,
+      "pitch_mm": 2.0428333333333333,
+      "fail": "pitch 2.04 < 2.13 mm"
+     },
+     "west": {
+      "ports": 9,
+      "pitch_mm": 2.0428333333333333,
+      "fail": "pitch 2.04 < 2.13 mm"
+     }
+    },
+    "worst_centreline_mm": Infinity,
+    "ruling": "fail"
+   },
+   "setback_sensitivity": {
+    "0.0": {
+     "inner_slots_in_reach": 18,
+     "outer_slots_in_reach": 40
+    },
+    "0.5": {
+     "inner_slots_in_reach": 18,
+     "outer_slots_in_reach": 40
+    },
+    "1.0": {
+     "inner_slots_in_reach": 18,
+     "outer_slots_in_reach": 40
+    },
+    "2.0": {
+     "inner_slots_in_reach": 18,
+     "outer_slots_in_reach": 40
+    }
+   }
+  },
+  "2x2_263": {
+   "outline_mm": [
+    32.45,
+    32.45
+   ],
+   "x16_minimum": {
+    "faces": {
+     "north": {
+      "ports": 11,
+      "pitch_mm": 2.1475000000000004,
+      "worst_centreline_mm": 21.65467241213659,
+      "outer_ring_ports": 7
+     },
+     "south": {
+      "ports": 11,
+      "pitch_mm": 2.1475000000000004,
+      "worst_centreline_mm": 21.65467241213659,
+      "outer_ring_ports": 7
+     },
+     "east": {
+      "ports": 13,
+      "pitch_mm": 2.1217307692307696,
+      "worst_centreline_mm": 21.69368678199772,
+      "outer_ring_ports": 8
+     },
+     "west": {
+      "ports": 13,
+      "pitch_mm": 2.1217307692307696,
+      "worst_centreline_mm": 21.69368678199772,
+      "outer_ring_ports": 8
+     }
+    },
+    "worst_centreline_mm": 21.69368678199772,
+    "ruling": "pass"
+   },
+   "typical_density": {
+    "faces": {
+     "north": {
+      "ports": 11,
+      "pitch_mm": 2.1475000000000004,
+      "worst_centreline_mm": 21.65467241213659,
+      "outer_ring_ports": 7
+     },
+     "south": {
+      "ports": 11,
+      "pitch_mm": 2.1475000000000004,
+      "worst_centreline_mm": 21.65467241213659,
+      "outer_ring_ports": 7
+     },
+     "east": {
+      "ports": 13,
+      "pitch_mm": 2.1217307692307696,
+      "fail": "pitch 2.12 < 2.13 mm"
+     },
+     "west": {
+      "ports": 13,
+      "pitch_mm": 2.1217307692307696,
+      "fail": "pitch 2.12 < 2.13 mm"
+     }
+    },
+    "worst_centreline_mm": Infinity,
+    "ruling": "fail"
+   },
+   "setback_sensitivity": {
+    "0.0": {
+     "inner_slots_in_reach": 18,
+     "outer_slots_in_reach": 40
+    },
+    "0.5": {
+     "inner_slots_in_reach": 18,
+     "outer_slots_in_reach": 40
+    },
+    "1.0": {
+     "inner_slots_in_reach": 18,
+     "outer_slots_in_reach": 40
+    },
+    "2.0": {
+     "inner_slots_in_reach": 18,
+     "outer_slots_in_reach": 40
+    }
+   }
+  },
+  "1x4_192": {
+   "outline_mm": [
+    55.46,
+    13.86
+   ],
+   "x16_minimum": {
+    "faces": {
+     "north": {
+      "ports": 19,
+      "pitch_mm": 2.272684210526316,
+      "worst_centreline_mm": 22.439779318598845,
+      "outer_ring_ports": 11
+     },
+     "south": {
+      "ports": 19,
+      "pitch_mm": 2.272684210526316,
+      "worst_centreline_mm": 22.439779318598845,
+      "outer_ring_ports": 11
+     },
+     "east": {
+      "ports": 5,
+      "pitch_mm": 2.3562,
+      "worst_centreline_mm": 18.639794992776505,
+      "outer_ring_ports": 3
+     },
+     "west": {
+      "ports": 5,
+      "pitch_mm": 2.3562,
+      "worst_centreline_mm": 18.639794992776505,
+      "outer_ring_ports": 3
+     }
+    },
+    "worst_centreline_mm": 22.439779318598845,
+    "ruling": "pass"
+   },
+   "typical_density": {
+    "faces": {
+     "north": {
+      "ports": 19,
+      "pitch_mm": 2.272684210526316,
+      "worst_centreline_mm": 22.439779318598845,
+      "outer_ring_ports": 11
+     },
+     "south": {
+      "ports": 19,
+      "pitch_mm": 2.272684210526316,
+      "worst_centreline_mm": 22.439779318598845,
+      "outer_ring_ports": 11
+     },
+     "east": {
+      "ports": 5,
+      "pitch_mm": 2.3562,
+      "worst_centreline_mm": 18.639794992776505,
+      "outer_ring_ports": 3
+     },
+     "west": {
+      "ports": 5,
+      "pitch_mm": 2.3562,
+      "worst_centreline_mm": 18.639794992776505,
+      "outer_ring_ports": 3
+     }
+    },
+    "worst_centreline_mm": 22.439779318598845,
+    "ruling": "pass"
+   },
+   "setback_sensitivity": {
+    "0.0": {
+     "inner_slots_in_reach": 20,
+     "outer_slots_in_reach": 42
+    },
+    "0.5": {
+     "inner_slots_in_reach": 20,
+     "outer_slots_in_reach": 42
+    },
+    "1.0": {
+     "inner_slots_in_reach": 20,
+     "outer_slots_in_reach": 42
+    },
+    "2.0": {
+     "inner_slots_in_reach": 20,
+     "outer_slots_in_reach": 42
+    }
+   }
+  }
+ },
+ "regression": {
+  "counts": [
+   14,
+   36
+  ],
+  "archived_counts": [
+   14,
+   36
+  ],
+  "worst": 24.193885737335833,
+  "archived_worst": 24.193885737335833,
+  "pass": true
+ }
+}

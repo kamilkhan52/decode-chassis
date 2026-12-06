@@ -15,7 +15,7 @@ MODEL_NAMES = {          # result-file key -> plain name used on the slides (INV
 }
 SETTING_NAMES = {        # EXP06 setting key -> plain words (INVENTORY §9 "Settings")
     "optimistic_overheads": "Optimistic overheads", "base": "Design case", "gpu_equal_overheads": "GPU-equal overheads",
-    "reference": "Reference", "sober": "Sober", "reference_alpha_low": "Low draft acceptance",
+    "reference": "Reference", "sober": "Reference, 1.5× collective latency", "reference_alpha_low": "Low draft acceptance",
     "reference_alpha_high": "High draft acceptance", "as_measured_rtx_pro": "As measured on RTX PRO 6000",
 }
 

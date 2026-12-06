@@ -46,6 +46,12 @@ def at_eta(eta, key):
     raise ValueError(eta)
 
 
+# draft (MTP) acceptance of the two acceptance variants, parsed from tools/exp04_slide.py setting labels.
+import re
+ACC = {k: v for k, v in re.findall(r'"(reference_alpha_(?:low|high))": "Reference, MTP acceptance ([0-9.]+)"',
+                                    (RES.parent / "tools" / "exp04_slide.py").read_text())}
+assert ACC == {"reference_alpha_low": "0.62", "reference_alpha_high": "0.79"}, ACC
+
 launch = [(at_eta(e, "throughput"), at_eta(e, "per_usd")) for e in (0.078, 0.201)]
 close(launch[0][1], 0.45, 0.006, "launch-day low per $")
 close(launch[1][1], 0.78, 0.006, "launch-day high per $")
@@ -76,13 +82,16 @@ ax.text(ge["symmetric_throughput"] + 0.016, ge["symmetric_per_usd"] - 0.16,
         f"Shared speed-up (hollow): {ge['symmetric_per_usd']:.2f}× at {ge['symmetric_throughput']:.2f}×", color=BLUE, fontsize=24,
         va="center", ha="left")
 
-# shared-error readings of the design case and optimistic settings (also inside the support region)
-for k, name in (("base", "design case"), ("optimistic_overheads", "optimistic")):
+# shared-error readings of the design case and optimistic settings (the only other readings inside the support region):
+# full-size hollow markers at their real throughput, labels on leader lines (review r1 visual 15).
+for k, name, xy in (("base", "Design case, shared", (0.635, 1.60)), ("optimistic_overheads", "Optimistic, shared", (0.635, 1.86))):
     r = S[k]
-    ax.scatter([r["symmetric_throughput"]], [r["symmetric_per_usd"]], s=150, facecolors=SURFACE, edgecolors=BLUE,
-               linewidths=2.4, zorder=4)
-    ax.text(r["symmetric_throughput"] + 0.012, r["symmetric_per_usd"], f"{name} {r['symmetric_per_usd']:.2f}×",
-            color=BLUE, fontsize=24, ha="left", va="center")
+    ax.scatter([r["symmetric_throughput"]], [r["symmetric_per_usd"]], s=420, facecolors=SURFACE, edgecolors=BLUE,
+               linewidths=3.5, zorder=4)
+    ax.annotate(f"{name}:\n{r['symmetric_per_usd']:.2f}× at {r['symmetric_throughput']:.2f}×",
+                (r["symmetric_throughput"], r["symmetric_per_usd"]), xytext=xy, ha="left", va="center", fontsize=24,
+                color=BLUE, arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.3, shrinkA=4, shrinkB=12),
+                bbox=dict(fc="#FBFBF8", ec="none", pad=1), zorder=6)
 
 # settings (as fitted)
 others = [k for k in SETTING_NAMES if k != "gpu_equal_overheads"]
@@ -105,12 +114,17 @@ for k, (tx, ty, ha) in lab.items():
     r = S[k]
     name = SETTING_NAMES[k]
     if k == "base":
+        name = f"Design case {r['per_usd']:.2f}×"
+    elif k == "reference":  # draft-acceptance variants are on the REFERENCE setting (review r1 accuracy 7)
         hi = S["reference_alpha_high"]
-        name = f"Design case {r['per_usd']:.2f}× (high acceptance {hi['per_usd']:.2f}×)"
+        name = f"Reference {r['per_usd']:.2f}× (draft acceptance {ACC['reference_alpha_high']}: {hi['per_usd']:.2f}×)"
+    elif k == "reference_alpha_low":
+        name = f"Reference, draft acceptance {ACC['reference_alpha_low']}: {r['per_usd']:.2f}×"
     else:
         name = f"{name} {r['per_usd']:.2f}×"
     ax.annotate(name, (r["throughput"], r["per_usd"]), xytext=(tx, ty), ha=ha, va="center", fontsize=24, color=INK2,
-                arrowprops=dict(arrowstyle="-", color=MUTED, lw=1.2, shrinkA=4, shrinkB=9))
+                arrowprops=dict(arrowstyle="-", color=MUTED, lw=1.2, shrinkA=4, shrinkB=9),
+                bbox=dict(fc="#FBFBF8", ec="none", pad=1))
 
 ax.set_xlim(X0, X1)
 ax.set_ylim(Y0, Y1)

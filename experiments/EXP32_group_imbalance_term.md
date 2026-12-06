@@ -1,6 +1,6 @@
 # EXP32 — a busiest-attention-group term in the evaluator (Plan G4, evaluator v5.2)
 
-Preregistered 2026-12-06 14:55 PT, Claude research worker, before any prediction was computed. Follows EXP31.
+Preregistered 2026-12-06 14:35 PT, Claude research worker, before any prediction was computed. Follows EXP31.
 
 ## Question
 
@@ -55,7 +55,7 @@ the chassis. The B300 reference is not changed.
 
 Local, niced, at most 3 workers, under 1 CPU-hour. Zero GPU. Outputs `results/EXP32/`.
 
-## Result of the preregistered form (2026-12-06 15:05 PT)
+## Result of the preregistered form (2026-12-06 14:37 PT)
 
 `nice python3 -B tools/exp32_validate.py` → `results/EXP32/validation.json`. **Not admitted.** Zero-parameter term
 (cv 1.234 / 1.229): 18 of 24 points within ±20%, median |error| 12%; best-layout factors 0.80 vs 0.89 (2×2), 0.85 vs
@@ -84,7 +84,7 @@ Form 2 replaces the normal approximation by the trace's own distribution and kee
   own lengths' scale (the excess is in units of mean context, so it transfers) and β = 1 (the search cannot run AISim
   for every candidate; the hook supplies β for the top designs).
 
-## Result of form 2 (2026-12-06 15:15 PT)
+## Result of form 2 (2026-12-06 14:38 PT)
 
 `nice python3 -B tools/exp32_form2.py` (34 s) → `results/EXP32/form2.json`, `excess_table.json`. **Not admitted, narrowly.**
 22 of 24 points within ±20%, median |error| 7.2% [model against sim]. The two misses are the smallest groups on the tools

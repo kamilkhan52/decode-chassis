@@ -1,6 +1,6 @@
 # EXP31 — G4 fidelity hook, first use: slowest-attention-group serving check on the G5 seed designs
 
-Preregistered 2026-12-06 14:45 PT, Claude research worker, before any EXP31 replay. Plan G4 ("simulator fidelity
+Preregistered 2026-12-06 14:16 PT, Claude research worker, before any EXP31 replay. Plan G4 ("simulator fidelity
 hook"). Inputs: evaluator v5.1 at `a3c553c`; AISim source build `ext/aisim-chassis` (base `b7bd9b98` plus our
 `chassis_table` provider with EXP20's `grouped_attention` option).
 
@@ -70,7 +70,7 @@ not run.
 Local Mac, one niced AISim process at a time, under 2 CPU-hours. Zero GPU. Outputs `results/EXP31/` and
 `results/fidelity/`.
 
-## Result (2026-12-06 14:30 PT, Claude research worker)
+## Result (2026-12-06 14:33 PT, Claude research worker)
 
 Run: `nice python3 -B tools/fidelity_run.py all` (detached, one AISim process; about 7 min in all). Output
 `results/EXP31/analysis.json`, `regression.json`, cache `results/fidelity/cache/`. Five new tests (`tests/test_fidelity.py`).

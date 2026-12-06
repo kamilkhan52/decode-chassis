@@ -84,7 +84,10 @@ for ax, data, title in panels:
         ax.scatter(x, data[st], s=260, color=s["color"], facecolors=s["mfc"], edgecolors=s["color"] if
                    s["mfc"] == SURFACE else SURFACE, linewidths=3 if s["mfc"] == SURFACE else 2, zorder=4)
         for xi, v in zip(x, data[st]):
-            if st == "gpu_equal_overheads":
+            if st == "gpu_equal_overheads" and ax is axes[1] and xi == 1:   # 0.91: below-left, between the two lines, clear of parity
+                ax.annotate(f"{v:.2f}", (xi, v), xytext=(-14, -12), textcoords="offset points", ha="right",
+                            va="top", fontsize=25, color=INK, bbox=dict(fc="#FBFBF8", ec="none", pad=1), zorder=5)
+            elif st == "gpu_equal_overheads":
                 ax.annotate(f"{v:.2f}", (xi, v), xytext=(0, 13), textcoords="offset points", ha="center",
                             va="bottom", fontsize=25, color=INK)
             elif xi < 2:   # below-right of the point, clear of the rising lines
@@ -120,6 +123,7 @@ a1.text(2.3, four["gpu_equal_overheads"][2] + 0.06, "GPU-equal\noverheads", colo
 a1.text(2.3, four["reference"][2] - 0.08, "reference\nsetting", color="#5b8fd4", fontsize=25, ha="left", va="center",
         linespacing=1.0)
 a1.set_xlim(-0.35, 3.3)
+a1.tick_params(axis="y", labelleft=True)   # same scale as the left panel, labelled for phone readers
 a1.text(-0.3, 1.0 + 0.015, "parity", fontsize=24, color=INK2, va="bottom", ha="left")
 ax.set_ylim(0.5, 1.65)
 ax.set_yticks([0.6, 0.8, 1.0, 1.2, 1.4, 1.6], ["0.6×", "0.8×", "1.0×", "1.2×", "1.4×", "1.6×"])

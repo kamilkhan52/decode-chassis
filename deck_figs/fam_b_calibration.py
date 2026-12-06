@@ -38,7 +38,7 @@ apply()
 fig, ax = plt.subplots(figsize=(9.5, 6.4))
 lo, hi = 1.6, 200
 band = 0.25          # the preregistered limit on the held-out median error (EXP01 "support threshold")
-xs = [lo, hi]
+xs = [lo, 420]
 ax.fill_between(xs, [x / (1 + band) for x in xs], [x * (1 + band) for x in xs], color=GRID, alpha=0.7, lw=0, zorder=0)
 ax.plot(xs, xs, color=INK2, lw=2.0, zorder=1)
 f = pts["fitted"]
@@ -51,21 +51,22 @@ ax.scatter([a for a, _ in h], [b for _, b in h], s=110, color=ORANGE, edgecolors
 ax.set_xscale("log")
 ax.set_yscale("log")
 ax.set_xlim(lo, hi)
-ax.set_ylim(lo, hi)
+ax.set_ylim(lo, 420)   # headroom above the data for the key (review r1 visual 13)
 ticks = [2, 5, 10, 20, 50, 100]
 for axis in (ax.xaxis, ax.yaxis):
     axis.set_major_locator(FixedLocator(ticks))
     axis.set_minor_locator(NullLocator())
     axis.set_major_formatter(lambda v, _: f"{v:g}")
 ax.grid(color=GRID, lw=1)
-ax.set_xlabel("Measured time per output token, ms (log scale)")
-ax.set_ylabel("Predicted, ms (log scale)")
+ax.set_xlabel("Measured time per output token, ms (log scale)", fontsize=27)
+ax.set_ylabel("Predicted time per output\ntoken, ms (log scale)", fontsize=27)
 
 pct = lambda e: f"{100 * e:.0f} %"
-y0, step = 170, 1.52
-ax.text(1.8, y0, "Median error", color=INK, fontsize=24, va="top", fontweight="bold")
-ax.text(1.8, y0 / step, f"● Held out, GB300 DeepSeek-R1: {pct(err['gb300'])}", color=ORANGE, fontsize=24, va="top")
-ax.text(1.8, y0 / step ** 2, f"○ Held out, gpt-oss-120b: {pct(err['gptoss'])}", color=ORANGE, fontsize=24, va="top")
-ax.text(1.8, y0 / step ** 3, f"● Fitted, {n['fitted']} runs: {pct(err['fitted'])}", color=MUTED, fontsize=24, va="top")
+BB = dict(fc="#FBFBF8", ec="none", pad=1)
+y0, step = 400, 1.5
+ax.text(1.8, y0, "Median error", color=INK, fontsize=24, va="top", fontweight="bold", bbox=BB, zorder=6)
+ax.text(1.8, y0 / step, f"● GB300 DeepSeek-R1, held out: {pct(err['gb300'])}", color=ORANGE, fontsize=24, va="top", bbox=BB, zorder=6)
+ax.text(1.8, y0 / step ** 2, f"○ gpt-oss-120b, held out: {pct(err['gptoss'])}", color=ORANGE, fontsize=24, va="top", bbox=BB, zorder=6)
+ax.text(1.8, y0 / step ** 3, f"● Fitted, {n['fitted']} runs: {pct(err['fitted'])}", color=MUTED, fontsize=24, va="top", bbox=BB, zorder=6)
 ax.text(185, 1.75, "grey band: ±25 %", color=INK2, fontsize=24, ha="right", va="bottom")
 save(fig, "fig_calibration")

@@ -252,23 +252,30 @@ def fig_plan():
     axg.set_xlim(0, 1700)
     axg.set_ylim(198, 0)
     axg.axis("off")
-    short = {"G1 ": "1 split decode", "G1b": "1b harden the expert split", "G2 ": "2 memory over SerDes/CXL",
-             "G3 ": "3 calibrated simulators", "G4 ": "4 simulator-checked scoring", "G5 ": "5 next search"}
+    # plain words, no codes (r1_visual 35); in plan order. G1b's outcome (EXP22: fails the robustness test)
+    # is asserted from the plan line so the chip cannot outlive the result.
+    short = {"G1 ": "split decode", "G1b": "harden the expert split", "G2 ": "memory over SerDes/CXL",
+             "G3 ": "calibrated simulators", "G4 ": "simulator-checked scoring", "G5 ": "next search"}
+    g1b = next(it for it in gitems if it["name"].startswith("G1b"))
+    if g1b["done"]:
+        short["G1b"] = "harden the expert split: failed"
     axg.text(10, 80, "Your\ndirections\n(first):", fontsize=26, weight="bold", color=INK, va="center",
              linespacing=1.1)
     x, y = 235, 45
+    rend = fig.canvas.get_renderer()
     for k, it in enumerate(gitems):
         nm = short[it["name"][:3]]  # fails loudly on a new direction: add its plain name
-        w = 18.5 * (len(nm) + 2) + 20
+        t = axg.text(0, y, ("✓ " if it["done"] else "○ ") + nm, fontsize=24, va="center",
+                     color="white" if it["done"] else INK, weight="bold" if it["done"] else "normal", zorder=3)
+        w = t.get_window_extent(rend).width / fig.dpi * 100 + 28   # measured text width in slide px + padding
         if x + w > 1690:
             x, y = 235, y + 72
+        t.set_position((x + 14, y))
         c = BLUE if it["done"] else "white"
         axg.add_patch(FancyBboxPatch((x, y - 28), w, 56, boxstyle="round,pad=0,rounding_size=10", facecolor=c,
-                                     edgecolor=BLUE, lw=2.4))
-        axg.text(x + 13, y, ("✓ " if it["done"] else "○ ") + nm, fontsize=24, va="center",
-                 color="white" if it["done"] else INK, weight="bold" if it["done"] else "normal")
+                                     edgecolor=BLUE, lw=2.4, zorder=2))
         x += w + 14
-    assert y < 198, "G strip needs a third row"
+    assert y <= 45 + 72, "G strip needs a third row"
     # phase bars
     ax = fig.add_axes([0.23, 0.02, 0.72, 0.66])
     n = len(phases)
@@ -326,14 +333,14 @@ def fig_operations():
     workers = grab(r"at most (\d+) parallel workers", agents, "Mac workers", int)
 
     apply()
-    fig, ax = canvas(1700, 600)
+    fig, ax = canvas(1700, 616)
     box(ax, 10, 170, 300, 250, INK2, "Watchdog",
         f"launchd, every\n{every} min; keeps one\nsession per lane;\nkills past {killed} h", title_color=INK,
         body_size=24)
     box(ax, 390, 20, 520, 255, BLUE, "Research lane",
         "Claude Opus 5.5; Codex\n(gpt-6.2-sol) only while\nClaude is limited; one 2–4 h\nwork unit per session",
         body_size=24)
-    box(ax, 390, 320, 520, 210, VIOLET, "Deck lane (Claude only)",
+    box(ax, 390, 320, 520, 210, BLUE, "Deck lane (Claude only)",
         "this rebuild; then a whole-\ndeck review daily after 04:00,\nchange-only review after 16:00", body_size=24)
     for y0 in (148, 425):
         arrow(ax, (310, 295), (390, y0), color=INK2, rad=0.0)
@@ -345,9 +352,10 @@ def fig_operations():
     for (y_from, targets) in ((148, (100, 285)), (425, (285, 470))):
         for yt in targets:
             arrow(ax, (910, y_from), (990, yt), color=INK2, lw=2.6, ms=24)
-    box(ax, 1360, 20, 330, 530, TEAL, "Compute used",
-        f"≈ {cpu:.0f} CPU-hours\non the Mac (≤ {workers}\nworkers) and\nCashew\n\n≈ {gpu:.1f} GPU-hours\nof ~{gpu_cap} allowed\nper week\n\nno money spent", body_size=24)
-    label(ax, 10, 575, f"[measured] totals summed from {rows} rows of the compute ledger (several are upper bounds)",
+    box(ax, 1360, 20, 330, 530, INK2, "Compute used",
+        f"≈ {cpu:.0f} CPU-hours\non the Mac (≤ {workers}\nworkers) and\nCashew\n\n≈ {gpu:.1f} GPU-hours\nof ~{gpu_cap} allowed\nper week\n\nno money spent", body_size=24,
+        title_color=INK)
+    label(ax, 10, 591, f"[measured] totals summed from {rows} rows of the compute ledger (several are upper bounds)",
           size=24, color=INK2, ha="left")
     save(fig, "fig_operations", tight=False)
     return dict(cpu=cpu, gpu=gpu, rows=rows)

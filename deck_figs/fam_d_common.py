@@ -69,13 +69,13 @@ def canvas(w_px, h_px):
 
 
 def box(ax, x, y, w, h, color, title=None, body=None, fill="white", title_size=27, body_size=25, lw=2.6,
-        rule=True, align="left", body_color=INK2, title_color=None, pad=18, radius=12, z=2):
+        rule=True, align="left", body_color=INK2, title_color=None, pad=18, radius=12, z=2, rule_color=None):
     """White card with a coloured border and an optional coloured top rule; title + body text inside."""
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={radius}", facecolor=fill,
                                 edgecolor=color, linewidth=lw, zorder=z))
     if rule:
         ax.add_patch(FancyBboxPatch((x, y), w, 9, boxstyle=f"round,pad=0,rounding_size={min(radius, 4)}",
-                                    facecolor=color, edgecolor="none", zorder=z + 0.1))
+                                    facecolor=rule_color or color, edgecolor="none", zorder=z + 0.1))
     tx = x + pad if align == "left" else x + w / 2
     ha = "left" if align == "left" else "center"
     ty = y + pad + (6 if rule else 0)

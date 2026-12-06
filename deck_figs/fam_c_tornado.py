@@ -92,7 +92,7 @@ R = [  # label (name|detail), low, high, own base, -, -, internal points
      bw["observed_low"]["result"]["per_usd"], ref, ref,
      "", "", [(bw["observed_high"]["result"]["per_usd"], "")]),
     ("Attention software at launch|dark: measured; ○ SGLang kernel", pa[0.078], base, base, "", "", [(k_hi, "")]),
-    (f"Design cost (NRE \\${nre_mid / 1e6:.0f}M) per box|over " + " / ".join(f"{n:,}" for n in sorted(VOL, reverse=True))
+    (f"Design cost (\\${nre_mid / 1e6:.0f}M one-time) per box|over " + " / ".join(f"{n:,}" for n in sorted(VOL, reverse=True))
      + " boxes", nre[min(VOL)], base, base, "", "", [(nre[n], "") for n in VOL if n != min(VOL)]),
     (f"HGX B300 price|\\${gp['low'] / 1e3:.0f}k (model low) to \\${street_hi / 1e3:.0f}k (street)",
      base * gp["low"] / gp["mid"], base * street_hi / gp["mid"], base, "", "", []),
@@ -126,7 +126,7 @@ assert near(float(e4["base"]["per_usd"]), 1.03)
 
 R.sort(key=lambda r: r[2] / r[1], reverse=True)       # widest (log) span on top
 apply()
-fig, ax = plt.subplots(figsize=(17, 7.0))
+fig, ax = plt.subplots(figsize=(17, 7.7))   # 7.0 -> 7.7 in: ~10 px more per row (review r1 visual 23)
 import matplotlib.transforms as mtr
 tr = mtr.blended_transform_factory(ax.transAxes, ax.transData)
 ax.set_xscale("log")
@@ -156,7 +156,8 @@ for i, (lab, lo, hi, b0, *_rest) in enumerate(R):
     if lab.startswith("Attention"):
         ax.text(lo * 1.03, y, f"{lo:.2f}", ha="left", va="center", fontsize=24, color="white")
     if hi > b0 + 0.005:
-        ax.text(hi * 1.035, y, f"{hi:.2f}", ha="left", va="center", fontsize=25, color=INK)
+        ax.text(hi * 1.035, y, f"{hi:.2f}", ha="left", va="center", fontsize=25, color=INK,
+                bbox=dict(fc="#FBFBF8", ec="none", pad=1), zorder=6)
     name, detail = lab.split("|")
     ax.text(-0.015, y + 0.02, name, transform=tr, ha="right", va="bottom", fontsize=24.5, color=INK)
     ax.text(-0.015, y + 0.04, detail, transform=tr, ha="right", va="top", fontsize=24, color=INK2)
@@ -172,9 +173,9 @@ ax.spines["left"].set_visible(False)
 # header row
 ax.text(0.985, -0.66, f"parity  (● central {base:.2f})", ha="right", va="center", fontsize=25, color=INK)
 ax.text(1.53, -0.66, "support bar 1.5×", ha="left", va="center", fontsize=25, color=RED)
-fig.text(0.012, 0.078, "red: worse than central", ha="left", va="center", fontsize=25, color=RED)
-fig.text(0.012, 0.03, "green: better than central", ha="left", va="center", fontsize=25, color=GREEN)
-fig.subplots_adjust(left=0.37, right=0.985, top=0.975, bottom=0.135)
+fig.text(0.012, 0.071, "red: worse than central", ha="left", va="center", fontsize=25, color=RED)
+fig.text(0.012, 0.027, "green: better than central", ha="left", va="center", fontsize=25, color=GREEN)
+fig.subplots_adjust(left=0.37, right=0.985, top=0.977, bottom=0.123)
 save(fig, "fig_tornado", tight=False)
 for r in R:
     print(f"{r[0].splitlines()[0]:45s} low {r[1]:.3f} high {r[2]:.3f} base {r[3]:.3f} extra {[round(v, 3) for v, _ in r[6]]}")

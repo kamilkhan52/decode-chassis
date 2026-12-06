@@ -68,7 +68,7 @@ a1.grid(axis="y", color=GRID, lw=1)
 a1.set_ylabel("Output tok/s\nper GPU (log)", fontsize=24)
 a1.set_xlabel("Tok/s per user (Qwen3.5-397B, measured)", fontsize=24, labelpad=4)
 # --- bottom: Galaxy time per token
-vals = [(de, "model,\n20 µs", BLUE, "o"), (meas, "measured", INK, "D"), (eq, "model,\nGPU-equal", BLUE, "o")]
+vals = [(de, "model,\n20 µs per layer", BLUE, "o"), (meas, "measured", INK, "D"), (eq, "model,\nGPU-equal", BLUE, "o")]
 a2.plot([de, eq], [0, 0], color=LIGHT, lw=3, zorder=1)
 for v, lab, col, mk in vals:
     a2.scatter(v, 0, s=230 if mk == "D" else 200, color=col, marker=mk, edgecolors=SURFACE, linewidths=2, zorder=3)

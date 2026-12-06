@@ -226,10 +226,10 @@ def fig_answer():
     isp = [i for i, r in enumerate(rows) if r[2] == "split"]
     y_top = ys[0] + 0.75
     y_p0 = ys[max(ip)] - 0.55                       # support bar spans only the per-purchase-$ rows
-    y_div = ys[isp[0] - 1] - 0.72                    # divider above the different-ratio row
+    y_div = ys[isp[0] - 1] - 0.85                    # divider above the different-ratio row
     ax.plot([1.0, 1.0], [y_div, y_top], color=INK2, lw=2.2, zorder=1)
     ax.plot([1.0, 1.0], [ys[-1] - 1.35, y_div], color=INK2, lw=2.2, zorder=1)
-    ax.plot([1.5, 1.5], [y_p0, y_top], color=RED, lw=3, ls=(0, (6, 4)), zorder=7)
+    ax.plot([1.5, 1.5], [y_p0, y_top], color=RED, lw=3.5, ls=(0, (3, 1.6)), zorder=7)
     ax.axhline(y_div, color=MUTED, lw=1.4, zorder=1)
     from matplotlib.transforms import blended_transform_factory
     ax.text(-0.012, y_div - 0.1, "Different ratio: B300 + chassis ÷ B300 alone", ha="right", va="top", fontsize=24,
@@ -409,32 +409,36 @@ def fig_decode_anatomy():
     axd.text(0.15, 0.85, "every step re-reads\nweights and KV", fontsize=24, color=INK2, va="center", linespacing=1.1)
 
     axr = fig.add_axes([0.575, 0.17, 0.405, 0.78])
-    xi = np.logspace(0, np.log10(6000), 400)
+    xi = np.logspace(0, np.log10(20000), 400)
     roof = lambda bw, pf: np.minimum(bw * xi / 1e3, pf)          # PFLOP/s
     axr.plot(xi, roof(bw_b, pf4_b), color=ORANGE, lw=3, ls=(0, (5, 3)))
-    axr.plot(xi, roof(bw_b, pf8_b), color=ORANGE, lw=4)
-    axr.plot(xi, roof(bw_c, pf_c), color=BLUE, lw=4)
+    axr.plot(xi, roof(bw_c, pf_c), color=BLUE, lw=4, zorder=2)
+    axr.plot(xi, roof(bw_b, pf8_b), color=ORANGE, lw=4, zorder=3)   # drawn above the near-equal chassis roof
+    # label each plateau at the right edge (the FP8 roofs are only 4 % apart)
+    axr.text(19000, pf4_b / 1.12, f"B300 FP4 {pf4_b:.0f}", ha="right", va="top", fontsize=24, color=ORANGE)
+    axr.text(19000, pf8_b * 1.12, f"B300 FP8 {pf8_b:.0f}", ha="right", va="bottom", fontsize=24, color=ORANGE)
+    axr.text(19000, pf_c / 1.12, f"chassis {pf_c:.1f}", ha="right", va="top", fontsize=24, color=BLUE)
     kb8, kb4 = pf8_b * 1e3 / bw_b, pf4_b * 1e3 / bw_b
     for k, pf, col in ((kb8, pf8_b, ORANGE), (kb4, pf4_b, ORANGE), (fpb_c, pf_c, BLUE)):
         axr.scatter([k], [pf], s=220, color=col, zorder=5, edgecolors=SURFACE, linewidths=2)
     axr.text(kb4, pf4_b * 1.25, f"{kb4:,.0f}", ha="center", va="bottom", fontsize=24, color=ORANGE)
     axr.text(kb8 * 0.88, pf8_b * 1.12, f"{kb8:.0f}", ha="right", va="bottom", fontsize=24, color=ORANGE)
     axr.text(fpb_c * 1.1, pf_c * 0.78, f"{fpb_c:.0f}", ha="left", va="top", fontsize=24, color=BLUE)
-    axr.text(12, 190, f"HGX B300, {bw_b:.0f} TB/s", fontsize=24, color=ORANGE, va="center")
-    axr.text(12, 112, "solid FP8, dashed FP4", fontsize=24, color=ORANGE, va="center")
-    axr.text(12, 62, f"Chassis, {bw_c:.0f} TB/s, FP8", fontsize=24, color=BLUE, va="center")
-    axr.text(12, 36, "dots: knees, FLOP/byte", fontsize=24, color=INK2, va="center")
+    # key in the empty lower-right corner (right of both knees, below the roofs)
+    axr.text(620, 12, f"HGX B300, {bw_b:.0f} TB/s", fontsize=24, color=ORANGE, va="center")
+    axr.text(620, 7.2, "solid FP8, dashed FP4", fontsize=24, color=ORANGE, va="center")
+    axr.text(620, 4.3, f"Chassis, {bw_c:.0f} TB/s", fontsize=24, color=BLUE, va="center")
     axr.axvspan(inten * 0.94, inten * 1.06, ymax=0.5, color=INK2, alpha=0.45, lw=0)
-    axr.text(inten * 1.12, 1.0, f"whole\nstep {inten:.0f}", ha="left", va="bottom", fontsize=24, color=INK,
+    axr.text(inten / 1.1, 12, f"whole\nstep {inten:.0f}", ha="right", va="center", fontsize=24, color=INK,
              linespacing=1.05)
     axr.axvline(attn_i, ymax=0.5, color=INK2, lw=2, ls=(0, (2, 3)))
     axr.text(attn_i * 1.1, 1.0, f"attention\nonly {attn_i:.0f}", ha="left", va="bottom", fontsize=24, color=INK2,
              linespacing=1.05)
     axr.set_xscale("log")
     axr.set_yscale("log")
-    axr.set_xlim(10, 6000)
+    axr.set_xlim(10, 20000)
     axr.set_ylim(0.8, 300)
-    axr.xaxis.set_major_locator(FixedLocator([10, 100, 1000]))
+    axr.xaxis.set_major_locator(FixedLocator([10, 100, 1000, 10000]))
     axr.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}"))
     axr.yaxis.set_major_locator(FixedLocator([1, 10, 100]))
     axr.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
@@ -486,7 +490,7 @@ def fig_capacity_bandwidth():
     for t_ms in (10, 100, 1000, 10000):
         ax.plot(xs, xs * t_ms / 1e3, color=LIGHT, lw=1.8, zorder=1)
     # iso-line labels sit on their own line, on a background box (contour-label style)
-    for t_ms, txt, x_at in ((10000, "read all memory: 10 s", 11), (1000, "1 s", 130), (100, "100 ms", 1050),
+    for t_ms, txt, x_at in ((10000, "read all memory: 10 s", 11), (1000, "1 s", 18), (100, "100 ms", 1050),
                             (10, "10 ms", 1050)):
         ax.text(x_at, x_at * t_ms / 1e3, txt, fontsize=24, color=MUTED, ha="center", va="center", zorder=2, bbox=BG)
     ax.fill_between(xs, 0.3, xs * step_ms / 1e3, color=BLUE_L, alpha=0.45, lw=0, zorder=0)
@@ -498,8 +502,8 @@ def fig_capacity_bandwidth():
     pts = [  # (bw, cap, label, colour, marker, ha, dx, dy)
         (*b300, "HGX B300", ORANGE, "o", "left", 1.12, 1.0),
         (*h200, "HGX H200", ORANGE, "o", "right", 0.88, 1.0),
-        (*nvl, "GB300 NVL72 (one rack)", ORANGE, "o", "right", 0.88, 1.0),
-        (*gd, "GDDR7 chassis", BLUE, "o", "left", 1.08, 0.72),
+        (*nvl, "GB300 NVL72 (one rack)", ORANGE, "o", "center", 1.0, 1.65),
+        (*gd, "GDDR7 chassis", BLUE, "o", "center", 1.0, 0.64),
         (*lp, "LPDDR5X chassis", BLUE, "o", "left", 1.12, 1.0),
         (*so, "SOCAMM2 chassis", BLUE, "o", "left", 1.12, 1.0),
         (*srch, "Search's best (dense links)", VIOLET, "D", "left", 1.12, 1.0),
@@ -663,12 +667,17 @@ def fig_chassis_diagram():
         for j in range(rws):
             x, y = x0 + i * (cw + gx), y0 + j * (cw + gy)
             hl = (i == cols - 1 and j == rws - 1)
-            for k in range(4):   # symbolic GDDR7 devices above and below each chip
+            half = b["units"] // 2   # the same 16 GDDR7 devices as the zoom: half above, half below each chip
+            pitch = cw / half
+            for k in range(half):
                 for yy in (y + cw + 0.03, y - 0.15):
-                    ax.add_patch(Rectangle((x + 0.01 + k * 0.137, yy), 0.11, 0.12, fc=BLUE_L, ec=BLUE, lw=0.8, zorder=4))
+                    ax.add_patch(Rectangle((x + k * pitch + 0.004, yy), pitch - 0.012, 0.12, fc=BLUE_L, ec=BLUE,
+                                           lw=0.6, zorder=4))
             ax.add_patch(Rectangle((x, y), cw, cw, fc=BLUE if hl else "#7fa9e0", ec=SURFACE, lw=1.5, zorder=4))
-            if j == 0:
-                ax.plot([x + cw / 2, x + cw / 2], [y - 0.15, 1.15], color=MUTED, lw=1.2, zorder=3)
+            xb = x + cw + 0.13   # one fabric line per column, every chip tapped onto it
+            ax.plot([x + cw, xb], [y + cw / 2, y + cw / 2], color=INK2, lw=1.6, zorder=3)
+            if j == rws - 1:
+                ax.plot([xb, xb], [y + cw / 2, 1.15], color=INK2, lw=1.6, zorder=3)
     box(ax, 0.45, 0.45, 5.7, 0.7, "Scale-up fabric: Ethernet switches", "#ecebe5", INK2, fs=24)
 
     # --- middle: one chip enlarged

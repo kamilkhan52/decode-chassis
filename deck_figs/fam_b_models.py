@@ -37,9 +37,11 @@ for i, k in enumerate(order):
     ax.scatter([r["per_usd"]], [y], s=300, color=BLUE, edgecolors=SURFACE, linewidths=2, zorder=4)
     ax.text(r["per_usd"] - 0.05, y, f"{r['per_usd']:.2f}×", color=BLUE, fontsize=24, ha="right", va="center",
             fontweight="bold", bbox=dict(fc=SURFACE, ec="none", pad=0.5), zorder=5)
-    ax.text(r["symmetric_per_usd"] + 0.05, y, f"{r['symmetric_per_usd']:.2f}×", color=BLUE, fontsize=24, ha="left",
-            va="center", bbox=dict(fc=SURFACE, ec="none", pad=0.5), zorder=5)
-    ax.text(1.025, y, "measured" if measured else "modelled only", transform=ax.get_yaxis_transform(), color=INK if measured else MUTED, fontsize=24,
+    up = 1.0 < r["symmetric_per_usd"] < 1.5   # a label right of the marker would run into the 1.5x bar: put it above
+    ax.text(r["symmetric_per_usd"] + ((0.02 if r["symmetric_per_usd"] > 1.35 else 0) if up else 0.05), y - (0.42 if up else 0), f"{r['symmetric_per_usd']:.2f}×",
+            color=BLUE, fontsize=24, ha=("right" if r["symmetric_per_usd"] > 1.35 else "center") if up else "left", va="center", bbox=dict(fc="#FBFBF8", ec="none", pad=1),
+            zorder=5)
+    ax.text(1.025, y, "measured" if measured else "modelled only", transform=ax.get_yaxis_transform(), color=INK, fontsize=24,
             ha="left", va="center", fontweight="bold" if measured else "normal")
 
 ax.set_yticks(range(len(order)), [f"{MODEL_NAMES[k]} ({ATTN[k]})" for k in order])

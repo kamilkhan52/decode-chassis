@@ -102,11 +102,12 @@ def fig_search_loop():
     arrow(ax, (145, top + h + 14), (145, top + h + 2), color=VIOLET)
     label(ax, 840, yr, f"parents drawn from the archive; islands swap designs every {migrate} generations",
           size=24, color=VIOLET)
-    box(ax, 10, 405, 820, 185, RED, "Held out: the search never sees these",
+    box(ax, 10, 405, 820, 185, INK2, "Held out: the search never sees these",
         f"{n_held} other workloads; low / high prices; +50 %\nDRAM shock; pre-2025 DRAM; launch-day attention",
-        body_size=24)
-    box(ax, 870, 405, 820, 185, RED, "A top design counts only after",
-        "held-out re-score → fresh-agent review:\ncan it be built? → novelty check", body_size=24)
+        body_size=24, title_color=INK, rule_color=RED)
+    box(ax, 870, 405, 820, 185, INK2, "A top design counts only after",
+        "held-out re-score → fresh-agent review:\ncan it be built? → novelty check", body_size=24,
+        title_color=INK, rule_color=RED)
     save(fig, "fig_search_loop", tight=False)
 
 
@@ -168,10 +169,10 @@ def fig_search_history():
     ax.text(xr, 1.0, "parity", va="center", ha="left", fontsize=24, color=INK2)
     ax.text(318, surv - 0.02, f"best after re-score {surv:.3f}", va="top", ha="right", fontsize=24,
             color=VIOLET, weight="bold")
-    ax.text(318, gddr + 0.012, f"GDDR7 chassis {gddr:.3f}", va="bottom", ha="right", fontsize=24, color=BLUE,
+    ax.text(318, gddr - 0.02, f"GDDR7 chassis {gddr:.3f}", va="top", ha="right", fontsize=24, color=BLUE,
             weight="bold")
     # key for marks (direct, in the empty lower right)
-    kx, ky = 186, [0.40, 0.29, 0.18]
+    kx, ky = 186, [0.32, 0.215, 0.11]
     ax.scatter([kx], [ky[0]], s=300, color=VIOLET, edgecolor="white", linewidth=2)
     ax.text(kx + 7, ky[0], "re-scored with corrected rules", va="center", fontsize=24, color=INK)
     ax.scatter([kx], [ky[1]], marker="x", s=110, linewidths=2.6, color=RED)

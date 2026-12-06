@@ -56,14 +56,15 @@ for axis in (ax.xaxis, ax.yaxis):
     axis.set_major_formatter(lambda v, _: f"{v:g}")
 ax.grid(color=GRID, lw=1)
 ax.set_xlabel("Measured decode step, ms (log scale)")
-ax.set_ylabel("Predicted, ms (log scale)")
+ax.set_ylabel("Predicted decode step,\nms (log scale)")
 
+BB = dict(fc="#FBFBF8", ec="none", pad=1)
 y0, step = 56, 1.27
-ax.text(2.15, y0, "Separate check, not the B300 fit:", color=INK, fontsize=24, va="top", fontweight="bold")
-ax.text(2.15, y0 / step, "one H100 NVL, vLLM; median error", color=INK2, fontsize=24, va="top")
-ax.text(2.15, y0 / step ** 2, f"● Qwen3-8B, dense: {100 * med['dense']:.1f} %", color=ORANGE, fontsize=24, va="top")
+ax.text(2.15, y0, "Separate check, not the B300 fit:", color=INK, fontsize=24, va="top", fontweight="bold", bbox=BB, zorder=6)
+ax.text(2.15, y0 / step, "one H100 NVL, vLLM; median error", color=INK2, fontsize=24, va="top", bbox=BB, zorder=6)
+ax.text(2.15, y0 / step ** 2, f"● Qwen3-8B, dense: {100 * med['dense']:.1f} %", color=ORANGE, fontsize=24, va="top", bbox=BB, zorder=6)
 ax.text(2.15, y0 / step ** 3, f"◇ Qwen3-30B-A3B, MoE: {100 * med['moe']:.1f} %", color=ORANGE, fontsize=24,
-        va="top")
-ax.text(2.15, y0 / step ** 4, f"all too fast; target {100 * target:.0f} %", color=RED, fontsize=24, va="top")
+        va="top", bbox=BB, zorder=6)
+ax.text(2.15, y0 / step ** 4, f"all predicted too short; target {100 * target:.0f} %", color=RED, fontsize=24, va="top", bbox=BB, zorder=6)
 ax.text(57, 2.15, f"grey band: ±{100 * target:.0f} %", color=INK2, fontsize=24, ha="right", va="bottom")
 save(fig, "fig_h100_check")

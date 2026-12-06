@@ -60,6 +60,10 @@ def fig_nand_mechanism():
     fig, ax = canvas(1700, 600)
     rd_e, pe_e = int(round(math.log10(typ["rd"]))), int(round(math.log10(typ["pe"])))
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+    close(pess["rd"], typ["rd"], 0, "SLC rd same in check and typical")
+    close(pess["pe"], typ["pe"], 0, "SLC P/E same in check and typical")
+    rd_e_p = str(int(round(math.log10(pess["rd"])))).translate(sup)
+    pe_e_p = str(int(round(math.log10(pess["pe"])))).translate(sup)
     steps = [
         ("Decode reads", "each step reads a\nshare f of the\ntier's pages", TEAL),
         ("Read disturb", "every page read\nslightly disturbs\nthe rest of its block", TEAL),
@@ -74,14 +78,15 @@ def fig_nand_mechanism():
         x += w + gap
     label(ax, 850, 262, "A read does not wear a cell; the refresh it triggers does.", size=26, color=INK,
           weight="bold")
-    box(ax, 10, 300, 1000, 290, INK2, "Life condition for Y years", None, title_color=INK)
-    ax.text(30, 395, "f  ≤  P/E · rd · (1 + op)  ÷  (Y years · s · n)", fontsize=29, color=INK, va="top")
+    box(ax, 10, 300, 880, 290, INK2, "Life condition for Y years", None, title_color=INK)
+    ax.text(30, 395, "f ≤ P/E · rd · (1 + op) ÷ (Y years · s · n)", fontsize=28, color=INK, va="top")
     ax.text(30, 455, "f = share of the tier read per step,  s = steps per second\nn = pages per block,  op = spare capacity "
             f"({typ['op']:g})\nrd = reads before refresh,  P/E = rewrites a cell survives", fontsize=24,
             color=INK2, va="top", linespacing=1.25)
-    box(ax, 1060, 300, 630, 290, RED, "Check (SLC, worst case)",
-        f"every page read each {step_ms} ms\nstep, {check_n:,} pages per block,\nno spare capacity:\n"
-        f"life ≈ {life_days:.0f} days", body_size=25)
+    box(ax, 930, 300, 760, 290, INK2, f"Check (SLC, FLINT's inputs: 10{rd_e_p} reads,\n10{pe_e_p} P/E, {check_n:,} pages per block, no spare)",
+        f"all pages read each {step_ms} ms step → {life_days:.0f} days\nTypical SLC ({typ['pages_per_block']} pages per "
+        f"block,\n{typ['op']:g} spare, 35 steps/s): {100 * typ['f_max_5y']:.1f} % per step\nfor a 5-year life",
+        body_size=24, title_size=25, title_color=INK, rule_color=RED)
     save(fig, "fig_nand_mechanism", tight=False)
     return dict(life_days=life_days, f_typ=typ["f_max_5y"])
 
@@ -113,7 +118,8 @@ def fig_nand_life():
     ax.axhline(100, color=RED, lw=2.6)
     ax.text(15.3, 100 * 1.25, "weights and live KV cache: about all of it is read every step", color=RED,
             fontsize=25, va="bottom", ha="left")
-    ax.axvline(35, color=INK2, lw=1.6, ls=(0, (3, 3)), ymax=0.84)
+    lo_ax = (math.log10(1e-3) - math.log10(1.5e-4)) / (math.log10(600) - math.log10(1.5e-4))  # stop at 0.001 %
+    ax.axvline(35, color=INK2, lw=1.6, ls=(0, (3, 3)), ymin=lo_ax, ymax=0.84)
     ax.text(15.3, 2.2e-4, "shaded: pessimistic to optimistic inputs; line: typical", fontsize=24, color=INK2,
             va="bottom")
     ax.set_xlim(15, 66)

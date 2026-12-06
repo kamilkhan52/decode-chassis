@@ -163,7 +163,14 @@ def validate_device(dev: dict, E: dict) -> dict:
     checks = {"die_capacity_gbit": "dram_die_capacity_Gb", "bit_density_gbit_mm2": "ddr5_bit_density_Gb_per_mm2",
               "bandwidth_per_die_gbs": "dram_activation_limited_bandwidth_per_die_GBps", "d2d_tbps_per_mm": PKG[pkg]["shore"]}
     if pkg == "standard":                       # v5 (C3/C4): whole UCIe-S modules at a declared rate; density is derived
-        if "d2d_tbps_per_mm" in dev:
+        rate0 = dev.get("link_rate_gts")
+        derived = None
+        if rate0 in std_rates():
+            try:
+                derived = ucie_s_link(float(dev["bandwidth_per_die_gbs"]), rate0)["tbps_per_mm"]
+            except (ValueError, KeyError, TypeError):
+                derived = None
+        if "d2d_tbps_per_mm" in dev and not (derived is not None and abs(float(dev["d2d_tbps_per_mm"]) - derived) < 1e-3):
             raise ValueError("device.d2d_tbps_per_mm is derived on the standard package (v5): declare link_rate_gts "
                              f"(one of {std_rates()}) and the evaluator uses the fewest whole x16 UCIe-S modules")
         del checks["d2d_tbps_per_mm"]

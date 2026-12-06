@@ -1,18 +1,15 @@
 regression: 16/16 commodity designs identical; 0 custom designs rose
-grid 3640 points, 93 s
 Traceback (most recent call last):
   File "/Users/kamil/decode-chassis/tools/exp29_rescore.py", line 226, in <module>
     main()
-  File "/Users/kamil/decode-chassis/tools/exp29_rescore.py", line 180, in main
-    best = detail(feas[0]) if feas else None
-  File "/Users/kamil/decode-chassis/tools/exp29_rescore.py", line 164, in detail
-    h = ev.heldout(v)
-  File "/Users/kamil/decode-chassis/search/evaluator.py", line 486, in heldout
-    d = validate(d)
-  File "/Users/kamil/decode-chassis/search/evaluator.py", line 156, in validate
-    out = _validate_one(d, E)
-  File "/Users/kamil/decode-chassis/search/evaluator.py", line 184, in _validate_one
-    out = dict(memory=mem, device=validate_device(d["device"], E), capacity_gb_per_unit=None, pin_rate_gbps=None)
-  File "/Users/kamil/decode-chassis/search/device.py", line 167, in validate_device
-    raise ValueError("device.d2d_tbps_per_mm is derived on the standard package (v5): declare link_rate_gts "
-ValueError: device.d2d_tbps_per_mm is derived on the standard package (v5): declare link_rate_gts (one of (16, 24)) and the evaluator uses the fewest whole x16 UCIe-S modules
+  File "/Users/kamil/decode-chassis/tools/exp29_rescore.py", line 145, in main
+    grid = list(pool.map(grid_point, pts, chunksize=20))
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/process.py", line 559, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 608, in result_iterator
+    yield fs.pop().result()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 445, in result
+    return self.__get_result()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 390, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.

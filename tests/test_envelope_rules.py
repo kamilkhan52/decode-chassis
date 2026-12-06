@@ -396,6 +396,7 @@ def test_v5_c3_whole_ucie_modules():
     assert d["device"]["d2d_tbps_per_mm"] == pytest.approx(2 * 4 * 16 * 16 / 1000 / 2.286, rel=1e-3)
     with pytest.raises(ValueError, match="derived"):
         ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "d2d_tbps_per_mm": 1.79}})
+    assert ev.validate(d) == d                     # idempotent: the derived density is accepted back
 
 
 def test_v5_c4_dram_process_rate_cap(monkeypatch):

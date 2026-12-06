@@ -61,3 +61,59 @@ byte. Rerun both grouped chassis timings and the original B300 data-parallel tim
 synthetic controls at the longer window's mean lengths. Use the original search starts, metric and
 half-window rule. This is a length and sample sensitivity within the same trace families. Report it
 alongside the original Bailian diagnostics and keep the original Mooncake results primary.
+
+## Results, through 2026-12-06
+
+Charging the slowest attention group removes the apparent Qwen3 traffic advantage.
+The GDDR7 chassis ends within the 0.90–1.10 adjustment band on both Mooncake traces
+and both longer Bailian traces. The custom-memory chassis falls below 0.90 in
+Mooncake chat, Mooncake tools and longer Bailian coding. Its longer Bailian chat
+result also falls below 0.90 and fails the steady-window rule [sim, AISim,
+`results/EXP20/analysis.json` and `results/EXP20/bailian_extended/analysis.json`].
+
+| Traffic | GDDR7 adjustment, even → slowest | GDDR7 trace goodput, slowest ÷ even | Custom-memory adjustment, even → slowest | Custom-memory trace goodput, slowest ÷ even |
+|---|---:|---:|---:|---:|
+| Mooncake chat, original | 1.257 → 0.920 | 0.715 | 1.260 → 0.662 | 0.505 |
+| Mooncake tools, original | 1.372 → 0.995 | 0.715 | 1.263† → 0.735 | 0.568† |
+| Bailian chat, longer | 1.120 → 1.004 | 0.897 | 1.024† → 0.829† | 0.794† |
+| Bailian coding, longer | 1.140 → 1.010 | 0.870 | 1.177† → 0.833 | 0.707† |
+
+† Diagnostic. The balanced custom-memory timings in Mooncake tools and longer
+Bailian coding, and both custom-memory timings in longer Bailian chat, spend less
+than half the replay in the full-system window. Compare the two timing arms as a
+qualified pair only when both qualify. The slowest-arm adjustment has its own
+qualification. For GDDR7 alone, all four pairs qualify and the step-time penalty
+reduces real-trace goodput by 10.3–28.5%, even where dividing by the synthetic
+control still keeps the B300-relative adjustment near one [sim, AISim, same files].
+
+The original pooled adjustments were high because the chassis paid for mean
+context while the B300 waited for its busiest group. Keeping the old balanced
+timing while switching only to the grouped scheduler reproduces the original
+Mooncake chassis goodputs within 0.2%. The slower arm also changes the synthetic
+control slightly. Variation in batch occupancy across attention groups can
+produce unequal work even when context lengths start equal. The effect here
+includes only the modeled extra KV reads and existing scheduler, with expert
+imbalance and speculative decoding still outside the experiment [sim, AISim].
+
+The selected long-window B300 cells spend 53.4% and 61.2% of simulated time in the
+steady window on chat and coding, compared with 30.6% and 35.6% for the original
+windows. All selected real-traffic runs complete the full trace and satisfy the
+median limit. Among qualified slower-arm chassis points, the 90th-percentile
+time per output token is 28.71–30.30 ms. The selected B300 cells give
+28.85–30.04 ms across those four displayed windows [sim, AISim, same files].
+
+Among qualified slower-arm cases, the projection obtained by adjusting the
+existing steady-state model gives 0.20–0.22× B300 throughput, 0.54–0.59×
+throughput per mid purchase dollar and 0.26–0.29× per budget watt for GDDR7.
+Custom memory gives 0.27–0.35×, 0.42–0.53× and 0.37–0.46×. Direct ratios
+from AISim are separately archived and are more favorable to the chassis.
+They inherit its B300 timing bias and do not replace the projections
+[model and sim, `projected_ratios` and `aisim_ratios` in the result files].
+
+The longer replay ran locally in one detached AISim process after two launcher
+fixes. The first command pointed to a missing interpreter; the second added an
+outer nice level to a simulator process that already increases its niceness.
+The completed run used 415 CPU seconds and no GPUs [measured, detached replay log].
+The original analysis was then regenerated from cached runs, adding the GPU
+window-qualification flag and reproducing every numerical result. Both analyses
+record source-window hashes and the selected and failing chassis cells.

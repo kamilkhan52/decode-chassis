@@ -25,6 +25,10 @@ def ratio_axis(ax, xlabel, upper, lower=0.0):
     ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f"{value:g}×"))
 
 
+def qualifies(trace, arm):
+    return trace["gpu_qualified"] and arm["trace"]["qualified"] and arm["mean"]["qualified"]
+
+
 def adjustment(result, mobile):
     rows, cols = (2, 1) if mobile else (1, 2)
     size = (4.5, 5.4) if mobile else (16.2, 4.7)
@@ -37,13 +41,16 @@ def adjustment(result, mobile):
     for ax, (design, (label, color)) in zip(axes, DESIGNS.items()):
         ax.axvspan(0.90, 1.10, color=BLUE_L, alpha=0.48, zorder=0)
         for y, trace in enumerate(TRACES):
-            row = traces[trace][design]
+            sample = traces[trace]
+            row = sample[design]
             balanced, slowest = [row[mode]["adjustment"] for mode in ("balanced", "slowest")]
-            qualified = row["balanced"]["trace"]["qualified"]
+            qualified = [qualifies(sample, row[mode]) for mode in ("balanced", "slowest")]
             ax.plot([balanced, slowest], [y, y], color=color, alpha=0.55,
-                    linestyle="-" if qualified else ":")
-            ax.scatter(balanced, y, edgecolor=color, facecolor=SURFACE, zorder=3)
-            ax.scatter(slowest, y, edgecolor=color, facecolor=color, zorder=4)
+                    linestyle="-" if all(qualified) else ":")
+            ax.scatter(balanced, y, edgecolor=color, facecolor=SURFACE,
+                       alpha=1.0 if qualified[0] else 0.5, zorder=3)
+            ax.scatter(slowest, y, edgecolor=color, facecolor=color,
+                       alpha=1.0 if qualified[1] else 0.5, zorder=4)
         ratio_axis(ax, "Serving adjustment (chassis ÷ B300)" if ax is axes[-1] or not mobile else "", high, low)
         ax.set(title=label, yticks=range(len(TRACES)), yticklabels=list(TRACES.values()),
                ylim=(len(TRACES) - 0.45, -0.55))
@@ -62,8 +69,7 @@ def economics(result, mobile):
     maximum = 1.0
     for number, (design, (label, color)) in enumerate(DESIGNS.items()):
         ratios = [traces[t][design]["slowest"]["projected_ratios"] for t in TRACES
-                  if traces[t]["gpu_qualified"] and traces[t][design]["slowest"]["trace"]["qualified"]
-                  and traces[t][design]["slowest"]["mean"]["qualified"]]
+                  if qualifies(traces[t], traces[t][design]["slowest"])]
         values = ([r["throughput"] for r in ratios],
                   [r["per_purchase_dollar"]["mid"] for r in ratios],
                   [r["per_budget_watt"] for r in ratios])

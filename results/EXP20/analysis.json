@@ -82,6 +82,7 @@
     "conv": {
       "gpu_factor": 0.7565790329275959,
       "gpu_trace_tok_s": 6789.771238013159,
+      "gpu_qualified": true,
       "gddr7_qwen3": {
         "balanced": {
           "mean": {
@@ -477,8 +478,8 @@
             "per_budget_watt": 0.2610267642386887
           }
         },
-        "old_pooled_adjustment": 1.2579329818646363,
         "slowest_vs_balanced_goodput": 0.7146399431259729,
+        "old_pooled_adjustment": 1.2579329818646363,
         "balanced_vs_old_pooled_goodput": 1.0002325437668482
       },
       "custom_qwen3": {
@@ -876,14 +877,15 @@
             "per_budget_watt": 0.36534328052476445
           }
         },
-        "old_pooled_adjustment": 1.25948544826211,
         "slowest_vs_balanced_goodput": 0.5054796641131845,
+        "old_pooled_adjustment": 1.25948544826211,
         "balanced_vs_old_pooled_goodput": 1.0003437460233993
       }
     },
     "tool": {
       "gpu_factor": 0.6073978403802552,
       "gpu_trace_tok_s": 6889.254319586527,
+      "gpu_qualified": true,
       "gddr7_qwen3": {
         "balanced": {
           "mean": {
@@ -1289,8 +1291,8 @@
             "per_budget_watt": 0.2825734921554869
           }
         },
-        "old_pooled_adjustment": 1.370515354446078,
         "slowest_vs_balanced_goodput": 0.7147145175833716,
+        "old_pooled_adjustment": 1.370515354446078,
         "balanced_vs_old_pooled_goodput": 1.000731401262703
       },
       "custom_qwen3": {
@@ -1708,14 +1710,15 @@
             "per_budget_watt": 0.40611750271370306
           }
         },
-        "old_pooled_adjustment": 1.2612059169396288,
         "slowest_vs_balanced_goodput": 0.5676770061505572,
+        "old_pooled_adjustment": 1.2612059169396288,
         "balanced_vs_old_pooled_goodput": 1.0013019778516914
       }
     },
     "bltraceA": {
       "gpu_factor": 0.9035019782835618,
       "gpu_trace_tok_s": 17963.833375456994,
+      "gpu_qualified": false,
       "gddr7_qwen3": {
         "balanced": {
           "mean": {
@@ -2151,8 +2154,8 @@
             "per_budget_watt": 0.27261123600134535
           }
         },
-        "old_pooled_adjustment": 1.030270623057954,
         "slowest_vs_balanced_goodput": 0.9317213394318788,
+        "old_pooled_adjustment": 1.030270623057954,
         "balanced_vs_old_pooled_goodput": 1.0003907416963487
       },
       "custom_qwen3": {
@@ -2650,14 +2653,15 @@
             "per_budget_watt": 0.4889811030448473
           }
         },
-        "old_pooled_adjustment": 1.074477238051051,
         "slowest_vs_balanced_goodput": 0.8221331610607673,
+        "old_pooled_adjustment": 1.074477238051051,
         "balanced_vs_old_pooled_goodput": 1.0008353227417943
       }
     },
     "blcoder": {
       "gpu_factor": 0.9404367513607309,
       "gpu_trace_tok_s": 13259.83350034025,
+      "gpu_qualified": false,
       "gddr7_qwen3": {
         "balanced": {
           "mean": {
@@ -3043,8 +3047,8 @@
             "per_budget_watt": 0.27264111595000884
           }
         },
-        "old_pooled_adjustment": 1.0733433142919075,
         "slowest_vs_balanced_goodput": 0.8933489219049171,
+        "old_pooled_adjustment": 1.0733433142919075,
         "balanced_vs_old_pooled_goodput": 1.0000983848301466
       },
       "custom_qwen3": {
@@ -3502,8 +3506,8 @@
             "per_budget_watt": 0.47435591291031604
           }
         },
-        "old_pooled_adjustment": 1.154524403401347,
         "slowest_vs_balanced_goodput": 0.7416214974415389,
+        "old_pooled_adjustment": 1.154524403401347,
         "balanced_vs_old_pooled_goodput": 1.0001611743634116
       }
     }

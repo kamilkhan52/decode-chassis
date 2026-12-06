@@ -103,8 +103,8 @@ dram_device:
     typical: 0.00125
     tag: "die_shot"
     sources:
-      - {url: "https://cyberraiden.com/2026/08/23/sk-hynixs-1b-1%ce%b2-dram-node-the-companys-fifth-generation-10-nm-class-process-technology/", date: "2026-08-23", quote: "Cell size 0.00125 µm² (SK hynix 1b DDR5) | 0.00123 µm² (Samsung D1b) | 0.00133 µm² (Micron 1β)", access: "full text"}
-    note: "Node D1b (1-beta) teardown values, which the blog attributes to TechInsights (2025). This is a secondary blog with no primary link. Cell area times about 2 gives die area per bit, because array efficiency is about 50%: 0.00125 um2/bit gives 0.8 Gb/mm2 of cell area only, against a die density of 0.43 Gb/mm2. 1c and 1-gamma cells are smaller but have no public teardown value."
+      - {url: "https://files.futurememorystorage.com/proceedings/2025/20250807_DRAM-304-1_Jeongdong-Choe_Short-version.pdf#page=7", date: "2025-08-07", quote: "Cell size 0.00125 µm² (SK hynix 1b DDR5) | 0.00123 µm² (Samsung D1b) | 0.00133 µm² (Micron 1β)", access: "full text"}
+    note: "TechInsights FMS 2025 slide 7 gives the SK hynix DDR5 result directly. The Samsung and Micron examples on that slide are LPDDR5X and LPDDR5 respectively, so their cell areas are process proxies for DDR5. Cell area excludes bank circuitry and interfaces. EXP25 compares both planar die outlines against CACTI 7 and retains the separate teardown-based density bounds."
 
   - name: "edram_array_density_Gb_per_mm2"
     kind: "settable"
@@ -140,7 +140,7 @@ dram_device:
     tag: "die_shot"
     sources:
       - {url: "https://www.techinsights.com/blog/industry-leading-ddr5-technology", date: "2021", quote: "Bit Density (Die) 0.241 Gb/mm2 0.217 Gb/mm2 0.213 Gb/mm2 ... Cell Size (Tech. Node) M-D1z S-D1y H-D1y", access: "full text"}
-      - {url: "https://cyberraiden.com/2026/08/23/sk-hynixs-1b-1%ce%b2-dram-node-the-companys-fifth-generation-10-nm-class-process-technology/", date: "2026-08-23", quote: "SK Hynix 1b (DDR5 16 Gb) 37.98 mm² 431.40 Mb/mm² (table sourced to TechInsights, 2025; the Micron 1-beta 435.0 Mb/mm² row in the same table is an LPDDR5 die)", access: "full text"}
+      - {url: "https://files.futurememorystorage.com/proceedings/2025/20250807_DRAM-304-1_Jeongdong-Choe_Short-version.pdf#page=7", date: "2025-08-07", quote: "SK Hynix 1b (DDR5 16 Gb) 37.98 mm² 431.40 Mb/mm² (TechInsights, slide 7; the Micron 1-beta 435.0 Mb/mm² row in the same table is an LPDDR5 die)", access: "full text"}
       - {url: "https://techinsights.com/ja/node/57875", date: "2024", quote: "measures 6.33 mm × 5.66 mm (35.83 mm2) as measured from the die seals (Micron Y52K D1β 16 Gb DDR5)", access: "full text"}
       - {url: "https://www.globenewswire.com/news-release/2025/02/25/3032114/14450/en/index.html", date: "2025-02-25", quote: "greater than 30% more bits-per-wafer output over the previous generation", access: "search snippet only (page returns 403; wording confirmed by several reprints; a Micron footnote says the gain compares 1β and 1γ overall wafer bit density)"}
     note: "Low is the first-generation DDR5 die (2021): SK hynix D1y, 0.213 (Micron's D1z die was 0.241). Typical is SK hynix D1b 16 Gb DDR5 (37.98 mm2, 0.431). Micron D1b 16 Gb DDR5 measures 35.83 mm2 seal to seal = 0.447 Gb/mm2, the densest measured DDR5 die found. High = 0.435 x 1.30 (Micron's public >30% bits-per-wafer gain of 1-gamma over 1-beta) = 0.565. That is derived, not a measured 1-gamma die (TechInsights has analysed the Micron 1-gamma 16 Gb DDR5 die, Y62E, but its area is behind the paywall). A social-media figure of 'D1c 0.56 Gb/mm2' agrees but is unsourced. Density includes on-die ECC (about 6% extra cells) and the periphery for 32 banks. 32 Gb dies are about the same density (TechInsights: 'slight increase'). Verified 2026-12-04: values unchanged; note corrected. The 2021 low die is D1y, not D1z, and the 0.435 multiplied for the high is a Micron 1-beta LPDDR5 die, not DDR5. Using the measured DDR5 1-beta die (0.447) would give 0.58; the high stays at 0.565 because no measured 1-gamma die is public and the bound should not be widened in the chassis's favour on a derivation."
@@ -462,7 +462,7 @@ dram_device:
     typical: 24
     tag: "estimate"
     sources:
-      - {url: "https://cyberraiden.com/2026/08/23/sk-hynixs-1b-1%ce%b2-dram-node-the-companys-fifth-generation-10-nm-class-process-technology/", date: "2026-08-23", quote: "Die size 37.98 mm²", access: "full text"}
+      - {url: "https://files.futurememorystorage.com/proceedings/2025/20250807_DRAM-304-1_Jeongdong-Choe_Short-version.pdf#page=7", date: "2025-08-07", quote: "Die size 37.98 mm²", access: "full text"}
       - {url: "https://www.globenewswire.com/news-release/2025/02/25/3032114/14450/en/index.html", date: "2025-02-25", quote: "greater than 30% more bits-per-wafer output over the previous generation", access: "search snippet only"}
     note: "Estimate: gross dies = pi x 150^2 / A - pi x 300 / sqrt(2A). For D1b, A = 37.98 mm2 gives about 1750 dies, or about 1680 after edge exclusion. At 85-90% yield that is about 1450-1500 good 16 Gb dies, or about 24 Tb (3 TB) per wafer. D1z at 66 mm2 gives about 13 Tb, and 1-gamma at +30% gives about 31 Tb. Yields are assumed; no public data. HBM gets about 1/3-1/4 of this per wafer (TrendForce 3-4x wafer per GB)."
 

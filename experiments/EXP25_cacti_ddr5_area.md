@@ -64,3 +64,96 @@ cell area, the 50% convention in the original CACTI-3DD paper. It never supplies
 Budget one niced local job, a two-worker compiler, under one CPU-hour and no GPUs.
 Save configurations, unrounded derived data where available, upstream output and
 a small rerun driver. These are frozen cases, with no design-space search.
+
+## Results, 2026-12-06
+
+**The planar transfer fails.** CACTI predicts 55.43 and 58.97 mm² with the central
+scaling, 45.9% and 63.8% above the measured dies. Slower periphery scaling raises the
+predictions to 95.11 and 98.85 mm². All four errors exceed the preregistered 20%.
+The 22 nm starting point and the shorter and longer subarrays fail in the same
+direction [sim and measured, CACTI 7 and TechInsights, `results/EXP25/analysis.json`].
+
+| 16 Gb DDR5 die | Whole die [measured], mm² | Data and check cells [estimate], mm² | Bank circuits [sim and estimate], mm² | Die allowance [sim and estimate], mm² | Predicted whole die [sim and estimate], mm² |
+|---|---:|---:|---:|---:|---:|
+| SK hynix 1b | 37.98 | 22.82 | 18.65 | 13.96 | 55.43 |
+| Micron Y52K 1β | 36.00 | 24.28 | 19.84 | 14.85 | 58.97 |
+
+In the central run the simulated bank core, which includes cells and bank circuits,
+already exceeds the measured whole die (41.47 and 44.12 mm²). The modeled die-wide
+allowance rises above that core. The available area above the required bit cells is
+15.16 and 11.72 mm² in the two measured outlines, including every circuit, wire, seal
+and spare outside the nominal cell count [sim and estimate, same result]. The 50%
+analytic cell-share rule also overestimates both dies, at 45.63 and 48.55 mm²
+(+20.2% and +34.9%). Setting the simulator's die-wide allowance to zero after
+seeing the data could make one whole-die result look close, but core and whole-die
+areas represent different objects. The public report describes a measured
+floorplan with component dimensions behind access controls. The two public
+outlines cannot isolate a DDR5 interface area or verify a bank-circuit area.
+
+The old Micron DDR3 fixture reproduces 101.99 mm² versus the paper's measured
+100.22 mm², 1.8% high. The upstream four-die 50 nm Samsung fixture reports
+85.08 mm² per die, including 60.59 mm² of core before adding 0.235 mm² of
+through-silicon vias. The paper's 98.1 mm² target is a different 60 nm case, so
+that comparison is a build diagnostic [sim and paper, `results/EXP25/`, DATE 2012
+Table III]. The DDR5 configurations contain one die and omit via area. The
+3,200 MHz input is the simulator's DDR clock, which its burst timing doubles
+for the transfer rate. This experiment qualifies neither timing nor energy.
+
+**Decision.** Keep measured whole-die density bounds and the existing independent
+package and interface constraints for G4. Retain CACTI's output as a diagnostic.
+Replace the secondary SK hynix area and cell-size links with the original public
+report. Revisit component estimates with a measured floorplan and matched
+process inputs. The SRAM portion of CACTI 7 needs a separate macro anchor before
+it can affect search scores.
+
+### Sources and rerun
+
+- [measured, TechInsights FMS 2025 slide 7, teardown results](https://files.futurememorystorage.com/proceedings/2025/20250807_DRAM-304-1_Jeongdong-Choe_Short-version.pdf#page=7).
+  The SK hynix outline dimensions, 6.47 × 5.87 mm, independently reproduce 37.98 mm².
+  The slide associates the Micron cell with a 1β LPDDR5 die. SK hynix's separate
+  [public floorplan description](https://www.techinsights.com/blog/sk-hynix-h5cg4xbx-d1b-ddr5-dram-memory-floorplan-analysis)
+  identifies H5CG4XBX in the H5CG48BHBD-X030 package.
+- [measured, Micron Y52K primary teardown](https://www.techinsights.com/ja/node/57875).
+  Multiplying the full 6.35 × 5.67 mm dimensions gives 36.00 mm². The seal-to-seal
+  area is reported separately and the sealed outline was not used in the gate.
+- [vendor spec, Micron DDR5 core datasheet, on-die ECC](https://www.avnet.com/wcm/connect/2f26a223-3e44-46f9-bf91-cfb1c5889cd0/micron-ddr5-dram-datasheet.pdf?MOD=AJPERES#page=145).
+  An x8 device uses eight stored check bits per 128-bit word. Applying the storage
+  ratio to SK hynix is an explicit assumption. Subarray dimensions are fixed estimates.
+- [paper, Chen et al., CACTI-3DD, DATE 2012, Section III and Table III](https://past.date-conference.com/proceedings-archive/2017/pyear/PAPERS/2012/DATE12/PDFFILES/02.3_1.PDF#page=6).
+  [sim, CACTI 7 implementation](https://github.com/HewlettPackard/cacti/tree/1ffd8dfb10303d306ecd8d215320aea07651e878).
+  See `subarray.cc` for ECC, `Ucache.cc` for core area and via accounting, and
+  `io.cc` for the die allowance. The area extracted from the simulator has its
+  original print precision and the derived numbers are rounded here.
+
+AppleClang stopped on legacy literals in C++11 and on a constructor redeclaration
+in C++98. GCC 13.3.0 from the local EXP24 Ubuntu toolchain built the unchanged
+source. The archived upstream configurations omit fields used by the merged
+release. The driver supplies the bundled generic off-chip and capacity settings
+for the file entry point, corrects the stack fixture's second UCA line to NUCA
+and leaves the core experiment settings fixed. Undefined-behavior checking showed
+that this entry point reads the via projection before initializing it, and the
+unrelated MemCAD optimizer reads outside array bounds after printing the die results.
+For independent verification, the driver calls the original 3DD positional entry
+point with explicit via options and without MemCAD. It zero-fills otherwise unused
+legacy heap inputs for the sanitizer and halts on a sanitizer diagnostic. Every
+reported area, stack geometry and capacity matches between the two entry points.
+The seven cases and all saved output files reproduced exactly on a second invocation
+[measured, tool logs and `results/EXP25/`].
+
+Run in an aarch64 Linux shell with GCC 13, GNU make, Git and Python 3. Use a clean
+checkout of the pin under `ext/cacti7`. Override the upstream x86-only compiler
+flags at build time. Build separately or remove just the tool's object directory
+between the two builds.
+
+```sh
+make -C ext/cacti7 -j2 opt NTHREADS=1 CXX=g++ \
+  CXXFLAGS="-O2 -std=gnu++98 -DNTHREADS=1 -Wno-unknown-pragmas"
+cp ext/cacti7/cacti ext/exp25-run/cacti-linux
+# In a fresh copy of the same checkout, build the second executable.
+make -C ext/cacti7-sanitized -j2 opt NTHREADS=1 CXX=g++ \
+  CXXFLAGS="-O0 -g -fno-omit-frame-pointer -fsanitize=address,undefined -std=gnu++98 -DNTHREADS=1"
+cp ext/cacti7-sanitized/cacti ext/exp25-run/cacti-asan
+ASAN_OPTIONS=detect_leaks=0:malloc_fill_byte=0 UBSAN_OPTIONS=halt_on_error=1 \
+  python3 -B tools/exp25_cacti_area.py ext/cacti7 ext/exp25-run/cacti-linux results/EXP25 \
+  --verify-positional ext/exp25-run/cacti-asan
+```

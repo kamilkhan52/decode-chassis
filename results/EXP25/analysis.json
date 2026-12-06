@@ -1,0 +1,443 @@
+{
+  "cacti_commit": "1ffd8dfb10303d306ecd8d215320aea07651e878",
+  "primary_case": "ddr5_32nm_512r",
+  "error_limit": 0.2,
+  "anchors": {
+    "sk_hynix_1b": {
+      "die_mm2": 37.98,
+      "cell_um2": 0.00125,
+      "cell_scope": "DDR5"
+    },
+    "micron_1beta": {
+      "die_mm2": 36.0,
+      "cell_um2": 0.00133,
+      "cell_scope": "LPDDR5 process proxy"
+    }
+  },
+  "cases": {
+    "micron_ddr3": {
+      "gibit_total": 1.0,
+      "banks": 8.0,
+      "node_nm": 78.0,
+      "row_bits": 16384.0,
+      "burst_depth": 8.0,
+      "io_width": 4.0,
+      "ndwl": 16.0,
+      "ndbl": 16.0,
+      "rows": 512.0,
+      "columns": 1024.0,
+      "core_mm2": 72.5955,
+      "die_mm2": 101.992,
+      "cell_pct_of_die": 44.3425,
+      "dies": 1,
+      "payload_bits_per_die": 1073741824,
+      "cell_mm2": 45.22580260000001,
+      "paper_die_mm2": 100.22,
+      "signed_error": 0.017681101576531688
+    },
+    "samsung_ddr3_stack": {
+      "gibit_total": 8.0,
+      "banks": 8.0,
+      "node_nm": 50.0,
+      "row_bits": 8192.0,
+      "burst_depth": 8.0,
+      "io_width": 4.0,
+      "ndwl": 16.0,
+      "ndbl": 32.0,
+      "rows": 1024.0,
+      "columns": 512.0,
+      "core_mm2": 60.821,
+      "die_mm2": 85.0829,
+      "cell_pct_of_die": 43.8701,
+      "dies": 4,
+      "payload_bits_per_die": 2147483648,
+      "cell_mm2": 37.3259533129,
+      "tsv_mm2": 0.2352,
+      "core_without_tsv_mm2": 60.5858,
+      "paper_die_mm2": 98.1,
+      "signed_error": -0.1326921508664628
+    },
+    "ddr5_32nm_512r": {
+      "gibit_total": 16.0,
+      "banks": 32.0,
+      "node_nm": 32.0,
+      "row_bits": 8192.0,
+      "burst_depth": 16.0,
+      "io_width": 8.0,
+      "ndwl": 16.0,
+      "ndbl": 128.0,
+      "rows": 512.0,
+      "columns": 512.0,
+      "core_mm2": 197.22,
+      "die_mm2": 265.83,
+      "cell_pct_of_die": 39.707,
+      "dies": 1,
+      "payload_bits_per_die": 17179869184,
+      "cell_mm2": 105.55311809999999,
+      "transfers": {
+        "sk_hynix_1b": {
+          "cell_scale": 0.20345052083333334,
+          "payload_cells_mm2": 21.47483648,
+          "ecc_cells_mm2": 1.34217728,
+          "silicon_remainder_above_cell_area_mm2": 15.162986239999997,
+          "analytic_50pct_die_mm2": 45.634027520000004,
+          "central": {
+            "core_mm2": 41.46668899875,
+            "bank_circuits_mm2": 18.64967523875,
+            "die_allowance_mm2": 13.958740234374998,
+            "die_mm2": 55.425429233125,
+            "signed_error": 0.45933199665942626
+          },
+          "slower_periphery": {
+            "core_mm2": 64.163810634463,
+            "bank_circuits_mm2": 41.34679687446301,
+            "die_allowance_mm2": 30.946876538359543,
+            "die_mm2": 95.11068717282255,
+            "signed_error": 1.5042308365672081
+          },
+          "unscaled_periphery": {
+            "core_mm2": 114.483897493504,
+            "bank_circuits_mm2": 91.666883733504,
+            "die_allowance_mm2": 68.60999999999999,
+            "die_mm2": 183.093897493504,
+            "signed_error": 3.820797722314482
+          }
+        },
+        "micron_1beta": {
+          "cell_scale": 0.21647135416666666,
+          "payload_cells_mm2": 22.84922601472,
+          "ecc_cells_mm2": 1.42807662592,
+          "silicon_remainder_above_cell_area_mm2": 11.722697359360001,
+          "analytic_50pct_die_mm2": 48.55460528128,
+          "central": {
+            "core_mm2": 44.12055709467,
+            "bank_circuits_mm2": 19.84325445403,
+            "die_allowance_mm2": 14.852099609374996,
+            "die_mm2": 58.972656704044994,
+            "signed_error": 0.6381293528901386
+          },
+          "slower_periphery": {
+            "core_mm2": 66.92667894243255,
+            "bank_circuits_mm2": 42.64937630179254,
+            "die_allowance_mm2": 31.921819406155695,
+            "die_mm2": 98.84849834858824,
+            "signed_error": 1.7457916207941175
+          },
+          "unscaled_periphery": {
+            "core_mm2": 115.944186374144,
+            "bank_circuits_mm2": 91.666883733504,
+            "die_allowance_mm2": 68.60999999999999,
+            "die_mm2": 184.55418637414397,
+            "signed_error": 4.126505177059554
+          }
+        }
+      }
+    },
+    "ddr5_32nm_256r": {
+      "gibit_total": 16.0,
+      "banks": 32.0,
+      "node_nm": 32.0,
+      "row_bits": 8192.0,
+      "burst_depth": 16.0,
+      "io_width": 8.0,
+      "ndwl": 16.0,
+      "ndbl": 256.0,
+      "rows": 256.0,
+      "columns": 512.0,
+      "core_mm2": 219.76,
+      "die_mm2": 288.37,
+      "cell_pct_of_die": 36.6034,
+      "dies": 1,
+      "payload_bits_per_die": 17179869184,
+      "cell_mm2": 105.55322458,
+      "transfers": {
+        "sk_hynix_1b": {
+          "cell_scale": 0.20345052083333334,
+          "payload_cells_mm2": 21.47483648,
+          "ecc_cells_mm2": 1.34217728,
+          "silicon_remainder_above_cell_area_mm2": 15.162986239999997,
+          "analytic_50pct_die_mm2": 45.634027520000004,
+          "central": {
+            "core_mm2": 46.05246373833333,
+            "bank_circuits_mm2": 23.23544997833333,
+            "die_allowance_mm2": 13.958740234375004,
+            "die_mm2": 60.01120397270833,
+            "signed_error": 0.5800738276121205
+          },
+          "slower_periphery": {
+            "core_mm2": 74.33058803097407,
+            "bank_circuits_mm2": 51.513574270974075,
+            "die_allowance_mm2": 30.946876538359554,
+            "die_mm2": 105.27746456933363,
+            "signed_error": 1.7719184984026763
+          },
+          "unscaled_periphery": {
+            "core_mm2": 137.023897493504,
+            "bank_circuits_mm2": 114.20688373350399,
+            "die_allowance_mm2": 68.61000000000001,
+            "die_mm2": 205.633897493504,
+            "signed_error": 4.4142679698131655
+          }
+        },
+        "micron_1beta": {
+          "cell_scale": 0.21647135416666666,
+          "payload_cells_mm2": 22.84922601472,
+          "ecc_cells_mm2": 1.42807662592,
+          "silicon_remainder_above_cell_area_mm2": 11.722697359360001,
+          "analytic_50pct_die_mm2": 48.55460528128,
+          "central": {
+            "core_mm2": 48.99982141758666,
+            "bank_circuits_mm2": 24.722518776946664,
+            "die_allowance_mm2": 14.852099609375003,
+            "die_mm2": 63.85192102696166,
+            "signed_error": 0.7736644729711573
+          },
+          "slower_periphery": {
+            "core_mm2": 77.41374802004148,
+            "bank_circuits_mm2": 53.13644537940148,
+            "die_allowance_mm2": 31.92181940615571,
+            "die_mm2": 109.33556742619719,
+            "signed_error": 2.037099095172144
+          },
+          "unscaled_periphery": {
+            "core_mm2": 138.48418637414397,
+            "bank_circuits_mm2": 114.20688373350399,
+            "die_allowance_mm2": 68.61000000000001,
+            "die_mm2": 207.094186374144,
+            "signed_error": 4.752616288170667
+          }
+        }
+      }
+    },
+    "ddr5_32nm_1024r": {
+      "gibit_total": 16.0,
+      "banks": 32.0,
+      "node_nm": 32.0,
+      "row_bits": 8192.0,
+      "burst_depth": 16.0,
+      "io_width": 8.0,
+      "ndwl": 16.0,
+      "ndbl": 64.0,
+      "rows": 1024.0,
+      "columns": 512.0,
+      "core_mm2": 185.946,
+      "die_mm2": 254.555,
+      "cell_pct_of_die": 41.4657,
+      "dies": 1,
+      "payload_bits_per_die": 17179869184,
+      "cell_mm2": 105.553012635,
+      "transfers": {
+        "sk_hynix_1b": {
+          "cell_scale": 0.20345052083333334,
+          "payload_cells_mm2": 21.47483648,
+          "ecc_cells_mm2": 1.34217728,
+          "silicon_remainder_above_cell_area_mm2": 15.162986239999997,
+          "analytic_50pct_die_mm2": 45.634027520000004,
+          "central": {
+            "core_mm2": 39.172987826875,
+            "bank_circuits_mm2": 16.355974066875,
+            "die_allowance_mm2": 13.95853678385417,
+            "die_mm2": 53.13152461072917,
+            "signed_error": 0.39893429728091556
+          },
+          "slower_periphery": {
+            "core_mm2": 59.078617716616264,
+            "bank_circuits_mm2": 36.26160395661626,
+            "die_allowance_mm2": 30.94642548346175,
+            "die_mm2": 90.02504320007802,
+            "signed_error": 1.3703276250678784
+          },
+          "unscaled_periphery": {
+            "core_mm2": 103.209897493504,
+            "bank_circuits_mm2": 80.392883733504,
+            "die_allowance_mm2": 68.60900000000001,
+            "die_mm2": 171.818897493504,
+            "signed_error": 3.523930950329227
+          }
+        },
+        "micron_1beta": {
+          "cell_scale": 0.21647135416666666,
+          "payload_cells_mm2": 22.84922601472,
+          "ecc_cells_mm2": 1.42807662592,
+          "silicon_remainder_above_cell_area_mm2": 11.722697359360001,
+          "analytic_50pct_die_mm2": 48.55460528128,
+          "central": {
+            "core_mm2": 41.680059047795,
+            "bank_circuits_mm2": 17.402756407154996,
+            "die_allowance_mm2": 14.851883138020835,
+            "die_mm2": 56.531942185815836,
+            "signed_error": 0.5703317273837731
+          },
+          "slower_periphery": {
+            "core_mm2": 61.68128334434189,
+            "bank_circuits_mm2": 37.40398070370189,
+            "die_allowance_mm2": 31.921354141334163,
+            "die_mm2": 93.60263748567606,
+            "signed_error": 1.6000732634910015
+          },
+          "unscaled_periphery": {
+            "core_mm2": 104.670186374144,
+            "bank_circuits_mm2": 80.392883733504,
+            "die_allowance_mm2": 68.60900000000001,
+            "die_mm2": 173.279186374144,
+            "signed_error": 3.813310732615111
+          }
+        }
+      }
+    },
+    "ddr5_22nm_512r": {
+      "gibit_total": 16.0,
+      "banks": 32.0,
+      "node_nm": 22.0,
+      "row_bits": 8192.0,
+      "burst_depth": 16.0,
+      "io_width": 8.0,
+      "ndwl": 16.0,
+      "ndbl": 128.0,
+      "rows": 512.0,
+      "columns": 512.0,
+      "core_mm2": 74.9199,
+      "die_mm2": 96.539,
+      "cell_pct_of_die": 34.4526,
+      "dies": 1,
+      "payload_bits_per_die": 17179869184,
+      "cell_mm2": 33.260195513999996,
+      "transfers": {
+        "sk_hynix_1b": {
+          "cell_scale": 0.6456611570247934,
+          "payload_cells_mm2": 21.47483648,
+          "ecc_cells_mm2": 1.34217728,
+          "silicon_remainder_above_cell_area_mm2": 15.162986239999997,
+          "analytic_50pct_die_mm2": 45.634027520000004,
+          "central": {
+            "core_mm2": 49.71504659818182,
+            "bank_circuits_mm2": 26.89803283818182,
+            "die_allowance_mm2": 13.958613119834714,
+            "die_mm2": 63.67365971801654,
+            "signed_error": 0.6765049952084399
+          },
+          "slower_periphery": {
+            "core_mm2": 56.29182906000397,
+            "bank_circuits_mm2": 33.47481530000397,
+            "die_allowance_mm2": 17.37160478767056,
+            "die_mm2": 73.66343384767453,
+            "signed_error": 0.9395322234774759
+          },
+          "unscaled_periphery": {
+            "core_mm2": 64.476687019776,
+            "bank_circuits_mm2": 41.659673259776,
+            "die_allowance_mm2": 21.619100000000003,
+            "die_mm2": 86.095787019776,
+            "signed_error": 1.2668716961499737
+          }
+        },
+        "micron_1beta": {
+          "cell_scale": 0.6869834710743802,
+          "payload_cells_mm2": 22.84922601472,
+          "ecc_cells_mm2": 1.42807662592,
+          "silicon_remainder_above_cell_area_mm2": 11.722697359360001,
+          "analytic_50pct_die_mm2": 48.55460528128,
+          "central": {
+            "core_mm2": 52.89680958046546,
+            "bank_circuits_mm2": 28.619506939825456,
+            "die_allowance_mm2": 14.851964359504136,
+            "die_mm2": 67.7487739399696,
+            "signed_error": 0.8819103872213776
+          },
+          "slower_periphery": {
+            "core_mm2": 58.80670037603382,
+            "bank_circuits_mm2": 34.52939773539382,
+            "die_allowance_mm2": 17.91887559766393,
+            "die_mm2": 76.72557597369774,
+            "signed_error": 1.1312659992693819
+          },
+          "unscaled_periphery": {
+            "core_mm2": 65.936975900416,
+            "bank_circuits_mm2": 41.659673259776,
+            "die_allowance_mm2": 21.619100000000003,
+            "die_mm2": 87.556075900416,
+            "signed_error": 1.4321132194560002
+          }
+        }
+      }
+    },
+    "ddr5_32nm_512r_generic_ecc": {
+      "gibit_total": 16.0,
+      "banks": 32.0,
+      "node_nm": 32.0,
+      "row_bits": 8192.0,
+      "burst_depth": 16.0,
+      "io_width": 8.0,
+      "ndwl": 16.0,
+      "ndbl": 128.0,
+      "rows": 512.0,
+      "columns": 512.0,
+      "core_mm2": 213.961,
+      "die_mm2": 291.147,
+      "cell_pct_of_die": 40.7861,
+      "dies": 1,
+      "payload_bits_per_die": 17179869184,
+      "cell_mm2": 118.74750656699999,
+      "transfers": {
+        "sk_hynix_1b": {
+          "cell_scale": 0.20345052083333334,
+          "payload_cells_mm2": 21.47483648,
+          "ecc_cells_mm2": 1.34217728,
+          "silicon_remainder_above_cell_area_mm2": 15.162986239999997,
+          "analytic_50pct_die_mm2": 45.634027520000004,
+          "central": {
+            "core_mm2": 42.18829960802084,
+            "bank_circuits_mm2": 19.371285848020836,
+            "die_allowance_mm2": 15.703531901041663,
+            "die_mm2": 57.891831509062506,
+            "signed_error": 0.5242714983955374
+          },
+          "slower_periphery": {
+            "core_mm2": 65.76363941979142,
+            "bank_circuits_mm2": 42.94662565979142,
+            "die_allowance_mm2": 34.81512334193003,
+            "die_mm2": 100.57876276172145,
+            "signed_error": 1.6482033375914025
+          },
+          "unscaled_periphery": {
+            "core_mm2": 118.030757960192,
+            "bank_circuits_mm2": 95.21374420019201,
+            "die_allowance_mm2": 77.18599999999998,
+            "die_mm2": 195.21675796019198,
+            "signed_error": 4.1399883612478146
+          }
+        },
+        "micron_1beta": {
+          "cell_scale": 0.21647135416666666,
+          "payload_cells_mm2": 22.84922601472,
+          "ecc_cells_mm2": 1.42807662592,
+          "silicon_remainder_above_cell_area_mm2": 11.722697359360001,
+          "analytic_50pct_die_mm2": 48.55460528128,
+          "central": {
+            "core_mm2": 44.88835078293417,
+            "bank_circuits_mm2": 20.61104814229417,
+            "die_allowance_mm2": 16.708557942708328,
+            "die_mm2": 61.59690872564249,
+            "signed_error": 0.711025242378958
+          },
+          "slower_periphery": {
+            "core_mm2": 68.57690834450874,
+            "bank_circuits_mm2": 44.29960570386874,
+            "die_allowance_mm2": 35.91193051571977,
+            "die_mm2": 104.4888388602285,
+            "signed_error": 1.9024677461174582
+          },
+          "unscaled_periphery": {
+            "core_mm2": 119.49104684083201,
+            "bank_circuits_mm2": 95.21374420019201,
+            "die_allowance_mm2": 77.18599999999998,
+            "die_mm2": 196.677046840832,
+            "signed_error": 4.463251301134222
+          }
+        }
+      }
+    }
+  },
+  "positional_verified": true,
+  "planar_gate_passed": false
+}

@@ -19,8 +19,8 @@ assert d["area_admission"]["admitted"] is False
 fc, R = d["figure6_build_control"], d["results"]
 
 rows = []  # (label, measured, central, lo, hi, error)
-for key, lab, m, s, e in [("A100", "A100 (build control)", 822.7, 826.8, 0.005),
-                          ("MI210", "MI210 (build control)", 720.0, 666.2, -0.075)]:
+for key, lab, m, s, e in [("A100", "A100 (tool’s own check)", 822.7, 826.8, 0.005),
+                          ("MI210", "MI210 (tool’s own check)", 720.0, 666.2, -0.075)]:
     b = fc[key]
     close(b["real_whole_outline_mm2"], m, 0.06, f"{key} measured"); close(b["sim_total_mm2"], s, 0.06, f"{key} sim")
     close(b["error_vs_whole_outline"], e, 0.0006, f"{key} error")
@@ -56,7 +56,7 @@ ax.set_yticks(range(len(rows)))
 ax.set_yticklabels([r[0] for r in rows], fontsize=26, color=INK)
 ax.tick_params(axis="y", length=0)
 ax.set_ylim(len(rows) - 0.5, -0.5)
-ax.set_xlim(0, 2900)
+ax.set_xlim(0, 2990)
 ax.set_xticks(range(0, 2001, 400))
 ax.set_xlabel("Whole-package silicon area (mm²)", fontsize=26)
 ax.spines["left"].set_visible(False)
@@ -67,5 +67,5 @@ handles = [Patch(color=BLUE, label="LLMCompass central"),
            Patch(color="#eaf3e4", label=f"±{GATE * 100:.0f}% admission band")]
 fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=4, fontsize=24,
            handlelength=1.3, columnspacing=1.4, handletextpad=0.4)
-fig.subplots_adjust(left=0.205, right=0.985, bottom=0.15, top=0.88)
+fig.subplots_adjust(left=0.245, right=0.985, bottom=0.15, top=0.88)
 save(fig, "fig_llmcompass_area", tight=False)

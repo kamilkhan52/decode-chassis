@@ -72,20 +72,21 @@ for y, (label, key, pre, lay, (cx, cy), scale, worst_s, mid_q) in zip(ys, ROWS):
     close(recomputed, worst_s, 0.05, f"{lay} at {scale}x area")
     ax2.annotate("", xy=(worst_s, y), xytext=(exact, y),
                  arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=3, mutation_scale=28, shrinkA=14, shrinkB=12))
-    ax2.plot(exact, y, "o", markersize=20, markerfacecolor="white", markeredgecolor=RED, markeredgewidth=3.5,
-             zorder=3)
+    dy = 0.22 if abs(exact - worst_s) < 0.15 else 0.0   # 2x2: exact and scaled routes nearly coincide
+    ax2.plot(exact, y - dy, "o", markersize=20, markerfacecolor="none", markeredgecolor=RED, markeredgewidth=3.5,
+             zorder=4)
     ax2.plot(worst_s, y, "o", markersize=20, color=BLUE, zorder=3)
     fails_port = "fail" in str(e28["layouts"][lay]["typical_density"]["faces"])
-    txt = "exact: port too narrow" if exact <= BUMP_LIMIT else f"{exact:.2f} exact"
+    txt = "exact size:\nport too narrow" if exact <= BUMP_LIMIT else f"{exact:.2f} exact"
     ax2.text(max(exact, BUMP_LIMIT) + 0.12, y, txt, va="center", ha="left", color=RED, fontsize=26)
     ax2.text(worst_s - 0.14, y, f"+{round((scale - 1) * 100):d} % area", va="center", ha="right", color=BLUE,
              fontsize=26)
 
 axs.set_xlim(0, 1)
-axs.set_ylim(len(ROWS) - 0.5, -1.3)
+axs.set_ylim(len(ROWS) - 0.5, -1.7)
 axs.axis("off")
 for ax in (ax1, ax2):
-    ax.set_ylim(len(ROWS) - 0.5, -1.3)
+    ax.set_ylim(len(ROWS) - 0.5, -1.7)
     ax.grid(axis="x", color=GRID)
     ax.spines["left"].set_visible(False)
 ax1.set_yticks(ys, [r[0] for r in ROWS])
@@ -96,7 +97,7 @@ ax1.set_xlim(0.60, 1.04)
 ax1.set_xticks([0.6, 0.7, 0.8, 0.9, 1.0])
 ax1.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}×"))
 ax1.axvline(1.0, color=INK2, linewidth=2.6, zorder=2)
-ax1.text(0.99, -0.95, "parity", ha="right", va="center", color=INK2, fontsize=26)
+ax1.text(0.99, -1.2, "parity", ha="right", va="center", color=INK2, fontsize=26)
 ax1.set_xlabel("Chassis ÷ HGX B300,\ntokens per four-year $", fontsize=26)
 
 ax2.set_xlim(20.8, 25.8)
@@ -104,14 +105,15 @@ ax2.set_xticks([21, 22, 23, 24, 25])
 ax2.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
 ax2.axvline(BUMP_LIMIT, color=RED, linewidth=2.6, linestyle=(0, (5, 3)), zorder=2)
 ax2.axvline(REACH, color=INK2, linewidth=2.6, zorder=2)
-ax2.text(BUMP_LIMIT + 0.08, -0.95, f"bump to bump {BUMP_LIMIT:.2f}", ha="left", va="center", color=RED, fontsize=26)
-ax2.text(REACH - 0.08, -0.45, "centre to centre 25", ha="right", va="center", color=INK2, fontsize=26)
-ax2.set_xlabel("Worst memory-link route,\ncentreline (mm)", fontsize=26)
+ax2.text(BUMP_LIMIT + 0.08, -1.2, f"memory-link reach,\nedge to edge {BUMP_LIMIT:.2f}", ha="left", bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1), va="center", color=RED, fontsize=26)
+ax2.text(REACH - 0.08, -0.52, "centre to centre 25", ha="right", va="center", color=INK2, fontsize=26,
+         bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1))
+ax2.set_xlabel("Longest die-to-memory link,\ncentre to centre (mm)", fontsize=26)
 
 fig.subplots_adjust(left=0.025, right=0.985, top=0.97, bottom=0.22)
 # shift sketches column left of tick labels: place it via its own axes position
 p = axs.get_position()
-axs.set_position([0.075, p.y0, 0.05, p.height])
+axs.set_position([0.01, p.y0, 0.045, p.height])
 p1 = ax1.get_position()
 ax1.set_position([0.345, p1.y0, 0.27, p1.height])
 p2 = ax2.get_position()

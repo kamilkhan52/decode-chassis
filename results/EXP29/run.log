@@ -1,1 +1,18 @@
 regression: 16/16 commodity designs identical; 0 custom designs rose
+grid 3640 points, 1063 s
+Traceback (most recent call last):
+  File "/Users/kamil/decode-chassis/tools/exp29_rescore.py", line 226, in <module>
+    main()
+  File "/Users/kamil/decode-chassis/tools/exp29_rescore.py", line 180, in main
+    best = detail(feas[0]) if feas else None
+  File "/Users/kamil/decode-chassis/tools/exp29_rescore.py", line 164, in detail
+    h = ev.heldout(v)
+  File "/Users/kamil/decode-chassis/search/evaluator.py", line 479, in heldout
+    d = validate(d)
+  File "/Users/kamil/decode-chassis/search/evaluator.py", line 149, in validate
+    out = _validate_one(d, E)
+  File "/Users/kamil/decode-chassis/search/evaluator.py", line 177, in _validate_one
+    out = dict(memory=mem, device=validate_device(d["device"], E), capacity_gb_per_unit=None, pin_rate_gbps=None)
+  File "/Users/kamil/decode-chassis/search/device.py", line 165, in validate_device
+    raise ValueError("device.d2d_tbps_per_mm is derived on the standard package (v5): declare link_rate_gts "
+ValueError: device.d2d_tbps_per_mm is derived on the standard package (v5): declare link_rate_gts (one of (16, 24)) and the evaluator uses the fewest whole x16 UCIe-S modules

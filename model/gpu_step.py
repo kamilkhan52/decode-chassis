@@ -244,6 +244,11 @@ def _attn_width(tp: int, dpattn: bool, attn_tp: int | None) -> int:
     return attn_tp or 1
 
 
+def attained_memory_bw(hw: dict, memory_efficiency: float) -> float:
+    """Apply DRAM efficiency before an optional serial link and in-flight-window cap."""
+    return min(hw["bw"] * memory_efficiency, hw.get("memory_bw_cap", float("inf")))
+
+
 def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool, batch: float,
               ctx: float, P: Params, agg: bool = False, isl: int = 0, osl: int = 1,
               attn_tp: int | None = None, draft: int = 0, _tok: int = 1, _half: bool = False) -> StepBreakdown:
@@ -266,7 +271,7 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
         L, a_w = m["layers"], _attn_width(tp, dpattn, attn_tp)
         B = max(batch, 1.0)
         rate = hw[pr.other_rate] if pr.other_rate != "fp4" else (hw["fp4"] or hw["fp8"])
-        bw = hw["bw"] * P.eta_mem
+        bw = attained_memory_bw(hw, P.eta_mem)
         t_lm = max(p.lm_head * 2.0 / a_w / bw, 2 * B * p.lm_head / tp / (rate * P.eta_gemm))
         eh = 2 * m["hidden"] ** 2                                     # MTP input projection (2h -> h)
         t_eh = max(eh * pr.other_b / a_w / bw, 2 * B * eh / tp / (rate * P.eta_gemm))
@@ -286,9 +291,9 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
     a = _attn_width(tp, dpattn, attn_tp)
     B = max(batch, 1.0)
     T = B * _tok                      # tokens processed per step (B x (d+1) when verifying MTP drafts)
-    bw = hw["bw"] * P.eta_mem
+    bw = attained_memory_bw(hw, P.eta_mem)
     p2 = hw.get("pool2")                    # second memory type holding the KV cache (see max_batch)
-    bw_kv = p2["bw"] * P.eta_mem if p2 else bw
+    bw_kv = attained_memory_bw(p2, P.eta_mem) if p2 else bw
     rate = {k: hw[k] for k in ("fp8", "bf16")}
     rate["fp4"] = hw["fp4"] or hw["fp8"]
     bound = {}

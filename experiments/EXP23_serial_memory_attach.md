@@ -51,3 +51,13 @@ endpoint anchor, buffer validation and routing check.
 - This is a fixed-candidate comparison and a sensitivity analysis. Keep EXP14's archived
   evaluator and rankings reproducible. OpenEvolve is required for a later design-space search.
   Local budget ≤1 CPU-hour. No GPU, no remote compute and no purchases.
+
+### Evidence freeze before running
+
+Use the four-slot Astera Leo topology for Gen5 and three four-channel Leo 2 endpoints per compute
+chip for Gen6. Fill four slots per endpoint in both comparisons. Gen5 uses two channels at 2DPC,
+Gen6 uses four at 1DPC. The Power10 Redbook confirms that the capacity-matched 16 GB DDR4 DDIMM
+exists. One OMI link drives each of the twelve modules. Procurement availability of Leo 2 is
+unverified. Gen7 gets a link-only calculation across the same channels. Timing uses the documented
+evaluator setting of 0.62 DRAM efficiency, 53 µs per layer and a 1× collective factor. The window
+calculation also shows the saturated bandwidth-delay product at nominal DRAM timing.

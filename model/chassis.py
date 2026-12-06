@@ -18,6 +18,7 @@ from dataclasses import dataclass, asdict, replace
 
 import yaml
 
+from model import memory_attach
 from model.gpu_baseline import fitted_params
 from model.gpu_step import Params, max_batch, step_time
 
@@ -58,23 +59,40 @@ class Design:
     # Second memory type for the KV cache (search S1 system-level widening, 2026-12-05 session 8):
     # (memory, units per chip, GB per unit, placement "kv" | "latent"). The first memory then holds the weights only.
     mem2: tuple | None = None
+    serial: memory_attach.SerialAttach | None = None
 
     def label(self) -> str:
         t = f", NAND {self.nand[0]} {self.nand[1]} ch x {self.nand[2]} dies" if self.nand else ""
         if self.mem2:
             t += f", KV on {self.mem2[1]} {self.mem2[0]} units of {self.mem2[2]:g} GB ({self.mem2[3]})"
+        if self.serial:
+            t += f", {self.serial.profile} ({self.serial.dimms_per_endpoint} DIMMs per endpoint)"
         return (f"{self.chips} chips x {self.units} {self.mem} units of {self.cap_gb:g} GB, "
                 f"{self.flop_per_byte:g} FLOP/B, {self.lanes} lanes{t}")
 
 
-def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
+def build(d: Design, scen: str = "mid", I: dict = INPUTS, *,
+          serial_inputs: dict | None = None, link_scen: str | None = None,
+          energy_scen: str | None = None) -> dict | None:
     """Size, price and power one design. Returns None if it violates a hard limit."""
     M = I["memory"][d.mem]
     S, F, Y, E = I["silicon"], I["fabric"], I["system"], I["envelope"]
     g = lambda x: _pick(x, scen)
-    if d.units > M["max_units_per_chip"]:
-        return None
-    bw = d.units * M["unit_gbs"] * 1e9                       # B/s per chip
+    port = None
+    if d.serial:
+        if d.mem != "ddr5_rdimm" or d.mem2 or d.nand:
+            return None
+        port = memory_attach.size(d.serial, d.units, d.cap_gb, serial_inputs or memory_attach.load_inputs(),
+                                  scen, link_scen=link_scen, energy_scen=energy_scen)
+        if port is None:
+            return None
+        bw = port["endpoints"] * port["dram_gbs_per_endpoint"] * 1e9
+        memory_phy_mm2, memory_edge_mm = port["host_area_mm2"], port["host_edge_mm"]
+    else:
+        if d.units > M["max_units_per_chip"]:
+            return None
+        bw = d.units * M["unit_gbs"] * 1e9                   # B/s per chip
+        memory_phy_mm2, memory_edge_mm = d.units * g(M["phy_mm2"]), d.units * g(M["shoreline_mm"])
     bw2, u2, M2 = 0.0, 0, None
     if d.mem2:                                                # second memory type (KV cache)
         if d.nand:
@@ -85,10 +103,10 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
         bw2 = u2 * M2["unit_gbs"] * 1e9
     fp8 = d.flop_per_byte * (bw + bw2)                        # FLOP/s per chip (per byte/s of all its memory)
     lanes = d.lanes if d.chips > 1 else 0
-    area = (g(S["base_mm2"]) + d.units * g(M["phy_mm2"]) + lanes * g(F["serdes_mm2_per_lane"])
+    area = (g(S["base_mm2"]) + memory_phy_mm2 + lanes * g(F["serdes_mm2_per_lane"])
             + fp8 / 1e12 / g(S["fp8_tflops_per_mm2"]))
     # Pad-limited dies: memory interfaces and SerDes need die edge. Grow the die until its usable perimeter fits.
-    shore = d.units * g(M["shoreline_mm"]) + lanes * g(F["serdes_shoreline_mm"])
+    shore = memory_edge_mm + lanes * g(F["serdes_shoreline_mm"])
     if M2:
         area += u2 * g(M2["phy_mm2"])
         shore += u2 * g(M2["shoreline_mm"])
@@ -117,26 +135,34 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
     # Power at full load: compute, memory traffic at peak, SerDes both directions, 20 W misc per chip.
     p_compute = fp8 / 1e12 * g(S["fp8_w_per_tflops"])
     p_mem = bw * 8 * g(M["io_pj_per_bit"]) * 1e-12 + (bw2 * 8 * g(M2["io_pj_per_bit"]) * 1e-12 if M2 else 0.0)
+    remote_w = 0.0
+    if port:
+        p_mem = port["host_phy_w"] + port["host_protocol_w"]
+        remote_w = port["endpoint_w"] + port["dram_w"]
     p_link = lanes * 2 * F["lane_gbs"] * 1e9 * 8 * g(F["serdes_pj_per_bit"]) * 1e-12
     chip_w = p_compute + p_mem + p_link + 20 + nx["w"]
     # Board area: package (die + 25 mm margin each side) plus memory footprint.
     pkg_mm2 = (math.sqrt(area) + 50) ** 2
     board_mm2 = pkg_mm2 + d.units * g(M["board_mm2_per_unit"]) + nx["board_mm2"] + (u2 * g(M2["board_mm2_per_unit"]) if M2 else 0.0)
+    if port:
+        board_mm2 += port["board_mm2"]
     n = d.chips
     switch_lanes = n * lanes
-    power = n * chip_w + switch_lanes * g(F["switch_w_per_lane"]) + g(Y["host_w"])
+    power = n * (chip_w + remote_w) + switch_lanes * g(F["switch_w_per_lane"]) + g(Y["host_w"])
     board_m2 = n * board_mm2 / 1e6
     if power > E["power_w"] or board_m2 > E["rack_units"] * g(E["board_m2_per_u"]):
         return None
     parts = dict(
         chips=n * chip_usd,
         memory=n * mem_usd,
-        boards=board_m2 * g(Y["board_usd_per_m2"]) + n * chip_w * g(Y["vrm_usd_per_w"]),
+        boards=board_m2 * g(Y["board_usd_per_m2"]) + n * (chip_w + remote_w) * g(Y["vrm_usd_per_w"]),
         fabric=switch_lanes * g(F["switch_usd_per_lane"]),
         host=g(Y["host_usd"]),
         power_cooling=power * g(Y["psu_cooling_usd_per_w"]),
         mechanical=g(Y["mechanical_usd"]),
     )
+    if port:
+        parts["memory_controllers"] = n * port["endpoint_usd"]
     bom = sum(parts.values())
     price = bom * (1 + g(Y["oem_margin"]))
     dev = dict(bw=bw, cap=mem_gb * 1e9, fp4=2 * fp8, fp8=fp8, bf16=fp8 / 2,
@@ -146,9 +172,13 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS) -> dict | None:
         dev["kv_tier"] = kv
     if M2:
         dev["pool2"] = dict(bw=bw2, cap=mem2_gb * 1e9, placement=d.mem2[3])
+    if port:
+        dev["memory_bw_cap"] = port["endpoints"] * min(port["payload_gbs_per_endpoint"],
+                                                      port["window_gbs_per_endpoint"]) * 1e9
     return dict(design=d, scen=scen, die_mm2=area, pad_limited=pad_limited, die_usd=die_usd, chip_usd=chip_usd, chip_w=chip_w,
                 mem_gb_total=n * (mem_gb + mem2_gb), bw_total_tbs=n * (bw + bw2) / 1e12, fp8_total_pf=n * fp8 / 1e15,
-                power_w=power, board_m2=board_m2, parts=parts, bom_usd=bom, price_usd=price, device=dev)
+                power_w=power, board_m2=board_m2, parts=parts, bom_usd=bom, price_usd=price, device=dev,
+                memory_edge_mm=memory_edge_mm, die_edge_mm=shore, serial=port)
 
 
 def chassis_params(scen: str = "mid", tau_layer_us: float | None = None, coll_factor: float | None = None,
@@ -267,6 +297,8 @@ def design_space(I: dict = INPUTS):
 
 def as_row(b: dict, ev: dict | None) -> dict:
     d = asdict(b["design"])
+    if d["serial"] is None:
+        del d["serial"]
     row = dict(**d, scen=b["scen"], die_mm2=round(b["die_mm2"], 1), pad_limited=b["pad_limited"], chip_usd=round(b["chip_usd"]),
                chip_w=round(b["chip_w"]), mem_tb=round(b["mem_gb_total"] / 1e3, 3),
                bw_tbs=round(b["bw_total_tbs"], 2), fp8_pf=round(b["fp8_total_pf"], 2), power_kw=round(b["power_w"] / 1e3, 2),

@@ -56,6 +56,9 @@ def settings(mk: str = "deepseek_v3") -> dict:
                              "fit", "mid", "mid"),
         "d_static_pess": (replace(c22, name="dsp", imb_pts=pts(IMB["static_pess"][fam]), replicas_ch=0.0),
                           "fit", "mid", "mid"),
+        # post hoc (deviation 1): partial overlap
+        **{f"p_overlap_{int(w * 100)}": (replace(c22, name=f"po{w}", overlap_frac=w), "fit", "mid", "mid")
+           for w in (0.5, 0.75, 0.9)},
         "adv22": (replace(a, name="adv22", draft_experts_hbm=True, imb_pts=drift, replicas_ch=IMB["replicas"],
                           gemm_scale_ch=0.5), "adv", "mid", "mid"),
     }

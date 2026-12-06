@@ -1,0 +1,50 @@
+{
+ "model": "deepseek_v3",
+ "isl": 8192,
+ "u": 35,
+ "setting": "s7_net_eq",
+ "b300": {
+  "tok_s": 29293.33443240731,
+  "per_4yr_usd": 0.05708443487660197,
+  "per_kw": 2092.3810308862367,
+  "layout": "tp8 ep8 dp=True a1 d1 B=837",
+  "kv_limited": false,
+  "ms": {
+   "nonexpert": 3.3110509997136117,
+   "expert": 7.544077373538189,
+   "attn": 21.59083475828699,
+   "comm": 6.460116746615292,
+   "fixed": 9.03393319485692,
+   "draft": 0.8701096699192761
+  },
+  "batch": 836.9524123536742,
+  "tp": 8
+ },
+ "best": {
+  "tok_s": 45442.38537229057,
+  "S": 1278.9593690502975,
+  "tpot_ms": 28.144635422905626,
+  "mode": "pingpong",
+  "draft": 1,
+  "gpu_layout": "tp1",
+  "gpu_ms": 42.99926791856773,
+  "net_ms": 20.496564629619666,
+  "chassis_ms": 19.579616405138456,
+  "N": 1,
+  "links": 8,
+  "cost4_usd": 689860.1577271025,
+  "kw": 21.530624,
+  "per_4yr_usd": 0.06587187977634569,
+  "per_kw": 2110.593049801556,
+  "design": "32 chips x 16 gddr7 units of 2 GB, 120 FLOP/B, 4 lanes",
+  "mem": "gddr7",
+  "flop_per_byte": 120,
+  "chips": 32,
+  "chassis_price_usd": 93273.81839910247,
+  "chassis_kw": 7.050624,
+  "imbalance": 1.2
+ },
+ "ratio_4yr": 1.1539376700275534,
+ "ratio_kw": 1.008703968658904,
+ "ratio_tok_s": 1.551287562607332
+}

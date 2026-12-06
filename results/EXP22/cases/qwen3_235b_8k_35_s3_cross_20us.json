@@ -1,0 +1,50 @@
+{
+ "model": "qwen3_235b",
+ "isl": 8192,
+ "u": 35,
+ "setting": "s3_cross_20us",
+ "b300": {
+  "tok_s": 19830.343917178358,
+  "per_4yr_usd": 0.0386437391937344,
+  "per_kw": 1416.4531369413112,
+  "layout": "tp8 ep8 dp=True a1 d0 B=567",
+  "kv_limited": false,
+  "ms": {
+   "nonexpert": 1.3120583390485823,
+   "expert": 4.657755488424235,
+   "attn": 9.735882841634192,
+   "comm": 2.370778605177195,
+   "fixed": 10.494953297143317,
+   "draft": 0.0
+  },
+  "batch": 566.5812547765038,
+  "tp": 8
+ },
+ "best": {
+  "tok_s": 37443.29683527371,
+  "S": 1037.4800824575127,
+  "tpot_ms": 27.70803241556838,
+  "mode": "pingpong",
+  "draft": 0,
+  "gpu_layout": "tp1",
+  "gpu_ms": 22.7678166981655,
+  "net_ms": 5.632444052819319,
+  "chassis_ms": 11.951707904326028,
+  "N": 1,
+  "links": 8,
+  "cost4_usd": 689860.1577271025,
+  "kw": 21.530624,
+  "per_4yr_usd": 0.05427664783343767,
+  "per_kw": 1739.0716049508694,
+  "design": "32 chips x 16 gddr7 units of 2 GB, 120 FLOP/B, 4 lanes",
+  "mem": "gddr7",
+  "flop_per_byte": 120,
+  "chips": 32,
+  "chassis_price_usd": 93273.81839910247,
+  "chassis_kw": 7.050624,
+  "imbalance": 1.2
+ },
+ "ratio_4yr": 1.4045392336732765,
+ "ratio_kw": 1.2277650136073126,
+ "ratio_tok_s": 1.888181919166709
+}

@@ -48,6 +48,7 @@ class Setting:
     imb_pts: tuple = ()           # ((chips_a, factor_a), (chips_b, factor_b)): busiest/mean load, log-linear in chips
     expert_cv: float = 0.0        # coefficient of variation of per-expert token load within a step (routing skew)
     replicas_ch: float = 0.0      # redundant expert copies on the chassis as a fraction of E (EPLB); costs capacity and reads
+    overlap_frac: float = 1.0     # EXP22 post hoc: share of ping-pong's saving over serial timing actually achieved
     draft_experts_hbm: bool = False   # charge the MTP draft layer's routed experts to B300's HBM (they stay on the GPU)
 
 
@@ -345,9 +346,13 @@ def best_reverse(tables: list[dict], b: dict, model_key: str, prec: str, tpot: f
         S = T["S"]
         ce = lambda x: chassis_expert_time(b, model_key, prec, x, tok, N, st, eta_gemm)
         nt = lambda x: expert_net_time(model_key, prec, x, tok, N, st)
-        modes = [("serial", T["g_full"] + nt(S) + ce(S))]
+        t_ser = T["g_full"] + nt(S) + ce(S)
+        modes = [("serial", t_ser)]
         if st.pingpong:
-            modes.append(("pingpong", 2 * np.maximum(T["g_half"], nt(S / 2) + ce(S / 2))))
+            t_pp = 2 * np.maximum(T["g_half"], nt(S / 2) + ce(S / 2))
+            if st.overlap_frac < 1.0:      # EXP22 post hoc: only part of the overlap is realised
+                t_pp = t_pp + (1 - st.overlap_frac) * np.maximum(t_ser - t_pp, 0.0)
+            modes.append(("pingpong", t_pp))
         ingress = S * tok * p.n_moe_layers * m["hidden"] * 3.0 * m["active_experts"]   # fan-out to expert chips
         for name, t in modes:
             tp_ = t / T["acc"]

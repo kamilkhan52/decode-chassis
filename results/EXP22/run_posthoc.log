@@ -1,0 +1,6 @@
+/Users/kamil/decode-chassis/model/split_decode.py:354: RuntimeWarning: invalid value encountered in subtract
+  t_pp = t_pp + (1 - st.overlap_frac) * np.maximum(t_ser - t_pp, 0.0)
+/Users/kamil/decode-chassis/model/split_decode.py:354: RuntimeWarning: invalid value encountered in subtract
+  t_pp = t_pp + (1 - st.overlap_frac) * np.maximum(t_ser - t_pp, 0.0)
+/Users/kamil/decode-chassis/model/split_decode.py:354: RuntimeWarning: invalid value encountered in subtract
+  t_pp = t_pp + (1 - st.overlap_frac) * np.maximum(t_ser - t_pp, 0.0)

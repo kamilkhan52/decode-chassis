@@ -62,7 +62,7 @@ CUSTOM = dict(memory="custom_dram", device=dict(package="standard", die_capacity
                                     dict(link_rate_gts=32),              # v5: no DRAM-process NRZ precedent above 24
                                     dict(bit_density_gbit_mm2=0.7), dict(die_capacity_gbit=64),
                                     dict(package="hybrid"),
-                                    dict(die_capacity_gbit=8, bit_density_gbit_mm2=0.25, bandwidth_per_die_gbs=150, link_rate_gts=16, bit_density_gbit_mm2=0.19)])  # above 4 modules at 16 GT/s
+                                    dict(die_capacity_gbit=8, bandwidth_per_die_gbs=150, link_rate_gts=16, bit_density_gbit_mm2=0.19)])  # above 4 modules at 16 GT/s
 def test_custom_device_rejects(change):
     with pytest.raises((ValueError, KeyError)):
         ev.validate({**CUSTOM, "device": {**CUSTOM["device"], **change}})
@@ -126,7 +126,8 @@ def test_column_path_limit_v4():
     assert column_path_limit_gbs(0.565) == column_path_limit_gbs(0.431) == 51.2
     assert column_path_limit_gbs(0.25) == 120.0 and column_path_limit_gbs(0.198) == 150.0
     for dens, bw in ((0.431, 51.2), (0.25, 120.0), (0.19, 150.0)):
-        ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "bit_density_gbit_mm2": dens, "bandwidth_per_die_gbs": bw}})
+        ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "bit_density_gbit_mm2": dens, "bandwidth_per_die_gbs": bw,
+                                          "link_rate_gts": 24}})
     # EXP10's leading design (281 GB/s from a 0.565 Gb/mm2 die) is no longer admissible
     with pytest.raises(ValueError, match="column-path"):
         ev.validate(dict(memory="custom_dram", device=dict(package="standard", die_capacity_gbit=32,

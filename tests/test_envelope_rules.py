@@ -136,7 +136,7 @@ def test_r05_activation_limit():
 @pytest.mark.parametrize("dens,limit", [(0.17, 150.0), (0.198, 150.0), (0.2, 120.0), (0.25, 120.0), (0.3, 51.2),
                                         (0.565, 51.2)])
 def test_r05_column_path_by_density(dens, limit):
-    dev = {**CUSTOM["device"], "bit_density_gbit_mm2": dens}
+    dev = {**CUSTOM["device"], "bit_density_gbit_mm2": dens, "link_rate_gts": 24}     # v5: 150 GB/s needs 24 GT/s
     ev.validate({**CUSTOM, "device": {**dev, "bandwidth_per_die_gbs": limit}})
     with pytest.raises(ValueError, match="column-path"):
         ev.validate({**CUSTOM, "device": {**dev, "bandwidth_per_die_gbs": limit + 0.5}})
@@ -173,7 +173,8 @@ def test_r08_dram_process_link_density_cap():
     capped at UCIe-A's densest bump map run at HBM3E's top pin rate, 10.5 x 9.8 / 32 = 3.2 Tb/s/mm."""
     cap = ENV["d2d_shoreline_advanced_package"]["high"] * ENV["hbm3e_pin_rate"]["high"] / 32
     assert abs(dv.DRAM_PROCESS_D2D_MAX["advanced"] - round(cap, 2)) < 1e-9
-    adv = {**CUSTOM, "device": {**CUSTOM["device"], "package": "advanced"}, "units_per_chip": 4}
+    adv_dev = {k: v for k, v in CUSTOM["device"].items() if k != "link_rate_gts"}
+    adv = {**CUSTOM, "device": {**adv_dev, "package": "advanced"}, "units_per_chip": 4}
     ev.validate({**adv, "device": {**adv["device"], "d2d_tbps_per_mm": 3.2}})
     with pytest.raises(ValueError, match="DRAM-process"):
         ev.validate({**adv, "device": {**adv["device"], "d2d_tbps_per_mm": 5.27}})

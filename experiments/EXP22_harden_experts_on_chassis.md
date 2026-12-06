@@ -73,3 +73,17 @@ split moves ~18 KB per token per layer.
 ## Result
 
 (to be filled after the run)
+
+## Closeout checks added after the preregistered run
+
+The previous session saved the preregistered cases and an exploratory partial-overlap run before its quota stopped it.
+The latter credits 50%, 75%, or 90% of the modeled two-batch schedule's saving over serial timing (with serial available
+as a fallback). It is a sensitivity interpolation, with no measured overlap efficiency.
+
+Before computing the closeout checks, freeze each workload to its saved central chassis, vary the existing timing and
+price settings, and let the runtime choose batch, GPU layout and draft depth. This tests whether changing the box hid
+the individual stresses. Independently verify the saved case set, ratio arithmetic and speed limits, and compare the
+unchanged split throughput against the stronger of the case's B300 and the standing project reference. Use the existing
+measured InferenceX reference for R1 and the GPU-favourable proxy on the other three workloads. This denominator-only
+check leaves split-side timing unchanged. It differs from s6, which changes the attention speed on both sides. It adds
+no new design search and does not change the preregistered decision rule.

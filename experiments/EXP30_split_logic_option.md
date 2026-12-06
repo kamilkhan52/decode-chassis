@@ -45,3 +45,12 @@ Implement in `search/device.py` and `search/evaluator.py` (no change to `model/c
 ## Budget
 
 Local, at most 3 niced workers, under 1 CPU-hour. Zero GPU. Outputs `results/EXP30/`.
+
+## Amendment (2026-12-06, before the grid; after a spot check of four layouts)
+
+The spot check showed that, as written, no split passes: the model sizes the logic for edge only, so a split outline
+(with its larger external perimeter) gets *smaller*, and reach fails, as EXP28's addendum anticipated (splits need
+2–12% more chiplet area at 21.92 mm). Amended rule: a split layout may grow its chiplet area by g ∈ {1.00, 1.02, …,
+1.30}, the smallest g that passes reach, with each chiplet still ≤ 800 mm²; the grown area is paid for in the chiplet
+cost and package outline. The 1×1 rule is unchanged (it cannot grow), so the regression requirement still holds. The
+spot check also showed the 36 × 20 design failing provisioning power under 2×2 by 0.07 kW from the die-to-die energy.

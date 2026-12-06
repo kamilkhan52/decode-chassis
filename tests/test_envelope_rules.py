@@ -438,3 +438,63 @@ def test_v5_c6_large_substrate_premium():
     assert b is not None and b["package_mm2"] > 2500 and b["substrate_premium_usd"] > 0
     g, _ = ev.build_design(ev.validate(GDDR7))
     assert "substrate_premium_usd" not in g
+
+
+# ---- v5.1 (EXP30): split logic on the organic package
+
+def _split_design(sp, u=36, c=20, fpb=250.0):
+    d = dict(SURVIVOR, units_per_chip=u, chips=c, flop_per_byte=fpb,
+             device=dict(package="standard", die_capacity_gbit=18.0, bit_density_gbit_mm2=0.25,
+                         bandwidth_per_die_gbs=120.0, link_rate_gts=16))
+    if sp is not None:
+        d["logic_split"] = sp
+    return d
+
+
+def test_v51_split_1x1_is_v5_exactly():
+    """'1x1' (or no key) is the v5 rule: same normalised design, same score."""
+    a = ev.validate(_split_design(None))
+    b = ev.validate(_split_design("1x1"))
+    assert a == b and "logic_split" not in b
+    assert ev.score(a, cases=ev.SEARCH[:1]) == ev.score(b, cases=ev.SEARCH[:1])
+    w, L = math.sqrt(91 / 2), math.sqrt(91 * 2)
+    assert dv._ports_floorplan(26.0, 36, w, L, 2.286, 7.9, 0.85, dv.REACH_BUMP_MM) == \
+        dv._ports_floorplan_rect(26.0, 26.0, 36, w, L, 2.286, 7.9, 0.85, dv.REACH_BUMP_MM)
+
+
+def test_v51_split_outline_perimeter_and_ports():
+    """Outlines 2s x s, 2s x 2s, 4s x s; external perimeter over a same-area square; ports by face length."""
+    assert dv.split_perimeter_ratio("1x1") == pytest.approx(1.0)
+    assert dv.split_perimeter_ratio("2x2") == pytest.approx(1.0)
+    assert dv.split_perimeter_ratio("1x2") == pytest.approx(3 / (2 * math.sqrt(2)))
+    assert dv.split_perimeter_ratio("1x4") == pytest.approx(1.25)
+    W, H = dv.split_outline(800.0, "1x4")
+    assert W * H == pytest.approx(800.0) and W / H == pytest.approx(4.0)
+    assert dv._face_ports(48, [40.0, 40.0, 10.0, 10.0]) == [19, 19, 5, 5]
+    assert sum(dv._face_ports(47, [40.0, 40.0, 10.0, 10.0])) == 47
+
+
+def test_v51_split_chiplet_cost_and_limits():
+    """Chiplet cost: k dies of A(1+f)/k at the same wafer price and D0; a big die splits cheaper, a small one does
+    not. Splits only on the standard package; unknown splits rejected."""
+    assert ev._chiplet_cost_ratio(600.0, 1, 0.0, 0.1) == pytest.approx(1.0)
+    assert ev._chiplet_cost_ratio(1000.0, 2, 0.1, 0.1) < 1.0
+    assert 0.95 < ev._chiplet_cost_ratio(100.0, 4, 0.1, 0.1) < 1.0     # small dies gain little (assembly is separate)
+    with pytest.raises(ValueError):
+        ev.validate(_split_design("3x3"))
+    adv = _split_design("1x2")
+    adv["device"] = dict(package="advanced", die_capacity_gbit=18.0, bit_density_gbit_mm2=0.25,
+                         bandwidth_per_die_gbs=120.0, d2d_tbps_per_mm=2.0)
+    with pytest.raises(ValueError, match="standard"):
+        ev.validate(adv)
+
+
+def test_v51_split_charges_d2d_energy_and_grows_for_reach():
+    """A split adds die-to-die energy (36 x 20 at 2x2 crosses the 14 kW provisioning cap that 1x1 meets) and, where it
+    places, records a paid chiplet-area growth >= 1."""
+    s1 = ev.score(ev.validate(_split_design("1x1")), cases=ev.SEARCH[:1])
+    s4 = ev.score(ev.validate(_split_design("2x2")), cases=ev.SEARCH[:1])
+    assert s1["combined_score"] > 0 and s4["combined_score"] == 0 and "provisioning" in s4["error"]
+    b, _ = ev.build_design(ev.validate(_split_design("2x2", u=40, c=16, fpb=300.0)))
+    if b is not None:
+        assert b["chiplet_area_growth"] >= 1.0 and b["floorplan"]["split"] == "2x2"

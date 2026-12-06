@@ -315,6 +315,27 @@ def _bottleneck_match(cost: list[list[float]], limit: float) -> float | None:
 
 def _ports_floorplan(a: float, units: int, w: float, L: float, link_edge_mm: float, reserved_edge_mm: float,
                      usable: float, reach: float) -> dict | None:
+    """Square logic die of side a: the v5 rule (see _ports_floorplan_rect)."""
+    return _ports_floorplan_rect(a, a, units, w, L, link_edge_mm, reserved_edge_mm, usable, reach)
+
+
+def _face_ports(units: int, faces: list) -> list:
+    """Ports per face. Equal faces: the v5 allocation (faces 0-1 carry fewer). Otherwise in proportion to face length,
+    largest remainder, ties to the later face (EXP30)."""
+    if max(faces) - min(faces) < 1e-9:
+        base, extra = divmod(units, 4)
+        return [base + (1 if f >= 4 - extra else 0) for f in range(4)]
+    tot = sum(faces)
+    raw = [units * x / tot for x in faces]
+    n = [int(r) for r in raw]
+    order = sorted(range(4), key=lambda f: (-(raw[f] - n[f]), -f))
+    for f in order[:units - sum(n)]:
+        n[f] += 1
+    return n
+
+
+def _ports_floorplan_rect(W: float, H: float, units: int, w: float, L: float, link_edge_mm: float,
+                          reserved_edge_mm: float, usable: float, reach: float) -> dict | None:
     """v5 (C1): place `units` dies of tangential width w and radial depth L in rings around a square logic die of side
     a; each face has evenly spaced port windows over its usable strip, less its share of the reserved edge (put at the
     strip's high end, and ring-0 slots in front of it are removed); every die is matched to a distinct window on its
@@ -322,16 +343,16 @@ def _ports_floorplan(a: float, units: int, w: float, L: float, link_edge_mm: flo
     two faces, on four equally, or in proportion to each face's spare strip; the best that fits is kept.
     Returns dict(worst_mm, rings, per_face) or None."""
     best = None
-    strip = a * usable
-    base, extra = divmod(units, 4)
-    n_face = [base + (1 if f >= 4 - extra else 0) for f in range(4)]       # faces 0-1 carry fewer ports
-    spare = [strip - n * link_edge_mm for n in n_face]
+    faces_len = [W, W, H, H]                     # faces 0-1 run along W, 2-3 along H (EXP30: W x H outline)
+    n_face = _face_ports(units, faces_len)
+    spare = [x * usable - n * link_edge_mm for x, n in zip(faces_len, n_face)]
     options = [[reserved_edge_mm / 2 if f < 2 else 0.0 for f in range(4)], [reserved_edge_mm / 4] * 4]
     if sum(spare) > 0 and min(spare) >= -1e-9:
         options.append([reserved_edge_mm * sp / sum(spare) for sp in spare])
     for split, res in enumerate(options):
         worst, rings_used, faces, fail = 0.0, 0, [], False
         for f in range(4):
+            a = faces_len[f]
             lo, hi = -a * usable / 2, a * usable / 2 - res[f]
             n = n_face[f]
             if n == 0:
@@ -377,18 +398,39 @@ def _ports_floorplan(a: float, units: int, w: float, L: float, link_edge_mm: flo
 
 
 def floorplan(logic_mm2: float, units: int, dram_mm2: float, package: str, link_edge_mm: float,
-              reserved_edge_mm: float = 0.0, usable: float = USABLE_PERIMETER) -> dict:
+              reserved_edge_mm: float = 0.0, usable: float = USABLE_PERIMETER, split: str = "1x1") -> dict:
     """Memoised (a score builds the same package up to six times): returns a copy of _floorplan's result."""
-    return copy.deepcopy(_floorplan_cached(logic_mm2, units, dram_mm2, package, link_edge_mm, reserved_edge_mm, usable))
+    return copy.deepcopy(_floorplan_cached(logic_mm2, units, dram_mm2, package, link_edge_mm, reserved_edge_mm, usable,
+                                           split))
 
 
 @functools.lru_cache(maxsize=4096)
-def _floorplan_cached(logic_mm2, units, dram_mm2, package, link_edge_mm, reserved_edge_mm, usable):
-    return _floorplan(logic_mm2, units, dram_mm2, package, link_edge_mm, reserved_edge_mm, usable)
+def _floorplan_cached(logic_mm2, units, dram_mm2, package, link_edge_mm, reserved_edge_mm, usable, split="1x1"):
+    return _floorplan(logic_mm2, units, dram_mm2, package, link_edge_mm, reserved_edge_mm, usable, split)
+
+
+# v5.1 (EXP30): split logic. Chiplets per layout, outline (W, H) in units of the chiplet side s, external perimeter
+# over the perimeter of a square of the same area.
+SPLITS = {"1x1": (1, 1, 1), "1x2": (2, 2, 1), "2x2": (4, 2, 2), "1x4": (4, 4, 1)}
+D2D_AREA_FRAC = {"low": 0.05, "mid": 0.10, "high": 0.20}          # EXP27 range [estimate]
+D2D_TRAFFIC_FRAC = {"low": 0.02, "mid": 0.10, "high": 0.25}       # of memory bandwidth [estimate]
+D2D_PJ_PER_BIT = 0.5                                              # each way, organic package, UCIe-S class [estimate]
+SPLIT_ASSEMBLY = 0.5                                              # extra base-package cost per added chiplet [estimate]
+
+
+def split_outline(area_mm2: float, split: str) -> tuple:
+    k, nw, nh = SPLITS[split]
+    sc = math.sqrt(area_mm2 / k)
+    return nw * sc, nh * sc
+
+
+def split_perimeter_ratio(split: str) -> float:
+    k, nw, nh = SPLITS[split]
+    return 2 * (nw + nh) / (4 * math.sqrt(k))
 
 
 def _floorplan(logic_mm2: float, units: int, dram_mm2: float, package: str, link_edge_mm: float,
-               reserved_edge_mm: float = 0.0, usable: float = USABLE_PERIMETER) -> dict:
+               reserved_edge_mm: float = 0.0, usable: float = USABLE_PERIMETER, split: str = "1x1") -> dict:
     """Best ring placement of `units` DRAM dies around a square logic die. Returns dict(ok, rings, side_mm,
     area_mm2, aspect, why). v4.2: `reserved_edge_mm` of the logic die's edge (its SerDes and any second memory's PHYs)
     cannot face a ring-0 DRAM die; it removes whole ring-0 slots. v5: the standard package uses assigned port windows
@@ -396,22 +438,25 @@ def _floorplan(logic_mm2: float, units: int, dram_mm2: float, package: str, link
     a = math.sqrt(logic_mm2)
     if package == "standard":
         best = None
+        W, H = split_outline(logic_mm2, split)
         for aspect in ASPECTS:
             w, L = math.sqrt(dram_mm2 / aspect), math.sqrt(dram_mm2 * aspect)
             if w + 1e-9 < link_edge_mm:
                 continue
-            r = _ports_floorplan(a, units, w, L, link_edge_mm, reserved_edge_mm, usable, REACH_BUMP_MM)
+            r = _ports_floorplan_rect(W, H, units, w, L, link_edge_mm, reserved_edge_mm, usable, REACH_BUMP_MM)
             if r is None:
                 continue
-            outer = a + 2 * r["rings"] * (L + GAP_MM)
-            cand = dict(ok=True, rings=r["rings"], side_mm=outer, area_mm2=outer ** 2, aspect=aspect, why="",
-                        worst_centreline_mm=round(r["worst_mm"], 3), per_face=r["per_face"])
+            ow, oh = W + 2 * r["rings"] * (L + GAP_MM), H + 2 * r["rings"] * (L + GAP_MM)
+            cand = dict(ok=True, rings=r["rings"], side_mm=max(ow, oh), area_mm2=ow * oh, aspect=aspect, why="",
+                        worst_centreline_mm=round(r["worst_mm"], 3), per_face=r["per_face"], outline_mm=(ow, oh),
+                        split=split)
             if best is None or cand["area_mm2"] < best["area_mm2"]:
                 best = cand
         if best is None:
             return dict(ok=False, rings=None, side_mm=None, area_mm2=None, aspect=None,
                         why=f"{units} DRAM dies of {dram_mm2:.0f} mm2 cannot each reach their own {link_edge_mm:.2f} mm "
-                            f"port window on a {logic_mm2:.0f} mm2 chip within {REACH_BUMP_MM:.2f} mm of centreline "
+                            f"port window on a {logic_mm2:.0f} mm2 chip" + (f" split {split}" if split != "1x1" else "")
+                            + f" within {REACH_BUMP_MM:.2f} mm of centreline "
                             f"(25 mm UCIe-S reach bump to bump; DRAM aspect <= {ASPECTS[-1]:g}"
                             + (f"; {reserved_edge_mm:.1f} mm of its edge holds SerDes or other PHYs)" if reserved_edge_mm
                                else ")"))

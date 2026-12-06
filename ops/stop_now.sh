@@ -3,7 +3,26 @@
 # run_worker.sh is terminated, so run_worker.sh still releases the deck lock and auto-checkpoints.
 #   ops/stop_now.sh                 stop now
 #   ops/stop_now.sh --at <epoch>    sleep until then, stop (cancel by deleting ops/state/STOP_AT)
+#   ops/stop_now.sh --schedule <minutes>   run the --at timer under launchd (survives the calling shell)
 ST=/Users/kamil/decode-chassis/ops/state
+LABEL=com.kamil.decodechassis.stopat
+PLIST=/Users/kamil/Library/LaunchAgents/$LABEL.plist
+if [ "${1:-}" = --schedule ]; then
+  at=$(( $(date +%s) + $2 * 60 ))
+  launchctl bootout gui/$(id -u)/$LABEL 2>/dev/null
+  cat > "$PLIST" <<PL
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>$LABEL</string>
+  <key>ProgramArguments</key><array><string>/bin/bash</string><string>/Users/kamil/decode-chassis/ops/stop_now.sh</string><string>--at</string><string>$at</string></array>
+  <key>RunAtLoad</key><true/>
+</dict></plist>
+PL
+  echo "$at" > "$ST/STOP_AT"
+  launchctl bootstrap gui/$(id -u) "$PLIST" && echo "stop scheduled for $(date -r $at '+%F %T')"
+  exit 0
+fi
 LOG=/Users/kamil/Library/Logs/decode-chassis/watchdog.log
 if [ "${1:-}" = --at ]; then
   echo "$2" > "$ST/STOP_AT"
@@ -18,3 +37,4 @@ for pf in worker.pid deck_worker.pid; do
   for c in $(pgrep -P "$(cat "$ST/$pf")"); do killtree "$c"; done
 done
 echo "$(date '+%F %T') scheduled stop: PAUSE written, agent sessions terminated" >> "$LOG"
+if [ "${1:-}" = --at ]; then rm -f "$PLIST"; launchctl bootout gui/$(id -u)/$LABEL 2>/dev/null; fi

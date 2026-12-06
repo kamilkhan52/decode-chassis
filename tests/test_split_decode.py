@@ -59,3 +59,58 @@ def test_vectorised_busiest_matches_gpu_step():
         mu, sd = n_ * q, np.sqrt(n_ * q * (1 - q))
         v = np.minimum(n_, mu + sd * _m.sqrt(2 * _m.log(k)))
         assert np.allclose(v, [_expected_max_binomial(n_, qi, k) for qi in q])
+
+
+# ---------------------------------------------------------------- EXP22 additions (Plan G1b)
+
+def test_load_imbalance_limits():
+    from model.split_decode import load_imbalance
+    assert load_imbalance(0.0, 8, 32) == 1.0
+    assert load_imbalance(0.5, 8, 1) == 1.0
+    # more experts per chip average the skew out; more chips raise the expected maximum
+    assert load_imbalance(0.5, 16, 32) < load_imbalance(0.5, 4, 32)
+    assert load_imbalance(0.5, 8, 64) > load_imbalance(0.5, 8, 16)
+    import math
+    assert abs(load_imbalance(1.0, 4, 16) - (1 + 0.5 * math.sqrt(2 * math.log(16)))) < 1e-12
+
+
+def test_exp22_defaults_reproduce_exp21_reverse():
+    """With EXP22's knobs at their defaults the reverse-split timing is unchanged, and each knob moves it the right way."""
+    from dataclasses import replace
+    import numpy as np
+    from model.split_decode import SETTINGS, chassis_expert_time
+    import tools.run_exp21 as R
+    b = [d for d in R.designs() if d["design"].mem == "gddr7"][0]
+    S = np.array([200.0, 1000.0, 4000.0])
+    st = SETTINGS["central"]
+    t0 = chassis_expert_time(b, "deepseek_v3", "fp4", S, 2, 1, st, 0.45)
+    t1 = chassis_expert_time(b, "deepseek_v3", "fp4", S, 2, 1, replace(st, expert_cv=0.0, replicas_ch=0.0, imb_ch=1.0), 0.45)
+    assert np.allclose(t0, t1)
+    assert np.all(chassis_expert_time(b, "deepseek_v3", "fp4", S, 2, 1, replace(st, expert_cv=0.5), 0.45) >= t0)
+    assert np.all(chassis_expert_time(b, "deepseek_v3", "fp4", S, 2, 1, replace(st, replicas_ch=0.125), 0.45) >= t0)
+
+
+def test_draft_experts_hbm_lowers_reverse_capacity():
+    """Charging the MTP layer's experts to HBM can only shrink the feasible set (more inf entries, never faster)."""
+    import numpy as np
+    from model.gpu_baseline import fitted_params
+    from model.split_decode import draft_expert_bytes, gpu_tables_reverse
+    assert 5e9 < draft_expert_bytes("deepseek_v3", "fp4") < 8e9          # ~6.3 GB at NVFP4 incl. scales
+    P = fitted_params()
+    a = gpu_tables_reverse("deepseek_v32", "fp4", 131072 + 512, 131072 + 1024, P, npts=400)
+    b = gpu_tables_reverse("deepseek_v32", "fp4", 131072 + 512, 131072 + 1024, P, npts=400, draft_experts_hbm=True)
+    assert a[0]["d"] == 0 and np.array_equal(a[0]["g_full"], b[0]["g_full"])   # no drafts: unchanged
+    for ta, tb in zip(a[1:], b[1:]):
+        assert np.isinf(tb["g_full"]).sum() >= np.isinf(ta["g_full"]).sum()
+        fin = np.isfinite(tb["g_full"])
+        assert np.all(tb["g_full"][fin] >= ta["g_full"][fin] - 1e-15)
+    assert sum(np.isinf(t["g_full"]).sum() for t in b) > sum(np.isinf(t["g_full"]).sum() for t in a)
+
+
+def test_imbalance_at_table():
+    from model.split_decode import imbalance_at
+    pts = ((16, 1.5), (32, 1.8))
+    assert imbalance_at((), 32) == 1.0
+    assert abs(imbalance_at(pts, 16) - 1.5) < 1e-12 and abs(imbalance_at(pts, 32) - 1.8) < 1e-12
+    assert abs(imbalance_at(pts, 64) - 2.1) < 1e-12                 # log-linear extrapolation
+    assert imbalance_at(((16, 1.12), (32, 1.2)), 1) == 1.0            # floored at 1

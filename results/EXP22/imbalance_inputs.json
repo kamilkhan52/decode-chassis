@@ -1,0 +1,9 @@
+{
+ "_source": "docs/lit/J_moe_expert_load_imbalance.md section 2 (recommended per-chip max/mean factors for decode, all [estimate] anchored on [paper] values); written 2026-12-06 before any EXP22 case ran",
+ "_form": "points ((chips, factor), (chips, factor)), interpolated linearly in log(chips) by model.split_decode.imbalance_at",
+ "replicas": 0.125,
+ "rebalanced_central": [[16, 1.12], [32, 1.2]],
+ "rebalanced_drift": [[16, 1.5], [32, 1.8]],
+ "static_central": {"deepseek": [[16, 1.8], [32, 2.2]], "qwen3": [[16, 2.0], [32, 2.6]]},
+ "static_pess": {"deepseek": [[16, 2.3], [32, 2.9]], "qwen3": [[16, 2.5], [32, 3.5]]}
+}

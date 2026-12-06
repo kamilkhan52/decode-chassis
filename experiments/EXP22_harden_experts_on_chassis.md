@@ -72,7 +72,94 @@ split moves ~18 KB per token per layer.
 
 ## Result
 
-(to be filled after the run)
+**Decision, 2026-12-06. Keep whole decode as the only search role in G4 and G5.** All four workloads
+fell below parity when batch overlap was removed, so EXP22 triggered the preregistered refutation
+rule for an experts-only search role. Raising the standalone B300 reference also erased the central
+gain across the four workloads. The result applies to this two-batch schedule, hardware envelope and
+per-user speed target.
+
+### One stress at a time
+
+Ratios are tokens per four-year dollar for B300 plus expert chassis divided by B300 alone at
+35 output tokens/s per user. Each cell allows a different chassis from the preregistered grid.
+[model] Unrounded values in `results/EXP22/cases/`, raw output at `c05940a`, replay and diagnostics
+in `results/EXP22/audit.json` at `3cef821`.
+
+| Setting | R1 8k | V3.2 32k | V3.2 128k | Qwen3-235B 8k |
+|---|---:|---:|---:|---:|
+| Earlier central control | 1.245 | 1.273 | 1.095 | 1.458 |
+| Corrected central | 1.230 | 1.212 | 1.067 | 1.458 |
+| Serial batches | **0.843** | **0.891** | **0.879** | **0.977** |
+| 53 µs fixed time per chassis layer | 1.198 | 1.161 | 1.023 | 1.373 |
+| 20 µs per crossing | 1.198 | 1.173 | 1.044 | 1.405 |
+| High network link price | 1.175 | 1.162 | 1.022 | 1.395 |
+| Half expert matrix-multiply efficiency | 1.216 | 1.188 | 1.058 | 1.437 |
+| Faster B300 attention on both sides | 1.450 | 1.264 | 1.086 | 1.458 |
+| Network at fitted B300 collective efficiency | 1.154 | 0.932 | 1.020 | 1.373 |
+| Routing shifts between balancing updates | 1.216 | 1.189 | 1.067 | 1.439 |
+| High chassis inputs, low B300 price | 1.074 | 1.005 | 0.893 | 1.209 |
+| Unbalanced placement, central or pessimistic | 1.233 | 1.218 | 1.058 | 1.437 |
+| Combined adversarial timing and routing | 0.659 | 0.720 | 0.731 | 0.574 |
+
+Serial timing is the lowest preregistered single result for each workload. In the central case one
+GDDR7 chassis costs $66–102k before network links and the pair draws 19.2–22.6 kW provisioned,
+against 14 kW for B300 alone [model and estimate, central case files]. This is an additive serving
+comparison and the pair exceeds the standalone server's power budget. The combined setting stacks
+serial timing, per-layer and crossing costs, link price, reduced chassis compute efficiency, faster
+B300 attention on both sides and routing drift. It keeps mid build prices and the central network
+bandwidth efficiency. The all-high chassis build input stress changes power and physical inputs
+together with prices, so its result measures the bundled downside.
+
+### What overlap and chassis sizing buy
+
+Two smaller batches can interleave GPU attention for one batch with expert execution for the other.
+The timing model uses the slower of the two stages as the cost of each overlapped half-batch.
+That removes wait time from the modeled critical path. The serial case pays both stages in sequence.
+The model aggregates per-layer times and does not simulate pipeline fill, uneven layers, or the
+sequencing of draft work. Its central result credits all the ideal saving.
+
+Crediting only **half** the saving gives 0.959 / 1.011 / 0.941 / 1.135×, in table order. At
+**75%** it gives 1.056 / 1.093 / 0.996 / 1.266×, and at **90%** it gives 1.140 / 1.148 / 1.034 /
+1.364× [model, case files `p_overlap_*`]. These are exploratory interpolations. Only Qwen3 stays
+above the admission threshold at half the modeled saving, and it still fails the serial stress.
+
+Allowing a different chassis in each cell absorbs much of the compute penalty. Holding each
+central chassis fixed, serial timing gives 0.647–0.808× and halving the expert efficiency gives
+0.784–1.057×. The latter compares with 1.058–1.437× when the chassis can change. With pessimistic
+static routing the fixed boxes give 0.696–0.911×, even though the separately sized boxes recover to
+1.058–1.437× by provisioning compute headroom and avoiding replica reads [model, `audit.json`].
+The Qwen3 routing inputs are estimates from prefill and related-model data. The skew model only
+multiplies the expert compute term, so it cannot capture effects on dispatch, memory locality, or
+tail latency. The result narrows the original prior in the re-sized cases. Serial timing dominates,
+while compute efficiency and routing skew matter when the hardware is fixed.
+
+### Stronger B300 comparison and production anchor
+
+The main stress table preserves EXP21's fitted baseline to isolate changes. With the split timing
+unchanged, using the stronger standalone B300 gives **0.796 / 0.784 / 0.690 / 0.943×** centrally
+at 35 tok/s per user. For R1, the split produces 45.44k tok/s at $647k over four years. The measured
+B300 frontier is 45.28k tok/s at $513k over four years. The other three denominators are
+GPU-favourable model estimates. The V3.2 32k figure applies the same R1 uplift as the standing reference
+because the frozen reference cache lacks a 32k row. The s6 result can improve the split's ratio
+because its attention gets faster on the split side too [model and measured frontier, `audit.json`,
+`results/S1/gpu_ref_v2.json`].
+
+MegaScale-Infer shows that a GPU attention tier and separate expert tier can work in production.
+Its paper reports up to 1.90× decode throughput per GPU in its homogeneous evaluation and a
+heterogeneous H20/L40S result up to 1.86× per cost against TensorRT-LLM. The authors use a 150 ms
+between-token target and a multi-batch pipeline. EXP22 targets about 28.6 ms, with different
+hardware and model weights. The production result supports the mechanism and leaves the tighter
+latency claim uncalibrated [paper, evaluation and production sections, extracted in literature note
+B §9]. [MegaScale-Infer](https://arxiv.org/html/2504.02263).
+
+### Reproduction
+
+`python3 -B -W error::RuntimeWarning tools/audit_exp22.py` checks all 76 saved files, reproduces
+the four original central controls, and replays the reported 35 tok/s winners under each hardened
+setting before scoring the fixed boxes. During the audit, partial overlap initially produced an
+invalid subtraction when both timings exceeded HBM capacity. Masking that subtraction removes
+the warning, and replay reproduces the archived feasible winners to numerical precision
+[measured, `3cef821`]. The full suite passes 168 tests [measured, pytest]. No GPU time was used.
 
 ## Closeout checks added after the preregistered run
 

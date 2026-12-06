@@ -210,16 +210,22 @@ def fig_search_feasibility():
     typ = next(d for d in pkg["density_cases"] if d["density_tbps_per_mm"] == 0.9)
     ceil = surv["design"]["device"]["d2d_tbps_per_mm"]
     n_dies = next(r for r in a["rejected"] if r["as_run_score"] == as_run["best"])["design"]["units_per_chip"]
+    c29 = load("EXP29/analysis.json")["best_custom_v5"]            # evaluator v5: package review corrections as rules
+    c30 = load("EXP30/analysis.json")["best_by_split"]["2x2"]       # evaluator v5.1: logic split into 2x2 chiplets
     # (label, value, held-out, note, kind)
     rows = [
         ("Third search's leader, as run", as_run["best"], None, f"{n_dies} dies: beyond link reach", "fail"),
-        ("Best after re-score", a["verdict"]["best"], a["verdict"]["best_heldout"],
-         "now infeasible", "search"),
+        ("Best after re-score (old rules)", a["verdict"]["best"], a["verdict"]["best_heldout"],
+         "now infeasible", "old"),
         ("… with design cost (old rules)", surv["nre"]["NRE mid $330M"]["5,000 boxes"], None, "mid estimate, 5,000 boxes",
          "light"),
         ("Same, typical links", 0.0, None,
          f"logic die {typ['logic_mm2']:,.0f} mm² > {typ['logic_cap_mm2']:g} mm² limit", "zero"),
-        ("Custom die for typical links", reopt["score"], None, "best of a fixed grid", "search"),
+        ("Custom die for typical links (old rules)", reopt["score"], None, "best of a fixed grid", "old"),
+        ("Package rules (exp. 29), one logic die", c29["score"]["combined_score"], c29["heldout_workloads"],
+         f"{c29['design']['units_per_chip']} dies × {c29['design']['chips']} chips", "search"),
+        ("Package rules (exp. 30), 2×2 chiplets", c30["score"]["combined_score"], c30["heldout_workloads"],
+         f"{c30['point']['units']} dies × {c30['point']['chips']} chips", "search"),
         ("GDDR7 chassis", gfam["search"], gfam["heldout_workloads"], "typical inputs", "gddr"),
         ("Two memory types", a["verdict"]["second_memory"]["best_two"], None, "custom die + GDDR7", "grey"),
     ]
@@ -230,17 +236,21 @@ def fig_search_feasibility():
     close(rows[2][1], 0.593, 0.0005, "survivor with NRE")
     close(typ["logic_mm2"], 1053, 1, "typical-edge logic die")
     close(rows[4][1], 0.416, 0.0005, "typical custom die grid")
-    close(rows[5][1], 0.559, 0.0005, "GDDR7")
-    close(rows[5][2], 0.523, 0.0005, "GDDR7 held out")
-    close(rows[6][1], 0.312, 0.0006, "two memories")
+    close(rows[5][1], 0.593, 0.0006, "package rules, one die")
+    close(rows[5][2], 0.544, 0.0006, "package rules, one die held out")
+    close(rows[6][1], 0.645, 0.0006, "package rules, 2x2")
+    close(rows[6][2], 0.594, 0.0006, "package rules, 2x2 held out")
+    close(rows[7][1], 0.559, 0.0005, "GDDR7")
+    close(rows[7][2], 0.523, 0.0005, "GDDR7 held out")
+    close(rows[8][1], 0.312, 0.0006, "two memories")
     close(surv["score"]["combined_score"], rows[1][1], 1e-4, "survivor file vs analysis")
-    close(gd["score"]["combined_score"], rows[5][1], 1e-4, "GDDR7 file vs analysis")
+    close(gd["score"]["combined_score"], rows[7][1], 1e-4, "GDDR7 file vs analysis")
 
     apply()
-    fig, ax = plt.subplots(figsize=(17, 6.2))
+    fig, ax = plt.subplots(figsize=(17, 7.6))
     n = len(rows)
     ys = np.arange(n)
-    colour = dict(fail=RED, search=VIOLET, light=VIOLET, zero=RED, gddr=BLUE, grey=MUTED)
+    colour = dict(fail=RED, search=VIOLET, old=VIOLET, light=VIOLET, zero=RED, gddr=BLUE, grey=MUTED)
     bg = dict(facecolor=SURFACE, edgecolor="none", pad=2)
     ax.axvline(1.0, color=INK2, lw=2.6, zorder=1)
     ax.text(0.985, -0.78, "parity", ha="right", va="bottom", fontsize=24, color=INK2)
@@ -249,7 +259,7 @@ def fig_search_feasibility():
         if kind == "fail":
             ax.barh(yv, v, height=0.62, facecolor="none", edgecolor=RED, hatch="///", lw=2.4, zorder=2)
         elif kind != "zero":
-            ax.barh(yv, v, height=0.62, color=c, alpha=0.5 if kind == "light" else 1.0, zorder=2)
+            ax.barh(yv, v, height=0.62, color=c, alpha={"light": 0.25, "old": 0.45}.get(kind, 1.0), zorder=2)
         if h:
             ax.plot([h], [yv], marker="D", ms=13, color="white", mec=INK, mew=2.2, zorder=5)
         val = "0" if kind == "zero" else r3(v)
@@ -265,14 +275,14 @@ def fig_search_feasibility():
     ax.set_yticks(ys, [r[0] for r in rows])
     ax.tick_params(axis="y", length=0, labelsize=25, labelcolor=INK)
     ax.set_ylim(n - 0.5, -0.95)
-    ax.set_xlim(0, 1.9)
+    ax.set_xlim(0, 2.12)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}×"))
     ax.spines["bottom"].set_bounds(0, 1.0)
     ax.grid(axis="x", color=GRID)
     for gl in ax.get_xgridlines():
         gl.set_zorder(0)
-    ax.set_xlabel("Tokens per four-year $, chassis ÷ HGX B300   (◇ held-out workloads)", x=0.0, ha="left")
+    ax.set_xlabel("Tokens per four-year $, chassis ÷ HGX B300   (◇ held out)", x=0.0, ha="left")
     save(fig, "fig_search_feasibility")
 
 
@@ -495,15 +505,15 @@ def fig_package_layout():
     tx = fig.add_axes([0.63, 0.0, 0.37, 1.0])
     tx.axis("off")
     notes = [
-        (BLUE, f"{n_dies} DRAM dies in\ntwo rings\n({slots['inner_slots']} + {slots['outer_slots']} slots)"),
-        (RED, f"longest route\n{longest:.2f} mm: passes\nthe old {g['channel_reach_mm']:g} mm reading,\nfails the 21.92 mm\nrule (experiment 29)"),
-        (INK2, f"package\n{2 * hp:.1f} mm a side;\nold layout with\n32 GT/s links"),
+        (BLUE, f"{n_dies} DRAM dies,\ntwo rings\n({slots['inner_slots']} + {slots['outer_slots']} slots)"),
+        (RED, f"longest route\n{longest:.2f} mm:\npasses old\n{g['channel_reach_mm']:g} mm reach,\nfails 21.92 mm\nrule (exp. 29)"),
+        (INK2, f"package {2 * hp:.1f} mm\na side; earlier\nsearch layout,\n32 GT/s links"),
     ]
     y = 0.93
     for c, s in notes:
         tx.text(0.02, y, s, color=c, fontsize=24, va="top", ha="left", weight="bold", linespacing=1.15,
                 transform=tx.transAxes)
-        y -= 0.07 * (s.count("\n") + 1) + 0.07
+        y -= 0.063 * (s.count("\n") + 1) + 0.05
     save(fig, "fig_package_layout", tight=False)
     return dict(longest=longest, n=n_dies)
 

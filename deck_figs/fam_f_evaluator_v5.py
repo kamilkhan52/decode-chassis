@@ -15,7 +15,9 @@ Every plotted number is read from the file; the numbers the research hand-off qu
 """
 from fam_e_common import close, load
 from matplotlib.ticker import FuncFormatter
-from style import (BLUE, BLUE_L, GRID, INK, INK2, MUTED, ORANGE, ORANGE_L, RED, SURFACE, apply, plt, save)
+from style import (BLUE, BLUE_L, GRID, INK, INK2, MUTED, RED, SURFACE, VIOLET, apply, plt, save)
+
+VIOLET_L = "#ddd8f6"   # light search violet (custom memory is a search-track design; GDDR7 chassis stays chassis blue)
 
 apply()
 a = load("EXP29/analysis.json")
@@ -57,9 +59,9 @@ ax.plot(old_s, 0, "o", ms=MS, mfc=SURFACE, mec=MUTED, mew=3.5, zorder=3)
 ax.plot(old_s, 0, "x", ms=MS - 4, color=RED, mew=4, zorder=4)
 ax.text(old_s + 0.02, 0, f"Earlier best custom,\n{old['units_per_chip']} dies × {old['chips']} chips: "
         f"{old_s:.3f}×\nnow fails reach, die size", ha="left", va="center", color=INK2, zorder=5, **LAB)
-rows = [(1, cs, cn, BLUE, BLUE_L, f"Custom, one logic die\n{d['units_per_chip']} dies × {d['chips']} chips"),
-        (2, ss, sn, BLUE, BLUE_L, f"Custom, logic in 2×2 chiplets\n{spt['units']} dies × {spt['chips']} chips"),
-        (3, gs, gn, ORANGE, ORANGE_L, f"GDDR7 leader\n{gd['units_per_chip']} devices × {gd['chips']} chips")]
+rows = [(1, cs, cn, VIOLET, VIOLET_L, f"Custom, one logic die\n{d['units_per_chip']} dies × {d['chips']} chips"),
+        (2, ss, sn, VIOLET, VIOLET_L, f"Custom, logic in 2×2 chiplets\n{spt['units']} dies × {spt['chips']} chips"),
+        (3, gs, gn, BLUE, BLUE_L, f"GDDR7 leader\n{gd['units_per_chip']} devices × {gd['chips']} chips")]
 for y, s_, n, col, light, name in rows:
     ax.plot([n, s_], [y, y], color=light, lw=12, solid_capstyle="round", zorder=1)
     ax.plot(n, y, "s", ms=MS - 2, mfc=SURFACE, mec=col, mew=3.5, zorder=3)
@@ -83,8 +85,8 @@ ax.set_xlabel("Chassis ÷ HGX B300, tokens per four-year $\n"
               "●  as scored     □  with mid design cost, 5,000 chassis", fontsize=26)
 
 # ---- right: price basis (sensitivity, not scored) ----
-for y, s, c7, col, lab in ((0, cs, c7c, BLUE, "One-die custom priced\nlike GDDR7 per GB"),
-                           (1.6, gs, c7g, ORANGE, "GDDR7 priced\nby DDR5 die area")):
+for y, s, c7, col, lab in ((0, cs, c7c, VIOLET, "One-die custom priced\nlike GDDR7 per GB"),
+                           (1.6, gs, c7g, BLUE, "GDDR7 priced\nby DDR5 die area")):
     axc.annotate("", xy=(c7, y), xytext=(s, y),
                  arrowprops=dict(arrowstyle="-|>", color=col, lw=3.5, mutation_scale=30, shrinkA=13, shrinkB=2))
     axc.plot(s, y, "o", ms=MS, color=col, zorder=4)

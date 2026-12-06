@@ -141,6 +141,8 @@ def answer_rows():
     g7 = next(r for r in load("EXP14/analysis_v42.json")["rows"] if r["kind"] == "family" and r["family"] == "gddr7")
     check("search GDDR7 typical", g7["search"], 0.559)
     check("search GDDR7 held-out", g7["heldout_workloads"], 0.523)
+    g7_nre = e29["gddr7_leader"]["nre"]["NRE mid $200M"]["5,000 boxes"]   # GDDR7 leader with mid design cost, 5,000 chassis
+    check("GDDR7 leader mid NRE 5k", g7_nre, 0.474)
 
     # Split decode, experts on a GDDR7 chassis beside a B300 that keeps attention; ratio = (B300 + expert chassis) ÷
     # B300 alone per four-year $, DeepSeek-R1 8k, 35 tok/s per user. Experiment 22 (robustness audit) supersedes the
@@ -172,9 +174,9 @@ def answer_rows():
         ("V3.2, 128k context", F, "dot", [v32_4y], BLUE, f"{v32_4y:.2f}×"),
         ("V3.2 128k, NAND tier", F, "range", [min(tier), max(tier)], TEAL, f"{min(tier):.2f}–{max(tier):.2f}×"),
         ("Search, custom memory,\nsplit logic (package rules)", F, "search", list(c30), VIOLET,
-         f"{c30[2]:.2f}× ({c30[0]:.2f}× with design cost;\none logic die {c29[2]:.2f}×)"),
-        ("Search, GDDR7", F, "search", [g7["heldout_workloads"], g7["heldout_workloads"], g7["search"]],
-         VIOLET, f"{g7['search']:.2f}× GDDR7 ({g7['heldout_workloads']:.2f}× held out)"),
+         f"{c30[2]:.2f}× ({c30[1]:.2f}× held out,\n{c30[0]:.2f}× with design cost)"),
+        ("Search, GDDR7", F, "search", [g7_nre, g7["heldout_workloads"], g7["search"]],
+         VIOLET, f"{g7['search']:.2f}× ({g7['heldout_workloads']:.2f}× held out,\n{g7_nre:.2f}× with design cost)"),
         ("R1, experts beside B300", F, "split", list(split) + [bar22], BLUE,
          f"{split[2]:.2f}× central,\nfailed robustness test"),
     ]
@@ -183,7 +185,7 @@ def answer_rows():
 def fig_answer():
     rows = answer_rows()
     apply()
-    fig, ax = plt.subplots(figsize=(17, 8.8))
+    fig, ax = plt.subplots(figsize=(17, 9.8))
     n = len(rows)
     two = ["\n" in r[0] for r in rows]
     kinds = [r[2] for r in rows]
@@ -193,10 +195,12 @@ def fig_answer():
             gap = 1.12
             if rows[i][1] != rows[i - 1][1]:
                 gap += 0.45
-            if kinds[i] == "split":
+            if kinds[i] == "split" or (kinds[i] == "search" and kinds[i - 1] != "search"):
                 gap += 1.35
             if two[i] or two[i - 1]:
                 gap += 0.55
+            if "\n" in rows[i][5] and "\n" in rows[i - 1][5]:   # two two-line value labels in a row
+                gap += 0.9
             cur -= gap
         yl.append(cur)
     ys = np.array(yl) - min(yl)
@@ -233,7 +237,8 @@ def fig_answer():
         elif kind == "search":
             nre, ho, best = v
             ax.plot([nre, best], [y, y], color=col, lw=7, solid_capstyle="round", zorder=3, alpha=0.45)
-            ax.scatter([nre, ho], [y, y], s=ms * 0.55, marker=mk, color=col, alpha=0.6, zorder=4, edgecolors=SURFACE)
+            ax.scatter([nre], [y], s=ms * 0.55, marker=mk, color=col, alpha=0.55, zorder=4, edgecolors=SURFACE)
+            ax.scatter([ho], [y], s=ms * 0.6, marker=mk, facecolors=SURFACE, edgecolors=col, linewidths=2.5, zorder=4)
             ax.scatter([best], [y], s=ms, marker=mk, color=col, zorder=5, edgecolors=SURFACE, linewidths=2.5)
             xr = best
         # per-purchase-$ values sit in a fixed column right of the 1.5× support bar so the bar is never covered
@@ -248,17 +253,25 @@ def fig_answer():
     ax.plot([1.0, 1.0], [ys[-1] - 1.35, y_div], color=INK2, lw=2.2, zorder=1)
     ax.plot([1.5, 1.5], [y_p0, y_top], color=RED, lw=3.5, ls=(0, (3, 1.6)), zorder=7)
     ax.axhline(y_div, color=MUTED, lw=1.4, zorder=1)
+    iss = [i for i, r in enumerate(rows) if r[2] == "search"]
+    y_ds = ys[iss[0] - 1] - 0.85                     # divider above the search rows (different workload basis)
+    ax.axhline(y_ds, color=MUTED, lw=1.4, zorder=1)
     from matplotlib.transforms import blended_transform_factory
     ax.text(-0.012, y_div - 0.1, "Different ratio: B300 + chassis ÷ B300 alone", ha="right", va="top", fontsize=24,
             color=INK2, style="italic", transform=blended_transform_factory(ax.transAxes, ax.transData), clip_on=False)
     ax.plot([-0.42, 0], [y_div, y_div], color=MUTED, lw=1.4, transform=blended_transform_factory(ax.transAxes,
             ax.transData), clip_on=False)
+    ax.text(-0.012, y_ds - 0.1, "Search: four-workload mean, reference setting", ha="right", va="top",
+            fontsize=24, color=INK2, style="italic", transform=blended_transform_factory(ax.transAxes, ax.transData),
+            clip_on=False)
+    ax.plot([-0.42, 0], [y_ds, y_ds], color=MUTED, lw=1.4, transform=blended_transform_factory(ax.transAxes,
+            ax.transData), clip_on=False)
     ax.text(0.97, y_top, "parity", ha="right", va="bottom", fontsize=25, color=INK2)
     ax.text(1.55, y_top, "support bar 1.5×\n(purchase \\$ only)", ha="left", va="bottom", fontsize=24, color=RED,
             linespacing=1.0)
     fig.text(0.012, 0.01, "Circles: per purchase \\$ (brackets: throughput per box, chassis ÷ B300); diamonds: per "
-             "four-year \\$;\nhollow grey: earlier unstressed value; red: experiment 22 stresses; faint: held out or "
-             "with design cost", ha="left", va="bottom", fontsize=24, color=INK2, linespacing=1.05)
+             "four-year \\$;\nhollow grey: earlier unstressed value; red: experiment 22 stresses; hollow violet: held out; "
+             "faint: with design cost", ha="left", va="bottom", fontsize=24, color=INK2, linespacing=1.05)
     ax.set_xscale("log")
     ax.set_xlim(0.2, 3.5)
     ax.xaxis.set_major_locator(FixedLocator([0.2, 0.3, 0.5, 0.7, 1, 1.5, 2]))
@@ -273,7 +286,7 @@ def fig_answer():
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("Tokens/s per \\$ (purchase or four-year: see row),\nchassis ÷ HGX B300, log scale", linespacing=1.05, fontsize=26,
                   labelpad=4)
-    fig.subplots_adjust(left=0.425, right=0.975, top=0.975, bottom=0.255)
+    fig.subplots_adjust(left=0.425, right=0.975, top=0.975, bottom=0.23)
     return save(fig, "fig_answer", tight=False)
 
 

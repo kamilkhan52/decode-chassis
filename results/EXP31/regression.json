@@ -1,0 +1,23 @@
+{
+ "table_axes_equal": true,
+ "table_worst_rel": 0.0,
+ "table_equal": true,
+ "pooled_replay": {
+  "conv": {
+   "new_tok_s": 2002.7812067689306,
+   "exp13_tok_s": 2002.7812067689306,
+   "new_conc": 59,
+   "exp13_conc": 59,
+   "rel": 0.0
+  },
+  "tool": {
+   "new_tok_s": 2226.5404438658015,
+   "exp13_tok_s": 2226.5404438658015,
+   "new_conc": 66,
+   "exp13_conc": 66,
+   "rel": 0.0
+  }
+ },
+ "replay_ok": true,
+ "passed": true
+}

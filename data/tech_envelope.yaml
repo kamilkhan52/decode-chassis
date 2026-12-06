@@ -35,6 +35,7 @@ meta:
     - "  Near-bank compute <= pim_flops_per_internal_byte x internal bandwidth, and its area comes out of the DRAM die (pim_area_overhead_fraction, pim_die_capacity_ratio_vs_standard)."
     - "  Logic placed on a DRAM die pays dram_process_logic_density_penalty (~10x) and dram_process_transistor_speed_penalty (~3x)."
     - "  Any off-die memory interface consumes die edge: sum of shoreline (lpddr/gddr7/hbm/serdes/d2d entries) <= usable perimeter of the die (max_die_area bounds the die)."
+    - "  Die-to-die link to a DRAM die on an organic package (EXP29, review of EXP18): whole UCIe-S x16 modules (0.5715 mm edge, 1.54 mm deep, payload <= 93.75 % of raw); NRZ <= 24 GT/s from a DRAM process (32 GT/s only in a stretch scenario); reach 25 mm bump to bump (21.92 mm centreline) to an assigned port window; DRAM aspect <= 2.5; link energy per raw bit in both directions with idle lane groups at 0.15 of peak."
     - "  Streaming weights or live KV from NAND must pass a lifetime check: steps/s x pages read per block per step / read-disturb limit x refresh P/E <= P/E endurance over the service life."
     - "  Power: module or package power <= cooled_device_power; chassis power per U <= power_per_u_* and rack totals <= rack_power_*."
     - "Prices are 2026-Q4 values in a price-spike regime (DRAM, NAND); include the pre-2025 normal as a held-out price scenario (see dram_price_usd_per_Gb_2026q4 note)."

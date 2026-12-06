@@ -43,6 +43,11 @@ RULES = {
                                                        "test_r09_floorplan_ring0_excludes_serdes_edge",
                                                        "test_r09_floorplan_lateral_reach",
                                                        "test_r09_rejects_exp14_winning_floorplan"],
+    "Die-to-die link to a DRAM die on an organic package": ["test_v5_c1_bump_to_bump_reach_with_assigned_ports",
+                                                            "test_v5_c2_dram_aspect_at_most_2p5",
+                                                            "test_v5_c3_whole_ucie_modules",
+                                                            "test_v5_c4_dram_process_rate_cap",
+                                                            "test_v5_c5_link_energy_raw_bits_both_directions"],
     "Streaming weights or live KV from NAND": ["test_r06_r10_no_nand_in_design_language"],
     "Power: module or package power": ["test_r11_package_power_guard", "test_r11_language_cannot_exceed_liquid_ceiling",
                                        "test_r11_box_per_u_and_rack"],
@@ -56,7 +61,7 @@ def test_every_rule_is_covered():
         hits = [k for k in RULES if k in line]
         assert len(hits) == 1, f"envelope rule without exactly one RULES entry: {line[:90]!r}"
     names = {n for v in RULES.values() for n in v}
-    defined = {k for k in globals() if k.startswith("test_r")}
+    defined = {k for k in globals() if k.startswith(("test_r", "test_v5"))}
     assert names <= defined, names - defined
 
 
@@ -343,3 +348,92 @@ def test_r12_heldout_includes_pre2025_prices():
     assert cheap["combined_score"] > now["combined_score"] > 0
     import inspect
     assert "dram_pre2025" in inspect.getsource(ev.heldout)
+
+
+# ------------------------------------------------------------------ v5: independent package review corrections (EXP29)
+SURVIVOR = dict(memory="custom_dram", device=dict(package="standard", die_capacity_gbit=18.0, bit_density_gbit_mm2=0.25,
+                                                  bandwidth_per_die_gbs=120.0, link_rate_gts=16),
+                units_per_chip=48, serdes_lanes=24, chips=13, flop_per_byte=365.0)
+
+
+def test_v5_c1_bump_to_bump_reach_with_assigned_ports():
+    """C1: 25 mm UCIe-S reach less both 1.54 mm bump-field depths = 21.92 mm of centreline, to a distinct port window on
+    the die's own face (EXP18's assignment), not to the nearest chip-edge point. The EXP14 survivor (48 x 13) fails."""
+    assert dv.REACH_BUMP_MM == pytest.approx(25 - 2 * 1.54)
+    r = ev.score(ev.validate(SURVIVOR), cases=ev.SEARCH[:1])
+    assert r["combined_score"] == 0 and "port window" in r["error"]
+    # Port windows: 10 dies per face on a 20 mm strip need >= 2 mm each; 2.286 mm windows do not fit.
+    a = 20 / dv.USABLE_PERIMETER
+    w, L = math.sqrt(91 / 2), math.sqrt(91 * 2)
+    assert dv._ports_floorplan(a, 40, w, L, 2.0, 0.0, dv.USABLE_PERIMETER, 50) is not None
+    assert dv._ports_floorplan(a, 40, w, L, 2.286, 0.0, dv.USABLE_PERIMETER, 50) is None
+    # Exact bottleneck matching of ports to slots.
+    assert dv._bottleneck_match([[1.0, 5.0], [2.0, 3.0]], 10) == 3.0
+    assert dv._bottleneck_match([[1.0, 5.0], [2.0, 30.0]], 10) == 5.0          # crossing is allowed when needed
+    assert dv._bottleneck_match([[1.0, 30.0], [2.0, 30.0]], 10) is None        # both ports reach only one slot
+
+
+def test_v5_c2_dram_aspect_at_most_2p5():
+    """C2: commodity DRAM dies are 1.3-2.5:1; the floorplan may not use a 3:1 die."""
+    assert max(dv.ASPECTS) == 2.5
+    fp = dv.floorplan(571, 24, 99, "standard", 1.143)
+    assert fp["ok"] and fp["aspect"] <= 2.5
+
+
+def test_v5_c3_whole_ucie_modules():
+    """C3: whole x16 modules of 0.5715 mm, aggregated 1, 2 or 4; payload <= 93.75 % of raw; 1.54 mm deep on both dies;
+    the density is derived, not declared."""
+    l16 = dv.ucie_s_link(120, 16)
+    assert (l16["modules"], l16["edge_mm"], l16["raw_gbs"]) == (4, pytest.approx(2.286), 128)
+    assert dv.ucie_s_link(90, 24)["modules"] == 2 and dv.ucie_s_link(91, 24)["modules"] == 4     # no 3-module link
+    assert dv.ucie_s_link(30, 16)["modules"] == 1
+    with pytest.raises(ValueError):
+        dv.ucie_s_link(121, 16)
+    x = dv.memory_entry(ev.validate(CUSTOM)["device"], ENV)
+    assert x["edge_mm"] == pytest.approx(4 * dv.X16_WIDTH_MM)
+    assert x["memory"]["phy_mm2"]["low"] == x["memory"]["phy_mm2"]["high"] == pytest.approx(x["edge_mm"] * 1.54)
+    d = ev.validate(CUSTOM)
+    assert d["device"]["d2d_tbps_per_mm"] == pytest.approx(2 * 4 * 16 * 16 / 1000 / 2.286, rel=1e-3)
+    with pytest.raises(ValueError, match="derived"):
+        ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "d2d_tbps_per_mm": 1.79}})
+
+
+def test_v5_c4_dram_process_rate_cap(monkeypatch):
+    """C4: no public DRAM-process NRZ I/O above 24 Gb/s (Samsung GDDR6, 2022); 32 GT/s only in the stretch scenario."""
+    ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "link_rate_gts": 24}})
+    for bad in (32, 20, None):
+        with pytest.raises(ValueError, match="link_rate_gts"):
+            ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "link_rate_gts": bad}})
+    monkeypatch.setattr(dv, "STRETCH_32GTS", True)
+    ev.validate({**CUSTOM, "device": {**CUSTOM["device"], "link_rate_gts": 32}})
+
+
+def test_v5_c5_link_energy_raw_bits_both_directions():
+    """C5: per payload bit = E x DRAM-end factor x (payload/0.9375 + 0.15 x unused forward raw + 0.15 x return raw) /
+    payload + 0.1 W standby; unfavourable energy above the v4 flat 1.0 pJ/bit."""
+    link = dv.ucie_s_link(120, 16)
+    pj = dv.link_pj_per_payload_bit(120, link)
+    used = 120 / 0.9375
+    want_mid = 0.6 * 1.25 * (used + 0.15 * (128 - used) + 0.15 * 128) / 120 + 0.1 / (120 * 8e9) * 1e12
+    assert pj["mid"] == pytest.approx(want_mid)
+    assert pj["low"] < pj["mid"] < pj["high"] and pj["high"] > 1.0
+    # An over-provisioned link (24 GT/s for 120 GB/s) pays for its idle lanes.
+    assert dv.link_pj_per_payload_bit(120, dv.ucie_s_link(120, 24))["mid"] > pj["mid"]
+    x = dv.memory_entry(ev.validate(CUSTOM)["device"], ENV)
+    for s in ("low", "mid", "high"):
+        assert x["memory"]["io_pj_per_bit"][s] == pytest.approx(
+            dv.ACT_PJ[s] + ENV["dram_on_die_datapath_energy_pJ_per_bit"][{"mid": "typical"}.get(s, s)] + x["link_pj_scen"][s])
+
+
+def test_v5_c6_large_substrate_premium():
+    """C6: packages above 2,500 mm2 pay $300/$650/$1,000 at ~8,400 mm2 (low/mid/high) through the attach-yield factor;
+    commodity-memory designs pay nothing."""
+    assert dv.substrate_premium_usd(2400, "mid") == 0
+    assert dv.substrate_premium_usd(8400, "low") == pytest.approx(300)
+    assert dv.substrate_premium_usd(8400, "mid") == pytest.approx(650)
+    assert dv.substrate_premium_usd(8400, "high") == pytest.approx(1000)
+    d = ev.validate({**SURVIVOR, "units_per_chip": 36, "chips": 16})
+    b, _ = ev.build_design(d)
+    assert b is not None and b["package_mm2"] > 2500 and b["substrate_premium_usd"] > 0
+    g, _ = ev.build_design(ev.validate(GDDR7))
+    assert "substrate_premium_usd" not in g

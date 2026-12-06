@@ -1,0 +1,649 @@
+"""Family A figures (opening + question) for the decode chassis Slides deck.
+
+  fig_answer               slide answer      dot-and-range chart, one row per reading, log ratio axis
+  fig_decode_anatomy       slide question    one decode step (bytes, FLOP, tokens) + roofline with knees
+  fig_step_breakdown       slide step_time   modelled HGX B300 step at the measured 47 tok/s/user point
+  fig_capacity_bandwidth   slide bandwidth   capacity vs bandwidth, lines of equal whole-memory read time
+  fig_cost_per_bw          slide gddr7       chip-level $ per GB/s by memory type + best chassis ratio
+  fig_chassis_diagram      slide chassis     block diagram of the best hand-designed chassis
+
+Every plotted number is read from a file under ~/decode-chassis (results/, data/, experiments/) or computed from the
+project's own model code; key values are asserted against INVENTORY.md / the orchestrator's brief (2-3 significant
+figures) and the script stops on a mismatch. Result files are opened read-only.
+
+Usage: cd /Users/kamil/decode-chassis/deck_figs && nice -n 10 python3 -B fam_a.py [fig_name ...]   (default: all)
+"""
+import csv
+import json
+import re
+import sys
+
+import numpy as np
+import yaml
+from matplotlib.patches import FancyBboxPatch, Rectangle
+from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
+
+from style import (AMBER, BLUE, BLUE_L, GRID, INK, INK2, LIGHT, MUTED, ORANGE, ORANGE_L, RED, REPO, RES, SURFACE,
+                   TEAL, VIOLET, apply, save)
+import matplotlib.pyplot as plt
+
+sys.path.insert(0, str(REPO))
+
+
+def load(rel):
+    return json.loads((RES / rel).read_text())
+
+
+def check(name, got, want, tol=0.006):
+    """Fail loudly when a file value disagrees with the value INVENTORY / the brief quotes (rounded)."""
+    if abs(got - want) > tol * max(1.0, abs(want)) and abs(got - want) > tol:
+        raise SystemExit(f"ASSERT FAILED {name}: file gives {got!r}, inventory says {want!r}")
+
+
+def xfmt(v, _=None):
+    return f"{v:g}×"
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# Shared data: the central EXP06 case (DeepSeek-R1 FP4, 35 tok/s/user, GPU-equal overheads)
+# ----------------------------------------------------------------------------------------------------------------
+def central_case():
+    c = load("EXP06/run/cases/deepseek_v3_fp4_35_gpu_equal_overheads.json")
+    assert c["setting"] == "gpu_equal_overheads" and c["tok_s_user"] == 35 and c["model"] == "deepseek_v3"
+    return c
+
+
+def exp06_row(setting, u=35, model="deepseek_v3"):
+    with open(RES / "EXP06/run/analysis.csv") as f:
+        rows = [r for r in csv.DictReader(f) if r["model"] == model and r["setting"] == setting
+                and int(r["tok_s_user"]) == u]
+    assert len(rows) == 1, (setting, u, len(rows))
+    return {k: (float(v) if re.fullmatch(r"-?[\d.]+(e-?\d+)?", v or "") else v) for k, v in rows[0].items()}
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# fig_answer
+# ----------------------------------------------------------------------------------------------------------------
+def answer_rows():
+    r1 = exp06_row("gpu_equal_overheads")
+    check("R1 central per purchase $", r1["per_usd"], 1.01, 0.01)
+    check("R1 central throughput", r1["throughput"], 0.33, 0.01)
+    check("R1 shared error per purchase $", r1["symmetric_per_usd"], 1.57)
+    check("R1 shared error throughput", r1["symmetric_throughput"], 0.51)
+    check("R1 central per four-year $", r1["four_year"], 0.77, 0.01)
+
+    e7 = load("EXP07/analysis.json")
+    launch_lo = next(r for r in e7["part_a"] if r["setting"] == "gpu_equal_overheads" and r["eta_attn"] == 0.078)
+    check("R1 launch-day low", launch_lo["per_usd"], 0.45, 0.01)
+    # The upper end of the launch-day range (L40S plain kernel at chassis batches, eta 0.201) is only in the note's
+    # review table (not on the part_a grid), so it is parsed from experiments/EXP07_mla_kernel_maturity.md.
+    note7 = (REPO / "experiments/EXP07_mla_kernel_maturity.md").read_text()
+    m = re.search(r"L40S, our plain kernel at chassis batches \| 0\.201 \| ([\d.]+)×", note7)
+    launch_hi = float(m.group(1))
+    check("R1 launch-day high", launch_hi, 0.78)
+
+    # (The serving-replay row was dropped on orchestrator review: its factors come from a no-MTP replay of a
+    # different design, so multiplying them onto the MTP central ratio mixes settings; serving has its own slide.)
+
+    e8 = [r for r in load("EXP08/summary.json")
+          if r["model"] == "deepseek_v32" and r["isl"] == 131072 and r["u"] == 35 and r["setting"] == "gpu_equal_overheads"]
+    assert len(e8) == 1
+    v32_p = e8[0]["per_usd"]
+    check("V3.2 128k per purchase $", v32_p, 1.30)
+    check("V3.2 128k throughput", e8[0]["throughput"], 0.47)
+
+    e9 = [r for r in load("EXP09/analysis.json")["rows"] if r["isl"] == 131072 and r["setting"] == "gpu_equal_overheads"]
+    v32_4y = e9[0]["dram_only_4yr"]
+    check("V3.2 128k per four-year $", v32_4y, 1.03)
+    tier = [r["tiers"][r["best_tier"]]["ratio_4yr"] for r in e9]
+    check("NAND tier low", min(tier), 0.436)
+    check("NAND tier high", max(tier), 0.639)
+    for r in e9:   # ratio_4yr is chassis-with-tier ÷ B300 per four-year $; gain_4yr is that ÷ the DRAM-only chassis
+        t = r["tiers"][r["best_tier"]]
+        check("tier ratio is vs B300", t["ratio_4yr"] / r["dram_only_4yr"], t["gain_4yr"], 0.01)
+
+    bw = {r["scenario"]: r["result"] for r in load("EXP16/bandwidth_sensitivity.json")["rows"]}
+    stress = (bw["observed_low"]["four_year"], bw["observed_high"]["four_year"])
+    unstressed = bw["reference"]["four_year"]
+    check("H100 stress low", stress[0], 0.23, 0.02)
+    check("H100 stress high", stress[1], 0.40, 0.01)
+    check("H100 stress unstressed", unstressed, 0.71, 0.01)
+
+    s = load("EXP14/s3_best_survivor.json")
+    a18 = load("EXP18/package_audit.json")
+    srch = s["score"]["combined_score"]
+    srch_ho = a18["survivor"]["heldout_workloads"]["combined_score"]
+    srch_nre = s["nre"]["NRE mid $330M"]["5,000 boxes"]
+    check("search best", srch, 0.739)
+    check("search held-out", srch_ho, 0.713)
+    check("search with mid NRE 5k", srch_nre, 0.593)
+    assert a18["survivor"]["score"]["combined_score"] == srch
+    typ = next(d for d in a18["density_cases"] if d["density_tbps_per_mm"] == 0.9)
+    assert typ["score"]["combined_score"] == 0.0 and "800 mm2" in typ["score"]["error"]  # fails package test
+    # Best design at typical link density: the GDDR7 family best under evaluator v4.2 (addendum §3 item 1).
+    g7 = next(r for r in load("EXP14/analysis_v42.json")["rows"] if r["kind"] == "family" and r["family"] == "gddr7")
+    check("search GDDR7 typical", g7["search"], 0.559)
+    check("search GDDR7 held-out", g7["heldout_workloads"], 0.523)
+
+    P, F = "per purchase $", "per four-year $"
+    # (label, metric, kind, values, colour, value text)
+    return [
+        ("DeepSeek-R1 central", P, "dot", [r1["per_usd"]], BLUE, f"{r1['per_usd']:.2f}× ({r1['throughput']:.2f}×)"),
+        ("R1, GPU speed-up shared", P, "dot", [r1["symmetric_per_usd"]], BLUE,
+         f"{r1['symmetric_per_usd']:.2f}× ({r1['symmetric_throughput']:.2f}×)"),
+        ("R1, launch-day attention", P, "range", [launch_lo["per_usd"], launch_hi], BLUE,
+         f"{launch_lo['per_usd']:.2f}–{launch_hi:.2f}×"),
+        ("V3.2, 128k context", P, "dot", [v32_p], BLUE, f"{v32_p:.2f}× ({e8[0]['throughput']:.2f}×)"),
+        ("DeepSeek-R1 central", F, "dot", [r1["four_year"]], BLUE, f"{r1['four_year']:.2f}×"),
+        ("R1 reference setting,\nH100-measured bandwidth", F, "stress", [stress[0], stress[1], unstressed], BLUE,
+         f"{stress[0]:.2f}–{stress[1]:.2f}× (was {unstressed:.2f}×)"),
+        ("V3.2, 128k context", F, "dot", [v32_4y], BLUE, f"{v32_4y:.2f}×"),
+        ("V3.2 128k, NAND tier", F, "range", [min(tier), max(tier)], TEAL, f"{min(tier):.2f}–{max(tier):.2f}×"),
+        ("Search, custom memory\n(needs denser links)", F, "search", [srch_nre, srch, srch], VIOLET,
+         f"{srch:.2f}× ({srch_nre:.2f}× with design cost)"),
+        ("Search, typical links", F, "search", [g7["heldout_workloads"], g7["heldout_workloads"], g7["search"]],
+         VIOLET, f"{g7['search']:.2f}× GDDR7 ({g7['heldout_workloads']:.2f}× held out)"),
+    ]
+
+
+def fig_answer():
+    rows = answer_rows()
+    apply()
+    fig, ax = plt.subplots(figsize=(17, 7.4))
+    n = len(rows)
+    two = ["\n" in r[0] for r in rows]
+    yl, cur = [], 0.0
+    for i in range(n):                # gap between the purchase-$ and four-year-$ groups; air around two-line labels
+        if i:
+            cur -= 1.0 + (0.35 if rows[i][1] != rows[i - 1][1] else 0) + (0.22 if two[i] or two[i - 1] else 0)
+        yl.append(cur)
+    ys = np.array(yl) - min(yl)
+    for y, (label, metric, kind, v, col, txt) in zip(ys, rows):
+        mk = "o" if metric.endswith("purchase $") else "D"
+        ms = 330 if mk == "o" else 250
+        if kind == "dot":
+            ax.scatter(v, [y], s=ms, marker=mk, color=col, zorder=4, edgecolors=SURFACE, linewidths=2.5)
+            xr = v[0]
+        elif kind == "range":
+            ax.plot(v, [y, y], color=col, lw=7, solid_capstyle="round", zorder=3, alpha=0.9)
+            ax.scatter(v, [y, y], s=ms * 0.7, marker=mk, color=col, zorder=4, edgecolors=SURFACE, linewidths=2)
+            xr = max(v)
+        elif kind == "stress":
+            lo, hi, before = v
+            ax.plot([hi, before], [y, y], color=MUTED, lw=2, ls=(0, (2, 3)), zorder=2)
+            ax.scatter([before], [y], s=ms * 0.8, marker=mk, facecolors=SURFACE, edgecolors=MUTED, linewidths=2.5, zorder=4)
+            ax.plot([lo, hi], [y, y], color=col, lw=7, solid_capstyle="round", zorder=3)
+            ax.scatter([lo, hi], [y, y], s=ms * 0.7, marker=mk, color=col, zorder=4, edgecolors=SURFACE, linewidths=2)
+            xr = before
+        elif kind == "search":
+            nre, ho, best = v
+            ax.plot([nre, best], [y, y], color=col, lw=7, solid_capstyle="round", zorder=3, alpha=0.45)
+            ax.scatter([nre, ho], [y, y], s=ms * 0.55, marker=mk, color=col, alpha=0.6, zorder=4, edgecolors=SURFACE)
+            ax.scatter([best], [y], s=ms, marker=mk, color=col, zorder=5, edgecolors=SURFACE, linewidths=2.5)
+            xr = best
+        ax.text(xr * 1.06, y, txt, va="center", ha="left", fontsize=25, color=INK, zorder=6,
+                bbox=dict(boxstyle="square,pad=0.08", fc=SURFACE, ec="none"))
+    ax.axvline(1.0, color=INK2, lw=2.2, zorder=1)
+    ax.axvline(1.5, color=RED, lw=2.6, ls=(0, (6, 4)), zorder=1)
+    top = ys[0] + 0.75
+    ax.text(0.97, top, "parity", ha="right", va="bottom", fontsize=25, color=INK2)
+    ax.text(1.55, top, "support bar 1.5×", ha="left", va="bottom", fontsize=25, color=RED)
+    fig.text(0.012, 0.03, "In brackets: throughput per box,\nchassis ÷ B300", ha="left", va="bottom", fontsize=24,
+             color=INK2, linespacing=1.05)
+    ax.set_xscale("log")
+    ax.set_xlim(0.2, 3.3)
+    ax.xaxis.set_major_locator(FixedLocator([0.2, 0.3, 0.5, 0.7, 1, 1.5, 2]))
+    ax.xaxis.set_minor_locator(NullLocator())
+    ax.xaxis.set_major_formatter(FuncFormatter(xfmt))
+    ax.set_ylim(ys[-1] - 0.6, top + 0.55)
+    ax.set_yticks(ys, [f"{lab} · {met}" for lab, met, *_ in rows], fontsize=24, linespacing=1.0)
+    ax.tick_params(axis="y", length=0, pad=10)
+    for t, (_, _, _, _, col, _) in zip(ax.get_yticklabels(), rows):
+        t.set_color(INK)
+    ax.grid(axis="x", color=GRID, lw=1)
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel("Tokens/s per dollar, chassis ÷ HGX B300 (log scale)")
+    fig.subplots_adjust(left=0.425, right=0.975, top=0.965, bottom=0.125)
+    return save(fig, "fig_answer", tight=False)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# EXP01 measured B300 point (47 tok/s/user) used by step breakdown and decode anatomy
+# ----------------------------------------------------------------------------------------------------------------
+def b300_point():
+    with open(RES / "EXP01/points.csv") as f:
+        rows = [r for r in csv.DictReader(f) if r["hw"] == "b300" and r["model"] == "deepseek_v3"
+                and r["prec"] == "fp4" and r["framework"] == "dynamo-trt"]
+    # The point INVENTORY / EXP01 quote: measured 21.1 ms per token (47 tok/s/user), modelled 23.8 ms.
+    r = min(rows, key=lambda x: abs(float(x["tpot_meas_ms"]) - 21.1))
+    p = {k: float(r[k]) for k in ("tpot_meas_ms", "tpot_pred_ms", "t_nonexpert_ms", "t_expert_ms", "t_attn_ms",
+                                  "t_comm_ms", "t_fixed_ms", "batch", "isl", "osl", "tp", "ep")}
+    check("B300 measured ms", p["tpot_meas_ms"], 21.1, 0.003)
+    check("B300 modelled ms", p["tpot_pred_ms"], 23.8, 0.004)
+    check("expert ms", p["t_expert_ms"], 7.5, 0.01)
+    check("non-expert ms", p["t_nonexpert_ms"], 2.8, 0.01)
+    check("attention ms", p["t_attn_ms"], 3.3, 0.02)
+    check("all-to-all data ms", p["t_comm_ms"], 1.0, 0.01)
+    check("fixed ms", p["t_fixed_ms"], 9.1, 0.01)
+    return p
+
+
+def fixed_split(p):
+    """Split the fixed term into per-layer overhead and per-all-to-all latency with EXP01's fitted parameters."""
+    fit = load("EXP01/fit.json")["params"]
+    from model.decode_step import W
+    from model.arch import params
+    m = W["models"]["deepseek_v3"]
+    n_moe = params(m).n_moe_layers
+    per_layer = m["layers"] * fit["tau_layer"] * 1e3
+    a2a = 2 * n_moe * fit["tau_a2a"] * 1e3            # dispatch + combine per MoE layer
+    check("fixed split sums", per_layer + a2a, p["t_fixed_ms"], 0.002)
+    check("per-layer us", fit["tau_layer"] * 1e6, 53, 0.01)
+    check("all-to-all us", fit["tau_a2a"] * 1e6, 50, 0.01)
+    return per_layer, a2a, m["layers"], 2 * n_moe, fit
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# fig_step_breakdown
+# ----------------------------------------------------------------------------------------------------------------
+def fig_step_breakdown():
+    p = b300_point()
+    per_layer, a2a, n_layers, n_a2a, fit = fixed_split(p)
+    tl, ta = fit["tau_layer"] * 1e6, fit["tau_a2a"] * 1e6
+    segs = [("Expert\nweights", p["t_expert_ms"], ORANGE, None),
+            ("Other\nweights", p["t_nonexpert_ms"], "#f19a74", None),
+            ("Attention\n(KV read)", p["t_attn_ms"], ORANGE_L, None),
+            (None, p["t_comm_ms"], LIGHT, None),
+            (f"Per layer\n{n_layers} × {tl:.0f} µs", per_layer, "#e4e3dc", "//"),
+            (f"All-to-all wait\n{n_a2a} × {ta:.0f} µs", a2a, "#e4e3dc", "\\\\")]
+    total = sum(s[1] for s in segs)
+    check("segments sum to modelled", total, p["tpot_pred_ms"], 0.002)
+    mem = p["t_expert_ms"] + p["t_nonexpert_ms"] + p["t_attn_ms"]
+    fixed = per_layer + a2a
+    check("memory share", mem / total, 0.57, 0.02)
+
+    apply()
+    fig, ax = plt.subplots(figsize=(17, 5.2))
+    y, h = 0.0, 1.2
+    x = 0.0
+    for lab, w, col, hatch in segs:
+        ax.barh(y, w, left=x, height=h, color=col, edgecolor=MUTED if hatch else SURFACE, linewidth=0,
+                hatch=hatch, zorder=2)
+        ax.add_patch(Rectangle((x, y - h / 2), w, h, fill=False, edgecolor=SURFACE, lw=3, zorder=3))
+        cx = x + w / 2
+        if lab:
+            ax.text(cx, y, f"{lab}\n{w:.1f} ms", ha="center", va="center", fontsize=25, color=INK, zorder=4,
+                    linespacing=1.1, bbox=dict(boxstyle="round,pad=0.15", fc=SURFACE, ec="none") if hatch else None)
+        else:
+            ax.text(cx, y, f"{w:.1f}", ha="center", va="center", fontsize=25, color=INK, zorder=4)
+            ax.annotate(f"All-to-all data {w:.1f} ms", xy=(cx, y - h / 2), xytext=(cx, y - h / 2 - 0.45),
+                        ha="center", va="top", fontsize=24, color=INK2,
+                        arrowprops=dict(arrowstyle="-", color=INK2, lw=1.5))
+        x += w
+
+    def bracket(x0, x1, text, col):
+        yb = y + h / 2 + 0.14
+        ax.plot([x0 + 0.05, x0 + 0.05, x1 - 0.05, x1 - 0.05], [yb - 0.08, yb, yb, yb - 0.08], color=col, lw=2.5)
+        ax.text((x0 + x1) / 2, yb + 0.06, text, ha="center", va="bottom", fontsize=27, color=col, fontweight="bold")
+    bracket(0, mem, f"Reading memory: {mem:.1f} ms ({mem / total:.0%})", ORANGE)
+    bracket(mem + p["t_comm_ms"], total, f"Fixed costs: {fixed:.1f} ms ({fixed / total:.0%})", INK2)
+    tm = p["tpot_meas_ms"]
+    ax.plot([tm, tm], [y - h / 2, y - h / 2 - 0.35], color=INK, lw=2.5, zorder=5)
+    ax.scatter([tm], [y - h / 2 + 0.02], marker="^", s=260, color=INK, zorder=6)
+    ax.text(tm, y - h / 2 - 0.42, f"measured step {tm:.1f} ms", ha="center", va="top", fontsize=25, color=INK)
+    ax.text(total + 0.15, y, f"model\n{total:.1f} ms", ha="left", va="center", fontsize=25, color=INK)
+    ax.set_xlim(0, total + 2.3)
+    ax.set_ylim(-1.45, 1.35)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel(f"Milliseconds per decode step, HGX B300, DeepSeek-R1 FP4, batch {p['batch']:.0f} per server")
+    ax.xaxis.set_major_locator(FixedLocator(list(range(0, 25, 4))))
+    fig.subplots_adjust(left=0.02, right=0.99, top=0.98, bottom=0.16)
+    return save(fig, "fig_step_breakdown", tight=False)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# fig_decode_anatomy
+# ----------------------------------------------------------------------------------------------------------------
+def box(ax, x, y, w, h, text, fc, ec, fs=26, tc=INK, weight="normal", lw=2.5, r=0.12):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0,rounding_size={r}", fc=fc, ec=ec, lw=lw, zorder=2))
+    if text:
+        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color=tc, fontweight=weight,
+                zorder=3, linespacing=1.15)
+
+
+def arrow(ax, x0, y0, x1, y1, col=INK2, lw=3):
+    ax.annotate("", xy=(x1, y1), xytext=(x0, y0),
+                arrowprops=dict(arrowstyle="-|>,head_length=0.7,head_width=0.35", color=col, lw=lw), zorder=4)
+
+
+def fig_decode_anatomy():
+    from model.decode_step import step_bytes, step_flops, attention_intensity
+    p = b300_point()
+    B, ctx = int(round(p["batch"])), int(p["isl"])
+    s = step_bytes("deepseek_v3", B, ctx, "fp4")
+    fl = step_flops("deepseek_v3", B, ctx)
+    w_gb, kv_gb, tf = s.weight_bytes / 1e9, s.kv_bytes / 1e9, fl / 1e12
+    inten = fl / s.bytes
+    attn_i = attention_intensity("deepseek_v3")
+    specs = yaml.safe_load((REPO / "data/specs.yaml").read_text())["gpu_systems"]["hgx_b300"]
+    bw_b = specs["hbm_bw_total_tbs"]["value"]
+    pf8_b = specs["fp8_dense_pflops_total"]["value"]
+    pf4_b = specs["fp4_dense_pflops_total"]["value"]
+    cap_b = specs["hbm_total_tb"]["value"]
+    c = central_case()["best"]
+    bw_c, pf_c, fpb_c = c["bw_tbs"], c["fp8_pf"], c["flop_per_byte"]
+    check("chassis knee", pf_c * 1e3 / bw_c, fpb_c, 0.001)
+    check("B300 64 TB/s", bw_b, 64, 0.001)
+    check("decode intensity", inten, 122, 0.02)
+
+    apply()
+    fig = plt.figure(figsize=(17, 6.4))
+    axd = fig.add_axes([0.0, 0.0, 0.47, 1.0])
+    axd.set_xlim(0, 8.0)
+    axd.set_ylim(0, 6.4)
+    axd.axis("off")
+    NEU = "#ecebe5"
+    box(axd, 0.15, 3.75, 3.2, 1.75, f"Weights\n{w_gb:.0f} GB read", NEU, INK2, fs=27)
+    box(axd, 0.15, 1.45, 3.2, 1.75, f"KV cache\n{kv_gb:.0f} GB read\n({B} users × {ctx // 1024}k)", NEU, INK2, fs=25)
+    box(axd, 4.25, 2.45, 3.6, 2.2, f"Compute\n{tf:.0f} TFLOP:\n{inten:.0f} FLOP per\nbyte read", "white", INK2, fs=25)
+    arrow(axd, 3.4, 4.6, 4.22, 4.05)
+    arrow(axd, 3.4, 2.35, 4.22, 3.0)
+    box(axd, 4.25, 0.3, 3.6, 1.25, f"{B} tokens out\n(one per user)", "white", INK2, fs=25)
+    arrow(axd, 6.05, 2.42, 6.05, 1.6)
+    axd.text(0.15, 6.0, f"One decode step, DeepSeek-R1, HGX B300 ({p['tpot_meas_ms']:.0f} ms)", fontsize=26,
+             color=INK, va="center", fontweight="bold")
+    axd.text(0.15, 0.85, "every step re-reads\nweights and KV", fontsize=24, color=INK2, va="center", linespacing=1.1)
+
+    axr = fig.add_axes([0.575, 0.17, 0.405, 0.78])
+    xi = np.logspace(0, np.log10(6000), 400)
+    roof = lambda bw, pf: np.minimum(bw * xi / 1e3, pf)          # PFLOP/s
+    axr.plot(xi, roof(bw_b, pf4_b), color=ORANGE, lw=3, ls=(0, (5, 3)))
+    axr.plot(xi, roof(bw_b, pf8_b), color=ORANGE, lw=4)
+    axr.plot(xi, roof(bw_c, pf_c), color=BLUE, lw=4)
+    kb8, kb4 = pf8_b * 1e3 / bw_b, pf4_b * 1e3 / bw_b
+    for k, pf, col in ((kb8, pf8_b, ORANGE), (kb4, pf4_b, ORANGE), (fpb_c, pf_c, BLUE)):
+        axr.scatter([k], [pf], s=220, color=col, zorder=5, edgecolors=SURFACE, linewidths=2)
+    axr.text(kb4, pf4_b * 1.25, f"{kb4:,.0f}", ha="center", va="bottom", fontsize=24, color=ORANGE)
+    axr.text(kb8 * 0.88, pf8_b * 1.12, f"{kb8:.0f}", ha="right", va="bottom", fontsize=24, color=ORANGE)
+    axr.text(fpb_c * 1.1, pf_c * 0.78, f"{fpb_c:.0f}", ha="left", va="top", fontsize=24, color=BLUE)
+    axr.text(12, 190, f"HGX B300, {bw_b:.0f} TB/s", fontsize=24, color=ORANGE, va="center")
+    axr.text(12, 112, "solid FP8, dashed FP4", fontsize=24, color=ORANGE, va="center")
+    axr.text(12, 62, f"Chassis, {bw_c:.0f} TB/s, FP8", fontsize=24, color=BLUE, va="center")
+    axr.text(12, 36, "dots: knees, FLOP/byte", fontsize=24, color=INK2, va="center")
+    axr.axvspan(inten * 0.94, inten * 1.06, ymax=0.5, color=INK2, alpha=0.45, lw=0)
+    axr.text(inten * 1.12, 1.0, f"whole\nstep {inten:.0f}", ha="left", va="bottom", fontsize=24, color=INK,
+             linespacing=1.05)
+    axr.axvline(attn_i, ymax=0.5, color=INK2, lw=2, ls=(0, (2, 3)))
+    axr.text(attn_i * 1.1, 1.0, f"attention\nonly {attn_i:.0f}", ha="left", va="bottom", fontsize=24, color=INK2,
+             linespacing=1.05)
+    axr.set_xscale("log")
+    axr.set_yscale("log")
+    axr.set_xlim(10, 6000)
+    axr.set_ylim(0.8, 300)
+    axr.xaxis.set_major_locator(FixedLocator([10, 100, 1000]))
+    axr.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.0f}"))
+    axr.yaxis.set_major_locator(FixedLocator([1, 10, 100]))
+    axr.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    axr.xaxis.set_minor_locator(NullLocator())
+    axr.yaxis.set_minor_locator(NullLocator())
+    axr.set_xlabel("FLOP per byte read (log scale)")
+    axr.set_ylabel("Peak PFLOP/s (log scale)")
+    axr.grid(color=GRID, lw=1)
+    return save(fig, "fig_decode_anatomy", tight=False)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# fig_capacity_bandwidth
+# ----------------------------------------------------------------------------------------------------------------
+def fig_capacity_bandwidth():
+    S = yaml.safe_load((REPO / "data/specs.yaml").read_text())
+    g = S["gpu_systems"]
+    v = lambda d, k: d[k]["value"] if isinstance(d[k], dict) else d[k]
+    b300 = (v(g["hgx_b300"], "hbm_bw_total_tbs"), v(g["hgx_b300"], "hbm_total_tb"))
+    h200 = (v(g["hgx_h200"], "hbm_bw_total_tbs"), v(g["hgx_h200"], "hbm_total_tb"))
+    nvl = (v(g["gb300_nvl72"], "hbm_bw_total_tbs"), v(g["gb300_nvl72"], "hbm_total_tb"))
+    ddr = S["memory"]["ddr5_rdimm"]
+    ch_gbs = ddr["peak_gbs_per_channel"][6400]
+    dimm_gb = min(ddr["capacities_gb"])
+    n_ch = b300[0] * 1e3 / ch_gbs
+    check("DDR5 channels for 64 TB/s", n_ch, 1250, 0.001)
+    ddr_match = (b300[0], n_ch * dimm_gb / 1e3)
+    dens = S["chassis_density"]["epyc_2u_2p_24dimm"]
+    ch_per_u = dens["channels_per_u"]["value"]
+    ru = g["hgx_b300"]["system_rack_units"]
+    ru = ru["value"] if isinstance(ru, dict) else ru
+    n10 = ch_per_u * ru
+    ddr_10u = (n10 * ch_gbs / 1e3, n10 * dimm_gb / 1e3)
+    cc = central_case()
+    bm = cc["best_by_mem"]
+    gd = (bm["gddr7"]["bw_tbs"], bm["gddr7"]["mem_tb"])
+    lp = (bm["lpddr5x"]["bw_tbs"], bm["lpddr5x"]["mem_tb"])
+    so = (bm["socamm2"]["bw_tbs"], bm["socamm2"]["mem_tb"])
+    sv = load("EXP14/s3_best_survivor.json")["score"]
+    srch = (sv["bandwidth_tbs"], sv["capacity_tb"])
+    step_ms = cc["best"]["tpot_ms"]
+    check("B300 sweep ms at peak", b300[1] / b300[0] * 1e3, 33, 0.02)
+    eta = load("EXP01/fit.json")["params"]["eta_mem"]
+
+    apply()
+    fig, ax = plt.subplots(figsize=(17, 6.6))
+    xs = np.logspace(0, 3.2, 50)
+    for t_ms in (10, 100, 1000, 10000):
+        ax.plot(xs, xs * t_ms / 1e3, color=LIGHT, lw=1.8, zorder=1)
+    for t_ms, txt in ((10000, "read all memory: 10 s"), (1000, "1 s")):
+        ax.text(200 / (t_ms / 1e3) * 1.08, 170, txt, fontsize=24, color=MUTED, ha="left", va="center")
+    ax.text(1450, 150 * 0.86, "100 ms", fontsize=24, color=MUTED, ha="right", va="top")
+    ax.text(1450, 15 * 0.86, "10 ms", fontsize=24, color=MUTED, ha="right", va="top")
+    ax.fill_between(xs, 0.3, xs * step_ms / 1e3, color=BLUE_L, alpha=0.45, lw=0, zorder=0)
+    ax.plot(xs, xs * step_ms / 1e3, color=BLUE, lw=2.5, ls=(0, (6, 3)), zorder=1)
+    ax.text(1450, 0.33, f"Shaded: all memory read within one decode step\n({step_ms:.1f} ms at 35 tok/s per user)",
+            fontsize=24, color=BLUE, ha="right", va="bottom", linespacing=1.05)
+
+    pts = [  # (bw, cap, label, colour, marker, ha, dx, dy)
+        (*b300, "HGX B300", ORANGE, "o", "left", 1.12, 1.0),
+        (*h200, "HGX H200", ORANGE, "o", "right", 0.88, 1.0),
+        (*nvl, "GB300 NVL72\n(one rack)", ORANGE, "o", "center", 1.0, 0.55),
+        (*gd, "GDDR7 chassis", BLUE, "o", "center", 1.0, 0.68),
+        (*lp, "LPDDR5X chassis", BLUE, "o", "left", 1.12, 1.0),
+        (*so, "SOCAMM2 chassis", BLUE, "o", "left", 1.12, 1.0),
+        (*srch, "Search's best (dense links)", VIOLET, "D", "left", 1.12, 0.86),
+        (*ddr_match, f"DDR5-6400 at B300 bandwidth:\n{n_ch:,.0f} channels", RED, "s", "left", 1.12, 1.0),
+        (*ddr_10u, f"DDR5 in 10U of servers\n({n10:.0f} channels)", RED, "s", "left", 1.12, 1.0),
+    ]
+    for bw, cap, lab, col, mk, ha, dx, dy in pts:
+        ax.scatter([bw], [cap], s=300, color=col, marker=mk, zorder=5, edgecolors=SURFACE, linewidths=2.5)
+        ax.text(bw * dx, cap * dy, lab, ha=ha, va="center", fontsize=24, color=INK, zorder=6, linespacing=1.05)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(3, 1500)
+    ax.set_ylim(0.3, 200)
+    ax.xaxis.set_major_locator(FixedLocator([3, 10, 30, 100, 300, 1000]))
+    ax.yaxis.set_major_locator(FixedLocator([0.3, 1, 3, 10, 30, 100]))
+    for a in (ax.xaxis, ax.yaxis):
+        a.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+        a.set_minor_locator(NullLocator())
+    ax.set_xlabel("Peak memory bandwidth, TB/s (log scale)")
+    ax.set_ylabel("Memory capacity, TB (log scale)")
+    ax.grid(color=GRID, lw=1, zorder=0)
+    fig.subplots_adjust(left=0.085, right=0.99, top=0.98, bottom=0.15)
+    path = save(fig, "fig_capacity_bandwidth", tight=False)
+    print(f"  B300 reads {b300[1]} TB in {b300[1] / b300[0] * 1e3:.1f} ms at peak, "
+          f"{b300[1] / (b300[0] * eta) * 1e3:.1f} ms at EXP01 fitted eta_mem {eta:.2f}; "
+          f"DDR5 match {n_ch:.0f} ch = {ddr_match[1]:.0f} TB; 10U {n10} ch = {ddr_10u[0]:.2f} TB/s {ddr_10u[1]:.2f} TB")
+    return path
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# fig_cost_per_bw
+# ----------------------------------------------------------------------------------------------------------------
+def fig_cost_per_bw():
+    d = load("S1/cost_per_bw_chip_level.json")
+    by = {r["label"]: r for r in d["rows"]}
+    # Custom-DRAM-die rows are left out: they assume 205-410 GB/s per die, which evaluator v4's column-path rule
+    # superseded (INVENTORY §3 item 9; a buildable custom die is GDDR7-class).
+    sel = [("GDDR7, 2 GB devices", "GDDR7, 2 GB devices", "gddr7"),
+           ("GDDR7, 6 GB (clamshell)", "GDDR7, 6 GB clamshell", "gddr7"),
+           ("LPDDR5X x16, 4 GB", "LPDDR5X, 4 GB", "lpddr5x"),
+           ("LPDDR5X x16, 16 GB", "LPDDR5X, 16 GB", "lpddr5x"),
+           ("SOCAMM2, 96 GB", "SOCAMM2, 96 GB", "socamm2"),
+           ("DDR5 RDIMM 6400, 32 GB", "DDR5 RDIMM, 32 GB", "ddr5_rdimm")]
+    rows = [(by[k], lab, mem) for k, lab, mem in sel]
+    check("GDDR7 $/GB/s", rows[0][0]["usd_per_gbs_total"], 0.61, 0.01)
+    check("DDR5 $/GB/s", rows[-1][0]["usd_per_gbs_total"], 15.8, 0.003)
+    check("LPDDR5X low", rows[2][0]["usd_per_gbs_total"], 3.8, 0.01)
+    check("LPDDR5X high", rows[3][0]["usd_per_gbs_total"], 13.3, 0.003)
+    check("SOCAMM2", rows[4][0]["usd_per_gbs_total"], 11.1, 0.003)
+    cc = central_case()
+    gpu = cc["gpu_tok_s_per_kusd"]
+    ratio = {m: b["tok_s_per_kusd"] / gpu for m, b in cc["best_by_mem"].items() if b}
+    check("best GDDR7 chassis", ratio["gddr7"], 1.01, 0.01)
+    fold = rows[-1][0]["usd_per_gbs_total"] / rows[0][0]["usd_per_gbs_total"]
+
+    apply()
+    fig, ax = plt.subplots(figsize=(17, 6.3))
+    n = len(rows)
+    ys = np.arange(n)[::-1]
+    parts = [("usd_per_gbs_memory", "memory devices", BLUE), ("usd_per_gbs_chip", "compute-chip share", BLUE_L),
+             ("usd_per_gbs_board", "board", LIGHT)]
+    for y, (r, lab, mem) in zip(ys, rows):
+        x = 0
+        for k, _, col in parts:
+            ax.barh(y, r[k], left=x, height=0.62, color=col, edgecolor=SURFACE, lw=1.5, zorder=2)
+            x += r[k]
+        ax.text(x + 0.18, y, f"${r['usd_per_gbs_total']:.2f}", va="center", ha="left", fontsize=26, color=INK,
+                fontweight="bold")
+    # best-chassis column, once per memory type (first row of the type)
+    xc = 19.6
+    seen = set()
+    ax.text(xc, ys[0] + 0.72, "Best chassis of this memory,\nper purchase $ ÷ B300", ha="center", va="bottom",
+            fontsize=24, color=INK2, linespacing=1.05, clip_on=False)
+    for y, (r, lab, mem) in zip(ys, rows):
+        if mem in seen:
+            continue
+        seen.add(mem)
+        yy = y - 0.5 if mem in ("gddr7", "lpddr5x") else y
+        col = BLUE if ratio[mem] >= 1 else RED
+        ax.text(xc, yy, f"{ratio[mem]:.2f}×", ha="center", va="center", fontsize=28, color=col, fontweight="bold",
+                clip_on=False)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(fc=c, ec="none", label=l) for _, l, c in parts], loc="upper right",
+              bbox_to_anchor=(1.0, 1.02), fontsize=24, handlelength=1.2, labelcolor=INK2)
+    ax.text(6.0, ys[2] + 0.05, f"GDDR7: {fold:.0f}× cheaper\nper GB/s than DDR5", fontsize=26, color=BLUE,
+            va="center", fontweight="bold", linespacing=1.05)
+    ax.set_yticks(ys, [lab for _, lab, _ in rows])
+    ax.tick_params(axis="y", length=0, pad=10)
+    ax.spines["left"].set_visible(False)
+    ax.set_xlim(0, 17.5)
+    ax.xaxis.set_major_locator(FixedLocator([0, 4, 8, 12, 16]))
+    ax.set_ylim(-0.6, n - 0.1)
+    ax.grid(axis="x", color=GRID, lw=1)
+    ax.set_xlabel("Dollars per GB/s of memory bandwidth, one chip with its memory and board")
+    fig.subplots_adjust(left=0.255, right=0.80, top=0.86, bottom=0.15)
+    return save(fig, "fig_cost_per_bw", tight=False)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# fig_chassis_diagram
+# ----------------------------------------------------------------------------------------------------------------
+def fig_chassis_diagram():
+    cc = central_case()
+    b = cc["best"]
+    inp = yaml.safe_load((REPO / "data/chassis_inputs_v3.yaml").read_text())
+    unit_gbs = inp["memories"]["gddr7"]["unit_gbs"] if "memories" in inp else None
+    if unit_gbs is None:
+        unit_gbs = next(v for k, v in inp.items() if isinstance(v, dict) and "gddr7" in v)["gddr7"]["unit_gbs"]
+    lane_gbs = inp["fabric"]["lane_gbs"]
+    specs = yaml.safe_load((REPO / "data/specs.yaml").read_text())["gpu_systems"]["hgx_b300"]
+    kw_cap = specs["system_power_kw"]
+    kw_cap = kw_cap["value"] if isinstance(kw_cap, dict) else kw_cap
+    ru = specs["system_rack_units"]
+    ru = ru["value"] if isinstance(ru, dict) else ru
+    chip_gbs = b["units"] * unit_gbs
+    check("chip GB/s", chip_gbs * b["chips"] / 1e3, b["bw_tbs"], 0.001)
+    check("chips", b["chips"], 24, 0)
+    check("units", b["units"], 16, 0)
+    check("cap", b["cap_gb"], 3, 0)
+    check("price", b["price_usd"], 137548, 0.0001)
+    r1 = exp06_row("gpu_equal_overheads")
+    thr, per = b["tok_s"] / cc["gpu_tok_s"], b["tok_s_per_kusd"] / cc["gpu_tok_s_per_kusd"]
+    check("throughput ratio", thr, r1["throughput"], 0.005)
+    check("per $ ratio", per, r1["per_usd"], 0.005)
+
+    apply()
+    fig = plt.figure(figsize=(17, 6.6))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 17)
+    ax.set_ylim(0, 6.6)
+    ax.axis("off")
+
+    # --- left: the chassis with its chips and the fabric
+    box(ax, 0.2, 0.25, 6.2, 6.1, "", SURFACE, INK2, lw=2.5, r=0.15)
+    ax.text(0.45, 5.88, f"Chassis: {ru}U, ≤ {kw_cap:g} kW, {b['chips']} chips", fontsize=26, color=INK,
+            fontweight="bold", va="center")
+    cols, rws = 6, 4
+    assert cols * rws == b["chips"]
+    cw, gx, gy = 0.55, 0.42, 0.45
+    x0, y0 = 0.62, 1.75
+    for i in range(cols):
+        for j in range(rws):
+            x, y = x0 + i * (cw + gx), y0 + j * (cw + gy)
+            hl = (i == cols - 1 and j == rws - 1)
+            for k in range(4):   # symbolic GDDR7 devices above and below each chip
+                for yy in (y + cw + 0.03, y - 0.15):
+                    ax.add_patch(Rectangle((x + 0.01 + k * 0.137, yy), 0.11, 0.12, fc=BLUE_L, ec=BLUE, lw=0.8, zorder=4))
+            ax.add_patch(Rectangle((x, y), cw, cw, fc=BLUE if hl else "#7fa9e0", ec=SURFACE, lw=1.5, zorder=4))
+            if j == 0:
+                ax.plot([x + cw / 2, x + cw / 2], [y - 0.15, 1.15], color=MUTED, lw=1.2, zorder=3)
+    box(ax, 0.45, 0.45, 5.7, 0.7, "Scale-up fabric: Ethernet switches", "#ecebe5", INK2, fs=24)
+
+    # --- middle: one chip enlarged
+    hx, hy = x0 + (cols - 1) * (cw + gx) + cw, y0 + (rws - 1) * (cw + gy)
+    cx0, cy0, cwid, chei = 7.35, 2.0, 3.2, 2.1
+    ax.plot([hx, cx0 - 0.1], [hy + cw, cy0 + chei + 0.85], color=BLUE, lw=1.5, ls=(0, (3, 3)), zorder=3)
+    ax.plot([hx, cx0 - 0.1], [hy, cy0 - 0.85], color=BLUE, lw=1.5, ls=(0, (3, 3)), zorder=3)
+    ax.text(6.85, 5.88, "One chip and its memory", fontsize=26, color=INK, fontweight="bold", va="center")
+    for k in range(8):
+        for yy in (cy0 + chei + 0.25, cy0 - 0.25 - 0.6):
+            ax.add_patch(Rectangle((cx0 + 0.03 + k * 0.4, yy), 0.34, 0.6, fc=BLUE_L, ec=BLUE, lw=1.5, zorder=3))
+    ax.add_patch(Rectangle((cx0, cy0), cwid, chei, fc=BLUE, ec=SURFACE, lw=2, zorder=3))
+    ax.text(cx0 + cwid / 2, cy0 + chei / 2,
+            f"Compute chip\n{b['die_mm2']:.0f} mm², {b['chip_w']:.0f} W\n{b['fp8_pf'] / b['chips']:.2f} PFLOP/s FP8\n"
+            f"({b['flop_per_byte']:.0f} FLOP per byte)", ha="center", va="center", fontsize=24, color="white",
+            zorder=4, linespacing=1.12)
+    ax.text(cx0 + cwid / 2, cy0 + chei + 1.0, f"{b['units'] // 2} GDDR7 devices above,", ha="center",
+            va="bottom", fontsize=24, color=BLUE)
+    ax.text(cx0 + cwid / 2, cy0 - 1.0, f"{b['units'] // 2} below: {b['units']} × {b['cap_gb']:g} GB = "
+            f"{chip_gbs / 1e3:.2f} TB/s", ha="center", va="top", fontsize=24, color=BLUE)
+    for k in range(4):
+        yy = cy0 + 0.35 + k * 0.47
+        arrow(ax, cx0 + cwid + 0.05, yy, cx0 + cwid + 0.7, yy, col=INK2, lw=2)
+    ax.text(cx0 + cwid + 0.8, cy0 + chei / 2, f"{b['lanes']} fabric\nlinks,\n{b['lanes'] * lane_gbs:.0f} GB/s\neach way",
+            ha="left", va="center", fontsize=24, color=INK2, linespacing=1.08)
+
+    # --- right: numbers card
+    box(ax, 12.95, 0.25, 3.9, 6.1, "", "white", BLUE, lw=2.5, r=0.15)
+    lines = [("Whole chassis", INK, "bold"),
+             (f"{b['mem_tb']:.2f} TB, {b['bw_tbs']:.0f} TB/s", INK, "normal"),
+             (f"{b['fp8_pf']:.1f} PFLOP/s FP8", INK, "normal"),
+             (f"{b['power_kw']:.1f} kW", INK, "normal"),
+             (f"\\${b['price_usd'] / 1e3:.0f}k (B300: \\${cc['gpu_price_usd'] / 1e3:.0f}k)", INK, "normal"),
+             ("DeepSeek-R1 at", INK2, "bold"),
+             (f"{cc['tok_s_user']} tok/s per user:", INK2, "bold"),
+             (f"{b['tok_s']:,.0f} tok/s", INK, "normal"),
+             (f"= {thr:.2f}× B300", INK, "normal"),
+             (f"{per:.2f}× per purchase \\$", BLUE, "bold")]
+    y = 5.85
+    for txt, col, wt in lines:
+        ax.text(13.15, y, txt, fontsize=25, color=col, fontweight=wt, va="center")
+        y -= 0.53
+    return save(fig, "fig_chassis_diagram", tight=False)
+
+
+FIGS = {f.__name__: f for f in (fig_answer, fig_decode_anatomy, fig_step_breakdown, fig_capacity_bandwidth,
+                                fig_cost_per_bw, fig_chassis_diagram)}
+
+if __name__ == "__main__":
+    names = sys.argv[1:] or list(FIGS)
+    for nm in names:
+        FIGS[nm]()

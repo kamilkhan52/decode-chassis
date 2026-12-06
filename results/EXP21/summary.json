@@ -1,0 +1,767 @@
+[
+ {
+  "model": "deepseek_v3",
+  "isl": 8192,
+  "u": 35,
+  "setting": "central",
+  "ratio_4yr": 0.958,
+  "ratio_kw": 0.554,
+  "ratio_tok_s": 1.799,
+  "N": 3,
+  "mode": "pingpong",
+  "design": "16 chips x 16 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.846,
+   "gddr7": 0.958,
+   "socamm2": 0.566
+  }
+ },
+ {
+  "model": "deepseek_v3",
+  "isl": 8192,
+  "u": 20,
+  "setting": "central",
+  "ratio_4yr": 0.935,
+  "ratio_kw": 0.579,
+  "ratio_tok_s": 1.565,
+  "N": 2,
+  "mode": "pingpong",
+  "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.804,
+   "gddr7": 0.935,
+   "socamm2": 0.504
+  }
+ },
+ {
+  "model": "deepseek_v3",
+  "isl": 8192,
+  "u": 50,
+  "setting": "central",
+  "ratio_4yr": 0.828,
+  "ratio_kw": 0.609,
+  "ratio_tok_s": 1.138,
+  "N": 1,
+  "mode": "pingpong",
+  "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.737,
+   "gddr7": 0.828,
+   "socamm2": 0.516
+  }
+ },
+ {
+  "model": "deepseek_v3",
+  "isl": 8192,
+  "u": 35,
+  "setting": "favourable",
+  "ratio_4yr": 1.005,
+  "ratio_kw": 0.616,
+  "ratio_tok_s": 1.663,
+  "N": 2,
+  "mode": "pingpong",
+  "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.875,
+   "gddr7": 1.005,
+   "socamm2": 0.589
+  }
+ },
+ {
+  "model": "deepseek_v3",
+  "isl": 8192,
+  "u": 20,
+  "setting": "favourable",
+  "ratio_4yr": 0.987,
+  "ratio_kw": 0.647,
+  "ratio_tok_s": 1.565,
+  "N": 2,
+  "mode": "pingpong",
+  "design": "24 chips x 12 gddr7 units of 2 GB, 750 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.864,
+   "gddr7": 0.987,
+   "socamm2": 0.537
+  }
+ },
+ {
+  "model": "deepseek_v3",
+  "isl": 8192,
+  "u": 50,
+  "setting": "favourable",
+  "ratio_4yr": 0.859,
+  "ratio_kw": 0.642,
+  "ratio_tok_s": 1.138,
+  "N": 1,
+  "mode": "pingpong",
+  "design": "16 chips x 16 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.763,
+   "gddr7": 0.859,
+   "socamm2": 0.545
+  }
+ },
+ {
+  "model": "deepseek_v3",
+  "isl": 8192,
+  "u": 35,
+  "setting": "adversarial",
+  "ratio_4yr": 0.217,
+  "ratio_kw": 0.125,
+  "ratio_tok_s": 0.441,
+  "N": 3,
+  "mode": "serial",
+  "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.19,
+   "gddr7": 0.217,
+   "socamm2": 0.113
+  }
+ },
+ {
+  "model": "deepseek_v3",
+  "isl": 8192,
+  "u": 20,
+  "setting": "adversarial",
+  "ratio_4yr": 0.237,
+  "ratio_kw": 0.136,
+  "ratio_tok_s": 0.48,
+  "N": 3,
+  "mode": "serial",
+  "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.207,
+   "gddr7": 0.237,
+   "socamm2": 0.123
+  }
+ },
+ {
+  "model": "deepseek_v3",
+  "isl": 8192,
+  "u": 50,
+  "setting": "adversarial",
+  "ratio_4yr": 0.198,
+  "ratio_kw": 0.109,
+  "ratio_tok_s": 0.436,
+  "N": 4,
+  "mode": "serial",
+  "design": "16 chips x 16 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.171,
+   "gddr7": 0.198,
+   "socamm2": 0.101
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 32768,
+  "u": 35,
+  "setting": "central",
+  "ratio_4yr": 0.771,
+  "ratio_kw": 0.552,
+  "ratio_tok_s": 1.206,
+  "N": 2,
+  "mode": "pingpong",
+  "design": "12 chips x 16 gddr7 units of 6 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.754,
+   "gddr7": 0.771,
+   "socamm2": 0.511
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 32768,
+  "u": 20,
+  "setting": "central",
+  "ratio_4yr": 0.9,
+  "ratio_kw": 0.584,
+  "ratio_tok_s": 1.629,
+  "N": 2,
+  "mode": "pingpong",
+  "design": "24 chips x 16 gddr7 units of 6 GB, 750 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.805,
+   "gddr7": 0.9,
+   "socamm2": 0.533
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 32768,
+  "u": 50,
+  "setting": "central",
+  "ratio_4yr": 0.553,
+  "ratio_kw": 0.473,
+  "ratio_tok_s": 0.716,
+  "N": 1,
+  "mode": "pingpong",
+  "design": "12 chips x 16 gddr7 units of 6 GB, 750 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.532,
+   "gddr7": 0.553,
+   "socamm2": 0.414
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 32768,
+  "u": 35,
+  "setting": "favourable",
+  "ratio_4yr": 0.809,
+  "ratio_kw": 0.603,
+  "ratio_tok_s": 1.152,
+  "N": 1,
+  "mode": "pingpong",
+  "design": "24 chips x 16 gddr7 units of 6 GB, 750 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.796,
+   "gddr7": 0.809,
+   "socamm2": 0.536
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 32768,
+  "u": 20,
+  "setting": "favourable",
+  "ratio_4yr": 0.941,
+  "ratio_kw": 0.605,
+  "ratio_tok_s": 1.686,
+  "N": 2,
+  "mode": "pingpong",
+  "design": "24 chips x 16 gddr7 units of 6 GB, 750 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.842,
+   "gddr7": 0.941,
+   "socamm2": 0.556
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 32768,
+  "u": 50,
+  "setting": "favourable",
+  "ratio_4yr": 0.561,
+  "ratio_kw": 0.473,
+  "ratio_tok_s": 0.716,
+  "N": 1,
+  "mode": "pingpong",
+  "design": "12 chips x 16 gddr7 units of 6 GB, 750 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.539,
+   "gddr7": 0.561,
+   "socamm2": 0.438
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 32768,
+  "u": 35,
+  "setting": "adversarial",
+  "ratio_4yr": 0.257,
+  "ratio_kw": 0.165,
+  "ratio_tok_s": 0.444,
+  "N": 2,
+  "mode": "serial",
+  "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.225,
+   "gddr7": 0.257,
+   "socamm2": 0.154
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 32768,
+  "u": 20,
+  "setting": "adversarial",
+  "ratio_4yr": 0.336,
+  "ratio_kw": 0.225,
+  "ratio_tok_s": 0.608,
+  "N": 2,
+  "mode": "serial",
+  "design": "24 chips x 12 gddr7 units of 6 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.309,
+   "gddr7": 0.336,
+   "socamm2": 0.209
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 32768,
+  "u": 50,
+  "setting": "adversarial",
+  "ratio_4yr": 0.185,
+  "ratio_kw": 0.119,
+  "ratio_tok_s": 0.321,
+  "N": 2,
+  "mode": "serial",
+  "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.162,
+   "gddr7": 0.185,
+   "socamm2": 0.109
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 131072,
+  "u": 35,
+  "setting": "central",
+  "ratio_4yr": 1.294,
+  "ratio_kw": 0.805,
+  "ratio_tok_s": 2.976,
+  "N": 3,
+  "mode": "pingpong",
+  "design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 1.254,
+   "gddr7": 1.294,
+   "socamm2": 0.737
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 131072,
+  "u": 20,
+  "setting": "central",
+  "ratio_4yr": 1.298,
+  "ratio_kw": 0.808,
+  "ratio_tok_s": 2.987,
+  "N": 3,
+  "mode": "pingpong",
+  "design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 1.273,
+   "gddr7": 1.298,
+   "socamm2": 0.773
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 131072,
+  "u": 50,
+  "setting": "central",
+  "ratio_4yr": 1.014,
+  "ratio_kw": 0.814,
+  "ratio_tok_s": 1.566,
+  "N": 1,
+  "mode": "pingpong",
+  "design": "32 chips x 64 lpddr5x units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 1.014,
+   "gddr7": 0.955,
+   "socamm2": 0.68
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 131072,
+  "u": 35,
+  "setting": "favourable",
+  "ratio_4yr": 1.359,
+  "ratio_kw": 0.839,
+  "ratio_tok_s": 3.102,
+  "N": 3,
+  "mode": "pingpong",
+  "design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 1.319,
+   "gddr7": 1.359,
+   "socamm2": 0.772
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 131072,
+  "u": 20,
+  "setting": "favourable",
+  "ratio_4yr": 1.359,
+  "ratio_kw": 0.839,
+  "ratio_tok_s": 3.102,
+  "N": 3,
+  "mode": "pingpong",
+  "design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 1.331,
+   "gddr7": 1.359,
+   "socamm2": 0.797
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 131072,
+  "u": 50,
+  "setting": "favourable",
+  "ratio_4yr": 1.026,
+  "ratio_kw": 0.814,
+  "ratio_tok_s": 1.566,
+  "N": 1,
+  "mode": "pingpong",
+  "design": "32 chips x 64 lpddr5x units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 1.026,
+   "gddr7": 1.018,
+   "socamm2": 0.717
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 131072,
+  "u": 35,
+  "setting": "adversarial",
+  "ratio_4yr": 0.451,
+  "ratio_kw": 0.267,
+  "ratio_tok_s": 0.942,
+  "N": 3,
+  "mode": "serial",
+  "design": "24 chips x 12 gddr7 units of 4 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.396,
+   "gddr7": 0.451,
+   "socamm2": 0.235
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 131072,
+  "u": 20,
+  "setting": "adversarial",
+  "ratio_4yr": 0.545,
+  "ratio_kw": 0.402,
+  "ratio_tok_s": 1.13,
+  "N": 2,
+  "mode": "serial",
+  "design": "32 chips x 64 lpddr5x units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.545,
+   "gddr7": 0.543,
+   "socamm2": 0.326
+  }
+ },
+ {
+  "model": "deepseek_v32",
+  "isl": 131072,
+  "u": 50,
+  "setting": "adversarial",
+  "ratio_4yr": 0.326,
+  "ratio_kw": 0.18,
+  "ratio_tok_s": 0.719,
+  "N": 4,
+  "mode": "serial",
+  "design": "16 chips x 16 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.282,
+   "gddr7": 0.326,
+   "socamm2": 0.166
+  }
+ },
+ {
+  "model": "qwen3_235b",
+  "isl": 8192,
+  "u": 35,
+  "setting": "central",
+  "ratio_4yr": 0.637,
+  "ratio_kw": 0.597,
+  "ratio_tok_s": 0.793,
+  "N": 1,
+  "mode": "pingpong",
+  "design": "16 chips x 16 gddr7 units of 2 GB, 120 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.558,
+   "gddr7": 0.637,
+   "socamm2": 0.395
+  }
+ },
+ {
+  "model": "qwen3_235b",
+  "isl": 8192,
+  "u": 20,
+  "setting": "central",
+  "ratio_4yr": 1.254,
+  "ratio_kw": 0.934,
+  "ratio_tok_s": 2.461,
+  "N": 2,
+  "mode": "pingpong",
+  "design": "64 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.875,
+   "gddr7": 1.254,
+   "socamm2": 0.393
+  }
+ },
+ {
+  "model": "qwen3_235b",
+  "isl": 8192,
+  "u": 50,
+  "setting": "central",
+  "ratio_4yr": 0.632,
+  "ratio_kw": 0.505,
+  "ratio_tok_s": 0.997,
+  "N": 1,
+  "mode": "serial",
+  "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.476,
+   "gddr7": 0.632,
+   "socamm2": 0.258
+  }
+ },
+ {
+  "model": "qwen3_235b",
+  "isl": 8192,
+  "u": 35,
+  "setting": "favourable",
+  "ratio_4yr": 0.654,
+  "ratio_kw": 0.482,
+  "ratio_tok_s": 1.27,
+  "N": 2,
+  "mode": "serial",
+  "design": "64 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.592,
+   "gddr7": 0.654,
+   "socamm2": 0.417
+  }
+ },
+ {
+  "model": "qwen3_235b",
+  "isl": 8192,
+  "u": 20,
+  "setting": "favourable",
+  "ratio_4yr": 1.331,
+  "ratio_kw": 0.997,
+  "ratio_tok_s": 2.452,
+  "N": 2,
+  "mode": "pingpong",
+  "design": "48 chips x 16 gddr7 units of 3 GB, 120 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.958,
+   "gddr7": 1.331,
+   "socamm2": 0.431
+  }
+ },
+ {
+  "model": "qwen3_235b",
+  "isl": 8192,
+  "u": 50,
+  "setting": "favourable",
+  "ratio_4yr": 0.823,
+  "ratio_kw": 0.673,
+  "ratio_tok_s": 1.234,
+  "N": 1,
+  "mode": "serial",
+  "design": "64 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.621,
+   "gddr7": 0.823,
+   "socamm2": 0.338
+  }
+ },
+ {
+  "model": "qwen3_235b",
+  "isl": 8192,
+  "u": 35,
+  "setting": "adversarial",
+  "ratio_4yr": 0.31,
+  "ratio_kw": 0.253,
+  "ratio_tok_s": 0.495,
+  "N": 1,
+  "mode": "serial",
+  "design": "64 chips x 16 gddr7 units of 2 GB, 120 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.23,
+   "gddr7": 0.31,
+   "socamm2": 0.131
+  }
+ },
+ {
+  "model": "qwen3_235b",
+  "isl": 8192,
+  "u": 20,
+  "setting": "adversarial",
+  "ratio_4yr": 0.515,
+  "ratio_kw": 0.37,
+  "ratio_tok_s": 1.064,
+  "N": 2,
+  "mode": "serial",
+  "design": "64 chips x 16 gddr7 units of 2 GB, 120 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.36,
+   "gddr7": 0.515,
+   "socamm2": 0.18
+  }
+ },
+ {
+  "model": "qwen3_235b",
+  "isl": 8192,
+  "u": 50,
+  "setting": "adversarial",
+  "ratio_4yr": 0.118,
+  "ratio_kw": 0.102,
+  "ratio_tok_s": 0.178,
+  "N": 1,
+  "mode": "serial",
+  "design": "48 chips x 16 gddr7 units of 2 GB, 120 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.097,
+   "gddr7": 0.118,
+   "socamm2": 0.065
+  }
+ },
+ {
+  "model": "llama31_70b",
+  "isl": 8192,
+  "u": 35,
+  "setting": "central",
+  "ratio_4yr": 1.023,
+  "ratio_kw": 0.881,
+  "ratio_tok_s": 1.459,
+  "N": 1,
+  "mode": "pingpong",
+  "design": "48 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.845,
+   "gddr7": 1.023,
+   "socamm2": 0.45
+  }
+ },
+ {
+  "model": "llama31_70b",
+  "isl": 8192,
+  "u": 20,
+  "setting": "central",
+  "ratio_4yr": 1.616,
+  "ratio_kw": 1.082,
+  "ratio_tok_s": 4.174,
+  "N": 3,
+  "mode": "pingpong",
+  "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 1.023,
+   "gddr7": 1.616,
+   "socamm2": 0.412
+  }
+ },
+ {
+  "model": "llama31_70b",
+  "isl": 8192,
+  "u": 50,
+  "setting": "central",
+  "ratio_4yr": 0.57,
+  "ratio_kw": 0.425,
+  "ratio_tok_s": 1.119,
+  "N": 2,
+  "mode": "serial",
+  "design": "64 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.415,
+   "gddr7": 0.57,
+   "socamm2": 0.258
+  }
+ },
+ {
+  "model": "llama31_70b",
+  "isl": 8192,
+  "u": 35,
+  "setting": "favourable",
+  "ratio_4yr": 1.085,
+  "ratio_kw": 0.943,
+  "ratio_tok_s": 1.459,
+  "N": 1,
+  "mode": "pingpong",
+  "design": "48 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.86,
+   "gddr7": 1.085,
+   "socamm2": 0.476
+  }
+ },
+ {
+  "model": "llama31_70b",
+  "isl": 8192,
+  "u": 20,
+  "setting": "favourable",
+  "ratio_4yr": 1.754,
+  "ratio_kw": 1.219,
+  "ratio_tok_s": 4.186,
+  "N": 3,
+  "mode": "pingpong",
+  "design": "64 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 1.108,
+   "gddr7": 1.754,
+   "socamm2": 0.443
+  }
+ },
+ {
+  "model": "llama31_70b",
+  "isl": 8192,
+  "u": 50,
+  "setting": "favourable",
+  "ratio_4yr": 0.709,
+  "ratio_kw": 0.523,
+  "ratio_tok_s": 1.378,
+  "N": 2,
+  "mode": "serial",
+  "design": "64 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.514,
+   "gddr7": 0.709,
+   "socamm2": 0.284
+  }
+ },
+ {
+  "model": "llama31_70b",
+  "isl": 8192,
+  "u": 35,
+  "setting": "adversarial",
+  "ratio_4yr": 0.478,
+  "ratio_kw": 0.343,
+  "ratio_tok_s": 1.177,
+  "N": 3,
+  "mode": "serial",
+  "design": "64 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.32,
+   "gddr7": 0.478,
+   "socamm2": 0.155
+  }
+ },
+ {
+  "model": "llama31_70b",
+  "isl": 8192,
+  "u": 20,
+  "setting": "adversarial",
+  "ratio_4yr": 0.787,
+  "ratio_kw": 0.603,
+  "ratio_tok_s": 1.59,
+  "N": 2,
+  "mode": "serial",
+  "design": "64 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.547,
+   "gddr7": 0.787,
+   "socamm2": 0.239
+  }
+ },
+ {
+  "model": "llama31_70b",
+  "isl": 8192,
+  "u": 50,
+  "setting": "adversarial",
+  "ratio_4yr": 0.202,
+  "ratio_kw": 0.168,
+  "ratio_tok_s": 0.332,
+  "N": 1,
+  "mode": "serial",
+  "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+  "by_mem": {
+   "lpddr5x": 0.153,
+   "gddr7": 0.202,
+   "socamm2": 0.083
+  }
+ }
+]

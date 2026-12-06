@@ -45,9 +45,12 @@ attention share caps the step-time gain at a fixed batch (Amdahl). Lifting the K
   back.
 - *Network.* There are two crossings per layer. B300's eight ConnectX-8 NICs give 8 × 100 GB/s per direction [vendor
   spec] at an attained 0.8 [estimate]. Latency is 10 µs per crossing (5–20) [estimate]. The chassis gets max(8, N)
-  800G ports in total, each costing $3,500 (2,500–5,000) [estimate: ConnectX-8 C8180 retail $2,031–2,768 (Newegg, SHI,
-  2026-12) plus optics and a switch-port share] and drawing 40 W [estimate]. The chassis fabric must carry the ingress
-  (chips × lanes × lane rate).
+  800G ports in total, through one switch. Each link costs a chassis NIC plus two switch ports and two cables:
+  $3,331 / $4,501 / $8,268 (low / mid / high) [vendor listing and estimate: ConnectX-8 C8180 retail $2,031 / $2,281 /
+  $2,768 (Newegg, SHI, 2026-12); switch port and cable from `data/chassis_inputs_v3.yaml` fabric]. Each link draws
+  60 W (NIC, two switch ports, optics) [estimate]. The chassis fabric must carry the ingress (chips × lanes × 12.5 GB/s).
+  (Amended 03:25 PT, before any run: the port price was first written as a rounded $3,500. It now uses the repo's
+  own switch-port and cable prices.)
 - *Timing.* With no overlap (conservative), the step time is GPU dense time + network + chassis attention. With
   ping-pong (two micro-batches, as in MegaScale-Infer and Step-3), it is 2 × max(GPU(B/2), network(B/2) +
   chassis(B/2)), so every fixed cost is paid twice. The serving stack would pick the better of the two.
@@ -75,6 +78,71 @@ gives an upper bound on the reverse-split ratio.
 - **Refutes:** central < 1.10× for every workload. Attention-only offload is then dropped from the design language.
 - The reverse split is pursued only if its upper bound exceeds 1.10× somewhere.
 
+## Result (2026-12-06, run at `c855cf9` + `model/split_decode.py`; results in `results/EXP21/`)
+
+**Attention on the chassis: conditional (preregistered rule), and the gain disappears when the network is priced fairly.**
+At 35 tok/s per user, (B300 + N attention chassis) ÷ B300 alone per four-year dollar, central setting [model,
+`results/EXP21/summary.json`]:
+
+| Workload | central | favourable | adversarial | network at GPU collective efficiency (post hoc) |
+|---|---|---|---|---|
+| DeepSeek-R1 8k | 0.96× | 1.01× | 0.22× | 0.39× |
+| DeepSeek-V3.2 32k | 0.77× | 0.81× | 0.26× | 0.29× |
+| DeepSeek-V3.2 128k | **1.29×** | 1.36× | 0.45× | 0.58× |
+| Qwen3-235B 8k | 0.64× | 0.65× | 0.31× | 0.60× |
+| Llama-3.1-70B 8k | 1.02× | 1.09× | 0.48× | 0.84× |
+
+Only V3.2 at 128k clears 1.10× centrally (three 32-chip GDDR7 chassis, 2.98× B300's throughput); its adversarial value
+is 0.45×, so by the preregistered rule the attention role enters the search only as a held-out variant. At 20 tok/s
+Qwen3 (1.25×) and Llama (1.62×) also clear it, both where B300 is KV-capacity-limited or nearly so. The prior was
+wrong in its mechanism: the gain comes from lifting B300's KV capacity limit, not from the attention type. The cost is
+the network: two crossings per layer carry the query and output of every verified token (82 KB per token per layer for
+MLA even with the absorption done on the chassis), which at DeepSeek-R1's chosen batch is 36 ms of transfer per step
+on B300's eight 800G NICs. Per kW the attention split is below 1.0× everywhere except Llama at 20 tok/s.
+
+**Part 1 (B300 step breakdown, 35 tok/s):** attention is 44 % (R1), 29 % (V3.2 32k), 36 % (V3.2 128k), 34 % (Qwen3) and
+48 % (Llama) of the modeled step; fixed per-layer time is 19–37 % and collectives 7–19 %. Only V3.2 (both contexts)
+and Llama at 20 tok/s are KV-capacity-limited [model, `results/EXP21/part1_breakdown.json`].
+
+**Experts on the chassis (reverse split): the bound exceeded 1.10× (1.4–4.2× without network, 1.4–3.3× with it,
+`results/EXP21/reverse_bound.json`), so it was modeled in full (deviation 2).** B300 keeps attention and its KV, the
+non-expert weights run tensor-parallel (tp1 wins: each GPU holds a whole copy and needs no collectives); the routed
+experts sit on one chassis. Ratios per four-year dollar at 35 tok/s [model, `results/EXP21/reverse_summary.json`]:
+
+| Workload | central | favourable | adversarial | network at GPU collective efficiency |
+|---|---|---|---|---|
+| DeepSeek-R1 8k | **1.25×** | 1.26× | 0.76× | 1.15× |
+| DeepSeek-V3.2 32k | **1.27×** | 1.29× | 0.80× | 1.02× |
+| DeepSeek-V3.2 128k | 1.09× | 1.15× | 0.81× | 1.06× |
+| Qwen3-235B 8k | **1.46×** | 1.49× | 0.64× | 1.41× |
+
+Per kW the reverse split is 0.99–1.32× centrally. The best chassis is small: one box of 16–32 GDDR7 chips at 60–120
+FLOP/B, $61–93k and 4–6 kW, against the $425k, 14 kW B300 [model]. The traffic per token is one FP8 dispatch and one BF16
+combine of the hidden vector per MoE layer (~18 KB for DeepSeek), an order of magnitude below the attention split's.
+This is the MegaScale-Infer / Step-3 split with the expert side on a memory chassis instead of GPUs. It too is
+conditional: the adversarial setting (no ping-pong, 53 µs per layer, half the GEMM efficiency on the chassis, B300's
+attention efficiency raised to match the measured frontier) puts it at 0.64–0.81×.
+
+**Verdict.** Attention-only: conditional by the preregistered rule, and below 1.0× everywhere once the network has the
+same efficiency as B300's own collectives, so it is not pursued as a searched role. Experts-only: ≥ 1.10× centrally on
+three of four MoE workloads and robust to the network check, but < 1.0× adversarially; it becomes the next experiment
+(EXP22: harden the reverse split) before it enters the design language.
+
 ## Deviations and failures
 
-(Filled in after the run.)
+1. **Network efficiency sensitivity added post hoc.** The preregistered network used 0.8 of NIC bandwidth while B300's
+   own all-to-all uses the fitted EXP01 link efficiency of 0.176 (which absorbs software overheads). Pricing a crossing
+   to the chassis more cheaply than a crossing inside B300 would flatter both splits, so `central_neteq` (0.176 on the
+   NICs) was added and is reported beside the preregistered settings.
+2. **Reverse split modeled in full, not only bounded.** The preregistered bound was uninformative (it ignores the
+   chassis's own time), and the note said the reverse split is "pursued" above 1.10×. `model/split_decode.py`
+   `best_reverse` times it like the attention split (serial or ping-pong, network, fixed per-layer time, chassis capacity
+   for all routed experts, busiest chip as in `model/gpu_step.py`). Adversarial for it also halves the chassis GEMM
+   efficiency (0.227) [estimate].
+3. A first reverse run was killed because a per-point Python loop made it ~20× too slow; the busiest-chip estimate was
+   vectorised (test `test_vectorised_busiest_matches_gpu_step`) and the run repeated. No result was seen from the killed run
+   except one case, which the rerun reproduced.
+4. **Known optimism, not fixed here:** sequences and experts are spread evenly over chips (no imbalance); in the reverse
+   split the MTP draft layer's experts stay on the GPU without their HBM being charged (~6 GB); tp1 on B300 leaves
+   ~6 GB of HBM free for Qwen3 activations in the attention split. **Known pessimism:** the chassis is charged its full
+   provisioned power; ping-pong pays every fixed cost twice and does not overlap the network with chassis compute.

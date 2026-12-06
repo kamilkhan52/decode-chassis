@@ -1,0 +1,54 @@
+{
+ "model": "deepseek_v32",
+ "isl": 131072,
+ "u": 50,
+ "setting": "favourable",
+ "b300": {
+  "tok_s": 16024.556224135393,
+  "per_4yr_usd": 0.0312273339286056,
+  "per_kw": 1144.6111588668139,
+  "layout": "tp8 ep8 dp=True a1 d3 B=250",
+  "kv_limited": true,
+  "ms": {
+   "nonexpert": 2.8085012206134414,
+   "expert": 7.544077373538189,
+   "attn": 14.491005698132916,
+   "comm": 3.855528714870941,
+   "fixed": 9.03393319485692,
+   "draft": 2.2530024831025783
+  },
+  "batch": 249.7550884433158,
+  "tp": 8
+ },
+ "best": {
+  "tok_s": 25102.029321221726,
+  "S": 498.7815017733941,
+  "tpot_ms": 19.87016648696665,
+  "mode": "pingpong",
+  "absorb_on_chassis": true,
+  "gpu_layout": "tp8 ep8 dp=True a1",
+  "draft": 3,
+  "cap_limited": false,
+  "gpu_ms": 30.808742179282355,
+  "net_ms": 17.879611204801286,
+  "chassis_ms": 27.124170753815832,
+  "N": 1,
+  "links": 8,
+  "cost4_usd": 783442.273477862,
+  "kw": 26.9422592,
+  "per_4yr_usd": 0.0320406878349679,
+  "per_kw": 931.6972691444423,
+  "design": "32 chips x 64 lpddr5x units of 2 GB, 1000 FLOP/B, 4 lanes",
+  "mem": "lpddr5x",
+  "chassis_price_usd": 162138.86729546197,
+  "chassis_kw": 12.4622592
+ },
+ "ratio_4yr": 1.026046216696624,
+ "ratio_kw": 0.8139858343394448,
+ "ratio_tok_s": 1.566472666707256,
+ "by_mem": {
+  "lpddr5x": 1.026,
+  "gddr7": 1.018,
+  "socamm2": 0.717
+ }
+}

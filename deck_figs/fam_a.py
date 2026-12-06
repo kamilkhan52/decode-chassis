@@ -674,7 +674,7 @@ def fig_chassis_diagram():
                     ax.add_patch(Rectangle((x + k * pitch + 0.004, yy), pitch - 0.012, 0.12, fc=BLUE_L, ec=BLUE,
                                            lw=0.6, zorder=4))
             ax.add_patch(Rectangle((x, y), cw, cw, fc=BLUE if hl else "#7fa9e0", ec=SURFACE, lw=1.5, zorder=4))
-            xb = x + cw + 0.13   # one fabric line per column, every chip tapped onto it
+            xb = x + cw + 0.1   # one fabric line per column, every chip tapped onto it
             ax.plot([x + cw, xb], [y + cw / 2, y + cw / 2], color=INK2, lw=1.6, zorder=3)
             if j == rws - 1:
                 ax.plot([xb, xb], [y + cw / 2, 1.15], color=INK2, lw=1.6, zorder=3)

@@ -72,8 +72,8 @@ ax.text(0.006, 1.62, "Hollow: same speed-up given to both sides", color=BLUE, fo
 # launch-day range (EXP07): red segment
 (lx0, ly0), (lx1, ly1) = launch
 ax.plot([lx0, lx1], [ly0, ly1], color=RED, lw=6, solid_capstyle="round", zorder=2)
-ax.text(0.006, 0.70, f"At launch (attention\nsoftware): {ly0:.2f}–{ly1:.2f}×", color=RED, fontsize=24,
-        ha="left", va="bottom", bbox=dict(fc="#FBFBF8", ec="none", pad=1), zorder=6)
+ax.text(0.006, 0.56, f"At launch\n(attention software)\n{ly0:.2f}–{ly1:.2f}×", color=RED, fontsize=24,
+        ha="left", va="bottom", linespacing=1.0)
 
 # shared-error reading of the headline setting
 ax.annotate("", (ge["symmetric_throughput"], ge["symmetric_per_usd"]), (ge["throughput"], ge["per_usd"]),

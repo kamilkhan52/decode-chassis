@@ -21,6 +21,7 @@ Usage (from anywhere):
   python3 -B tools/deck_render.py --quiet ...     # print only problems
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -190,7 +191,7 @@ def main(argv):
     targets = ids or order
     blobs = blob_map()
     (DECK / "shots").mkdir(exist_ok=True)
-    tmp = DECK / "shots" / "_page.html"
+    tmp = DECK / "shots" / f"_page_{os.getpid()}.html"
     from playwright.sync_api import sync_playwright
     n_err = 0
     with sync_playwright() as p:

@@ -1,0 +1,1869 @@
+{
+ "evaluator": "v5 (EXP29)",
+ "baseline": "v4.2 at 985275e",
+ "regression": {
+  "n": 16,
+  "identical": 16,
+  "mismatches": []
+ },
+ "custom_rose": [],
+ "archive_rows": [
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.7391,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 91 mm2 cannot each reach their own 2.29 mm port window on a 1197 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1197 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 24,
+    "chips": 13,
+    "flop_per_byte": 365.0
+   },
+   "units_per_chip": 48,
+   "chips": 13
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 7,
+   "v42": 0.7288,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 91 mm2 cannot each reach their own 2.29 mm port window on a 1197 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1197 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.2
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 24,
+    "chips": 13,
+    "flop_per_byte": 365.0
+   },
+   "units_per_chip": 48,
+   "chips": 13
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.7267,
+   "v5": 0.0,
+   "v5_error": "infeasible: die 1197 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 16.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.2
+    },
+    "capacity_gb_per_unit": 2.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 24,
+    "chips": 13,
+    "flop_per_byte": 365.0
+   },
+   "units_per_chip": 48,
+   "chips": 13
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 7,
+   "v42": 0.7247,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 99 mm2 cannot each reach their own 2.29 mm port window on a 1197 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1197 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 20.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.2
+    },
+    "capacity_gb_per_unit": 2.5,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 24,
+    "chips": 13,
+    "flop_per_byte": 365.0
+   },
+   "units_per_chip": 48,
+   "chips": 13
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.6901,
+   "v5": 0.0,
+   "v5_error": "infeasible: power 15.2 kW with unfavourable energy inputs > 14 kW (provisioning rule; 11.3 kW at mid inputs)",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 10.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 51.2,
+     "d2d_tbps_per_mm": 1.0
+    },
+    "capacity_gb_per_unit": 1.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 64,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 219.0
+   },
+   "units_per_chip": 64,
+   "chips": 32
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.678,
+   "v5": 0.0,
+   "v5_error": "invalid: bandwidth_per_die_gbs = 150.0 needs more than 4 x16 UCIe-S modules at 16 GT/s (at most 120 GB/s of payload)",
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 22.0,
+     "bit_density_gbit_mm2": 0.198,
+     "bandwidth_per_die_gbs": 150.0,
+     "d2d_tbps_per_mm": 1.2
+    },
+    "capacity_gb_per_unit": 2.75,
+    "pin_rate_gbps": null,
+    "units_per_chip": 38,
+    "serdes_lanes": 24,
+    "chips": 13,
+    "flop_per_byte": 365.0
+   },
+   "units_per_chip": 38,
+   "chips": 13
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.6185,
+   "v5": 0.0,
+   "v5_error": "infeasible: 64 DRAM dies of 38 mm2 cannot each reach their own 1.14 mm port window on a 514 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 4.0 mm of its edge holds SerDes or other PHYs)",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 16.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 51.2,
+     "d2d_tbps_per_mm": 1.0
+    },
+    "capacity_gb_per_unit": 2.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 64,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 219.0
+   },
+   "units_per_chip": 64,
+   "chips": 32
+  },
+  {
+   "family": "gddr7",
+   "programs": 23,
+   "v42": 0.5591,
+   "v5": 0.5591,
+   "v5_error": null,
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 323.0
+   },
+   "units_per_chip": 16,
+   "chips": 32
+  },
+  {
+   "family": "gddr7",
+   "programs": 2,
+   "v42": 0.557,
+   "v5": 0.557,
+   "v5_error": null,
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 14,
+    "chips": 32,
+    "flop_per_byte": 305.0
+   },
+   "units_per_chip": 16,
+   "chips": 32
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.5557,
+   "v5": 0.0,
+   "v5_error": "infeasible: 64 DRAM dies of 45 mm2 cannot each reach their own 1.14 mm port window on a 514 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 4.0 mm of its edge holds SerDes or other PHYs)",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 20.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 51.2,
+     "d2d_tbps_per_mm": 1.0
+    },
+    "capacity_gb_per_unit": 2.5,
+    "pin_rate_gbps": null,
+    "units_per_chip": 64,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 210.0
+   },
+   "units_per_chip": 64,
+   "chips": 32
+  },
+  {
+   "family": "gddr7",
+   "programs": 2,
+   "v42": 0.5509,
+   "v5": 0.5509,
+   "v5_error": null,
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 280.0
+   },
+   "units_per_chip": 16,
+   "chips": 32
+  },
+  {
+   "family": "gddr7",
+   "programs": 1,
+   "v42": 0.5482,
+   "v5": 0.5482,
+   "v5_error": null,
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 14,
+    "chips": 32,
+    "flop_per_byte": 270.0
+   },
+   "units_per_chip": 16,
+   "chips": 32
+  },
+  {
+   "family": "gddr7",
+   "programs": 1,
+   "v42": 0.5468,
+   "v5": 0.5468,
+   "v5_error": null,
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 34,
+    "flop_per_byte": 270.0
+   },
+   "units_per_chip": 16,
+   "chips": 34
+  },
+  {
+   "family": "gddr7",
+   "programs": 1,
+   "v42": 0.5457,
+   "v5": 0.5457,
+   "v5_error": null,
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 260.0
+   },
+   "units_per_chip": 16,
+   "chips": 32
+  },
+  {
+   "family": "gddr7",
+   "programs": 1,
+   "v42": 0.5364,
+   "v5": 0.5364,
+   "v5_error": null,
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 36,
+    "flop_per_byte": 240.0
+   },
+   "units_per_chip": 16,
+   "chips": 36
+  },
+  {
+   "family": "gddr7",
+   "programs": 2,
+   "v42": 0.5281,
+   "v5": 0.5281,
+   "v5_error": null,
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 8,
+    "chips": 32,
+    "flop_per_byte": 290.0
+   },
+   "units_per_chip": 16,
+   "chips": 32
+  },
+  {
+   "family": "gddr7",
+   "programs": 1,
+   "v42": 0.4931,
+   "v5": 0.4931,
+   "v5_error": null,
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 30,
+    "flop_per_byte": 355.0
+   },
+   "units_per_chip": 16,
+   "chips": 30
+  },
+  {
+   "family": "gddr7",
+   "programs": 1,
+   "v42": 0.4926,
+   "v5": 0.4926,
+   "v5_error": null,
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 30,
+    "flop_per_byte": 350.0
+   },
+   "units_per_chip": 16,
+   "chips": 30
+  },
+  {
+   "family": "custom_dram:standard+gddr7",
+   "programs": 1,
+   "v42": 0.3115,
+   "v5": 0.0,
+   "v5_error": "infeasible: power 14.8 kW with unfavourable energy inputs > 14 kW (provisioning rule; 11.0 kW at mid inputs)",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 12.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.9
+    },
+    "capacity_gb_per_unit": 1.5,
+    "pin_rate_gbps": null,
+    "units_per_chip": 14,
+    "serdes_lanes": 8,
+    "chips": 48,
+    "flop_per_byte": 150.0,
+    "second_memory": {
+     "memory": "gddr7",
+     "pin_rate_gbps": 28.0,
+     "capacity_gb_per_unit": 6.0,
+     "units_per_chip": 6
+    },
+    "placement": "latent"
+   },
+   "units_per_chip": 14,
+   "chips": 48
+  },
+  {
+   "family": "gddr7+lpddr5x",
+   "programs": 1,
+   "v42": 0.2506,
+   "v5": 0.2506,
+   "v5_error": null,
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 3.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 8,
+    "chips": 32,
+    "flop_per_byte": 250.0,
+    "second_memory": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 10.7,
+     "capacity_gb_per_unit": 4.0,
+     "units_per_chip": 16
+    },
+    "placement": "latent"
+   },
+   "units_per_chip": 16,
+   "chips": 32
+  },
+  {
+   "family": "custom_dram:standard+gddr7",
+   "programs": 1,
+   "v42": 0.1671,
+   "v5": 0.1498,
+   "v5_error": null,
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 24.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.9
+    },
+    "capacity_gb_per_unit": 3.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 16,
+    "serdes_lanes": 8,
+    "chips": 16,
+    "flop_per_byte": 150.0,
+    "second_memory": {
+     "memory": "gddr7",
+     "pin_rate_gbps": 30.0,
+     "capacity_gb_per_unit": 4.0,
+     "units_per_chip": 4
+    },
+    "placement": "latent"
+   },
+   "units_per_chip": 16,
+   "chips": 16
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 5,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 32 DRAM dies of 147 mm2 cannot each reach their own 2.29 mm port window on a 569 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs)",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.9
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 24,
+    "chips": 20,
+    "flop_per_byte": 335.0
+   },
+   "units_per_chip": 32,
+   "chips": 20
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "invalid: bandwidth_per_die_gbs = 150.0 needs more than 4 x16 UCIe-S modules at 16 GT/s (at most 120 GB/s of payload)",
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 20.0,
+     "bit_density_gbit_mm2": 0.198,
+     "bandwidth_per_die_gbs": 150.0,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 2.5,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 26,
+    "chips": 16,
+    "flop_per_byte": 190.0
+   },
+   "units_per_chip": 48,
+   "chips": 16
+  },
+  {
+   "family": "gddr7",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: power 14.0 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.6 kW at mid inputs)",
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 16,
+    "chips": 32,
+    "flop_per_byte": 300.0
+   },
+   "units_per_chip": 16,
+   "chips": 32
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 99 mm2 cannot each reach their own 2.29 mm port window on a 1197 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1197 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 20.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.2
+    },
+    "capacity_gb_per_unit": 2.5,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 24,
+    "chips": 13,
+    "flop_per_byte": 330.0
+   },
+   "units_per_chip": 48,
+   "chips": 13
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "invalid: bandwidth_per_die_gbs = 150.0 needs more than 4 x16 UCIe-S modules at 16 GT/s (at most 120 GB/s of payload)",
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.198,
+     "bandwidth_per_die_gbs": 150.0,
+     "d2d_tbps_per_mm": 1.6
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 52,
+    "serdes_lanes": 24,
+    "chips": 14,
+    "flop_per_byte": 234.0
+   },
+   "units_per_chip": 52,
+   "chips": 14
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 4,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 99 mm2 cannot each reach their own 2.29 mm port window on a 1211 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 8.6 mm of its edge holds SerDes or other PHYs); die 1211 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 20.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 2.5,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 26,
+    "chips": 16,
+    "flop_per_byte": 262.0
+   },
+   "units_per_chip": 48,
+   "chips": 16
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 99 mm2 cannot each reach their own 2.29 mm port window on a 1171 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 6.6 mm of its edge holds SerDes or other PHYs); die 1171 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 20.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 2.5,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 20,
+    "chips": 16,
+    "flop_per_byte": 266.0
+   },
+   "units_per_chip": 48,
+   "chips": 16
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 107 mm2 cannot each reach their own 2.29 mm port window on a 1197 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1197 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 22.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.2
+    },
+    "capacity_gb_per_unit": 2.75,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 24,
+    "chips": 16,
+    "flop_per_byte": 270.0
+   },
+   "units_per_chip": 48,
+   "chips": 16
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 32 DRAM dies of 147 mm2 cannot each reach their own 2.29 mm port window on a 587 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 9.2 mm of its edge holds SerDes or other PHYs)",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.9
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 28,
+    "chips": 20,
+    "flop_per_byte": 330.0
+   },
+   "units_per_chip": 32,
+   "chips": 20
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "invalid: bandwidth_per_die_gbs = 150.0 needs more than 4 x16 UCIe-S modules at 16 GT/s (at most 120 GB/s of payload)",
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.198,
+     "bandwidth_per_die_gbs": 150.0,
+     "d2d_tbps_per_mm": 1.6
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 53,
+    "serdes_lanes": 24,
+    "chips": 13,
+    "flop_per_byte": 230.0
+   },
+   "units_per_chip": 53,
+   "chips": 13
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 54 DRAM dies of 91 mm2 cannot each reach their own 2.29 mm port window on a 1508 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 8.6 mm of its edge holds SerDes or other PHYs); die 1508 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 54,
+    "serdes_lanes": 26,
+    "chips": 16,
+    "flop_per_byte": 205.0
+   },
+   "units_per_chip": 54,
+   "chips": 16
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 99 mm2 cannot each reach their own 2.29 mm port window on a 1224 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 9.2 mm of its edge holds SerDes or other PHYs); die 1224 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 20.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 2.5,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 28,
+    "chips": 16,
+    "flop_per_byte": 258.0
+   },
+   "units_per_chip": 48,
+   "chips": 16
+  },
+  {
+   "family": "gddr7",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: power 14.1 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.7 kW at mid inputs)",
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 330.0
+   },
+   "units_per_chip": 16,
+   "chips": 32
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 115 mm2 cannot each reach their own 2.29 mm port window on a 1197 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1197 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 24.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.2
+    },
+    "capacity_gb_per_unit": 3.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 24,
+    "chips": 14,
+    "flop_per_byte": 335.0
+   },
+   "units_per_chip": 48,
+   "chips": 14
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 2,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "invalid: bandwidth_per_die_gbs = 150.0 needs more than 4 x16 UCIe-S modules at 16 GT/s (at most 120 GB/s of payload)",
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 16.0,
+     "bit_density_gbit_mm2": 0.198,
+     "bandwidth_per_die_gbs": 150.0,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 2.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 24,
+    "chips": 14,
+    "flop_per_byte": 244.0
+   },
+   "units_per_chip": 48,
+   "chips": 14
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 32 DRAM dies of 147 mm2 cannot each reach their own 2.29 mm port window on a 587 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 9.2 mm of its edge holds SerDes or other PHYs)",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.9
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 28,
+    "chips": 20,
+    "flop_per_byte": 328.0
+   },
+   "units_per_chip": 32,
+   "chips": 20
+  },
+  {
+   "family": "gddr7",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: power 14.2 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.7 kW at mid inputs)",
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 16,
+    "chips": 32,
+    "flop_per_byte": 308.0
+   },
+   "units_per_chip": 16,
+   "chips": 32
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 99 mm2 cannot each reach their own 2.29 mm port window on a 1197 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1197 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 20.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.2
+    },
+    "capacity_gb_per_unit": 2.5,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 24,
+    "chips": 16,
+    "flop_per_byte": 274.0
+   },
+   "units_per_chip": 48,
+   "chips": 16
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 91 mm2 cannot each reach their own 2.29 mm port window on a 1197 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1197 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 24,
+    "chips": 14,
+    "flop_per_byte": 300.0
+   },
+   "units_per_chip": 48,
+   "chips": 14
+  },
+  {
+   "family": "gddr7",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: power 14.1 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.6 kW at mid inputs)",
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 14,
+    "chips": 32,
+    "flop_per_byte": 315.0
+   },
+   "units_per_chip": 16,
+   "chips": 32
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 32 DRAM dies of 147 mm2 cannot each reach their own 2.29 mm port window on a 550 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 6.6 mm of its edge holds SerDes or other PHYs)",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.9
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 20,
+    "chips": 20,
+    "flop_per_byte": 337.0
+   },
+   "units_per_chip": 32,
+   "chips": 20
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 36 DRAM dies of 147 mm2 cannot each reach their own 2.29 mm port window on a 704 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs)",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.9
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 36,
+    "serdes_lanes": 24,
+    "chips": 18,
+    "flop_per_byte": 330.0
+   },
+   "units_per_chip": 36,
+   "chips": 18
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 32 DRAM dies of 147 mm2 cannot each reach their own 2.29 mm port window on a 569 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs)",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.9
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 24,
+    "chips": 20,
+    "flop_per_byte": 320.0
+   },
+   "units_per_chip": 32,
+   "chips": 20
+  },
+  {
+   "family": "gddr7",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: power 14.0 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.6 kW at mid inputs)",
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 13,
+    "chips": 32,
+    "flop_per_byte": 319.0
+   },
+   "units_per_chip": 16,
+   "chips": 32
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 99 mm2 cannot each reach their own 2.29 mm port window on a 1197 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1197 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 20.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.2
+    },
+    "capacity_gb_per_unit": 2.5,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 24,
+    "chips": 15,
+    "flop_per_byte": 300.0
+   },
+   "units_per_chip": 48,
+   "chips": 15
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 32 DRAM dies of 147 mm2 cannot each reach their own 2.29 mm port window on a 569 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs)",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.9
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 24,
+    "chips": 18,
+    "flop_per_byte": 370.0
+   },
+   "units_per_chip": 32,
+   "chips": 18
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 99 mm2 cannot each reach their own 2.29 mm port window on a 1218 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 8.9 mm of its edge holds SerDes or other PHYs); die 1218 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 20.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 2.5,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 27,
+    "chips": 16,
+    "flop_per_byte": 260.0
+   },
+   "units_per_chip": 48,
+   "chips": 16
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "invalid: bandwidth_per_die_gbs = 150.0 needs more than 4 x16 UCIe-S modules at 16 GT/s (at most 120 GB/s of payload)",
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.198,
+     "bandwidth_per_die_gbs": 150.0,
+     "d2d_tbps_per_mm": 1.6
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 24,
+    "chips": 15,
+    "flop_per_byte": 215.0
+   },
+   "units_per_chip": 48,
+   "chips": 15
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 32 DRAM dies of 147 mm2 cannot each reach their own 2.29 mm port window on a 569 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs)",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.2
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 24,
+    "chips": 20,
+    "flop_per_byte": 335.0
+   },
+   "units_per_chip": 32,
+   "chips": 20
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 99 mm2 cannot each reach their own 2.29 mm port window on a 1197 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1197 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 20.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.2
+    },
+    "capacity_gb_per_unit": 2.5,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 24,
+    "chips": 17,
+    "flop_per_byte": 246.0
+   },
+   "units_per_chip": 48,
+   "chips": 17
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 32 DRAM dies of 147 mm2 cannot each reach their own 2.29 mm port window on a 569 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs)",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.6
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 24,
+    "chips": 20,
+    "flop_per_byte": 337.0
+   },
+   "units_per_chip": 32,
+   "chips": 20
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 40 DRAM dies of 147 mm2 cannot each reach their own 2.29 mm port window on a 854 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 854 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.9
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 40,
+    "serdes_lanes": 24,
+    "chips": 16,
+    "flop_per_byte": 335.0
+   },
+   "units_per_chip": 40,
+   "chips": 16
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 64 DRAM dies of 38 mm2 cannot each reach their own 1.14 mm port window on a 514 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 4.0 mm of its edge holds SerDes or other PHYs)",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 16.0,
+     "bit_density_gbit_mm2": 0.565,
+     "bandwidth_per_die_gbs": 51.2,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 2.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 64,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 216.0
+   },
+   "units_per_chip": 64,
+   "chips": 32
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "infeasible: 48 DRAM dies of 99 mm2 cannot each reach their own 2.29 mm port window on a 1197 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1197 mm2 > 800 mm2",
+   "v5_link_rate_gts": 16,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 20.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 1.6
+    },
+    "capacity_gb_per_unit": 2.5,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 24,
+    "chips": 16,
+    "flop_per_byte": 274.0
+   },
+   "units_per_chip": 48,
+   "chips": 16
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "invalid: bandwidth_per_die_gbs = 150.0 needs more than 4 x16 UCIe-S modules at 16 GT/s (at most 120 GB/s of payload)",
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 20.0,
+     "bit_density_gbit_mm2": 0.198,
+     "bandwidth_per_die_gbs": 150.0,
+     "d2d_tbps_per_mm": 1.79
+    },
+    "capacity_gb_per_unit": 2.5,
+    "pin_rate_gbps": null,
+    "units_per_chip": 48,
+    "serdes_lanes": 26,
+    "chips": 16,
+    "flop_per_byte": 180.0
+   },
+   "units_per_chip": 48,
+   "chips": 16
+  },
+  {
+   "family": "custom_dram:standard",
+   "programs": 1,
+   "v42": 0.0,
+   "v5": 0.0,
+   "v5_error": "invalid: bandwidth_per_die_gbs = 150.0 needs more than 4 x16 UCIe-S modules at 16 GT/s (at most 120 GB/s of payload)",
+   "v5_link_rate_gts": null,
+   "design_v42": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 32.0,
+     "bit_density_gbit_mm2": 0.198,
+     "bandwidth_per_die_gbs": 150.0,
+     "d2d_tbps_per_mm": 0.9
+    },
+    "capacity_gb_per_unit": 4.0,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 24,
+    "chips": 16,
+    "flop_per_byte": 335.0
+   },
+   "units_per_chip": 32,
+   "chips": 16
+  }
+ ],
+ "named_designs": {
+  "survivor_48x13": {
+   "score": 0.0,
+   "error": "infeasible: 48 DRAM dies of 91 mm2 cannot each reach their own 2.29 mm port window on a 1197 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1197 mm2 > 800 mm2",
+   "link_rate_gts": 16
+  },
+  "review_46x13": {
+   "score": 0.0,
+   "error": "infeasible: 46 DRAM dies of 91 mm2 cannot each reach their own 2.29 mm port window on a 1106 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1106 mm2 > 800 mm2",
+   "link_rate_gts": 16
+  },
+  "review_42x14": {
+   "score": 0.0,
+   "error": "infeasible: 42 DRAM dies of 91 mm2 cannot each reach their own 2.29 mm port window on a 934 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 934 mm2 > 800 mm2",
+   "link_rate_gts": 16
+  },
+  "review_fallback_38x16": {
+   "score": 0.0,
+   "error": "infeasible: power 14.4 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.7 kW at mid inputs)",
+   "link_rate_gts": 16
+  }
+ },
+ "grid": {
+  "n": 3640,
+  "feasible": 1660,
+  "best_by_bw_rate": {
+   "120GBps_16GTs": {
+    "bw": 120.0,
+    "rate": 16,
+    "units": 36,
+    "chips": 20,
+    "fpb": 250,
+    "lanes": 24,
+    "score": 0.5933,
+    "error": ""
+   },
+   "120GBps_24GTs": {
+    "bw": 120.0,
+    "rate": 24,
+    "units": 38,
+    "chips": 16,
+    "fpb": 300,
+    "lanes": 24,
+    "score": 0.5818,
+    "error": ""
+   },
+   "90GBps_24GTs": {
+    "bw": 90.0,
+    "rate": 24,
+    "units": 32,
+    "chips": 24,
+    "fpb": 350,
+    "lanes": 16,
+    "score": 0.4835,
+    "error": ""
+   },
+   "90GBps_16GTs": {
+    "bw": 90.0,
+    "rate": 16,
+    "units": 38,
+    "chips": 24,
+    "fpb": 250,
+    "lanes": 24,
+    "score": 0.479,
+    "error": ""
+   }
+  },
+  "top10": [
+   {
+    "bw": 120.0,
+    "rate": 16,
+    "units": 36,
+    "chips": 20,
+    "fpb": 250,
+    "lanes": 24,
+    "score": 0.5933,
+    "error": ""
+   },
+   {
+    "bw": 120.0,
+    "rate": 16,
+    "units": 38,
+    "chips": 20,
+    "fpb": 250,
+    "lanes": 16,
+    "score": 0.5903,
+    "error": ""
+   },
+   {
+    "bw": 120.0,
+    "rate": 16,
+    "units": 38,
+    "chips": 16,
+    "fpb": 300,
+    "lanes": 24,
+    "score": 0.5852,
+    "error": ""
+   },
+   {
+    "bw": 120.0,
+    "rate": 24,
+    "units": 38,
+    "chips": 16,
+    "fpb": 300,
+    "lanes": 24,
+    "score": 0.5818,
+    "error": ""
+   },
+   {
+    "bw": 120.0,
+    "rate": 16,
+    "units": 36,
+    "chips": 20,
+    "fpb": 250,
+    "lanes": 16,
+    "score": 0.5793,
+    "error": ""
+   },
+   {
+    "bw": 120.0,
+    "rate": 16,
+    "units": 36,
+    "chips": 16,
+    "fpb": 350,
+    "lanes": 24,
+    "score": 0.5765,
+    "error": ""
+   },
+   {
+    "bw": 120.0,
+    "rate": 24,
+    "units": 36,
+    "chips": 20,
+    "fpb": 250,
+    "lanes": 16,
+    "score": 0.5754,
+    "error": ""
+   },
+   {
+    "bw": 120.0,
+    "rate": 24,
+    "units": 36,
+    "chips": 16,
+    "fpb": 350,
+    "lanes": 24,
+    "score": 0.5731,
+    "error": ""
+   },
+   {
+    "bw": 120.0,
+    "rate": 16,
+    "units": 38,
+    "chips": 16,
+    "fpb": 350,
+    "lanes": 16,
+    "score": 0.5724,
+    "error": ""
+   },
+   {
+    "bw": 120.0,
+    "rate": 16,
+    "units": 38,
+    "chips": 16,
+    "fpb": 250,
+    "lanes": 24,
+    "score": 0.5691,
+    "error": ""
+   }
+  ],
+  "infeasible_reasons": {
+   "power 14.4 kW with unfavourable energy i": 18,
+   "power 14.7 kW with unfavourable energy i": 6,
+   "power 15.4 kW with unfavourable energy i": 8,
+   "power 15.7 kW with unfavourable energy i": 11,
+   "power 16.5 kW with unfavourable energy i": 4,
+   "power 14.2 kW with unfavourable energy i": 10,
+   "power 14.8 kW with unfavourable energy i": 11,
+   "power 14.1 kW with unfavourable energy i": 14,
+   "power 14.5 kW with unfavourable energy i": 11,
+   "power 15.2 kW with unfavourable energy i": 11,
+   "power 15.6 kW with unfavourable energy i": 11,
+   "power 16.4 kW with unfavourable energy i": 9,
+   "power 16.7 kW with unfavourable energy i": 5,
+   "power 17.5 kW with unfavourable energy i": 6,
+   "power 14.3 kW with unfavourable energy i": 11,
+   "power 15.1 kW with unfavourable energy i": 11,
+   "power 14.9 kW with unfavourable energy i": 11,
+   "power 16.1 kW with unfavourable energy i": 7,
+   "power 16.6 kW with unfavourable energy i": 7,
+   "power 17.3 kW with unfavourable energy i": 3,
+   "power 17.8 kW with unfavourable energy i": 9,
+   "power 18.5 kW with unfavourable energy i": 4,
+   "power 14.0 kW with unfavourable energy i": 4,
+   "power 15.0 kW with unfavourable energy i": 11,
+   "power 15.9 kW with unfavourable energy i": 5,
+   "power 16.2 kW with unfavourable energy i": 10,
+   "power 16.9 kW with unfavourable energy i": 6,
+   "power 18.2 kW with unfavourable energy i": 3,
+   "power 14.1 kW > 14 kW": 4,
+   "power 14.6 kW > 14 kW": 4,
+   "power 15.8 kW with unfavourable energy i": 10,
+   "power 16.8 kW with unfavourable energy i": 5,
+   "power 17.4 kW with unfavourable energy i": 3,
+   "power 17.1 kW with unfavourable energy i": 4,
+   "power 18.4 kW with unfavourable energy i": 1,
+   "power 14.3 kW > 14 kW": 3,
+   "power 14.9 kW > 14 kW": 5,
+   "power 15.3 kW > 14 kW": 2,
+   "power 15.5 kW with unfavourable energy i": 7,
+   "power 16.0 kW with unfavourable energy i": 4,
+   "power 14.6 kW with unfavourable energy i": 9,
+   "power 17.0 kW with unfavourable energy i": 8,
+   "power 17.6 kW with unfavourable energy i": 2,
+   "power 17.2 kW with unfavourable energy i": 7,
+   "power 17.9 kW with unfavourable energy i": 3,
+   "power 18.6 kW with unfavourable energy i": 5,
+   "power 14.5 kW > 14 kW": 3,
+   "power 15.0 kW > 14 kW": 2,
+   "power 15.6 kW > 14 kW": 2,
+   "power 16.1 kW > 14 kW": 2,
+   "power 14.0 kW > 14 kW": 1,
+   "power 15.2 kW > 14 kW": 3,
+   "power 15.7 kW > 14 kW": 2,
+   "power 16.4 kW > 14 kW": 2,
+   "power 16.9 kW > 14 kW": 1,
+   "power 16.3 kW with unfavourable energy i": 5,
+   "power 18.1 kW with unfavourable energy i": 3,
+   "power 18.0 kW with unfavourable energy i": 4,
+   "power 18.7 kW with unfavourable energy i": 2,
+   "power 15.1 kW > 14 kW": 1,
+   "power 15.9 kW > 14 kW": 1,
+   "power 17.1 kW > 14 kW": 1,
+   "power 17.6 kW > 14 kW": 2,
+   "die 809 mm2 > 800 mm2": 92,
+   "die 854 mm2 > 800 mm2": 90,
+   "die 854 mm2 > 800 mm2; power 14.1 kW > 1": 1,
+   "die 809 mm2 > 800 mm2; power 14.0 kW > 1": 1,
+   "die 854 mm2 > 800 mm2; power 14.4 kW > 1": 3,
+   "die 809 mm2 > 800 mm2; power 15.1 kW > 1": 1,
+   "die 854 mm2 > 800 mm2; power 15.5 kW > 1": 1,
+   "die 809 mm2 > 800 mm2; power 15.3 kW > 1": 1,
+   "die 854 mm2 > 800 mm2; power 15.7 kW > 1": 1,
+   "die 809 mm2 > 800 mm2; power 16.6 kW > 1": 1,
+   "die 854 mm2 > 800 mm2; power 17.1 kW > 1": 1,
+   "die 809 mm2 > 800 mm2; power 17.9 kW > 1": 1,
+   "die 854 mm2 > 800 mm2; power 18.4 kW > 1": 1,
+   "42 DRAM dies of 91 mm2 cannot each reach": 210,
+   "44 DRAM dies of 91 mm2 cannot each reach": 210,
+   "46 DRAM dies of 91 mm2 cannot each reach": 210,
+   "48 DRAM dies of 91 mm2 cannot each reach": 210,
+   "power 18.3 kW with unfavourable energy i": 3,
+   "power 15.3 kW with unfavourable energy i": 3,
+   "power 18.8 kW with unfavourable energy i": 1,
+   "power 14.4 kW > 14 kW": 2,
+   "power 14.2 kW > 14 kW": 3,
+   "power 16.0 kW > 14 kW": 1,
+   "power 16.5 kW > 14 kW": 1,
+   "power 17.7 kW with unfavourable energy i": 3,
+   "power 16.8 kW > 14 kW": 2,
+   "power 17.3 kW > 14 kW": 1,
+   "power 14.8 kW > 14 kW": 1,
+   "power 15.5 kW > 14 kW": 1,
+   "power 16.3 kW > 14 kW": 1,
+   "power 18.0 kW > 14 kW": 1,
+   "die 809 mm2 > 800 mm2; power 14.1 kW > 1": 1,
+   "die 809 mm2 > 800 mm2; power 14.4 kW > 1": 2,
+   "die 854 mm2 > 800 mm2; power 14.8 kW > 1": 2,
+   "die 809 mm2 > 800 mm2; power 15.5 kW > 1": 1,
+   "die 854 mm2 > 800 mm2; power 15.9 kW > 1": 1,
+   "die 809 mm2 > 800 mm2; power 15.7 kW > 1": 1,
+   "die 854 mm2 > 800 mm2; power 16.2 kW > 1": 1,
+   "die 809 mm2 > 800 mm2; power 17.0 kW > 1": 1,
+   "die 854 mm2 > 800 mm2; power 17.5 kW > 1": 1,
+   "die 809 mm2 > 800 mm2; power 18.3 kW > 1": 1,
+   "die 854 mm2 > 800 mm2; power 18.8 kW > 1": 1,
+   "die 809 mm2 > 800 mm2; power 14.2 kW > 1": 1,
+   "die 854 mm2 > 800 mm2; power 14.7 kW > 1": 1,
+   "32 DRAM dies of 82 mm2 cannot each reach": 7,
+   "34 DRAM dies of 82 mm2 cannot each reach": 49,
+   "36 DRAM dies of 82 mm2 cannot each reach": 70,
+   "38 DRAM dies of 82 mm2 cannot each reach": 70,
+   "40 DRAM dies of 82 mm2 cannot each reach": 70,
+   "42 DRAM dies of 82 mm2 cannot each reach": 70,
+   "44 DRAM dies of 82 mm2 cannot each reach": 70,
+   "46 DRAM dies of 82 mm2 cannot each reach": 70,
+   "48 DRAM dies of 82 mm2 cannot each reach": 70
+  }
+ },
+ "best_custom_v5": {
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "link_rate_gts": 16,
+    "die_capacity_gbit": 18.0,
+    "bit_density_gbit_mm2": 0.25,
+    "bandwidth_per_die_gbs": 120.0,
+    "d2d_tbps_per_mm": 0.8959
+   },
+   "capacity_gb_per_unit": 2.25,
+   "pin_rate_gbps": null,
+   "units_per_chip": 36,
+   "serdes_lanes": 24,
+   "chips": 20,
+   "flop_per_byte": 250.0
+  },
+  "score": {
+   "combined_score": 0.5933,
+   "power_kw": 10.28,
+   "power_kw_provisioned": 13.9,
+   "die_mm2": 704.1,
+   "price_usd": 294149,
+   "bandwidth_tbs": 86.4,
+   "capacity_tb": 1.62,
+   "feasible_unfavourable": false
+  },
+  "ratios": {
+   "ratio_deepseek_v3_35": 0.5029,
+   "ratio_qwen3_235b_35": 0.7538,
+   "ratio_llama31_70b_35": 0.706,
+   "ratio_deepseek_v32_35_128k": 0.4629
+  },
+  "heldout_workloads": 0.5438,
+  "prices_high": 0.376,
+  "prices_low": 0.9591,
+  "nre": {
+   "NRE low $123M": {
+    "1,000 boxes": 0.4418606937596528,
+    "5,000 boxes": 0.5552403937852025,
+    "20,000 boxes": 0.5833041820972706
+   },
+   "NRE mid $330M": {
+    "1,000 boxes": 0.3090873851748462,
+    "5,000 boxes": 0.5011384463117963,
+    "20,000 boxes": 0.5672213765512991
+   },
+   "NRE high $775M": {
+    "1,000 boxes": 0.1877838747617301,
+    "5,000 boxes": 0.4143455486526328,
+    "20,000 boxes": 0.5354818018944947
+   }
+  },
+  "floorplan": {
+   "ok": true,
+   "rings": 2,
+   "side_mm": 84.6044185524542,
+   "area_mm2": 7157.907638598857,
+   "aspect": 2.0,
+   "why": "",
+   "worst_centreline_mm": 21.521,
+   "per_face": [
+    {
+     "ports": 9,
+     "pitch_mm": 2.286,
+     "worst_mm": 21.521
+    },
+    {
+     "ports": 9,
+     "pitch_mm": 2.286,
+     "worst_mm": 21.521
+    },
+    {
+     "ports": 9,
+     "pitch_mm": 2.286,
+     "worst_mm": 21.521
+    },
+    {
+     "ports": 9,
+     "pitch_mm": 2.286,
+     "worst_mm": 21.521
+    }
+   ]
+  },
+  "package_mm2": 7158,
+  "substrate_premium_usd": 513,
+  "link": {
+   "modules": 4,
+   "rate_gts": 16,
+   "edge_mm": 2.286,
+   "raw_gbs": 128.0,
+   "tbps_per_mm": 0.8958880139982502
+  },
+  "link_pj_per_payload_bit": {
+   "low": 0.7420333333333333,
+   "mid": 1.0241666666666667,
+   "high": 1.9441666666666666
+  },
+  "dram_die_mm2": 91.36242,
+  "usd_per_gb_mid": 63.441,
+  "stretch_32gts_same_design": {
+   "score": 0.5933,
+   "error": null
+  },
+  "c7": {
+   "custom_priced_from_gddr7_basis": {
+    "combined_score": 0.758,
+    "power_kw": 10.28,
+    "power_kw_provisioned": 13.9,
+    "die_mm2": 704.1,
+    "price_usd": 216144,
+    "bandwidth_tbs": 86.4,
+    "capacity_tb": 1.62,
+    "feasible_unfavourable": false
+   },
+   "custom_usd_per_gb_mid_gddr7_basis": 23.79,
+   "custom_usd_per_gb_mid_base": 63.441
+  }
+ },
+ "gddr7_leader": {
+  "design": {
+   "memory": "gddr7",
+   "pin_rate_gbps": 30.0,
+   "capacity_gb_per_unit": 4.0,
+   "units_per_chip": 16,
+   "serdes_lanes": 12,
+   "chips": 32,
+   "flop_per_byte": 323.0
+  },
+  "score": {
+   "combined_score": 0.5591,
+   "power_kw": 10.56,
+   "power_kw_provisioned": 13.98,
+   "die_mm2": 499.1,
+   "price_usd": 155049,
+   "bandwidth_tbs": 61.44,
+   "capacity_tb": 2.048,
+   "feasible_unfavourable": true
+  },
+  "nre": {
+   "NRE low $80M": {
+    "1,000 boxes": 0.41077072067309817,
+    "5,000 boxes": 0.5214415018237362,
+    "20,000 boxes": 0.5491844761487403
+   },
+   "NRE mid $200M": {
+    "1,000 boxes": 0.2938378924761874,
+    "5,000 boxes": 0.4735928305350675,
+    "20,000 boxes": 0.5349535391689195
+   },
+   "NRE high $450M": {
+    "1,000 boxes": 0.18444918715538067,
+    "5,000 boxes": 0.3975857779279111,
+    "20,000 boxes": 0.507553221721277
+   }
+  },
+  "c7": {
+   "gddr7_priced_on_ddr5_area_basis": {
+    "combined_score": 0.4433,
+    "power_kw": 10.56,
+    "power_kw_provisioned": 13.98,
+    "die_mm2": 499.1,
+    "price_usd": 212897,
+    "bandwidth_tbs": 61.44,
+    "capacity_tb": 2.048,
+    "feasible_unfavourable": true
+   }
+  }
+ },
+ "stretch_32gts_best": {
+  "units": 34,
+  "chips": 16,
+  "fpb": 365,
+  "score": 0.588
+ },
+ "ruling": "kept as a seed, not separated from GDDR7",
+ "cpu_seconds": 89.6
+}

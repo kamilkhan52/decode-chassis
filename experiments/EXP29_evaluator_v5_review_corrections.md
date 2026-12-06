@@ -69,3 +69,40 @@ and keeps the better.
 ## Budget
 
 Local, one niced process, under 1 CPU-hour. Zero GPU. Outputs to `results/EXP29/`.
+
+## Result (2026-12-06 13:55 PT, Claude research worker)
+
+Run: `nice python3 -B tools/exp29_rescore.py` (90 s, 3 local workers; an earlier attempt at 09:30 was killed by the
+scheduled stop). Outputs `results/EXP29/analysis.json`, `results/EXP29/run.log`; post-hoc extension
+`results/EXP29/posthoc_fpb.json`. 179 tests pass, including the six `test_v5_c*` rules. Evaluator v5 is the code
+at the commit that adds this section (device.py and evaluator.py were committed by the 09:34 auto-checkpoint).
+
+- **Regression (required): passed.** All 16 commodity-memory designs keep their v4.2 scores to four decimals, and no
+  custom design rose [model].
+- **Archived survivor: infeasible, as predicted.** The 48 × 13 design fails bump-to-bump reach to its own 2.29 mm port
+  window (16 GT/s needs 4 modules), and its 1,197 mm² logic die exceeds 800 mm². The review's named rescues fail too:
+  46 × 13 and 42 × 14 on reach and die size, and the 38 × 16 fallback on provisioning power (14.4 kW at unfavourable
+  energy inputs, 10.7 kW at mid). All 41 archived custom designs score 0 except one split-memory design (0.150) [model].
+- **Preregistered grid (3,640 points, 1,660 feasible).** Best: 36 dies × 20 chips, 16 GT/s (4 x16 modules, 2.29 mm
+  of edge per die), 250 FLOP/byte, 704 mm² logic, **0.593× HGX B300 per four-year dollar**; held-out workloads 0.544,
+  high prices 0.376, low prices 0.959. Mid design cost at 5,000 chassis: **0.501** (GDDR7 leader: 0.474) [model and
+  estimate]. Best at 24 GT/s: 0.582 (38 × 16). Best with 90 GB/s dies: 0.484. Every grid point with 42 or more
+  dies fails reach; the rest fail mostly on provisioning power.
+- **Prediction missed on the high side of the cut.** I predicted 0.62–0.68 before design cost; the result is 0.593
+  (0.597 post-hoc). Prediction for design cost (0.50–0.55) held at its low end.
+- **The 32 GT/s link is not what binds any more.** Allowing 32 GT/s (stretch) leaves the best design's score unchanged
+  (0.5933), and the stretch grid's best is 0.588. Under C1 and C5, reach and provisioning power bind before link rate.
+  This revises the review's claim that 32 GT/s is the single assumption most likely to erase the advantage.
+- **Not robust under unfavourable inputs.** The best custom design fails power or area at the high technology inputs
+  (reported, not scored); the GDDR7 leader passes.
+- **C7 price basis (sensitivity, not scored).** Pricing the custom die from GDDR7's $/GB basis ($23.8/GB mid instead
+  of $63.4/GB) raises it to 0.758; pricing GDDR7 on the DDR5 area basis lowers GDDR7 to 0.443. The price basis moves
+  either family by more than the gap between them.
+- **Post-hoc (not preregistered).** 250 FLOP/byte was the grid's floor. Extending down: 225 gives 0.597 (38 × 20,
+  777 mm²; held out 0.545; 0.507 with mid design cost at 5,000), 200 gives 0.582, 150 gives 0.560. The optimum is
+  interior at about 225; the ruling does not change.
+
+**Ruling (preregistered rule): "kept as a seed, not separated from GDDR7."** The best v5 custom design is 1.06× the
+GDDR7 leader (0.593 versus 0.559), below the 1.10× threshold (0.615). G5 seeds a custom-memory island from the
+36 × 20 / 16 GT/s design but does not treat the family as the lead. The deciding unknowns are the custom die's
+price basis (C7) and the provisioning energy of the link, not the 32 GT/s rate.

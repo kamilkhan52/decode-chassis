@@ -1,0 +1,104 @@
+{
+ "note": "post-hoc (not preregistered): FLOP per byte below the preregistered 250 floor, 120 GB/s dies, 24 SerDes lanes",
+ "n": 300,
+ "best": {
+  "bw": 120.0,
+  "rate": 16,
+  "units": 38,
+  "chips": 20,
+  "fpb": 225,
+  "lanes": 24,
+  "score": 0.5974,
+  "error": ""
+ },
+ "best_score": {
+  "combined_score": 0.5974,
+  "power_kw": 10.17,
+  "power_kw_provisioned": 13.78,
+  "die_mm2": 777.2,
+  "price_usd": 308493,
+  "bandwidth_tbs": 91.2,
+  "capacity_tb": 1.71,
+  "feasible_unfavourable": false
+ },
+ "heldout_workloads": 0.5445,
+ "prices_high": 0.376,
+ "prices_low": 0.9746,
+ "nre": {
+  "NRE low $123M": {
+   "1,000 boxes": 0.4491149668330187,
+   "5,000 boxes": 0.5603947099147947,
+   "20,000 boxes": 0.5876979398441691
+  },
+  "NRE mid $330M": {
+   "1,000 boxes": 0.31678419618970766,
+   "5,000 boxes": 0.5074903331237028,
+   "20,000 boxes": 0.5720625926729341
+  },
+  "NRE high $775M": {
+   "1,000 boxes": 0.19393900819922913,
+   "5,000 boxes": 0.4218718074676169,
+   "20,000 boxes": 0.5411146139758735
+  }
+ },
+ "best_by_fpb": {
+  "150": 0.5602,
+  "175": 0.565,
+  "200": 0.5822,
+  "225": 0.5974,
+  "250": 0.5933,
+  "275": 0.5779
+ },
+ "top5": [
+  {
+   "bw": 120.0,
+   "rate": 16,
+   "units": 38,
+   "chips": 20,
+   "fpb": 225,
+   "lanes": 24,
+   "score": 0.5974,
+   "error": ""
+  },
+  {
+   "bw": 120.0,
+   "rate": 16,
+   "units": 36,
+   "chips": 20,
+   "fpb": 250,
+   "lanes": 24,
+   "score": 0.5933,
+   "error": ""
+  },
+  {
+   "bw": 120.0,
+   "rate": 16,
+   "units": 38,
+   "chips": 20,
+   "fpb": 200,
+   "lanes": 24,
+   "score": 0.5822,
+   "error": ""
+  },
+  {
+   "bw": 120.0,
+   "rate": 16,
+   "units": 36,
+   "chips": 20,
+   "fpb": 225,
+   "lanes": 24,
+   "score": 0.5819,
+   "error": ""
+  },
+  {
+   "bw": 120.0,
+   "rate": 24,
+   "units": 38,
+   "chips": 20,
+   "fpb": 200,
+   "lanes": 24,
+   "score": 0.5785,
+   "error": ""
+  }
+ ]
+}

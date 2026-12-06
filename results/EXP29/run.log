@@ -1,15 +1,83 @@
 regression: 16/16 commodity designs identical; 0 custom designs rose
-Traceback (most recent call last):
-  File "/Users/kamil/decode-chassis/tools/exp29_rescore.py", line 226, in <module>
-    main()
-  File "/Users/kamil/decode-chassis/tools/exp29_rescore.py", line 145, in main
-    grid = list(pool.map(grid_point, pts, chunksize=20))
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/process.py", line 559, in _chain_from_iterable_of_lists
-    for element in iterable:
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 608, in result_iterator
-    yield fs.pop().result()
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 445, in result
-    return self.__get_result()
-  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 390, in __get_result
-    raise self._exception
-concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+grid 3640 points, 76 s
+{
+ "regression": {
+  "n": 16,
+  "identical": 16
+ },
+ "named": {
+  "survivor_48x13": {
+   "score": 0.0,
+   "error": "infeasible: 48 DRAM dies of 91 mm2 cannot each reach their own 2.29 mm port window on a 1197 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1197 mm2 > 800 mm2",
+   "link_rate_gts": 16
+  },
+  "review_46x13": {
+   "score": 0.0,
+   "error": "infeasible: 46 DRAM dies of 91 mm2 cannot each reach their own 2.29 mm port window on a 1106 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 1106 mm2 > 800 mm2",
+   "link_rate_gts": 16
+  },
+  "review_42x14": {
+   "score": 0.0,
+   "error": "infeasible: 42 DRAM dies of 91 mm2 cannot each reach their own 2.29 mm port window on a 934 mm2 chip within 21.92 mm of centreline (25 mm UCIe-S reach bump to bump; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs); die 934 mm2 > 800 mm2",
+   "link_rate_gts": 16
+  },
+  "review_fallback_38x16": {
+   "score": 0.0,
+   "error": "infeasible: power 14.4 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.7 kW at mid inputs)",
+   "link_rate_gts": 16
+  }
+ },
+ "best": {
+  "combined_score": 0.5933,
+  "power_kw": 10.28,
+  "power_kw_provisioned": 13.9,
+  "die_mm2": 704.1,
+  "price_usd": 294149,
+  "bandwidth_tbs": 86.4,
+  "capacity_tb": 1.62,
+  "feasible_unfavourable": false
+ },
+ "best_design": {
+  "memory": "custom_dram",
+  "device": {
+   "package": "standard",
+   "link_rate_gts": 16,
+   "die_capacity_gbit": 18.0,
+   "bit_density_gbit_mm2": 0.25,
+   "bandwidth_per_die_gbs": 120.0,
+   "d2d_tbps_per_mm": 0.8959
+  },
+  "capacity_gb_per_unit": 2.25,
+  "pin_rate_gbps": null,
+  "units_per_chip": 36,
+  "serdes_lanes": 24,
+  "chips": 20,
+  "flop_per_byte": 250.0
+ },
+ "best_nre": {
+  "NRE low $123M": {
+   "1,000 boxes": 0.4418606937596528,
+   "5,000 boxes": 0.5552403937852025,
+   "20,000 boxes": 0.5833041820972706
+  },
+  "NRE mid $330M": {
+   "1,000 boxes": 0.3090873851748462,
+   "5,000 boxes": 0.5011384463117963,
+   "20,000 boxes": 0.5672213765512991
+  },
+  "NRE high $775M": {
+   "1,000 boxes": 0.1877838747617301,
+   "5,000 boxes": 0.4143455486526328,
+   "20,000 boxes": 0.5354818018944947
+  }
+ },
+ "gddr7": 0.5591,
+ "stretch": {
+  "units": 34,
+  "chips": 16,
+  "fpb": 365,
+  "score": 0.588
+ },
+ "ruling": "kept as a seed, not separated from GDDR7",
+ "seconds": 89.6
+}

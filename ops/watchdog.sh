@@ -40,6 +40,8 @@ if [ ! -f "$ST/deck_rebuild_done" ] && { [ ! -f "$deck" ] || [ $(( now - $(stat 
   /usr/bin/python3 -B "$REPO/tools/build_deck.py" >> "$LOG" 2>&1 && log "deck rebuilt by watchdog (stale >20h)"
 fi
 
+# Backup for ops/stop_now.sh --at: if its stop time has passed and the sleeper is gone, stop now.
+if [ -f "$ST/STOP_AT" ] && [ "$now" -ge "$(cat "$ST/STOP_AT")" ]; then /bin/bash "$REPO/ops/stop_now.sh"; fi
 # PAUSE may carry a line "resume_at=<epoch seconds>": the first run at or after that time removes it and continues.
 if [ -f "$ST/PAUSE" ]; then
   ra=$(sed -n 's/^resume_at=\([0-9][0-9]*\).*/\1/p' "$ST/PAUSE" | head -1)

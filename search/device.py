@@ -275,6 +275,32 @@ ASPECTS = (1.0, 1.5, 2.0, 2.5)
 REACH_BUMP_MM = REACH_MM["standard"] - 2 * UCIE_S_DEPTH_MM
 USABLE_PERIMETER = 0.85      # silicon.usable_perimeter in data/chassis_inputs_v3.yaml
 
+# Evaluator rule set. "v5.3" (EXP33) adds the EXP30 review's corrections: R1 port windows on one chiplet, R2 package
+# size at the 2026 organic-substrate frontier, R4 die-to-die traffic/energy from the link envelope, R5 chiplet attach
+# yield and test, R6 a 0.5 mm lane-length margin on reach, R7 placement diagnostics. "v5.1" reproduces EXP30.
+RULESET = "v5.3"
+LANE_MARGIN_MM = 0.5                         # R6: worst lane of a 2.29 mm bundle vs its centreline [estimate, review]
+PKG_AREA_MAX_V53 = 8_100                     # R2: Ibiden 90 x 90 mm leading-edge organic substrate, 2026 [vendor]
+PKG_SIDE_MAX_V53 = 105.0                     # R2: Granite Rapids-AP package 104.5 mm, shipping [vendor spec]
+# R1: chiplet segments per outline face, faces ordered [W, W, H, H] as in _ports_floorplan_rect.
+SEGMENTS = {"1x1": (1, 1, 1, 1), "1x2": (2, 2, 1, 1), "2x2": (2, 2, 2, 2), "1x4": (4, 4, 1, 1)}
+
+
+def v53() -> bool:
+    return RULESET == "v5.3"
+
+
+def reach_mm() -> float:
+    """Centreline reach for the standard package: bump to bump (v5) less the R6 lane margin (v5.3)."""
+    return REACH_BUMP_MM - (LANE_MARGIN_MM if v53() else 0.0)
+
+
+def package_limits(package: str, area_limit) -> tuple:
+    """(area limit mm2, longest side mm) for the standard package under the active rule set (R2)."""
+    if package == "standard" and v53():
+        return min(area_limit, PKG_AREA_MAX_V53), PKG_SIDE_MAX_V53
+    return area_limit, None
+
 
 def _octilinear(radial: float, lateral: float) -> float:
     return max(radial, lateral) + (math.sqrt(2) - 1) * min(radial, lateral)
@@ -334,8 +360,33 @@ def _face_ports(units: int, faces: list) -> list:
     return n
 
 
+def _segment_ports(a: float, n: int, ns: int, usable: float, res: float, link_edge_mm: float):
+    """R1 (v5.3): port centres on a face of length a made of ns chiplet segments; each segment's usable strip is
+    usable x segment length, centred on the segment; ports divided evenly (extras to later segments); the reserve sits at
+    the corner end of the last segment's strip. Returns (ports, hi of the last strip, min pitch) or None if a pitch is
+    below the link edge."""
+    s = a / ns
+    base, extra = divmod(n, ns)
+    ports, pmin, hi_last = [], float("inf"), None
+    for j in range(ns):
+        nj = base + (1 if j >= ns - extra else 0)
+        c = -a / 2 + (j + 0.5) * s
+        lo, hi = c - usable * s / 2, c + usable * s / 2
+        if j == ns - 1:
+            hi -= res
+            hi_last = hi
+        if nj == 0:
+            continue
+        pitch = (hi - lo) / nj
+        if pitch + 1e-6 < link_edge_mm:
+            return None
+        pmin = min(pmin, pitch)
+        ports += [lo + (i + 0.5) * pitch for i in range(nj)]
+    return ports, hi_last, pmin
+
+
 def _ports_floorplan_rect(W: float, H: float, units: int, w: float, L: float, link_edge_mm: float,
-                          reserved_edge_mm: float, usable: float, reach: float) -> dict | None:
+                          reserved_edge_mm: float, usable: float, reach: float, segs=(1, 1, 1, 1)) -> dict | None:
     """v5 (C1): place `units` dies of tangential width w and radial depth L in rings around a square logic die of side
     a; each face has evenly spaced port windows over its usable strip, less its share of the reserved edge (put at the
     strip's high end, and ring-0 slots in front of it are removed); every die is matched to a distinct window on its
@@ -357,11 +408,18 @@ def _ports_floorplan_rect(W: float, H: float, units: int, w: float, L: float, li
             n = n_face[f]
             if n == 0:
                 continue
-            pitch = (hi - lo) / n
-            if pitch + 1e-6 < link_edge_mm:
-                fail = True
-                break
-            ports = [lo + (i + 0.5) * pitch for i in range(n)]
+            if segs[f] > 1:                               # R1 (v5.3): ports stay on one chiplet
+                sp = _segment_ports(a, n, segs[f], usable, res[f], link_edge_mm)
+                if sp is None:
+                    fail = True
+                    break
+                ports, hi, pitch = sp
+            else:
+                pitch = (hi - lo) / n
+                if pitch + 1e-6 < link_edge_mm:
+                    fail = True
+                    break
+                ports = [lo + (i + 0.5) * pitch for i in range(n)]
             slots, k = [], 0
             while True:
                 r = GAP_MM + k * (L + GAP_MM)
@@ -387,7 +445,11 @@ def _ports_floorplan_rect(W: float, H: float, units: int, w: float, L: float, li
                     need = kmax
                     break
             worst, rings_used = max(worst, t), max(rings_used, need + 1)
-            faces.append(dict(ports=n, pitch_mm=round(pitch, 3), worst_mm=round(t, 3)))
+            # R7: spare slots within the rings used, and ring-0 clearance to the reserve window
+            spare = sum(1 for sl in slots if sl[0] <= need) - n
+            clear = min((hi - (x + w / 2) for (k_, x, r) in slots if k_ == 0 and res[f] > 0), default=None)
+            faces.append(dict(ports=n, pitch_mm=round(pitch, 3), worst_mm=round(t, 3), spare_slots=spare,
+                              reserve_clearance_mm=None if clear is None else round(clear, 3)))
         if fail:
             continue
         cand = dict(worst_mm=worst, rings=rings_used, per_face=faces, reserve_split=("two faces", "four faces",
@@ -401,11 +463,12 @@ def floorplan(logic_mm2: float, units: int, dram_mm2: float, package: str, link_
               reserved_edge_mm: float = 0.0, usable: float = USABLE_PERIMETER, split: str = "1x1") -> dict:
     """Memoised (a score builds the same package up to six times): returns a copy of _floorplan's result."""
     return copy.deepcopy(_floorplan_cached(logic_mm2, units, dram_mm2, package, link_edge_mm, reserved_edge_mm, usable,
-                                           split))
+                                           split, RULESET))
 
 
 @functools.lru_cache(maxsize=4096)
-def _floorplan_cached(logic_mm2, units, dram_mm2, package, link_edge_mm, reserved_edge_mm, usable, split="1x1"):
+def _floorplan_cached(logic_mm2, units, dram_mm2, package, link_edge_mm, reserved_edge_mm, usable, split="1x1",
+                      ruleset="v5.3"):
     return _floorplan(logic_mm2, units, dram_mm2, package, link_edge_mm, reserved_edge_mm, usable, split)
 
 
@@ -415,6 +478,18 @@ SPLITS = {"1x1": (1, 1, 1), "1x2": (2, 2, 1), "2x2": (4, 2, 2), "1x4": (4, 4, 1)
 D2D_AREA_FRAC = {"low": 0.05, "mid": 0.10, "high": 0.20}          # EXP27 range [estimate]
 D2D_TRAFFIC_FRAC = {"low": 0.02, "mid": 0.10, "high": 0.25}       # of memory bandwidth [estimate]
 D2D_PJ_PER_BIT = 0.5                                              # each way, organic package, UCIe-S class [estimate]
+# R4 (v5.3): crossing traffic 2/10/50% (high = partly interleaved runtime) and energy per crossing bit from the 16 GT/s
+# link envelope with payload and idle overheads, replacing 2 x 0.5 pJ.
+D2D_TRAFFIC_FRAC_V53 = {"low": 0.02, "mid": 0.10, "high": 0.50}
+SPLIT_TEST_USD = 10.0                                             # R5: known-good-die test per chiplet [estimate]
+SPLIT_DESIGN_USD = {"1x2": 14.7e6, "2x2": 17.5e6, "1x4": 17.5e6}  # R5: EXP27 split design cost (NRE sensitivity only)
+
+
+def d2d_pj_per_memory_bit(scen: str) -> float:
+    """Die-to-die energy added per memory bit for a split chip, under the active rule set."""
+    if v53():
+        return D2D_TRAFFIC_FRAC_V53[scen] * LINK_PJ_RAW[16][scen] * (1 / PAYLOAD_MAX + IDLE_FRACTION)
+    return 2 * D2D_TRAFFIC_FRAC[scen] * D2D_PJ_PER_BIT
 SPLIT_ASSEMBLY = 0.5                                              # extra base-package cost per added chiplet [estimate]
 
 
@@ -443,21 +518,25 @@ def _floorplan(logic_mm2: float, units: int, dram_mm2: float, package: str, link
             w, L = math.sqrt(dram_mm2 / aspect), math.sqrt(dram_mm2 * aspect)
             if w + 1e-9 < link_edge_mm:
                 continue
-            r = _ports_floorplan_rect(W, H, units, w, L, link_edge_mm, reserved_edge_mm, usable, REACH_BUMP_MM)
+            r = _ports_floorplan_rect(W, H, units, w, L, link_edge_mm, reserved_edge_mm, usable, reach_mm(),
+                                      segs=SEGMENTS[split] if v53() else (1, 1, 1, 1))
             if r is None:
                 continue
             ow, oh = W + 2 * r["rings"] * (L + GAP_MM), H + 2 * r["rings"] * (L + GAP_MM)
             cand = dict(ok=True, rings=r["rings"], side_mm=max(ow, oh), area_mm2=ow * oh, aspect=aspect, why="",
                         worst_centreline_mm=round(r["worst_mm"], 3), per_face=r["per_face"], outline_mm=(ow, oh),
-                        split=split)
+                        split=split, reach_mm=round(reach_mm(), 3),
+                        spare_slots=sum(p["spare_slots"] for p in r["per_face"]),
+                        reserve_clearance_mm=min((p["reserve_clearance_mm"] for p in r["per_face"]
+                                                  if p["reserve_clearance_mm"] is not None), default=None))
             if best is None or cand["area_mm2"] < best["area_mm2"]:
                 best = cand
         if best is None:
             return dict(ok=False, rings=None, side_mm=None, area_mm2=None, aspect=None,
                         why=f"{units} DRAM dies of {dram_mm2:.0f} mm2 cannot each reach their own {link_edge_mm:.2f} mm "
                             f"port window on a {logic_mm2:.0f} mm2 chip" + (f" split {split}" if split != "1x1" else "")
-                            + f" within {REACH_BUMP_MM:.2f} mm of centreline "
-                            f"(25 mm UCIe-S reach bump to bump; DRAM aspect <= {ASPECTS[-1]:g}"
+                            + f" within {reach_mm():.2f} mm of centreline "
+                            f"(25 mm UCIe-S reach bump to bump{', less a 0.5 mm lane margin' if v53() else ''}; DRAM aspect <= {ASPECTS[-1]:g}"
                             + (f"; {reserved_edge_mm:.1f} mm of its edge holds SerDes or other PHYs)" if reserved_edge_mm
                                else ")"))
         return best

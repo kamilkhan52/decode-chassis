@@ -2,7 +2,7 @@
 against throughput per box, one point per overhead/acceptance setting; the preregistered support region shaded.
 
 Data: results/EXP06/run/analysis.csv (experiment 6, symmetric recalibration) rows model=deepseek_v3, tok_s_user=35,
-fields per_usd, throughput (as fitted), symmetric_per_usd, symmetric_throughput (shared error) [model];
+fields per_usd, throughput (as fitted), symmetric_per_usd, symmetric_throughput (shared speed-up) [model];
 launch-day attention range: results/EXP07/analysis.json part_a (gpu_equal_overheads) interpolated at eta 0.078 and 0.201,
 the ends of the at-launch range in experiments/EXP07_mla_kernel_maturity.md ("defensible at-launch range") [model from
 measured]. Support bar (EXP02 prereg): >= 1.5x per $ and >= 0.5x throughput.
@@ -29,6 +29,10 @@ for k, (pu, th) in {"optimistic_overheads": (1.23, 0.40), "base": (1.08, 0.35), 
     close(S[k]["per_usd"], pu, 0.006, f"{k} per $")
     if th is not None:
         close(S[k]["throughput"], th, 0.006, f"{k} throughput")
+# shared-error readings inside the support region (brief §E9): design case 1.68x at 0.54x, optimistic 1.90x at 0.61x.
+for k, (pu, th) in {"base": (1.68, 0.54), "optimistic_overheads": (1.90, 0.61)}.items():
+    close(S[k]["symmetric_per_usd"], pu, 0.006, f"{k} shared per $")
+    close(S[k]["symmetric_throughput"], th, 0.006, f"{k} shared throughput")
 
 pa = [r for r in json.loads((RES / "EXP07" / "analysis.json").read_text())["part_a"]
       if r["setting"] == "gpu_equal_overheads"]
@@ -48,11 +52,11 @@ close(launch[1][1], 0.78, 0.006, "launch-day high per $")
 
 apply()
 fig, ax = plt.subplots(figsize=(17, 6.4))
-X0, X1, Y0, Y1 = 0.0, 0.75, 0.2, 2.0
+X0, X1, Y0, Y1 = 0.0, 0.8, 0.2, 2.0
 ax.add_patch(Rectangle((0.5, 1.5), X1 - 0.5, Y1 - 1.5, color="#fbe3e2", lw=0, zorder=0))
 ax.plot([0.5, 0.5, X1], [Y1, 1.5, 1.5], color=RED, lw=2.4, ls=(0, (5, 3)), zorder=1)
-ax.text(0.745, 1.96, "Support bar:\n≥ 1.5× per purchase $\nand ≥ 0.5× throughput", color=RED, fontsize=24, ha="right",
-        va="top")
+ax.text(0.006, 1.97, "Shaded: support bar, ≥ 1.5× per purchase $\nand ≥ 0.5× throughput", color=RED, fontsize=24,
+        ha="left", va="top")
 ax.axhline(1.0, color=INK2, lw=2.0, zorder=1)
 ax.text(0.006, 1.02, "parity", color=INK2, fontsize=24, ha="left", va="bottom")
 
@@ -69,15 +73,23 @@ ax.annotate("", (ge["symmetric_throughput"], ge["symmetric_per_usd"]), (ge["thro
 ax.scatter([ge["symmetric_throughput"]], [ge["symmetric_per_usd"]], s=420, facecolors=SURFACE, edgecolors=BLUE,
            linewidths=3.5, zorder=4)
 ax.text(ge["symmetric_throughput"] + 0.016, ge["symmetric_per_usd"] - 0.16,
-        f"Shared error: {ge['symmetric_per_usd']:.2f}× at {ge['symmetric_throughput']:.2f}×", color=BLUE, fontsize=24,
+        f"Shared speed-up (hollow): {ge['symmetric_per_usd']:.2f}× at {ge['symmetric_throughput']:.2f}×", color=BLUE, fontsize=24,
         va="center", ha="left")
+
+# shared-error readings of the design case and optimistic settings (also inside the support region)
+for k, name in (("base", "design case"), ("optimistic_overheads", "optimistic")):
+    r = S[k]
+    ax.scatter([r["symmetric_throughput"]], [r["symmetric_per_usd"]], s=150, facecolors=SURFACE, edgecolors=BLUE,
+               linewidths=2.4, zorder=4)
+    ax.text(r["symmetric_throughput"] + 0.012, r["symmetric_per_usd"], f"{name} {r['symmetric_per_usd']:.2f}×",
+            color=BLUE, fontsize=24, ha="left", va="center")
 
 # settings (as fitted)
 others = [k for k in SETTING_NAMES if k != "gpu_equal_overheads"]
 ax.scatter([S[k]["throughput"] for k in others], [S[k]["per_usd"] for k in others], s=200, color=BLUE_L,
            edgecolors=BLUE, linewidths=1.8, zorder=3)
 ax.scatter([ge["throughput"]], [ge["per_usd"]], s=520, color=BLUE, edgecolors=SURFACE, linewidths=2.5, zorder=5)
-ax.annotate(f"GPU-equal overheads\n(headline): {ge['per_usd']:.2f}× at {ge['throughput']:.2f}×",
+ax.annotate(f"GPU-equal (headline):\n{ge['per_usd']:.2f}× at {ge['throughput']:.2f}×",
             (ge["throughput"], ge["per_usd"]), xytext=(0.30, 1.33), color=BLUE, fontsize=26, fontweight="bold",
             ha="right", va="center", arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.4, shrinkA=4, shrinkB=12))
 

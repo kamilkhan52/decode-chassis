@@ -106,7 +106,7 @@ def fig_search_loop():
         f"{n_held} other workloads; low / high prices; +50 %\nDRAM shock; pre-2025 DRAM; launch-day attention",
         body_size=24)
     box(ax, 870, 405, 820, 185, RED, "A top design counts only after",
-        "held-out re-score → fresh-agent review\nof buildability → novelty check", body_size=24)
+        "held-out re-score → fresh-agent review:\ncan it be built? → novelty check", body_size=24)
     save(fig, "fig_search_loop", tight=False)
 
 
@@ -147,15 +147,15 @@ def fig_search_history():
     ax.plot(x, y, color=VIOLET_M, lw=3.4, zorder=3)
     # run 1 end: withdrawn
     ax.plot([end10], [p10[-1][1]], marker="X", ms=20, color=RED, mec="white", mew=1.5, zorder=5)
-    ax.text(end10 - 4, p10[-1][1] + 0.05, f"run 1 as run: {p10[-1][1]:.2f} (withdrawn: broke a die-bandwidth rule)",
+    ax.text(end10 - 4, p10[-1][1] + 0.05, f"first full search as run: {p10[-1][1]:.2f} (withdrawn: broke a die-bandwidth rule)",
             ha="right", va="bottom", fontsize=24, color=INK2)
-    ax.text(end05 + 3, p05[-1][1] + 0.03, f"pilot as run {p05[-1][1]:.2f}", ha="left", va="bottom",
+    ax.text(end05 + 3, p05[-1][1] + 0.03, f"pilot search {p05[-1][1]:.2f}", ha="left", va="bottom",
             fontsize=24, color=MUTED)
     # run 3 stop
     ax.axvline(end14, color=AMBER, lw=2.4, ymax=0.78, zorder=1)
-    ax.text(end14 + 4, 1.22, f"run 3: proposer quota hit\nafter {end14} of {slots} proposals", fontsize=24,
+    ax.text(end14 + 4, 1.22, f"third search: proposer quota hit\nafter {end14} of {slots} proposals", fontsize=24,
             color="#9a6a1c", va="center", ha="left")
-    ax.text(end14 + 5, p14[-1][1], f"run 3 as run {p14[-1][1]:.2f}", ha="left", va="center", fontsize=24,
+    ax.text(end14 + 5, p14[-1][1], f"third search as run {p14[-1][1]:.2f}", ha="left", va="center", fontsize=24,
             color=VIOLET_M, weight="bold")
     # v4.2 re-score: rejected (as-run score, crossed) and survivors (corrected score)
     ax.scatter([r[0] for r in rej], [r[1] for r in rej], marker="x", s=110, linewidths=2.6, color=RED, zorder=4,
@@ -210,9 +210,9 @@ def fig_search_feasibility():
     n_dies = next(r for r in a["rejected"] if r["as_run_score"] == as_run["best"])["design"]["units_per_chip"]
     # (label, value, held-out, note, kind)
     rows = [
-        ("Run 3 leader, as run", as_run["best"], None, f"{n_dies} dies per chip: out of link reach", "fail"),
+        ("Third search's leader, as run", as_run["best"], None, f"{n_dies} dies: beyond link reach", "fail"),
         ("Best after re-score", a["verdict"]["best"], a["verdict"]["best_heldout"],
-         f"links {ceil:g} Tb/s/mm", "search"),
+         f"{ceil:g} Tb/s per mm", "search"),
         ("… with design cost", surv["nre"]["NRE mid $330M"]["5,000 boxes"], None, "mid estimate, 5,000 boxes",
          "light"),
         ("Same, typical links", 0.0, None,
@@ -241,7 +241,7 @@ def fig_search_feasibility():
     colour = dict(fail=RED, search=VIOLET, light=VIOLET, zero=RED, gddr=BLUE, grey=MUTED)
     bg = dict(facecolor=SURFACE, edgecolor="none", pad=2)
     ax.axvline(1.0, color=INK2, lw=2.6, zorder=1)
-    ax.text(1.0, -0.78, "parity", ha="center", va="bottom", fontsize=24, color=INK2)
+    ax.text(0.985, -0.78, "parity", ha="right", va="bottom", fontsize=24, color=INK2)
     for yv, (name, v, h, note, kind) in zip(ys, rows):
         c = colour[kind]
         if kind == "fail":
@@ -252,14 +252,14 @@ def fig_search_feasibility():
             ax.plot([h], [yv], marker="D", ms=13, color="white", mec=INK, mew=2.2, zorder=5)
         val = "0" if kind == "zero" else r3(v)
         if kind == "fail":
-            ax.text(v - 0.012, yv, val, va="center", ha="right", fontsize=25, zorder=4, bbox=bg, color=RED,
-                    weight="bold")
+            note = f"{val} · {note}"      # value goes in the notes column, clear of the bar and the parity line
         else:
             ax.text(v + 0.012, yv, val, va="center", fontsize=25, zorder=4, color=RED if kind == "zero" else INK,
                     weight="bold")
         if h:
             note = f"held out {r3(h)} · {note}"
-        ax.text(1.04, yv, note, va="center", fontsize=24, color=RED if kind in ("fail", "zero") else INK2, zorder=4)
+        ax.text(1.04, yv, note, va="center", fontsize=24, color=RED if kind in ("fail", "zero") else INK2, zorder=4,
+                weight="bold" if kind == "fail" else "normal")
     ax.set_yticks(ys, [r[0] for r in rows])
     ax.tick_params(axis="y", length=0, labelsize=25, labelcolor=INK)
     ax.set_ylim(n - 0.5, -0.95)

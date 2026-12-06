@@ -126,14 +126,14 @@ assert near(float(e4["base"]["per_usd"]), 1.03)
 
 R.sort(key=lambda r: r[2] / r[1], reverse=True)       # widest (log) span on top
 apply()
-fig, ax = plt.subplots(figsize=(17, 7.8))
+fig, ax = plt.subplots(figsize=(17, 7.0))
 import matplotlib.transforms as mtr
 tr = mtr.blended_transform_factory(ax.transAxes, ax.transData)
 ax.set_xscale("log")
 ax.axvline(1.0, color=INK2, lw=1.8, zorder=1)
 ax.axvline(1.5, color=RED, lw=2.2, ls=(0, (6, 4)), zorder=1)
 ax.grid(axis="x", color=GRID, lw=1)
-H = 0.46
+H = 0.44
 GREEN = "#2E7D32"   # better than central (orchestrator: blue is reserved for chassis)
 for i, (lab, lo, hi, b0, *_rest) in enumerate(R):
     extra = _rest[2]
@@ -158,10 +158,10 @@ for i, (lab, lo, hi, b0, *_rest) in enumerate(R):
     if hi > b0 + 0.005:
         ax.text(hi * 1.035, y, f"{hi:.2f}", ha="left", va="center", fontsize=25, color=INK)
     name, detail = lab.split("|")
-    ax.text(-0.015, y - 0.03, name, transform=tr, ha="right", va="bottom", fontsize=25, color=INK)
-    ax.text(-0.015, y + 0.03, detail, transform=tr, ha="right", va="top", fontsize=24, color=INK2)
+    ax.text(-0.015, y + 0.02, name, transform=tr, ha="right", va="bottom", fontsize=24.5, color=INK)
+    ax.text(-0.015, y + 0.04, detail, transform=tr, ha="right", va="top", fontsize=24, color=INK2)
 ax.set_yticks([])
-ax.set_ylim(len(R) - 0.45, -1.05)
+ax.set_ylim(len(R) - 0.5, -0.82)
 ax.set_xlim(0.22, 2.9)
 ticks = [0.3, 0.5, 0.7, 1.0, 1.5, 2.0]
 ax.xaxis.set_major_locator(FixedLocator(ticks))
@@ -170,11 +170,11 @@ ax.set_xticklabels([f"{t:g}×" for t in ticks])
 ax.set_xlabel("Tokens/s per purchase \\$, chassis ÷ HGX B300 (log scale)")
 ax.spines["left"].set_visible(False)
 # header row
-ax.text(0.985, -0.85, f"parity  (● central {base:.2f})", ha="right", va="center", fontsize=25, color=INK)
-ax.text(1.53, -0.85, "support bar 1.5×", ha="left", va="center", fontsize=25, color=RED)
-fig.text(0.012, 0.072, "red: worse than central", ha="left", va="center", fontsize=25, color=RED)
+ax.text(0.985, -0.66, f"parity  (● central {base:.2f})", ha="right", va="center", fontsize=25, color=INK)
+ax.text(1.53, -0.66, "support bar 1.5×", ha="left", va="center", fontsize=25, color=RED)
+fig.text(0.012, 0.078, "red: worse than central", ha="left", va="center", fontsize=25, color=RED)
 fig.text(0.012, 0.03, "green: better than central", ha="left", va="center", fontsize=25, color=GREEN)
-fig.subplots_adjust(left=0.37, right=0.985, top=0.975, bottom=0.125)
+fig.subplots_adjust(left=0.37, right=0.985, top=0.975, bottom=0.135)
 save(fig, "fig_tornado", tight=False)
 for r in R:
     print(f"{r[0].splitlines()[0]:45s} low {r[1]:.3f} high {r[2]:.3f} base {r[3]:.3f} extra {[round(v, 3) for v, _ in r[6]]}")

@@ -11,7 +11,7 @@ from style import RES
 EXP06 = RES / "EXP06" / "run" / "analysis.csv"
 MODEL_NAMES = {          # result-file key -> plain name used on the slides (INVENTORY §2; data/workloads.yaml)
     "deepseek_v3": "DeepSeek-R1", "kimi_k2": "Kimi K2", "qwen3_235b": "Qwen3-235B", "qwen35_397b": "Qwen3.5-397B",
-    "gpt_oss_120b": "gpt-oss-120b", "llama31_70b": "Llama-3.3-70B",
+    "gpt_oss_120b": "gpt-oss-120b", "llama31_70b": "Llama-3.1-70B",
 }
 SETTING_NAMES = {        # EXP06 setting key -> plain words (INVENTORY §9 "Settings")
     "optimistic_overheads": "Optimistic overheads", "base": "Design case", "gpu_equal_overheads": "GPU-equal overheads",

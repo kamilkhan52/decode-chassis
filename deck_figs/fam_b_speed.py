@@ -2,7 +2,7 @@
 overheads, as fitted and with the GPU's measured ÷ model factor shared.
 
 Data: results/EXP06/run/analysis.csv rows model=deepseek_v3, setting=gpu_equal_overheads, tok_s_user 20/35/50/75/100;
-fields per_usd (as fitted), symmetric_per_usd (shared error), throughput, symmetric_throughput [model].
+fields per_usd (as fitted), symmetric_per_usd (shared speed-up), throughput, symmetric_throughput [model].
 Run: cd ~/decode-chassis/deck_figs && python3 -B fam_b_speed.py
 """
 import matplotlib.pyplot as plt
@@ -33,7 +33,7 @@ for u, f, s in zip(U, fit, shr):
     ax.text(u + 1.6, s + (0.05 if u < 100 else -0.02), f"{s:.2f}×", color=BLUE, fontsize=24, ha="left",
             va="bottom" if u < 100 else "top")
     ax.text(u, f - 0.08, f"{f:.2f}×", color=BLUE, fontsize=24, ha="center", va="top", fontweight="bold")
-ax.text(65.5, 1.34, "shared error", color=BLUE, fontsize=26, ha="center", va="bottom")
+ax.text(69, 1.33, "shared speed-up", color=BLUE, fontsize=26, ha="center", va="bottom")
 ax.text(62, 0.6, "as fitted (central)", color=BLUE, fontsize=26, ha="center", va="top", fontweight="bold")
 
 ax.set_xlim(14, 108)

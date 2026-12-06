@@ -78,7 +78,7 @@ ax.text(6.4, 1.465, "Qwen3-235B", fontsize=28, color=INK, ha="center", va="top")
 ax.scatter(-0.3, 1.385, s=300, color=BLUE, edgecolors=SURFACE, linewidths=2)
 ax.text(-0.18, 1.385, "GDDR7 chassis", fontsize=25, color=BLUE, va="center")
 ax.scatter(1.75, 1.385, s=300, color=VIOLET, edgecolors=SURFACE, linewidths=2)
-ax.text(1.87, 1.385, "custom die (v4.1 design)", fontsize=25, color=VIOLET, va="center")
+ax.text(1.87, 1.385, "custom die (earlier design)", fontsize=25, color=VIOLET, va="center")
 ax.scatter(-0.3, 1.28, s=260, facecolors=SURFACE, edgecolors=INK2, linewidths=3)
 ax.text(-0.18, 1.28, "Qwen3 as preregistered: only the B300\npays imbalance across attention groups",
         fontsize=24, color=INK2, va="center", linespacing=1.05)

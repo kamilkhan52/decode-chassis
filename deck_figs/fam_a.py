@@ -133,6 +133,9 @@ def answer_rows():
     check("EXP21 reverse adversarial", split[0], 0.76, 0.01)
     check("EXP21 reverse central", split[1], 1.25, 0.01)
     check("EXP21 reverse favourable", split[2], 1.26, 0.01)
+    neteq = load("EXP21/reverse_cases/deepseek_v3_8k_35_central_neteq.json")   # network at GPU collective efficiency
+    assert neteq["setting"] == "central_neteq" and neteq["u"] == 35 and neteq["isl"] == 8192
+    check("EXP21 reverse network check", neteq["ratio_4yr"], 1.15, 0.01)
 
     P, F = "per purchase $", "per four-year $"
     # (label, metric, kind, values, colour, value text)
@@ -143,8 +146,8 @@ def answer_rows():
         ("R1, launch-day attention", P, "range", [launch_lo["per_usd"], launch_hi], BLUE,
          f"{launch_lo['per_usd']:.2f}–{launch_hi:.2f}×"),
         ("V3.2, 128k context", P, "dot", [v32_p], BLUE, f"{v32_p:.2f}× ({e8[0]['throughput']:.2f}×)"),
-        ("R1, experts on a chassis beside B300,\nB300 + chassis ÷ B300", F, "split", list(split), BLUE,
-         f"{split[1]:.2f}× · {split[0]:.2f}–{split[2]:.2f}"),
+        ("R1, experts on a chassis beside B300,\nB300 + chassis ÷ B300", F, "split", list(split) + [neteq["ratio_4yr"]], BLUE,
+         f"{split[1]:.2f}× central\n◇ {neteq['ratio_4yr']:.2f} network check"),
         ("DeepSeek-R1 central", F, "dot", [r1["four_year"]], BLUE, f"{r1['four_year']:.2f}×"),
         ("R1 reference setting,\nH100-measured bandwidth", F, "stress", [stress[0], stress[1], unstressed], BLUE,
          f"{stress[0]:.2f}–{stress[1]:.2f}× (was {unstressed:.2f}×)"),
@@ -160,13 +163,13 @@ def answer_rows():
 def fig_answer():
     rows = answer_rows()
     apply()
-    fig, ax = plt.subplots(figsize=(17, 7.6))
+    fig, ax = plt.subplots(figsize=(17, 7.0))
     n = len(rows)
     two = ["\n" in r[0] for r in rows]
     yl, cur = [], 0.0
     for i in range(n):                # gap between the purchase-$ and four-year-$ groups; air around two-line labels
         if i:
-            cur -= 1.0 + (0.35 if rows[i][1] != rows[i - 1][1] else 0) + (0.22 if two[i] or two[i - 1] else 0)
+            cur -= 1.0 + (0.22 if rows[i][1] != rows[i - 1][1] else 0) + (0.3 if two[i] or two[i - 1] else 0)
         yl.append(cur)
     ys = np.array(yl) - min(yl)
     for y, (label, metric, kind, v, col, txt) in zip(ys, rows):
@@ -180,10 +183,13 @@ def fig_answer():
             ax.scatter(v, [y, y], s=ms * 0.7, marker=mk, color=col, zorder=4, edgecolors=SURFACE, linewidths=2)
             xr = max(v)
         elif kind == "split":
-            lo, mid, hi = v
+            lo, mid, hi, net = v
+            ax.scatter([net], [y], s=ms * 0.9, marker=mk, facecolors=SURFACE, edgecolors=col, linewidths=2.5, zorder=6)
             ax.plot([lo, hi], [y, y], color=col, lw=7, solid_capstyle="round", zorder=3, alpha=0.45)
             ax.scatter([lo, hi], [y, y], s=ms * 0.55, marker=mk, color=col, alpha=0.6, zorder=4, edgecolors=SURFACE)
             ax.scatter([mid], [y], s=ms, marker=mk, color=col, zorder=5, edgecolors=SURFACE, linewidths=2.5)
+            ax.text(lo / 1.06, y, f"range: {lo:.2f}× adversarial\nto {hi:.2f}× favourable", ha="right", va="center",
+                    fontsize=24, color=INK2, linespacing=1.05)
             xr = hi
         elif kind == "stress":
             lo, hi, before = v
@@ -205,10 +211,10 @@ def fig_answer():
     top = ys[0] + 0.75
     ax.text(0.97, top, "parity", ha="right", va="bottom", fontsize=25, color=INK2)
     ax.text(1.55, top, "support bar 1.5×", ha="left", va="bottom", fontsize=25, color=RED)
-    fig.text(0.012, 0.03, "In brackets: throughput per box,\nchassis ÷ B300", ha="left", va="bottom", fontsize=24,
+    fig.text(0.012, 0.02, "In brackets: throughput per box,\nchassis ÷ B300", ha="left", va="bottom", fontsize=24,
              color=INK2, linespacing=1.05)
     ax.set_xscale("log")
-    ax.set_xlim(0.2, 3.3)
+    ax.set_xlim(0.2, 3.5)
     ax.xaxis.set_major_locator(FixedLocator([0.2, 0.3, 0.5, 0.7, 1, 1.5, 2]))
     ax.xaxis.set_minor_locator(NullLocator())
     ax.xaxis.set_major_formatter(FuncFormatter(xfmt))
@@ -219,8 +225,9 @@ def fig_answer():
         t.set_color(INK)
     ax.grid(axis="x", color=GRID, lw=1)
     ax.spines["left"].set_visible(False)
-    ax.set_xlabel("Tokens/s per dollar, chassis ÷ HGX B300 (log scale)")
-    fig.subplots_adjust(left=0.425, right=0.975, top=0.965, bottom=0.125)
+    ax.set_xlabel("Tokens/s per $ (purchase or four-year: see row),\nchassis ÷ HGX B300, log scale", fontsize=26,
+                  linespacing=1.05, labelpad=4)
+    fig.subplots_adjust(left=0.425, right=0.975, top=0.965, bottom=0.2)
     return save(fig, "fig_answer", tight=False)
 
 

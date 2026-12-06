@@ -1,0 +1,340 @@
+"""Family D, plan and operations figures: fig_split_decode, fig_split_results, fig_plan, fig_operations.
+
+Run: cd /Users/kamil/decode-chassis/deck_figs && nice -n 10 python3 -B fam_d_plan.py [split results plan ops]
+(no argument = all four).
+Inputs (read-only): experiments/EXP21_attention_chassis_beside_b300.md (Method and Result text, Result tables);
+results/EXP21/summary.json, reverse_summary.json, cases/*_35_central_neteq.json, reverse_cases/*_35_*.json;
+vault Decode_Chassis_Plan.md (checkboxes), Decode_Chassis_Compute_Ledger.md (CPU-h and GPU-h columns),
+Decode_Chassis_Operations.md (watchdog interval, session cap, back-off).
+"""
+import json
+import re
+import sys
+from collections import OrderedDict
+
+import numpy as np
+from matplotlib.lines import Line2D
+from matplotlib.ticker import FuncFormatter
+
+from fam_d_common import VAULT, arrow, box, canvas, close, grab, label, pill, text
+from style import (AMBER, BLUE, BLUE_L, GRID, INK, INK2, LIGHT, MUTED, ORANGE, ORANGE_L, RED, REPO, RES, SURFACE,
+                   TEAL, VIOLET, apply, plt, save)
+
+EXP21_NOTE = REPO / "experiments/EXP21_attention_chassis_beside_b300.md"
+WL = [("deepseek_v3", 8192, "DeepSeek-R1, 8k"), ("deepseek_v32", 32768, "DeepSeek-V3.2, 32k"),
+      ("deepseek_v32", 131072, "DeepSeek-V3.2, 128k"), ("qwen3_235b", 8192, "Qwen3-235B, 8k"),
+      ("llama31_70b", 8192, "Llama-3.1-70B, 8k")]
+NOTE_ROW = {"DeepSeek-R1 8k": 0, "DeepSeek-V3.2 32k": 1, "DeepSeek-V3.2 128k": 2, "Qwen3-235B 8k": 3,
+            "Llama-3.1-70B 8k": 4}
+
+
+# ------------------------------------------------------------------------------------------------ EXP21 data
+def exp21_ratios(u=35):
+    """{split: {workload index: {setting: ratio}}} from the result files, cross-checked with the note's tables."""
+    out = {}
+    for split, summ, sub in (("attention", "summary.json", "cases"), ("experts", "reverse_summary.json",
+                                                                       "reverse_cases")):
+        rows = json.loads((RES / "EXP21" / summ).read_text())
+        d = {}
+        for i, (mk, isl, _) in enumerate(WL):
+            got = {r["setting"]: r["ratio_4yr"] for r in rows if r["model"] == mk and r["isl"] == isl and r["u"] == u}
+            if not got:
+                continue
+            neteq = RES / "EXP21" / sub / f"{mk}_{isl // 1024}k_{u}_central_neteq.json"
+            got["neteq"] = json.loads(neteq.read_text())["ratio_4yr"]
+            d[i] = got
+        out[split] = d
+    # the note's two Result tables (central, favourable, adversarial, network at GPU collective efficiency)
+    note = text(EXP21_NOTE)
+    res = note[note.index("## Result"):]
+    tables = re.split(r"\*\*Experts on the chassis", res)
+    for split, chunk in zip(("attention", "experts"), tables):
+        n = 0
+        for m in re.finditer(r"^\| (DeepSeek-R1 8k|DeepSeek-V3\.2 32k|DeepSeek-V3\.2 128k|Qwen3-235B 8k|"
+                             r"Llama-3\.1-70B 8k) \| ([^|]+)\| ([^|]+)\| ([^|]+)\| ([^|]+)\|", chunk, re.M):
+            i = NOTE_ROW[m.group(1)]
+            vals = [float(re.sub(r"[*×\s]", "", g)) for g in m.groups()[1:]]
+            for k, v in zip(("central", "favourable", "adversarial", "neteq"), vals):
+                what = f"EXP21 {split} {m.group(1)} {k} (file vs note table)"
+                close(out[split][i][k], v, 0.02, what)
+                if abs(out[split][i][k] - v) > 0.0051:   # plotted from the file; reported in FIGURES_D.md
+                    print(f"NOTE {what}: file {out[split][i][k]:.4f}, note {v}")
+            n += 1
+        assert n == len(out[split]), (split, n)
+    want = {"attention": [0.96, 0.77, 1.29, 0.64, 1.02], "experts": [1.25, 1.27, 1.09, 1.46]}
+    for split, vals in want.items():
+        for i, v in enumerate(vals):
+            close(out[split][i]["central"], v, 0.0051, f"EXP21 {split} central {WL[i][2]}")
+    return out
+
+
+def exp21_facts():
+    note = text(EXP21_NOTE)
+    f = dict(
+        mla_kb=grab(r"\((\d+) KB per token per layer for\s+MLA", note, "MLA crossing bytes", int),
+        moe_kb=grab(r"\(~(\d+) KB for DeepSeek\)", note, "MoE dispatch+combine bytes", int),
+        nics=grab(r"B300's eight ConnectX-8 NICs give (\d+) × \d+ GB/s", note, "NIC count", int),
+        nic_gbs=grab(r"ConnectX-8 NICs give \d+ × (\d+) GB/s", note, "NIC GB/s", int),
+        attained=grab(r"at an attained ([0-9.]+) \[estimate\]", note, "attained share"),
+        lat=grab(r"Latency is (\d+) µs per crossing", note, "latency", int),
+        lat_range=re.search(r"per crossing \((\d+–\d+)\)", note).group(1),
+        neteq=grab(r"fitted EXP01 link efficiency of ([0-9.]+)", note, "GPU collective efficiency"),
+        b300_usd=grab(r"against the \$(\d+)k, \d+ kW B300", note, "B300 price k$", int),
+        b300_kw=grab(r"against the \$\d+k, (\d+) kW B300", note, "B300 kW", int),
+    )
+    # the expert chassis at 35 tok/s, central: chips, price, power from the case files
+    chips, usd, kw = [], [], []
+    for mk, isl, _ in WL[:4]:
+        b = json.loads((RES / "EXP21/reverse_cases" / f"{mk}_{isl // 1024}k_35_central.json").read_text())["best"]
+        chips.append(int(re.match(r"(\d+) chips", b["design"]).group(1)))
+        usd.append(b["chassis_price_usd"])
+        kw.append(b["chassis_kw"])
+    f.update(chips=(min(chips), max(chips)), usd=(min(usd), max(usd)), kw=(min(kw), max(kw)))
+    close(f["mla_kb"], 82, 0, "MLA KB per token per layer")
+    close(f["moe_kb"], 18, 0, "MoE KB per token")
+    close(f["nics"] * f["nic_gbs"], 800, 0, "B300 NIC GB/s")
+    close(f["usd"][0] / 1e3, 61, 0.5, "expert chassis low $k")
+    close(f["usd"][1] / 1e3, 93, 0.5, "expert chassis high $k")
+    close(f["chips"][0], 16, 0, "expert chassis chips low")
+    close(f["chips"][1], 32, 0, "expert chassis chips high")
+    return f
+
+
+# ------------------------------------------------------------------------------------------------ split diagram
+def fig_split_decode():
+    f = exp21_facts()
+    has_result = "## Result" in text(EXP21_NOTE)
+    assert has_result, "EXP21 note has no Result section: the diagram must say 'preregistered, not yet run'"
+
+    apply()
+    fig, ax = canvas(1700, 640)
+    panels = [
+        (0, "Attention on the chassis",
+         ("HGX B300", "projections,\ndense layers,\nexperts; HBM\nholds weights\nonly"),
+         ("Attention\nchassis (×N)", "KV cache and\nattention; B300\nbatch no longer\ncapped by KV"),
+         ("query +\nnew KV", "attention\noutput"),
+         f"2 crossings per layer: {f['mla_kb']} KB per\ntoken per layer for DeepSeek's MLA"),
+        (865, "Experts on the chassis",
+         ("HGX B300", "attention, its\nKV cache, other\nweights"),
+         ("Expert\nchassis (×1)",
+          f"routed experts;\n{f['chips'][0]}–{f['chips'][1]} GDDR7\nchips, ${f['usd'][0] / 1e3:.0f}–{f['usd'][1] / 1e3:.0f}k,\n"
+          f"{f['kw'][0]:.1f}–{f['kw'][1]:.1f} kW"),
+         ("dispatch\n(FP8)", "combine\n(BF16)"),
+         f"1 dispatch + 1 combine per MoE layer:\n~{f['moe_kb']} KB per token for DeepSeek"),
+    ]
+    for x0, title, gpu, chas, (out_l, back_l), note in panels:
+        ax.text(x0 + 5, 24, title, fontsize=28, weight="bold", color=INK, va="center")
+        box(ax, x0 + 5, 55, 320, 310, ORANGE, gpu[0], gpu[1], body_size=24)
+        box(ax, x0 + 500, 55, 325, 310, BLUE, chas[0], chas[1], body_size=24)
+        arrow(ax, (x0 + 330, 175), (x0 + 495, 175), color=INK2, lw=3.4)
+        arrow(ax, (x0 + 495, 315), (x0 + 330, 315), color=INK2, lw=3.4)
+        label(ax, x0 + 412, 128, out_l, size=24, color=INK, bg=False, linespacing=1.05)
+        label(ax, x0 + 412, 268, back_l, size=24, color=INK, bg=False, linespacing=1.05)
+        ax.text(x0 + 5, 380, note, fontsize=24, color=BLUE, va="top", weight="bold", linespacing=1.2)
+    ax.plot([848, 848], [8, 455], color=LIGHT, lw=2)
+    box(ax, 5, 470, 1690, 165, INK2,
+        "Network in both splits (B300's own NICs, through one switch)",
+        f"{f['nics']} ConnectX-8 NICs × {f['nic_gbs']} GB/s at {f['attained']:g} of peak, {f['lat']} µs per crossing "
+        f"({f['lat_range']}) [estimate];\nchecked again at B300's own collective efficiency ({f['neteq']:g}); "
+        f"B300 alone: ${f['b300_usd']}k, {f['b300_kw']} kW", title_color=INK, body_size=24, title_size=26)
+    save(fig, "fig_split_decode", tight=False)
+    return f
+
+
+# ------------------------------------------------------------------------------------------------ split results
+def fig_split_results():
+    R = exp21_ratios()
+    apply()
+    fig, axes = plt.subplots(1, 2, figsize=(17, 6.4), sharey=True, gridspec_kw=dict(wspace=0.06))
+    for ax, (split, title) in zip(axes, (("attention", "Attention on the chassis"),
+                                         ("experts", "Experts on the chassis"))):
+        d = R[split]
+        ax.grid(axis="x", color=GRID)
+        ax.axvline(1.0, color=INK2, lw=2.6, zorder=1)
+        ax.axvline(1.10, color=RED, lw=2.4, ls=(0, (5, 3)), zorder=1)
+        for i in range(len(WL)):
+            if i not in d:
+                ax.text(0.05, i, "dense model: no experts", va="center", fontsize=24, color=MUTED,
+                        bbox=dict(facecolor=SURFACE, edgecolor="none", pad=2), zorder=3)
+                continue
+            r = d[i]
+            ax.plot([r["adversarial"], r["favourable"]], [i, i], color=BLUE_L, lw=11, solid_capstyle="round",
+                    zorder=2)
+            ax.plot([r["neteq"]], [i], marker="D", ms=14, mfc="white", mec=INK, mew=2.4, zorder=4, ls="")
+            ax.plot([r["central"]], [i], marker="o", ms=19, color=BLUE, mec="white", mew=2, zorder=5, ls="")
+            ax.text(max(r["favourable"], r["central"]) + 0.05, i, f"{r['central']:.2f}×", va="center", fontsize=25,
+                    color=INK, weight="bold", bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1), zorder=3)
+        ax.set_title(title, fontsize=28, weight="bold", color=INK, loc="left", pad=8)
+        ax.set_xlim(0, 1.82)
+        ax.set_xticks([0, 0.5, 1.0, 1.5])
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}×"))
+        ax.text(0.98, -0.5, "parity", ha="right", va="bottom", fontsize=24, color=INK2)
+        ax.text(1.075, -1.02, "preregistered bar 1.10×", ha="right", va="bottom", fontsize=24, color=RED,
+                bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1), zorder=6)
+        ax.tick_params(axis="y", length=0)
+    axes[0].set_yticks(range(len(WL)), [w[2] for w in WL])
+    axes[0].tick_params(axis="y", labelsize=25, labelcolor=INK)
+    axes[0].set_ylim(len(WL) - 0.5, -1.45)
+    axes[1].spines["left"].set_visible(False)
+    fig.supxlabel("(B300 + chassis) ÷ B300 alone, tokens per four-year $, 35 tok/s per user", fontsize=27,
+                  x=0.6, y=0.03)
+    handles = [Line2D([], [], marker="o", ls="", ms=17, color=BLUE, mec="white", label="central"),
+               Line2D([], [], color=BLUE_L, lw=11, solid_capstyle="butt", label="adversarial to favourable"),
+               Line2D([], [], marker="D", ls="", ms=13, mfc="white", mec=INK, mew=2.2,
+                      label="network at B300's own collective efficiency")]
+    fig.legend(handles=handles, loc="upper right", ncol=3, fontsize=24, bbox_to_anchor=(0.995, 1.0),
+               handlelength=1.8, handletextpad=0.7, columnspacing=1.8)
+    fig.subplots_adjust(left=0.215, right=0.99, top=0.80, bottom=0.17)
+    save(fig, "fig_split_results", tight=False)
+    return R
+
+
+# ------------------------------------------------------------------------------------------------ plan progress
+PHASE_NAMES = OrderedDict([
+    ("Phase 0", "0 Set-up"), ("Phase 1", "1 Sources and prices"), ("Phase 2", "2 Analytical model"),
+    ("Phase 3", "3 First answer"), ("Phase 4", "4 Serving simulation"), ("Phase 5", "5 Memory media"),
+    ("Phase 6", "6 Hardware calibration"), ("Phase 7", "7 Design synthesis"), ("Search track", "Discovery search"),
+    ("Phase 8", "8 Write-up"),
+])
+
+
+def parse_plan():
+    src = (VAULT / "Decode_Chassis_Plan.md").read_text()
+    sections, cur = [], None
+    for line in src.splitlines():
+        if line.startswith("## "):
+            cur = dict(head=line[3:], items=[])
+            sections.append(cur)
+        elif cur is not None and re.match(r"^- \[( |x)\]", line):
+            done = line[3] == "x"
+            m = re.match(r"^- \[.\] \*\*([^*]+)\*\*", line)
+            cur["items"].append(dict(done=done, name=m.group(1) if m else line[6:60],
+                                     superseded="superseded" in line.lower()))
+    g = next(s for s in sections if s["head"].startswith("Kamil's directions"))
+    phases = []
+    for key, short in PHASE_NAMES.items():
+        s = next(s for s in sections if s["head"].startswith(key))
+        phases.append((short, s["items"]))
+    return g["items"], phases
+
+
+def fig_plan():
+    gitems, phases = parse_plan()
+    assert gitems and all(re.match(r"G\d", it["name"]) for it in gitems), [it["name"] for it in gitems]
+    apply()
+    fig = plt.figure(figsize=(17, 6.8))
+    # top strip: Kamil's directions as chips, two rows
+    from matplotlib.patches import FancyBboxPatch
+    axg = fig.add_axes([0.0, 0.71, 1.0, 0.29])
+    axg.set_xlim(0, 1700)
+    axg.set_ylim(198, 0)
+    axg.axis("off")
+    short = {"G1 ": "1 split decode", "G1b": "1b harden the expert split", "G2 ": "2 memory over SerDes/CXL",
+             "G3 ": "3 calibrated simulators", "G4 ": "4 simulator-checked scoring", "G5 ": "5 next search"}
+    axg.text(10, 80, "Your\ndirections\n(first):", fontsize=26, weight="bold", color=INK, va="center",
+             linespacing=1.1)
+    x, y = 235, 45
+    for k, it in enumerate(gitems):
+        nm = short[it["name"][:3]]  # fails loudly on a new direction: add its plain name
+        w = 18.5 * (len(nm) + 2) + 20
+        if x + w > 1690:
+            x, y = 235, y + 72
+        c = BLUE if it["done"] else "white"
+        axg.add_patch(FancyBboxPatch((x, y - 28), w, 56, boxstyle="round,pad=0,rounding_size=10", facecolor=c,
+                                     edgecolor=BLUE, lw=2.4))
+        axg.text(x + 13, y, ("✓ " if it["done"] else "○ ") + nm, fontsize=24, va="center",
+                 color="white" if it["done"] else INK, weight="bold" if it["done"] else "normal")
+        x += w + 14
+    assert y < 198, "G strip needs a third row"
+    # phase bars
+    ax = fig.add_axes([0.23, 0.02, 0.72, 0.66])
+    n = len(phases)
+    for i, (name, items) in enumerate(phases):
+        done = sum(it["done"] for it in items)
+        sup = sum((not it["done"]) and it["superseded"] for it in items)
+        open_ = len(items) - done - sup
+        ax.barh(i, done, color=BLUE, height=0.64)
+        ax.barh(i, sup, left=done, color=LIGHT, height=0.64)
+        ax.barh(i, open_, left=done + sup, facecolor="white", edgecolor=BLUE, lw=2, height=0.64)
+        txt = f"{done} of {len(items)} done" + (f", {sup} superseded" if sup else "")
+        ax.text(len(items) + 0.2, i, txt, va="center", fontsize=24, color=INK2)
+    ax.set_yticks(range(n), [p[0] for p in phases])
+    ax.tick_params(axis="y", length=0, labelsize=25, labelcolor=INK)
+    ax.set_ylim(n - 0.5, -0.6)
+    mx = max(len(p[1]) for p in phases)
+    ax.set_xlim(0, mx + 4.6)
+    ax.set_xticks([])
+    for sp in ("left", "bottom"):
+        ax.spines[sp].set_visible(False)
+    save(fig, "fig_plan", tight=False)
+    return dict(g=[(it["name"][:4], it["done"]) for it in gitems],
+                phases=[(p[0], sum(i["done"] for i in p[1]), len(p[1])) for p in phases])
+
+
+# ------------------------------------------------------------------------------------------------ operations
+def ledger_totals():
+    src = (VAULT / "Decode_Chassis_Compute_Ledger.md").read_text()
+    cpu = gpu = 0.0
+    rows = 0
+    for line in src.splitlines():
+        cells = [c.strip() for c in line.split("|")]
+        if len(cells) < 9 or not re.match(r"20\d\d-", cells[1]):
+            continue
+        rows += 1
+        for k, tgt in ((5, "cpu"), (6, "gpu")):
+            m = re.search(r"([0-9]*\.?[0-9]+)", cells[k])
+            v = float(m.group(1)) if m else 0.0
+            if tgt == "cpu":
+                cpu += v
+            else:
+                gpu += v
+    return cpu, gpu, rows
+
+
+def fig_operations():
+    cpu, gpu, rows = ledger_totals()
+    close(round(cpu), 45, 2, "ledger CPU-hours")
+    close(round(gpu, 1), 1.0, 0.1, "ledger GPU-hours")
+    ops = (VAULT / "Decode_Chassis_Operations.md").read_text()
+    every = grab(r"every (\d+) minutes", ops, "watchdog interval", int)
+    killed = grab(r"runs past (\d+) hours is killed", ops, "session cap", int)
+    agents = text(REPO / "AGENTS.md")
+    gpu_cap = grab(r"at most ~(\d+) GPU-hours per week", agents, "GPU cap", int)
+    workers = grab(r"at most (\d+) parallel workers", agents, "Mac workers", int)
+
+    apply()
+    fig, ax = canvas(1700, 600)
+    box(ax, 10, 170, 300, 250, INK2, "Watchdog",
+        f"launchd, every\n{every} min; keeps one\nsession per lane;\nkills past {killed} h", title_color=INK,
+        body_size=24)
+    box(ax, 390, 20, 520, 255, BLUE, "Research lane",
+        "Claude Opus 5.5; Codex\n(gpt-6.2-sol) only while\nClaude is limited; one 2–4 h\nwork unit per session",
+        body_size=24)
+    box(ax, 390, 320, 520, 210, VIOLET, "Deck lane (Claude only)",
+        "this rebuild; then a whole-\ndeck review daily after 04:00,\nchange-only review after 16:00", body_size=24)
+    for y0 in (148, 425):
+        arrow(ax, (310, 295), (390, y0), color=INK2, rad=0.0)
+    outs = [(20, "Repo", "code and results;\ngit, every hour"),
+            (205, "Vault notes", "status, plan, log,\ndecisions, ledger"),
+            (390, "This deck", "claude.ai Slides,\n≤ 24 h old")]
+    for y0, t, b in outs:
+        box(ax, 990, y0, 320, 160, INK2, t, b, title_color=INK, body_size=24, title_size=25)
+    for (y_from, targets) in ((148, (100, 285)), (425, (285, 470))):
+        for yt in targets:
+            arrow(ax, (910, y_from), (990, yt), color=INK2, lw=2.6, ms=24)
+    box(ax, 1360, 20, 330, 530, TEAL, "Compute used",
+        f"≈ {cpu:.0f} CPU-hours\non the Mac (≤ {workers}\nworkers) and\nCashew\n\n≈ {gpu:.1f} GPU-hours\nof ~{gpu_cap} allowed\nper week\n\nno money spent", body_size=24)
+    label(ax, 10, 575, f"[measured] totals summed from {rows} rows of the compute ledger (several are upper bounds)",
+          size=24, color=INK2, ha="left")
+    save(fig, "fig_operations", tight=False)
+    return dict(cpu=cpu, gpu=gpu, rows=rows)
+
+
+FIGS = OrderedDict([("split", fig_split_decode), ("results", fig_split_results), ("plan", fig_plan),
+                    ("ops", fig_operations)])
+
+if __name__ == "__main__":
+    for k in sys.argv[1:] or FIGS:
+        out = FIGS[k]()
+        if out:
+            print(k, out)

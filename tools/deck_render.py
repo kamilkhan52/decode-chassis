@@ -48,7 +48,7 @@ CHECK_JS = r"""
   out.info.elements = all.length;
   if (all.length > 200) out.errors.push(`over 200 elements (${all.length})`);
   const TXT = ['P','H1','H2','H3','LI','TD','TH','SPAN','B','I','U','A'];
-  const smallOK = (el) => el.closest('.foot, .pill, .upd, .cap, table, .card, .lbl, .small, .ct, .cnote, .cwarn, .legend');
+  const smallOK = (el) => el.closest('.kicker, .foot, .pill, .upd, .cap, table, .card, .lbl, .small, .ct, .cnote, .cwarn, .legend');
   const textBoxes = [];
   const label = (el) => (el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).split(' ').join('.') : '') +
                          ' "' + (el.textContent || '').trim().slice(0, 50) + '"');

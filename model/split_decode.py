@@ -351,7 +351,9 @@ def best_reverse(tables: list[dict], b: dict, model_key: str, prec: str, tpot: f
         if st.pingpong:
             t_pp = 2 * np.maximum(T["g_half"], nt(S / 2) + ce(S / 2))
             if st.overlap_frac < 1.0:      # EXP22 post hoc: only part of the overlap is realised
-                t_pp = t_pp + (1 - st.overlap_frac) * np.maximum(t_ser - t_pp, 0.0)
+                # A batch outside HBM capacity has infinite time in both modes.
+                saving = np.subtract(t_ser, t_pp, out=np.zeros_like(t_pp), where=t_ser > t_pp)
+                t_pp = t_pp + (1 - st.overlap_frac) * saving
             modes.append(("pingpong", t_pp))
         ingress = S * tok * p.n_moe_layers * m["hidden"] * 3.0 * m["active_experts"]   # fan-out to expert chips
         for name, t in modes:

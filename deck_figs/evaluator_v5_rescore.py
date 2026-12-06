@@ -1,69 +1,72 @@
-"""EXP29: the custom-memory survivor and the GDDR7 leader before and after the review's corrections (evaluator v5)."""
+"""Custom memory against the GDDR7 leader once the independent review's package corrections are rules (EXP29).
+
+Reads results/EXP29/analysis.json and results/EXP14/s3_best_survivor.json; nothing is typed in by hand.
+"""
 
 import argparse
 import json
 from pathlib import Path
 
-from style import BLUE, BLUE_L, GRID, INK, INK2, ORANGE, RED, RES, SURFACE, VIOLET, apply, plt
-
-
-def rows():
-    a = json.loads((RES / "EXP29/analysis.json").read_text())
-    s3 = json.loads((RES / "EXP14/s3_best_survivor.json").read_text())
-    g3 = json.loads((RES / "EXP14/s3_best_gddr7.json").read_text())
-    review = {"46x13": 0.721, "16gts": 0.674}          # independent review, results/EXP18/independent_review_2026-12-06.md
-    best = a["best_custom_v5"]
-    d = best["design"]
-    nre_c = best["nre"]["NRE mid $330M"]["5,000 boxes"]
-    g = a["gddr7_leader"]
-    nre_g = g["nre"]["NRE mid $200M"]["5,000 boxes"]
-    s3_nre = s3["nre"]["NRE mid $330M"]["5,000 boxes"]
-    g3_nre = g3["nre"]["NRE mid $200M"]["5,000 boxes"]
-    st = a["stretch_32gts_best"]
-    lab = f"{d['units_per_chip']} dies × {d['chips']} chips, {d['device']['link_rate_gts']} GT/s"
-    return [
-        ("Custom memory as searched (48 dies × 13 chips)", s3["score"]["combined_score"], s3_nre, VIOLET, "old"),
-        ("Review: 46 dies × 13 (reach only)", review["46x13"], None, VIOLET, "review"),
-        ("Review: 16 GT/s fallback (38 × 16)", review["16gts"], None, VIOLET, "review"),
-        (f"Custom memory, all corrections: {lab}", best["score"]["combined_score"], nre_c, BLUE, "new"),
-        (f"Same, if a 32 GT/s memory-die link existed ({st['units']} × {st['chips']})", st["score"], None, BLUE_L, "new"),
-        ("GDDR7 leader (unchanged by the corrections)", g["score"]["combined_score"], nre_g, ORANGE, "new"),
-    ], a
+from style import BLUE, BLUE_L, GRID, INK, INK2, ORANGE, ORANGE_L, RED, RES, SURFACE, apply, plt
 
 
 def plot(output: Path, mobile: bool) -> None:
-    data, a = rows()
+    a = json.loads((RES / "EXP29/analysis.json").read_text())
+    old = json.loads((RES / "EXP14/s3_best_survivor.json").read_text())
+    old_score = next(r["v42"] for r in a["archive_rows"] if r["family"] == "custom_dram:standard")
+    b, g = a["best_custom_v5"], a["gddr7_leader"]
+    cs, gs = b["score"]["combined_score"], g["score"]["combined_score"]
+    c_nre, g_nre = b["nre"]["NRE mid $330M"]["5,000 boxes"], g["nre"]["NRE mid $200M"]["5,000 boxes"]
+    c_c7 = b["c7"]["custom_priced_from_gddr7_basis"]["combined_score"]
+    g_c7 = g["c7"]["gddr7_priced_on_ddr5_area_basis"]["combined_score"]
+    d = b["design"]
     apply()
     size = 12 if mobile else 24
-    plt.rcParams.update({"svg.fonttype": "none", "svg.hashsalt": "decode-exp29-v5",
+    small = size * 0.85
+    plt.rcParams.update({"svg.fonttype": "none", "svg.hashsalt": "decode-evaluator-v5",
                          "font.size": size, "axes.labelsize": size, "xtick.labelsize": size})
-    fig, ax = plt.subplots(figsize=(4.75, 5.6) if mobile else (15.6, 6.4))
-    n = len(data)
-    for i, (label, v, nre, color, kind) in enumerate(data):
-        y = n - 1 - i
-        ax.barh(y, v, height=0.55, color=color, alpha=0.55 if kind == "review" else 1.0)
-        ax.text(v + 0.006, y, f"{v:.3f}", va="center", color=INK)
-        if nre is not None:
-            ax.plot([nre], [y], marker="D", color=INK, ms=6 if mobile else 11, zorder=3)
-        ax.text(0.005, y + 0.40, label, va="bottom", ha="left", color=INK, fontsize=size * (0.9 if mobile else 0.85))
-    g = a["gddr7_leader"]["score"]["combined_score"]
-    ax.axvline(g, color=RED, lw=1.5, ls="--")
-    ax.set(xlim=(0, 0.85), ylim=(-0.6, n - 0.1), yticks=[],
-           xlabel="Tokens per four-year dollar ÷ HGX B300 (◆ = with mid design cost over 5,000 chassis)")
+    fig, ax = plt.subplots(figsize=(4.75, 4.4) if mobile else (15.6, 5.6))
+    rows = [(f"Custom memory, corrected rules ({d['units_per_chip']} dies × {d['chips']} chips, "
+             f"{d['device']['link_rate_gts']} GT/s)" if not mobile else
+             f"Custom memory, corrected rules ({d['units_per_chip']} × {d['chips']})",
+             cs, c_nre, c_c7, BLUE, BLUE_L),
+            ("GDDR7 leader (commodity memory, unchanged)", gs, g_nre, g_c7, ORANGE, ORANGE_L)]
+    lw = 6 if mobile else 10
+    for i, (label, s, n, c7, col, light) in enumerate(rows):
+        y = 1 - i
+        ax.plot([min(s, c7), max(s, c7)], [y, y], color=light, lw=lw, solid_capstyle="butt")
+        ax.plot([s], [y], "o", color=col, ms=12 if not mobile else 7)
+        ax.plot([n], [y], "s", mfc=SURFACE, mec=col, mew=2.5 if not mobile else 1.5, ms=11 if not mobile else 6.5)
+        ax.text(0.405, y + 0.3, label, color=INK, va="center", fontsize=size)
+        ax.text(s, y - 0.2, f"{s:.2f}", color=col, ha="center", va="top", fontsize=size)
+        ax.text(n, y - 0.2, f"{n:.2f}", color=col, ha="center", va="top", fontsize=small)
+        right = c7 > s
+        ax.text(c7 + (0.006 if right else -0.006), y, f"{c7:.2f}", color=INK2, ha="left" if right else "right",
+                va="center", fontsize=small)
+    ax.plot([old_score], [1], "x", color=INK2, ms=14 if not mobile else 8, mew=3 if not mobile else 2)
+    ax.text(old_score - 0.01, 0.8, f"as searched {old_score:.2f}\n(now fails reach)", color=INK2, ha="center",
+            va="top", fontsize=small)
+    ax.axvline(1.10 * gs, color=RED, lw=1.5, ls=":")
+    ax.text(1.10 * gs + 0.004, -0.08, f"needed to lead:\n1.10 × GDDR7 = {1.10 * gs:.3f}", color=RED, va="center",
+            fontsize=small)
+    ax.text(0.405, -0.72 if not mobile else -0.95,
+            "● score   □ with mid design cost, 5,000 chassis   bar: other price basis",
+            color=INK2, fontsize=small)
+    ax.set(xlim=(0.4, 0.8), ylim=(-1.05 if mobile else -0.9, 1.5), yticks=[],
+           xlabel="Tokens per four-year dollar, chassis ÷ HGX B300")
     ax.grid(axis="x", color=GRID)
     ax.tick_params(axis="x", colors=INK2)
-    for spine in ax.spines.values():
-        spine.set_visible(False)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
     fig.set_facecolor(SURFACE)
-    fig.subplots_adjust(left=0.02, right=0.98, top=0.98, bottom=0.14 if not mobile else 0.12)
-    metadata = {"Date": None} if output.suffix == ".svg" else None
-    fig.savefig(output, dpi=200, metadata=metadata)
+    fig.subplots_adjust(left=0.04, right=0.97, top=0.97, bottom=0.15 if not mobile else 0.13)
+    fig.savefig(output, dpi=200, metadata={"Date": None} if output.suffix == ".svg" else None)
     plt.close(fig)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path)
-    parser.add_argument("--mobile", action="store_true")
-    args = parser.parse_args()
-    plot(args.output, args.mobile)
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("output", type=Path)
+    p.add_argument("--mobile", action="store_true")
+    a = p.parse_args()
+    plot(a.output, a.mobile)

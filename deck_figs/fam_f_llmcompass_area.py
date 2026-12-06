@@ -8,7 +8,7 @@ Data: results/EXP26/analysis.json -> figure6_build_control[die].{real_whole_outl
 error_vs_whole_outline}, results[die][case].{package_silicon_mm2, error}, targets[die].measured_mm2, gate_abs_error.
 """
 from fam_e_common import close, load
-from style import BLUE, GRID, INK, INK2, RED, apply, plt, save
+from style import BLUE, GRID, INK, INK2, RED, SURFACE, apply, plt, save
 from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
 
@@ -50,7 +50,8 @@ for i, (lab, meas, sim, lo, hi, err) in enumerate(rows):
             zorder=5)
     xr = 2250
     ax.text(xr, i, f"{err * 100:+.1f}%".replace("-", "−"), ha="right", va="center", fontsize=27,
-            fontweight="bold", color=INK2 if inside else RED)
+            fontweight="bold", color=INK2 if inside else RED,
+            bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1), zorder=5)
     ax.text(xr + 25, i, f"vs {meas:,.0f} measured", ha="left", va="center", fontsize=24, color=INK2)
 ax.set_yticks(range(len(rows)))
 ax.set_yticklabels([r[0] for r in rows], fontsize=26, color=INK)
@@ -58,7 +59,7 @@ ax.tick_params(axis="y", length=0)
 ax.set_ylim(len(rows) - 0.5, -0.5)
 ax.set_xlim(0, 2990)
 ax.set_xticks(range(0, 2001, 400))
-ax.set_xlabel("Whole-package silicon area (mm²)", fontsize=26)
+ax.set_xlabel("Compute silicon per GPU, excluding HBM (mm²)", fontsize=26)
 ax.spines["left"].set_visible(False)
 ax.grid(axis="x", color=GRID)
 handles = [Patch(color=BLUE, label="LLMCompass central"),

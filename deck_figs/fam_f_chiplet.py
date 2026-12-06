@@ -62,7 +62,7 @@ for y, (label, key, pre, lay, (cx, cy), scale, worst_s, mid_q) in zip(ys, ROWS):
                                     facecolor=LIGHT if cx == 1 else BLUE_L, edgecolor=INK2 if cx == 1 else BLUE,
                                     linewidth=2))
     if lay is None:
-        ax2.text(20.25, y, "not laid out", va="center", ha="left", color=MUTED, fontsize=26, style="italic",
+        ax2.text(20.22, y, "not laid out", va="center", ha="left", color=MUTED, fontsize=22, style="italic",
                  bbox=dict(facecolor=SURFACE, edgecolor="none", pad=2), zorder=4)
         continue
     exact = e28["layouts"][lay]["x16_minimum"]["worst_centreline_mm"]
@@ -73,13 +73,13 @@ for y, (label, key, pre, lay, (cx, cy), scale, worst_s, mid_q) in zip(ys, ROWS):
     if abs(exact - worst_s) >= 0.15:
       ax2.annotate("", xy=(worst_s, y), xytext=(exact, y),
                  arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=3, mutation_scale=28, shrinkA=14, shrinkB=12))
-    dy = 0.22 if abs(exact - worst_s) < 0.15 else 0.0   # 2x2: exact and scaled routes nearly coincide
+    dy = 0.30 if abs(exact - worst_s) < 0.15 else 0.0   # 2x2: exact and scaled routes nearly coincide
     ax2.plot(exact, y - dy, "o", markersize=20, markerfacecolor="none", markeredgecolor=RED, markeredgewidth=3.5,
              zorder=4)
     ax2.plot(worst_s, y, "o", markersize=20, color=BLUE, zorder=3)
     fails_port = "fail" in str(e28["layouts"][lay]["typical_density"]["faces"])
-    txt = "exact size:\nport too narrow" if exact <= BUMP_LIMIT else f"{exact:.2f} exact"
-    ax2.text(max(exact, BUMP_LIMIT) + 0.12, y, txt, va="center", ha="left", color=RED, fontsize=26)
+    txt = "exact size: memory-\nlink edge 0.5 % short" if exact <= BUMP_LIMIT else f"{exact:.2f} exact"
+    ax2.text(max(exact + 0.28, BUMP_LIMIT + 0.12), y, txt, va="center", ha="left", color=RED, fontsize=26)
     ax2.text(worst_s - 0.3, y, f"+{round((scale - 1) * 100):d} % area", va="center", ha="right", color=BLUE,
              fontsize=26)
 
@@ -106,10 +106,10 @@ ax2.set_xticks([21, 22, 23, 24, 25])
 ax2.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
 ax2.axvline(BUMP_LIMIT, color=RED, linewidth=2.6, linestyle=(0, (5, 3)), zorder=2)
 ax2.axvline(REACH, color=LIGHT, linewidth=2.6, zorder=2)
-ax2.text(BUMP_LIMIT + 0.08, -1.78, f"reach limit {BUMP_LIMIT:.2f} mm\ncentre to centre\n= 25 mm edge to edge", ha="left", bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1), va="center", color=RED, fontsize=26)
-ax2.text(REACH - 0.08, -0.4, "old reading: 25\ncentre to centre", ha="right", va="center", color=MUTED, fontsize=26,
+ax2.text(BUMP_LIMIT + 0.08, -1.78, f"reach limit {BUMP_LIMIT:.2f} mm\ndie edge to die edge\n= 25 mm bump to bump", ha="left", bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1), va="center", color=RED, fontsize=26)
+ax2.text(REACH - 0.15, -0.4, "old reading: 25 mm\nedge to edge", ha="right", va="center", color=MUTED, fontsize=26,
          bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1))
-ax2.set_xlabel("Longest die-to-memory link,\ncentre to centre (mm)", fontsize=26)
+ax2.set_xlabel("Longest logic-to-memory link,\ndie edge to die edge (mm)", fontsize=26)
 
 fig.subplots_adjust(left=0.025, right=0.985, top=0.97, bottom=0.22)
 # shift sketches column left of tick labels: place it via its own axes position

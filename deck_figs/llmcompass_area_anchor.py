@@ -6,7 +6,7 @@ from pathlib import Path
 
 from matplotlib.patches import Patch
 
-from style import AMBER, BLUE, BLUE_L, GRID, INK, INK2, ORANGE, RED, RES, SURFACE, VIOLET, apply, plt
+from style import AMBER, BLUE, BLUE_L, GRID, INK, INK2, ORANGE, RES, SURFACE, VIOLET, apply, plt
 
 
 def plot(output: Path, mobile: bool) -> None:
@@ -34,27 +34,27 @@ def plot(output: Path, mobile: bool) -> None:
         ax.barh(y, meas, height=0.21, color=measured_color)
         ax.text(meas + 20, y, f"{meas:,.0f}", color=INK, va="center")
         # ±20 % admission band around the measured outline
-        ax.plot([meas * 0.8, meas * 0.8], [y - 0.44, y - 0.18], color=RED, lw=1.5, ls=":")
-        ax.plot([meas * 1.2, meas * 1.2], [y - 0.44, y - 0.18], color=RED, lw=1.5, ls=":")
+        ax.fill_betweenx([y - 0.45, y - 0.17], meas * 0.8, meas * 1.2, color="#f6d3d2", zorder=0, lw=0)
         left = 0.0
         for _, shade, keys in groups:
             v = dies * sum(cen["per_die_mm2"][k] for k in keys)
             ax.barh(y - 0.31, v, height=0.21, left=left, color=shade)
             left += v
-        txt = f"{left:,.0f}  ({cen['error']*100:+.0f}%; cases {min(errs)*100:+.0f} to {max(errs)*100:+.0f}%)"
-        ax.text(left + 20, y - 0.31, txt, color=ORANGE if abs(cen["error"]) > 0.2 else INK, va="center")
+        txt = f"{left:,.0f}  ({cen['error']*100:+.0f}%)" if mobile else \
+            f"{left:,.0f}  ({cen['error']*100:+.0f}%; cases {min(errs)*100:+.0f} to {max(errs)*100:+.0f}%)"
+        ax.text(max(left, meas * 1.2) + 20, y - 0.31, txt, color=ORANGE if abs(cen["error"]) > 0.2 else INK, va="center")
     handles = [Patch(color=measured_color, label="Measured silicon")]
     handles.extend(Patch(color=s, label=l) for l, s, _ in groups)
     fig.legend(handles=handles, fontsize=size, loc="upper left", bbox_to_anchor=(0.055, 0.98),
-               ncol=2, handlelength=1, columnspacing=0.8, borderaxespad=0, frameon=False)
-    top = 2600 if not mobile else 2900
-    ax.set(xlim=(0, top), ylim=(0.62, 3.32), yticks=[], xlabel="Silicon area (mm²); dotted red = ±20% limit")
+               ncol=1 if mobile else 2, handlelength=1, columnspacing=0.8, borderaxespad=0, frameon=False)
+    top = 2900 if mobile else 3400
+    ax.set(xlim=(0, top), ylim=(0.62, 3.32), yticks=[], xlabel="Silicon area (mm²); pink band = ±20% limit")
     ax.grid(axis="x", color=GRID)
     ax.tick_params(axis="x", colors=INK2)
     for spine in ax.spines.values():
         spine.set_visible(False)
     fig.set_facecolor(SURFACE)
-    fig.subplots_adjust(left=0.055, right=0.98, top=0.74 if mobile else 0.72, bottom=0.18)
+    fig.subplots_adjust(left=0.055, right=0.98, top=0.66 if mobile else 0.72, bottom=0.18)
     metadata = {"Date": None} if output.suffix == ".svg" else None
     fig.savefig(output, dpi=200, metadata=metadata)
     plt.close(fig)

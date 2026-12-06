@@ -59,7 +59,7 @@ for axis in (ax.xaxis, ax.yaxis):
     axis.set_major_formatter(lambda v, _: f"{v:g}")
 ax.grid(color=GRID, lw=1)
 ax.set_xlabel("Measured time per output token, ms (log scale)")
-ax.set_ylabel("Predicted, ms (log scale)")
+ax.set_ylabel("Predicted time per output\ntoken, ms (log scale)")
 
 y0, step = 56, 1.24
 ax.text(4.3, y0, "Median error, 13 B300 runs", color=INK, fontsize=24, va="top", fontweight="bold")

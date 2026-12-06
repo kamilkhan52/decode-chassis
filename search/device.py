@@ -25,6 +25,11 @@ and the evaluator derives the rest (envelope entry names in brackets; [estimate]
     interposer area limit; standard has the substrate area limit [estimate, envelope note on interposer_area_2p5d].
 v4.2 (session 10): DRAM-side PHY at 5.5x area (DRAM-process logic), attach yield per die (evaluator), density credit
 floored at the DDR5 basis, advanced-package link capped at 3.2 Tb/s/mm, lateral link reach in the floorplan.
+v5 (2026-12-06, EXP29; independent package review C1-C6, results/EXP18/independent_review_2026-12-06.md): on the standard
+package the link is whole UCIe-S x16 modules at a declared `link_rate_gts` (16 or 24; 32 GT/s NRZ has no public
+DRAM-process precedent and is a stretch sensitivity only), with derived edge, 1.54 mm PHY depth and payload <= 93.75 % of
+raw; reach is bump to bump (21.92 mm) to an assigned port window on the die's own face; DRAM aspect <= 2.5; link energy
+per raw bit in both directions with idle lane groups, standby and a DRAM-end factor; a large-substrate cost term.
 Returns a memory entry in chassis_inputs format plus package adders, so model/chassis.py `build` prices it unchanged.
 """
 from __future__ import annotations
@@ -57,6 +62,65 @@ DENSITY_LOW = 0.17          # hbm_core_die_bit_density low: a wide-datapath die 
 # 10.5 x 9.8 / 32 = 3.2 Tb/s/mm [estimate]. HBM4 moved its base die to a logic process for exactly this reason. On an
 # organic (standard) package the cap does not bind: GDDR7 dies drive 30-32 Gb/s per pin from a DRAM process.
 DRAM_PROCESS_D2D_MAX = {"advanced": round(10.5 * 9.8 / 32, 2), "standard": None}
+
+# ---- v5 (EXP29, review C3/C4/C5/C6). Standard-package (UCIe-S) link built from whole x16 modules.
+# Module footprint: the stacked x32 reference is 1.143 mm of die edge by 1.54 mm deep at 110 um bump pitch, so one x16
+# module is 0.5715 mm of edge [vendor spec, UCIe 1.1 Table 5-1; paper, Das Sharma et al., arXiv 2510.06513 IV.E]. A link
+# aggregates 1, 2 or 4 modules [vendor spec]. Each module carries 16 lanes per direction. Payload is at most 93.75 % of
+# raw [vendor spec, UCIe 4.0 white paper]. The PHY is 1.54 mm deep on both dies (replaces the v4 0.6/1.0/1.5 mm).
+X16_WIDTH_MM = 0.5715
+UCIE_S_DEPTH_MM = 1.54
+UCIE_S_MODULES = (1, 2, 4)
+PAYLOAD_MAX = 0.9375
+# C4: the fastest public NRZ I/O on a DRAM process is 24 Gb/s (Samsung GDDR6, 2022 [vendor spec]); GDDR7's 32 Gb/s is
+# PAM3 at about 21 GBaud. 32 GT/s NRZ is allowed only when STRETCH_32GTS is set (S3 sensitivity, never the search).
+STD_RATES_GTS = (16, 24)
+STRETCH_RATE_GTS = 32
+STRETCH_32GTS = False
+# C5: energy per RAW bit at the logic end, by rate (low/mid/high). 16 GT/s: envelope d2d_energy_standard_package (0.52
+# measured 3 nm, 0.6 typical, 1.0 high). 24 and 32 GT/s [estimate], toward the 1.25 pJ/bit UCIe 1.1 Table 1-3 target
+# that EXP18 cites. A DRAM-process endpoint carries half the link energy at 1-2x: factor 1.0/1.25/1.5 [estimate, review
+# B4]. Idle lane groups (unused forward capacity and the mostly idle return direction) draw 0.15 of peak [paper, Das
+# Sharma et al. IV.E]. Standby 0.1 W per DRAM die [estimate, EXP18].
+LINK_PJ_RAW = {16: dict(low=0.52, mid=0.6, high=1.0), 24: dict(low=0.6, mid=0.8, high=1.25),
+               32: dict(low=0.75, mid=1.0, high=1.25)}
+DRAM_END_FACTOR = dict(low=1.0, mid=1.25, high=1.5)
+IDLE_FRACTION = 0.15
+STANDBY_W = 0.1
+# C6: substrate premium for packages above 50 x 50 mm, scaled so a ~8,400 mm2 (~91 mm square) package pays the review's
+# +$300/+$650/+$1,000 [estimate; no public line-item price for large ABF substrates].
+SUBSTRATE_FREE_MM2 = 2500.0
+SUBSTRATE_USD_PER_MM2 = dict(low=300 / 5900, mid=650 / 5900, high=1000 / 5900)
+
+
+def std_rates() -> tuple:
+    return STD_RATES_GTS + ((STRETCH_RATE_GTS,) if STRETCH_32GTS else ())
+
+
+def ucie_s_link(bw_gbs: float, rate_gts: float) -> dict:
+    """Smallest whole-module UCIe-S link that carries bw_gbs of payload per direction at rate_gts. Raises ValueError."""
+    per_module = 16 * rate_gts / 8                       # raw GB/s per direction per x16 module
+    for m in UCIE_S_MODULES:
+        if PAYLOAD_MAX * m * per_module >= bw_gbs - 1e-9:
+            edge = m * X16_WIDTH_MM
+            return dict(modules=m, rate_gts=rate_gts, edge_mm=edge, raw_gbs=m * per_module,
+                        tbps_per_mm=2 * m * 16 * rate_gts / 1000 / edge)
+    raise ValueError(f"bandwidth_per_die_gbs = {bw_gbs} needs more than 4 x16 UCIe-S modules at {rate_gts:g} GT/s "
+                     f"(at most {PAYLOAD_MAX * 4 * per_module:.0f} GB/s of payload)")
+
+
+def link_pj_per_payload_bit(bw_gbs: float, link: dict) -> dict:
+    """C5: link energy per payload bit at full load, both directions, raw bits, idle lane groups and standby."""
+    used = bw_gbs / PAYLOAD_MAX
+    raw_bits = used + IDLE_FRACTION * (link["raw_gbs"] - used) + IDLE_FRACTION * link["raw_gbs"]
+    standby_pj = STANDBY_W / (bw_gbs * 8e9) * 1e12
+    return {s: LINK_PJ_RAW[link["rate_gts"]][s] * DRAM_END_FACTOR[s] * raw_bits / bw_gbs + standby_pj
+            for s in ("low", "mid", "high")}
+
+
+def substrate_premium_usd(package_mm2: float, scen: str) -> float:
+    return SUBSTRATE_USD_PER_MM2[scen] * max(0.0, package_mm2 - SUBSTRATE_FREE_MM2)
+
 
 
 def column_path_limit_gbs(density: float, table=None) -> float:
@@ -96,6 +160,19 @@ def validate_device(dev: dict, E: dict) -> dict:
     out = dict(package=pkg)
     checks = {"die_capacity_gbit": "dram_die_capacity_Gb", "bit_density_gbit_mm2": "ddr5_bit_density_Gb_per_mm2",
               "bandwidth_per_die_gbs": "dram_activation_limited_bandwidth_per_die_GBps", "d2d_tbps_per_mm": PKG[pkg]["shore"]}
+    if pkg == "standard":                       # v5 (C3/C4): whole UCIe-S modules at a declared rate; density is derived
+        if "d2d_tbps_per_mm" in dev:
+            raise ValueError("device.d2d_tbps_per_mm is derived on the standard package (v5): declare link_rate_gts "
+                             f"(one of {std_rates()}) and the evaluator uses the fewest whole x16 UCIe-S modules")
+        del checks["d2d_tbps_per_mm"]
+        rate = dev.get("link_rate_gts")
+        if rate not in std_rates():
+            raise ValueError(f"device.link_rate_gts = {rate} not allowed: a DRAM-process die drives NRZ at most "
+                             f"{max(std_rates())} GT/s on an organic package (fastest public DRAM-process NRZ I/O: 24 Gb/s "
+                             f"GDDR6); choose one of {std_rates()}")
+        out["link_rate_gts"] = int(rate)
+    elif "link_rate_gts" in dev:
+        raise ValueError("device.link_rate_gts applies to the standard package only")
     for k, name in checks.items():
         v = float(dev[k])
         lo, hi = _env_range(E, name)
@@ -107,7 +184,7 @@ def validate_device(dev: dict, E: dict) -> dict:
             raise ValueError(f"device.{k} = {v} outside the envelope [{lo}, {hi}] ({name})")
         out[k] = v
     cap = DRAM_PROCESS_D2D_MAX[pkg]
-    if cap is not None and out["d2d_tbps_per_mm"] > cap + 1e-9:
+    if cap is not None and out.get("d2d_tbps_per_mm", 0) > cap + 1e-9:
         raise ValueError(f"device.d2d_tbps_per_mm = {out['d2d_tbps_per_mm']} exceeds {cap} Tb/s/mm, the densest die-to-die "
                          f"link a DRAM-process die can drive on an advanced package (UCIe-A bump map at HBM3E's 9.8 Gb/s "
                          f"per pin; DRAM-process transistors are ~3x slower than logic)")
@@ -116,6 +193,9 @@ def validate_device(dev: dict, E: dict) -> dict:
         raise ValueError(f"device.bandwidth_per_die_gbs = {out['bandwidth_per_die_gbs']} exceeds the column-path limit "
                          f"{lim} GB/s for a die of {out['bit_density_gbit_mm2']} Gb/mm2 (150 GB/s needs <= 0.198 Gb/mm2, "
                          f"HBM-class; 120 GB/s needs <= 0.25, GDDR7-class; denser dies have a DDR5-class datapath, 51.2 GB/s)")
+    if pkg == "standard":
+        link = ucie_s_link(out["bandwidth_per_die_gbs"], out["link_rate_gts"])          # raises above 4 modules
+        out["d2d_tbps_per_mm"] = round(link["tbps_per_mm"], 4)                           # derived, for reporting
     return out
 
 
@@ -124,26 +204,40 @@ def memory_entry(dev: dict, E: dict) -> dict:
     DRAM die cannot fit its own link on one edge."""
     P = PKG[dev["package"]]
     bw, dens, cap = dev["bandwidth_per_die_gbs"], dev["bit_density_gbit_mm2"], dev["die_capacity_gbit"]
-    edge = 2 * bw * 8 / 1000 / dev["d2d_tbps_per_mm"]                  # mm of edge, both directions provisioned
+    std = dev["package"] == "standard"
+    if std:                                                            # v5: whole UCIe-S modules (C3)
+        link = ucie_s_link(bw, dev["link_rate_gts"])
+        edge = link["edge_mm"]
+        depth = {s: UCIE_S_DEPTH_MM for s in SCENS}
+    else:
+        link = None
+        edge = 2 * bw * 8 / 1000 / dev["d2d_tbps_per_mm"]              # mm of edge, both directions provisioned
+        depth = PHY_DEPTH_MM
     array_mm2 = cap / dens
     if edge > math.sqrt(array_mm2):
         raise ValueError(f"the die-to-die link needs {edge:.1f} mm of DRAM die edge, but one edge of a "
                          f"{array_mm2:.0f} mm2 array is {math.sqrt(array_mm2):.1f} mm")
     elo, ehi = _env_range(E, P["energy"])
     slo, shi = _env_range(E, P["shore"])
-    link_pj = elo + (ehi - elo) * (dev["d2d_tbps_per_mm"] - slo) / (shi - slo)
+    if std:
+        link_pj_s = link_pj_per_payload_bit(bw, link)                  # C5
+    else:
+        lp = elo + (ehi - elo) * (dev["d2d_tbps_per_mm"] - slo) / (shi - slo)
+        link_pj_s = {s: lp for s in SCENS}
+    link_pj = link_pj_s["mid"]
     dp = E["dram_on_die_datapath_energy_pJ_per_bit"]
     price = E["dram_price_usd_per_Gb_2026q4"]
     m = dict(label=f"custom DRAM die, {dev['package']} package, {cap:g} Gb, {bw:g} GB/s", unit_gbs=bw,
              cap_gb_options=[cap / 8], max_units_per_chip=64)
-    m["phy_mm2"] = {s: edge * PHY_DEPTH_MM[s] for s in SCENS}
+    m["phy_mm2"] = {s: edge * depth[s] for s in SCENS}
     m["shoreline_mm"] = {s: edge for s in SCENS}
-    die = {s: array_mm2 + edge * PHY_DEPTH_MM[s] * DRAM_PHY_AREA_FACTOR for s in SCENS}
+    die = {s: array_mm2 + edge * depth[s] * DRAM_PHY_AREA_FACTOR for s in SCENS}
     # v4.2 (review finding 6): a die denser than the D1b reference is not cheaper per bit than DDR5 (its node costs more
     # per wafer, and the price is the D1b one), so the density credit is floored at 1.
     m["usd_per_gb"] = {s: price[{"low": "low", "mid": "typical", "high": "high"}[s]] * 8 * max(1.0, REF_DENSITY / dens)
                        * (die[s] / array_mm2) * PREMIUM[s] for s in SCENS}
-    m["io_pj_per_bit"] = {s: ACT_PJ[s] + dp[{"low": "low", "mid": "typical", "high": "high"}[s]] + link_pj for s in SCENS}
+    m["io_pj_per_bit"] = {s: ACT_PJ[s] + dp[{"low": "low", "mid": "typical", "high": "high"}[s]] + link_pj_s[s]
+                         for s in SCENS}
     m["board_mm2_per_unit"] = {s: die[s] * 1.5 for s in SCENS}          # in the package, with spacing [estimate]
     for s in SCENS:
         m["usd_per_gb"][s] = round(m["usd_per_gb"][s], 3)
@@ -152,7 +246,7 @@ def memory_entry(dev: dict, E: dict) -> dict:
         a = E["advanced_package_cost"]
         pkg_usd = dict(low=a["low"], mid=a["typical"], high=a["high"])
         area_limit = E["interposer_area_2p5d"]["low"]          # CoWoS-S; CoWoS-L (high) only in a stretch scenario
-    return dict(memory=m, dram_die_mm2=die, link_pj=link_pj, edge_mm=edge,
+    return dict(memory=m, dram_die_mm2=die, link_pj=link_pj, link_pj_scen=link_pj_s, link=link, edge_mm=edge,
                 pkg_usd_fixed=pkg_usd, attach_usd=ATTACH_USD, package_area_limit=area_limit)
 
 
@@ -165,15 +259,143 @@ def memory_entry(dev: dict, E: dict) -> dict:
 # possible on an organic substrate [estimate]; on an interposer only ring 0 is within reach anyway.
 REACH_MM = {"standard": 25.0, "advanced": 2.0}
 GAP_MM = 1.0
-ASPECTS = (1.0, 1.5, 2.0, 2.5, 3.0)
+# v5 (C2): aspect <= 2.5, the stated basis for commodity dies (v4.1-v4.2 tried up to 3.0).
+ASPECTS = (1.0, 1.5, 2.0, 2.5)
+# v5 (C1): the 25 mm UCIe-S reach is bump to bump; the x32 bump field is 1.54 mm deep at each end, leaving 21.92 mm of
+# centreline (Das Sharma et al.: "still leaving an ample 22mm for routing" [paper]).
+REACH_BUMP_MM = REACH_MM["standard"] - 2 * UCIE_S_DEPTH_MM
+USABLE_PERIMETER = 0.85      # silicon.usable_perimeter in data/chassis_inputs_v3.yaml
+
+
+def _octilinear(radial: float, lateral: float) -> float:
+    return max(radial, lateral) + (math.sqrt(2) - 1) * min(radial, lateral)
+
+
+def _bottleneck_match(cost: list[list[float]], limit: float) -> float | None:
+    """Exact bottleneck assignment of every row (port) to a distinct column (slot): the smallest worst cost <= limit,
+    or None. Binary search on the threshold with augmenting-path matching (ports <= ~20, slots <= ~80)."""
+    n = len(cost)
+    if n == 0:
+        return 0.0
+    vals = sorted({c for row in cost for c in row if c <= limit + 1e-9})
+
+    def ok(t):
+        match = {}
+
+        def aug(i, seen):
+            for j, c in enumerate(cost[i]):
+                if c <= t + 1e-12 and j not in seen:
+                    seen.add(j)
+                    if j not in match or aug(match[j], seen):
+                        match[j] = i
+                        return True
+            return False
+        return all(aug(i, set()) for i in range(n))
+
+    if not vals or not ok(vals[-1]):
+        return None
+    lo, hi = 0, len(vals) - 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if ok(vals[mid]):
+            hi = mid
+        else:
+            lo = mid + 1
+    return vals[lo]
+
+
+def _ports_floorplan(a: float, units: int, w: float, L: float, link_edge_mm: float, reserved_edge_mm: float,
+                     usable: float, reach: float) -> dict | None:
+    """v5 (C1): place `units` dies of tangential width w and radial depth L in rings around a square logic die of side
+    a; each face has evenly spaced port windows over its usable strip, less its share of the reserved edge (put at the
+    strip's high end, and ring-0 slots in front of it are removed); every die is matched to a distinct window on its
+    own face, with an octilinear centreline from slot centre to window centre <= reach. The reserved edge is placed on
+    two faces, on four equally, or in proportion to each face's spare strip; the best that fits is kept.
+    Returns dict(worst_mm, rings, per_face) or None."""
+    best = None
+    strip = a * usable
+    base, extra = divmod(units, 4)
+    n_face = [base + (1 if f >= 4 - extra else 0) for f in range(4)]       # faces 0-1 carry fewer ports
+    spare = [strip - n * link_edge_mm for n in n_face]
+    options = [[reserved_edge_mm / 2 if f < 2 else 0.0 for f in range(4)], [reserved_edge_mm / 4] * 4]
+    if sum(spare) > 0 and min(spare) >= -1e-9:
+        options.append([reserved_edge_mm * sp / sum(spare) for sp in spare])
+    for split, res in enumerate(options):
+        worst, rings_used, faces, fail = 0.0, 0, [], False
+        for f in range(4):
+            lo, hi = -a * usable / 2, a * usable / 2 - res[f]
+            n = n_face[f]
+            if n == 0:
+                continue
+            pitch = (hi - lo) / n
+            if pitch + 1e-6 < link_edge_mm:
+                fail = True
+                break
+            ports = [lo + (i + 0.5) * pitch for i in range(n)]
+            slots, k = [], 0
+            while True:
+                r = GAP_MM + k * (L + GAP_MM)
+                if r > reach + 1e-9:
+                    break
+                side = a + 2 * k * (L + GAP_MM)
+                for i in range(int(side // (w + GAP_MM))):
+                    x = -side / 2 + (w + GAP_MM) / 2 + i * (w + GAP_MM)
+                    if k == 0 and res[f] > 0 and x + w / 2 > hi - 1e-9:
+                        continue                          # would sit in front of the SerDes / second-memory edge
+                    slots.append((k, x, r))
+                k += 1
+            cost = [[_octilinear(r, abs(x - p)) for (_, x, r) in slots] for p in ports]
+            t = _bottleneck_match(cost, reach)
+            if t is None:
+                fail = True
+                break
+            # rings needed: the smallest ring set that still matches at <= reach
+            need = max(k for (k, x, r) in slots)
+            for kmax in range(need + 1):
+                sub = [j for j, sl in enumerate(slots) if sl[0] <= kmax]
+                if _bottleneck_match([[row[j] for j in sub] for row in cost], reach) is not None:
+                    need = kmax
+                    break
+            worst, rings_used = max(worst, t), max(rings_used, need + 1)
+            faces.append(dict(ports=n, pitch_mm=round(pitch, 3), worst_mm=round(t, 3)))
+        if fail:
+            continue
+        cand = dict(worst_mm=worst, rings=rings_used, per_face=faces, reserve_split=("two faces", "four faces",
+                                                                                   "by spare strip")[split])
+        if best is None or (cand["rings"], cand["worst_mm"]) < (best["rings"], best["worst_mm"]):
+            best = cand
+    return best
 
 
 def floorplan(logic_mm2: float, units: int, dram_mm2: float, package: str, link_edge_mm: float,
-              reserved_edge_mm: float = 0.0) -> dict:
+              reserved_edge_mm: float = 0.0, usable: float = USABLE_PERIMETER) -> dict:
     """Best ring placement of `units` DRAM dies around a square logic die. Returns dict(ok, rings, side_mm,
     area_mm2, aspect, why). v4.2: `reserved_edge_mm` of the logic die's edge (its SerDes and any second memory's PHYs)
-    cannot face a ring-0 DRAM die; it removes whole ring-0 slots."""
+    cannot face a ring-0 DRAM die; it removes whole ring-0 slots. v5: the standard package uses assigned port windows
+    and bump-to-bump reach (_ports_floorplan)."""
     a = math.sqrt(logic_mm2)
+    if package == "standard":
+        best = None
+        for aspect in ASPECTS:
+            w, L = math.sqrt(dram_mm2 / aspect), math.sqrt(dram_mm2 * aspect)
+            if w + 1e-9 < link_edge_mm:
+                continue
+            r = _ports_floorplan(a, units, w, L, link_edge_mm, reserved_edge_mm, usable, REACH_BUMP_MM)
+            if r is None:
+                continue
+            outer = a + 2 * r["rings"] * (L + GAP_MM)
+            cand = dict(ok=True, rings=r["rings"], side_mm=outer, area_mm2=outer ** 2, aspect=aspect, why="",
+                        worst_centreline_mm=round(r["worst_mm"], 3), per_face=r["per_face"])
+            if best is None or cand["area_mm2"] < best["area_mm2"]:
+                best = cand
+        if best is None:
+            return dict(ok=False, rings=None, side_mm=None, area_mm2=None, aspect=None,
+                        why=f"{units} DRAM dies of {dram_mm2:.0f} mm2 cannot each reach their own {link_edge_mm:.2f} mm "
+                            f"port window on a {logic_mm2:.0f} mm2 chip within {REACH_BUMP_MM:.2f} mm of centreline "
+                            f"(25 mm UCIe-S reach bump to bump; DRAM aspect <= {ASPECTS[-1]:g}"
+                            + (f"; {reserved_edge_mm:.1f} mm of its edge holds SerDes or other PHYs)" if reserved_edge_mm
+                               else ")"))
+        return best
     best = None
     for aspect in ASPECTS:
         w, L = math.sqrt(dram_mm2 / aspect), math.sqrt(dram_mm2 * aspect)

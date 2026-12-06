@@ -41,9 +41,9 @@ ax.fill_between(xs, [x * (1 - target) for x in xs], [x * (1 + target) for x in x
 ax.plot(xs, xs, color=INK2, lw=2.0, zorder=1)
 d, m = pts["dense"], pts["moe"]
 ax.scatter([r["measured_ms"] for r in d], [r["predicted_ms"] for r in d], s=240, color=ORANGE, edgecolors=SURFACE,
-           linewidths=2, zorder=4)
+           linewidths=2, zorder=8)
 ax.scatter([r["measured_ms"] for r in m], [r["predicted_ms"] for r in m], s=210, marker="D", facecolors=SURFACE,
-           edgecolors=ORANGE, linewidths=2.6, zorder=3)
+           edgecolors=ORANGE, linewidths=2.6, zorder=7)   # above the legend panel
 
 ax.set_xscale("log")
 ax.set_yscale("log")
@@ -65,6 +65,15 @@ ax.text(2.15, y0 / step, "one H100 NVL, vLLM; median error", color=INK2, fontsiz
 ax.text(2.15, y0 / step ** 2, f"● Qwen3-8B, dense: {100 * med['dense']:.1f} %", color=ORANGE, fontsize=24, va="top", bbox=BB, zorder=6)
 ax.text(2.15, y0 / step ** 3, f"◇ Qwen3-30B-A3B, MoE: {100 * med['moe']:.1f} %", color=ORANGE, fontsize=24,
         va="top", bbox=BB, zorder=6)
-ax.text(2.15, y0 / step ** 4, f"all predicted too short; target {100 * target:.0f} %", color=RED, fontsize=24, va="top", bbox=BB, zorder=6)
+leg = [t for t in ax.texts]
+leg.append(ax.text(2.15, y0 / step ** 4, f"all predicted too short; target {100 * target:.0f} %", color=RED, fontsize=24, va="top", bbox=BB, zorder=6))
+# r2 visual R4: one solid panel behind the whole text block so the diagonal and band never show between lines
+fig.tight_layout()
+fig.canvas.draw()
+from matplotlib.transforms import Bbox
+from matplotlib.patches import Rectangle
+bb = Bbox.union([t.get_window_extent() for t in leg]).transformed(ax.transAxes.inverted())
+ax.add_patch(Rectangle((bb.x0 - 0.01, bb.y0 - 0.012), bb.width + 0.02, bb.height + 0.02, transform=ax.transAxes,
+                       fc="#FBFBF8", ec="none", zorder=5.5))
 ax.text(57, 2.15, f"grey band: ±{100 * target:.0f} %", color=INK2, fontsize=24, ha="right", va="bottom")
-save(fig, "fig_h100_check")
+save(fig, "fig_h100_check", tight=False)

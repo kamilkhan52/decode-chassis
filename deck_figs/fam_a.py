@@ -697,7 +697,8 @@ def fig_chassis_diagram():
     ax.text(cx0 + cwid / 2, cy0 + chei + 1.0, f"{b['units'] // 2} GDDR7 devices above,", ha="center",
             va="bottom", fontsize=24, color=BLUE)
     ax.text(cx0 + cwid / 2, cy0 - 1.0, f"{b['units'] // 2} below: {b['units']} × {b['cap_gb']:g} GB = "
-            f"{chip_gbs / 1e3:.2f} TB/s", ha="center", va="top", fontsize=24, color=BLUE)
+            f"{b['units'] * b['cap_gb']:g} GB,\n{chip_gbs / 1e3:.2f} TB/s per chip", ha="center", va="top", fontsize=24,
+            color=BLUE, linespacing=1.05)
     for k in range(4):
         yy = cy0 + 0.35 + k * 0.47
         arrow(ax, cx0 + cwid + 0.05, yy, cx0 + cwid + 0.7, yy, col=INK2, lw=2)

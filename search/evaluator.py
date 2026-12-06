@@ -29,6 +29,11 @@ B300 frontier and the calibrated model raised by DeepSeek's measured / model fac
 Any failure or out-of-envelope value scores 0.0. v2 power-provisioning rule: a design must also stay within 14 kW with
 every energy input at its unfavourable value (scored at mid inputs).
 
+v5 (2026-12-06, EXP29): the independent package review's corrections C1-C6 for the custom DRAM die on the standard
+package (search/device.py: whole UCIe-S modules at link_rate_gts 16 or 24, bump-to-bump reach to assigned port windows,
+aspect <= 2.5, raw-bit link energy with idle lanes and standby, a large-substrate premium); tests test_v5_* in
+tests/test_envelope_rules.py.
+
 v4.2 (2026-12-05, session 10; one test per envelope coupled rule in tests/test_envelope_rules.py): per-package power
 <= 1,400 W at unfavourable energy inputs; a custom DRAM die on an advanced package drives at most 3.2 Tb/s/mm (DRAM-process
 link); ring-0 DRAM dies cannot face the logic die's SerDes or second-memory edge; held-out pre-2025 DRAM prices.
@@ -291,13 +296,19 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
                   mem2=mem2)
     b = Ch.build(D, scen, I)
     if b is not None and d["memory"] == "custom_dram":
-        from search.device import floorplan
+        from search.device import floorplan, substrate_premium_usd, ATTACH_YIELD
         fp = floorplan(b["die_mm2"], d["units_per_chip"], x["dram_die_mm2"][scen], d["device"]["package"], x["edge_mm"],
-                       _reserved_edge(d, I, scen))
+                       _reserved_edge(d, I, scen), usable=I["silicon"]["usable_perimeter"])
         pkg_mm2 = max(1.2 * (b["die_mm2"] + d["units_per_chip"] * x["dram_die_mm2"][scen]), fp["area_mm2"] or 0.0)
-        b["package_mm2"], b["floorplan"] = pkg_mm2, fp           # v4.1: ring placement within the link's reach
         if not fp["ok"] or pkg_mm2 > x["package_area_limit"]:
-            b = None
+            return None, I
+        prem = substrate_premium_usd(pkg_mm2, price_scen or scen) if d["device"]["package"] == "standard" else 0.0
+        if prem > 0:                     # v5 (C6): large organic substrate, paid through the attach-yield factor
+            I["silicon"]["package_usd"][scen] += prem * ATTACH_YIELD[scen] ** -d["units_per_chip"]
+            b = Ch.build(D, scen, I)
+            if b is None:
+                return None, I
+        b["package_mm2"], b["floorplan"], b["substrate_premium_usd"] = pkg_mm2, fp, prem   # v4.1/v5 ring placement
     return b, I
 
 
@@ -379,7 +390,7 @@ def _why_infeasible(d: dict, I: dict, scen: str) -> str:
     if d["memory"] == "custom_dram":
         from search.device import floorplan
         fp = floorplan(b["die_mm2"], d["units_per_chip"], x["dram_die_mm2"][scen], d["device"]["package"], x["edge_mm"],
-                       _reserved_edge(d, I, scen))
+                       _reserved_edge(d, I, scen), usable=I["silicon"]["usable_perimeter"])
         if not fp["ok"]:
             why.append(fp["why"])
         pkg_mm2 = max(1.2 * (b["die_mm2"] + d["units_per_chip"] * x["dram_die_mm2"][scen]), fp["area_mm2"] or 0.0)

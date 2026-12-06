@@ -84,8 +84,8 @@ ax.text(-0.5, 0.855, "shaded: “no change” band 0.9–1.1 (preregistered)", f
         bbox=dict(fc="#FBFBF8", ec="none", pad=1), zorder=5)
 # label the lowest and highest readings
 kv = [(r1[k][j], xi + (j * 2 - 1) * DX, (BLUE, VIOLET)[j]) for xi, (k, _) in zip(xs_r1, TR) for j in (0, 1)]
-for v, x, col in (min(kv), max(kv)):
-    ax.text(x + 0.12, v, f"{v:.3f}", fontsize=24, color=col, ha="left", va="center",
+for (v, x, col), side in ((min(kv), -1), (max(kv), 1)):   # r2 visual R2: min label left of its dot (violet dot sits right)
+    ax.text(x + side * 0.12, v, f"{v:.3f}", fontsize=24, color=col, ha="left" if side > 0 else "right", va="center",
             bbox=dict(fc="#FBFBF8", ec="none", pad=1), zorder=5)
 fig.tight_layout(rect=(0, 0.0, 1, 0.95))
 save(fig, "fig_serving", tight=False)

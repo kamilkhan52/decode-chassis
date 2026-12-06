@@ -86,3 +86,17 @@ CPU budget at most 2 CPU-hours, no GPU. Small traces run niced
 on the Mac because Cashew's shared slots are occupied. Write one
 result per completed scenario, preserve both pins and commands,
 and log failures. No design-space search or new search scoring.
+
+### Execution details frozen before simulations
+
+Central arrays use base offsets of 0, 1 GiB + 8 KiB and 2 GiB +
+20 KiB. Also run an alignment sensitivity with all arrays 2 MiB
+aligned, since the measurement does not report allocation alignment.
+The gap between the allocating read and its write is 128 groups
+per subchannel. A one-case file is considered complete only if the
+input counts are exact and all subchannels issue data. The case
+files separately record the observed mix validity and conservation
+checks. Upstream code generation reformats the tagged C++ sources,
+so the Linux build disables the Python binding build, restores the
+tagged C++ files and uses a small public-API replay driver. Python
+uses upstream component configs without rebuilding their wrappers.

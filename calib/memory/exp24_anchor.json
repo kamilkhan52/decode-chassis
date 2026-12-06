@@ -1,0 +1,15 @@
+{
+  "source": "https://boston.co.uk/content-hub/amd-epyc-and-intel-xeon-memory-bandwidth/",
+  "channels": 8,
+  "dimms_per_channel": 1,
+  "capacity_gb_per_dimm": 32,
+  "rate_mt_s": 6400,
+  "payload_bits_per_channel": 64,
+  "hardware": {
+    "EPYC 9575F": {"read": 383.7, "non_temporal": 331.7, "stream_triad": 332.3},
+    "Xeon 6761P": {"read": 383.2, "non_temporal": 328.0, "stream_triad": 326.7}
+  },
+  "error_limit": 0.15,
+  "convergence_limit": 0.03,
+  "write_share_error_limit": 0.02
+}

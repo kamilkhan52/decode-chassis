@@ -11,7 +11,7 @@
 #   - If none is alive: choose a provider (Claude Opus 5.5 first; Codex gpt-6.2-sol only while
 #     Claude is rate-limited or its sign-in is broken) and start a worker with run_worker.sh.
 #   - Every run: rebuild the local deck if it is older than 20 h (pure script, no model needed).
-# Kill switch: touch ~/decode-chassis/ops/state/PAUSE   (remove it to resume).
+# Kill switch: touch ~/decode-chassis/ops/state/PAUSE   (remove it to resume; or put "resume_at=<epoch>" in it).
 set -u
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:/Users/kamil/.local/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 export HOME=/Users/kamil
@@ -40,7 +40,15 @@ if [ ! -f "$ST/deck_rebuild_done" ] && { [ ! -f "$deck" ] || [ $(( now - $(stat 
   /usr/bin/python3 -B "$REPO/tools/build_deck.py" >> "$LOG" 2>&1 && log "deck rebuilt by watchdog (stale >20h)"
 fi
 
-[ -f "$ST/PAUSE" ] && { log "paused (ops/state/PAUSE present)"; exit 0; }
+# PAUSE may carry a line "resume_at=<epoch seconds>": the first run at or after that time removes it and continues.
+if [ -f "$ST/PAUSE" ]; then
+  ra=$(sed -n 's/^resume_at=\([0-9][0-9]*\).*/\1/p' "$ST/PAUSE" | head -1)
+  if [ -n "$ra" ] && [ "$now" -ge "$ra" ]; then
+    mv "$ST/PAUSE" "$ST/PAUSE.resumed_$now"; log "auto-resumed: PAUSE resume_at=$ra reached"
+  else
+    log "paused (ops/state/PAUSE present${ra:+; resumes at $(date -r "$ra" '+%F %T')})"; exit 0
+  fi
+fi
 HARD_CAP=${HARD_CAP:-21600}   # 6 h per worker session
 
 # returns 0 if the worker in pid file $1 is alive (and kills it past the hard cap)

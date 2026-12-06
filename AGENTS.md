@@ -133,7 +133,7 @@ rules are in `ops/deck_prompts/DECK_RULES.md`. Read them before touching the dec
 - **Two lanes.** The watchdog runs the research lane (this contract) and a deck lane (Claude only). The deck lane does the
   one-time rebuild until `ops/state/deck_rebuild_done` exists, then a **whole-deck review every day after 04:00** and a
   **change-only review after 16:00** Pacific (skipped when no slide changed). `ops/state/DECK_PAUSE` pauses the deck lane;
-  `ops/state/DECK_REVIEW_PAUSE` pauses only the reviews. Prompts: `ops/deck_prompts/`.
+  `ops/state/DECK_REVIEW_PAUSE` pauses only the reviews. Prompts: `ops/deck_prompts/`. `ops/state/PAUSE` stops both lanes; a line `resume_at=<epoch>` in it makes the watchdog remove it at that time.
 - **Research sessions** read the deck at the start (`slides_deck/DECK_TEXT.md`, `slides_deck/reviews/OPEN_ITEMS.md`) and
   update it at the end: the slides whose evidence changed, under the edit lock (`ops/deck_lock.sh acquire research` …
   `release research`), then publish the changed files and write `ops/state/deck_published_at`. They run **no reviewer

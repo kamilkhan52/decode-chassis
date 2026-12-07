@@ -1,7 +1,9 @@
 # EXP35 — G5: OpenEvolve search on evaluator v5.4, families compared only through the AISim hook
 
 Preregistered 2026-12-06 17:31 PT, Claude research worker, before any proposer call. Replaces the never-launched EXP19
-(its seeds and evaluator are superseded by v5.3/v5.4). Plan item G5.
+(its seeds and evaluator are superseded by v5.3/v5.4). Plan item G5. A 2-iteration smoke test into a scratch directory
+(17:32, two proposer calls) checked the plumbing before launch; it is not part of the run. Launched 17:33 PT
+(`results/EXP35_launch.sh`, tmux `exp35` and `exp35hook`).
 
 ## Question
 

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/kamil/decode-chassis/ext/aisim-chassis/python/aisim/src/aisim/resource_worker.py", line 93, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/Users/kamil/decode-chassis/ext/aisim-chassis/python/aisim/src/aisim/resource_worker.py", line 33, in main
+    os.nice(5)
+PermissionError: [Errno 1] Operation not permitted
+aisim: execution process exited with status 1

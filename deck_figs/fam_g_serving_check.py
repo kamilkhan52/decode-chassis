@@ -52,8 +52,10 @@ fams = [("custom_1x2_40x16", "Custom memory, 1×2 split\n40 dies × 16 chips", V
         ("custom_1die_32x20", "Custom memory, one die\n32 dies × 20 chips", VIOLET_L),
         ("gddr7_leader", "GDDR7 leader\n32 chips", BLUE)]
 
+LABEL_C = {"custom_1x2_40x16": VIOLET, "custom_1die_32x20": "#4b3fa8", "gddr7_leader": "#1d5fae"}  # ≥ 4.5:1 on SURFACE
+
 apply()
-fig, ax = plt.subplots(figsize=(17, 4.8))
+fig, ax = plt.subplots(figsize=(17, 4.6))
 W = 0.78
 ax.bar(0, 1.0, width=W, color=B300_C)
 ax.text(0, 1.02, "1.00", ha="center", va="bottom", fontsize=25, color=INK)
@@ -70,7 +72,7 @@ for i, (key, _, col) in enumerate(fams):
     # real-traffic factor at the best layout (corrected = steady score × factor); other slides cite these
     f = H[key]["best_factor"]
     close(s * f, r, 6e-5, f"{key} score x factor")
-    ax.text(c + 0.42, r / 2, f"×{f:.2f}", ha="center", va="center", fontsize=23, color=col, fontweight="bold",
+    ax.text(c + 0.42, r / 2, f"×{f:.2f}", ha="center", va="center", fontsize=23, color=LABEL_C[key], fontweight="bold",
             bbox=dict(facecolor=SURFACE, edgecolor="none", pad=2))
 ratio = H["ratios_to_gddr7_best_layout"]["custom_1x2_40x16"]   # quoted in the headline and lead, not drawn
 ax.set_xticks(centres)
@@ -85,7 +87,8 @@ ax.grid(axis="y", color=GRID)
 ax.set_xlim(-0.6, centres[-1] + 1.0)
 # legend (drawn patches; matplotlib's legend hatch is too small to read at this size)
 lx = 1.5
-ax.add_patch(Rectangle((lx, 1.0), 0.32, 0.1, facecolor=INK2, edgecolor=INK2, lw=2, clip_on=False))
+for k, (_, _, col) in enumerate(fams):   # steady-state swatch in the family colours (dark grey means DDR5 elsewhere)
+    ax.add_patch(Rectangle((lx + k * 0.11, 1.0), 0.1, 0.1, facecolor=col, edgecolor="none", clip_on=False))
 ax.text(lx + 0.45, 1.05, "steady state, search evaluator [model]", ha="left", va="center", fontsize=23, color=INK2)
 ax.add_patch(Rectangle((lx, 0.83), 0.32, 0.1, facecolor="white", edgecolor=INK2, hatch="//", lw=2, clip_on=False))
 ax.text(lx + 0.45, 0.93, "real DeepSeek-R1 traffic, busiest attention group charged,\n"

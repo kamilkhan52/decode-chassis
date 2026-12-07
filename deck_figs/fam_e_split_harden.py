@@ -14,7 +14,7 @@ Every ratio implied by the bars is checked against audit.json (best_ratio_4yr, b
 import json
 
 from fam_e_common import close, load
-from style import BLUE, BLUE_L, INK, GRID, ORANGE, ORANGE_L, RES, apply, plt, save
+from style import BLUE, BLUE_L, INK, GRID, ORANGE, RES, SURFACE, apply, plt, save
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
@@ -62,7 +62,7 @@ for i, w in enumerate(audit["workloads"]):
 # stays in the slide notes.
 W = 0.16
 SLOTS = {"b300": -0.37, "strong": -0.19, "central": 0.05, "serial": 0.23}
-STYLE = {"b300": dict(color=ORANGE_L, edgecolor=ORANGE, linewidth=2.5),
+STYLE = {"b300": dict(color=SURFACE, edgecolor=ORANGE, linewidth=2.5, hatch="//"),   # modelled B300: hatched, as slide 21
          "strong": dict(color=ORANGE, edgecolor=ORANGE, linewidth=2.5),
          "central": dict(color=BLUE, edgecolor=BLUE, linewidth=2.5),
          "serial": dict(color=BLUE_L, edgecolor=BLUE, linewidth=2.5)}
@@ -97,11 +97,11 @@ ax.set_ylabel("Tokens/s per $1,000\nof four-year cost", fontsize=26, linespacing
 ax.grid(axis="y", color=GRID)
 ax.spines["bottom"].set_color("#c3c2b7")
 
-handles = [Patch(facecolor=ORANGE_L, edgecolor=ORANGE, linewidth=2.5, label="B300 alone (our model)"),
+handles = [Patch(facecolor=SURFACE, edgecolor=ORANGE, linewidth=2.5, hatch="//", label="B300 alone (our model)"),
            Patch(facecolor=ORANGE, edgecolor=ORANGE, label="stronger B300 alone"),
            Patch(facecolor=BLUE, edgecolor=BLUE, label="B300 + expert chassis"),
            Patch(facecolor=BLUE_L, edgecolor=BLUE, linewidth=2.5, label="… with serial batches"),
-           Line2D([], [], color=INK, linewidth=3.5, linestyle=DASH, label="pass mark:\n1.10 × B300 alone")]
+           Line2D([], [], color=INK, linewidth=3.5, linestyle=DASH, label="pass mark:\n1.10× B300 alone")]
 fig.legend(handles=handles, loc="center left", bbox_to_anchor=(0.715, 0.52), fontsize=22, handlelength=1.5,
            handletextpad=0.5, labelspacing=0.6)
 fig.tight_layout(rect=(0, 0, 0.72, 1))

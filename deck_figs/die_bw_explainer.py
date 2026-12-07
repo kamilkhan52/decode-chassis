@@ -173,8 +173,9 @@ bx.set_yticks(ys)
 bx.set_yticklabels([f"{r[0]}\n{r[1]}" for r in rows], fontsize=FS - 2, linespacing=1.0)
 bx.tick_params(axis="y", length=0, pad=8, labelcolor=INK)
 bx.axvline(act_limit, color=MUTED, lw=2.5, ls=(0, (4, 3)))
-bx.text(act_limit - 16, ys[0] + 0.62, "row-opening\nceiling %d" % round(act_limit), fontsize=FS - 3, color=INK2,
-        ha="right", va="top", linespacing=1.0)
+bx.text(act_limit - 14, ys[0] + 0.55, "row-opening\nceiling %d" % round(act_limit), fontsize=FS, color=INK2,
+        ha="right", va="top", linespacing=1.0, zorder=4,
+        bbox=dict(fc=SURFACE, ec="none", pad=2))
 bx.set_xlim(0, 450)
 bx.set_ylim(-0.55, len(rows) - 0.45)
 bx.set_xticks([0, 100, 200, 300, 400])

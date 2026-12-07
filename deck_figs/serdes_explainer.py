@@ -109,8 +109,8 @@ for i, ax in enumerate(axes):
         ax.axhline(yb, color=MUTED, linewidth=1.2, linestyle=(0, (3, 3)))
 axes[0].set_xticks([0, 20, 40, 60])
 axes[1].set_xticks([0, 20, 40])
-axes[0].set_xlabel("GB/s per mm of die edge", fontsize=FS)
-axes[1].set_xlabel("GB/s per mm² of PHY", fontsize=FS)
+axes[0].set_xlabel("GB/s per mm\nof die edge", fontsize=FS, linespacing=1.0)
+axes[1].set_xlabel("GB/s per mm²\nof PHY", fontsize=FS, linespacing=1.0)
 axes[0].set_yticks(range(len(ROWS)), [r[0] for r in ROWS])
 axes[0].set_ylim(len(ROWS) - 0.5, -0.5)
 for t in axes[0].get_yticklabels():
@@ -120,7 +120,7 @@ fig.text(0.015, 0.975, "Peak, one direction:", fontsize=FS, color=INK2, ha="left
 fig.text(0.33, 0.975, "parallel bus", fontsize=FS, color=MUTED, ha="left", va="top", fontweight="bold")
 fig.text(0.555, 0.975, "serial (SerDes)", fontsize=FS, color=BLUE, ha="left", va="top", fontweight="bold")
 fig.text(0.82, 0.975, "GPU", fontsize=FS, color=ORANGE, ha="left", va="top", fontweight="bold")
-fig.subplots_adjust(left=0.29, right=0.975, bottom=0.15, top=0.90, wspace=0.10)
+fig.subplots_adjust(left=0.29, right=0.975, bottom=0.19, top=0.90, wspace=0.14)
 save(fig, "fig_serdes_density", tight=False)
 
 # ---------------------------------------------------------------- drawn diagram: the die edge unrolled, to scale
@@ -218,7 +218,7 @@ per_kw = (c0 - ddr["price_usd"]) / (ddr["power_w"] / 1000)                # four
 assert abs(per_kw - (c1 - g6["price_usd"]) / (g6["power_w"] / 1000)) < 1e-6
 dp = {k: g6["parts"].get(k, 0) - ddr["parts"].get(k, 0) for k in set(g6["parts"]) | set(ddr["parts"])}
 steps = [  # (label, change in four-year $, or None for the token step)
-    ("Link gives\n86 % of the\nbandwidth", None),
+    ("Slower\nlink", None),
     ("24 CXL\ncontrollers", dp["memory_controllers"] * margin),
     ("Power and\nboards", (g6["power_w"] - ddr["power_w"]) / 1000 * per_kw + (dp["boards"] + dp["power_cooling"]) * margin),
     ("Smaller\ndies", dp["chips"] * margin),

@@ -233,7 +233,9 @@ def parse_plan():
             m = re.match(r"^- \[.\] \*\*([^*]+)\*\*", line)
             cur["items"].append(dict(done=done, name=m.group(1) if m else line[6:60],
                                      superseded="superseded" in line.lower()))
-    g = next(s for s in sections if s["head"].startswith("Kamil's directions"))
+    # every "Kamil's directions" section (6 Dec deck comments K1-K3 sit above the 5 Dec G1-G5); show G first, then K
+    gs = [s for s in sections if s["head"].startswith("Kamil's directions")]
+    g = dict(items=sorted([it for s in gs for it in s["items"]], key=lambda it: it["name"][0] != "G"))
     phases = []
     for key, short in PHASE_NAMES.items():
         s = next(s for s in sections if s["head"].startswith(key))
@@ -243,23 +245,24 @@ def parse_plan():
 
 def fig_plan():
     gitems, phases = parse_plan()
-    assert gitems and all(re.match(r"G\d", it["name"]) for it in gitems), [it["name"] for it in gitems]
+    assert gitems and all(re.match(r"[GK]\d", it["name"]) for it in gitems), [it["name"] for it in gitems]
     apply()
     fig = plt.figure(figsize=(17, 6.8))
     # top strip: Kamil's directions as chips, two rows
     from matplotlib.patches import FancyBboxPatch
-    axg = fig.add_axes([0.0, 0.71, 1.0, 0.29])
+    axg = fig.add_axes([0.0, 0.62, 1.0, 0.38])
     axg.set_xlim(0, 1700)
-    axg.set_ylim(198, 0)
+    axg.set_ylim(262, 0)
     axg.axis("off")
     # plain words, no codes (r1_visual 35); in plan order. G1b's outcome (EXP22: fails the robustness test)
     # is asserted from the plan line so the chip cannot outlive the result.
     short = {"G1 ": "split decode", "G1b": "harden the expert split", "G2 ": "memory over SerDes/CXL",
-             "G3 ": "calibrated simulators", "G4 ": "simulator-checked scoring", "G5 ": "next search"}
+             "G3 ": "calibrated simulators", "G4 ": "simulator-checked scoring", "G5 ": "launch next search", "G5b": "read its results",
+             "K1 ": "switchless fabric", "K2 ": "fast DRAM die", "K3 ": "layout model"}  # Kamil 6 Dec deck comments
     g1b = next(it for it in gitems if it["name"].startswith("G1b"))
     if g1b["done"]:
         short["G1b"] = "harden the expert split: failed"
-    axg.text(10, 80, "Your\ndirections\n(first):", fontsize=26, weight="bold", color=INK, va="center",
+    axg.text(10, 117, "Your\ndirections\n(first):", fontsize=26, weight="bold", color=INK, va="center",
              linespacing=1.1)
     x, y = 235, 45
     rend = fig.canvas.get_renderer()
@@ -275,9 +278,9 @@ def fig_plan():
         axg.add_patch(FancyBboxPatch((x, y - 28), w, 56, boxstyle="round,pad=0,rounding_size=10", facecolor=c,
                                      edgecolor=BLUE, lw=2.4, zorder=2))
         x += w + 14
-    assert y <= 45 + 72, "G strip needs a third row"
+    assert y <= 45 + 144, "G strip needs a fourth row"
     # phase bars
-    ax = fig.add_axes([0.23, 0.02, 0.72, 0.66])
+    ax = fig.add_axes([0.23, 0.02, 0.72, 0.58])
     n = len(phases)
     for i, (name, items) in enumerate(phases):
         done = sum(it["done"] for it in items)

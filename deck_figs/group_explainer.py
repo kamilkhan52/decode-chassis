@@ -28,7 +28,7 @@ import sys
 
 import numpy as np
 
-from style import BLUE, GRID, INK, INK2, MUTED, ORANGE, RED, REPO, RES, SURFACE, VIOLET, apply, plt, save
+from style import BLUE, GRID, INK, INK2, LIGHT, ORANGE, RED, REPO, RES, SURFACE, VIOLET, apply, plt, save
 
 sys.path.insert(0, str(REPO / "tools"))
 from exp13_replay import TRACES  # noqa: E402   (only the trace path table)
@@ -85,8 +85,8 @@ def typical(g, n):
 
 apply()
 fig = plt.figure(figsize=(17.0, 5.8))
-gs = fig.add_gridspec(1, 3, width_ratios=[0.82, 0.82, 1.75], wspace=0.30, left=0.08, right=0.995, top=0.835,
-                      bottom=0.355)
+gs = fig.add_gridspec(1, 3, width_ratios=[0.8, 0.8, 1.75], wspace=0.42, left=0.08, right=0.995, top=0.835,
+                      bottom=0.37)
 G_DRAW = 4
 for k, n in enumerate((4, 32)):
     ax = fig.add_subplot(gs[0, k])
@@ -97,7 +97,7 @@ for k, n in enumerate((4, 32)):
         base = 0.0
         busiest = sums[g] == top
         for v in x[g]:
-            ax.bar(g, v, bottom=base, width=0.72, color=(RED if busiest else VIOLET), alpha=(0.85 if busiest else 0.55),
+            ax.bar(g, v, bottom=base, width=0.72, color=(RED if busiest else LIGHT), alpha=(0.85 if busiest else 1.0),
                    edgecolor=SURFACE, linewidth=(1.6 if n <= 8 else 0.6))
             base += v
     ax.axhline(top, color=RED, lw=3, ls="--")
@@ -112,52 +112,60 @@ for k, n in enumerate((4, 32)):
     ax.tick_params(axis="y", labelsize=20)
     ax.set_xlim(-0.55, G_DRAW - 0.45)
     ax.set_title(f"{n} sequences per group", fontsize=23, color=INK, pad=12)
-    if k == 0:
-        ax.set_ylabel("KV held by group\n(thousand tokens)", fontsize=21)
+    ax.set_ylabel("KV held by group\n(thousand tokens)", fontsize=21)
     print(f"diagram n={n}: seed {seed}, busiest {top:.0f}k, mean {mean:.0f}k, excess {100 * (top - mean) / mean:.1f} %")
 
 fig.text(0.5 * (fig.axes[0].get_position().x0 + fig.axes[1].get_position().x1), 0.955,
          "Four attention groups, contexts drawn from the Mooncake chat trace", ha="center", fontsize=21, color=INK2)
 
-# ---- right: extra KV of the busiest group in the experiment-31 layouts and HGX B300 ----
+# ---- right: mean and busiest group's KV (thousand tokens) in the experiment-31 layouts and HGX B300 ----
 ax = fig.add_subplot(gs[0, 2])
 names = {"custom_2x2_48x16": ("custom\n2×2 split", VIOLET), "custom_1die_36x20": ("custom\none die", VIOLET),
          "gddr7_leader": ("GDDR7\nchassis", BLUE)}
-bars = []                                          # (label, colour, groups, sequences per group, AISim factor, own)
+bars = []                                          # (label, colour, groups, [n chat, n tool], AISim factor)
 for key, (label, col) in names.items():
     r = A31[key]
-    bars.append((label, col, r["groups"], r["layout"]["seqs_per_group"], r["factor"], True))
+    n = r["layout"]["seqs_per_group"]              # the evaluator's steady-state batch: same on both traces
+    bars.append((label, col, r["groups"], [n, n], r["factor"]))
     row = next(x for x in L31[key]["rows"] if x["layout"] == L31[key]["best_layout"])
     if row["grouped"]:                             # tensor-parallel attention has no groups: nothing to plot
         w = int(row["layout"].split("_")[0][1:])
         atp = int(row["layout"].split("_dp")[1])   # layout name: w<width>_ep<ep>_dp<attention tensor width>
-        bars.append((label, col, w // atp, row["seqs_per_group"], L31[key]["best_factor"], False))
+        lab = label.split("\n")[1].replace(" split", "") + "\nre-laid"
+        bars.append((lab, col, w // atp, [row["seqs_per_group"]] * 2, L31[key]["best_factor"]))
 # HGX B300 on the same traces: its trace concurrency (EXP13) over its 8 attention groups
 bn = [next(x["concurrency"] for x in GP if x["target"] == "gpu" and x["trace"] == t and not x["mean"]) / B300_GROUPS
       for t in ("conv", "tool")]
-by = 100 * 0.5 * (e_over_n("conv", B300_GROUPS, bn[0]) + e_over_n("tool", B300_GROUPS, bn[1]))
-bars.append(("HGX\nB300", ORANGE, B300_GROUPS, sum(bn) / 2, None, True))
-bars.sort(key=lambda b: b[3])
-for i, (label, col, g, n, f, own) in enumerate(bars):
-    y = by if f is None else pct(g, n)
-    ax.bar(i, y, width=0.68, color=(col if own else SURFACE), edgecolor=col, linewidth=3, hatch=(None if own else "//"))
-    ax.text(i, y + 3, f"+{y:.0f} %", ha="center", va="bottom", fontsize=21, color=INK)
+bars.append(("HGX\nB300", ORANGE, B300_GROUPS, bn, None))
+bars.sort(key=lambda b: sum(b[3]))
+MU = {t: EX["tables"][t]["mean_context"] for t in ("conv", "tool")}   # mean in-flight context, tokens
+W = 0.38
+for i, (label, col, g, ns, f) in enumerate(bars):
+    # mean group = n x mean context; busiest = mean + e(G, n) x mean context; equal-weight average of the two traces
+    mean_kv = 0.5 * sum(n * MU[t] for n, t in zip(ns, ("conv", "tool"))) / 1000
+    exc_kv = 0.5 * sum(e_over_n(t, g, n) * n * MU[t] for n, t in zip(ns, ("conv", "tool"))) / 1000
+    busy_kv = mean_kv + exc_kv
+    ax.bar(i - W / 2, mean_kv, width=W, color=LIGHT)
+    ax.bar(i + W / 2, busy_kv, width=W, color=col)
+    ax.text(i + W / 2, busy_kv + 18, f"+{100 * exc_kv / mean_kv:.0f} %", ha="center", va="bottom", fontsize=20,
+            color=INK)
     if f is not None:
-        ax.text(i, -0.37, f"×{f:.2f}", ha="center", va="top", fontsize=21, color=RED, fontweight="bold",
+        ax.text(i, -0.40, f"×{f:.2f}", ha="center", va="top", fontsize=21, color=RED, fontweight="bold",
                 transform=ax.get_xaxis_transform())
-    ntxt = f"{n:.0f}"
-    ax.text(i, -0.04, f"{label}\n{g} × {ntxt}", ha="center", va="top", fontsize=19, color=col, linespacing=1.05,
+    nt = sum(ns) / 2
+    ax.text(i, -0.04, f"{label}\n{g} × {nt:.0f}", ha="center", va="top", fontsize=19, color=col, linespacing=1.05,
             transform=ax.get_xaxis_transform())
-    print(f"{label.replace(chr(10), ' '):18s} {g} groups x {ntxt} -> +{y:.0f} %" + ("" if f is None else f", AISim x{f:.2f}"))
+    print(f"{label.replace(chr(10), ' '):20s} {g} groups x {nt:.1f}: mean {mean_kv:.0f}k, busiest {busy_kv:.0f}k "
+          f"(+{100 * exc_kv / mean_kv:.0f} %)" + ("" if f is None else f", AISim x{f:.2f}"))
 ax.set_xticks([])
 ax.set_xlim(-0.6, len(bars) - 0.4)
-ax.set_ylim(0, 75)
-ax.set_yticks([0, 20, 40, 60])
+ax.set_ylim(0, 1250)
+ax.set_yticks([0, 250, 500, 750, 1000])
 ax.tick_params(labelsize=20)
 ax.grid(axis="y", color=GRID)
 ax.spines["bottom"].set_color(INK2)
-ax.set_ylabel("Busiest group’s extra KV\n(% of the mean group)", fontsize=21)
-ax.set_title("groups × sequences each; hatched: fewer, larger groups", fontsize=19, color=INK2, pad=12)
-ax.text(0.5, -0.50, "red: score kept on real traffic in the simulator", fontsize=19, color=RED, ha="center",
+ax.set_ylabel("KV held by group\n(thousand tokens)", fontsize=21)
+ax.set_title("grey: mean group · colour: busiest group", fontsize=20, color=INK2, pad=12)
+ax.text(0.5, -0.53, "red: score kept on real traffic in the simulator", fontsize=19, color=RED, ha="center",
         va="top", transform=ax.transAxes)
 save(fig, "fig_group_explainer", tight=False)

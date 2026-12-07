@@ -1,0 +1,405 @@
+{
+ "source": "checkpoint_80",
+ "n_programs": 76,
+ "n_distinct_feasible": 17,
+ "seeds": {
+  "gddr7": {
+   "v54": 0.5001,
+   "heldout": 0.4496
+  },
+  "custom_dram:1x2": {
+   "v54": 0.5231,
+   "heldout": 0.4631
+  },
+  "custom_dram:1x1": {
+   "v54": 0.4843,
+   "heldout": 0.4377
+  },
+  "gddr7+lpddr5x": {
+   "v54": 0.1683,
+   "heldout": 0.237
+  }
+ },
+ "test1": {
+  "gddr7": {
+   "seed_v54": 0.5001,
+   "best_v54": 0.5001,
+   "gain": 1.0,
+   "best_heldout": 0.4496,
+   "seed_heldout": 0.4496,
+   "retention": 1.0,
+   "passes": false,
+   "design": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 323.0
+   },
+   "iteration": 23
+  },
+  "custom_dram:1x2": {
+   "seed_v54": 0.5231,
+   "best_v54": 0.5246,
+   "gain": 1.0029,
+   "best_heldout": 0.4655,
+   "seed_heldout": 0.4631,
+   "retention": 1.0023,
+   "passes": false,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "link_rate_gts": 16,
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.8959
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 40,
+    "serdes_lanes": 24,
+    "chips": 16,
+    "flop_per_byte": 306.0,
+    "logic_split": "1x2"
+   },
+   "iteration": 0
+  },
+  "custom_dram:1x1": {
+   "seed_v54": 0.4843,
+   "best_v54": 0.4843,
+   "gain": 1.0,
+   "best_heldout": 0.4377,
+   "seed_heldout": 0.4377,
+   "retention": 1.0,
+   "passes": false,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "link_rate_gts": 16,
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.8959
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 24,
+    "chips": 20,
+    "flop_per_byte": 300.0
+   },
+   "iteration": 30
+  },
+  "gddr7+lpddr5x": {
+   "seed_v54": 0.1683,
+   "best_v54": 0.1683,
+   "gain": 1.0,
+   "best_heldout": 0.237,
+   "seed_heldout": 0.237,
+   "retention": 1.0,
+   "passes": false,
+   "design": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 3.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 8,
+    "chips": 32,
+    "flop_per_byte": 250.0,
+    "second_memory": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 10.7,
+     "capacity_gb_per_unit": 4.0,
+     "units_per_chip": 16
+    },
+    "placement": "latent"
+   },
+   "iteration": 0
+  }
+ },
+ "hook_best": {
+  "custom_dram": {
+   "checkpoint": "checkpoint_15",
+   "v54": 0.5231,
+   "v53": 0.6115,
+   "best_layout": "w16_ep16_dp4",
+   "best_factor": 0.7766404602008463,
+   "corrected": 0.4749,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "link_rate_gts": 16,
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.8959
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 40,
+    "serdes_lanes": 24,
+    "chips": 16,
+    "flop_per_byte": 300.0,
+    "logic_split": "1x2"
+   }
+  },
+  "gddr7": {
+   "checkpoint": "checkpoint_15",
+   "v54": 0.5001,
+   "v53": 0.5591,
+   "best_layout": "w8_ep1_tp8",
+   "best_factor": 1.0406562143208886,
+   "corrected": 0.5818,
+   "design": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 323.0
+   }
+  }
+ },
+ "test2_3": {
+  "top_family": "gddr7",
+  "top_corrected": 0.5818,
+  "others": {
+   "custom_dram": 0.4749
+  },
+  "leads": true,
+  "parity": false
+ },
+ "test4": {
+  "families_top10": [
+   "custom_dram",
+   "gddr7"
+  ],
+  "passes": true
+ },
+ "top10": [
+  {
+   "v54": 0.5246,
+   "island_family": "custom_dram:1x2",
+   "iteration": 0,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "link_rate_gts": 16,
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.8959
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 40,
+    "serdes_lanes": 24,
+    "chips": 16,
+    "flop_per_byte": 306.0,
+    "logic_split": "1x2"
+   }
+  },
+  {
+   "v54": 0.5243,
+   "island_family": "custom_dram:1x2",
+   "iteration": 27,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "link_rate_gts": 16,
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.8959
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 40,
+    "serdes_lanes": 24,
+    "chips": 16,
+    "flop_per_byte": 305.0,
+    "logic_split": "1x2"
+   }
+  },
+  {
+   "v54": 0.5231,
+   "island_family": "custom_dram:1x2",
+   "iteration": 46,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "link_rate_gts": 16,
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.8959
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 40,
+    "serdes_lanes": 24,
+    "chips": 16,
+    "flop_per_byte": 300.0,
+    "logic_split": "1x2"
+   }
+  },
+  {
+   "v54": 0.5156,
+   "island_family": "custom_dram:1x2",
+   "iteration": 24,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "link_rate_gts": 16,
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.8959
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 40,
+    "serdes_lanes": 20,
+    "chips": 16,
+    "flop_per_byte": 310.0,
+    "logic_split": "1x2"
+   }
+  },
+  {
+   "v54": 0.5081,
+   "island_family": "custom_dram:1x2",
+   "iteration": 16,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "link_rate_gts": 16,
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.8959
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 40,
+    "serdes_lanes": 24,
+    "chips": 16,
+    "flop_per_byte": 250.0,
+    "logic_split": "1x2"
+   }
+  },
+  {
+   "v54": 0.5001,
+   "island_family": "gddr7",
+   "iteration": 23,
+   "design": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 323.0
+   }
+  },
+  {
+   "v54": 0.4843,
+   "island_family": "custom_dram:1x1",
+   "iteration": 30,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "link_rate_gts": 16,
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.8959
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 24,
+    "chips": 20,
+    "flop_per_byte": 300.0
+   }
+  },
+  {
+   "v54": 0.4724,
+   "island_family": "custom_dram:1x1",
+   "iteration": 18,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "link_rate_gts": 16,
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.8959
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 16,
+    "chips": 20,
+    "flop_per_byte": 310.0
+   }
+  },
+  {
+   "v54": 0.4707,
+   "island_family": "custom_dram:1x1",
+   "iteration": 36,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "link_rate_gts": 16,
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.8959
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 16,
+    "chips": 20,
+    "flop_per_byte": 300.0
+   }
+  },
+  {
+   "v54": 0.4693,
+   "island_family": "custom_dram:1x1",
+   "iteration": 12,
+   "design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "link_rate_gts": 16,
+     "die_capacity_gbit": 18.0,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "d2d_tbps_per_mm": 0.8959
+    },
+    "capacity_gb_per_unit": 2.25,
+    "pin_rate_gbps": null,
+    "units_per_chip": 32,
+    "serdes_lanes": 24,
+    "chips": 20,
+    "flop_per_byte": 250.0
+   }
+  }
+ ]
+}

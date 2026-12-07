@@ -1,82 +1,97 @@
-"""fig_serving_check.png (EXP31): the search's three seed designs on real DeepSeek-R1 traffic, busiest attention group charged.
+"""fig_serving_check.png (EXP33 + EXP34; EXP31 kept in the speaker notes): the search's leading design per memory family,
+steady state against real DeepSeek-R1 traffic, as bars of tokens per four-year $ normalised to HGX B300 = 1.
 
-Per design (results/EXP31/analysis.json -> rows[<design>]; results/EXP31/layouts.json -> [<design>]):
-  hollow  = evaluator v5.1 score (chassis ÷ HGX B300 tokens per four-year $, four-workload mean, reference setting);
-  red     = preregistered correction at the evaluator's own layout ("corrected" = score × "factor");
-  filled  = post-hoc best layout with the busiest group charged ("corrected_best_layout", layout "best_layout").
-Factor = geometric mean of the slowest-arm trace adjustments on the Mooncake conv and tool traces [sim, AISim + our
-chassis_table provider, grouped attention; B300 cells from EXP13's archive]. Every plotted number is read from the files;
-the numbers quoted in the deck are asserted against them.
+No ratio axis (DECK_RULES, Kamil 6 Dec): the search score is by construction chassis ÷ HGX B300 tokens per four-year $
+(the result files hold no absolute tokens per four-year $ for either side), so each bar is one quantity normalised to
+the B300, and the B300 bar (= 1 by definition) is drawn.
+  solid bars   = evaluator v5.3 steady-state score (results/EXP33/hook.json -> [<design>]["score"], = analysis.json
+                 "v5.3" best_by_split) [model];
+  hatched bars = score with the busiest attention group charged on Mooncake chat + tool traces, each design at its best
+                 layout (results/EXP33/hook.json -> [<design>]["corrected_best_layout"]) [sim, AISim + chassis_table].
+Every plotted number is read from the files; the numbers quoted in the deck are asserted against them.
 """
 from fam_e_common import close, load
-from matplotlib.ticker import FuncFormatter
-from style import BLUE, GRID, INK, INK2, RED, SURFACE, VIOLET, apply, plt, save
+from matplotlib.patches import Rectangle
+from style import BLUE, GRID, INK, INK2, ORANGE, SURFACE, VIOLET, apply, plt, save
 
-a = load("EXP31/analysis.json")
-L = load("EXP31/layouts.json")
-R = a["rows"]
-assert a["regression"]["passed"] and a["needs_imbalance_term"] and a["ruling"] == "GDDR7 leads G5"
-close(R["custom_2x2_48x16"]["corrected"], 0.322, 0.0006, "2x2 corrected")
-close(R["custom_1die_36x20"]["corrected"], 0.402, 0.0006, "one die corrected")
-close(R["gddr7_leader"]["corrected"], 0.361, 0.0006, "GDDR7 corrected")
-close(a["ratio_2x2_over_gddr7_corrected"], 0.892, 0.0006, "2x2 / GDDR7 corrected")
-close(L["custom_2x2_48x16"]["corrected_best_layout"], 0.571, 0.0006, "2x2 best layout")
-close(L["custom_1die_36x20"]["corrected_best_layout"], 0.530, 0.0006, "one die best layout")
-close(L["gddr7_leader"]["corrected_best_layout"], 0.582, 0.0006, "GDDR7 best layout")
-close(L["ratio_2x2_over_gddr7_best_layout"], 0.982, 0.0006, "2x2 / GDDR7 best layout")
+H = load("EXP33/hook.json")
+A = load("EXP33/analysis.json")
+V = load("EXP34/v54_seeds.json")["rows"]
+E34 = load("EXP34/analysis.json")
+R31, L31 = load("EXP31/analysis.json")["rows"], load("EXP31/layouts.json")
 
+# --- checks against the hand-off (PENDING_FROM_RESEARCH 2026-12-06 17:36 PT) and the deck text -------------------
+assert A["ruling"] == "custom family not separated from GDDR7"
+best = A["v5.3"]["best_by_split"]
+close(best["1x2"]["score"]["combined_score"], 0.6115, 1e-4, "1x2 steady")
+close(best["2x2"]["score"]["combined_score"], 0.6081, 1e-4, "2x2 steady")
+close(best["1x1"]["score"]["combined_score"], 0.5631, 1e-4, "one die steady")
+assert (best["1x2"]["point"]["units"], best["1x2"]["point"]["chips"]) == (40, 16)
+assert (best["1x1"]["point"]["units"], best["1x1"]["point"]["chips"]) == (32, 20)
+close(H["custom_1x2_40x16"]["score"], 0.6115, 1e-4, "hook 1x2 score")
+close(H["custom_1x2_40x16"]["corrected_best_layout"], 0.475, 6e-4, "1x2 real traffic")
+close(H["custom_1die_32x20"]["corrected_best_layout"], 0.462, 6e-4, "one die real traffic")
+close(H["gddr7_leader"]["score"], 0.5591, 1e-4, "GDDR7 steady")
+close(H["gddr7_leader"]["corrected_best_layout"], 0.582, 6e-4, "GDDR7 real traffic")
+close(H["ratios_to_gddr7_best_layout"]["custom_1x2_40x16"], 0.82, 0.005, "1x2 / GDDR7 real traffic")
+assert H["gddr7_leader"]["best_layout"] == "w8_ep1_tp8" and H["custom_1x2_40x16"]["best_layout"] == "w16_ep16_dp4"
+# EXP34: form 3 (floor 20) 16/16 within ±20 %; v5.4 ranks custom 1x2 at ~1.05x GDDR7
+f3 = E34["form3_all"]
+assert f3["points_within_20"] == 16 and f3["n"] == 16 and E34["floor"] == 20.0
+v54_ratio = V["custom_1x2_40x16"]["v5.4"]["score"] / V["gddr7_leader"]["v5.4"]["score"]
+close(v54_ratio, 1.05, 0.006, "v5.4 custom / GDDR7")
+# EXP31 values quoted in the speaker notes
+for k, s, c in (("custom_2x2_48x16", 0.645, 0.571), ("custom_1die_36x20", 0.593, 0.530), ("gddr7_leader", 0.559, 0.582)):
+    close(R31[k]["score"], s, 6e-4, f"EXP31 {k} score")
+    close(L31[k]["corrected_best_layout"], c, 6e-4, f"EXP31 {k} best layout")
 
-def best_row(key):
-    d = L[key]
-    return next(r for r in d["rows"] if r["layout"] == d["best_layout"])
-
-
-def groups_text(key):
-    r, b = R[key], best_row(key)
-    own = f"{r['groups']} groups of ~{r['layout']['seqs_per_group']:.0f}"
-    if b["grouped"]:
-        width, per_group = int(b["layout"].split("_")[0][1:]), int(b["layout"].split("_dp")[-1])  # w<chips>_..._dp<chips per group>
-        best = f"{width // per_group} groups of ~{b['seqs_per_group']:.0f}"
-    else:   # e.g. w8_ep1_tp8: replicas of 8 chips with tensor-parallel attention (no groups, no skew)
-        best = f"replicas of {int(b['layout'].split('_')[0][1:])}, attention split"
-    best += f" ({b['steady_rel'] * 100:.0f} % rate)"
-    return own, best
-
-
-rows = [("custom_2x2_48x16", "Custom memory, 2×2 split logic", VIOLET),
-        ("custom_1die_36x20", "Custom memory, one logic die", VIOLET),
-        ("gddr7_leader", "GDDR7 leader", BLUE)]
+# --- figure ---------------------------------------------------------------------------------------------------------
+VIOLET_L = "#9a8fe3"
+B300_C = ORANGE   # house colour for the GPU baseline (style.py; slides 8, 9, 17, 22)
+fams = [("custom_1x2_40x16", "Custom memory, 1×2 split\n40 dies × 16 chips", VIOLET),
+        ("custom_1die_32x20", "Custom memory, one die\n32 dies × 20 chips", VIOLET_L),
+        ("gddr7_leader", "GDDR7 leader\n32 chips", BLUE)]
 
 apply()
-fig, ax = plt.subplots(figsize=(17, 6.6))
-LAB = dict(fontsize=25, bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1))
-for y, (key, name, col) in enumerate(rows):
-    r = R[key]
-    s, c, cb = r["score"], r["corrected"], L[key]["corrected_best_layout"]
-    ax.plot([c, s], [y, y], color=col, lw=2, alpha=0.35, zorder=1)
-    ax.annotate("", xy=(c, y), xytext=(s, y),
-                arrowprops=dict(arrowstyle="-|>", color=RED, lw=3, mutation_scale=26, shrinkA=13, shrinkB=11))
-    ax.plot(s, y, "o", ms=19, mfc=SURFACE, mec=col, mew=3.5, zorder=4)
-    ax.plot(c, y, "o", ms=17, color=RED, zorder=4)
-    ax.plot(cb, y + 0.32, "D", ms=17, color=col, zorder=5)
-    ax.plot([cb, cb], [y + 0.05, y + 0.32], color=col, lw=1.5, ls=(0, (2, 2)), zorder=2)
-    ax.text(s + 0.012, y, f"{s:.2f}×", ha="left", va="center", color=INK2, **LAB)
-    ax.text(c - 0.012, y, f"{c:.2f}×", ha="right", va="center", color=RED, **LAB)
-    ax.text(cb + 0.012, y + 0.32, f"{cb:.2f}×", ha="left", va="center", color=col, fontweight="bold", **LAB)
-    own, best = groups_text(key)
-    ax.text(0.715, y + 0.12, f"{name}\nown layout: {own}\nbest: {best}", ha="left", va="center", color=col,
-            linespacing=1.05, **LAB)
-ax.set_yticks([])
-ax.set_ylim(2.75, -0.55)
-ax.set_xlim(0.25, 1.12)
-ax.set_xticks([0.3, 0.4, 0.5, 0.6, 0.7])
-ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.1f}×"))
-ax.spines["bottom"].set_bounds(0.25, 0.7)
-ax.grid(axis="x", color=GRID)
-ax.spines["left"].set_visible(False)
-ax.set_xlabel("Chassis ÷ HGX B300, tokens per four-year $ (search score)", fontsize=25, loc="left")
-fig.text(0.012, 0.012, "○ evaluator score    ● busiest attention group charged, evaluator’s layout (preregistered)\n"
-         "◆ busiest attention group charged, best layout (post hoc)", ha="left", va="bottom", fontsize=25,
-         color=INK2, linespacing=1.1)
-fig.subplots_adjust(left=0.02, right=0.99, top=0.97, bottom=0.30)
+fig, ax = plt.subplots(figsize=(17, 4.8))
+W = 0.78
+ax.bar(0, 1.0, width=W, color=B300_C)
+ax.text(0, 1.02, "1.00", ha="center", va="bottom", fontsize=25, color=INK)
+centres = [0]
+for i, (key, _, col) in enumerate(fams):
+    c = 2.35 + i * 2.35
+    centres.append(c)
+    s, r = H[key]["score"], H[key]["corrected_best_layout"]
+    ax.bar(c - 0.42, s, width=W, color=col)
+    ax.bar(c + 0.42, r, width=W, color="white", edgecolor=col, hatch="//", lw=2.5)
+    ax.text(c - 0.42, s + 0.02, f"{s:.2f}", ha="center", va="bottom", fontsize=25, color=INK)
+    bold = "bold" if key in ("custom_1x2_40x16", "gddr7_leader") else None
+    ax.text(c + 0.42, r + 0.02, f"{r:.2f}", ha="center", va="bottom", fontsize=25, color=INK, fontweight=bold)
+    # real-traffic factor at the best layout (corrected = steady score × factor); other slides cite these
+    f = H[key]["best_factor"]
+    close(s * f, r, 6e-5, f"{key} score x factor")
+    ax.text(c + 0.42, r / 2, f"×{f:.2f}", ha="center", va="center", fontsize=23, color=col, fontweight="bold",
+            bbox=dict(facecolor=SURFACE, edgecolor="none", pad=2))
+ratio = H["ratios_to_gddr7_best_layout"]["custom_1x2_40x16"]   # quoted in the headline and lead, not drawn
+ax.set_xticks(centres)
+ax.set_xticklabels(["HGX B300"] + [f[1] for f in fams], fontsize=23, linespacing=1.0)
+for t, (_, _, col) in zip(ax.get_xticklabels()[1:], fams):
+    t.set_color(col if col != VIOLET_L else "#6f63c9")
+ax.set_ylim(0, 1.13)
+ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+ax.set_yticklabels(["0", "0.25", "0.5", "0.75", "1"], fontsize=23)
+ax.set_ylabel("Tokens per four-year $\n(HGX B300 = 1)", fontsize=23, linespacing=1.0, labelpad=14)
+ax.grid(axis="y", color=GRID)
+ax.set_xlim(-0.6, centres[-1] + 1.0)
+# legend (drawn patches; matplotlib's legend hatch is too small to read at this size)
+lx = 1.5
+ax.add_patch(Rectangle((lx, 1.0), 0.32, 0.1, facecolor=INK2, edgecolor=INK2, lw=2, clip_on=False))
+ax.text(lx + 0.45, 1.05, "steady state, search evaluator [model]", ha="left", va="center", fontsize=23, color=INK2)
+ax.add_patch(Rectangle((lx, 0.83), 0.32, 0.1, facecolor="white", edgecolor=INK2, hatch="//", lw=2, clip_on=False))
+ax.text(lx + 0.45, 0.93, "real DeepSeek-R1 traffic, busiest attention group charged,\n"
+        "best layout [sim]; ×factor = real ÷ steady", ha="left", va="top", fontsize=23, color=INK2, linespacing=1.0)
+fig.subplots_adjust(left=0.09, right=0.995, top=0.97, bottom=0.2)
 save(fig, "fig_serving_check", tight=False)
+print("EXP33 prereg factors", {k: round(H[k]["prereg_factor"], 3) for k, _, _ in fams}, "EXP31 prereg",
+      {k: round(R31[k]["factor"], 3) for k in R31})
+print({k: (H[k]["score"], H[k]["corrected_best_layout"]) for k, _, _ in fams}, "1x2/GDDR7", ratio, "v5.4", round(v54_ratio, 3))

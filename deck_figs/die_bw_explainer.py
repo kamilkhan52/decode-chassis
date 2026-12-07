@@ -126,12 +126,12 @@ badge(2.0, bus_y, 2, RED)
 badge(4.74, bus_y - 0.65, 3, INK2)
 
 tx = 6.75
-ax.text(tx, 5.25, "Banks open rows: 4 × 2 KB per\ntFAW 20 ns = %d GB/s" % round(act_limit),
+ax.text(tx, 5.25, "Opening rows: at most 4 rows of\n2 KB every 20 ns = %d GB/s" % round(act_limit),
         fontsize=FS, color=INK, ha="left", va="top", linespacing=1.15)
-ax.text(tx, 3.85, "Column path, shared: %d groups ×\n32 B per tCCD_L %g ns = %.1f GB/s" % (bank_groups, tccd, col_path),
+ax.text(tx, 3.85, "Shared column path: %d groups,\neach 32 B per %g ns = %.1f GB/s" % (bank_groups, tccd, col_path),
         fontsize=FS, color=RED, ha="left", va="top", linespacing=1.15, fontweight="bold")
-ax.text(tx, 2.45, "Link: %d × x16 modules carry\n≤ %d GB/s at 16 GT/s"
-        % (link16["modules"], round(dev.PAYLOAD_MAX * link16["raw_gbs"])),
+ax.text(tx, 2.45, "Link: %d wires at %d Gb/s each\ncarry ≤ %d GB/s"
+        % (link16["modules"] * 16, 16, round(dev.PAYLOAD_MAX * link16["raw_gbs"])),
         fontsize=FS, color=INK2, ha="left", va="top", linespacing=1.15)
 ax.text(tx, 1.0, "The slowest stage sets the die’s\nbandwidth: here the column path.",
         fontsize=FS, color=INK, ha="left", va="top", linespacing=1.15, style="italic")
@@ -139,13 +139,23 @@ for yy, n, col in ((5.03, 1, VIOLET), (3.63, 2, RED), (2.23, 3, INK2)):
     badge(tx - 0.38, yy, n, col)
 
 # ---------------------------------------------------------------- bars
-bx = fig.add_axes([11.95 / W, 0.17, 4.85 / W, 0.80])
+# density shown as % of typical DDR5 (dev.REF_DENSITY = 0.431 Gb/mm2); price per GB vs DDR5 = max(1, 0.431 / density)
+def pct(d):
+    return round(100 * d / dev.REF_DENSITY)
+
+
+def px(d):
+    return max(1.0, dev.REF_DENSITY / d)
+
+
+w_top = max(r["design"]["device"]["bandwidth_per_die_gbs"] for r in ex10["top10"])   # 323.1: top of the ten best
+bx = fig.add_axes([12.75 / W, 0.17, 4.05 / W, 0.80])
 rows = [
-    ("DDR5-class", "> %g Gb/mm²" % gd_dens, ddr_bw, INK2, None),
-    ("Custom die now", "≤ %g Gb/mm²" % gd_dens, gd_bw, VIOLET, None),
-    ("HBM3E-class", "≤ %g Gb/mm²" % hbm_dens, hbm_bw, "#A89FE6", None),
-    ("HBM4-class, stretch", "≤ %g Gb/mm²" % hbm_dens, hbm4_bw, "#DAD6F3", None),
-    ("Withdrawn run", "%g Gb/mm²" % w_dens, w_hi, RED, w_lo),
+    ("DDR5-class", "full density, 1× $/GB", ddr_bw, INK2, None),
+    ("Custom die now", "%d %% density, %.1f× $/GB" % (pct(gd_dens), px(gd_dens)), gd_bw, VIOLET, None),
+    ("HBM3E-class", "%d %% density, %.1f× $/GB" % (pct(hbm_dens), px(hbm_dens)), hbm_bw, "#A89FE6", None),
+    ("HBM4-class: test", "only, not in search", hbm4_bw, "#DAD6F3", None),
+    ("Withdrawn designs", "densest DDR5 (%d %%)" % pct(w_dens), w_top, RED, w_lo),
 ]
 ys = list(range(len(rows)))[::-1]
 for y, (name, dens, v, col, lo) in zip(ys, rows):
@@ -163,7 +173,7 @@ bx.set_yticks(ys)
 bx.set_yticklabels([f"{r[0]}\n{r[1]}" for r in rows], fontsize=FS - 2, linespacing=1.0)
 bx.tick_params(axis="y", length=0, pad=8, labelcolor=INK)
 bx.axvline(act_limit, color=MUTED, lw=2.5, ls=(0, (4, 3)))
-bx.text(act_limit - 6, ys[0] + 0.62, "activation\nlimit %d" % round(act_limit), fontsize=FS - 3, color=INK2,
+bx.text(act_limit - 16, ys[0] + 0.62, "row-opening\nceiling %d" % round(act_limit), fontsize=FS - 3, color=INK2,
         ha="right", va="top", linespacing=1.0)
 bx.set_xlim(0, 450)
 bx.set_ylim(-0.55, len(rows) - 0.45)

@@ -17,7 +17,7 @@ import json
 import math
 import sys
 
-from style import BLUE, GRID, INK, INK2, MUTED, RED, REPO, RES, SURFACE, VIOLET, apply, plt, save
+from style import BLUE, GRID, INK, INK2, MUTED, ORANGE, RED, REPO, RES, SURFACE, VIOLET, apply, plt, save
 from matplotlib.patches import Polygon, Rectangle
 
 sys.path.insert(0, str(REPO))
@@ -201,12 +201,12 @@ def draw(ax, g, title, col, light):
                 x0, y0 = -W / 2 + i * s, -H / 2 + j * s
                 ax.add_patch(Rectangle((x0 + seam / 2, y0 + seam / 2), s - seam, s - seam, facecolor=col,
                                        edgecolor="none", zorder=5))
-    # usable edge (85 % of each face, centred) in orange: where the memory ports sit
+    # usable edge (85 % of each face, centred) as a dark line (orange is the GPU colour): where the memory ports sit
     for f in range(4):
         a = W if f < 2 else H
         u0, u1 = -a * dv.USABLE_PERIMETER / 2, a * dv.USABLE_PERIMETER / 2
         p0, p1 = to_xy(f, W, H, u0, 0.0), to_xy(f, W, H, u1, 0.0)
-        ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color="#e08a1e", lw=4.5, zorder=6, solid_capstyle="butt")
+        ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color="#1b2330", lw=4.5, zorder=6, solid_capstyle="butt")
     ax.set_xlim(-EXT, EXT)          # same extent on both drawings: same scale
     ax.set_ylim(-EXT, EXT)
     ax.set_aspect("equal")
@@ -227,56 +227,57 @@ edge_2x2 = 2 * (G4["W"] + G4["H"]) * dv.USABLE_PERIMETER
 edge_1 = 2 * (G1["W"] + G1["H"]) * dv.USABLE_PERIMETER
 cost_vs_one = 4 * wafers_per_good_die(G4["chiplet_mm2"]) / wafers_per_good_die(one_die_48)
 
-FH = 5.9
+FH = 4.95                                   # shown at 1700 × 495 px on the slide (scale 1.0: 18 pt = 25 px)
 fig = plt.figure(figsize=(17, FH))
-DS = 4.4                                    # drawing size, inches
-axA = fig.add_axes([0.005, 0.13, DS / 17, DS / FH])
-axB = fig.add_axes([0.285, 0.13, DS / 17, DS / FH])
-axC = fig.add_axes([0.635, 0.19, 0.338, 0.72])
+DS = 3.65                                   # drawing size, inches
+xA, xB, y0 = 0.01, 0.255, 0.115
+axA = fig.add_axes([xA, y0, DS / 17, DS / FH])
+axB = fig.add_axes([xB, y0, DS / 17, DS / FH])
+axC = fig.add_axes([0.578, 0.21, 0.405, 0.70])
 wA, rA, lA = draw(axA, G1, "", "#9a8fe3", "#e9e5fb")
 wB, rB, lB = draw(axB, G4, "", VIOLET, "#e9e5fb")
-cA, cB = 0.005 + DS / 34, 0.285 + DS / 34
-fig.text(cA, 0.995, f"One logic die", fontweight="bold", va="top", ha="center", fontsize=23, color=INK)
-fig.text(cA, 0.925, f"{G1['outline_mm2']:,.0f} mm², {G1['p']['units']} memory dies", va="top", ha="center",
-         fontsize=21, color=INK2)
-fig.text(cB, 0.995, f"Four chiplets (2×2)", fontweight="bold", va="top", ha="center", fontsize=23, color=VIOLET)
-fig.text(cB, 0.925, f"4 × {G4['chiplet_mm2']:,.0f} mm², {G4['p']['units']} memory dies", va="top", ha="center",
-         fontsize=21, color=INK2)
-LB = dict(fontsize=21, ha="center", va="center", zorder=10)
-axA.text(0, 0, f"edge\n{edge_1:.0f} mm", color="white", fontweight="bold", **LB)
-axB.text(0, 0, f"edge\n{edge_2x2:.0f} mm", color="white", fontweight="bold",
-         bbox=dict(facecolor=VIOLET, edgecolor="none", pad=2), **LB)
+cA, cB = xA + DS / 34, xB + DS / 34
+fig.text(cA, 0.995, f"One logic die", fontweight="bold", va="top", ha="center", fontsize=22, color=INK)
+fig.text(cA, 0.915, f"{G1['outline_mm2']:,.0f} mm², {G1['p']['units']} memory dies", va="top", ha="center",
+         fontsize=20, color=INK2)
+fig.text(cB, 0.995, f"Four chiplets (2×2)", fontweight="bold", va="top", ha="center", fontsize=22, color=VIOLET)
+fig.text(cB, 0.915, f"4 × {G4['chiplet_mm2']:,.0f} mm², {G4['p']['units']} memory dies", va="top", ha="center",
+         fontsize=20, color=INK2)
+LB = dict(fontsize=20, ha="center", va="center", zorder=10, fontweight="bold")
+axA.text(0, 0, f"edge\n{edge_1:.0f} mm", color=INK, **LB)            # dark text on the light-violet die
+axB.text(0, 0, f"edge\n{edge_2x2:.0f} mm", color="white", bbox=dict(facecolor=VIOLET, edgecolor="none", pad=2), **LB)
 for c, g in ((cA, G1), (cB, G4)):
     ow, oh = g["fp"]["outline_mm"]
-    fig.text(c, 0.128, f"package {ow:.0f} mm square", ha="center", va="top", fontsize=20, color=INK2)
+    fig.text(c, 0.112, f"package {ow:.0f} mm square", ha="center", va="top", fontsize=19, color=INK2)
 assert abs(wA - wB) < 0.05
-fig.text(0.005, 0.0, f"Shaded: link reach {dv.REACH_BUMP_MM:.2f} mm from the logic edge · red: longest route, "
-         f"{max(wA, wB):.1f} mm · orange: usable edge (85 %) for link ports", ha="left", va="bottom", fontsize=20, color=INK2)
+fig.text(0.01, 0.0, f"Shaded: link reach {dv.REACH_BUMP_MM:.2f} mm from the logic edge · red: longest route, "
+         f"{max(wA, wB):.1f} mm · dark line: usable edge (85 %) for link ports", ha="left", va="bottom", fontsize=19,
+         color=INK2)
 
-# right: score bars, HGX B300 = 1
-bars = [("HGX\nB300", 1.0, "#3d3d3a", None),
+# right: score bars, HGX B300 = 1 (GPU in the house orange)
+bars = [("HGX\nB300", 1.0, ORANGE, None),
         ("one\ndie", E31["custom_1die_36x20"]["score"], "#9a8fe3", None),
         ("2×2\nsplit", E31["custom_2x2_48x16"]["score"], VIOLET, None),
         ("GDDR7", E31["gddr7_leader"]["score"], BLUE, None),
         ("one\ndie", L31["custom_1die_36x20"]["corrected_best_layout"], "#9a8fe3", "//"),
         ("2×2\nsplit", L31["custom_2x2_48x16"]["corrected_best_layout"], VIOLET, "//"),
         ("GDDR7", L31["gddr7_leader"]["corrected_best_layout"], BLUE, "//")]
-xs = [0, 1.55, 2.8, 4.05, 5.6, 6.85, 8.1]
+xs = [0, 1.6, 2.9, 4.2, 5.8, 7.1, 8.4]
 for x, (lab, v, c, h) in zip(xs, bars):
     axC.bar(x, v, width=0.82, color=c if h is None else "white", edgecolor=c, hatch=h, lw=2.5)
-    axC.text(x, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=22, color=INK,
+    axC.text(x, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=20, color=INK,
              fontweight="bold" if "2×2" in lab else None)
 axC.set_xticks(xs)
-axC.set_xticklabels([b[0] for b in bars], fontsize=20, linespacing=0.95)
+axC.set_xticklabels([b[0] for b in bars], fontsize=19, linespacing=0.95)
 axC.set_ylim(0, 1.16)
 axC.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
-axC.set_yticklabels(["0", "0.25", "0.5", "0.75", "1"], fontsize=21)
-axC.set_ylabel("Tokens per four-year $\n(HGX B300 = 1)", fontsize=21)
+axC.set_yticklabels(["0", "0.25", "0.5", "0.75", "1"], fontsize=19)
+axC.set_ylabel("Tokens per four-year $\n(HGX B300 = 1)", fontsize=19)
 axC.grid(axis="y", color=GRID)
-axC.set_xlim(-0.55, 8.6)
-for xm, lab in ((2.8, "evaluator, steady\nstate [model]"), (6.85, "real R1 traffic,\nbest layout [sim]")):
-    axC.text(xm, 0.83, lab, ha="center", va="bottom", fontsize=20, color=INK2, linespacing=1.0)
-axC.plot([4.825, 4.825], [0, 1.1], color="#c9c8bf", lw=1.5, ls=(0, (3, 3)))
+axC.set_xlim(-0.55, 8.9)
+for xm, lab in ((2.9, "evaluator, steady\nstate [model]"), (7.1, "real R1 traffic,\nbest layout [sim]")):
+    axC.text(xm, 0.83, lab, ha="center", va="bottom", fontsize=19, color=INK2, linespacing=1.0)
+axC.plot([5.0, 5.0], [0, 1.1], color="#c9c8bf", lw=1.5, ls=(0, (3, 3)))
 
 save(fig, "fig_chiplet_explainer", tight=False)
 print(json.dumps(dict(

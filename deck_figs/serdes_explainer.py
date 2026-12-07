@@ -22,7 +22,7 @@ Sources
   hbm3e_pin_rate typical, hbm_phy_shoreline_mm typical, hbm_host_phy_area low (= HBM3E 1024-bit, per its note).
 - search/device.py X16_WIDTH_MM and UCIE_S_DEPTH_MM (UCIe-S x16 module footprint, UCIe 1.1 Table 5-1) for UCIe area.
 Textbook constants used only for the drawn diagram: a serial lane is one differential pair (2 wires) per direction;
-DDR5 RDIMM channel = 80 data bits (chassis_inputs_v3 ddr5_rdimm.phy_mm2 note "per 80-bit channel").
+DDR5 RDIMM channel = 64 data + 16 ECC bits (chassis_inputs_v3 ddr5_rdimm: unit_gbs 51.2 = 64 bits x 6.4 Gb/s; phy_mm2 note "per 80-bit channel").
 """
 import json
 import math
@@ -104,7 +104,7 @@ for i, ax in enumerate(axes):
     ax.grid(axis="x", color=GRID)
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0, pad=8, labelsize=FS, labelcolor=INK)
-    ax.tick_params(axis="x", labelsize=FS - 1)
+    ax.tick_params(axis="x", labelsize=FS)
     for yb in (2.5, 5.5):
         ax.axhline(yb, color=MUTED, linewidth=1.2, linestyle=(0, (3, 3)))
 axes[0].set_xticks([0, 20, 40, 60])
@@ -136,32 +136,39 @@ lane_gbps = SA["cxl_gen6"]["lane_gbps"]
 
 fig, ax = plt.subplots(figsize=(7.91, 5.4))
 ax.set_xlim(-2, 104)
-ax.set_ylim(-79, 6)
+ax.set_ylim(-80, 6)
 ax.axis("off")
 FD = 19.5
 H = 3.2       # ruler thickness (drawing units)
 
 
-def ruler(y, mem_len, n, fab, label):
+DIMM_FC, DIMM_EC = "#ecebe5", MUTED     # DRAM modules: neutral in both rows
+
+
+def fabric_patch(x, y, w):
+    return Rectangle((x, y), w, H, facecolor=SURFACE, edgecolor=MUTED, linewidth=1.3, hatch="////")
+
+
+def ruler(y, mem_len, n, fab, label, col):
     ax.add_patch(Rectangle((0, y - H), allowed, H, facecolor="none", edgecolor=MUTED, linewidth=1.6, linestyle=(0, (4, 3))))
     for j in range(n):
-        ax.add_patch(Rectangle((j * mem_len / n, y - H), mem_len / n, H, facecolor=BLUE, edgecolor=SURFACE, linewidth=1.5))
-    ax.add_patch(Rectangle((mem_len, y - H), fab, H, facecolor=INK2, edgecolor=SURFACE, linewidth=1.5))
+        ax.add_patch(Rectangle((j * mem_len / n, y - H), mem_len / n, H, facecolor=col, edgecolor=SURFACE, linewidth=1.5))
+    ax.add_patch(fabric_patch(mem_len, y - H, fab))
     ax.text(0, y + 1.2, label, fontsize=FD, color=INK, ha="left", va="bottom", fontweight="bold")
 
 
 # Row A: direct DDR5, 12 channels, many slow wires, DIMMs right next to the chip
 yA = 0
 ruler(yA, ddr["memory_edge_mm_per_chip"], n_ch, fab_ddr,
-      f"Parallel: direct DDR5, {ddr['memory_edge_mm_per_chip']:.0f} mm of edge")
+      f"Parallel: direct DDR5, {ddr['memory_edge_mm_per_chip']:.0f} mm of edge", INK2)
 for j in range(n_ch):
     x0 = j * ch_mm
     for w in range(7):      # schematic fan: many wires per channel
         xs = x0 + 0.6 + w * (ch_mm - 1.2) / 6
-        ax.plot([xs, xs], [yA - H, yA - H - 4.5], color=BLUE, linewidth=1.1)
-    ax.add_patch(Rectangle((x0 + 0.5, yA - H - 13.5), ch_mm - 1.0, 9, facecolor=BLUE_L, edgecolor=BLUE, linewidth=1.3))
+        ax.plot([xs, xs], [yA - H, yA - H - 4.5], color=INK2, linewidth=1.1)
+    ax.add_patch(Rectangle((x0 + 0.5, yA - H - 13.5), ch_mm - 1.0, 9, facecolor=DIMM_FC, edgecolor=DIMM_EC, linewidth=1.3))
 ax.text(ddr["memory_edge_mm_per_chip"] + 3, yA - H - 2.0,
-        f"80 data wires per\nchannel, {ddr_pin_gbps:.1f} Gb/s each;\nDIMMs beside the chip",
+        f"64 data + 16 ECC\nwires, {ddr_pin_gbps:.1f} Gb/s each;\nDIMMs beside the chip",
         fontsize=FD, color=INK2, ha="left", va="top", linespacing=1.05)
 ax.text(0, yA - H - 15.5, f"{n_ch} channels × {ch_mm:.1f} mm; die {ddr['die_mm2']:.0f} mm²",
         fontsize=FD, color=INK2, ha="left", va="top")
@@ -170,7 +177,7 @@ ax.text(allowed, yA + 1.2, f"usable {allowed:.0f} mm", fontsize=FD, color=MUTED,
 # Row B: Gen6 CXL, 3 x16 ports, few fast lanes, a controller chip in front of 4 DIMMs each, further away.
 # Port j drops to row (n-1-j) so no wire crosses another.
 yB = -31
-ruler(yB, port["host_edge_mm"], n_ep, fab_g6, f"Serial: Gen6 CXL, {port['host_edge_mm']:.1f} mm of edge")
+ruler(yB, port["host_edge_mm"], n_ep, fab_g6, f"Serial: Gen6 CXL, {port['host_edge_mm']:.1f} mm of edge", BLUE)
 CX, ROW = 30, 9.0
 for j in range(n_ep):
     x0 = j * ep_mm + ep_mm / 2
@@ -180,20 +187,24 @@ for j in range(n_ep):
                 solid_joinstyle="miter")
     ax.add_patch(FancyBboxPatch((CX, yr - 2.6), 8.0, 5.2, boxstyle="round,pad=0.2", facecolor=INK, edgecolor=INK))
     for d in range(port["dimms_per_endpoint"]):
-        ax.add_patch(Rectangle((CX + 9.4 + d * 3.0, yr - 3.4), 2.3, 6.8, facecolor=BLUE_L, edgecolor=BLUE, linewidth=1.1))
+        ax.add_patch(Rectangle((CX + 9.4 + d * 3.0, yr - 3.4), 2.3, 6.8, facecolor=DIMM_FC, edgecolor=DIMM_EC, linewidth=1.1))
 ax.text(CX + 9.4 + 4 * 3.0 + 2.5, yB - H - 3.0,
         f"16 lanes each way,\n{lane_gbps} Gb/s per lane;\nlonger board reach;\na CXL controller chip\nper {port['dimms_per_endpoint']} DIMMs",
         fontsize=FD, color=INK2, ha="left", va="top", linespacing=1.05)
 ax.text(0, yB - H - 6 - ROW * (n_ep - 1) - 5.2, f"{n_ep} ports × {ep_mm:.1f} mm; die {g6['die_mm2']:.0f} mm²",
         fontsize=FD, color=INK2, ha="left", va="top")
 # legend for the ruler colours
-yl = -76.5
-ax.add_patch(Rectangle((0, yl - 1.3), 3, 2.6, facecolor=BLUE))
-ax.text(4, yl, "memory interface", fontsize=FD, color=INK2, va="center")
-ax.add_patch(Rectangle((40, yl - 1.3), 3, 2.6, facecolor=INK2))
-ax.text(44, yl, "fabric SerDes", fontsize=FD, color=INK2, va="center")
-ax.add_patch(Rectangle((73, yl - 1.3), 4, 2.6, facecolor="none", edgecolor=MUTED, linewidth=1.6, linestyle=(0, (4, 3))))
-ax.text(78.5, yl, "usable edge", fontsize=FD, color=INK2, va="center")
+yl = -71.5
+ax.add_patch(Rectangle((0, yl - 1.3), 3, 2.6, facecolor=INK2))
+ax.text(4, yl, "DDR5 channel", fontsize=FD, color=INK2, va="center")
+ax.add_patch(Rectangle((33, yl - 1.3), 3, 2.6, facecolor=BLUE))
+ax.text(37, yl, "CXL port", fontsize=FD, color=INK2, va="center")
+ax.add_patch(fabric_patch(58, yl - 1.3, 4))
+ax.text(63, yl, "fabric SerDes", fontsize=FD, color=INK2, va="center")
+yl2 = -77.0
+ax.add_patch(Rectangle((0, yl2 - 1.3), 4, 2.6, facecolor="none", edgecolor=MUTED, linewidth=1.6, linestyle=(0, (4, 3))))
+ax.text(5.5, yl2, f"usable edge: {CI['silicon']['usable_perimeter']:.0%} of the perimeter of an "
+        f"{CI['silicon']['max_die_mm2']} mm² die".replace("%", " %"), fontsize=FD, color=INK2, va="center")
 fig.subplots_adjust(left=0.01, right=0.99, bottom=0.01, top=0.99)
 save(fig, "fig_serdes_layout", tight=False)
 
@@ -237,7 +248,7 @@ ax.bar(0, prev, width=0.64, color=INK2)
 ax.text(0, prev + 25, f"{prev:,.0f}", ha="center", va="bottom", fontsize=FW, color=INK, fontweight="bold")
 for i, (lab, val) in enumerate(levels[1:], start=1):
     lo, hi = min(prev, val), max(prev, val)
-    col = RED if val < prev else BLUE
+    col = RED if val < prev else "#2E7D32"   # gain: green (deck p-ok)
     ax.bar(i, hi - lo, bottom=lo, width=0.64, color=col)
     ax.plot([i - 1 + 0.32, i - 0.32], [prev, prev], color=MUTED, linewidth=1.3)
     d = val - prev
@@ -253,9 +264,9 @@ ax.set_ylim(0, 1700)
 ax.set_yticks([0, 500, 1000, 1500])
 ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x:,.0f}"))
 ax.tick_params(axis="y", labelsize=FW - 1)
-ax.set_ylabel("Tokens/s per $1M, four-year", fontsize=FW)
+ax.set_ylabel("Tokens/s per $1M\nof four-year cost", fontsize=FW, linespacing=1.0)
 ax.grid(axis="y", color=GRID)
-fig.subplots_adjust(left=0.115, right=0.99, bottom=0.215, top=0.97)
+fig.subplots_adjust(left=0.16, right=0.99, bottom=0.215, top=0.97)
 save(fig, "fig_serdes_waterfall", tight=False)
 
 # ---------------------------------------------------------------- per compute chip: what changed (absolute units)
@@ -265,7 +276,7 @@ g6_mem_w = port["host_phy_w"] + port["host_protocol_w"] + port["endpoint_w"] + p
 # check the split against the file: chassis power difference is all memory path
 assert abs((g6_mem_w - ddr_mem_w) * 8 - (g6["power_w"] - ddr["power_w"])) < 0.5
 panels = [
-    ("Die edge used per chip (mm)", ddr["edge_mm_per_chip"], g6["edge_mm_per_chip"], allowed, f"usable {allowed:.0f}", "{:.0f}"),
+    ("Die edge per chip (mm)", ddr["edge_mm_per_chip"], g6["edge_mm_per_chip"], allowed, f"usable {allowed:.0f}", "{:.0f}"),
     ("Die area per chip (mm²)", ddr["die_mm2"], g6["die_mm2"], None, None, "{:.0f}"),
     ("Read bandwidth per chip (GB/s)", ddr["attained_gbs_per_chip"], g6["attained_gbs_per_chip"], None, None, "{:.0f}"),
     ("Memory-path power per chip (W)", ddr_mem_w, g6_mem_w, None, None, "{:.0f}"),
@@ -276,7 +287,11 @@ for ax, (title, a, b, ref, reflab, fmt) in zip(axs, panels):
     top = max(a, b, ref or 0) * 1.32
     ax.barh([0, 1], [a, b], height=0.72, color=[INK2, BLUE])
     for y, val in ((0, a), (1, b)):
-        ax.text(val + top * 0.015, y, fmt.format(val), va="center", ha="left", fontsize=FP, color=INK)
+        lab = fmt.format(val)
+        if title.startswith("Die edge"):   # hatched part = fabric SerDes, as on the layout figure
+            m = (ddr, g6)[y]["memory_edge_mm_per_chip"]
+            ax.barh(y, val - m, left=m, height=0.72, facecolor=SURFACE, edgecolor=MUTED, linewidth=1.3, hatch="////")
+        ax.text(val + top * 0.015, y, lab, va="center", ha="left", fontsize=FP, color=INK)
     if ref:
         ax.axvline(ref, color=RED, linewidth=2.2, linestyle=(0, (3, 2)))
         ax.text(ref - top * 0.015, 1.0, reflab, color=RED, fontsize=FP, ha="right", va="center")

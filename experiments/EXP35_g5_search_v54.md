@@ -41,6 +41,9 @@ four-year dollar against HGX B300, and does any design reach parity?
 - One run, up to **300 iterations or 3 wall hours**, whichever comes first; 2 evaluator workers. Stops on the first
   Claude usage limit, the deadline, a `STOP` file for a confirmed evaluator fault, or the iteration budget. No top-up
   under this ID after seeing results.
+- Amendment 17:49 PT (before any result was read): the project has a scheduled pause at 19:19 PT (Kamil's stop); a
+  guard writes the run's `STOP` file at 19:12 if it has not finished, so no proposer calls continue into the pause. At
+  the observed ~4.9 iterations per minute the 300-iteration budget ends first.
 - Fewer than 120 completed proposer responses: descriptive only (tests below unresolved).
 - Local, niced: under 8 CPU-hours for the run plus under 3 CPU-hours of AISim for the hook [estimate]. Zero GPU.
 

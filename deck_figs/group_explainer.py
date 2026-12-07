@@ -105,8 +105,7 @@ for k, n in enumerate((4, 32)):
     ax.set_ylim(0, top * 1.34)
     ax.text(-0.5, top * 1.035, f"step waits here: +{100 * (top - mean) / mean:.0f} %", color=RED, fontsize=21,
             va="bottom", ha="left")
-    ax.text(3.45, mean * 1.02, "average", color=INK2, fontsize=20, va="bottom", ha="right",
-            bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.0))
+    ax.text(int(np.argmin(sums)), mean * 0.97, "mean", color=INK2, fontsize=20, va="top", ha="center")
     ax.set_xticks(range(G_DRAW), [str(g + 1) for g in range(G_DRAW)], fontsize=20)
     ax.set_xlabel("attention group", fontsize=20)
     ax.tick_params(axis="x", length=0)
@@ -146,7 +145,7 @@ for i, (label, col, g, n, f, own) in enumerate(bars):
     if f is not None:
         ax.text(i, -0.37, f"×{f:.2f}", ha="center", va="top", fontsize=21, color=RED, fontweight="bold",
                 transform=ax.get_xaxis_transform())
-    ntxt = f"{bn[0]:.0f}–{bn[1]:.0f}" if f is None else f"{n:.0f}"
+    ntxt = f"{n:.0f}"
     ax.text(i, -0.04, f"{label}\n{g} × {ntxt}", ha="center", va="top", fontsize=19, color=col, linespacing=1.05,
             transform=ax.get_xaxis_transform())
     print(f"{label.replace(chr(10), ' '):18s} {g} groups x {ntxt} -> +{y:.0f} %" + ("" if f is None else f", AISim x{f:.2f}"))
@@ -157,7 +156,7 @@ ax.set_yticks([0, 20, 40, 60])
 ax.tick_params(labelsize=20)
 ax.grid(axis="y", color=GRID)
 ax.spines["bottom"].set_color(INK2)
-ax.set_ylabel("Busiest group’s extra KV\n(% of the average group)", fontsize=21)
+ax.set_ylabel("Busiest group’s extra KV\n(% of the mean group)", fontsize=21)
 ax.set_title("groups × sequences each; hatched: fewer, larger groups", fontsize=19, color=INK2, pad=12)
 ax.text(0.5, -0.50, "red: score kept on real traffic in the simulator", fontsize=19, color=RED, ha="center",
         va="top", transform=ax.transAxes)

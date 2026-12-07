@@ -265,3 +265,75 @@
 2026-12-06 17:42:48,873 - INFO - Metrics: combined_score=0.5246, ratio_deepseek_v3_35=0.4395, ratio_qwen3_235b_35=0.5163, ratio_llama31_70b_35=0.6988, ratio_deepseek_v32_35_128k=0.4775, feasible_unfavourable=0.0000, capacity_tb=1.4400, bandwidth_tbs=76.8000, price_usd=259584.0000, power_kw=10.1600, power_kw_provisioned=13.9900, die_mm2=690.1000, usd_per_gbs=3.3800, capacity_bin=0.5792, cost_bw_bin=0.5145
 2026-12-06 17:43:05,449 - INFO - Iteration 47: Program 968673c2-ff18-4675-b981-12d9cd8260f0 (parent: a091e93f-28cf-46c9-9783-5df9f6985e48) completed in 43.09s
 2026-12-06 17:43:05,449 - INFO - Metrics: combined_score=0.3395, ratio_deepseek_v3_35=0.2846, ratio_qwen3_235b_35=0.2935, ratio_llama31_70b_35=0.3766, ratio_deepseek_v32_35_128k=0.4223, feasible_unfavourable=1.0000, capacity_tb=2.0480, bandwidth_tbs=61.4400, price_usd=268757.0000, power_kw=9.1500, power_kw_provisioned=12.1800, die_mm2=276.9000, usd_per_gbs=4.3700, capacity_bin=0.6557, cost_bw_bin=0.5705
+2026-12-06 17:43:19,448 - INFO - Iteration 50: Program 3f5df97d-91c5-4e84-8bf2-63dbaa941069 (parent: e978b5f8-17af-4799-ad77-cf2cd492c992) completed in 14.00s
+2026-12-06 17:43:19,448 - INFO - Metrics: combined_score=0.5246, ratio_deepseek_v3_35=0.4395, ratio_qwen3_235b_35=0.5163, ratio_llama31_70b_35=0.6988, ratio_deepseek_v32_35_128k=0.4775, feasible_unfavourable=0.0000, capacity_tb=1.4400, bandwidth_tbs=76.8000, price_usd=259584.0000, power_kw=10.1600, power_kw_provisioned=13.9900, die_mm2=690.1000, usd_per_gbs=3.3800, capacity_bin=0.5792, cost_bw_bin=0.5145
+2026-12-06 17:43:19,448 - INFO - Checkpoint interval reached at iteration 50
+2026-12-06 17:43:19,448 - INFO - Island Status:
+2026-12-06 17:43:19,448 - INFO -  * Island 0: 13 programs, best=0.5246, avg=0.3760, diversity=86.18, gen=11 (best: b4d3760c-f25d-472d-8f19-cfb0a0288b43)
+2026-12-06 17:43:19,448 - INFO -    Island 1: 15 programs, best=0.5246, avg=0.4128, diversity=7.97, gen=14 (best: 0d48d5a0-de7d-481a-b7c1-57b7e73113dc)
+2026-12-06 17:43:19,448 - INFO -    Island 2: 15 programs, best=0.5246, avg=0.4286, diversity=89.73, gen=13 (best: bb8a3276-35dc-4e31-97c2-cb6e7fa52872)
+2026-12-06 17:43:19,448 - INFO -    Island 3: 11 programs, best=0.5001, avg=0.3841, diversity=90.23, gen=11 (best: a91978f4-5065-4e15-9e75-4ecfd0395135)
+2026-12-06 17:43:19,455 - INFO - Saved database with 54 programs to /Users/kamil/decode-chassis/results/EXP35/openevolve/checkpoints/checkpoint_50
+2026-12-06 17:43:19,455 - INFO - Saved best program at checkpoint 50 with metrics: combined_score=0.5246, ratio_deepseek_v3_35=0.4395, ratio_qwen3_235b_35=0.5163, ratio_llama31_70b_35=0.6988, ratio_deepseek_v32_35_128k=0.4775, feasible_unfavourable=False, capacity_tb=1.4400, bandwidth_tbs=76.8000, price_usd=259584.0000, power_kw=10.1600, power_kw_provisioned=13.9900, die_mm2=690.1000, usd_per_gbs=3.3800, capacity_bin=0.5792, cost_bw_bin=0.5145
+2026-12-06 17:43:19,455 - INFO - Saved checkpoint at iteration 50 to /Users/kamil/decode-chassis/results/EXP35/openevolve/checkpoints/checkpoint_50
+2026-12-06 17:43:22,004 - INFO - Iteration 49: Program ad4ba9f8-e55a-44cb-b535-93be2e7dc117 (parent: 406bee84-bd4f-4c1b-a545-fc0902107b6f) completed in 33.13s
+2026-12-06 17:43:22,004 - INFO - Metrics: combined_score=0.5001, ratio_deepseek_v3_35=0.4192, ratio_qwen3_235b_35=0.4324, ratio_llama31_70b_35=0.5548, ratio_deepseek_v32_35_128k=0.6222, feasible_unfavourable=1.0000, capacity_tb=2.0480, bandwidth_tbs=61.4400, price_usd=155049.0000, power_kw=10.5600, power_kw_provisioned=13.9800, die_mm2=499.1000, usd_per_gbs=2.5200, capacity_bin=0.6557, cost_bw_bin=0.4510
+2026-12-06 17:43:37,677 - INFO - Performing migration at iteration 51
+2026-12-06 17:43:37,677 - INFO - Performing migration between islands
+2026-12-06 17:43:37,677 - INFO - Program d1840054 migrated to island 1
+2026-12-06 17:43:37,677 - INFO - Program d6490e3b migrated to island 3
+2026-12-06 17:43:37,677 - INFO - Program 077f224f migrated to island 2
+2026-12-06 17:43:37,677 - INFO - Program be5c1a68 migrated to island 0
+2026-12-06 17:43:37,677 - INFO - Island 3 MAP-Elites cell replaced: {'capacity_bin': 2, 'cost_bw_bin': 3} (fitness: 0.484 -> 0.525)
+2026-12-06 17:43:37,677 - INFO - Program 45e21356 migrated to island 3
+2026-12-06 17:43:37,677 - INFO - Program 52a7b45d migrated to island 1
+2026-12-06 17:43:37,677 - INFO - Migration completed at generation 15
+2026-12-06 17:43:37,677 - INFO - Island Status:
+2026-12-06 17:43:37,677 - INFO -  * Island 0: 15 programs, best=0.5246, avg=0.3941, diversity=86.18, gen=12 (best: b4d3760c-f25d-472d-8f19-cfb0a0288b43)
+2026-12-06 17:43:37,677 - INFO -    Island 1: 18 programs, best=0.5246, avg=0.4010, diversity=7.97, gen=15 (best: 0d48d5a0-de7d-481a-b7c1-57b7e73113dc)
+2026-12-06 17:43:37,677 - INFO -    Island 2: 16 programs, best=0.5246, avg=0.4346, diversity=96.93, gen=13 (best: bb8a3276-35dc-4e31-97c2-cb6e7fa52872)
+2026-12-06 17:43:37,677 - INFO -    Island 3: 12 programs, best=0.5246, avg=0.3972, diversity=103.68, gen=11 (best: 45e21356-4d7d-4520-9ced-d79452c122cd)
+2026-12-06 17:43:37,677 - INFO - Iteration 51: Program 7093135b-5d1f-4ea4-b6e7-b148c2e26f76 (parent: 0d48d5a0-de7d-481a-b7c1-57b7e73113dc) completed in 18.22s
+2026-12-06 17:43:37,677 - INFO - Metrics: combined_score=0.0000, error=infeasible: package area 8938 mm2 > 8100 mm2 (standard); package side 105.3 mm > 105 mm (2026 organic substrate), capacity_bin=0.0000, cost_bw_bin=0.0000
+2026-12-06 17:43:50,020 - INFO - Iteration 53: Program 38033514-278f-47af-8783-b8a7ac792529 (parent: fd7ceb65-6d41-4747-81c4-66e17eb8bb98) completed in 12.34s
+2026-12-06 17:43:50,020 - INFO - Metrics: combined_score=0.5246, ratio_deepseek_v3_35=0.4395, ratio_qwen3_235b_35=0.5163, ratio_llama31_70b_35=0.6988, ratio_deepseek_v32_35_128k=0.4775, feasible_unfavourable=0.0000, capacity_tb=1.4400, bandwidth_tbs=76.8000, price_usd=259584.0000, power_kw=10.1600, power_kw_provisioned=13.9900, die_mm2=690.1000, usd_per_gbs=3.3800, capacity_bin=0.5792, cost_bw_bin=0.5145
+2026-12-06 17:44:48,209 - INFO - Iteration 52: Program 84d61d2a-1870-4199-b537-2ac07ec57494 (parent: d1fa825f-baa9-4c13-a187-825959fe6426) completed in 86.21s
+2026-12-06 17:44:48,210 - INFO - Metrics: combined_score=0.0000, error=infeasible: 24 DRAM dies of 106 mm2 cannot each reach their own 1.14 mm port window on a 282 mm2 chip within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 4.0 mm of its edge holds SerDes or other PHYs), capacity_bin=0.0000, cost_bw_bin=0.0000
+2026-12-06 17:44:52,879 - INFO - Iteration 54: Program e05d067e-d3d1-4150-b1f4-514b99a41680 (parent: a8d2e3cd-25e5-4899-ac67-673c34cf094f) completed in 62.86s
+2026-12-06 17:44:52,879 - INFO - Metrics: combined_score=0.0000, error=infeasible: power 14.0 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.6 kW at mid inputs), power_kw=10.5500, power_kw_provisioned=14.0400, capacity_bin=0.0000, cost_bw_bin=0.0000
+2026-12-06 17:44:59,416 - INFO - Iteration 55: Program 28a2e5de-8a79-4c3a-a58e-26bf3cd73919 (parent: a7453df8-32ba-413b-9408-dfb17108433c) completed in 11.20s
+2026-12-06 17:44:59,416 - INFO - Metrics: combined_score=0.5246, ratio_deepseek_v3_35=0.4395, ratio_qwen3_235b_35=0.5163, ratio_llama31_70b_35=0.6988, ratio_deepseek_v32_35_128k=0.4775, feasible_unfavourable=0.0000, capacity_tb=1.4400, bandwidth_tbs=76.8000, price_usd=259584.0000, power_kw=10.1600, power_kw_provisioned=13.9900, die_mm2=690.1000, usd_per_gbs=3.3800, capacity_bin=0.5792, cost_bw_bin=0.5145
+2026-12-06 17:44:59,417 - INFO - Checkpoint interval reached at iteration 55
+2026-12-06 17:44:59,417 - INFO - Island Status:
+2026-12-06 17:44:59,417 - INFO -  * Island 0: 16 programs, best=0.5246, avg=0.3695, diversity=86.18, gen=13 (best: b4d3760c-f25d-472d-8f19-cfb0a0288b43)
+2026-12-06 17:44:59,417 - INFO -    Island 1: 19 programs, best=0.5246, avg=0.4075, diversity=13.20, gen=16 (best: 0d48d5a0-de7d-481a-b7c1-57b7e73113dc)
+2026-12-06 17:44:59,417 - INFO -    Island 2: 17 programs, best=0.5246, avg=0.4399, diversity=107.48, gen=14 (best: bb8a3276-35dc-4e31-97c2-cb6e7fa52872)
+2026-12-06 17:44:59,417 - INFO -    Island 3: 13 programs, best=0.5246, avg=0.3666, diversity=100.85, gen=12 (best: 45e21356-4d7d-4520-9ced-d79452c122cd)
+2026-12-06 17:44:59,424 - INFO - Saved database with 65 programs to /Users/kamil/decode-chassis/results/EXP35/openevolve/checkpoints/checkpoint_55
+2026-12-06 17:44:59,425 - INFO - Saved best program at checkpoint 55 with metrics: combined_score=0.5246, ratio_deepseek_v3_35=0.4395, ratio_qwen3_235b_35=0.5163, ratio_llama31_70b_35=0.6988, ratio_deepseek_v32_35_128k=0.4775, feasible_unfavourable=False, capacity_tb=1.4400, bandwidth_tbs=76.8000, price_usd=259584.0000, power_kw=10.1600, power_kw_provisioned=13.9900, die_mm2=690.1000, usd_per_gbs=3.3800, capacity_bin=0.5792, cost_bw_bin=0.5145
+2026-12-06 17:44:59,425 - INFO - Saved checkpoint at iteration 55 to /Users/kamil/decode-chassis/results/EXP35/openevolve/checkpoints/checkpoint_55
+2026-12-06 17:45:10,505 - INFO - Iteration 56: Program e99c944f-7f87-4457-be00-d0d4bce12619 (parent: aba5cd34-10c3-4ec5-8def-daa4738eb7ce) completed in 17.63s
+2026-12-06 17:45:10,505 - INFO - Metrics: combined_score=0.5246, ratio_deepseek_v3_35=0.4395, ratio_qwen3_235b_35=0.5163, ratio_llama31_70b_35=0.6988, ratio_deepseek_v32_35_128k=0.4775, feasible_unfavourable=0.0000, capacity_tb=1.4400, bandwidth_tbs=76.8000, price_usd=259584.0000, power_kw=10.1600, power_kw_provisioned=13.9900, die_mm2=690.1000, usd_per_gbs=3.3800, capacity_bin=0.5792, cost_bw_bin=0.5145
+2026-12-06 17:45:16,437 - INFO - Iteration 57: Program 4e5e18f6-0f95-452e-8186-41fd35613b85 (parent: 745b0191-acb5-4ea9-b2f8-06c99373e1f2) completed in 17.01s
+2026-12-06 17:45:16,437 - INFO - Metrics: combined_score=0.5001, ratio_deepseek_v3_35=0.4192, ratio_qwen3_235b_35=0.4324, ratio_llama31_70b_35=0.5548, ratio_deepseek_v32_35_128k=0.6222, feasible_unfavourable=1.0000, capacity_tb=2.0480, bandwidth_tbs=61.4400, price_usd=155049.0000, power_kw=10.5600, power_kw_provisioned=13.9800, die_mm2=499.1000, usd_per_gbs=2.5200, capacity_bin=0.6557, cost_bw_bin=0.4510
+2026-12-06 17:45:28,582 - INFO - Iteration 59: Program e8648255-5d2a-4dec-bb3e-0979eafe0c4e (parent: bcdb1726-c882-4d10-b5d9-4337cdec6f02) completed in 12.15s
+2026-12-06 17:45:28,582 - INFO - Metrics: combined_score=0.5246, ratio_deepseek_v3_35=0.4395, ratio_qwen3_235b_35=0.5163, ratio_llama31_70b_35=0.6988, ratio_deepseek_v32_35_128k=0.4775, feasible_unfavourable=0.0000, capacity_tb=1.4400, bandwidth_tbs=76.8000, price_usd=259584.0000, power_kw=10.1600, power_kw_provisioned=13.9900, die_mm2=690.1000, usd_per_gbs=3.3800, capacity_bin=0.5792, cost_bw_bin=0.5145
+2026-12-06 17:45:38,693 - INFO - Iteration 58: Program 5dd1acfa-ebf2-497d-945a-c176488cb401 (parent: a8d3e0dd-33fb-44ec-bd92-622b7abcabe8) completed in 28.18s
+2026-12-06 17:45:38,693 - INFO - Metrics: combined_score=0.0000, error=infeasible: 40 DRAM dies of 115 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth, capacity_bin=0.0000, cost_bw_bin=0.0000
+2026-12-06 17:46:01,508 - INFO - Iteration 61: Program 120876cf-911e-44d7-a046-5b8ef598a02b (parent: 45e21356-4d7d-4520-9ced-d79452c122cd) completed in 22.81s
+2026-12-06 17:46:01,508 - INFO - Metrics: combined_score=0.0000, error=infeasible: 40 DRAM dies of 107 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth, capacity_bin=0.0000, cost_bw_bin=0.0000
+2026-12-06 17:46:07,712 - INFO - Iteration 60: Program 154cf147-8c65-4711-8e3e-5952360c80cb (parent: aba5cd34-10c3-4ec5-8def-daa4738eb7ce) completed in 39.12s
+2026-12-06 17:46:07,712 - INFO - Metrics: combined_score=0.0000, error=infeasible: 40 DRAM dies of 99 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth, capacity_bin=0.0000, cost_bw_bin=0.0000
+2026-12-06 17:46:07,712 - INFO - Checkpoint interval reached at iteration 60
+2026-12-06 17:46:07,712 - INFO - Island Status:
+2026-12-06 17:46:07,712 - INFO -  * Island 0: 17 programs, best=0.5246, avg=0.3478, diversity=94.40, gen=14 (best: b4d3760c-f25d-472d-8f19-cfb0a0288b43)
+2026-12-06 17:46:07,712 - INFO -    Island 1: 20 programs, best=0.5246, avg=0.4133, diversity=13.20, gen=17 (best: 0d48d5a0-de7d-481a-b7c1-57b7e73113dc)
+2026-12-06 17:46:07,712 - INFO -    Island 2: 19 programs, best=0.5246, avg=0.4212, diversity=108.13, gen=16 (best: bb8a3276-35dc-4e31-97c2-cb6e7fa52872)
+2026-12-06 17:46:07,712 - INFO -    Island 3: 15 programs, best=0.5246, avg=0.3511, diversity=101.28, gen=14 (best: 45e21356-4d7d-4520-9ced-d79452c122cd)
+2026-12-06 17:46:07,721 - INFO - Saved database with 71 programs to /Users/kamil/decode-chassis/results/EXP35/openevolve/checkpoints/checkpoint_60
+2026-12-06 17:46:07,721 - INFO - Saved best program at checkpoint 60 with metrics: combined_score=0.5246, ratio_deepseek_v3_35=0.4395, ratio_qwen3_235b_35=0.5163, ratio_llama31_70b_35=0.6988, ratio_deepseek_v32_35_128k=0.4775, feasible_unfavourable=False, capacity_tb=1.4400, bandwidth_tbs=76.8000, price_usd=259584.0000, power_kw=10.1600, power_kw_provisioned=13.9900, die_mm2=690.1000, usd_per_gbs=3.3800, capacity_bin=0.5792, cost_bw_bin=0.5145
+2026-12-06 17:46:07,721 - INFO - Saved checkpoint at iteration 60 to /Users/kamil/decode-chassis/results/EXP35/openevolve/checkpoints/checkpoint_60
+2026-12-06 17:46:10,160 - INFO - Iteration 62: Program 1e3c919f-623c-43d6-9b4b-3a3dcbd18930 (parent: 59b6f7a3-e2b9-45f5-ae73-a3ec7d06f9b8) completed in 8.66s
+2026-12-06 17:46:10,160 - INFO - Metrics: combined_score=0.5246, ratio_deepseek_v3_35=0.4395, ratio_qwen3_235b_35=0.5163, ratio_llama31_70b_35=0.6988, ratio_deepseek_v32_35_128k=0.4775, feasible_unfavourable=0.0000, capacity_tb=1.4400, bandwidth_tbs=76.8000, price_usd=259584.0000, power_kw=10.1600, power_kw_provisioned=13.9900, die_mm2=690.1000, usd_per_gbs=3.3800, capacity_bin=0.5792, cost_bw_bin=0.5145
+2026-12-06 17:46:27,829 - INFO - Iteration 64: Program 89b64384-47f8-4d6d-9198-1e7bc6f734c6 (parent: 968673c2-ff18-4675-b981-12d9cd8260f0) completed in 17.66s
+2026-12-06 17:46:27,829 - INFO - Metrics: combined_score=0.5246, ratio_deepseek_v3_35=0.4395, ratio_qwen3_235b_35=0.5163, ratio_llama31_70b_35=0.6988, ratio_deepseek_v32_35_128k=0.4775, feasible_unfavourable=0.0000, capacity_tb=1.4400, bandwidth_tbs=76.8000, price_usd=259584.0000, power_kw=10.1600, power_kw_provisioned=13.9900, die_mm2=690.1000, usd_per_gbs=3.3800, capacity_bin=0.5792, cost_bw_bin=0.5145

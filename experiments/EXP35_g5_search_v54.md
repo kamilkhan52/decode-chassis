@@ -1,6 +1,6 @@
 # EXP35 — G5: OpenEvolve search on evaluator v5.4, families compared only through the AISim hook
 
-Preregistered 2026-12-06 18:45 PT, Claude research worker, before any proposer call. Replaces the never-launched EXP19
+Preregistered 2026-12-06 17:31 PT, Claude research worker, before any proposer call. Replaces the never-launched EXP19
 (its seeds and evaluator are superseded by v5.3/v5.4). Plan item G5.
 
 ## Question

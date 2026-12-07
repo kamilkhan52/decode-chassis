@@ -1,6 +1,6 @@
 # EXP34 — the busiest-group term out of sample, and a group-size floor (Plan G4 → G5 objective)
 
-Preregistered 2026-12-06 17:45 PT, Claude research worker, before any prediction for the EXP33 designs was computed.
+Preregistered 2026-12-06 17:22 PT, Claude research worker, before any prediction for the EXP33 designs was computed.
 The AISim factors themselves are already known (`results/EXP33/hook.json`); what is not yet known is how well the
 analytic term predicts them.
 
@@ -53,7 +53,7 @@ Form 2 out of sample: the two 16- and 20-group points (n ≈ 14 and 11) miss on 
 
 Local, one process, under 5 CPU-minutes. No AISim run, no GPU.
 
-## Result (2026-12-06 17:55 PT)
+## Result (2026-12-06 17:23 PT)
 
 `nice python3 -B tools/exp34_oos.py` (under 1 s) → `results/EXP34/analysis.json`. The re-implemented batch search was
 asserted equal to form 2's on all 36 points [model against sim, AISim factors from EXP31 and EXP33].
@@ -78,7 +78,7 @@ top 5 designs of every generation and is the authority for every reported number
 Caveats: two Mooncake traces only; both sets use AISim's default routing; the term is in units of mean context and is
 assumed to transfer to the search cases' lengths; 16 allowed points is a small validation set.
 
-## Post-hoc check: v5.4 on the seeds (registered after the ruling, 18:15 PT; reported, changes the ruling's scope)
+## Post-hoc check: v5.4 on the seeds (registered after the ruling, 17:25 PT; reported, changes the ruling's scope)
 
 Implemented as evaluator v5.4 (`Params.skew_form = "trace"`, `group_floor = 20`, `search/evaluator.py` `SERVING_TERM`,
 `serving_params`; earlier experiment tools pin it off; 5 new tests, 201 pass). `tools/exp34_v54_seeds.py` scored the

@@ -232,7 +232,7 @@ fig = plt.figure(figsize=(17, FH))
 DS = 4.4                                    # drawing size, inches
 axA = fig.add_axes([0.005, 0.13, DS / 17, DS / FH])
 axB = fig.add_axes([0.285, 0.13, DS / 17, DS / FH])
-axC = fig.add_axes([0.655, 0.19, 0.34, 0.72])
+axC = fig.add_axes([0.635, 0.19, 0.338, 0.72])
 wA, rA, lA = draw(axA, G1, "", "#9a8fe3", "#e9e5fb")
 wB, rB, lB = draw(axB, G4, "", VIOLET, "#e9e5fb")
 cA, cB = 0.005 + DS / 34, 0.285 + DS / 34
@@ -261,7 +261,7 @@ bars = [("HGX\nB300", 1.0, "#3d3d3a", None),
         ("one\ndie", L31["custom_1die_36x20"]["corrected_best_layout"], "#9a8fe3", "//"),
         ("2×2\nsplit", L31["custom_2x2_48x16"]["corrected_best_layout"], VIOLET, "//"),
         ("GDDR7", L31["gddr7_leader"]["corrected_best_layout"], BLUE, "//")]
-xs = [0, 1.45, 2.55, 3.65, 5.1, 6.2, 7.3]
+xs = [0, 1.55, 2.8, 4.05, 5.6, 6.85, 8.1]
 for x, (lab, v, c, h) in zip(xs, bars):
     axC.bar(x, v, width=0.82, color=c if h is None else "white", edgecolor=c, hatch=h, lw=2.5)
     axC.text(x, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=22, color=INK,
@@ -273,10 +273,10 @@ axC.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
 axC.set_yticklabels(["0", "0.25", "0.5", "0.75", "1"], fontsize=21)
 axC.set_ylabel("Tokens per four-year $\n(HGX B300 = 1)", fontsize=21)
 axC.grid(axis="y", color=GRID)
-axC.set_xlim(-0.6, 7.85)
-for xm, lab in ((2.55, "evaluator, steady\nstate [model]"), (6.2, "real R1 traffic,\nbest layout [sim]")):
+axC.set_xlim(-0.55, 8.6)
+for xm, lab in ((2.8, "evaluator, steady\nstate [model]"), (6.85, "real R1 traffic,\nbest layout [sim]")):
     axC.text(xm, 0.83, lab, ha="center", va="bottom", fontsize=20, color=INK2, linespacing=1.0)
-axC.plot([4.375, 4.375], [0, 1.1], color="#c9c8bf", lw=1.5, ls=(0, (3, 3)))
+axC.plot([4.825, 4.825], [0, 1.1], color="#c9c8bf", lw=1.5, ls=(0, (3, 3)))
 
 save(fig, "fig_chiplet_explainer", tight=False)
 print(json.dumps(dict(

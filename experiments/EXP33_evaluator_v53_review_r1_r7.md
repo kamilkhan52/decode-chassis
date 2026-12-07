@@ -51,7 +51,7 @@ EXP31 layout re-pick) on the v5.3 custom best as the hook's first out-of-sample 
 
 Local, ≤ 3 niced workers, under 1 CPU-hour plus about 10 minutes of AISim. Zero GPU. Outputs `results/EXP33/`.
 
-## Result (written 2026-12-06 17:40 PT from the outputs of the 14:43 and 15:01 runs; that session ended at its limit
+## Result (written 2026-12-06 17:21 PT from the outputs of the 14:43 and 15:01 runs; that session ended at its limit
 before writing it up)
 
 Runs: `tools/exp33_rescore.py` (94 s) → `results/EXP33/analysis.json`; `tools/exp33_hook.py` (AISim, about 15 min) →

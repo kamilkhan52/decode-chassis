@@ -41,15 +41,20 @@ Or a custom memory die: memory "custom_dram" with a "device" dict instead of pin
            2 at 24 GT/s;
            advanced package: "d2d_tbps_per_mm": 1.3-3.2 (the DRAM side of the link is on a DRAM process, whose
            transistors limit it to about HBM3E's 9.8 Gb/s per pin)}
+  logic_split (custom_dram on the standard package only; default "1x1"): "1x1" | "1x2" | "2x2" | "1x4" splits the logic
+  die into that grid of chiplets, each at most 800 mm2, with 10 % of their area for die-to-die links, die-to-die energy
+  for the memory traffic that crosses between chiplets, per-chiplet yield, test and attach cost; chiplets may grow up
+  to 30 % (paid) to gain edge for port windows, and each DRAM die's port window must lie on one chiplet's edge.
   units_per_chip then counts DRAM dies per chip (max 64; the package area limits it further; the dies sit in rings
   around the chip within the link's reach, and the first ring cannot use the chip edge taken by SerDes lanes). The die-to-die link must
   fit on one edge of the DRAM die, and the evaluator prices the die by its area at the 2026 DRAM price per Gb with a
   custom-die premium (no discount for densities above DDR5's). The DRAM-side link circuits are built on the DRAM process
   and take 5.5x the logic-side PHY area; each die attached risks the package (0.2 % per die at mid), and outer-ring dies
   must reach the chip within the link's reach, including any sideways offset past the chip's corners. On the standard
-  package every die needs its own port window on its face of the chip, within 21.92 mm of routed centreline (25 mm bump
-  to bump); DRAM dies are at most 2.5:1. Link energy is charged per raw bit in both directions (idle lanes at 15 % of
-  peak) plus 0.1 W standby per die, and packages above 50 x 50 mm pay a substrate premium.
+  package every die needs its own port window on its face of the chip, within 21.42 mm of routed centreline (25 mm bump
+  to bump, less a 0.5 mm lane-length margin); DRAM dies are at most 2.5:1. Link energy is charged per raw bit in both directions (idle lanes at 15 % of
+  peak) plus 0.1 W standby per die, and packages above 50 x 50 mm pay a substrate premium. A standard package may be
+  at most 8,100 mm2 (90 x 90 mm) with no side longer than 105 mm.
 Optionally, each chip may carry a second, different commodity memory type that holds the KV cache, while the first
 memory ("memory", which may be custom_dram) then holds only the weights:
   second_memory: {"memory": ..., "pin_rate_gbps": ..., "units_per_chip": ..., "capacity_gb_per_unit": ...} with the same
@@ -72,7 +77,10 @@ draw at most 1,400 W (the most a shipping cooled device takes). The score is the
 chassis's decode tokens per second per dollar of four-year cost divided by HGX B300's, at 35 tokens/s per user, under
 the reference overhead assumptions (53 us per layer, memory efficiency 0.62): DeepSeek-R1, Qwen3-235B and
 Llama-3.1-70B at 8k input context, and DeepSeek-V3.2 (sparse attention) at 128k input context, where capacity for
-the KV cache matters. Higher is better; 1.0 is parity with the GPU. The program must not import modules, open files
+the KV cache matters. At 8k context the score charges real traffic: when attention runs data-parallel in groups of
+chips, every step waits for the group holding the longest requests (sampled from production traces), so few sequences
+per group cost throughput, and layouts with fewer than 20 sequences per attention group are not used; tensor-parallel
+attention has no groups. The best designs are also replayed on the production traces in a serving simulator. Higher is better; 1.0 is parity with the GPU. The program must not import modules, open files
 or call eval/exec. Answer with SEARCH/REPLACE diffs only."""
 
 

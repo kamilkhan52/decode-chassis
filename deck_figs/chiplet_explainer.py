@@ -22,12 +22,8 @@ from matplotlib.patches import Polygon, Rectangle
 
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "tools"))
-import search.device as dv  # noqa: E402
-
-dv.RULESET = "v5.1"          # experiment 30's rules (the current default v5.3 adds experiment 33's corrections)
-from search import evaluator as ev  # noqa: E402
-from search.device import memory_entry  # noqa: E402
-import model.chassis as Ch  # noqa: E402
+import search.device as dv  # noqa: E402   (geometry helpers only; evaluator.py and model/ are not imported)
+import yaml  # noqa: E402
 
 
 def close(value, expected, tol, what):
@@ -39,42 +35,49 @@ def close(value, expected, tol, what):
 E30 = json.loads((RES / "EXP30/analysis.json").read_text())["best_by_split"]
 E31 = json.loads((RES / "EXP31/analysis.json").read_text())["rows"]
 L31 = json.loads((RES / "EXP31/layouts.json").read_text())
-SURV = json.loads((RES / "EXP14/s3_best_survivor.json").read_text())["design"]
+_ENV = yaml.safe_load((REPO / "data/tech_envelope.yaml").read_text())
+ENV = {e["name"]: e for sec, rows in _ENV.items() if sec != "meta" for e in rows}     # as search/evaluator.py envelope()
+INP = yaml.safe_load((REPO / "data/chassis_inputs_v3.yaml").read_text())
+SERDES_MM = INP["fabric"]["serdes_shoreline_mm"]["mid"]    # mm of logic edge per SerDes lane
+D0 = INP["silicon"]["defect_per_cm2"]["mid"]               # defects per cm² (Poisson yield)
+MAX_DIE = INP["silicon"]["max_die_mm2"]                    # 800 mm² single-die limit
+LANES = 24                                                 # serdes_lanes of every EXP30 grid design (tools/exp30_split_grid.py)
 
 
-def design(p):
-    sp = p["split"]
-    return {**SURV, "device": dict(package="standard", die_capacity_gbit=18.0, bit_density_gbit_mm2=0.25,
-                                   bandwidth_per_die_gbs=120.0, link_rate_gts=p["rate"]),
-            "units_per_chip": p["units"], "chips": p["chips"], "flop_per_byte": p["fpb"], "serdes_lanes": 24,
-            "logic_split": sp}
+def wafers_per_good_die(area):
+    """model/chassis.py die cost: gross dies per 300 mm wafer, Poisson yield (as search/evaluator.py
+    _die_cost_per_wafer_usd); checked against the chiplet cost ratio archived in results/EXP30."""
+    r = 150.0
+    dpw = math.pi * r * r / area - math.pi * 2 * r / math.sqrt(2 * area)
+    return 1.0 / (dpw * math.exp(-area / 100 * D0))
 
 
 def geometry(key):
-    """Evaluator build of the EXP30 best design for this split: outline, DRAM die, edge, and the score check."""
-    p = E30[key]["point"]
-    v = ev.validate(design(p))
-    s = ev.score(v)
-    close(s["combined_score"], E30[key]["score"]["combined_score"], 5e-5, f"{key} score")
-    b, I = ev.build_design(v)
-    x = memory_entry(v["device"], ev.envelope())
-    fp = b["floorplan"]
-    f = dv.D2D_AREA_FRAC["mid"] if key != "1x1" else 0.0
-    grow = b.get("chiplet_area_growth") or 1.0
-    outline_mm2 = b["die_mm2"] * (1 + f) * grow
+    """Archived EXP30 best design for this split (results/EXP30/analysis.json) plus the DRAM die from device.py."""
+    e = E30[key]
+    p, fp = e["point"], e["floorplan"]
+    dev = dict(package="standard", die_capacity_gbit=18.0, bit_density_gbit_mm2=0.25, bandwidth_per_die_gbs=120.0,
+               link_rate_gts=p["rate"])                    # the EXP30 grid's device (tools/exp30_split_grid.py)
+    x = dv.memory_entry(dev, ENV)
+    k = dv.SPLITS[key][0]
+    f = dv.D2D_AREA_FRAC["mid"] if k > 1 else 0.0
+    grow = e.get("chiplet_area_growth") or 1.0
+    base = e["score"]["die_mm2"]
+    outline_mm2 = base * (1 + f) * grow
     W, H = dv.split_outline(outline_mm2, key)
-    # circuitry alone (the die before it is grown for edge): same build with the edge rule switched off
-    I2 = json.loads(json.dumps(I))
-    I2["silicon"]["usable_perimeter"] = 1e6
-    D = Ch.Design(v["memory"], v["units_per_chip"], v["capacity_gb_per_unit"], v["flop_per_byte"], v["serdes_lanes"],
-                  v["chips"])
-    circuits = Ch.build(D, "mid", I2)["die_mm2"]
     aspect = fp["aspect"]
     dram = x["dram_die_mm2"]["mid"]
     w, L = math.sqrt(dram / aspect), math.sqrt(dram * aspect)
-    return dict(p=p, b=b, fp=fp, W=W, H=H, w=w, L=L, link=x["edge_mm"], res=ev._reserved_edge(v, I, "mid"),
-                edge_need=b["die_edge_mm"], circuits=circuits, outline_mm2=outline_mm2, k=dv.SPLITS[key][0],
-                chiplet_mm2=outline_mm2 / dv.SPLITS[key][0], f=f, grow=grow)
+    res = LANES * SERDES_MM
+    edge_need = p["units"] * x["edge_mm"] + res
+    # the logic outline must match the archived package (W + 2 rings × (L + gap)); die_mm2 is archived to 0.1 mm²,
+    # so take the exact outline from the archived package side
+    ring = 2 * fp["rings"] * (L + dv.GAP_MM)
+    close(W + ring, fp["outline_mm"][0], 0.01, f"{key} package side")
+    W, H = fp["outline_mm"][0] - ring, fp["outline_mm"][1] - ring
+    outline_mm2 = W * H
+    return dict(p=p, fp=fp, W=W, H=H, w=w, L=L, link=x["edge_mm"], res=res, edge_need=edge_need, base=base,
+                outline_mm2=outline_mm2, k=k, chiplet_mm2=outline_mm2 / k, f=f, grow=grow, score=e["score"])
 
 
 def assign(g):
@@ -151,6 +154,9 @@ def to_xy(face, W, H, u, v):
     return -W / 2 - v, u
 
 
+EXT = 48.0   # mm, half-extent of each drawing (both packages fit: 84.6 and 93.4 mm)
+
+
 def draw(ax, g, title, col, light):
     W, H, w, L = g["W"], g["H"], g["w"], g["L"]
     rings, worst, faces = assign(g)
@@ -195,14 +201,14 @@ def draw(ax, g, title, col, light):
                 x0, y0 = -W / 2 + i * s, -H / 2 + j * s
                 ax.add_patch(Rectangle((x0 + seam / 2, y0 + seam / 2), s - seam, s - seam, facecolor=col,
                                        edgecolor="none", zorder=5))
-    # usable edge (85 % of each face, centred) in a light tone: where the memory ports sit
+    # usable edge (85 % of each face, centred) in orange: where the memory ports sit
     for f in range(4):
         a = W if f < 2 else H
         u0, u1 = -a * dv.USABLE_PERIMETER / 2, a * dv.USABLE_PERIMETER / 2
         p0, p1 = to_xy(f, W, H, u0, 0.0), to_xy(f, W, H, u1, 0.0)
-        ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color=light, lw=4.5, zorder=6, solid_capstyle="butt")
-    ax.set_xlim(-ow / 2 - 1, ow / 2 + 1)
-    ax.set_ylim(-oh / 2 - 1, oh / 2 + 1)
+        ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color="#e08a1e", lw=4.5, zorder=6, solid_capstyle="butt")
+    ax.set_xlim(-EXT, EXT)          # same extent on both drawings: same scale
+    ax.set_ylim(-EXT, EXT)
     ax.set_aspect("equal")
     ax.axis("off")
     return worst, rings, longest
@@ -212,36 +218,40 @@ apply()
 G1, G4 = geometry("1x1"), geometry("2x2")
 assert E31["custom_1die_36x20"]["score"] == E30["1x1"]["score"]["combined_score"]
 assert E31["custom_2x2_48x16"]["score"] == E30["2x2"]["score"]["combined_score"]
-usable_one_800 = 4 * math.sqrt(800) * dv.USABLE_PERIMETER     # 800 mm² die limit: data/chassis_inputs_v3.yaml max_die_mm2
+# the chiplet cost rule reproduces the archived ratio (search/evaluator.py _chiplet_cost_ratio)
+close(4 * wafers_per_good_die(G4["chiplet_mm2"]) / wafers_per_good_die(G4["base"]), E30["2x2"]["chiplet_cost_ratio"],
+      1e-4, "chiplet cost ratio")
+usable_one_800 = 4 * math.sqrt(MAX_DIE) * dv.USABLE_PERIMETER
 one_die_48 = (G4["edge_need"] / (4 * dv.USABLE_PERIMETER)) ** 2          # square die that 48 dies' edge would need
 edge_2x2 = 2 * (G4["W"] + G4["H"]) * dv.USABLE_PERIMETER
 edge_1 = 2 * (G1["W"] + G1["H"]) * dv.USABLE_PERIMETER
-d0 = 0.10   # mid defect density per cm² (data/chassis_inputs_v3.yaml silicon.defect_per_cm2)
-cost_vs_one = 4 * ev._die_cost_per_wafer_usd(G4["chiplet_mm2"], d0) / ev._die_cost_per_wafer_usd(one_die_48, d0)
+cost_vs_one = 4 * wafers_per_good_die(G4["chiplet_mm2"]) / wafers_per_good_die(one_die_48)
 
-fig = plt.figure(figsize=(17, 6.3))
-axA = fig.add_axes([0.0, 0.0, 0.265, 0.80])
-axB = fig.add_axes([0.275, 0.0, 0.29, 0.80])
-axC = fig.add_axes([0.655, 0.20, 0.34, 0.72])
+FH = 5.9
+fig = plt.figure(figsize=(17, FH))
+DS = 4.4                                    # drawing size, inches
+axA = fig.add_axes([0.005, 0.13, DS / 17, DS / FH])
+axB = fig.add_axes([0.285, 0.13, DS / 17, DS / FH])
+axC = fig.add_axes([0.655, 0.19, 0.34, 0.72])
 wA, rA, lA = draw(axA, G1, "", "#9a8fe3", "#e9e5fb")
 wB, rB, lB = draw(axB, G4, "", VIOLET, "#e9e5fb")
-
-T = dict(fontsize=22, color=INK, ha="center", va="bottom", linespacing=1.05)
-fig.text(0.1325, 0.985, f"One logic die (best allowed)", fontweight="bold", va="top", ha="center", fontsize=23,
-         color=INK)
-fig.text(0.1325, 0.905, f"{G1['outline_mm2']:,.0f} mm², {G1['p']['units']} memory dies", va="top", ha="center",
-         fontsize=22, color=INK2)
-fig.text(0.42, 0.985, f"Four chiplets (2×2)", fontweight="bold", va="top", ha="center", fontsize=23, color=INK)
-fig.text(0.42, 0.905, f"4 × {G4['chiplet_mm2']:,.0f} mm², {G4['p']['units']} memory dies", va="top", ha="center",
-         fontsize=22, color=INK2)
+cA, cB = 0.005 + DS / 34, 0.285 + DS / 34
+fig.text(cA, 0.995, f"One logic die", fontweight="bold", va="top", ha="center", fontsize=23, color=INK)
+fig.text(cA, 0.925, f"{G1['outline_mm2']:,.0f} mm², {G1['p']['units']} memory dies", va="top", ha="center",
+         fontsize=21, color=INK2)
+fig.text(cB, 0.995, f"Four chiplets (2×2)", fontweight="bold", va="top", ha="center", fontsize=23, color=VIOLET)
+fig.text(cB, 0.925, f"4 × {G4['chiplet_mm2']:,.0f} mm², {G4['p']['units']} memory dies", va="top", ha="center",
+         fontsize=21, color=INK2)
 LB = dict(fontsize=21, ha="center", va="center", zorder=10)
 axA.text(0, 0, f"edge\n{edge_1:.0f} mm", color="white", fontweight="bold", **LB)
 axB.text(0, 0, f"edge\n{edge_2x2:.0f} mm", color="white", fontweight="bold",
          bbox=dict(facecolor=VIOLET, edgecolor="none", pad=2), **LB)
-for ax, g, wst in ((axA, G1, wA), (axB, G4, wB)):
+for c, g in ((cA, G1), (cB, G4)):
     ow, oh = g["fp"]["outline_mm"]
-    ax.text(0, -oh / 2 - 2.2, f"package {ow:.0f} mm · longest route {wst:.1f} mm", ha="center", va="top", fontsize=20,
-            color=INK2)
+    fig.text(c, 0.128, f"package {ow:.0f} mm square", ha="center", va="top", fontsize=20, color=INK2)
+assert abs(wA - wB) < 0.05
+fig.text(0.005, 0.0, f"Shaded: link reach {dv.REACH_BUMP_MM:.2f} mm from the logic edge · red: longest route, "
+         f"{max(wA, wB):.1f} mm · orange: usable edge (85 %) for link ports", ha="left", va="bottom", fontsize=20, color=INK2)
 
 # right: score bars, HGX B300 = 1
 bars = [("HGX\nB300", 1.0, "#3d3d3a", None),
@@ -251,33 +261,33 @@ bars = [("HGX\nB300", 1.0, "#3d3d3a", None),
         ("one\ndie", L31["custom_1die_36x20"]["corrected_best_layout"], "#9a8fe3", "//"),
         ("2×2\nsplit", L31["custom_2x2_48x16"]["corrected_best_layout"], VIOLET, "//"),
         ("GDDR7", L31["gddr7_leader"]["corrected_best_layout"], BLUE, "//")]
-xs = [0, 1.35, 2.35, 3.35, 4.7, 5.7, 6.7]
+xs = [0, 1.45, 2.55, 3.65, 5.1, 6.2, 7.3]
 for x, (lab, v, c, h) in zip(xs, bars):
-    axC.bar(x, v, width=0.78, color=c if h is None else "white", edgecolor=c, hatch=h, lw=2.5)
-    axC.text(x, v + 0.02, f"{v:.2f}" if x else "1", ha="center", va="bottom", fontsize=22, color=INK,
+    axC.bar(x, v, width=0.82, color=c if h is None else "white", edgecolor=c, hatch=h, lw=2.5)
+    axC.text(x, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=22, color=INK,
              fontweight="bold" if "2×2" in lab else None)
 axC.set_xticks(xs)
-axC.set_xticklabels([b[0] for b in bars], fontsize=19, linespacing=0.95)
+axC.set_xticklabels([b[0] for b in bars], fontsize=20, linespacing=0.95)
 axC.set_ylim(0, 1.16)
 axC.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
 axC.set_yticklabels(["0", "0.25", "0.5", "0.75", "1"], fontsize=21)
 axC.set_ylabel("Tokens per four-year $\n(HGX B300 = 1)", fontsize=21)
 axC.grid(axis="y", color=GRID)
-axC.set_xlim(-0.6, 7.2)
-for xm, lab in ((2.35, "evaluator, steady\nstate [model]"), (5.7, "real R1 traffic,\nbest layout [sim]")):
-    axC.text(xm, 0.83, lab, ha="center", va="bottom", fontsize=19, color=INK2, linespacing=1.0)
-axC.plot([4.02, 4.02], [0, 1.1], color="#c9c8bf", lw=1.5, ls=(0, (3, 3)))
+axC.set_xlim(-0.6, 7.85)
+for xm, lab in ((2.55, "evaluator, steady\nstate [model]"), (6.2, "real R1 traffic,\nbest layout [sim]")):
+    axC.text(xm, 0.83, lab, ha="center", va="bottom", fontsize=20, color=INK2, linespacing=1.0)
+axC.plot([4.375, 4.375], [0, 1.1], color="#c9c8bf", lw=1.5, ls=(0, (3, 3)))
 
 save(fig, "fig_chiplet_explainer", tight=False)
 print(json.dumps(dict(
     one_die=dict(outline_mm2=round(G1["outline_mm2"], 1), units=G1["p"]["units"], chips=G1["p"]["chips"],
-                 circuits_mm2=round(G1["circuits"], 1), edge_need_mm=round(G1["edge_need"], 2),
+                 edge_need_mm=round(G1["edge_need"], 2),
                  usable_edge_mm=round(edge_1, 2), package_mm=[round(z, 1) for z in G1["fp"]["outline_mm"]],
                  worst_mm=round(wA, 3), rings=rA),
-    split_2x2=dict(base_mm2=round(G4["b"]["die_mm2"], 1), outline_mm2=round(G4["outline_mm2"], 1),
-                   chiplet_mm2=round(G4["chiplet_mm2"], 1), chiplet_no_growth_mm2=round(G4["b"]["die_mm2"] * 1.1 / 4, 1),
+    split_2x2=dict(base_mm2=round(G4["base"], 1), outline_mm2=round(G4["outline_mm2"], 1),
+                   chiplet_mm2=round(G4["chiplet_mm2"], 1), chiplet_no_growth_mm2=round(G4["base"] * (1 + G4["f"]) / 4, 1),
                    growth=G4["grow"], units=G4["p"]["units"], chips=G4["p"]["chips"],
-                   circuits_mm2=round(G4["circuits"], 1), edge_need_mm=round(G4["edge_need"], 2),
+                   edge_need_mm=round(G4["edge_need"], 2),
                    usable_edge_mm=round(edge_2x2, 2), package_mm=[round(z, 1) for z in G4["fp"]["outline_mm"]],
                    worst_mm=round(wB, 3), rings=rB, chiplet_cost_ratio_file=E30["2x2"]["chiplet_cost_ratio"],
                    package_mm2_file=E30["2x2"]["package_mm2"]),

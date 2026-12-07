@@ -20,7 +20,7 @@ from dataclasses import dataclass, asdict, replace
 
 import yaml
 
-from model import memory_attach
+from model import fabric, memory_attach
 from model.gpu_baseline import fitted_params
 from model.gpu_step import Params, max_batch, step_time
 
@@ -62,6 +62,7 @@ class Design:
     # (memory, units per chip, GB per unit, placement "kv" | "latent"). The first memory then holds the weights only.
     mem2: tuple | None = None
     serial: memory_attach.SerialAttach | None = None
+    fabric: str = "switch"
 
     def label(self) -> str:
         t = f", NAND {self.nand[0]} {self.nand[1]} ch x {self.nand[2]} dies" if self.nand else ""
@@ -69,6 +70,8 @@ class Design:
             t += f", KV on {self.mem2[1]} {self.mem2[0]} units of {self.mem2[2]:g} GB ({self.mem2[3]})"
         if self.serial:
             t += f", {self.serial.profile} ({self.serial.dimms_per_endpoint} DIMMs per endpoint)"
+        if self.fabric != "switch":
+            t += f", {self.fabric}"
         return (f"{self.chips} chips x {self.units} {self.mem} units of {self.cap_gb:g} GB, "
                 f"{self.flop_per_byte:g} FLOP/B, {self.lanes} lanes{t}")
 
@@ -105,6 +108,13 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS, *,
         bw2 = u2 * M2["unit_gbs"] * 1e9
     fp8 = d.flop_per_byte * (bw + bw2)                        # FLOP/s per chip (per byte/s of all its memory)
     lanes = d.lanes if d.chips > 1 else 0
+    direct = None
+    if d.fabric != "switch":
+        if d.fabric not in fabric.OPTIONS:
+            return None
+        direct = fabric.build(d.fabric, d.chips, lanes, F, scen)
+        if direct is None:
+            return None
     area = (g(S["base_mm2"]) + memory_phy_mm2 + lanes * g(F["serdes_mm2_per_lane"])
             + fp8 / 1e12 / g(S["fp8_tflops_per_mm2"]))
     # Pad-limited dies: memory interfaces and SerDes need die edge. Grow the die until its usable perimeter fits.
@@ -141,7 +151,8 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS, *,
     if port:
         p_mem = port["host_phy_w"] + port["host_protocol_w"]
         remote_w = port["endpoint_w"] + port["dram_w"]
-    p_link = lanes * 2 * F["lane_gbs"] * 1e9 * 8 * g(F["serdes_pj_per_bit"]) * 1e-12
+    per_lane_w = 2 * F["lane_gbs"] * 1e9 * 8 * g(F["serdes_pj_per_bit"]) * 1e-12
+    p_link = (direct.max_degree * direct.lanes_per_link if direct else lanes) * per_lane_w
     chip_w = p_compute + p_mem + p_link + 20 + nx["w"]
     # Board area: package (die + 25 mm margin each side) plus memory footprint.
     pkg_mm2 = (math.sqrt(area) + 50) ** 2
@@ -149,8 +160,13 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS, *,
     if port:
         board_mm2 += port["board_mm2"]
     n = d.chips
-    switch_lanes = n * lanes
-    power = n * (chip_w + remote_w) + switch_lanes * g(F["switch_w_per_lane"]) + g(Y["host_w"])
+    switch_lanes = 0 if direct else n * lanes
+    direct_lane_links = direct.links * direct.lanes_per_link if direct else 0
+    # Identical chips carry the worst-case package rating. Chassis power counts both endpoints of each live link.
+    chip_total_w = n * (chip_w + remote_w)
+    if direct:
+        chip_total_w += 2 * direct_lane_links * per_lane_w - n * p_link
+    power = chip_total_w + switch_lanes * g(F["switch_w_per_lane"]) + g(Y["host_w"])
     board_m2 = n * board_mm2 / 1e6
     if power > E["power_w"] or board_m2 > E["rack_units"] * g(E["board_m2_per_u"]):
         return None
@@ -158,7 +174,8 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS, *,
         chips=n * chip_usd,
         memory=n * mem_usd,
         boards=board_m2 * g(Y["board_usd_per_m2"]) + n * (chip_w + remote_w) * g(Y["vrm_usd_per_w"]),
-        fabric=switch_lanes * g(F["switch_usd_per_lane"]),
+        fabric=(direct_lane_links * g(F["direct"]["copper_usd_per_lane_link"]) if direct
+                else switch_lanes * g(F["switch_usd_per_lane"])),
         host=g(Y["host_usd"]),
         power_cooling=power * g(Y["psu_cooling_usd_per_w"]),
         mechanical=g(Y["mechanical_usd"]),
@@ -170,6 +187,8 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS, *,
     dev = dict(bw=bw, cap=mem_gb * 1e9, fp4=2 * fp8, fp8=fp8, bf16=fp8 / 2,
                link=max(lanes, 1) * F["lane_gbs"] * 1e9, scaleout=max(lanes, 1) * F["lane_gbs"] * 1e9,
                nvl_domain=n, hopper=False)
+    if direct:
+        dev["fabric"] = direct
     if kv:
         dev["kv_tier"] = kv
     if M2:
@@ -292,8 +311,13 @@ def below_group_floor(width: int, dpattn: bool, attn_tp, batch: float, P: Params
     return groups >= 2 and batch / groups < P.group_floor
 
 
+def layout_ok(dev: dict, width: int, dpattn: bool, attn_tp: int | None, pp: int = 1) -> bool:
+    direct = dev.get("fabric")
+    return direct is None or direct.layout_ok(width, (attn_tp or 1) if dpattn else width, pp)
+
+
 def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target: float, P: Params,
-             moe: bool | None = None, drafts: tuple = (0,), d_tokens: float | None = None) -> dict | None:
+             moe: bool | None = None, drafts: tuple = (0,), d_tokens: float | None = None, *, single_stage: bool = False) -> dict | None:
     """Best layout of one built design at a per-user speed. Returns tokens/s for the whole chassis.
     drafts: MTP draft depths to try (EXP03); the best depth wins for each layout.
     d_tokens: with a NAND latent-KV tier, decode tokens per write of a sequence's KV (EXP09; default 1,024)."""
@@ -308,7 +332,7 @@ def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target
         # A chip with two memories may run each layout with or without two-microbatch overlap (model/gpu_step.py);
         # the serving software picks whichever is faster, as it picks the MTP depth.
         evs = [evaluate({**b, "device": {**dev, "pool2": {**dev["pool2"], "overlap": ov}}}, model_key, prec, isl, osl,
-                        tpot_target, P, moe, drafts, d_tokens) for ov in (False, True)] if "overlap" not in dev["pool2"] else None
+                        tpot_target, P, moe, drafts, d_tokens, single_stage=single_stage) for ov in (False, True)] if "overlap" not in dev["pool2"] else None
         if evs is not None:
             evs = [dict(e, overlap=ov) for e, ov in zip(evs, (False, True)) if e]
             return max(evs, key=lambda e: e["tok_s"]) if evs else None
@@ -319,7 +343,10 @@ def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target
             opts += [(gw, False, None)] + [(gw, True, a) for a in _widths(gw) if a < gw]
         for ep, dp, a in opts:
             # Replicas of width gw if the model fits in gw chips; otherwise pipeline the layers over all groups.
-            for pp, dr in itertools.product(sorted({1, groups}), drafts):
+            stages = [1] if single_stage or dev.get("fabric") else sorted({1, groups})
+            for pp, dr in itertools.product(stages, drafts):
+                if not layout_ok(dev, gw, dp, a, pp):
+                    continue
                 bmax = max_batch(dev, model_key, prec, gw, dp, ctx_max, pp=pp, attn_tp=a)
                 if dev.get("kv_tier"):
                     bmax = min(bmax, _tier_life_batch(dev, model_key, prec, gw, ep, dp, a, ctx, tpot_target, P, dr))

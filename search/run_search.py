@@ -18,9 +18,9 @@ from search.oe_identity import check_identity
 ROOT = Path(__file__).resolve().parents[1]
 SYSTEM = """You improve a Python program whose function design() returns a decode-only LLM inference chassis built from
 contemporary parts: many identical custom chips, each wired to its own memory devices, joined by Ethernet-style SerDes
-lanes through switches, in the space and power of one HGX B300 server (10 rack units, 14 kW).
+lanes, in the space and power of one HGX B300 server (10 rack units, 14 kW).
 
-design() must return a dict with exactly these keys:
+design() must return a dict with these required keys:
   memory: "gddr7" | "lpddr5x" | "ddr5_rdimm" | "socamm2"
   pin_rate_gbps: per-pin data rate inside the sourced envelope (gddr7 28-30, but at most 28 with 6 GB clamshell;
                  lpddr5x 8.533-10.7, but at most 9.6 with 16 GB per channel; socamm2 8.533-9.6; ddr5_rdimm 4.8-8.0)
@@ -30,6 +30,10 @@ design() must return a dict with exactly these keys:
   flop_per_byte: FP8 FLOP/s per byte/s of the chip's memory bandwidth, 10-2000
   serdes_lanes: integer 1-64 (112G lanes per chip)
   chips: integer 1-256
+Optional fabric: "switch" (default), "torus2d", "mesh2d", or "fullmesh_groups". Direct variants wire whole
+112G lanes per physical link, with the lane budget divided among a chip's maximum degree, and must pass passive
+copper reach. Grid layouts must tile the fabric, and attention groups must tile each replica. Full-mesh groups
+are isolated and at most 8 chips wide. Direct variants run single-stage decode under the current topology model.
 Or a custom memory die: memory "custom_dram" with a "device" dict instead of pin_rate_gbps and capacity_gb_per_unit:
   device: {"package": "standard" (organic substrate, UCIe-S-class link) | "advanced" (silicon interposer, UCIe-A class),
            "die_capacity_gbit": 8-32, "bit_density_gbit_mm2": 0.17-0.565 (DRAM process; a wider datapath costs density),

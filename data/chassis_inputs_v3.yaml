@@ -84,6 +84,17 @@ fabric:
   switch_usd_per_lane: {low: 81, mid: 139, high: 344, tag: estimate,
                         note: "800G switch port $450/850/1,500 (box only; SN5600/Tomahawk 5 retail / 64) plus cable $200/260/1,250 per 800G link, / 8 lanes (assets/prices_additions_2026-12-04b{.csv,_notes.md})"}
   switch_w_per_lane: {low: 1.0, mid: 1.5, high: 2.5, tag: estimate, note: "51.2T switch ~550-800 W / 512 lanes"}
+  direct:                             # EXP37: docs/lit/K1_switchless_fabrics.md
+    hop_us: {low: 0.50, mid: 0.80, high: 1.10}
+    copper_usd_per_lane_link: {low: 21, mid: 32, high: 43}
+    grid_pitch_m: 0.22
+    clique_max_route_m: 0.90
+    end_loss_db: 8.0
+    cable_db_per_m: 10.0
+    max_route_m: 2.0
+    max_loss_db: 28.0
+    xsr_max_loss_db: 11.5
+    xsr_pj_per_bit: {low: 1.55, mid: 1.63, high: 1.71}
   # Collective latency relative to the NVLink values fitted in EXP01 (sensitivity, see EXP02).
   coll_latency_factor: {low: 0.5, mid: 1.0, high: 2.0, tag: estimate}
 

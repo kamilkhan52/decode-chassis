@@ -1,0 +1,13 @@
+custom_dram switch: 0.5243, held out 0.4651, four year cost 323458
+custom_dram torus2d: 0.4430, held out 0.4603, four year cost 266166
+custom_dram mesh2d: 0.3820, held out 0.3755, four year cost 263777
+custom_dram fullmesh_groups: 0.3913, held out 0.4400, four year cost 264967
+custom_dram single_stage_switch: 0.5243, held out 0.4560, four year cost 323458
+gddr7 switch: 0.5001, held out 0.4496, four year cost 221540
+gddr7 torus2d: 0.3495, held out 0.3814, four year cost 164248
+gddr7 mesh2d: 0.3081, held out 0.3419, four year cost 162456
+gddr7 fullmesh_groups: 0.2473, held out 0.0000, four year cost 160252
+gddr7 single_stage_switch: 0.5001, held out 0.4391, four year cost 221540
+real 4.79
+user 4.74
+sys 0.03

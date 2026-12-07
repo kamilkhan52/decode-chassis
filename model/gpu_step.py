@@ -374,19 +374,29 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
     # Workers larger than the NVLink domain (HGX: 8 GPUs) cross the scale-out network instead.
     link_peak = hw["link"] if tp <= hw.get("nvl_domain", 8) else hw["scaleout"]
     link = link_peak * P.eta_link
+    direct = hw.get("fabric")
+    collective = direct.collective(tp, a) if direct else None
+    extra_startup = 0.0
     h = m["hidden"]
     t_comm, n_coll, n_a2a = 0.0, 0, 0
     if a > 1:                                                     # all-reduces inside each attention group
         n_coll = 2 * m["layers"]
         msg = T * a / n * h * 2.0
-        t_comm = n_coll * (2 * (a - 1) / a * msg / link)
+        reduce_link = collective.reduce_bytes_s * P.eta_link if collective else link
+        t_comm = n_coll * (2 * (a - 1) / a * msg / reduce_link)
+        if collective:
+            extra_startup += n_coll * collective.reduce_steps * direct.hop_s
     if dpattn and tp > 1 and m["type"] == "moe":
         n_a2a = 2 * p.n_moe_layers
         k = m["active_experts"]
         ranks = n * (1 - (1 - 1 / n) ** k) * (n - 1) / n    # distinct remote GPUs per token (dispatch is deduplicated)
         disp_b = 0.5625 if pr.expert_rate == "fp4" else 1.0  # activations sent in the expert GEMM precision
         per_layer = T / n * ranks * h * (disp_b + 2.0)       # dispatch + BF16 combine
-        t_comm += p.n_moe_layers * per_layer / link
+        shuffle_link = collective.shuffle_bytes_s * P.eta_link if collective else link
+        t_comm += p.n_moe_layers * per_layer / shuffle_link
+        if collective:
+            extra_startup += n_a2a * collective.diameter * direct.hop_s
+    t_comm += extra_startup
     t_fixed = (m["layers"] * P.tau_layer + n_coll * P.tau_coll + n_a2a * P.tau_a2a) * (h / 7168) ** P.tau_hidden_exp
 
     # Prefill interference in aggregated serving.

@@ -13,3 +13,6 @@ results/EXP*/**/out_*/prediction.json
 results/EXP20/**/out_*/requests.jsonl
 results/EXP20/**/*.tmp
 .deck_pub/
+# Fidelity replays keep their compact per-run JSON, tables and runtime metadata.
+results/fidelity/cache/**/out_*/execution-events.jsonl
+results/fidelity/cache/**/out_*/prediction.json

@@ -10,6 +10,7 @@ chassis built from contemporary parts:
      "flop_per_byte": float,          # FP8 FLOP/s per byte/s of the chip's memory bandwidth (10..2000)
      "serdes_lanes": int,             # 112G scale-up lanes per chip (1..64)
      "chips": int,                    # chips in the 10U, 14 kW box (1..256)
+     "fabric": "switch" | "torus2d" | "mesh2d" | "fullmesh_groups",  # EXP37, optional
      # optional (v3, 2026-12-05 session 8): a second, commodity memory type on every chip that holds the KV cache,
      "second_memory": {"memory", "pin_rate_gbps", "units_per_chip", "capacity_gb_per_unit"},
      "placement": "kv" | "latent"}    # "latent": DeepSeek-V3.2's index keys stay with the weights (default "kv")
@@ -170,6 +171,12 @@ def validate(d: dict, E: dict | None = None) -> dict:
     """Check types, ranges and envelope; return a normalised design. Raises ValueError on any violation."""
     E = E or envelope()
     out = _validate_one(d, E)
+    from model import fabric
+    kind = d.get("fabric", "switch")
+    if kind not in fabric.OPTIONS:
+        raise ValueError(f"fabric must be one of {fabric.OPTIONS}")
+    if kind != "switch":
+        out["fabric"] = kind
     if d.get("second_memory") is not None:
         s2 = d["second_memory"]
         if not isinstance(s2, dict):
@@ -354,7 +361,7 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
         I["envelope"]["power_w"] = 1e12
     lanes = d["serdes_lanes"]
     D = Ch.Design(d["memory"], d["units_per_chip"], d["capacity_gb_per_unit"], d["flop_per_byte"], lanes, d["chips"],
-                  mem2=mem2)
+                  mem2=mem2, fabric=d.get("fabric", "switch"))
     b = Ch.build(D, scen, I)
     if b is not None and d["memory"] == "custom_dram":
         from search.device import floorplan, substrate_premium_usd, ATTACH_YIELD, SPLITS, D2D_AREA_FRAC
@@ -442,10 +449,10 @@ def gpu_reference(model: str, prec: str, u: int, scen: str = "mid", isl: int = I
 
 # ---------------------------------------------------------------- scoring
 
-def _ratio(b: dict, model: str, prec: str, u: int, P, scen: str, isl: int = ISL) -> tuple[float, dict | None]:
+def _ratio(b: dict, model: str, prec: str, u: int, P, scen: str, isl: int = ISL, *, single_stage: bool = False) -> tuple[float, dict | None]:
     from model.chassis import evaluate as ev_layout
     from model.gpu_baseline import drafts_for
-    ev = ev_layout(b, model, prec, isl, OSL, 1 / u, P, drafts=drafts_for(model, True))
+    ev = ev_layout(b, model, prec, isl, OSL, 1 / u, P, drafts=drafts_for(model, True), single_stage=single_stage)
     if not ev:
         return 0.0, None
     g = gpu_reference(model, prec, u, scen, isl)
@@ -474,7 +481,9 @@ def _why_infeasible(d: dict, I: dict, scen: str) -> str:
             return f"second_memory.units_per_chip above {lim2} for {s2['memory']}"
         mem2 = (s2["memory"], s2["units_per_chip"], s2["capacity_gb_per_unit"], d.get("placement", "kv"))
     b = Ch.build(Ch.Design(d["memory"], d["units_per_chip"], d["capacity_gb_per_unit"], d["flop_per_byte"],
-                           d["serdes_lanes"], d["chips"], mem2=mem2), scen, J)
+                           d["serdes_lanes"], d["chips"], mem2=mem2, fabric=d.get("fabric", "switch")), scen, J)
+    if b is None:
+        return "direct fabric cannot meet chip count, endpoint lanes or copper reach"
     why = []
     if d["memory"] == "custom_dram":
         from search.device import floorplan, SPLITS, D2D_AREA_FRAC
@@ -519,12 +528,15 @@ def provisioned_power_w(d: dict, price_shock: float = 1.0, per_chip: bool = Fals
 
 
 def score(d: dict, cases=SEARCH, scen: str = "mid", price_shock: float = 1.0, price_scen: str | None = None,
-          eta_attn: float | None = None, provisioning: bool = True) -> dict:
+          eta_attn: float | None = None, provisioning: bool = True, *, single_stage: bool = False,
+          fabric_hop_us: float | None = None, include_layouts: bool = False) -> dict:
     from dataclasses import replace
     from model.chassis import chassis_params
     b, I = build_design(d, scen, price_shock, price_scen)
     if b is None:
         return dict(combined_score=0.0, error=f"infeasible: {_why_infeasible(d, I, scen)}", capacity_bin=0.0, cost_bw_bin=0.0)
+    if fabric_hop_us is not None and b["device"].get("fabric"):
+        b["device"]["fabric"] = replace(b["device"]["fabric"], hop_s=fabric_hop_us * 1e-6)
     p_prov, chip_prov = provisioned_power_w(d, price_shock, per_chip=True)
     if provisioning and chip_prov > COOLED_DEVICE_W:
         return dict(combined_score=0.0, error=(f"infeasible: one chip package draws {chip_prov:.0f} W with unfavourable "
@@ -541,12 +553,14 @@ def score(d: dict, cases=SEARCH, scen: str = "mid", price_shock: float = 1.0, pr
     P = chassis_params(scen, tau_layer_us=tau, coll_factor=cf, eta_mem=em, I=I)
     if eta_attn is not None:
         P = replace(P, eta_attn=eta_attn)
-    per, logs = {}, []
+    per, logs, layouts = {}, [], {}
     for c in cases:
         model, prec, u, isl = _case(c)
         Pc = serving_params(P) if isl <= TERM_MAX_ISL else P
-        r, ev = _ratio(b, model, prec, u, Pc, price_scen or scen, isl)
-        per[_case_key(model, u, isl)] = round(r, 4)
+        r, ev = _ratio(b, model, prec, u, Pc, price_scen or scen, isl, single_stage=single_stage)
+        key = _case_key(model, u, isl)
+        per[key] = round(r, 4)
+        layouts[key] = ev
         logs.append(math.log(max(r, 1e-6)))
     gm = math.exp(sum(logs) / len(logs)) if all(v > 0 for v in per.values()) else 0.0
     cap_tb = b["mem_gb_total"] / 1e3
@@ -555,6 +569,7 @@ def score(d: dict, cases=SEARCH, scen: str = "mid", price_shock: float = 1.0, pr
     # at 98 % of the power cap and all failed it.
     b_hi, _ = build_design(d, "high", price_shock, "mid") if scen != "high" else (b, I)
     return dict(combined_score=round(gm, 4), **{f"ratio_{k}": v for k, v in per.items()},
+                **({"layouts": layouts} if include_layouts else {}),
                 feasible_unfavourable=b_hi is not None,
                 capacity_tb=round(cap_tb, 3), bandwidth_tbs=round(b["bw_total_tbs"], 2), price_usd=round(b["price_usd"]),
                 power_kw=round(b["power_w"] / 1e3, 2), power_kw_provisioned=round(p_prov / 1e3, 2),

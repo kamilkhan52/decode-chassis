@@ -44,6 +44,8 @@ def all_layouts(b, I):
         opts = [(1, False, None)] + ([(gw, False, None)] + [(gw, True, a) for a in C._widths(gw) if a < gw]
                                      if gw > 1 else [])
         for ep, dp, a in opts:
+            if not C.layout_ok(dev, gw, dp, a):
+                continue
             bmax = max_batch(dev, S["model"], S["prec"], gw, dp, ctx_max, pp=1, attn_tp=a)
             if bmax < 1:
                 continue

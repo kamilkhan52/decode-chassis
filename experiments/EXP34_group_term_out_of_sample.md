@@ -52,3 +52,28 @@ Form 2 out of sample: the two 16- and 20-group points (n ≈ 14 and 11) miss on 
 ## Budget
 
 Local, one process, under 5 CPU-minutes. No AISim run, no GPU.
+
+## Result (2026-12-06 17:55 PT)
+
+`nice python3 -B tools/exp34_oos.py` (under 1 s) → `results/EXP34/analysis.json`. The re-implemented batch search was
+asserted equal to form 2's on all 36 points [model against sim, AISim factors from EXP31 and EXP33].
+
+- **Form 2 out of sample: 10 of 12 within ±20%**, median |error| 7.5%; best layouts within 2.5% (one die −1.0%,
+  1×2 +2.5%). The two misses are the 16- and 20-group layouts on the tools trace (+29.7% and +30.5%). Not admitted
+  (EXP32's ruling stands), as predicted.
+- **Form 3 (floor of 20 sequences per group): passes.** All 16 allowed points within ±20% (11 in sample, 5 out of
+  sample; median |error| 3.7%, worst −12.7% on the GDDR7 tensor-parallel layout). Best allowed layout per custom design
+  within ±4.3% (out of sample −1.0% and +2.1%). The GDDR7 tensor-parallel best stays −10.8%, the bias this note accepted
+  in advance. My prediction (form 3 passes, the GDDR7 tensor-parallel point the largest allowed miss) was right.
+- **How strict the floor is.** n here is form 2's own batch at each trace's mean lengths with the term included, which
+  is smaller than the steady-state sequences per group EXP31 tabulated (for example 14.8 and 20.6 against 28 for the
+  40 × 16 design's 8-group layout). So the floor removes 20 of 36 points, including several within ±10%. That makes it
+  stricter than intended when the value 20 was picked from EXP31's tabulation. It only removes layout options, and every
+  removed layout loses on real traffic anyway, so it costs the search little; it is recorded, not changed.
+
+**Ruling (preregistered): G5's search objective is the steady-state score times the form-3 serving factor** (β = 1,
+excess tables from the two Mooncake traces in units of mean context, the floor of 20 sequences per group computed at
+each search case's own lengths with the term included, the layout chosen with the term). The AISim hook re-scores the
+top 5 designs of every generation and is the authority for every reported number and the final ranking.
+Caveats: two Mooncake traces only; both sets use AISim's default routing; the term is in units of mean context and is
+assumed to transfer to the search cases' lengths; 16 allowed points is a small validation set.

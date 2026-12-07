@@ -1,0 +1,77 @@
+# Fixed EXP39 geometry and allowances. See docs/lit/K3_chassis_routing.md for provenance.
+chassis:
+  board_mm: [432, 700]
+  compute_trays: 8
+  tray_pitch_mm: 44.45
+  switch_tray: 8
+  service_tray: 9
+  # [x_min, y_min, x_max, y_max], y measured back from the front panel.
+  rear_harness_mm: [20, 600, 412, 695]
+  front_power_and_coolant_mm: [20, 45, 412, 180]
+  package_y_mm: 315
+  compute_launch_y_mm: 385
+  same_tray_guide_y_mm: 415
+  switch_launch_y_mm: 530
+  switch_package_mm: [216, 475]
+  gddr7_x_mm: [54, 162, 270, 378]
+  custom_dram_x_mm: [108, 324]
+  gddr7_package_side_mm: 44
+  compute_escape_add_mm: 15
+  switch_escape_add_mm: 15
+  switch_package_edge_offset_mm: 32
+  cable_slack_multiplier: 1.12
+  cable_end_reliefs_mm: 40
+  pcb_end_relief_mm: 15
+  pair_diameter_mm: {low: 1.1, mid: 1.5, high: 2.2}
+  pair_packing_fraction: {low: 0.55, mid: 0.45, high: 0.35}
+stackups:
+  # Allocation of copper layers by function, not a supplier build-up.
+  gddr7_compute: {memory_signal: 6, fabric_signal: 2, other_signal: 2, reference_or_power: 10}
+  custom_compute: {fabric_signal: 4, other_signal: 4, reference_or_power: 8}
+  switch: {fabric_signal: 8, other_signal: 4, reference_or_power: 12}
+  passive_pcb_backplane: {fabric_signal: 10, other_signal: 2, reference_or_power: 12}
+  ddr5_reference: {memory_signal: 8, fabric_signal: 2, other_signal: 2, reference_or_power: 12}
+  cxl_reference: {memory_signal: 6, cxl_signal: 4, other_signal: 2, reference_or_power: 12}
+  # Slice capacity near the compute socket or switch, using routing pitch including spacing.
+  fabric_corridor_mm: {gddr7_compute: 24, custom_compute: 24, switch: 96, passive_pcb_backplane: 392}
+  fabric_pair_pitch_mm: 0.8
+  parallel_wire_pitch_mm: 0.25
+  gddr_cac_wire_equivalents_per_channel: 20
+  ddr_cac_wire_equivalents_per_channel: 24
+  gddr_strobe_wire_equivalents_per_channel: 16
+  ddr_strobe_wire_equivalents_per_channel: 20
+channel:
+  board_delay_ns_per_m: 6.5
+  cable_delay_ns_per_m: 4.8
+  budget_112g_db: 28.0
+  xsr_reference_db: 11.5
+  budget_pcie6_db: 32.0
+  reserve_db: 2.0
+  # Insertion loss evaluated per signal at the protocol's Nyquist frequency.
+  # Package allocations are explicit. Cable term is bulk, with launches counted separately.
+  pcb_112g_db_per_m: {low: 35, mid: 54, high: 80}
+  cable_112g_db_per_m: {low: 7, mid: 10, high: 14}
+  flyover_mate_db: {low: 0.5, mid: 1.0, high: 1.6}
+  backplane_mate_db: {low: 0.8, mid: 1.5, high: 2.2}
+  via_112g_db: {low: 0.15, mid: 0.35, high: 0.65}
+  package_112g_db: {low: 1.0, mid: 2.0, high: 3.0}
+  pcb_pcie6_db_per_m: {low: 25, mid: 35, high: 50}
+  package_pcie6_db_ends: {low: 5, mid: 10, high: 16.5}
+  via_pcie6_db: {low: 0.12, mid: 0.25, high: 0.5}
+memory:
+  gddr7_radial_mm: 43
+  gddr7_tangential_mm: [-27, -9, 9, 27]
+  gddr7_pkg_mm: [14, 12]
+  gddr7_esc_and_tuning_mm: 10
+  dimm_slot_mm: [133, 10]
+  ddr5_guide_dq_mm: 101.6
+  ddr5_guide_cac_mm: 254.0
+  ddr5_slot_pin_allowance_mm: 50
+  ddr5_escape_allowance_mm: 10
+  ddr5_direct_tap_mm: [-15, -9, -3, 3, 9, 15]
+  ddr5_direct_slot_offsets_mm: [35, 47, 59, 71, 83, 95]
+  cxl_controller_pkg_mm: [25, 49]
+  cxl_controller_x_mm: [73, 216, 359]
+  cxl_controller_y_mm: 442
+  cxl_slot_offsets_mm: [35, 47]
+  cxl_trace_allowance_mm: 15

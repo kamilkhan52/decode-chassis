@@ -345,6 +345,24 @@ def _octilinear(radial: float, lateral: float) -> float:
     return max(radial, lateral) + (math.sqrt(2) - 1) * min(radial, lateral)
 
 
+def _matching_at(cost: list[list[float]], threshold: float) -> dict[int, int] | None:
+    """Match ports to slots at a fixed threshold. Return slot index by port."""
+    by_slot = {}
+
+    def augment(port, seen):
+        for slot, length in enumerate(cost[port]):
+            if length <= threshold + 1e-12 and slot not in seen:
+                seen.add(slot)
+                if slot not in by_slot or augment(by_slot[slot], seen):
+                    by_slot[slot] = port
+                    return True
+        return False
+
+    if all(augment(port, set()) for port in range(len(cost))):
+        return {port: slot for slot, port in by_slot.items()}
+    return None
+
+
 def _bottleneck_match(cost: list[list[float]], limit: float) -> float | None:
     """Exact bottleneck assignment of every row (port) to a distinct column (slot): the smallest worst cost <= limit,
     or None. Binary search on the threshold with augmenting-path matching (ports <= ~20, slots <= ~80)."""
@@ -353,25 +371,12 @@ def _bottleneck_match(cost: list[list[float]], limit: float) -> float | None:
         return 0.0
     vals = sorted({c for row in cost for c in row if c <= limit + 1e-9})
 
-    def ok(t):
-        match = {}
-
-        def aug(i, seen):
-            for j, c in enumerate(cost[i]):
-                if c <= t + 1e-12 and j not in seen:
-                    seen.add(j)
-                    if j not in match or aug(match[j], seen):
-                        match[j] = i
-                        return True
-            return False
-        return all(aug(i, set()) for i in range(n))
-
-    if not vals or not ok(vals[-1]):
+    if not vals or _matching_at(cost, vals[-1]) is None:
         return None
     lo, hi = 0, len(vals) - 1
     while lo < hi:
         mid = (lo + hi) // 2
-        if ok(vals[mid]):
+        if _matching_at(cost, vals[mid]) is not None:
             hi = mid
         else:
             lo = mid + 1
@@ -425,7 +430,8 @@ def _segment_ports(a: float, n: int, ns: int, usable: float, res: float, link_ed
 
 
 def _ports_floorplan_rect(W: float, H: float, units: int, w: float, L: float, link_edge_mm: float,
-                          reserved_edge_mm: float, usable: float, reach: float, segs=(1, 1, 1, 1)) -> dict | None:
+                          reserved_edge_mm: float, usable: float, reach: float, segs=(1, 1, 1, 1),
+                          *, geometry: bool = False) -> dict | None:
     """v5 (C1): place `units` dies of tangential width w and radial depth L in rings around a square logic die of side
     a; each face has evenly spaced port windows over its usable strip, less its share of the reserved edge (put at the
     strip's high end, and ring-0 slots in front of it are removed); every die is matched to a distinct window on its
@@ -441,6 +447,7 @@ def _ports_floorplan_rect(W: float, H: float, units: int, w: float, L: float, li
         options.append([reserved_edge_mm * sp / sum(spare) for sp in spare])
     for split, res in enumerate(options):
         worst, rings_used, faces, fail = 0.0, 0, [], False
+        geometry_faces = []
         for f in range(4):
             a = faces_len[f]
             lo, hi = -a * usable / 2, a * usable / 2 - res[f]
@@ -489,10 +496,22 @@ def _ports_floorplan_rect(W: float, H: float, units: int, w: float, L: float, li
             clear = min((hi - (x + w / 2) for (k_, x, r) in slots if k_ == 0 and res[f] > 0), default=None)
             faces.append(dict(ports=n, pitch_mm=round(pitch, 3), worst_mm=round(t, 3), spare_slots=spare,
                               reserve_clearance_mm=None if clear is None else round(clear, 3)))
+            if geometry:
+                used = [slot for slot in slots if slot[0] <= need]
+                lengths = [[_octilinear(r, abs(x - p)) for _, x, r in used] for p in ports]
+                threshold = _bottleneck_match(lengths, reach)
+                assignment = _matching_at(lengths, threshold)
+                geometry_faces.append(dict(face=f, reserve_mm=res[f], usable_end_mm=hi, links=[
+                    dict(port_mm=p, ring=used[j][0], slot_mm=used[j][1], radial_mm=used[j][2],
+                         centreline_mm=lengths[i][j])
+                    for i, p in enumerate(ports) for j in (assignment[i],)
+                ]))
         if fail:
             continue
         cand = dict(worst_mm=worst, rings=rings_used, per_face=faces, reserve_split=("two faces", "four faces",
                                                                                    "by spare strip")[split])
+        if geometry:
+            cand["geometry"] = geometry_faces
         if best is None or (cand["rings"], cand["worst_mm"]) < (best["rings"], best["worst_mm"]):
             best = cand
     return best

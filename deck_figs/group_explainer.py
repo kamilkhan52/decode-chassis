@@ -84,9 +84,9 @@ def typical(g, n):
 
 
 apply()
-fig = plt.figure(figsize=(17.0, 6.2))
-gs = fig.add_gridspec(1, 3, width_ratios=[1.0, 1.0, 1.55], wspace=0.28, left=0.075, right=0.995, top=0.84,
-                      bottom=0.25)
+fig = plt.figure(figsize=(17.0, 5.8))
+gs = fig.add_gridspec(1, 3, width_ratios=[0.82, 0.82, 1.75], wspace=0.30, left=0.08, right=0.995, top=0.835,
+                      bottom=0.355)
 G_DRAW = 4
 for k, n in enumerate((4, 32)):
     ax = fig.add_subplot(gs[0, k])
@@ -105,7 +105,7 @@ for k, n in enumerate((4, 32)):
     ax.set_ylim(0, top * 1.34)
     ax.text(-0.5, top * 1.035, f"step waits here: +{100 * (top - mean) / mean:.0f} %", color=RED, fontsize=21,
             va="bottom", ha="left")
-    ax.text(-0.5, mean * 1.02, "average", color=INK2, fontsize=20, va="bottom", ha="left",
+    ax.text(3.45, mean * 1.02, "average", color=INK2, fontsize=20, va="bottom", ha="right",
             bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.0))
     ax.set_xticks(range(G_DRAW), [str(g + 1) for g in range(G_DRAW)], fontsize=20)
     ax.set_xlabel("attention group", fontsize=20)
@@ -117,13 +117,13 @@ for k, n in enumerate((4, 32)):
         ax.set_ylabel("KV held by group\n(thousand tokens)", fontsize=21)
     print(f"diagram n={n}: seed {seed}, busiest {top:.0f}k, mean {mean:.0f}k, excess {100 * (top - mean) / mean:.1f} %")
 
-fig.text(0.27, 0.955, "Four attention groups, contexts drawn from the Mooncake chat trace", ha="center",
-         fontsize=22, color=INK2)
+fig.text(0.5 * (fig.axes[0].get_position().x0 + fig.axes[1].get_position().x1), 0.955,
+         "Four attention groups, contexts drawn from the Mooncake chat trace", ha="center", fontsize=21, color=INK2)
 
 # ---- right: extra KV of the busiest group in the experiment-31 layouts and HGX B300 ----
 ax = fig.add_subplot(gs[0, 2])
 names = {"custom_2x2_48x16": ("custom\n2×2 split", VIOLET), "custom_1die_36x20": ("custom\none die", VIOLET),
-         "gddr7_leader": ("GDDR7", BLUE)}
+         "gddr7_leader": ("GDDR7\nchassis", BLUE)}
 bars = []                                          # (label, colour, groups, sequences per group, AISim factor, own)
 for key, (label, col) in names.items():
     r = A31[key]
@@ -137,17 +137,18 @@ for key, (label, col) in names.items():
 bn = [next(x["concurrency"] for x in GP if x["target"] == "gpu" and x["trace"] == t and not x["mean"]) / B300_GROUPS
       for t in ("conv", "tool")]
 by = 100 * 0.5 * (e_over_n("conv", B300_GROUPS, bn[0]) + e_over_n("tool", B300_GROUPS, bn[1]))
-bars.append(("HGX B300", ORANGE, B300_GROUPS, sum(bn) / 2, None, True))
+bars.append(("HGX\nB300", ORANGE, B300_GROUPS, sum(bn) / 2, None, True))
 bars.sort(key=lambda b: b[3])
 for i, (label, col, g, n, f, own) in enumerate(bars):
     y = by if f is None else pct(g, n)
     ax.bar(i, y, width=0.68, color=(col if own else SURFACE), edgecolor=col, linewidth=3, hatch=(None if own else "//"))
     ax.text(i, y + 3, f"+{y:.0f} %", ha="center", va="bottom", fontsize=21, color=INK)
     if f is not None:
-        ax.text(i, -46, f"×{f:.2f}", ha="center", va="top", fontsize=21, color=RED, fontweight="bold")
+        ax.text(i, -0.37, f"×{f:.2f}", ha="center", va="top", fontsize=21, color=RED, fontweight="bold",
+                transform=ax.get_xaxis_transform())
     ntxt = f"{bn[0]:.0f}–{bn[1]:.0f}" if f is None else f"{n:.0f}"
-    lab = label.replace("\n", " ") if "\n" not in label else label
-    ax.text(i, -6, f"{label}\n{g} × {ntxt}", ha="center", va="top", fontsize=17.5, color=col, linespacing=1.05)
+    ax.text(i, -0.04, f"{label}\n{g} × {ntxt}", ha="center", va="top", fontsize=19, color=col, linespacing=1.05,
+            transform=ax.get_xaxis_transform())
     print(f"{label.replace(chr(10), ' '):18s} {g} groups x {ntxt} -> +{y:.0f} %" + ("" if f is None else f", AISim x{f:.2f}"))
 ax.set_xticks([])
 ax.set_xlim(-0.6, len(bars) - 0.4)
@@ -157,7 +158,7 @@ ax.tick_params(labelsize=20)
 ax.grid(axis="y", color=GRID)
 ax.spines["bottom"].set_color(INK2)
 ax.set_ylabel("Busiest group’s extra KV\n(% of the average group)", fontsize=21)
-ax.set_title("Groups × sequences per group; hatched = re-laid with fewer groups", fontsize=18, color=INK2, pad=12)
-ax.text(-0.6, -62, "red: share of its score the design kept in the simulator, real traffic", fontsize=17.5,
-        color=RED, ha="left", va="top")
+ax.set_title("groups × sequences each; hatched: fewer, larger groups", fontsize=19, color=INK2, pad=12)
+ax.text(0.5, -0.50, "red: score kept on real traffic in the simulator", fontsize=19, color=RED, ha="center",
+        va="top", transform=ax.transAxes)
 save(fig, "fig_group_explainer", tight=False)

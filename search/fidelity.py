@@ -161,7 +161,13 @@ def serving_slowest(design: dict, workdir: pathlib.Path, modes=("balanced", "slo
     S = SERVING
     traces = tuple(traces or S["traces"])
     table = make_table(design, S["model"], S["prec"], S["isl"], S["osl"], S["u"])
-    g = grouped_tables(table)
+    a = table["attn_tp"]
+    if table["dpattn"] and a and table["replica_width_chips"] // a >= 2:
+        g = grouped_tables(table)
+    else:
+        # Tensor-parallel attention or one group: nothing to wait for, so both modes replay the plain table
+        # (as tools/exp31_layouts.py does for such layouts; EXP36, 2026-12-06).
+        g = dict(groups=1, ms_per_kv_token=None, tables={m: table for m in ("balanced", "slowest")})
     workdir.mkdir(parents=True, exist_ok=True)
     rp = _replay_module(workdir)
     paths = {}

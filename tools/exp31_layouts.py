@@ -40,8 +40,8 @@ def all_layouts(b, I):
     dev, n = b["device"], b["design"].chips
     ctx, ctx_max, target = S["isl"] + S["osl"] / 2, S["isl"] + S["osl"], 1 / S["u"]
     out = []
-    for gw in C._widths(n):
-        opts = [(1, False, None)] + ([(gw, False, None)] + [(gw, True, a) for a in C._widths(gw) if a < gw]
+    for gw in C.layout_widths(dev, n):
+        opts = [(1, False, None)] + ([(gw, False, None)] + [(gw, True, a) for a in C.layout_widths(dev, gw) if a < gw]
                                      if gw > 1 else [])
         for ep, dp, a in opts:
             if not C.layout_ok(dev, gw, dp, a):

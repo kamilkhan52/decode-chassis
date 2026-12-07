@@ -80,7 +80,7 @@ def pick(progs: list[dict], k: int) -> list[tuple[str, dict, dict]]:
     return out
 
 
-def hook(d: dict) -> dict:
+def hook(d: dict, *, include_layout_rows: bool = False) -> dict:
     """AISim serving check with layout re-pick. The check is anchored on the steady-state evaluator layout; if that
     layout pipelines over several stages (AISim's tables support one stage only), it is anchored on the best
     single-stage layout instead and the corrected score is scaled by that layout's steady rate ÷ the best rate."""
@@ -108,7 +108,8 @@ def hook(d: dict) -> dict:
         E.SERVING_TERM = True
     f = lay["best_factor"]
     return dict(hook_hash=h, v53=v53, anchor_layout=anchor, anchor_scale=round(scale, 4), best_layout=lay["best_layout"],
-                best_factor=f, corrected=round(v53 * scale * f, 4) if f else None)
+                best_factor=f, corrected=round(v53 * scale * f, 4) if f else None,
+                **({"layouts": lay["rows"]} if include_layout_rows else {}))
 
 
 def process(run: pathlib.Path, tag: str, pdir: pathlib.Path, k: int, out: pathlib.Path):

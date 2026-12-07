@@ -1,0 +1,167 @@
+{
+  "fabric": "torus2d",
+  "design": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 323.0,
+    "fabric": "torus2d"
+  },
+  "switched_score": 0.5818,
+  "hook_hash": "111907fb5b547ae6",
+  "v53": 0.4062,
+  "anchor_layout": null,
+  "anchor_scale": 1.0,
+  "best_layout": "w8_ep1_tp8",
+  "best_factor": 1.1118468713466063,
+  "corrected": 0.4516,
+  "layouts": [
+    {
+      "layout": "w8_ep1_tp8",
+      "steady_tok_s": 1994.6114258661867,
+      "steady_rel": 1.0,
+      "grouped": false,
+      "seqs_per_group": 14.247224468300008,
+      "traces": {
+        "conv": {
+          "trace_tok_s": 1685.3237414490495,
+          "concurrency": 56,
+          "window_share": 0.8318435390916064,
+          "qualified": true,
+          "factor": 1.082538034952968
+        },
+        "tool": {
+          "trace_tok_s": 1724.7842730485338,
+          "concurrency": 54,
+          "window_share": 0.7974449922522283,
+          "qualified": true,
+          "factor": 1.1419492206358783
+        }
+      },
+      "factor": 1.1118468713466063
+    },
+    {
+      "layout": "w16_ep1_tp16",
+      "steady_tok_s": 1788.4763977362495,
+      "steady_rel": 0.8966540422576692,
+      "grouped": false,
+      "seqs_per_group": 25.549662777972678,
+      "traces": {
+        "conv": {
+          "trace_tok_s": 1408.3541611416656,
+          "concurrency": 42,
+          "window_share": 0.8608389232058217,
+          "qualified": true,
+          "factor": 0.9046315011318113
+        },
+        "tool": {
+          "trace_tok_s": 1483.1961680075979,
+          "concurrency": 44,
+          "window_share": 0.8193062485967884,
+          "qualified": true,
+          "factor": 0.9819980008936094
+        }
+      },
+      "factor": 0.9425212600556148
+    },
+    {
+      "layout": "w32_ep32_dp4",
+      "steady_tok_s": 1348.6116850680992,
+      "steady_rel": 0.676127524178022,
+      "grouped": true,
+      "seqs_per_group": 4.8164702989664505,
+      "traces": {
+        "conv": {
+          "trace_tok_s": 779.5788994920499,
+          "concurrency": 23,
+          "window_share": 0.8763889790971803,
+          "qualified": true,
+          "factor": 0.5007487814900842
+        },
+        "tool": {
+          "trace_tok_s": 815.9661949938308,
+          "concurrency": 24,
+          "window_share": 0.8279601306610447,
+          "qualified": true,
+          "factor": 0.5402368139590571
+        }
+      },
+      "factor": 0.520118184940772
+    },
+    {
+      "layout": "w8_ep8_tp8",
+      "steady_tok_s": 1348.3393543423429,
+      "steady_rel": 0.6759909909554481,
+      "grouped": false,
+      "seqs_per_group": 9.630995378446528,
+      "traces": {
+        "conv": {
+          "trace_tok_s": 1182.290269889746,
+          "concurrency": 36,
+          "window_share": 0.8564653580628016,
+          "qualified": true,
+          "factor": 0.7594233404734558
+        },
+        "tool": {
+          "trace_tok_s": 1224.6407755712844,
+          "concurrency": 37,
+          "window_share": 0.8118032586165753,
+          "qualified": true,
+          "factor": 0.8108130396798869
+        }
+      },
+      "factor": 0.7846976150678275
+    },
+    {
+      "layout": "w32_ep1_tp32",
+      "steady_tok_s": 1314.5428675069531,
+      "steady_rel": 0.6590470958202274,
+      "grouped": false,
+      "seqs_per_group": 37.55836762427776,
+      "traces": {
+        "conv": {
+          "trace_tok_s": 944.3465366883097,
+          "concurrency": 28,
+          "window_share": 0.8779618335240866,
+          "qualified": true,
+          "factor": 0.606584372485154
+        },
+        "tool": {
+          "trace_tok_s": 1013.4093002974453,
+          "concurrency": 30,
+          "window_share": 0.848312260634677,
+          "qualified": true,
+          "factor": 0.6709604086396108
+        }
+      },
+      "factor": 0.6379608909933592
+    },
+    {
+      "layout": "w16_ep16_tp16",
+      "steady_tok_s": 1249.1345930419868,
+      "steady_rel": 0.626254606207088,
+      "grouped": false,
+      "seqs_per_group": 17.844779892443672,
+      "traces": {
+        "conv": {
+          "trace_tok_s": 1010.9517190581106,
+          "concurrency": 30,
+          "window_share": 0.8686268523096405,
+          "qualified": true,
+          "factor": 0.6493670387865818
+        },
+        "tool": {
+          "trace_tok_s": 1054.3443791882003,
+          "concurrency": 31,
+          "window_share": 0.8337594607456735,
+          "qualified": true,
+          "factor": 0.6980628017715608
+        }
+      },
+      "factor": 0.6732748134851496
+    }
+  ]
+}

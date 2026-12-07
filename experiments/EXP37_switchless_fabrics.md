@@ -45,3 +45,67 @@ Custom remains model-only in this work unit. AISim replays topology-aware step t
   19:18:57 PT project pause, preserving all finished result cells.
 - Prior [estimate]: full mesh best for GDDR7 if eight chips can hold the workload, torus best for custom if
   expert parallelism needs 16 chips. Cheap links cannot remove the bandwidth cost of crossing a narrow cut.
+
+## Model result
+
+[model, `results/EXP37/analysis.json`, evaluator and fabric implementation `383820f`.] Scores are the
+geometric mean of output tokens/s per four-year dollar relative to HGX B300. The search score includes
+the v5.4 attention-group term at its qualified lengths. Comparisons are within each memory family.
+
+| Design and fabric | Fabric parts USD | Four-year cost USD | Provisioned kW | Search score | Held-out score |
+|---|---:|---:|---:|---:|---:|
+| GDDR7, switch | 53,376 | 221,540 | 13.98 | 0.5001 | 0.4496 |
+| GDDR7, torus | 6,144 | 164,248 | 13.02 | 0.3495 | 0.3814 |
+| GDDR7, mesh | 4,992 | 162,456 | 12.92 | 0.3081 | 0.3419 |
+| GDDR7, groups of eight | 3,584 | 160,252 | 12.81 | 0.2473 | 0.0000 |
+| Custom 1×2, switch | 53,376 | 323,458 | 13.96 | 0.5243 | 0.4651 |
+| Custom 1×2, torus | 6,144 | 266,166 | 13.00 | 0.4430 | 0.4603 |
+| Custom 1×2, mesh | 4,608 | 263,777 | 12.88 | 0.3820 | 0.3755 |
+| Custom 1×2, groups of eight | 5,376 | 264,967 | 12.94 | 0.3913 | 0.4400 |
+
+Both switches exactly reproduce EXP35's search and steady scores. With the switch also limited to single stage,
+training scores stay the same and held-out scores are 0.4391 (GDDR7) and 0.4560 (custom). All six direct builds
+pass the provisioned 14 kW cap, and all six clear the 5% four-year cost reduction. All six miss the 90% search
+retention gate. The best direct fabric for each is the torus, with 69.9% search and 84.8% held-out retention for
+GDDR7, and 84.5% search and 99.0% held-out retention for custom. The held-out custom torus retains 101% against
+the matched single-stage switch. The one-workload exception on the training set is custom on DeepSeek-V3.2 at
+128k, where cheaper links improve the per-dollar score from 0.4773 to 0.5219 despite throughput falling from
+7,452 to 6,705 tok/s. GDDR7 with full-mesh groups returns no feasible held-out Kimi K2 layout at its speed target.
+
+The 4×8 GDDR7 torus keeps 150 GB/s of installed per-chip SerDes bandwidth in each direction. For a uniform
+whole-chassis expert shuffle, only 36.3 GB/s per chip is available before the link-efficiency factor, versus
+150 GB/s at the switch (4.13× longer bandwidth term). The modeled longest cable is 1.54 m (23.4 dB), an assumption
+K3 must replace. GDDR7's eight-chip groups can only use seven of twelve lanes per chip in the fixed design.
+The 4×4 custom torus has 140.6 GB/s of effective shuffle bandwidth per chip against 300 GB/s at the switch
+(2.13× longer bandwidth term). The mesh's narrower cuts halve the torus bandwidth in these two shapes. This
+explains why the result differs from the full-mesh prior, which focused on the switched GDDR7 leader's R1
+traffic layout and did not account for the sparse long-context case or the unused lanes.
+
+Varying latency across 0.50–1.10 µs holds the strongest GDDR7 score at 0.341–0.359 and custom at 0.436–0.450.
+The $21–43 copper cost band changes either torus's four-year cost by only ±$2,387. Even the lowest direct
+copper price raises their central scores only to 0.355 and 0.447. Under the assumed links, only the plain mesh
+screens for extra-short-reach energy, saving at most another 210 W (GDDR7) or 194 W (custom) in its central
+power estimate. Those savings do not compensate for its lower throughput. The primary model uses the same
+payload-rate PHY-power convention as the archival switched chassis.
+
+**Scope.** The screen uses estimated cable routing and uniform expert traffic. It does not include retimers,
+packet/schedule losses beyond the existing link efficiency, fabric-specific collective software optimization,
+or inter-clique bridges. It tests topology substitutions on fixed chips and lane budgets. These are model
+predictions for the tested choices, not hardware measurements or an optimization over switchless designs.
+
+## AISim result and decision
+
+[sim and model, `results/EXP37/hook.json` and `results/EXP35/analysis.json`.] The preregistered GDDR7
+torus replay finishes at **0.4516× HGX B300 per four-year dollar**, 77.6% of the switched GDDR7 reference
+(0.5818×). Six eligible single-stage layouts were replayed. The best uses four replicas of eight chips with
+tensor parallelism and no expert parallelism. Its steady-model score is 0.4062 with a 1.1118 traffic multiplier
+relative to B300. Both traces qualify (steady-window shares 83.2% and 79.7%) and carry 1,685 and 1,725 output
+tok/s in the replay. The correction uses the R1 trace adjustment on the four-workload steady score, following
+EXP35. AISim reads topology-aware analytic timing tables, so it checks the serving effect and leaves routing
+performance unvalidated. The GDDR7 torus misses the 95% replay retention gate. No fixed substitution qualifies
+for promotion. Keep the switched chassis as the reference; use direct variants as comparison cases in K3.
+The custom 128k exception remains a reason to explore bandwidth allocation or hybrid links after routing.
+
+A recompute reproduced all model cells exactly. A rerun from the AISim cache reproduced the same corrected
+score and recorded each layout's per-trace results. Full repository tests pass (207). The timed replay
+consumed 259.52 CPU seconds plus 4.77 CPU seconds for the final model run [measured, local `time -p`].

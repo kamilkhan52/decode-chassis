@@ -311,6 +311,13 @@ def below_group_floor(width: int, dpattn: bool, attn_tp, batch: float, P: Params
     return groups >= 2 and batch / groups < P.group_floor
 
 
+def layout_widths(dev: dict, chips: int) -> list[int]:
+    """Switched candidates use the historical widths; direct replicas and subgroups must tile."""
+    if not dev.get("fabric"):
+        return _widths(chips)
+    return [width for width in range(1, chips + 1) if chips % width == 0]
+
+
 def layout_ok(dev: dict, width: int, dpattn: bool, attn_tp: int | None, pp: int = 1) -> bool:
     direct = dev.get("fabric")
     return direct is None or direct.layout_ok(width, (attn_tp or 1) if dpattn else width, pp)
@@ -336,11 +343,11 @@ def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target
         if evs is not None:
             evs = [dict(e, overlap=ov) for e, ov in zip(evs, (False, True)) if e]
             return max(evs, key=lambda e: e["tok_s"]) if evs else None
-    for gw in _widths(n):
+    for gw in layout_widths(dev, n):
         groups = n // gw
         opts = [(1, False, None)]
         if moe and gw > 1:
-            opts += [(gw, False, None)] + [(gw, True, a) for a in _widths(gw) if a < gw]
+            opts += [(gw, False, None)] + [(gw, True, a) for a in layout_widths(dev, gw) if a < gw]
         for ep, dp, a in opts:
             # Replicas of width gw if the model fits in gw chips; otherwise pipeline the layers over all groups.
             stages = [1] if single_stage or dev.get("fabric") else sorted({1, groups})

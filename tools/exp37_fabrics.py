@@ -90,12 +90,12 @@ def main():
         key, winner = max(choices.items(), key=lambda kv: (kv[1]["train"]["combined_score"],
                                                           -kv[1]["hardware"]["price_usd"]))
         try:
-            h = hook(winner["design"])
+            h = hook(winner["design"], include_layout_rows=True)
         except (Exception, SystemExit) as e:
             h = dict(error=f"{type(e).__name__}: {e}")
         result = dict(fabric=key, design=winner["design"], switched_score=source["gddr7"]["corrected"], **h)
         write(OUT / "hook.json", result)
-        print(result, flush=True)
+        print({k: v for k, v in result.items() if k != "layouts"}, flush=True)
         return
 
     path = OUT / "analysis.json"

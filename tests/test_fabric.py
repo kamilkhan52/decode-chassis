@@ -42,6 +42,9 @@ def test_tile_wrap_and_bisection():
     assert not torus.layout_ok(6, 2)
     assert not torus.layout_ok(8, 3)
     assert not torus.layout_ok(8, 2, pp=2)
+    dev = {"fabric": topology("mesh2d", 12)}
+    assert chassis.layout_widths(dev, 12) == [1, 2, 3, 4, 6, 12]
+    assert chassis.layout_ok(dev, 6, True, 3)
 
 
 def test_clique_cannot_use_another_groups_ports():

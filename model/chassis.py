@@ -12,6 +12,7 @@ Numbers come from data/chassis_inputs.yaml; `scen` picks the low / mid / high va
 from __future__ import annotations
 
 import itertools
+import json
 from functools import lru_cache
 import math
 import pathlib
@@ -233,6 +234,64 @@ def skew_extra(t_attn: float, width: int, dpattn: bool, attn_tp, batch: float, c
     return t_attn * cv * expected_max_normal(groups) / math.sqrt(n)
 
 
+EXCESS_TABLE = ROOT / "results" / "EXP32" / "excess_table.json"
+
+
+@lru_cache(maxsize=None)
+def _excess_tables() -> tuple:
+    """EXP32 form-2 tables e(G, n) per trace, as ({(G, n): e}, sorted Gs, sorted ns) tuples."""
+    out = []
+    for t in json.loads(EXCESS_TABLE.read_text())["tables"].values():
+        e = {tuple(int(x) for x in k.split(",")): v for k, v in t["e"].items()}
+        out.append((e, sorted({g for g, _ in e}), sorted({n for _, n in e})))
+    return tuple(out)
+
+
+def _excess_one(e: dict, gs: list, ns: list, g: int, n: float) -> float:
+    """As tools/exp32_form2.py e_of: linear in n (clamped to the table), linear in log G between tabulated G."""
+    def at_g(gg):
+        n_ = min(max(n, ns[0]), ns[-1])
+        j = max(k for k in range(len(ns)) if ns[k] <= n_)
+        if j == len(ns) - 1:
+            return e[(gg, ns[j])]
+        f = (n_ - ns[j]) / (ns[j + 1] - ns[j])
+        return e[(gg, ns[j])] * (1 - f) + e[(gg, ns[j + 1])] * f
+    g = min(max(g, gs[0]), gs[-1])
+    if g in gs:
+        return at_g(g)
+    lo, hi = max(x for x in gs if x <= g), min(x for x in gs if x >= g)
+    f = (math.log(g) - math.log(lo)) / (math.log(hi) - math.log(lo))
+    return at_g(lo) * (1 - f) + at_g(hi) * f
+
+
+def trace_excess(groups: int, n: float) -> float:
+    """Expected excess of the busiest of `groups` groups of n in-flight sequences over the mean group, in units of the
+    mean context; mean of the two Mooncake traces (EXP32 form 2, EXP34)."""
+    tabs = _excess_tables()
+    return sum(_excess_one(e, gs, ns, groups, n) for e, gs, ns in tabs) / len(tabs)
+
+
+def group_extra(t_attn: float, width: int, dpattn: bool, attn_tp, batch: float, P: Params) -> float:
+    """Busiest-group step-time charge for the term selected in P (skew_form "trace": EXP34 form 3; else EXP32 form 1)."""
+    if P.skew_form != "trace":
+        return skew_extra(t_attn, width, dpattn, attn_tp, batch, P.skew_cv)
+    if not dpattn:
+        return 0.0
+    groups = width // (attn_tp or 1)
+    if groups < 2:
+        return 0.0
+    n = max(batch / groups, 1.0)
+    return t_attn * trace_excess(groups, n) / n
+
+
+def below_group_floor(width: int, dpattn: bool, attn_tp, batch: float, P: Params) -> bool:
+    """EXP34 form 3: a data-parallel attention layout needs at least P.group_floor sequences per group."""
+    if P.group_floor <= 0 or not dpattn:
+        return False
+    groups = width // (attn_tp or 1)
+    return groups >= 2 and batch / groups < P.group_floor
+
+
 def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target: float, P: Params,
              moe: bool | None = None, drafts: tuple = (0,), d_tokens: float | None = None) -> dict | None:
     """Best layout of one built design at a per-user speed. Returns tokens/s for the whole chassis.
@@ -272,7 +331,7 @@ def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target
                     s = step_time(dev, model_key, prec, gw, ep, dp, B, ctx, P, attn_tp=a, draft=dr)
                     # MTP drafting runs on the last pipeline stage, so with pp microbatches in flight it adds
                     # (pp - 1) x t_draft to the cycle (EXP03 independent review, finding 7; applies from EXP06).
-                    return (s.t_step + skew_extra(s.t_attn, gw, dp, a, B, P.skew_cv) + hop + (pp - 1) * s.t_draft) / s.accept
+                    return (s.t_step + group_extra(s.t_attn, gw, dp, a, B, P) + hop + (pp - 1) * s.t_draft) / s.accept
                 if t(1) > tpot_target:
                     continue
                 lo, hi = 1.0, float(bmax)
@@ -282,6 +341,8 @@ def evaluate(b: dict, model_key: str, prec: str, isl: int, osl: int, tpot_target
                     for _ in range(30):
                         mid = (lo + hi) / 2
                         lo, hi = (mid, hi) if t(mid) <= tpot_target else (lo, mid)
+                if below_group_floor(gw, dp, a, lo, P):
+                    continue
                 tp = t(lo)
                 # pp stages each hold one microbatch of lo sequences; replicas each run lo sequences.
                 tok_s = groups * lo / tp

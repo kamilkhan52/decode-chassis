@@ -11,6 +11,7 @@ from search import fidelity as F
 from exp30_split_grid import design
 from fidelity_run import write
 dv.RULESET = "v5.3"
+E.SERVING_TERM = False          # EXP33 ran on v5.3, before the v5.4 serving term
 dv._floorplan_cached.cache_clear()
 OUT = ROOT / "results" / "EXP33" / "hook.json"
 a29 = json.loads((ROOT / "results/EXP29/analysis.json").read_text())

@@ -85,6 +85,12 @@ class Params:
     # of a data-parallel attention layout for its busiest group (model/chassis.py evaluate). 0 = steady state with equal
     # contexts (every result before EXP32). Chassis layouts only; the B300 reference is unchanged.
     skew_cv: float = 0.0
+    # EXP34 (evaluator v5.4): "trace" charges the busiest data-parallel attention group with the trace-sampled excess
+    # of EXP32 form 2 (results/EXP32/excess_table.json, chat and tools traces at equal weight) instead of skew_cv.
+    # group_floor > 0 drops data-parallel attention layouts with fewer sequences per group (EXP34 form 3: 20).
+    # Defaults ("", 0) leave every earlier result unchanged.
+    skew_form: str = ""
+    group_floor: float = 0.0
 
     def as_dict(self) -> dict:
         return asdict(self)

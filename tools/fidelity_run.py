@@ -23,6 +23,7 @@ from search import fidelity as F  # noqa: E402
 from search import device as _dv  # noqa: E402
 
 _dv.RULESET = "v5.1"          # EXP31 ran on evaluator v5.1; its cache is keyed by that rule set
+E.SERVING_TERM = False        # EXP31 ran before the v5.4 serving term (EXP34)
 
 OUT = ROOT / "results" / "EXP31"
 

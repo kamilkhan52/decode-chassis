@@ -556,9 +556,10 @@ def test_v53_r4_d2d_energy():
     assert dv.d2d_pj_per_memory_bit("high") == pytest.approx(0.50 * 1.0 * (1 / 0.9375 + 0.15))
 
 
-def test_v53_commodity_scores_unchanged():
-    """GDDR7 leader keeps its v5.1 score (none of R1-R7 touches commodity memory)."""
+def test_v53_commodity_scores_unchanged(monkeypatch):
+    """GDDR7 leader keeps its v5.1 score (none of R1-R7 touches commodity memory). v5.3 = v5.4 without the serving term."""
     import json
+    monkeypatch.setattr(ev, "SERVING_TERM", False)
     a29 = json.loads((pathlib.Path(__file__).resolve().parents[1] / "results/EXP29/analysis.json").read_text())
     assert ev.score(ev.validate(a29["gddr7_leader"]["design"]))["combined_score"] == pytest.approx(0.5591, abs=1e-4)
 

@@ -85,6 +85,22 @@ COOLED_DEVICE_W = 1400.0
 PRE2025_DRAM_SHOCK = 0.375 / 2.9
 ENERGY_KEYS = re.compile(r"pj_per_bit|w_per_tflops|switch_w_per_lane|host_w")
 SETTING = ("mid", 53, 1.0, 0.62)          # reference: cost scenario, us per layer, collective factor, memory eff.
+
+# Evaluator v5.4 (EXP34, 2026-12-06): the search objective carries the busiest-attention-group serving term (EXP32 form 2,
+# trace-sampled excess, beta = 1) and drops data-parallel attention layouts with fewer than GROUP_FLOOR sequences per
+# group (form 3). The AISim fidelity hook stays the authority for reported numbers. False reproduces v5.3 and earlier.
+SERVING_TERM = True
+GROUP_FLOOR = 20.0
+# The term is validated only near the Mooncake traces' lengths (mean input 9.4k and 14.0k tokens). Cases with a longer
+# input (the 64k-128k sparse-attention cases) are scored without it: no trace exists at those lengths, and there the
+# term cut every family alike by about 3x (EXP34 post-hoc check, results/EXP34/v54_seeds.json).
+TERM_MAX_ISL = 32_768
+
+
+def serving_params(P):
+    """Chassis step parameters with the v5.4 serving term switched on (when SERVING_TERM)."""
+    from dataclasses import replace
+    return replace(P, skew_form="trace", group_floor=GROUP_FLOOR) if SERVING_TERM else P
 CACHE = ROOT / "results" / "S1" / "gpu_ref_v2.json"   # v2: corrected measured frontier (EXP06)
 MAX_SRC_BYTES = 20_000
 FORBIDDEN = re.compile(r"\b(import\s+(os|sys|subprocess|socket|shutil|pathlib|requests|urllib|ctypes|importlib)|"
@@ -528,7 +544,8 @@ def score(d: dict, cases=SEARCH, scen: str = "mid", price_shock: float = 1.0, pr
     per, logs = {}, []
     for c in cases:
         model, prec, u, isl = _case(c)
-        r, ev = _ratio(b, model, prec, u, P, price_scen or scen, isl)
+        Pc = serving_params(P) if isl <= TERM_MAX_ISL else P
+        r, ev = _ratio(b, model, prec, u, Pc, price_scen or scen, isl)
         per[_case_key(model, u, isl)] = round(r, 4)
         logs.append(math.log(max(r, 1e-6)))
     gm = math.exp(sum(logs) / len(logs)) if all(v > 0 for v in per.values()) else 0.0

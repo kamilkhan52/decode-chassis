@@ -1,65 +1,106 @@
 """fig_split_harden.png (EXP22): experts on a GDDR7 chassis beside the B300 fail the robustness gate.
 
-Per workload, (B300 + expert chassis) ÷ B300 alone, decode tokens per four-year $ at 35 tok/s per user, for the
-corrected central model, serial batches (no two-batch overlap, the worst preregistered single stress), the central
-model against the stronger B300 reference (measured frontier), and the combined timing + routing stress.
-Data: results/EXP22/audit.json -> workloads[i].settings[<setting>].best_ratio_4yr / best_ratio_stronger_b300.
+Rebuilt 6 Dec 2026 as absolute bars (Kamil: no ratio axes). Per workload, decode tokens/s per $1,000 of four-year cost
+(purchase + power) at 35 tok/s per user, for:
+  B300 alone (fitted model)       cases/<w>_35_central22.json  b300.per_4yr_usd
+  stronger B300 alone             audit.json settings.central22.strong_b300_tok_s ÷ B300 four-year cost
+                                  (cost = b300.tok_s / b300.per_4yr_usd of the central case; audit_exp22.py does the same)
+  B300 + chassis, central         cases/<w>_35_central22.json  best.per_4yr_usd
+  B300 + chassis, serial batches  cases/<w>_35_s1_no_pingpong.json  best.per_4yr_usd
+  B300 + chassis, combined stress cases/<w>_35_adv22.json  best.per_4yr_usd; its own B300 alone (the stress also makes
+                                  the GPU's attention faster) = the same file's b300.per_4yr_usd, drawn as a black tick.
+The preregistered pass mark (1.10 × the fitted B300 alone, audit.json admission_ratio) is checked here and stated on the
+slide, not drawn (it cluttered the bars).
+Every ratio implied by the bars is checked against audit.json (best_ratio_4yr, best_ratio_stronger_b300).
 """
+import json
+
 from fam_e_common import close, load
-from style import BLUE, BLUE_L, INK, INK2, MUTED, GRID, RED, SURFACE, apply, plt, save
-from matplotlib.ticker import FuncFormatter
+from style import BLUE, BLUE_L, INK, INK2, GRID, ORANGE, ORANGE_L, RED, RES, SURFACE, apply, plt, save
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
 
 apply()
 audit = load("EXP22/audit.json")
 assert audit["target_tok_s_per_user"] == 35, audit["target_tok_s_per_user"]
-NAMES = {("deepseek_v3", 8192): "DeepSeek-R1, 8k", ("deepseek_v32", 32768): "DeepSeek-V3.2, 32k",
-         ("deepseek_v32", 131072): "DeepSeek-V3.2, 128k", ("qwen3_235b", 8192): "Qwen3-235B, 8k"}
-TRACKS = [  # setting, field, legend label, marker, face, edge
-    ("central22", "best_ratio_4yr", "central", "o", BLUE, "white"),
-    ("s1_no_pingpong", "best_ratio_4yr", "serial batches", "s", "white", BLUE),
-    ("central22", "best_ratio_stronger_b300", "stronger B300", "D", "white", INK),
-    ("adv22", "best_ratio_4yr", "timing + routing stress", "X", RED, "white"),
-]
-EXPECT = {"central22/best_ratio_4yr": (1.230, 1.212, 1.067, 1.458),
-          "s1_no_pingpong/best_ratio_4yr": (0.843, 0.891, 0.879, 0.977),
-          "central22/best_ratio_stronger_b300": (0.796, 0.784, 0.690, 0.943),
-          "adv22/best_ratio_4yr": (0.659, 0.720, 0.731, 0.574)}
-BAR = 1.10
-close(audit["admission_ratio"], BAR, 1e-9, "EXP22 preregistered bar")
+BAR = close(audit["admission_ratio"], 1.10, 1e-9, "EXP22 preregistered bar")
+KEYS = {("deepseek_v3", 8192): ("deepseek_v3_8k", "DeepSeek-R1\n8k context"),
+        ("deepseek_v32", 32768): ("deepseek_v32_32k", "DeepSeek-V3.2\n32k context"),
+        ("deepseek_v32", 131072): ("deepseek_v32_128k", "DeepSeek-V3.2\n128k context"),
+        ("qwen3_235b", 8192): ("qwen3_235b_8k", "Qwen3-235B\n8k context")}
+# ratios the research hand-off quotes (PENDING_FROM_RESEARCH / EXP22 note); the bars must reproduce them
+EXPECT = {"central": (1.230, 1.212, 1.067, 1.458), "serial": (0.843, 0.891, 0.879, 0.977),
+          "stronger": (0.796, 0.784, 0.690, 0.943), "combined": (0.659, 0.720, 0.731, 0.574)}
 
-fig, ax = plt.subplots(figsize=(17, 6.0))
-rows = audit["workloads"]
-for i, w in enumerate(rows):
-    s = w["settings"]
-    vals = []
-    for setting, field, *_ in TRACKS:
-        v = s[setting][field]
-        close(v, EXPECT[f"{setting}/{field}"][i], 0.0015, f"{w['model']} {w['isl']} {setting} {field}")
-        vals.append(v)
-    ax.plot([min(vals), max(vals)], [i, i], color=BLUE_L, linewidth=14, solid_capstyle="round", zorder=1)
-    for (setting, field, label, mk, face, edge), v in zip(TRACKS, vals):
-        ms = 22 if mk == "o" else 19
-        ax.plot(v, i, marker=mk, linestyle="none", markersize=ms, markerfacecolor=face,
-                markeredgecolor=edge if mk != "s" else BLUE, markeredgewidth=3.0 if face == "white" else 2.0,
-                zorder=3 if mk != "o" else 4, label=label if i == 0 else None)
-    ax.text(vals[0] + 0.025, i, f"{vals[0]:.2f}×", va="center", ha="left", color=INK, fontsize=26, zorder=5,
-            bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1))
-    ax.text(min(vals) - 0.03, i, f"{min(vals):.2f}×", va="center", ha="right", color=INK2, fontsize=26)
 
-ax.axvline(1.0, color=INK2, linewidth=2.6, zorder=2)
-ax.axvline(BAR, color=RED, linewidth=2.6, linestyle=(0, (5, 3)), zorder=2)
-ax.text(1.0 - 0.01, -0.62, "parity", ha="right", va="center", color=INK2, fontsize=26)
-ax.text(BAR + 0.01, -0.62, f"preregistered bar {BAR:.2f}×", ha="left", va="center", color=RED, fontsize=26)
-ax.set_yticks(range(len(rows)), [NAMES[(w["model"], w["isl"])] for w in rows])
-ax.set_ylim(len(rows) - 0.5, -0.85)
-ax.set_xlim(0.40, 1.62)
-ax.set_xticks([0.5, 0.75, 1.0, 1.25, 1.5])
-ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}×"))
-ax.grid(axis="x", color=GRID)
-ax.spines["left"].set_visible(False)
-ax.tick_params(axis="y", length=0, pad=10, labelsize=27, labelcolor=INK)
-ax.set_xlabel("(B300 + expert chassis) ÷ B300 alone, tokens per four-year $ at 35 tok/s per user", fontsize=26)
-fig.legend(loc="upper center", ncol=4, bbox_to_anchor=(0.55, 1.0), fontsize=26, handletextpad=0.2,
-           columnspacing=1.2)
-fig.tight_layout(rect=(0, 0, 1, 0.89))
+def case(stem, setting):
+    return json.loads((RES / "EXP22" / "cases" / f"{stem}_35_{setting}.json").read_text())
+
+
+rows = []
+for i, w in enumerate(audit["workloads"]):
+    stem, label = KEYS[(w["model"], w["isl"])]
+    c, s1, adv = case(stem, "central22"), case(stem, "s1_no_pingpong"), case(stem, "adv22")
+    assert s1["b300"]["per_4yr_usd"] == c["b300"]["per_4yr_usd"], stem   # serial stress leaves the B300 unchanged
+    b300 = c["b300"]["per_4yr_usd"] * 1e3
+    cost4 = c["b300"]["tok_s"] / c["b300"]["per_4yr_usd"]
+    strong = w["settings"]["central22"]["strong_b300_tok_s"] / cost4 * 1e3
+    r = dict(label=label, b300=b300, strong=strong, central=c["best"]["per_4yr_usd"] * 1e3,
+             serial=s1["best"]["per_4yr_usd"] * 1e3, combined=adv["best"]["per_4yr_usd"] * 1e3,
+             combined_b300=adv["b300"]["per_4yr_usd"] * 1e3)
+    st = w["settings"]
+    close(r["central"] / b300, st["central22"]["best_ratio_4yr"], 1e-9, f"{stem} central")
+    close(r["serial"] / b300, st["s1_no_pingpong"]["best_ratio_4yr"], 1e-9, f"{stem} serial")
+    close(r["central"] / strong, st["central22"]["best_ratio_stronger_b300"], 1e-9, f"{stem} stronger")
+    close(r["combined"] / r["combined_b300"], st["adv22"]["best_ratio_4yr"], 1e-9, f"{stem} combined")
+    for k in EXPECT:
+        v = {"central": r["central"] / b300, "serial": r["serial"] / b300, "stronger": r["central"] / strong,
+             "combined": r["combined"] / r["combined_b300"]}[k]
+        close(v, EXPECT[k][i], 0.0015, f"{stem} {k}")
+    rows.append(r)
+
+# bar slots inside one workload group: two B300 bars, a gap, three B300 + chassis bars
+W = 0.14
+SLOTS = {"b300": -0.42, "strong": -0.26, "central": 0.0, "serial": 0.16, "combined": 0.32}
+STYLE = {"b300": dict(color=ORANGE_L, edgecolor=ORANGE, linewidth=2.5),
+         "strong": dict(color=ORANGE, edgecolor=ORANGE, linewidth=2.5),
+         "central": dict(color=BLUE, edgecolor=BLUE, linewidth=2.5),
+         "serial": dict(color=BLUE_L, edgecolor=BLUE, linewidth=2.5),
+         "combined": dict(color=RED, edgecolor=RED, linewidth=2.5)}
+GAP = 1.18   # distance between workload groups
+
+fig, ax = plt.subplots(figsize=(17, 5.6))
+top = max(max(r[k] for k in SLOTS) for r in rows)
+for g, r in enumerate(rows):
+    x0 = g * GAP
+    for k, dx in SLOTS.items():
+        ax.bar(x0 + dx, r[k], width=W, zorder=2, **STYLE[k])
+        if k == "combined":   # inside the bar: the tick for its own B300 sits just above it
+            ax.text(x0 + dx, r[k] - top * 0.02, f"{r[k]:.0f}", ha="center", va="top", fontsize=20, color="white",
+                    zorder=4)
+        else:
+            ax.text(x0 + dx, r[k] + top * 0.015, f"{r[k]:.0f}", ha="center", va="bottom", fontsize=20, color=INK,
+                    zorder=4)
+    # B300 alone under the combined stress (its GPU attention is faster too): tick on the red bar
+    ax.plot([x0 + SLOTS["combined"] - W / 2 - 0.015, x0 + SLOTS["combined"] + W / 2 + 0.015],
+            [r["combined_b300"]] * 2, color=INK, linewidth=4.0, zorder=3, solid_capstyle="butt")
+
+ax.set_xticks([g * GAP - 0.05 for g in range(len(rows))], [r["label"] for r in rows], fontsize=24,
+              linespacing=1.0)
+ax.tick_params(axis="x", length=0, pad=8, labelcolor=INK)
+ax.set_xlim(-0.55, (len(rows) - 1) * GAP + 0.45)
+ax.set_ylim(0, top * 1.12)
+ax.set_ylabel("Tokens/s per $1,000\nof four-year cost", fontsize=26, linespacing=1.05)
+ax.grid(axis="y", color=GRID)
+ax.spines["bottom"].set_color("#c3c2b7")
+
+handles = [Patch(facecolor=ORANGE_L, edgecolor=ORANGE, linewidth=2.5, label="B300 alone (our model)"),
+           Patch(facecolor=ORANGE, edgecolor=ORANGE, label="stronger B300 alone"),
+           Patch(facecolor=BLUE, edgecolor=BLUE, label="B300 + expert chassis"),
+           Patch(facecolor=BLUE_L, edgecolor=BLUE, linewidth=2.5, label="… with serial batches"),
+           Patch(facecolor=RED, edgecolor=RED, label="… under combined stress"),
+           Line2D([], [], color=INK, linewidth=4.0, label="B300 alone in that stress")]
+fig.legend(handles=handles, loc="center left", bbox_to_anchor=(0.715, 0.52), fontsize=22, handlelength=1.3,
+           handletextpad=0.5, labelspacing=0.55)
+fig.tight_layout(rect=(0, 0, 0.72, 1))
 save(fig, "fig_split_harden", tight=False)

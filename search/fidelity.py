@@ -28,8 +28,8 @@ LOG = ROOT / "results" / "fidelity" / "log.jsonl"
 
 def evaluator_version() -> str:
     """Rule set of search/device.py (v5.1 for EXP31's cache, v5.3 from EXP33); part of every design hash."""
-    from search import device
-    return device.RULESET
+    from search import device, evaluator
+    return device.RULESET + ("+serving34" if evaluator.SERVING_TERM else "")
 
 # Admission registry (G3 outcomes). Only "admitted" checks may change a score.
 ADMISSION = {

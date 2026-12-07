@@ -14,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 from search import evaluator as ev  # noqa: E402
+ev.SERVING_TERM = False  # EXP30 ran before the v5.4 serving term (EXP34)
 from exp29_rescore import v5_score, short  # noqa: E402
 from s3_sensitivity import nre_adjusted  # noqa: E402
 

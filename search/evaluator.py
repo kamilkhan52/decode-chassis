@@ -582,7 +582,13 @@ def score(d: dict, cases=SEARCH, scen: str = "mid", price_shock: float = 1.0, pr
 def evaluate(program_path: str) -> dict:
     """OpenEvolve entry point."""
     try:
-        d = validate(load_design(program_path))
+        raw = load_design(program_path)
+        limits = envelope()
+        d = validate(raw, limits)
+        dev = d.get("device")
+        if (dev and dev["package"] == "standard" and "column_organization" not in dev
+                and dev["bandwidth_per_die_gbs"] > limits["custom_dram_column_class_GBps"]["low"]):
+            raise ValueError("Organic-package custom DRAM above 120 GB/s requires a priced column_organization")
     except Exception as e:  # noqa: BLE001 - every failure scores 0
         return dict(combined_score=0.0, error=f"{type(e).__name__}: {e}"[:300], capacity_bin=0.0, cost_bw_bin=0.0)
     try:

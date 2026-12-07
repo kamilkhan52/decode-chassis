@@ -1,0 +1,99 @@
+{
+  "conditional_power": {
+    "custom_120_at_16": {
+      "provisioned_w_if_placed": 13963.616,
+      "margin_w": 36.384000000000015,
+      "total_memory_pj_per_bit": 5.9525,
+      "max_memory_pj_per_bit": 6.011718750000001
+    },
+    "explicit_120_at_16": {
+      "provisioned_w_if_placed": 13963.616,
+      "margin_w": 36.384000000000015,
+      "total_memory_pj_per_bit": 5.9525,
+      "max_memory_pj_per_bit": 6.011718750000001
+    },
+    "explicit_120_at_24": {
+      "provisioned_w_if_placed": 14430.56,
+      "margin_w": -430.5599999999995,
+      "total_memory_pj_per_bit": 6.7124999999999995,
+      "max_memory_pj_per_bit": 6.011718750000001
+    },
+    "more_groups_120_at_24": {
+      "provisioned_w_if_placed": 14799.199999999999,
+      "margin_w": -799.1999999999989,
+      "total_memory_pj_per_bit": 7.312499999999999,
+      "max_memory_pj_per_bit": 6.011718750000001
+    },
+    "more_groups_135_at_24": {
+      "provisioned_w_if_placed": 15283.68,
+      "margin_w": -1283.6800000000003,
+      "total_memory_pj_per_bit": 7.200925925925925,
+      "max_memory_pj_per_bit": 5.34375
+    },
+    "more_groups_150_at_24": {
+      "provisioned_w_if_placed": 15768.16,
+      "margin_w": -1768.1599999999999,
+      "total_memory_pj_per_bit": 7.111666666666667,
+      "max_memory_pj_per_bit": 4.809375
+    },
+    "wider_path_120_at_24": {
+      "provisioned_w_if_placed": 14799.199999999999,
+      "margin_w": -799.1999999999989,
+      "total_memory_pj_per_bit": 7.312499999999999,
+      "max_memory_pj_per_bit": 6.011718750000001
+    },
+    "wider_path_135_at_24": {
+      "provisioned_w_if_placed": 15283.68,
+      "margin_w": -1283.6800000000003,
+      "total_memory_pj_per_bit": 7.200925925925925,
+      "max_memory_pj_per_bit": 5.34375
+    },
+    "wider_path_150_at_24": {
+      "provisioned_w_if_placed": 15768.16,
+      "margin_w": -1768.1599999999999,
+      "total_memory_pj_per_bit": 7.111666666666667,
+      "max_memory_pj_per_bit": 4.809375
+    },
+    "legacy_hbm_150_at_24": {
+      "provisioned_w_if_placed": 15307.36,
+      "margin_w": -1307.3600000000006,
+      "total_memory_pj_per_bit": 6.511666666666668,
+      "max_memory_pj_per_bit": 4.809375
+    }
+  },
+  "placement_sensitivity": [
+    {
+      "density_gbit_mm2": 0.25,
+      "dram_die_mm2": 91.36242,
+      "passes_geometry": true,
+      "package_mm2": 7954.795642366427,
+      "growth": 1.18,
+      "longest_side_mm": 100.39680559581316,
+      "worst_centreline_mm": 21.202
+    },
+    {
+      "density_gbit_mm2": 0.24,
+      "dram_die_mm2": 94.36242,
+      "passes_geometry": false,
+      "error": "package area 9332 mm2 > 8100 mm2 (standard); package side 107.8 mm > 105 mm (2026 organic substrate)"
+    },
+    {
+      "density_gbit_mm2": 0.23,
+      "dram_die_mm2": 97.62328956521739,
+      "passes_geometry": false,
+      "error": "package area 9538 mm2 > 8100 mm2 (standard); package side 108.8 mm > 105 mm (2026 organic substrate)"
+    },
+    {
+      "density_gbit_mm2": 0.22,
+      "dram_die_mm2": 101.18060181818181,
+      "passes_geometry": false,
+      "error": "40 DRAM dies of 101 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth"
+    },
+    {
+      "density_gbit_mm2": 0.198,
+      "dram_die_mm2": 110.2715109090909,
+      "passes_geometry": false,
+      "error": "40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth"
+    }
+  ]
+}

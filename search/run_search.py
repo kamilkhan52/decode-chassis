@@ -45,6 +45,10 @@ Or a custom memory die: memory "custom_dram" with a "device" dict instead of pin
            2 at 24 GT/s;
            advanced package: "d2d_tbps_per_mm": 1.3-3.2 (the DRAM side of the link is on a DRAM process, whose
            transistors limit it to about HBM3E's 9.8 Gb/s per pin)}
+  On the standard package, for rates above 120 GB/s include "column_organization": {"bank_groups": 24,
+  "column_bytes": 32} or {"bank_groups": 16, "column_bytes": 64} and omit bit_density_gbit_mm2. Either expansion
+  derives 0.198 Gb/mm2 and adds area and core dynamic energy. Payload is at most 150 GB/s with a 24 GT/s link.
+  The proposed organizations are bounded estimates; EXP38's fixed 40-die package fails their reach check.
   logic_split (custom_dram on the standard package only; default "1x1"): "1x1" | "1x2" | "2x2" | "1x4" splits the logic
   die into that grid of chiplets, each at most 800 mm2, with 10 % of their area for die-to-die links, die-to-die energy
   for the memory traffic that crosses between chiplets, per-chiplet yield, test and attach cost; chiplets may grow up

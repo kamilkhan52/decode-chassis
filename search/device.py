@@ -155,6 +155,27 @@ def _env_range(E, name):
     return e["low"], e["high"]
 
 
+def column_organization(org: dict, E: dict) -> dict:
+    """Price bank-group replication or ganged column paths before attaching the external PHY (EXP38)."""
+    if not isinstance(org, dict) or org.keys() != {"bank_groups", "column_bytes"}:
+        raise ValueError("column_organization requires exactly bank_groups and column_bytes")
+    groups, width = org["bank_groups"], org["column_bytes"]
+    if groups not in _env_range(E, "custom_dram_bank_groups") or width not in _env_range(E, "custom_dram_column_bytes"):
+        raise ValueError("column_organization must use 16 or 24 groups and 32 or 64 bytes per access")
+    expansions = int(groups > E["custom_dram_bank_groups"]["low"]) + int(width > E["custom_dram_column_bytes"]["low"])
+    base = E["gddr7_bit_density_Gb_per_mm2"]["typical"]
+    wide = E["hbm_core_die_bit_density_Gb_per_mm2"]["high"]
+    density = 1 / (1 / base + expansions * (1 / wide - 1 / base))
+    timing = E["dram_tCCD_L_ns"]
+    column_gbs = groups * width / timing["low"]
+    product_gbs = E["custom_dram_column_class_GBps"]["high" if expansions else "low"]
+    activation_gbs = E["dram_activation_limited_bandwidth_per_die_GBps"]["high"]
+    energy = E["custom_dram_incremental_datapath_pJ_per_bit"]
+    return dict(bit_density_gbit_mm2=density, column_gbs=column_gbs,
+                column_slow_gbs=groups * width / timing["high"], core_limit_gbs=min(column_gbs, product_gbs, activation_gbs),
+                incremental_pj_per_bit={s: expansions * energy[k] for s, k in zip(SCENS, ("low", "typical", "high"))})
+
+
 def validate_device(dev: dict, E: dict) -> dict:
     pkg = dev.get("package")
     if pkg not in PKG:
@@ -182,8 +203,19 @@ def validate_device(dev: dict, E: dict) -> dict:
         out["link_rate_gts"] = int(rate)
     elif "link_rate_gts" in dev:
         raise ValueError("device.link_rate_gts applies to the standard package only")
+    org = None
+    if "column_organization" in dev:
+        if pkg != "standard":
+            raise ValueError("column_organization applies to the standard (organic) package only")
+        org = column_organization(dev["column_organization"], E)
+        out["column_organization"] = {k: int(v) for k, v in dev["column_organization"].items()}
     for k, name in checks.items():
-        v = float(dev[k])
+        if org and k == "bit_density_gbit_mm2":
+            v = org[k]
+            if k in dev and not math.isclose(float(dev[k]), v, rel_tol=1e-9):
+                raise ValueError("bit_density_gbit_mm2 is derived from column_organization")
+        else:
+            v = float(dev[k])
         lo, hi = _env_range(E, name)
         if k == "bandwidth_per_die_gbs":
             lo = 1.0           # any bandwidth up to the activation limit (and the column-path limit below)
@@ -197,6 +229,8 @@ def validate_device(dev: dict, E: dict) -> dict:
         raise ValueError(f"device.d2d_tbps_per_mm = {out['d2d_tbps_per_mm']} exceeds {cap} Tb/s/mm, the densest die-to-die "
                          f"link a DRAM-process die can drive on an advanced package (UCIe-A bump map at HBM3E's 9.8 Gb/s "
                          f"per pin; DRAM-process transistors are ~3x slower than logic)")
+    if org and out["bandwidth_per_die_gbs"] > org["core_limit_gbs"] + 1e-9:
+        raise ValueError(f"bandwidth_per_die_gbs exceeds the column organization ceiling {org['core_limit_gbs']:g} GB/s")
     lim = column_path_limit_gbs(out["bit_density_gbit_mm2"])
     if out["bandwidth_per_die_gbs"] > lim + 1e-9:
         raise ValueError(f"device.bandwidth_per_die_gbs = {out['bandwidth_per_die_gbs']} exceeds the column-path limit "
@@ -235,6 +269,9 @@ def memory_entry(dev: dict, E: dict) -> dict:
         link_pj_s = {s: lp for s in SCENS}
     link_pj = link_pj_s["mid"]
     dp = E["dram_on_die_datapath_energy_pJ_per_bit"]
+    org = None
+    if "column_organization" in dev:
+        org = column_organization(dev["column_organization"], E)
     price = E["dram_price_usd_per_Gb_2026q4"]
     m = dict(label=f"custom DRAM die, {dev['package']} package, {cap:g} Gb, {bw:g} GB/s", unit_gbs=bw,
              cap_gb_options=[cap / 8], max_units_per_chip=64)
@@ -247,6 +284,8 @@ def memory_entry(dev: dict, E: dict) -> dict:
                        * (die[s] / array_mm2) * PREMIUM[s] for s in SCENS}
     m["io_pj_per_bit"] = {s: ACT_PJ[s] + dp[{"low": "low", "mid": "typical", "high": "high"}[s]] + link_pj_s[s]
                          for s in SCENS}
+    if org:
+        m["io_pj_per_bit"] = {s: p + org["incremental_pj_per_bit"][s] for s, p in m["io_pj_per_bit"].items()}
     m["board_mm2_per_unit"] = {s: die[s] * 1.5 for s in SCENS}          # in the package, with spacing [estimate]
     for s in SCENS:
         m["usd_per_gb"][s] = round(m["usd_per_gb"][s], 3)

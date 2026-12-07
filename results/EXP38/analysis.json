@@ -1,0 +1,1534 @@
+{
+  "gddr7_120": {
+    "design": {
+      "memory": "gddr7",
+      "pin_rate_gbps": 30.0,
+      "capacity_gb_per_unit": 4.0,
+      "units_per_chip": 16,
+      "serdes_lanes": 12,
+      "chips": 32,
+      "flop_per_byte": 323.0
+    },
+    "train": {
+      "combined_score": 0.5001,
+      "ratio_deepseek_v3_35": 0.4192,
+      "ratio_qwen3_235b_35": 0.4324,
+      "ratio_llama31_70b_35": 0.5548,
+      "ratio_deepseek_v32_35_128k": 0.6222,
+      "layouts": {
+        "deepseek_v3_35": {
+          "tok_s": 8195.706753846182,
+          "draft": 2,
+          "accept": 2.21,
+          "width": 32,
+          "ep": 32,
+          "dpattn": true,
+          "attn_tp": 4,
+          "pp": 1,
+          "groups": 1,
+          "batch": 234.1630500271719,
+          "tpot_ms": 28.571428561335605,
+          "kv_limited": false,
+          "ms": {
+            "nonexpert": 3.5947217204301074,
+            "expert": 9.655989677419356,
+            "attn": 16.437170682584632,
+            "comm": 14.872434251867135,
+            "fixed": 10.785934763964775,
+            "draft": 2.022414113712588,
+            "pp_hops": 0.0
+          }
+        },
+        "qwen3_235b_35": {
+          "tok_s": 5721.713401438975,
+          "draft": 0,
+          "accept": 1.0,
+          "width": 32,
+          "ep": 32,
+          "dpattn": true,
+          "attn_tp": 4,
+          "pp": 1,
+          "groups": 1,
+          "batch": 163.47752541480492,
+          "tpot_ms": 28.571428511901935,
+          "kv_limited": false,
+          "ms": {
+            "nonexpert": 1.67936,
+            "expert": 5.961661935483871,
+            "attn": 3.595521178327511,
+            "comm": 3.3392931987591647,
+            "fixed": 12.464804476834308,
+            "draft": 0.0,
+            "pp_hops": 0.0
+          }
+        },
+        "llama31_70b_35": {
+          "tok_s": 6114.718170336503,
+          "draft": 0,
+          "accept": 1.0,
+          "width": 8,
+          "ep": 1,
+          "dpattn": false,
+          "attn_tp": 8,
+          "pp": 1,
+          "groups": 4,
+          "batch": 43.676558344120714,
+          "tpot_ms": 28.57142856133768,
+          "kv_limited": false,
+          "ms": {
+            "nonexpert": 7.408474838709677,
+            "expert": 0.0,
+            "attn": 6.540400237887771,
+            "comm": 7.582748381334317,
+            "fixed": 7.0398051034059135,
+            "draft": 0.0,
+            "pp_hops": 0.0
+          }
+        },
+        "deepseek_v32_35_128k": {
+          "tok_s": 6653.447782715431,
+          "draft": 3,
+          "accept": 2.566,
+          "width": 32,
+          "ep": 32,
+          "dpattn": true,
+          "attn_tp": 1,
+          "pp": 1,
+          "groups": 1,
+          "batch": 162.6030543942367,
+          "tpot_ms": 24.438916439181025,
+          "kv_limited": true,
+          "ms": {
+            "nonexpert": 14.37888688172043,
+            "expert": 9.655989677419356,
+            "attn": 17.11439899777609,
+            "comm": 5.6979684736773635,
+            "fixed": 9.04002068218472,
+            "draft": 6.8119502109301955,
+            "pp_hops": 0.0
+          }
+        }
+      },
+      "feasible_unfavourable": true,
+      "capacity_tb": 2.048,
+      "bandwidth_tbs": 61.44,
+      "price_usd": 155049,
+      "power_kw": 10.56,
+      "power_kw_provisioned": 13.98,
+      "die_mm2": 499.1,
+      "usd_per_gbs": 2.52,
+      "capacity_bin": 0.6556649761518966,
+      "cost_bw_bin": 0.45100844526556766
+    },
+    "heldout": {
+      "combined_score": 0.4496,
+      "ratio_kimi_k2_35": 0.1832,
+      "ratio_qwen35_397b_35": 0.4371,
+      "ratio_gpt_oss_120b_35": 0.8588,
+      "ratio_deepseek_v3_20": 0.5781,
+      "ratio_deepseek_v3_75": 0.2152,
+      "ratio_deepseek_v32_35_64k": 0.6316,
+      "ratio_deepseek_v3_35_128k": 0.6873,
+      "feasible_unfavourable": true,
+      "capacity_tb": 2.048,
+      "bandwidth_tbs": 61.44,
+      "price_usd": 155049,
+      "power_kw": 10.56,
+      "power_kw_provisioned": 13.98,
+      "die_mm2": 499.1,
+      "usd_per_gbs": 2.52,
+      "capacity_bin": 0.6556649761518966,
+      "cost_bw_bin": 0.45100844526556766
+    },
+    "hardware": {
+      "central_w": 10559.2576,
+      "provisioned_w": 13976.416000000001,
+      "provisioned_chip_w": 359.88800000000003,
+      "peak_tbps": 61.44,
+      "installed_gb": 2048.0,
+      "fp8_tflops_per_package": 620.16,
+      "purchase_usd": 155048.68867974766,
+      "parts_usd": {
+        "chips": 20967.046928047643,
+        "memory": 30720.0,
+        "boards": 2396.516072083045,
+        "fabric": 53376,
+        "host": 20000,
+        "power_cooling": 4751.66592,
+        "mechanical": 5000
+      },
+      "four_year_usd": 221540.33378694765
+    },
+    "pre2025": {
+      "combined_score": 0.5792,
+      "ratio_deepseek_v3_35": 0.4855,
+      "ratio_qwen3_235b_35": 0.5007,
+      "ratio_llama31_70b_35": 0.6424,
+      "ratio_deepseek_v32_35_128k": 0.7205,
+      "feasible_unfavourable": true,
+      "capacity_tb": 2.048,
+      "bandwidth_tbs": 61.44,
+      "price_usd": 124824,
+      "power_kw": 10.56,
+      "power_kw_provisioned": 13.98,
+      "die_mm2": 499.1,
+      "usd_per_gbs": 2.03,
+      "capacity_bin": 0.6556649761518966,
+      "cost_bw_bin": 0.4039232985654091
+    }
+  },
+  "custom_120_at_16": {
+    "design": {
+      "memory": "custom_dram",
+      "device": {
+        "package": "standard",
+        "link_rate_gts": 16,
+        "die_capacity_gbit": 18.0,
+        "bit_density_gbit_mm2": 0.25,
+        "bandwidth_per_die_gbs": 120.0,
+        "d2d_tbps_per_mm": 0.8959
+      },
+      "capacity_gb_per_unit": 2.25,
+      "pin_rate_gbps": null,
+      "units_per_chip": 40,
+      "serdes_lanes": 24,
+      "chips": 16,
+      "flop_per_byte": 305.0,
+      "logic_split": "1x2"
+    },
+    "train": {
+      "combined_score": 0.5243,
+      "ratio_deepseek_v3_35": 0.4386,
+      "ratio_qwen3_235b_35": 0.5165,
+      "ratio_llama31_70b_35": 0.6991,
+      "ratio_deepseek_v32_35_128k": 0.4773,
+      "layouts": {
+        "deepseek_v3_35": {
+          "tok_s": 12517.939101807699,
+          "draft": 1,
+          "accept": 1.708,
+          "width": 16,
+          "ep": 16,
+          "dpattn": true,
+          "attn_tp": 2,
+          "pp": 1,
+          "groups": 1,
+          "batch": 357.65540269274464,
+          "tpot_ms": 28.571428554169604,
+          "kv_limited": false,
+          "ms": {
+            "nonexpert": 2.875777376344086,
+            "expert": 7.7247917419354835,
+            "attn": 14.179956526161202,
+            "comm": 8.410840936597891,
+            "fixed": 10.785934763964775,
+            "draft": 0.8658633187144407,
+            "pp_hops": 0.0
+          }
+        },
+        "qwen3_235b_35": {
+          "tok_s": 9979.076050292177,
+          "draft": 0,
+          "accept": 1.0,
+          "width": 16,
+          "ep": 16,
+          "dpattn": true,
+          "attn_tp": 2,
+          "pp": 1,
+          "groups": 1,
+          "batch": 285.1164585767538,
+          "tpot_ms": 28.571428571125676,
+          "kv_limited": false,
+          "ms": {
+            "nonexpert": 1.343488,
+            "expert": 4.769329548387097,
+            "attn": 5.0166762067203035,
+            "comm": 3.3946312299040415,
+            "fixed": 12.464804476834308,
+            "draft": 0.0,
+            "pp_hops": 0.0
+          }
+        },
+        "llama31_70b_35": {
+          "tok_s": 11249.52120204434,
+          "draft": 0,
+          "accept": 1.0,
+          "width": 4,
+          "ep": 1,
+          "dpattn": false,
+          "attn_tp": 4,
+          "pp": 1,
+          "groups": 4,
+          "batch": 80.35372285624308,
+          "tpot_ms": 28.57142856591644,
+          "kv_limited": false,
+          "ms": {
+            "nonexpert": 5.926779870967741,
+            "expert": 0.0,
+            "attn": 9.626134072990828,
+            "comm": 5.978709518551956,
+            "fixed": 7.0398051034059135,
+            "draft": 0.0,
+            "pp_hops": 0.0
+          }
+        },
+        "deepseek_v32_35_128k": {
+          "tok_s": 7452.042583531895,
+          "draft": 3,
+          "accept": 2.566,
+          "width": 16,
+          "ep": 16,
+          "dpattn": true,
+          "attn_tp": 1,
+          "pp": 1,
+          "groups": 1,
+          "batch": 114.69143524651192,
+          "tpot_ms": 15.390603845979893,
+          "kv_limited": true,
+          "ms": {
+            "nonexpert": 5.751554752688172,
+            "expert": 7.7247917419354835,
+            "attn": 10.22719674997822,
+            "comm": 3.4964686618706144,
+            "fixed": 9.04002068218472,
+            "draft": 3.2453014173000634,
+            "pp_hops": 0.0
+          }
+        }
+      },
+      "feasible_unfavourable": false,
+      "capacity_tb": 1.44,
+      "bandwidth_tbs": 76.8,
+      "price_usd": 259573,
+      "power_kw": 10.15,
+      "power_kw_provisioned": 13.96,
+      "die_mm2": 690.1,
+      "usd_per_gbs": 3.38,
+      "capacity_bin": 0.5791812460476248,
+      "cost_bw_bin": 0.5144494556816056
+    },
+    "heldout": {
+      "combined_score": 0.4651,
+      "ratio_kimi_k2_35": 0.1935,
+      "ratio_qwen35_397b_35": 0.5329,
+      "ratio_gpt_oss_120b_35": 0.8147,
+      "ratio_deepseek_v3_20": 0.5841,
+      "ratio_deepseek_v3_75": 0.3157,
+      "ratio_deepseek_v32_35_64k": 0.4841,
+      "ratio_deepseek_v3_35_128k": 0.6277,
+      "feasible_unfavourable": false,
+      "capacity_tb": 1.44,
+      "bandwidth_tbs": 76.8,
+      "price_usd": 259573,
+      "power_kw": 10.15,
+      "power_kw_provisioned": 13.96,
+      "die_mm2": 690.1,
+      "usd_per_gbs": 3.38,
+      "capacity_bin": 0.5791812460476248,
+      "cost_bw_bin": 0.5144494556816056
+    },
+    "hardware": {
+      "central_w": 10145.2032,
+      "provisioned_w": 13963.616,
+      "provisioned_chip_w": 718.976,
+      "peak_tbps": 76.8,
+      "installed_gb": 1440.0,
+      "fp8_tflops_per_package": 1464.0,
+      "purchase_usd": 259573.36753012385,
+      "parts_usd": {
+        "chips": 46008.20124125518,
+        "memory": 99368.73886764547,
+        "boards": 1392.6631680231253,
+        "fabric": 53376,
+        "host": 20000,
+        "power_cooling": 4565.34144,
+        "mechanical": 5000
+      },
+      "four_year_usd": 323457.71208052384,
+      "package_mm2": 7954.795642366427,
+      "floorplan": {
+        "ok": true,
+        "rings": 2,
+        "side_mm": 100.39680559581316,
+        "area_mm2": 7954.795642366427,
+        "aspect": 2.0,
+        "why": "",
+        "worst_centreline_mm": 21.202,
+        "per_face": [
+          {
+            "ports": 13,
+            "pitch_mm": 2.287,
+            "worst_mm": 21.202,
+            "spare_slots": 1,
+            "reserve_clearance_mm": 0.465
+          },
+          {
+            "ports": 13,
+            "pitch_mm": 2.287,
+            "worst_mm": 21.202,
+            "spare_slots": 1,
+            "reserve_clearance_mm": 0.465
+          },
+          {
+            "ports": 7,
+            "pitch_mm": 2.287,
+            "worst_mm": 20.365,
+            "spare_slots": 1,
+            "reserve_clearance_mm": 2.578
+          },
+          {
+            "ports": 7,
+            "pitch_mm": 2.287,
+            "worst_mm": 20.365,
+            "spare_slots": 1,
+            "reserve_clearance_mm": 2.578
+          }
+        ],
+        "outline_mm": [
+          100.39680559581316,
+          79.23355325060427
+        ],
+        "split": "1x2",
+        "reach_mm": 21.42,
+        "spare_slots": 4,
+        "reserve_clearance_mm": 0.465
+      },
+      "total_memory_pj_per_bit_high": 5.9525,
+      "power_margin_w": 36.384000000000015,
+      "max_memory_pj_per_bit": 6.01171875
+    },
+    "die": {
+      "dram_die_mm2": {
+        "low": 91.36242,
+        "mid": 91.36242,
+        "high": 91.36242
+      },
+      "link": {
+        "modules": 4,
+        "rate_gts": 16,
+        "edge_mm": 2.286,
+        "raw_gbs": 128.0,
+        "tbps_per_mm": 0.8958880139982502
+      },
+      "link_pj_scen": {
+        "low": 0.7420333333333333,
+        "mid": 1.0241666666666667,
+        "high": 1.9441666666666666
+      },
+      "memory_pj_per_bit": {
+        "low": 3.0320333333333336,
+        "mid": 3.6341666666666663,
+        "high": 5.344166666666666
+      },
+      "memory_usd_per_gb_before_attach_yield": {
+        "low": 28.877,
+        "mid": 63.441,
+        "high": 94.505
+      }
+    },
+    "pre2025": {
+      "combined_score": 0.7515,
+      "ratio_deepseek_v3_35": 0.6286,
+      "ratio_qwen3_235b_35": 0.7402,
+      "ratio_llama31_70b_35": 1.0019,
+      "ratio_deepseek_v32_35_128k": 0.684,
+      "feasible_unfavourable": false,
+      "capacity_tb": 1.44,
+      "bandwidth_tbs": 76.8,
+      "price_usd": 161807,
+      "power_kw": 10.15,
+      "power_kw_provisioned": 13.96,
+      "die_mm2": 690.1,
+      "usd_per_gbs": 2.11,
+      "capacity_bin": 0.5791812460476248,
+      "cost_bw_bin": 0.4118174004503858
+    }
+  },
+  "explicit_120_at_16": {
+    "design": {
+      "memory": "custom_dram",
+      "device": {
+        "package": "standard",
+        "link_rate_gts": 16,
+        "column_organization": {
+          "bank_groups": 16,
+          "column_bytes": 32
+        },
+        "die_capacity_gbit": 18.0,
+        "bit_density_gbit_mm2": 0.25,
+        "bandwidth_per_die_gbs": 120.0,
+        "d2d_tbps_per_mm": 0.8959
+      },
+      "capacity_gb_per_unit": 2.25,
+      "pin_rate_gbps": null,
+      "units_per_chip": 40,
+      "serdes_lanes": 24,
+      "chips": 16,
+      "flop_per_byte": 305.0,
+      "logic_split": "1x2"
+    },
+    "train": {
+      "combined_score": 0.5243,
+      "ratio_deepseek_v3_35": 0.4386,
+      "ratio_qwen3_235b_35": 0.5165,
+      "ratio_llama31_70b_35": 0.6991,
+      "ratio_deepseek_v32_35_128k": 0.4773,
+      "layouts": {
+        "deepseek_v3_35": {
+          "tok_s": 12517.939101807699,
+          "draft": 1,
+          "accept": 1.708,
+          "width": 16,
+          "ep": 16,
+          "dpattn": true,
+          "attn_tp": 2,
+          "pp": 1,
+          "groups": 1,
+          "batch": 357.65540269274464,
+          "tpot_ms": 28.571428554169604,
+          "kv_limited": false,
+          "ms": {
+            "nonexpert": 2.875777376344086,
+            "expert": 7.7247917419354835,
+            "attn": 14.179956526161202,
+            "comm": 8.410840936597891,
+            "fixed": 10.785934763964775,
+            "draft": 0.8658633187144407,
+            "pp_hops": 0.0
+          }
+        },
+        "qwen3_235b_35": {
+          "tok_s": 9979.076050292177,
+          "draft": 0,
+          "accept": 1.0,
+          "width": 16,
+          "ep": 16,
+          "dpattn": true,
+          "attn_tp": 2,
+          "pp": 1,
+          "groups": 1,
+          "batch": 285.1164585767538,
+          "tpot_ms": 28.571428571125676,
+          "kv_limited": false,
+          "ms": {
+            "nonexpert": 1.343488,
+            "expert": 4.769329548387097,
+            "attn": 5.0166762067203035,
+            "comm": 3.3946312299040415,
+            "fixed": 12.464804476834308,
+            "draft": 0.0,
+            "pp_hops": 0.0
+          }
+        },
+        "llama31_70b_35": {
+          "tok_s": 11249.52120204434,
+          "draft": 0,
+          "accept": 1.0,
+          "width": 4,
+          "ep": 1,
+          "dpattn": false,
+          "attn_tp": 4,
+          "pp": 1,
+          "groups": 4,
+          "batch": 80.35372285624308,
+          "tpot_ms": 28.57142856591644,
+          "kv_limited": false,
+          "ms": {
+            "nonexpert": 5.926779870967741,
+            "expert": 0.0,
+            "attn": 9.626134072990828,
+            "comm": 5.978709518551956,
+            "fixed": 7.0398051034059135,
+            "draft": 0.0,
+            "pp_hops": 0.0
+          }
+        },
+        "deepseek_v32_35_128k": {
+          "tok_s": 7452.042583531895,
+          "draft": 3,
+          "accept": 2.566,
+          "width": 16,
+          "ep": 16,
+          "dpattn": true,
+          "attn_tp": 1,
+          "pp": 1,
+          "groups": 1,
+          "batch": 114.69143524651192,
+          "tpot_ms": 15.390603845979893,
+          "kv_limited": true,
+          "ms": {
+            "nonexpert": 5.751554752688172,
+            "expert": 7.7247917419354835,
+            "attn": 10.22719674997822,
+            "comm": 3.4964686618706144,
+            "fixed": 9.04002068218472,
+            "draft": 3.2453014173000634,
+            "pp_hops": 0.0
+          }
+        }
+      },
+      "feasible_unfavourable": false,
+      "capacity_tb": 1.44,
+      "bandwidth_tbs": 76.8,
+      "price_usd": 259573,
+      "power_kw": 10.15,
+      "power_kw_provisioned": 13.96,
+      "die_mm2": 690.1,
+      "usd_per_gbs": 3.38,
+      "capacity_bin": 0.5791812460476248,
+      "cost_bw_bin": 0.5144494556816056
+    },
+    "heldout": {
+      "combined_score": 0.4651,
+      "ratio_kimi_k2_35": 0.1935,
+      "ratio_qwen35_397b_35": 0.5329,
+      "ratio_gpt_oss_120b_35": 0.8147,
+      "ratio_deepseek_v3_20": 0.5841,
+      "ratio_deepseek_v3_75": 0.3157,
+      "ratio_deepseek_v32_35_64k": 0.4841,
+      "ratio_deepseek_v3_35_128k": 0.6277,
+      "feasible_unfavourable": false,
+      "capacity_tb": 1.44,
+      "bandwidth_tbs": 76.8,
+      "price_usd": 259573,
+      "power_kw": 10.15,
+      "power_kw_provisioned": 13.96,
+      "die_mm2": 690.1,
+      "usd_per_gbs": 3.38,
+      "capacity_bin": 0.5791812460476248,
+      "cost_bw_bin": 0.5144494556816056
+    },
+    "hardware": {
+      "central_w": 10145.2032,
+      "provisioned_w": 13963.616,
+      "provisioned_chip_w": 718.976,
+      "peak_tbps": 76.8,
+      "installed_gb": 1440.0,
+      "fp8_tflops_per_package": 1464.0,
+      "purchase_usd": 259573.36753012385,
+      "parts_usd": {
+        "chips": 46008.20124125518,
+        "memory": 99368.73886764547,
+        "boards": 1392.6631680231253,
+        "fabric": 53376,
+        "host": 20000,
+        "power_cooling": 4565.34144,
+        "mechanical": 5000
+      },
+      "four_year_usd": 323457.71208052384,
+      "package_mm2": 7954.795642366427,
+      "floorplan": {
+        "ok": true,
+        "rings": 2,
+        "side_mm": 100.39680559581316,
+        "area_mm2": 7954.795642366427,
+        "aspect": 2.0,
+        "why": "",
+        "worst_centreline_mm": 21.202,
+        "per_face": [
+          {
+            "ports": 13,
+            "pitch_mm": 2.287,
+            "worst_mm": 21.202,
+            "spare_slots": 1,
+            "reserve_clearance_mm": 0.465
+          },
+          {
+            "ports": 13,
+            "pitch_mm": 2.287,
+            "worst_mm": 21.202,
+            "spare_slots": 1,
+            "reserve_clearance_mm": 0.465
+          },
+          {
+            "ports": 7,
+            "pitch_mm": 2.287,
+            "worst_mm": 20.365,
+            "spare_slots": 1,
+            "reserve_clearance_mm": 2.578
+          },
+          {
+            "ports": 7,
+            "pitch_mm": 2.287,
+            "worst_mm": 20.365,
+            "spare_slots": 1,
+            "reserve_clearance_mm": 2.578
+          }
+        ],
+        "outline_mm": [
+          100.39680559581316,
+          79.23355325060427
+        ],
+        "split": "1x2",
+        "reach_mm": 21.42,
+        "spare_slots": 4,
+        "reserve_clearance_mm": 0.465
+      },
+      "total_memory_pj_per_bit_high": 5.9525,
+      "power_margin_w": 36.384000000000015,
+      "max_memory_pj_per_bit": 6.01171875
+    },
+    "die": {
+      "dram_die_mm2": {
+        "low": 91.36242,
+        "mid": 91.36242,
+        "high": 91.36242
+      },
+      "link": {
+        "modules": 4,
+        "rate_gts": 16,
+        "edge_mm": 2.286,
+        "raw_gbs": 128.0,
+        "tbps_per_mm": 0.8958880139982502
+      },
+      "link_pj_scen": {
+        "low": 0.7420333333333333,
+        "mid": 1.0241666666666667,
+        "high": 1.9441666666666666
+      },
+      "memory_pj_per_bit": {
+        "low": 3.0320333333333336,
+        "mid": 3.6341666666666663,
+        "high": 5.344166666666666
+      },
+      "memory_usd_per_gb_before_attach_yield": {
+        "low": 28.877,
+        "mid": 63.441,
+        "high": 94.505
+      },
+      "core": {
+        "bit_density_gbit_mm2": 0.25,
+        "column_gbs": 128.0,
+        "column_slow_gbs": 102.4,
+        "core_limit_gbs": 120,
+        "incremental_pj_per_bit": {
+          "low": 0.0,
+          "mid": 0.0,
+          "high": 0.0
+        }
+      }
+    },
+    "pre2025": {
+      "combined_score": 0.7515,
+      "ratio_deepseek_v3_35": 0.6286,
+      "ratio_qwen3_235b_35": 0.7402,
+      "ratio_llama31_70b_35": 1.0019,
+      "ratio_deepseek_v32_35_128k": 0.684,
+      "feasible_unfavourable": false,
+      "capacity_tb": 1.44,
+      "bandwidth_tbs": 76.8,
+      "price_usd": 161807,
+      "power_kw": 10.15,
+      "power_kw_provisioned": 13.96,
+      "die_mm2": 690.1,
+      "usd_per_gbs": 2.11,
+      "capacity_bin": 0.5791812460476248,
+      "cost_bw_bin": 0.4118174004503858
+    }
+  },
+  "explicit_120_at_24": {
+    "design": {
+      "memory": "custom_dram",
+      "device": {
+        "package": "standard",
+        "link_rate_gts": 24,
+        "column_organization": {
+          "bank_groups": 16,
+          "column_bytes": 32
+        },
+        "die_capacity_gbit": 18.0,
+        "bit_density_gbit_mm2": 0.25,
+        "bandwidth_per_die_gbs": 120.0,
+        "d2d_tbps_per_mm": 1.3438
+      },
+      "capacity_gb_per_unit": 2.25,
+      "pin_rate_gbps": null,
+      "units_per_chip": 40,
+      "serdes_lanes": 24,
+      "chips": 16,
+      "flop_per_byte": 305.0,
+      "logic_split": "1x2"
+    },
+    "train": {
+      "combined_score": 0.0,
+      "error": "infeasible: power 14.4 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.4 kW at mid inputs)",
+      "power_kw": 10.43,
+      "power_kw_provisioned": 14.43,
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "heldout": {
+      "combined_score": 0.0,
+      "error": "infeasible: power 14.4 kW with unfavourable energy inputs > 14 kW (provisioning rule; 10.4 kW at mid inputs)",
+      "power_kw": 10.43,
+      "power_kw_provisioned": 14.43,
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "hardware": {
+      "central_w": 10431.923200000001,
+      "provisioned_w": 14430.560000000001,
+      "provisioned_chip_w": 748.1600000000001,
+      "peak_tbps": 76.8,
+      "installed_gb": 1440.0,
+      "fp8_tflops_per_package": 1464.0,
+      "purchase_usd": 259745.08413812384,
+      "parts_usd": {
+        "chips": 46008.20124125518,
+        "memory": 99368.73886764547,
+        "boards": 1415.6007680231255,
+        "fabric": 53376,
+        "host": 20000,
+        "power_cooling": 4694.3654400000005,
+        "mechanical": 5000
+      },
+      "four_year_usd": 325434.90452852385,
+      "package_mm2": 7954.795642366427,
+      "floorplan": {
+        "ok": true,
+        "rings": 2,
+        "side_mm": 100.39680559581316,
+        "area_mm2": 7954.795642366427,
+        "aspect": 2.0,
+        "why": "",
+        "worst_centreline_mm": 21.202,
+        "per_face": [
+          {
+            "ports": 13,
+            "pitch_mm": 2.287,
+            "worst_mm": 21.202,
+            "spare_slots": 1,
+            "reserve_clearance_mm": 0.465
+          },
+          {
+            "ports": 13,
+            "pitch_mm": 2.287,
+            "worst_mm": 21.202,
+            "spare_slots": 1,
+            "reserve_clearance_mm": 0.465
+          },
+          {
+            "ports": 7,
+            "pitch_mm": 2.287,
+            "worst_mm": 20.365,
+            "spare_slots": 1,
+            "reserve_clearance_mm": 2.578
+          },
+          {
+            "ports": 7,
+            "pitch_mm": 2.287,
+            "worst_mm": 20.365,
+            "spare_slots": 1,
+            "reserve_clearance_mm": 2.578
+          }
+        ],
+        "outline_mm": [
+          100.39680559581316,
+          79.23355325060427
+        ],
+        "split": "1x2",
+        "reach_mm": 21.42,
+        "spare_slots": 4,
+        "reserve_clearance_mm": 0.465
+      },
+      "total_memory_pj_per_bit_high": 6.7124999999999995,
+      "power_margin_w": -430.5600000000013,
+      "max_memory_pj_per_bit": 6.011718749999997
+    },
+    "die": {
+      "dram_die_mm2": {
+        "low": 91.36242,
+        "mid": 91.36242,
+        "high": 91.36242
+      },
+      "link": {
+        "modules": 4,
+        "rate_gts": 24,
+        "edge_mm": 2.286,
+        "raw_gbs": 192.0,
+        "tbps_per_mm": 1.3438320209973753
+      },
+      "link_pj_scen": {
+        "low": 0.9361666666666666,
+        "mid": 1.4908333333333332,
+        "high": 2.704166666666666
+      },
+      "memory_pj_per_bit": {
+        "low": 3.226166666666667,
+        "mid": 4.100833333333333,
+        "high": 6.104166666666666
+      },
+      "memory_usd_per_gb_before_attach_yield": {
+        "low": 28.877,
+        "mid": 63.441,
+        "high": 94.505
+      },
+      "core": {
+        "bit_density_gbit_mm2": 0.25,
+        "column_gbs": 128.0,
+        "column_slow_gbs": 102.4,
+        "core_limit_gbs": 120,
+        "incremental_pj_per_bit": {
+          "low": 0.0,
+          "mid": 0.0,
+          "high": 0.0
+        }
+      }
+    },
+    "train_without_provisioning": {
+      "combined_score": 0.5211,
+      "ratio_deepseek_v3_35": 0.4359,
+      "ratio_qwen3_235b_35": 0.5133,
+      "ratio_llama31_70b_35": 0.6948,
+      "ratio_deepseek_v32_35_128k": 0.4744,
+      "layouts": {
+        "deepseek_v3_35": {
+          "tok_s": 12517.939101807699,
+          "draft": 1,
+          "accept": 1.708,
+          "width": 16,
+          "ep": 16,
+          "dpattn": true,
+          "attn_tp": 2,
+          "pp": 1,
+          "groups": 1,
+          "batch": 357.65540269274464,
+          "tpot_ms": 28.571428554169604,
+          "kv_limited": false,
+          "ms": {
+            "nonexpert": 2.875777376344086,
+            "expert": 7.7247917419354835,
+            "attn": 14.179956526161202,
+            "comm": 8.410840936597891,
+            "fixed": 10.785934763964775,
+            "draft": 0.8658633187144407,
+            "pp_hops": 0.0
+          }
+        },
+        "qwen3_235b_35": {
+          "tok_s": 9979.076050292177,
+          "draft": 0,
+          "accept": 1.0,
+          "width": 16,
+          "ep": 16,
+          "dpattn": true,
+          "attn_tp": 2,
+          "pp": 1,
+          "groups": 1,
+          "batch": 285.1164585767538,
+          "tpot_ms": 28.571428571125676,
+          "kv_limited": false,
+          "ms": {
+            "nonexpert": 1.343488,
+            "expert": 4.769329548387097,
+            "attn": 5.0166762067203035,
+            "comm": 3.3946312299040415,
+            "fixed": 12.464804476834308,
+            "draft": 0.0,
+            "pp_hops": 0.0
+          }
+        },
+        "llama31_70b_35": {
+          "tok_s": 11249.52120204434,
+          "draft": 0,
+          "accept": 1.0,
+          "width": 4,
+          "ep": 1,
+          "dpattn": false,
+          "attn_tp": 4,
+          "pp": 1,
+          "groups": 4,
+          "batch": 80.35372285624308,
+          "tpot_ms": 28.57142856591644,
+          "kv_limited": false,
+          "ms": {
+            "nonexpert": 5.926779870967741,
+            "expert": 0.0,
+            "attn": 9.626134072990828,
+            "comm": 5.978709518551956,
+            "fixed": 7.0398051034059135,
+            "draft": 0.0,
+            "pp_hops": 0.0
+          }
+        },
+        "deepseek_v32_35_128k": {
+          "tok_s": 7452.042583531895,
+          "draft": 3,
+          "accept": 2.566,
+          "width": 16,
+          "ep": 16,
+          "dpattn": true,
+          "attn_tp": 1,
+          "pp": 1,
+          "groups": 1,
+          "batch": 114.69143524651192,
+          "tpot_ms": 15.390603845979893,
+          "kv_limited": true,
+          "ms": {
+            "nonexpert": 5.751554752688172,
+            "expert": 7.7247917419354835,
+            "attn": 10.22719674997822,
+            "comm": 3.4964686618706144,
+            "fixed": 9.04002068218472,
+            "draft": 3.2453014173000634,
+            "pp_hops": 0.0
+          }
+        }
+      },
+      "feasible_unfavourable": false,
+      "capacity_tb": 1.44,
+      "bandwidth_tbs": 76.8,
+      "price_usd": 259745,
+      "power_kw": 10.43,
+      "power_kw_provisioned": 14.43,
+      "die_mm2": 690.1,
+      "usd_per_gbs": 3.38,
+      "capacity_bin": 0.5791812460476248,
+      "cost_bw_bin": 0.5145930584705762
+    },
+    "heldout_without_provisioning": {
+      "combined_score": 0.4623,
+      "ratio_kimi_k2_35": 0.1923,
+      "ratio_qwen35_397b_35": 0.5297,
+      "ratio_gpt_oss_120b_35": 0.8097,
+      "ratio_deepseek_v3_20": 0.5806,
+      "ratio_deepseek_v3_75": 0.3138,
+      "ratio_deepseek_v32_35_64k": 0.4812,
+      "ratio_deepseek_v3_35_128k": 0.6239,
+      "feasible_unfavourable": false,
+      "capacity_tb": 1.44,
+      "bandwidth_tbs": 76.8,
+      "price_usd": 259745,
+      "power_kw": 10.43,
+      "power_kw_provisioned": 14.43,
+      "die_mm2": 690.1,
+      "usd_per_gbs": 3.38,
+      "capacity_bin": 0.5791812460476248,
+      "cost_bw_bin": 0.5145930584705762
+    }
+  },
+  "more_groups_120_at_24": {
+    "design": {
+      "memory": "custom_dram",
+      "device": {
+        "package": "standard",
+        "link_rate_gts": 24,
+        "column_organization": {
+          "bank_groups": 24,
+          "column_bytes": 32
+        },
+        "die_capacity_gbit": 18.0,
+        "bit_density_gbit_mm2": 0.198,
+        "bandwidth_per_die_gbs": 120.0,
+        "d2d_tbps_per_mm": 1.3438
+      },
+      "capacity_gb_per_unit": 2.25,
+      "pin_rate_gbps": null,
+      "units_per_chip": 40,
+      "serdes_lanes": 24,
+      "chips": 16,
+      "flop_per_byte": 305.0,
+      "logic_split": "1x2"
+    },
+    "train": {
+      "combined_score": 0.0,
+      "error": "infeasible: 40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "heldout": {
+      "combined_score": 0.0,
+      "error": "infeasible: 40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "hardware": null,
+    "die": {
+      "dram_die_mm2": {
+        "low": 110.2715109090909,
+        "mid": 110.2715109090909,
+        "high": 110.2715109090909
+      },
+      "link": {
+        "modules": 4,
+        "rate_gts": 24,
+        "edge_mm": 2.286,
+        "raw_gbs": 192.0,
+        "tbps_per_mm": 1.3438320209973753
+      },
+      "link_pj_scen": {
+        "low": 0.9361666666666666,
+        "mid": 1.4908333333333332,
+        "high": 2.704166666666666
+      },
+      "memory_pj_per_bit": {
+        "low": 3.226166666666667,
+        "mid": 4.350833333333333,
+        "high": 6.704166666666666
+      },
+      "memory_usd_per_gb_before_attach_yield": {
+        "low": 34.853,
+        "mid": 76.571,
+        "high": 114.065
+      },
+      "core": {
+        "bit_density_gbit_mm2": 0.198,
+        "column_gbs": 192.0,
+        "column_slow_gbs": 153.6,
+        "core_limit_gbs": 150,
+        "incremental_pj_per_bit": {
+          "low": 0.0,
+          "mid": 0.25,
+          "high": 0.6
+        }
+      }
+    }
+  },
+  "more_groups_135_at_24": {
+    "design": {
+      "memory": "custom_dram",
+      "device": {
+        "package": "standard",
+        "link_rate_gts": 24,
+        "column_organization": {
+          "bank_groups": 24,
+          "column_bytes": 32
+        },
+        "die_capacity_gbit": 18.0,
+        "bit_density_gbit_mm2": 0.198,
+        "bandwidth_per_die_gbs": 135.0,
+        "d2d_tbps_per_mm": 1.3438
+      },
+      "capacity_gb_per_unit": 2.25,
+      "pin_rate_gbps": null,
+      "units_per_chip": 40,
+      "serdes_lanes": 24,
+      "chips": 16,
+      "flop_per_byte": 271.1111111111111,
+      "logic_split": "1x2"
+    },
+    "train": {
+      "combined_score": 0.0,
+      "error": "infeasible: 40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "heldout": {
+      "combined_score": 0.0,
+      "error": "infeasible: 40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "hardware": null,
+    "die": {
+      "dram_die_mm2": {
+        "low": 110.2715109090909,
+        "mid": 110.2715109090909,
+        "high": 110.2715109090909
+      },
+      "link": {
+        "modules": 4,
+        "rate_gts": 24,
+        "edge_mm": 2.286,
+        "raw_gbs": 192.0,
+        "tbps_per_mm": 1.3438320209973753
+      },
+      "link_pj_scen": {
+        "low": 0.8925925925925926,
+        "mid": 1.4259259259259258,
+        "high": 2.5925925925925926
+      },
+      "memory_pj_per_bit": {
+        "low": 3.1825925925925924,
+        "mid": 4.285925925925926,
+        "high": 6.592592592592592
+      },
+      "memory_usd_per_gb_before_attach_yield": {
+        "low": 34.853,
+        "mid": 76.571,
+        "high": 114.065
+      },
+      "core": {
+        "bit_density_gbit_mm2": 0.198,
+        "column_gbs": 192.0,
+        "column_slow_gbs": 153.6,
+        "core_limit_gbs": 150,
+        "incremental_pj_per_bit": {
+          "low": 0.0,
+          "mid": 0.25,
+          "high": 0.6
+        }
+      }
+    }
+  },
+  "more_groups_150_at_24": {
+    "design": {
+      "memory": "custom_dram",
+      "device": {
+        "package": "standard",
+        "link_rate_gts": 24,
+        "column_organization": {
+          "bank_groups": 24,
+          "column_bytes": 32
+        },
+        "die_capacity_gbit": 18.0,
+        "bit_density_gbit_mm2": 0.198,
+        "bandwidth_per_die_gbs": 150.0,
+        "d2d_tbps_per_mm": 1.3438
+      },
+      "capacity_gb_per_unit": 2.25,
+      "pin_rate_gbps": null,
+      "units_per_chip": 40,
+      "serdes_lanes": 24,
+      "chips": 16,
+      "flop_per_byte": 244.0,
+      "logic_split": "1x2"
+    },
+    "train": {
+      "combined_score": 0.0,
+      "error": "infeasible: 40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "heldout": {
+      "combined_score": 0.0,
+      "error": "infeasible: 40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "hardware": null,
+    "die": {
+      "dram_die_mm2": {
+        "low": 110.2715109090909,
+        "mid": 110.2715109090909,
+        "high": 110.2715109090909
+      },
+      "link": {
+        "modules": 4,
+        "rate_gts": 24,
+        "edge_mm": 2.286,
+        "raw_gbs": 192.0,
+        "tbps_per_mm": 1.3438320209973753
+      },
+      "link_pj_scen": {
+        "low": 0.8577333333333335,
+        "mid": 1.374,
+        "high": 2.503333333333334
+      },
+      "memory_pj_per_bit": {
+        "low": 3.1477333333333335,
+        "mid": 4.234,
+        "high": 6.503333333333334
+      },
+      "memory_usd_per_gb_before_attach_yield": {
+        "low": 34.853,
+        "mid": 76.571,
+        "high": 114.065
+      },
+      "core": {
+        "bit_density_gbit_mm2": 0.198,
+        "column_gbs": 192.0,
+        "column_slow_gbs": 153.6,
+        "core_limit_gbs": 150,
+        "incremental_pj_per_bit": {
+          "low": 0.0,
+          "mid": 0.25,
+          "high": 0.6
+        }
+      }
+    }
+  },
+  "wider_path_120_at_24": {
+    "design": {
+      "memory": "custom_dram",
+      "device": {
+        "package": "standard",
+        "link_rate_gts": 24,
+        "column_organization": {
+          "bank_groups": 16,
+          "column_bytes": 64
+        },
+        "die_capacity_gbit": 18.0,
+        "bit_density_gbit_mm2": 0.198,
+        "bandwidth_per_die_gbs": 120.0,
+        "d2d_tbps_per_mm": 1.3438
+      },
+      "capacity_gb_per_unit": 2.25,
+      "pin_rate_gbps": null,
+      "units_per_chip": 40,
+      "serdes_lanes": 24,
+      "chips": 16,
+      "flop_per_byte": 305.0,
+      "logic_split": "1x2"
+    },
+    "train": {
+      "combined_score": 0.0,
+      "error": "infeasible: 40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "heldout": {
+      "combined_score": 0.0,
+      "error": "infeasible: 40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "hardware": null,
+    "die": {
+      "dram_die_mm2": {
+        "low": 110.2715109090909,
+        "mid": 110.2715109090909,
+        "high": 110.2715109090909
+      },
+      "link": {
+        "modules": 4,
+        "rate_gts": 24,
+        "edge_mm": 2.286,
+        "raw_gbs": 192.0,
+        "tbps_per_mm": 1.3438320209973753
+      },
+      "link_pj_scen": {
+        "low": 0.9361666666666666,
+        "mid": 1.4908333333333332,
+        "high": 2.704166666666666
+      },
+      "memory_pj_per_bit": {
+        "low": 3.226166666666667,
+        "mid": 4.350833333333333,
+        "high": 6.704166666666666
+      },
+      "memory_usd_per_gb_before_attach_yield": {
+        "low": 34.853,
+        "mid": 76.571,
+        "high": 114.065
+      },
+      "core": {
+        "bit_density_gbit_mm2": 0.198,
+        "column_gbs": 256.0,
+        "column_slow_gbs": 204.8,
+        "core_limit_gbs": 150,
+        "incremental_pj_per_bit": {
+          "low": 0.0,
+          "mid": 0.25,
+          "high": 0.6
+        }
+      }
+    }
+  },
+  "wider_path_135_at_24": {
+    "design": {
+      "memory": "custom_dram",
+      "device": {
+        "package": "standard",
+        "link_rate_gts": 24,
+        "column_organization": {
+          "bank_groups": 16,
+          "column_bytes": 64
+        },
+        "die_capacity_gbit": 18.0,
+        "bit_density_gbit_mm2": 0.198,
+        "bandwidth_per_die_gbs": 135.0,
+        "d2d_tbps_per_mm": 1.3438
+      },
+      "capacity_gb_per_unit": 2.25,
+      "pin_rate_gbps": null,
+      "units_per_chip": 40,
+      "serdes_lanes": 24,
+      "chips": 16,
+      "flop_per_byte": 271.1111111111111,
+      "logic_split": "1x2"
+    },
+    "train": {
+      "combined_score": 0.0,
+      "error": "infeasible: 40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "heldout": {
+      "combined_score": 0.0,
+      "error": "infeasible: 40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "hardware": null,
+    "die": {
+      "dram_die_mm2": {
+        "low": 110.2715109090909,
+        "mid": 110.2715109090909,
+        "high": 110.2715109090909
+      },
+      "link": {
+        "modules": 4,
+        "rate_gts": 24,
+        "edge_mm": 2.286,
+        "raw_gbs": 192.0,
+        "tbps_per_mm": 1.3438320209973753
+      },
+      "link_pj_scen": {
+        "low": 0.8925925925925926,
+        "mid": 1.4259259259259258,
+        "high": 2.5925925925925926
+      },
+      "memory_pj_per_bit": {
+        "low": 3.1825925925925924,
+        "mid": 4.285925925925926,
+        "high": 6.592592592592592
+      },
+      "memory_usd_per_gb_before_attach_yield": {
+        "low": 34.853,
+        "mid": 76.571,
+        "high": 114.065
+      },
+      "core": {
+        "bit_density_gbit_mm2": 0.198,
+        "column_gbs": 256.0,
+        "column_slow_gbs": 204.8,
+        "core_limit_gbs": 150,
+        "incremental_pj_per_bit": {
+          "low": 0.0,
+          "mid": 0.25,
+          "high": 0.6
+        }
+      }
+    }
+  },
+  "wider_path_150_at_24": {
+    "design": {
+      "memory": "custom_dram",
+      "device": {
+        "package": "standard",
+        "link_rate_gts": 24,
+        "column_organization": {
+          "bank_groups": 16,
+          "column_bytes": 64
+        },
+        "die_capacity_gbit": 18.0,
+        "bit_density_gbit_mm2": 0.198,
+        "bandwidth_per_die_gbs": 150.0,
+        "d2d_tbps_per_mm": 1.3438
+      },
+      "capacity_gb_per_unit": 2.25,
+      "pin_rate_gbps": null,
+      "units_per_chip": 40,
+      "serdes_lanes": 24,
+      "chips": 16,
+      "flop_per_byte": 244.0,
+      "logic_split": "1x2"
+    },
+    "train": {
+      "combined_score": 0.0,
+      "error": "infeasible: 40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "heldout": {
+      "combined_score": 0.0,
+      "error": "infeasible: 40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "hardware": null,
+    "die": {
+      "dram_die_mm2": {
+        "low": 110.2715109090909,
+        "mid": 110.2715109090909,
+        "high": 110.2715109090909
+      },
+      "link": {
+        "modules": 4,
+        "rate_gts": 24,
+        "edge_mm": 2.286,
+        "raw_gbs": 192.0,
+        "tbps_per_mm": 1.3438320209973753
+      },
+      "link_pj_scen": {
+        "low": 0.8577333333333335,
+        "mid": 1.374,
+        "high": 2.503333333333334
+      },
+      "memory_pj_per_bit": {
+        "low": 3.1477333333333335,
+        "mid": 4.234,
+        "high": 6.503333333333334
+      },
+      "memory_usd_per_gb_before_attach_yield": {
+        "low": 34.853,
+        "mid": 76.571,
+        "high": 114.065
+      },
+      "core": {
+        "bit_density_gbit_mm2": 0.198,
+        "column_gbs": 256.0,
+        "column_slow_gbs": 204.8,
+        "core_limit_gbs": 150,
+        "incremental_pj_per_bit": {
+          "low": 0.0,
+          "mid": 0.25,
+          "high": 0.6
+        }
+      }
+    }
+  },
+  "legacy_hbm_150_at_24": {
+    "design": {
+      "memory": "custom_dram",
+      "device": {
+        "package": "standard",
+        "link_rate_gts": 24,
+        "die_capacity_gbit": 18.0,
+        "bit_density_gbit_mm2": 0.198,
+        "bandwidth_per_die_gbs": 150.0,
+        "d2d_tbps_per_mm": 1.3438
+      },
+      "capacity_gb_per_unit": 2.25,
+      "pin_rate_gbps": null,
+      "units_per_chip": 40,
+      "serdes_lanes": 24,
+      "chips": 16,
+      "flop_per_byte": 244.0,
+      "logic_split": "1x2"
+    },
+    "train": {
+      "combined_score": 0.0,
+      "error": "infeasible: 40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "heldout": {
+      "combined_score": 0.0,
+      "error": "infeasible: 40 DRAM dies of 110 mm2 cannot each reach their own 2.29 mm port window on a 987 mm2 chip split 1x2 within 21.42 mm of centreline (25 mm UCIe-S reach bump to bump, less a 0.5 mm lane margin; DRAM aspect <= 2.5; 7.9 mm of its edge holds SerDes or other PHYs) even with 30% chiplet growth",
+      "capacity_bin": 0.0,
+      "cost_bw_bin": 0.0
+    },
+    "hardware": null,
+    "die": {
+      "dram_die_mm2": {
+        "low": 110.2715109090909,
+        "mid": 110.2715109090909,
+        "high": 110.2715109090909
+      },
+      "link": {
+        "modules": 4,
+        "rate_gts": 24,
+        "edge_mm": 2.286,
+        "raw_gbs": 192.0,
+        "tbps_per_mm": 1.3438320209973753
+      },
+      "link_pj_scen": {
+        "low": 0.8577333333333335,
+        "mid": 1.374,
+        "high": 2.503333333333334
+      },
+      "memory_pj_per_bit": {
+        "low": 3.1477333333333335,
+        "mid": 3.984,
+        "high": 5.903333333333334
+      },
+      "memory_usd_per_gb_before_attach_yield": {
+        "low": 34.853,
+        "mid": 76.571,
+        "high": 114.065
+      }
+    }
+  }
+}

@@ -43,6 +43,7 @@ RULES = {
     "Stack capacity": ["test_r04_custom_die_is_one_flat_die"],
     "DRAM internal bandwidth per die": ["test_r05_activation_limit", "test_r05_column_path_by_density",
                                         "test_r05_internal_to_pin_ratio_cannot_bind"],
+    "A searched flat custom DRAM": ["test_r13_search_requires_priced_column_organization"],
     "NAND deliverable bandwidth": ["test_r06_r10_no_nand_in_design_language"],
     "Near-bank compute": ["test_r07_no_near_bank_compute"],
     "Logic placed on a DRAM die": ["test_r08_dram_process_link_density_cap", "test_r08_dram_side_phy_area_penalty"],
@@ -61,6 +62,17 @@ RULES = {
                                        "test_r11_box_per_u_and_rack"],
     "Prices are 2026-Q4 values": ["test_r12_heldout_includes_pre2025_prices"],
 }
+
+
+def test_r13_search_requires_priced_column_organization(monkeypatch):
+    legacy = dict(CUSTOM, device=dict(CUSTOM["device"], bandwidth_per_die_gbs=150, bit_density_gbit_mm2=0.198,
+                                     link_rate_gts=24))
+    assert ev.validate(legacy)["device"]["bandwidth_per_die_gbs"] == 150
+    monkeypatch.setattr(ev, "load_design", lambda path: legacy)
+    assert "requires a priced column_organization" in ev.evaluate("unused")["error"]
+    legacy["device"]["column_organization"] = {"bank_groups": 24, "column_bytes": 32}
+    monkeypatch.setattr(ev, "score", lambda d: d["device"]["column_organization"])
+    assert ev.evaluate("unused") == {"bank_groups": 24, "column_bytes": 32}
 
 
 def test_every_rule_is_covered():

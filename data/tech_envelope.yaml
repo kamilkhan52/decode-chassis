@@ -9,7 +9,7 @@
 meta:
   created: 2026-12-04
   version: 1
-  entry_count: 139
+  entry_count: 143
   consistent_with: [data/chassis_inputs.yaml, data/specs.yaml, data/memory_cost_inputs.yaml, docs/lit/B_pim_attention_offload.md, docs/lit/C_flash_for_inference.md]
   schema:
     name: "unique snake_case key"
@@ -31,6 +31,7 @@ meta:
     - "  HBM stack bandwidth = bus width x pin rate / 8 (hbm_bus_width_bits, hbm3e/hbm4_pin_rate -> hbm_stack_bandwidth)."
     - "  Stack capacity = stack height x die capacity (hbm_stack_height, dram_die_capacity_Gb -> hbm_stack_capacity)."
     - "  DRAM internal bandwidth per die <= min(dram_internal_to_pin_bandwidth_ratio x pin bandwidth, 4 x page / tFAW, bank groups x column access bits / tCCD_L)."
+    - "  A searched flat custom DRAM above 120 GB/s on organic substrate requires an explicit priced column organization (EXP38); legacy density-only inputs are retained for historical rescoring."
     - "  NAND deliverable bandwidth per die = min(planes x page / tR, channel rate x ~0.75 / dies sharing the channel)."
     - "  Near-bank compute <= pim_flops_per_internal_byte x internal bandwidth, and its area comes out of the DRAM die (pim_area_overhead_fraction, pim_die_capacity_ratio_vs_standard)."
     - "  Logic placed on a DRAM die pays dram_process_logic_density_penalty (~10x) and dram_process_transistor_speed_penalty (~3x)."
@@ -301,6 +302,50 @@ dram_device:
       - {url: "https://anandtech.com/show/21287", date: "2024-03", quote: "256-bit per-channel prefetch ... four 8-bit channels", access: "search snippet only"}
       - {url: "https://www.synopsys.com/designware-ip/technical-bulletin/hbm3-ip-dwtb.html", date: "2022", quote: "the burst length of accesses to the memory have increased to 8 beats ... width of the pseudo-channels has been reduced to 4 bytes", access: "full text"}
     note: "DDR5 is 16n: x4 = 64 b, x8 = 128 b, x16 = 256 b. LPDDR5X is 256 b per channel (16n x16). GDDR7 is 256 b per x8 channel (32n). HBM3/HBM4 are 32 b x BL8 = 256 b per pseudo-channel. Every high-bandwidth type converges on a 32 B access atom. A wider prefetch needs more mats per access or more mat bandwidth. O'Connor's analysis finds a 77% mat-area increase if mat bandwidth is raised."
+
+  - name: "custom_dram_bank_groups"
+    kind: "settable"
+    unit: "bank groups per flat die"
+    low: 16
+    typical: 16
+    high: 24
+    tag: "estimate"
+    sources:
+      - {url: "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7969/16gb-ddr5-sdram-dierevd.pdf", date: "2024-04", quote: "8 / 4 / 32 (x4, x8)", access: "full text"}
+    note: "EXP38 choices are replication of two or three eight-group blocks, with shared-path reach and area to be validated. Counts are design assumptions; a DDR5 die demonstrates one such group count, not this replicated flat layout."
+
+  - name: "custom_dram_column_bytes"
+    kind: "settable"
+    unit: "bytes per group per column issue"
+    low: 32
+    typical: 32
+    high: 64
+    tag: "estimate"
+    sources:
+      - {url: "https://www.cs.utexas.edu/~skeckler/pubs/MICRO_2017_Fine_Grained_DRAM.pdf", date: "2017-10", quote: "tCCDL 4 4 16", access: "full text"}
+    note: "EXP38 models a 32 B access or two ganged 32 B paths. The larger granule is an unvalidated engineering choice. Area costs scale with the GDDR7-like to HBM3E-like density gap, not with a measured floorplan."
+
+  - name: "custom_dram_column_class_GBps"
+    kind: "derived_check"
+    unit: "GB/s per die"
+    low: 120
+    typical: 120
+    high: 150
+    tag: "estimate"
+    sources:
+      - {url: "https://www.micron.com/products/memory/hbm/hbm3e", date: "2024", quote: "1.2 TB/s", access: "full text"}
+    note: "EXP38 ceilings: 30 Gb/s x32 for commodity GDDR7; HBM3E 1.2 TB/s divided by eight core dies as a conservative proxy for an expanded flat organization. This quotient is an equal share of stack throughput. It does not measure simultaneous DRAM-bank bandwidth or validate a flat die."
+
+  - name: "custom_dram_incremental_datapath_pJ_per_bit"
+    kind: "derived_check"
+    unit: "pJ per payload bit per expansion"
+    low: 0.0
+    typical: 0.25
+    high: 0.60
+    tag: "estimate"
+    sources:
+      - {url: "https://www.cs.utexas.edu/~skeckler/pubs/MICRO_2017_Fine_Grained_DRAM.pdf", date: "2017-10", quote: "2.24 pJ/bit", access: "full text"}
+    note: "EXP38 sensitivity, no calibrated incremental power. Covers zero to the spread from the existing 2.5 pJ/bit typical core datapath to 3.1 pJ/bit high. Added to the ordinary datapath before link and activation energy."
 
   - name: "dram_internal_to_pin_bandwidth_ratio"
     kind: "settable"

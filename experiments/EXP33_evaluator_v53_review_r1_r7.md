@@ -90,8 +90,9 @@ the G5 custom seeds: 1×2 40 × 16 and one-die 32 × 20 (2×2 and 1×4 are kept 
 
 Predictions: commodity unchanged (right); best custom a 1×2 split near 0.61 (right, 0.6115); held out about 0.56
 (right, 0.562); R1 makes several 2×2 points infeasible (right, 276 → 132). Not predicted: on real traffic the 40-die
-custom designs recover less (best factor 0.78) than EXP31's 48-die 2×2 design (0.89), because 40 dies leave less
-cache room, so its four-group layout runs at 0.84 of the best steady rate with 56 sequences per group.
+custom designs recover less (best factor 0.78) than EXP31's 48-die 2×2 design (0.89). Their four-group layout runs at
+0.84 of the best steady rate (EXP31: 0.87) with 56 sequences per group (EXP31: 60), and its trace part is also lower
+(0.93 against 1.02); the smaller cache (1.44 against 1.73 TB) is the likely cause, not isolated.
 
 Reading: with both reviews' corrections and real traffic, custom DRAM on an organic package is about 0.8× the GDDR7
 leader per four-year dollar. The gap is now set by serving behaviour (tensor-parallel attention on eight GDDR7 chips

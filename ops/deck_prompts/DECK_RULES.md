@@ -62,6 +62,16 @@ the Claude mobile app: main text ≥ 36 px, nothing under 24 px; split a dense s
 - Kamil's comments: read every comment thread on the deck (`ArtifactComments`, follow the cursor) in each review session;
   apply or answer each, reply in its thread, and resolve it. Only threads that need Kamil's own decision stay open, with
   options and a recommendation.
+- **No ratio axes (Kamil, comments on slides 21 and 31, 6 Dec 2026):** "never use ratio plots like these. Any axis
+  point should be a single quantity, never a ratio. If you have multiple things to compare, use bar plots or even
+  normalized bar plots." So every plotted axis is one quantity in real units (tokens/s per $1M of purchase price, tokens
+  per four-year $, TB/s, mm², kW …). Compare systems with side-by-side bars (the B300 bar drawn next to the chassis bars),
+  or bars normalised to the B300 = 1 with the B300 bar shown. No dot or range plots on an "A ÷ B" axis and no axis that is
+  an expression such as "(B300 + chassis) ÷ B300". Ratios may still appear as bar labels and in the text. Existing ratio
+  figures are converted progressively (OPEN_ITEMS lists the remaining ones); every new or rebuilt figure follows this rule.
+- **Explainer slides (Kamil, comment on slide 28, 6 Dec 2026):** whenever the project finds or relies on a clever idea or a
+  mechanism (chiplets, serial versus parallel memory attach, per-die bandwidth limits …), give it an explainer slide with
+  a drawn visual, in the "Explainers" section. Kamil also asked to see layouts, routing and distances at that level.
 - A Status slide (what runs, blockers, next steps) and an Operations slide stay near the end, updated by research sessions.
 
 ## Images

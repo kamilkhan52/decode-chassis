@@ -160,6 +160,9 @@ def page_html(slide_html, css, links, blobs, counter):
             return mo.group(0)
         return f'{mo.group(1)}"{local}" data-orig="/{url}"'
     slide_html = re.sub(r'(src=)"(/?_blob/[A-Za-z0-9]+)"', sub, slide_html)
+    # figures not uploaded yet may be referenced as src="figs/<name>.png" (replace with the /_blob/ url before publishing)
+    slide_html = re.sub(r'src="figs/([A-Za-z0-9_.-]+\.png)"',
+                        lambda mo: f'src="{(DECK / "figs" / mo.group(1)).resolve().as_uri()}"', slide_html)
     head = "".join(f'<link rel="stylesheet" href="{h}">' for h in links)
     # page counter: start the counter so this slide shows its deck position
     pre = f"body {{ counter-reset: page {counter - 1}; }}"

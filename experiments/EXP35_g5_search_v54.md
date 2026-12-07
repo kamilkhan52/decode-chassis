@@ -62,3 +62,20 @@ four-year dollar against HGX B300, and does any design reach parity?
 GDDR7 stays the hook leader (best hook-corrected 0.58–0.66); custom improves within its family by 5–10% on v5.4 but
 stays below GDDR7 on the hook; no design reaches parity. The search will favour layouts with fewer, larger attention
 groups or tensor-parallel attention, that is, fewer and larger chips or more capacity per chip.
+
+## Result (2026-12-06, Codex)
+
+Claude's quota stopped the run after 253 successful responses and 5 failed calls [measured,
+`results/EXP35/llm_calls.jsonl`]. This clears the 120-response minimum and is below the 300-iteration budget.
+The final population analysis (`results/EXP35/analysis.json`) found 29 distinct feasible designs and the hook logged
+124 completed scored rows across checkpoints including the final population.
+
+1. **No search-value pass.** GDDR7, one-die custom and mixed memory tied their own seeds at 0.5001, 0.4843 and
+   0.1683. The split custom design moved from 0.5231 to 0.5246 (+0.29%, held-out 0.4655 vs 0.4631), shy of +5%.
+2. **GDDR7 leads after the hook.** GDDR7 0.5818, split custom 0.4831, mixed memory 0.1121 HGX B300 per four-year
+   dollar [model and AISim]. GDDR7 leads split custom by 20.4%, above 10%. The GDDR7 winner is its seed.
+   The hook leader for custom uses 305 FLOP/byte, versus 306 at its within-family evaluator maximum.
+3. **No parity.** The best replayed design scores 0.5818. The existing family ruling stands and this result does
+   not trigger S4.
+4. **Diversity fails.** The best ten distinct designs all use custom DRAM by the preregistered memory-family
+   definition. The objective's cross-family ranking has no bearing on the family ruling.

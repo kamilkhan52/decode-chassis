@@ -1,0 +1,29 @@
+{
+ "hook_hash": "4a3334a249545be0",
+ "v53": 0.0,
+ "anchor_layout": "w24_ep1_tp24",
+ "anchor_scale": 0.7778,
+ "best_layout": "w24_ep1_tp24",
+ "best_factor": 1.1013191629679127,
+ "corrected": 0.0,
+ "design": {
+  "memory": "gddr7",
+  "pin_rate_gbps": 30.0,
+  "capacity_gb_per_unit": 3.0,
+  "units_per_chip": 16,
+  "serdes_lanes": 16,
+  "chips": 24,
+  "flop_per_byte": 750.0
+ },
+ "headline_per_purchase_usd": 1.01,
+ "corrected_headline": 0.865,
+ "evaluator_layout": {
+  "replicas": 1,
+  "width": 24,
+  "ep": 1,
+  "attn_tp": null,
+  "batch_per_replica": 39.2574294631916,
+  "seqs_per_group": 39.2574294631916
+ },
+ "evaluator_layout_factor": 1.1013191629679127
+}

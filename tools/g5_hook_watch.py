@@ -6,7 +6,9 @@ The search ranks designs within a family by evaluator v5.4; families are compare
 amended ruling). For each picked design the watcher records its v5.4 score, its v5.3 steady-state score, the hook's
 best-layout factor and the corrected score = v5.3 score x best factor (the quantity EXP31 and EXP33 reported).
 
-Usage: nice python3 -B tools/g5_hook_watch.py RUN_DIR [--per-family 2] [--poll 120] [--once]
+Usage: python3 -B tools/g5_hook_watch.py RUN_DIR (not under nice: the replays run at nice 10 and AISim's worker adds 5;
+at nice 20 its os.nice call fails on macOS)
+       [--per-family 2] [--poll 120] [--once]
 Output: RUN_DIR/hook/hook.jsonl (one line per checkpoint and design), RUN_DIR/hook/processed.json. Exits after it has
 processed RUN_DIR/final_population (written when the run ends). Safe to restart: finished checkpoints are skipped and
 the simulator cache makes repeated designs free.
@@ -79,17 +81,34 @@ def pick(progs: list[dict], k: int) -> list[tuple[str, dict, dict]]:
 
 
 def hook(d: dict) -> dict:
+    """AISim serving check with layout re-pick. The check is anchored on the steady-state evaluator layout; if that
+    layout pipelines over several stages (AISim's tables support one stage only), it is anchored on the best
+    single-stage layout instead and the corrected score is scaled by that layout's steady rate ÷ the best rate."""
+    import model.chassis as C
     E.SERVING_TERM = False                           # the hook measures against the steady-state layout (EXP31/33)
+    real = C.evaluate
     try:
         v53 = E.score(d)["combined_score"]
+        b, I = E.build_design(d, "mid")
+        _, tau, cf, em = E.SETTING
+        P = C.chassis_params("mid", tau_layer_us=tau, coll_factor=cf, eta_mem=em, I=I)
+        S = F.SERVING
+        ev = C.evaluate(b, S["model"], S["prec"], S["isl"], S["osl"], 1 / S["u"], P, drafts=(0,))
+        scale, anchor = 1.0, None
+        if ev and ev["pp"] != 1:
+            L1 = max(XL.all_layouts(b, I), key=lambda L: L["tok_s"])
+            scale, anchor = L1["tok_s"] / ev["tok_s"], XL.layout_tag(L1)
+            C.evaluate = lambda *a, **k: dict(L1)   # make_table reads the layout from evaluate()
         F.run_check("serving_slowest", d)
         XL.seeds = lambda: {}
         h = F.design_hash(d, "serving_slowest")
         lay = XL.run_design(h, d)
     finally:
+        C.evaluate = real
         E.SERVING_TERM = True
-    return dict(hook_hash=h, v53=v53, best_layout=lay["best_layout"], best_factor=lay["best_factor"],
-                corrected=round(v53 * lay["best_factor"], 4) if lay["best_factor"] else None)
+    f = lay["best_factor"]
+    return dict(hook_hash=h, v53=v53, anchor_layout=anchor, anchor_scale=round(scale, 4), best_layout=lay["best_layout"],
+                best_factor=f, corrected=round(v53 * scale * f, 4) if f else None)
 
 
 def process(run: pathlib.Path, tag: str, pdir: pathlib.Path, k: int, out: pathlib.Path):
@@ -98,7 +117,7 @@ def process(run: pathlib.Path, tag: str, pdir: pathlib.Path, k: int, out: pathli
         try:
             h = hook(d)
             err = None
-        except Exception as e:  # noqa: BLE001 - a simulator failure is logged, not fatal
+        except (Exception, SystemExit) as e:  # noqa: BLE001 - a simulator failure is logged, not fatal
             h, err = {}, f"{type(e).__name__}: {e}"[:300]
         row = dict(checkpoint=tag, family=fam, program=p["id"], iteration=p.get("iteration_found"),
                    v54=p["metrics"]["combined_score"], design=d,

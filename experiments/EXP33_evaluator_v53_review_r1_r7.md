@@ -50,3 +50,49 @@ EXP31 layout re-pick) on the v5.3 custom best as the hook's first out-of-sample 
 ## Budget
 
 Local, ≤ 3 niced workers, under 1 CPU-hour plus about 10 minutes of AISim. Zero GPU. Outputs `results/EXP33/`.
+
+## Result (written 2026-12-06 17:40 PT from the outputs of the 14:43 and 15:01 runs; that session ended at its limit
+before writing it up)
+
+Runs: `tools/exp33_rescore.py` (94 s) → `results/EXP33/analysis.json`; `tools/exp33_hook.py` (AISim, about 15 min) →
+`results/EXP33/hook.json`, `hook.log`. Rules and tests in commit `5e79e24`.
+
+- **(1) Commodity regression: passed.** All 16 commodity designs of the EXP29 archive keep their v5.1 scores to four
+  decimals (GDDR7 leader 0.5591) [model].
+- **(2) Review reproduction: passed.** With R1+R2+R4+R5+R6 our best is 0.6115 against the review's 0.613; with R2
+  lifted (10,000 mm² stretch) 0.6319 against 0.632. Both within ±0.01 [model, `results/EXP33/analysis.json`].
+- **(3) Best custom design per split, steady state** (2,640 grid points; 580 feasible against 947 under v5.1; 2×2
+  falls from 276 to 132 feasible points, 1×4 from 214 to 104):
+
+  | Split | Dies × chips | FLOP/byte | Score ÷ HGX B300 per 4-yr $ | Held out | Mid design cost, 5,000 boxes | Package | Unfavourable inputs |
+  |---|---|---|---|---|---|---|---|
+  | 1×2 | 40 × 16 | 300 | **0.6115** (1.094× GDDR7) | 0.562 | 0.504 | 100.4 × 79.2 mm, 4 spare slots, 0.47 mm clearance | fails |
+  | 2×2 | 40 × 16 | 300 | 0.6081 | 0.559 | 0.501 | 89.8 × 89.8 mm, 0 spare | fails |
+  | one die | 32 × 20 | 300 | 0.5631 | 0.506 | 0.470 | 81.9 mm square | passes |
+  | 1×4 | 32 × 16 | 350 | 0.5182 | 0.464 | 0.415 | 103.2 × 63.9 mm | fails |
+
+  Substrate premium band for the 1×2 lead: 0.570 (× 2) to 0.635 (× 0.5). Stretch package (10,000 mm², not scored):
+  2×2 48 × 16 at 0.632 [model].
+- **G4 hook, first use outside EXP31** (AISim, DeepSeek-R1 Mooncake chat and tools traces, busiest attention group
+  charged; factor = chassis trace goodput ÷ its evaluator-layout synthetic goodput ÷ B300's trace factor):
+
+  | Design | Evaluator layout factor | Best layout | Best factor | Corrected score | ÷ GDDR7 |
+  |---|---|---|---|---|---|
+  | Custom 1×2 (and 2×2) 40 × 16 | 0.741 (16 chips, 8 groups) | 16 chips, 4 groups | 0.777 | 0.475 | **0.82** |
+  | Custom one die 32 × 20 | 0.669 (20 chips, 10 groups) | 20 chips, 5 groups | 0.820 | 0.462 | 0.79 |
+  | GDDR7 leader | 0.645 (32 chips, 8 groups) | 4 replicas of 8 chips, tensor-parallel attention | 1.041 | **0.582** | 1.00 |
+
+  The 1×2 and 2×2 designs share the same chip-level step table, so their serving factors are identical [sim, AISim].
+
+**Ruling (preregistered): the custom family is not separated from GDDR7.** It misses 1.10× GDDR7 in steady state
+(0.6115 against 0.615) and falls to 0.82× GDDR7 after the best-layout serving factor. The v5.3 best per split become
+the G5 custom seeds: 1×2 40 × 16 and one-die 32 × 20 (2×2 and 1×4 are kept in the design language, not seeded).
+
+Predictions: commodity unchanged (right); best custom a 1×2 split near 0.61 (right, 0.6115); held out about 0.56
+(right, 0.562); R1 makes several 2×2 points infeasible (right, 276 → 132). Not predicted: on real traffic the 40-die
+custom designs recover less (best factor 0.78) than EXP31's 48-die 2×2 design (0.89), because 40 dies leave less
+cache room, so its four-group layout runs at 0.84 of the best steady rate with 56 sequences per group.
+
+Reading: with both reviews' corrections and real traffic, custom DRAM on an organic package is about 0.8× the GDDR7
+leader per four-year dollar. The gap is now set by serving behaviour (tensor-parallel attention on eight GDDR7 chips
+avoids group imbalance entirely), not by the package. Zero GPU; about 0.3 CPU-hours.

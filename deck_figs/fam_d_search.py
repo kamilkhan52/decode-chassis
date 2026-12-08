@@ -4,6 +4,7 @@ fig_package_edge, fig_package_layout.
 Run: cd /Users/kamil/decode-chassis/deck_figs && nice -n 10 python3 -B fam_d_search.py [loop history feasibility map
 edge layout]   (no argument = all six).
 Inputs (read-only): results/EXP05, EXP10, EXP14 run.log + analysis*.json + checkpoint_600 programs + s3_best_*.json;
+results/EXP35/analysis.json (test1), llm_calls.jsonl, run.log; experiments/EXP35_g5_search_v54.md (budget, gate);
 results/S3/reopt_v42/summary.json; results/EXP18/package_audit.json; data/tech_envelope.yaml; search/evaluator.py
 constants; docs/S1_evaluator_design.md; experiments/EXP14_search_s2_v41.md.
 """
@@ -19,7 +20,7 @@ from matplotlib.patches import Rectangle
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 
 from fam_d_common import (arrow, box, canvas, close, grab, label, load, module_constants, pill, text)
-from style import (AMBER, BLUE, BLUE_L, GRID, INK, INK2, LIGHT, MUTED, ORANGE, RED, REPO, RES, SURFACE, VIOLET,
+from style import (AMBER, BLUE, BLUE_L, GRID, INK, INK2, LIGHT, MUTED, ORANGE, RED, REPO, RES, SURFACE, TEAL, VIOLET,
                    apply, plt, save)
 
 VIOLET_L = "#b9b1ee"
@@ -112,6 +113,31 @@ def fig_search_loop():
 
 
 # ------------------------------------------------------------------------------------------------ search history
+def exp35_islands():
+    """Fourth search (experiment 35, evaluator v5.4): seed and best per island, proposals, budget; read from files."""
+    a = load("EXP35/analysis.json")
+    t1 = a["test1"]
+    rows = [("gddr7", "GDDR7", BLUE), ("custom_dram:1x2", "custom memory, 1×2 split logic", VIOLET),
+            ("custom_dram:1x1", "custom memory, one logic die", VIOLET_M), ("gddr7+lpddr5x", "GDDR7 + LPDDR5X", "#8fb8ea")]
+    out = [(lab, col, t1[k]["seed_v54"], t1[k]["best_v54"], t1[k]["passes"]) for k, lab, col in rows]
+    for (lab, _, sd, bs, ok), (want_s, want_b) in zip(out, ((0.5001, 0.5001), (0.5231, 0.5246), (0.4843, 0.4843),
+                                                           (0.1683, 0.1683))):
+        close(sd, want_s, 1e-4, f"EXP35 seed {lab}")
+        close(bs, want_b, 1e-4, f"EXP35 best {lab}")
+        assert ok is False, f"EXP35 {lab} passed the 5 % gate: redraw the panel"
+    ok_calls = sum(1 for l in (RES / "EXP35/llm_calls.jsonl").read_text().splitlines() if json.loads(l).get("ok"))
+    src = (RES / "EXP35/run.log").read_text()
+    last = max(int(i) for i in re.findall(r"Iteration (\d+): Program", src))
+    close(ok_calls, 253, 0, "EXP35 successful proposer responses")
+    close(last, 253, 0, "EXP35 last iteration")
+    note = text(REPO / "experiments/EXP35_g5_search_v54.md")
+    budget = grab(r"up to \*\*(\d+) iterations", note, "EXP35 iteration budget", int)
+    gate = grab(r"best v5\.4 ≥ 1\.(\d+)× its seed", note, "EXP35 gate (per cent above the seed)", int)
+    close(budget, 300, 0, "EXP35 budget")
+    close(gate, 5, 0, "EXP35 search-value gate (per cent)")
+    return out, ok_calls, budget, gate
+
+
 def fig_search_history():
     p05, end05, n05 = best_events("EXP05/run.log")
     p10, end10, n10 = best_events("EXP10/run.log")
@@ -131,14 +157,21 @@ def fig_search_history():
     rej = [(r["iteration"], r["as_run_score"]) for r in a["rejected"] if r.get("iteration") is not None]
     close(len(a["rejected"]), 45, 0, "v4.2 rejected programs")
     slots = a["verdict"]["proposals"]["calls"]
+    isl, n35, budget35, gate35 = exp35_islands()
 
+    # 17 x 5 in, shown 1:1 (1700 x 500 px): 20 pt = 28 px on the slide
+    FS = 20
     apply()
-    fig, ax = plt.subplots(figsize=(17, 6.0))
+    fig = plt.figure(figsize=(17, 5.0))
+    ax = fig.add_axes([0.085, 0.165, 0.505, 0.74])
+    ax2 = fig.add_axes([0.665, 0.165, 0.325, 0.74])
+    ax.tick_params(labelsize=FS)
     ax.grid(axis="y", color=GRID)
+    X1 = 330
     # reference lines
-    ax.plot([0, 320], [1.0, 1.0], color=INK2, lw=2.6, zorder=1)
-    ax.plot([0, 320], [surv, surv], color=VIOLET, lw=2.2, ls=(0, (2, 2)), zorder=1)
-    ax.plot([0, 320], [gddr, gddr], color=BLUE, lw=2.2, ls=(0, (2, 2)), zorder=1)
+    ax.plot([0, X1], [1.0, 1.0], color=INK2, lw=2.6, zorder=1)
+    ax.plot([0, X1], [surv, surv], color=VIOLET, lw=2.2, ls=(0, (2, 2)), zorder=1)
+    ax.plot([0, X1], [gddr, gddr], color=BLUE, lw=2.2, ls=(0, (2, 2)), zorder=1)
     # as-run step lines
     x, y = step_xy(p05, end05)
     ax.plot(x, y, color=MUTED, lw=3.0, zorder=2)
@@ -147,50 +180,78 @@ def fig_search_history():
     x, y = step_xy(p14, end14)
     ax.plot(x, y, color=VIOLET_M, lw=3.4, zorder=3)
     # run 1 end: withdrawn
-    ax.plot([end10], [p10[-1][1]], marker="X", ms=20, color=RED, mec="white", mew=1.5, zorder=5)
-    ax.text(end10 - 4, p10[-1][1] + 0.05, f"first full search as run: {p10[-1][1]:.2f} (withdrawn: broke a die-bandwidth rule)",
-            ha="right", va="bottom", fontsize=24, color=INK2)
-    ax.text(end05 + 3, p05[-1][1] + 0.03, f"pilot search {p05[-1][1]:.2f}", ha="left", va="bottom",
-            fontsize=24, color=MUTED)
+    ax.plot([end10], [p10[-1][1]], marker="X", ms=17, color=RED, mec="white", mew=1.5, zorder=5)
+    ax.text(end10 - 4, p10[-1][1] + 0.035, f"first full search {p10[-1][1]:.2f} (withdrawn)", ha="right",
+            va="bottom", fontsize=FS, color=INK2)
+    ax.text(end05 + 3, p05[-1][1] + 0.03, f"pilot {p05[-1][1]:.2f}", ha="left", va="bottom", fontsize=FS,
+            color=MUTED)
     # run 3 stop
     ax.axvline(end14, color=INK2, lw=2.2, ymax=0.78, zorder=1)
-    ax.text(end14 + 4, 1.22, f"third search: proposer quota hit\nafter {end14} of {slots} proposals", fontsize=24,
-            color=INK2, va="center", ha="left")
+    ax.text(end14 + 4, 1.17, f"third search stopped:\n{end14} of {slots} proposals", fontsize=FS, color=INK2,
+            va="center", ha="left", linespacing=1.1)
     x14 = next(it for it, v in p14 if v == p14[-1][1])   # iteration where the 0.90 step starts
-    ax.text(x14 + 9, p14[-1][1], f"third search as run {p14[-1][1]:.2f}", ha="left", va="center",
-            fontsize=24, color=VIOLET_M, weight="bold", zorder=6)
+    ax.text(x14 + 9, p14[-1][1] + 0.012, f"third search as run {p14[-1][1]:.2f}", ha="left", va="center",
+            fontsize=FS - 1, color=VIOLET_M, weight="bold", zorder=6)
     # v4.2 re-score: rejected (as-run score, crossed) and survivors (corrected score)
-    ax.scatter([r[0] for r in rej], [r[1] for r in rej], marker="x", s=110, linewidths=2.6, color=RED, zorder=4,
+    ax.scatter([r[0] for r in rej], [r[1] for r in rej], marker="x", s=90, linewidths=2.4, color=RED, zorder=4,
                alpha=0.85)
-    ax.scatter([t[0] for t in top], [t[1] for t in top], s=300, color=VIOLET, edgecolor="white", linewidth=2,
+    ax.scatter([t[0] for t in top], [t[1] for t in top], s=220, color=VIOLET, edgecolor="white", linewidth=2,
                zorder=6)
-    # right-hand labels for lines
-    xr = 324
-    ax.text(xr, 1.0, "parity", va="center", ha="left", fontsize=24, color=INK2)
-    ax.text(318, surv - 0.02, f"best after re-score {surv:.3f}", va="top", ha="right", fontsize=24,
+    ax.text(X1 - 2, 1.0 + 0.02, "parity", va="bottom", ha="right", fontsize=FS, color=INK2)
+    ax.text(X1 - 2, surv + 0.002, f"best after re-score {surv:.3f}", va="bottom", ha="right", fontsize=FS - 1,
             color=VIOLET, weight="bold")
-    ax.text(318, gddr - 0.02, f"GDDR7 chassis {gddr:.3f}", va="top", ha="right", fontsize=24, color=BLUE,
+    ax.text(X1 - 2, gddr + 0.004, f"GDDR7 chassis {gddr:.3f}", va="bottom", ha="right", fontsize=FS - 1, color=BLUE,
             weight="bold")
-    # key for marks (direct, in the empty lower right)
-    kx, ky = 186, [0.32, 0.215, 0.11]
-    ax.scatter([kx], [ky[0]], s=300, color=VIOLET, edgecolor="white", linewidth=2)
-    ax.text(kx + 7, ky[0], "re-scored with corrected rules", va="center", fontsize=24, color=INK)
-    ax.scatter([kx], [ky[1]], marker="x", s=110, linewidths=2.6, color=RED)
-    ax.text(kx + 7, ky[1], f"rejected: {len(a['rejected'])} programs, repeats counted", va="center", fontsize=24,
-            color=INK)
-    ax.plot([kx - 6, kx + 4], [ky[2], ky[2]], color=VIOLET_M, lw=3.4)
-    ax.text(kx + 7, ky[2], "best so far, as the search saw it", va="center", fontsize=24, color=INK)
-    ax.set_xlim(0, 362)
-    ax.set_ylim(0.05, 1.5)
+    handles = [Line2D([], [], marker="o", ls="", ms=13, color=VIOLET, mec="white", label="re-scored, corrected rules"),
+               Line2D([], [], marker="x", ls="", ms=11, mew=2.4, color=RED,
+                      label=f"rejected ({len(a['rejected'])}, repeats counted)"),
+               Line2D([], [], color=VIOLET_M, lw=3.4, label="best so far, as the search saw it")]
+    ax.legend(handles=handles, loc="lower right", fontsize=FS, handletextpad=0.4, labelspacing=0.25,
+              borderaxespad=0.1, handlelength=1.4)
+    ax.set_xlim(0, X1)
+    ax.set_ylim(0.12, 1.6)
     ax.set_xticks([0, 50, 100, 150, 200, 250, 300])
     ax.set_yticks([0.25, 0.5, 0.75, 1.0, 1.25, 1.5])
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}×"))
-    ax.set_xlabel("Design proposals evaluated (search iteration)")
-    ax.set_ylabel("Tokens per four-year $,\nchassis ÷ HGX B300", linespacing=1.1)
-    ax.spines["bottom"].set_bounds(0, 320)
-    save(fig, "fig_search_history")
+    ax.set_xlabel("Design proposals evaluated (search iteration)", fontsize=FS + 1)
+    ax.set_ylabel("Tokens per four-year $,\nchassis ÷ HGX B300", fontsize=FS + 1, linespacing=1.05)
+    ax.set_title("Pilot, first and third searches (older rules)", fontsize=FS + 2, weight="bold", color=INK,
+                 loc="left", pad=8)
+
+    # fourth search: seed and best per island, bars normalised to HGX B300 = 1 (B300 bar drawn)
+    labs = [("HGX B300", ORANGE, 1.0, 1.0)] + [(lab, col, sd, bs) for lab, col, sd, bs, _ in isl]
+    H = 0.42
+    for i, (lab, col, sd, bs) in enumerate(labs):
+        ax2.barh(i, bs, height=H, color=col, zorder=2)
+        ax2.text(0.005, i - H / 2 - 0.05, lab, ha="left", va="bottom", fontsize=FS, color=INK, zorder=4)
+        if i == 0:
+            ax2.text(bs + 0.02, i, "1.00", va="center", ha="left", fontsize=FS, color=INK2, weight="bold")
+            continue
+        ax2.plot([sd, sd], [i - H / 2 - 0.06, i + H / 2 + 0.06], color=INK, lw=2.6, zorder=3)
+        g = sd * (1 + gate35 / 100)
+        ax2.plot([g, g], [i - H / 2 - 0.06, i + H / 2 + 0.06], color=RED, lw=2.6, ls=(0, (2, 1.5)), zorder=3)
+        val = f"{bs:.3f} = seed" if abs(bs - sd) < 5e-5 else f"{bs:.3f}, seed {sd:.3f}"
+        ax2.text(g + 0.025, i, val, va="center", ha="left", fontsize=FS, color=INK2, weight="bold")
+    ax2.set_ylim(len(labs) - 0.45, -1.2)
+    ax2.set_xlim(0, 1.25)
+    ax2.set_yticks([])
+    ax2.spines["left"].set_visible(False)
+    ax2.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax2.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    ax2.tick_params(labelsize=FS)
+    ax2.grid(axis="x", color=GRID, zorder=0)
+    ax2.set_xlabel("Tokens per four-year $, HGX B300 = 1", fontsize=FS + 1)
+    ax2.set_title(f"Fourth search: {n35} of {budget35} proposals", fontsize=FS + 2, weight="bold", color=INK,
+                  loc="left", pad=8)
+    ax2.text(0.0, -1.0, "newest rules: a different scale from the left", fontsize=FS, color=INK2,
+             va="center", ha="left", style="italic")
+    ky = len(labs) - 1   # key beside the last (shortest) bar
+    for x0, col, ls, txt in ((0.70, INK, "-", "seed"), (0.90, RED, (0, (2, 1.5)), f"+{gate35} % gate")):
+        ax2.plot([x0, x0], [ky - H / 2 - 0.06, ky + H / 2 + 0.06], color=col, lw=2.6, ls=ls, zorder=3)
+        ax2.text(x0 + 0.025, ky, txt, va="center", ha="left", fontsize=FS, color=INK)
+    save(fig, "fig_search_history", tight=False)
     return dict(p05=p05[-1], p10=p10[-1], p14=p14[-1], surv=surv, gddr=gddr, end05=end05, end10=end10,
-                n10=n10, n05=n05)
+                n10=n10, n05=n05, exp35=[(r[0], r[2], r[3]) for r in isl], n35=n35)
 
 
 # ------------------------------------------------------------------------------------------------ feasibility bars

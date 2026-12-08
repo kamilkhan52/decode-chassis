@@ -71,7 +71,7 @@ pass, including five `test_v51_split_*` tests. Evaluator v5.1 at commit `45ff7e6
   | 1×1 | 36 × 20, 250 (EXP29) | 0.593 | 0.544 | 0.376 | 0.501 | — | fails |
 
   GDDR7 leader: 0.559, and 0.474 with its mid design cost. The 2×2 winner is 1.15× GDDR7 both before and after design
-  cost. Its package is about 93 mm square (8,716 mm², substrate premium charged), 4 chiplets of about 299 mm², worst
+  cost. Its package is about 93 mm square (8,716 mm², substrate premium charged), 4 chiplets of about 311 mm² (1,088.5 mm² × 1.10 die-to-die area × 1.04 paid growth ÷ 4; 299 mm² before the growth; corrected 2026-12-08), worst
   centreline 21.50 of 21.92 mm. Twelve grid points reach 0.615 or more; all are 2×2.
 - **Prediction held:** 0.62–0.68 predicted, 0.645 found; 0.52–0.56 with design cost predicted, 0.544 found; 1×4 does
   not win.

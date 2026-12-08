@@ -39,7 +39,7 @@ byte to fit the power rule; no design at 1.0. The GDDR7 island improves to about
 ## Result (2026-12-05 04:30 PT, session 9)
 
 **Stopped early, and its winners rest on an evaluator gap.** The run was stopped at iteration 310 of 600 (about 1 h 50 min of
-3 h) after the fresh-agent S3 review found that every leading design takes 281–313 GB/s from one DDR5-density DRAM die. The
+3 h) after the fresh-agent S3 review found that every leading design takes 281–313 GB/s from one DDR5-density DRAM die. *(Correction 2026-12-08: the run's archived top ten take 286–323 GB/s per die, `results/EXP10/analysis_v3_as_run.json` top10; 281–313 was the review's reading of the leaders at the time.)* The
 envelope's own coupled-quantity rule caps a die at bank groups × column access / tCCD_L, about 51 GB/s for a DDR5-class
 datapath; `search/device.py` checked only the activation limit (410 GB/s). Continuing would have spent proposals optimising
 the gap. Proposals: 316 calls, 0 failures, 752k output tokens, no usage limit.

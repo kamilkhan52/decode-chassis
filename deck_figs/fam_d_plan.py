@@ -232,7 +232,9 @@ def parse_plan():
             done = line[3] == "x"
             m = re.match(r"^- \[.\] \*\*([^*]+)\*\*", line)
             cur["items"].append(dict(done=done, name=m.group(1) if m else line[6:60],
-                                     superseded="superseded" in line.lower()))
+                                     superseded="superseded" in line.lower(), text=line))
+        elif cur is not None and cur["items"] and line.startswith("  "):
+            cur["items"][-1]["text"] += " " + line.strip()   # continuation lines of the item
     # every "Kamil's directions" section (6 Dec deck comments K1-K3 sit above the 5 Dec G1-G5); show G first, then K
     gs = [s for s in sections if s["head"].startswith("Kamil's directions")]
     g = dict(items=sorted([it for s in gs for it in s["items"]], key=lambda it: it["name"][0] != "G"))
@@ -257,11 +259,25 @@ def fig_plan():
     # plain words, no codes (r1_visual 35); in plan order. G1b's outcome (EXP22: fails the robustness test)
     # is asserted from the plan line so the chip cannot outlive the result.
     short = {"G1 ": "split decode", "G1b": "harden the expert split", "G2 ": "memory over SerDes/CXL",
-             "G3 ": "calibrated simulators", "G4 ": "simulator-checked scoring", "G5 ": "launch next search", "G5b": "read its results",
-             "K1 ": "switchless fabric", "K2 ": "fast DRAM die", "K3 ": "layout model"}  # Kamil 6 Dec deck comments
-    g1b = next(it for it in gitems if it["name"].startswith("G1b"))
-    if g1b["done"]:
+             "G3 ": "calibrated simulators", "G4 ": "simulator-checked scoring", "G5 ": "next search",
+             "G5b": "read its results", "K1 ": "switchless fabrics", "K2 ": "faster DRAM die",
+             "K3 ": "layout and routing"}  # Kamil 6 Dec deck comments
+    item = {it["name"][:3]: it for it in gitems}
+    if item["G1b"]["done"]:
         short["G1b"] = "harden the expert split: failed"
+    # outcomes asserted from the plan text, so a chip cannot outlive its result (8 Dec, experiments 35, 37, 38)
+    if item["G5b"]["done"]:
+        assert "keeps GDDR7 ahead" in item["G5b"]["text"], item["G5b"]["text"]
+        short["G5b"] = "GDDR7 ahead"
+    if item["K1 "]["done"]:
+        assert "switched reference remains" in item["K1 "]["text"], item["K1 "]["text"]
+        short["K1 "] = "switchless fabrics: lost"
+    if item["K2 "]["done"]:
+        assert "fail reach" in item["K2 "]["text"], item["K2 "]["text"]
+        short["K2 "] = "faster DRAM die: failed"
+    first_open = next((it["name"][:3] for it in gitems if not it["done"] and it["name"].startswith("K")), None)
+    if first_open:
+        short[first_open] = "next: " + short[first_open]
     axg.text(10, 117, "Your\ndirections\n(first):", fontsize=26, weight="bold", color=INK, va="center",
              linespacing=1.1)
     x, y = 235, 45
@@ -326,8 +342,9 @@ def ledger_totals():
 
 def fig_operations():
     cpu, gpu, rows = ledger_totals()
-    close(round(cpu), 45, 2, "ledger CPU-hours")
-    close(round(gpu, 1), 1.0, 0.1, "ledger GPU-hours")
+    # the ledger only grows: check plausibility, not a snapshot (INVENTORY's 45 CPU-h was 6 Dec; 59 on 8 Dec)
+    assert 45 <= cpu <= 400, f"ledger CPU-hours {cpu}: outside 45-400, check the ledger parse"
+    assert 1.0 <= gpu <= 24 * 8, f"ledger GPU-hours {gpu}: outside 1-192, check the ledger parse"
     ops = (VAULT / "Decode_Chassis_Operations.md").read_text()
     every = grab(r"every (\d+) minutes", ops, "watchdog interval", int)
     killed = grab(r"runs past (\d+) hours is killed", ops, "session cap", int)

@@ -1,0 +1,1018 @@
+{
+ "config": {
+  "chassis": {
+   "board_mm": [
+    432,
+    700
+   ],
+   "compute_trays": 8,
+   "tray_pitch_mm": 44.45,
+   "switch_tray": 8,
+   "service_tray": 9,
+   "rear_harness_mm": [
+    20,
+    600,
+    412,
+    695
+   ],
+   "front_power_and_coolant_mm": [
+    20,
+    45,
+    412,
+    180
+   ],
+   "package_y_mm": 315,
+   "compute_launch_y_mm": 385,
+   "same_tray_guide_y_mm": 415,
+   "switch_launch_y_mm": 530,
+   "switch_package_mm": [
+    216,
+    475
+   ],
+   "gddr7_x_mm": [
+    54,
+    162,
+    270,
+    378
+   ],
+   "custom_dram_x_mm": [
+    108,
+    324
+   ],
+   "gddr7_package_side_mm": 44,
+   "compute_escape_add_mm": 15,
+   "switch_escape_add_mm": 15,
+   "switch_package_edge_offset_mm": 32,
+   "cable_slack_multiplier": 1.12,
+   "cable_end_reliefs_mm": 40,
+   "pcb_end_relief_mm": 15,
+   "pair_diameter_mm": {
+    "low": 1.1,
+    "mid": 1.5,
+    "high": 2.2
+   },
+   "pair_packing_fraction": {
+    "low": 0.55,
+    "mid": 0.45,
+    "high": 0.35
+   }
+  },
+  "stackups": {
+   "gddr7_compute": {
+    "memory_signal": 6,
+    "fabric_signal": 2,
+    "other_signal": 2,
+    "reference_or_power": 10
+   },
+   "custom_compute": {
+    "fabric_signal": 4,
+    "other_signal": 4,
+    "reference_or_power": 8
+   },
+   "switch": {
+    "fabric_signal": 8,
+    "other_signal": 4,
+    "reference_or_power": 12
+   },
+   "passive_pcb_backplane": {
+    "fabric_signal": 10,
+    "other_signal": 2,
+    "reference_or_power": 12
+   },
+   "ddr5_reference": {
+    "memory_signal": 8,
+    "fabric_signal": 2,
+    "other_signal": 2,
+    "reference_or_power": 12
+   },
+   "cxl_reference": {
+    "memory_signal": 6,
+    "cxl_signal": 4,
+    "other_signal": 2,
+    "reference_or_power": 12
+   },
+   "fabric_corridor_mm": {
+    "gddr7_compute": 24,
+    "custom_compute": 24,
+    "switch": 96,
+    "passive_pcb_backplane": 392
+   },
+   "fabric_pair_pitch_mm": 0.8,
+   "parallel_wire_pitch_mm": 0.25,
+   "gddr_cac_wire_equivalents_per_channel": 20,
+   "ddr_cac_wire_equivalents_per_channel": 24,
+   "gddr_strobe_wire_equivalents_per_channel": 16,
+   "ddr_strobe_wire_equivalents_per_channel": 20
+  },
+  "channel": {
+   "board_delay_ns_per_m": 6.5,
+   "cable_delay_ns_per_m": 4.8,
+   "budget_112g_db": 28.0,
+   "xsr_reference_db": 11.5,
+   "budget_pcie6_db": 32.0,
+   "reserve_db": 2.0,
+   "pcb_112g_db_per_m": {
+    "low": 35,
+    "mid": 54,
+    "high": 80
+   },
+   "cable_112g_db_per_m": {
+    "low": 7,
+    "mid": 10,
+    "high": 14
+   },
+   "flyover_mate_db": {
+    "low": 0.5,
+    "mid": 1.0,
+    "high": 1.6
+   },
+   "backplane_mate_db": {
+    "low": 0.8,
+    "mid": 1.5,
+    "high": 2.2
+   },
+   "via_112g_db": {
+    "low": 0.15,
+    "mid": 0.35,
+    "high": 0.65
+   },
+   "package_112g_db": {
+    "low": 1.0,
+    "mid": 2.0,
+    "high": 3.0
+   },
+   "pcb_pcie6_db_per_m": {
+    "low": 25,
+    "mid": 35,
+    "high": 50
+   },
+   "package_pcie6_db_ends": {
+    "low": 5,
+    "mid": 10,
+    "high": 16.5
+   },
+   "via_pcie6_db": {
+    "low": 0.12,
+    "mid": 0.25,
+    "high": 0.5
+   }
+  },
+  "memory": {
+   "gddr7_radial_mm": 43,
+   "gddr7_tangential_mm": [
+    -27,
+    -9,
+    9,
+    27
+   ],
+   "gddr7_pkg_mm": [
+    14,
+    12
+   ],
+   "gddr7_esc_and_tuning_mm": 10,
+   "dimm_slot_mm": [
+    133,
+    10
+   ],
+   "ddr5_guide_dq_mm": 101.6,
+   "ddr5_guide_cac_mm": 254.0,
+   "ddr5_slot_pin_allowance_mm": 50,
+   "ddr5_escape_allowance_mm": 10,
+   "ddr5_direct_tap_mm": [
+    -15,
+    -9,
+    -3,
+    3,
+    9,
+    15
+   ],
+   "ddr5_direct_slot_offsets_mm": [
+    35,
+    47,
+    59,
+    71,
+    83,
+    95
+   ],
+   "cxl_controller_pkg_mm": [
+    25,
+    49
+   ],
+   "cxl_controller_x_mm": [
+    73,
+    216,
+    359
+   ],
+   "cxl_controller_y_mm": 442,
+   "cxl_slot_offsets_mm": [
+    35,
+    47
+   ],
+   "cxl_trace_allowance_mm": 15
+  }
+ },
+ "tray_z_mm": {
+  "1": 22.225,
+  "2": 66.67500000000001,
+  "3": 111.125,
+  "4": 155.57500000000002,
+  "5": 200.025,
+  "6": 244.47500000000002,
+  "7": 288.925,
+  "8": 333.375,
+  "9": 377.82500000000005,
+  "10": 422.27500000000003
+ },
+ "switch_banks": [
+  {
+   "name": "SW1",
+   "tray": 8,
+   "pos": 0,
+   "centre": [
+    216,
+    475,
+    377.82500000000005
+   ],
+   "launch": [
+    162,
+    530,
+    377.82500000000005
+   ]
+  },
+  {
+   "name": "SW2",
+   "tray": 8,
+   "pos": 1,
+   "centre": [
+    216,
+    475,
+    377.82500000000005
+   ],
+   "launch": [
+    198,
+    530,
+    377.82500000000005
+   ]
+  },
+  {
+   "name": "SW3",
+   "tray": 8,
+   "pos": 2,
+   "centre": [
+    216,
+    475,
+    377.82500000000005
+   ],
+   "launch": [
+    234,
+    530,
+    377.82500000000005
+   ]
+  },
+  {
+   "name": "SW4",
+   "tray": 8,
+   "pos": 3,
+   "centre": [
+    216,
+    475,
+    377.82500000000005
+   ],
+   "launch": [
+    270,
+    530,
+    377.82500000000005
+   ]
+  }
+ ],
+ "nodes": {
+  "gddr7": [
+   {
+    "name": "T01C1",
+    "tray": 0,
+    "pos": 0,
+    "centre": [
+     54,
+     315,
+     22.225
+    ],
+    "launch": [
+     54,
+     385,
+     22.225
+    ]
+   },
+   {
+    "name": "T01C2",
+    "tray": 0,
+    "pos": 1,
+    "centre": [
+     162,
+     315,
+     22.225
+    ],
+    "launch": [
+     162,
+     385,
+     22.225
+    ]
+   },
+   {
+    "name": "T01C3",
+    "tray": 0,
+    "pos": 2,
+    "centre": [
+     270,
+     315,
+     22.225
+    ],
+    "launch": [
+     270,
+     385,
+     22.225
+    ]
+   },
+   {
+    "name": "T01C4",
+    "tray": 0,
+    "pos": 3,
+    "centre": [
+     378,
+     315,
+     22.225
+    ],
+    "launch": [
+     378,
+     385,
+     22.225
+    ]
+   },
+   {
+    "name": "T02C1",
+    "tray": 1,
+    "pos": 0,
+    "centre": [
+     54,
+     315,
+     66.67500000000001
+    ],
+    "launch": [
+     54,
+     385,
+     66.67500000000001
+    ]
+   },
+   {
+    "name": "T02C2",
+    "tray": 1,
+    "pos": 1,
+    "centre": [
+     162,
+     315,
+     66.67500000000001
+    ],
+    "launch": [
+     162,
+     385,
+     66.67500000000001
+    ]
+   },
+   {
+    "name": "T02C3",
+    "tray": 1,
+    "pos": 2,
+    "centre": [
+     270,
+     315,
+     66.67500000000001
+    ],
+    "launch": [
+     270,
+     385,
+     66.67500000000001
+    ]
+   },
+   {
+    "name": "T02C4",
+    "tray": 1,
+    "pos": 3,
+    "centre": [
+     378,
+     315,
+     66.67500000000001
+    ],
+    "launch": [
+     378,
+     385,
+     66.67500000000001
+    ]
+   },
+   {
+    "name": "T03C1",
+    "tray": 2,
+    "pos": 0,
+    "centre": [
+     54,
+     315,
+     111.125
+    ],
+    "launch": [
+     54,
+     385,
+     111.125
+    ]
+   },
+   {
+    "name": "T03C2",
+    "tray": 2,
+    "pos": 1,
+    "centre": [
+     162,
+     315,
+     111.125
+    ],
+    "launch": [
+     162,
+     385,
+     111.125
+    ]
+   },
+   {
+    "name": "T03C3",
+    "tray": 2,
+    "pos": 2,
+    "centre": [
+     270,
+     315,
+     111.125
+    ],
+    "launch": [
+     270,
+     385,
+     111.125
+    ]
+   },
+   {
+    "name": "T03C4",
+    "tray": 2,
+    "pos": 3,
+    "centre": [
+     378,
+     315,
+     111.125
+    ],
+    "launch": [
+     378,
+     385,
+     111.125
+    ]
+   },
+   {
+    "name": "T04C1",
+    "tray": 3,
+    "pos": 0,
+    "centre": [
+     54,
+     315,
+     155.57500000000002
+    ],
+    "launch": [
+     54,
+     385,
+     155.57500000000002
+    ]
+   },
+   {
+    "name": "T04C2",
+    "tray": 3,
+    "pos": 1,
+    "centre": [
+     162,
+     315,
+     155.57500000000002
+    ],
+    "launch": [
+     162,
+     385,
+     155.57500000000002
+    ]
+   },
+   {
+    "name": "T04C3",
+    "tray": 3,
+    "pos": 2,
+    "centre": [
+     270,
+     315,
+     155.57500000000002
+    ],
+    "launch": [
+     270,
+     385,
+     155.57500000000002
+    ]
+   },
+   {
+    "name": "T04C4",
+    "tray": 3,
+    "pos": 3,
+    "centre": [
+     378,
+     315,
+     155.57500000000002
+    ],
+    "launch": [
+     378,
+     385,
+     155.57500000000002
+    ]
+   },
+   {
+    "name": "T05C1",
+    "tray": 4,
+    "pos": 0,
+    "centre": [
+     54,
+     315,
+     200.025
+    ],
+    "launch": [
+     54,
+     385,
+     200.025
+    ]
+   },
+   {
+    "name": "T05C2",
+    "tray": 4,
+    "pos": 1,
+    "centre": [
+     162,
+     315,
+     200.025
+    ],
+    "launch": [
+     162,
+     385,
+     200.025
+    ]
+   },
+   {
+    "name": "T05C3",
+    "tray": 4,
+    "pos": 2,
+    "centre": [
+     270,
+     315,
+     200.025
+    ],
+    "launch": [
+     270,
+     385,
+     200.025
+    ]
+   },
+   {
+    "name": "T05C4",
+    "tray": 4,
+    "pos": 3,
+    "centre": [
+     378,
+     315,
+     200.025
+    ],
+    "launch": [
+     378,
+     385,
+     200.025
+    ]
+   },
+   {
+    "name": "T06C1",
+    "tray": 5,
+    "pos": 0,
+    "centre": [
+     54,
+     315,
+     244.47500000000002
+    ],
+    "launch": [
+     54,
+     385,
+     244.47500000000002
+    ]
+   },
+   {
+    "name": "T06C2",
+    "tray": 5,
+    "pos": 1,
+    "centre": [
+     162,
+     315,
+     244.47500000000002
+    ],
+    "launch": [
+     162,
+     385,
+     244.47500000000002
+    ]
+   },
+   {
+    "name": "T06C3",
+    "tray": 5,
+    "pos": 2,
+    "centre": [
+     270,
+     315,
+     244.47500000000002
+    ],
+    "launch": [
+     270,
+     385,
+     244.47500000000002
+    ]
+   },
+   {
+    "name": "T06C4",
+    "tray": 5,
+    "pos": 3,
+    "centre": [
+     378,
+     315,
+     244.47500000000002
+    ],
+    "launch": [
+     378,
+     385,
+     244.47500000000002
+    ]
+   },
+   {
+    "name": "T07C1",
+    "tray": 6,
+    "pos": 0,
+    "centre": [
+     54,
+     315,
+     288.925
+    ],
+    "launch": [
+     54,
+     385,
+     288.925
+    ]
+   },
+   {
+    "name": "T07C2",
+    "tray": 6,
+    "pos": 1,
+    "centre": [
+     162,
+     315,
+     288.925
+    ],
+    "launch": [
+     162,
+     385,
+     288.925
+    ]
+   },
+   {
+    "name": "T07C3",
+    "tray": 6,
+    "pos": 2,
+    "centre": [
+     270,
+     315,
+     288.925
+    ],
+    "launch": [
+     270,
+     385,
+     288.925
+    ]
+   },
+   {
+    "name": "T07C4",
+    "tray": 6,
+    "pos": 3,
+    "centre": [
+     378,
+     315,
+     288.925
+    ],
+    "launch": [
+     378,
+     385,
+     288.925
+    ]
+   },
+   {
+    "name": "T08C1",
+    "tray": 7,
+    "pos": 0,
+    "centre": [
+     54,
+     315,
+     333.375
+    ],
+    "launch": [
+     54,
+     385,
+     333.375
+    ]
+   },
+   {
+    "name": "T08C2",
+    "tray": 7,
+    "pos": 1,
+    "centre": [
+     162,
+     315,
+     333.375
+    ],
+    "launch": [
+     162,
+     385,
+     333.375
+    ]
+   },
+   {
+    "name": "T08C3",
+    "tray": 7,
+    "pos": 2,
+    "centre": [
+     270,
+     315,
+     333.375
+    ],
+    "launch": [
+     270,
+     385,
+     333.375
+    ]
+   },
+   {
+    "name": "T08C4",
+    "tray": 7,
+    "pos": 3,
+    "centre": [
+     378,
+     315,
+     333.375
+    ],
+    "launch": [
+     378,
+     385,
+     333.375
+    ]
+   }
+  ],
+  "custom_dram": [
+   {
+    "name": "T01C1",
+    "tray": 0,
+    "pos": 0,
+    "centre": [
+     108,
+     315,
+     22.225
+    ],
+    "launch": [
+     108,
+     385,
+     22.225
+    ]
+   },
+   {
+    "name": "T01C2",
+    "tray": 0,
+    "pos": 1,
+    "centre": [
+     324,
+     315,
+     22.225
+    ],
+    "launch": [
+     324,
+     385,
+     22.225
+    ]
+   },
+   {
+    "name": "T02C1",
+    "tray": 1,
+    "pos": 0,
+    "centre": [
+     108,
+     315,
+     66.67500000000001
+    ],
+    "launch": [
+     108,
+     385,
+     66.67500000000001
+    ]
+   },
+   {
+    "name": "T02C2",
+    "tray": 1,
+    "pos": 1,
+    "centre": [
+     324,
+     315,
+     66.67500000000001
+    ],
+    "launch": [
+     324,
+     385,
+     66.67500000000001
+    ]
+   },
+   {
+    "name": "T03C1",
+    "tray": 2,
+    "pos": 0,
+    "centre": [
+     108,
+     315,
+     111.125
+    ],
+    "launch": [
+     108,
+     385,
+     111.125
+    ]
+   },
+   {
+    "name": "T03C2",
+    "tray": 2,
+    "pos": 1,
+    "centre": [
+     324,
+     315,
+     111.125
+    ],
+    "launch": [
+     324,
+     385,
+     111.125
+    ]
+   },
+   {
+    "name": "T04C1",
+    "tray": 3,
+    "pos": 0,
+    "centre": [
+     108,
+     315,
+     155.57500000000002
+    ],
+    "launch": [
+     108,
+     385,
+     155.57500000000002
+    ]
+   },
+   {
+    "name": "T04C2",
+    "tray": 3,
+    "pos": 1,
+    "centre": [
+     324,
+     315,
+     155.57500000000002
+    ],
+    "launch": [
+     324,
+     385,
+     155.57500000000002
+    ]
+   },
+   {
+    "name": "T05C1",
+    "tray": 4,
+    "pos": 0,
+    "centre": [
+     108,
+     315,
+     200.025
+    ],
+    "launch": [
+     108,
+     385,
+     200.025
+    ]
+   },
+   {
+    "name": "T05C2",
+    "tray": 4,
+    "pos": 1,
+    "centre": [
+     324,
+     315,
+     200.025
+    ],
+    "launch": [
+     324,
+     385,
+     200.025
+    ]
+   },
+   {
+    "name": "T06C1",
+    "tray": 5,
+    "pos": 0,
+    "centre": [
+     108,
+     315,
+     244.47500000000002
+    ],
+    "launch": [
+     108,
+     385,
+     244.47500000000002
+    ]
+   },
+   {
+    "name": "T06C2",
+    "tray": 5,
+    "pos": 1,
+    "centre": [
+     324,
+     315,
+     244.47500000000002
+    ],
+    "launch": [
+     324,
+     385,
+     244.47500000000002
+    ]
+   },
+   {
+    "name": "T07C1",
+    "tray": 6,
+    "pos": 0,
+    "centre": [
+     108,
+     315,
+     288.925
+    ],
+    "launch": [
+     108,
+     385,
+     288.925
+    ]
+   },
+   {
+    "name": "T07C2",
+    "tray": 6,
+    "pos": 1,
+    "centre": [
+     324,
+     315,
+     288.925
+    ],
+    "launch": [
+     324,
+     385,
+     288.925
+    ]
+   },
+   {
+    "name": "T08C1",
+    "tray": 7,
+    "pos": 0,
+    "centre": [
+     108,
+     315,
+     333.375
+    ],
+    "launch": [
+     108,
+     385,
+     333.375
+    ]
+   },
+   {
+    "name": "T08C2",
+    "tray": 7,
+    "pos": 1,
+    "centre": [
+     324,
+     315,
+     333.375
+    ],
+    "launch": [
+     324,
+     385,
+     333.375
+    ]
+   }
+  ]
+ },
+ "custom_package_outline_mm": [
+  100.397,
+  79.234
+ ]
+}

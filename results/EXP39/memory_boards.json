@@ -1,0 +1,513 @@
+{
+ "gddr7": {
+  "channels": 16,
+  "devices": 32,
+  "devices_per_board_side": 16,
+  "package_side_mm": 44,
+  "die_side_mm": 22.34,
+  "footprint_mm": 98.0,
+  "site_pitch_mm": 108,
+  "fits_site_pitch": true,
+  "max_board_mm": 38.71,
+  "min_board_mm": 33.57,
+  "max_delay_ps": 322.0,
+  "routing_need_mm_layers": 272.0,
+  "escape_capacity_mm_layers": 1056,
+  "duplicate_load": "clamshell: each x32 channel drives two x16 devices, top and bottom; command/address fans out to both",
+  "limit": "unqualified: no transferable public GDDR7 length limit; geometry and allocation only",
+  "rows": [
+   {
+    "channel": 0,
+    "face": 0,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 0,
+    "face": 0,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 1,
+    "face": 0,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 1,
+    "face": 0,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 2,
+    "face": 0,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 2,
+    "face": 0,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 3,
+    "face": 0,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 3,
+    "face": 0,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 4,
+    "face": 1,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 4,
+    "face": 1,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 5,
+    "face": 1,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 5,
+    "face": 1,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 6,
+    "face": 1,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 6,
+    "face": 1,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 7,
+    "face": 1,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 7,
+    "face": 1,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 8,
+    "face": 2,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 8,
+    "face": 2,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 9,
+    "face": 2,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 9,
+    "face": 2,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 10,
+    "face": 2,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 10,
+    "face": 2,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 11,
+    "face": 2,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 11,
+    "face": 2,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 12,
+    "face": 3,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 12,
+    "face": 3,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 13,
+    "face": 3,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 13,
+    "face": 3,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 14,
+    "face": 3,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 14,
+    "face": 3,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 33.57,
+    "delay_ps": 288.6
+   },
+   {
+    "channel": 15,
+    "face": 3,
+    "board_side": "top",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   },
+   {
+    "channel": 15,
+    "face": 3,
+    "board_side": "bottom",
+    "substrate_mm": 10.83,
+    "board_mm": 38.71,
+    "delay_ps": 322.0
+   }
+  ]
+ },
+ "direct": {
+  "dimms": 12,
+  "channels": 12,
+  "bits_per_channel": 80,
+  "wires_per_channel": 124,
+  "routing_need_mm_layers": 372.0,
+  "escape_capacity_mm_layers": 1600.0,
+  "max_dq_mm": 161.21,
+  "max_cac_mm": 177.71,
+  "dq_over_guide": 10,
+  "cac_over_guide": 0,
+  "width_mm": 250.0,
+  "rows": [
+   {
+    "side": -1,
+    "slot": 0,
+    "to_slot_mm": 51.21,
+    "worst_dq_mm": 101.21,
+    "worst_cac_mm": 117.71
+   },
+   {
+    "side": -1,
+    "slot": 1,
+    "to_slot_mm": 60.73,
+    "worst_dq_mm": 110.73,
+    "worst_cac_mm": 127.23
+   },
+   {
+    "side": -1,
+    "slot": 2,
+    "to_slot_mm": 70.24,
+    "worst_dq_mm": 120.24,
+    "worst_cac_mm": 136.74
+   },
+   {
+    "side": -1,
+    "slot": 3,
+    "to_slot_mm": 82.24,
+    "worst_dq_mm": 132.24,
+    "worst_cac_mm": 148.74
+   },
+   {
+    "side": -1,
+    "slot": 4,
+    "to_slot_mm": 96.73,
+    "worst_dq_mm": 146.73,
+    "worst_cac_mm": 163.23
+   },
+   {
+    "side": -1,
+    "slot": 5,
+    "to_slot_mm": 111.21,
+    "worst_dq_mm": 161.21,
+    "worst_cac_mm": 177.71
+   },
+   {
+    "side": 1,
+    "slot": 0,
+    "to_slot_mm": 51.21,
+    "worst_dq_mm": 101.21,
+    "worst_cac_mm": 117.71
+   },
+   {
+    "side": 1,
+    "slot": 1,
+    "to_slot_mm": 60.73,
+    "worst_dq_mm": 110.73,
+    "worst_cac_mm": 127.23
+   },
+   {
+    "side": 1,
+    "slot": 2,
+    "to_slot_mm": 70.24,
+    "worst_dq_mm": 120.24,
+    "worst_cac_mm": 136.74
+   },
+   {
+    "side": 1,
+    "slot": 3,
+    "to_slot_mm": 82.24,
+    "worst_dq_mm": 132.24,
+    "worst_cac_mm": 148.74
+   },
+   {
+    "side": 1,
+    "slot": 4,
+    "to_slot_mm": 96.73,
+    "worst_dq_mm": 146.73,
+    "worst_cac_mm": 163.23
+   },
+   {
+    "side": 1,
+    "slot": 5,
+    "to_slot_mm": 111.21,
+    "worst_dq_mm": 161.21,
+    "worst_cac_mm": 177.71
+   }
+  ]
+ },
+ "cxl": {
+  "controllers": 3,
+  "dimms": 12,
+  "pcie6_lanes": 48,
+  "chip_pairs": 96,
+  "chip_routing_need_mm_layers": 76.8,
+  "pcie": [
+   {
+    "controller": 0,
+    "pcie_mm": 235.5,
+    "loss_db": {
+     "low": 11.13,
+     "mid": 18.74,
+     "high": 29.27
+    },
+    "margin_mid_db": 11.26,
+    "margin_high_db": 0.73
+   },
+   {
+    "controller": 1,
+    "pcie_mm": 92.5,
+    "loss_db": {
+     "low": 7.55,
+     "mid": 13.74,
+     "high": 22.12
+    },
+    "margin_mid_db": 16.26,
+    "margin_high_db": 7.88
+   },
+   {
+    "controller": 2,
+    "pcie_mm": 235.5,
+    "loss_db": {
+     "low": 11.13,
+     "mid": 18.74,
+     "high": 29.27
+    },
+    "margin_mid_db": 11.26,
+    "margin_high_db": 0.73
+   }
+  ],
+  "pcie_screens_in": true,
+  "max_dq_mm": 107,
+  "max_cac_mm": 123.5,
+  "dq_over_guide": 6,
+  "rows": [
+   {
+    "controller": 0,
+    "side": -1,
+    "to_slot_mm": 45,
+    "worst_dq_mm": 95,
+    "worst_cac_mm": 111.5
+   },
+   {
+    "controller": 0,
+    "side": -1,
+    "to_slot_mm": 57,
+    "worst_dq_mm": 107,
+    "worst_cac_mm": 123.5
+   },
+   {
+    "controller": 0,
+    "side": 1,
+    "to_slot_mm": 45,
+    "worst_dq_mm": 95,
+    "worst_cac_mm": 111.5
+   },
+   {
+    "controller": 0,
+    "side": 1,
+    "to_slot_mm": 57,
+    "worst_dq_mm": 107,
+    "worst_cac_mm": 123.5
+   },
+   {
+    "controller": 1,
+    "side": -1,
+    "to_slot_mm": 45,
+    "worst_dq_mm": 95,
+    "worst_cac_mm": 111.5
+   },
+   {
+    "controller": 1,
+    "side": -1,
+    "to_slot_mm": 57,
+    "worst_dq_mm": 107,
+    "worst_cac_mm": 123.5
+   },
+   {
+    "controller": 1,
+    "side": 1,
+    "to_slot_mm": 45,
+    "worst_dq_mm": 95,
+    "worst_cac_mm": 111.5
+   },
+   {
+    "controller": 1,
+    "side": 1,
+    "to_slot_mm": 57,
+    "worst_dq_mm": 107,
+    "worst_cac_mm": 123.5
+   },
+   {
+    "controller": 2,
+    "side": -1,
+    "to_slot_mm": 45,
+    "worst_dq_mm": 95,
+    "worst_cac_mm": 111.5
+   },
+   {
+    "controller": 2,
+    "side": -1,
+    "to_slot_mm": 57,
+    "worst_dq_mm": 107,
+    "worst_cac_mm": 123.5
+   },
+   {
+    "controller": 2,
+    "side": 1,
+    "to_slot_mm": 45,
+    "worst_dq_mm": 95,
+    "worst_cac_mm": 111.5
+   },
+   {
+    "controller": 2,
+    "side": 1,
+    "to_slot_mm": 57,
+    "worst_dq_mm": 107,
+    "worst_cac_mm": 123.5
+   }
+  ]
+ },
+ "guides": {
+  "dq_mm": 101.6,
+  "cac_mm": 254.0,
+  "status": "planning guides from data/exp39_routing.yaml; transferable only where K3_routing_sources gives a public basis"
+ }
+}

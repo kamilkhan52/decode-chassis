@@ -1,0 +1,444 @@
+{
+ "experiment": "EXP39",
+ "prereg_commit": "a09e5813",
+ "config_commit": "d9148dad",
+ "budget_db": 28.0,
+ "reserve_db": 2.0,
+ "xsr_db": 11.5,
+ "fabric": {
+  "gddr7/switch": {
+   "map": "site order, four switch launch banks",
+   "links": 32,
+   "lane_links": 384,
+   "longest_twinax_mm": 878.43,
+   "worst_loss_db": {
+    "low": 14.874,
+    "mid": 23.854,
+    "high": 35.198
+   },
+   "worst_serviceable_db": {
+    "low": 16.474,
+    "mid": 26.854,
+    "high": 39.598
+   },
+   "worst_pcb_only_db": {
+    "low": 36.351,
+    "mid": 58.004,
+    "high": 86.488
+   },
+   "min_margin_mid_db": 2.146,
+   "min_margin_high_db": -9.198,
+   "fails_mid": 0,
+   "fails_high": 32,
+   "serviceable_fails_mid": 4,
+   "pcb_only_fails_mid": 32,
+   "xsr_mid_links": 0,
+   "screens_in": true,
+   "worst_delay_ns": 5.224,
+   "lanes_ok": true,
+   "exp37_assumed": null,
+   "max_rear_pairs": 768,
+   "rear_vs_nvl72": 1.333,
+   "boundary_share_mid": 0.081,
+   "escape_ok": true,
+   "line_line_worst_mid_db": null
+  },
+  "gddr7/mesh2d": {
+   "map": "line-line",
+   "links": 52,
+   "lane_links": 156,
+   "longest_twinax_mm": 571.38,
+   "worst_loss_db": {
+    "low": 11.71,
+    "mid": 19.218,
+    "high": 28.579
+   },
+   "worst_serviceable_db": {
+    "low": 13.31,
+    "mid": 22.218,
+    "high": 32.979
+   },
+   "worst_pcb_only_db": {
+    "low": 25.741,
+    "mid": 41.634,
+    "high": 62.236
+   },
+   "min_margin_mid_db": 6.782,
+   "min_margin_high_db": -2.579,
+   "fails_mid": 0,
+   "fails_high": 28,
+   "serviceable_fails_mid": 0,
+   "pcb_only_fails_mid": 28,
+   "xsr_mid_links": 0,
+   "screens_in": true,
+   "worst_delay_ns": 3.562,
+   "lanes_ok": true,
+   "exp37_assumed": {
+    "route_m": 0.22,
+    "loss_db": 10.2
+   },
+   "max_rear_pairs": 48,
+   "rear_vs_nvl72": 0.083,
+   "boundary_share_mid": 0.0025,
+   "escape_ok": true,
+   "line_line_worst_mid_db": null
+  },
+  "gddr7/torus2d": {
+   "map": "line-line",
+   "links": 64,
+   "lane_links": 192,
+   "longest_twinax_mm": 870.09,
+   "worst_loss_db": {
+    "low": 13.801,
+    "mid": 22.205,
+    "high": 32.761
+   },
+   "worst_serviceable_db": {
+    "low": 15.401,
+    "mid": 25.205,
+    "high": 37.161
+   },
+   "worst_pcb_only_db": {
+    "low": 35.075,
+    "mid": 56.036,
+    "high": 83.572
+   },
+   "min_margin_mid_db": 3.795,
+   "min_margin_high_db": -6.761,
+   "fails_mid": 0,
+   "fails_high": 40,
+   "serviceable_fails_mid": 0,
+   "pcb_only_fails_mid": 40,
+   "xsr_mid_links": 0,
+   "screens_in": true,
+   "worst_delay_ns": 4.995,
+   "lanes_ok": true,
+   "exp37_assumed": {
+    "route_m": 1.54,
+    "loss_db": 23.4
+   },
+   "max_rear_pairs": 48,
+   "rear_vs_nvl72": 0.083,
+   "boundary_share_mid": 0.0051,
+   "escape_ok": true,
+   "line_line_worst_mid_db": null
+  },
+  "gddr7/fullmesh_groups": {
+   "map": "clique blocks",
+   "links": 112,
+   "lane_links": 112,
+   "longest_twinax_mm": 934.26,
+   "worst_loss_db": {
+    "low": 14.25,
+    "mid": 22.847,
+    "high": 33.66
+   },
+   "worst_serviceable_db": {
+    "low": 15.85,
+    "mid": 25.847,
+    "high": 38.06
+   },
+   "worst_pcb_only_db": {
+    "low": 37.081,
+    "mid": 59.13,
+    "high": 88.156
+   },
+   "min_margin_mid_db": 3.153,
+   "min_margin_high_db": -7.66,
+   "fails_mid": 0,
+   "fails_high": 72,
+   "serviceable_fails_mid": 0,
+   "pcb_only_fails_mid": 88,
+   "xsr_mid_links": 0,
+   "screens_in": true,
+   "worst_delay_ns": 5.303,
+   "lanes_ok": true,
+   "exp37_assumed": {
+    "route_m": 0.9,
+    "loss_db": 17.0
+   },
+   "max_rear_pairs": 32,
+   "rear_vs_nvl72": 0.056,
+   "boundary_share_mid": 0.0034,
+   "escape_ok": true,
+   "line_line_worst_mid_db": null
+  },
+  "custom_dram/switch": {
+   "map": "site order, four switch launch banks",
+   "links": 16,
+   "lane_links": 384,
+   "longest_twinax_mm": 898.59,
+   "worst_loss_db": {
+    "low": 13.834,
+    "mid": 22.298,
+    "high": 32.942
+   },
+   "worst_serviceable_db": {
+    "low": 15.434,
+    "mid": 25.298,
+    "high": 37.342
+   },
+   "worst_pcb_only_db": {
+    "low": 35.104,
+    "mid": 56.081,
+    "high": 83.639
+   },
+   "min_margin_mid_db": 3.702,
+   "min_margin_high_db": -6.942,
+   "fails_mid": 0,
+   "fails_high": 16,
+   "serviceable_fails_mid": 0,
+   "pcb_only_fails_mid": 16,
+   "xsr_mid_links": 0,
+   "screens_in": true,
+   "worst_delay_ns": 4.972,
+   "lanes_ok": true,
+   "exp37_assumed": null,
+   "max_rear_pairs": 768,
+   "rear_vs_nvl72": 1.333,
+   "boundary_share_mid": 0.081,
+   "escape_ok": true,
+   "line_line_worst_mid_db": null
+  },
+  "custom_dram/mesh2d": {
+   "map": "fold-line",
+   "links": 24,
+   "lane_links": 144,
+   "longest_twinax_mm": 621.17,
+   "worst_loss_db": {
+    "low": 10.825,
+    "mid": 17.813,
+    "high": 26.458
+   },
+   "worst_serviceable_db": {
+    "low": 12.425,
+    "mid": 20.813,
+    "high": 30.858
+   },
+   "worst_pcb_only_db": {
+    "low": 26.063,
+    "mid": 42.132,
+    "high": 62.973
+   },
+   "min_margin_mid_db": 8.187,
+   "min_margin_high_db": -0.458,
+   "fails_mid": 0,
+   "fails_high": 12,
+   "serviceable_fails_mid": 0,
+   "pcb_only_fails_mid": 16,
+   "xsr_mid_links": 0,
+   "screens_in": true,
+   "worst_delay_ns": 3.572,
+   "lanes_ok": true,
+   "exp37_assumed": {
+    "route_m": 0.22,
+    "loss_db": 10.2
+   },
+   "max_rear_pairs": 60,
+   "rear_vs_nvl72": 0.104,
+   "boundary_share_mid": 0.0063,
+   "escape_ok": true,
+   "line_line_worst_mid_db": 19.734
+  },
+  "custom_dram/torus2d": {
+   "map": "line-line",
+   "links": 32,
+   "lane_links": 192,
+   "longest_twinax_mm": 820.3,
+   "worst_loss_db": {
+    "low": 12.219,
+    "mid": 19.804,
+    "high": 29.246
+   },
+   "worst_serviceable_db": {
+    "low": 13.819,
+    "mid": 22.804,
+    "high": 33.646
+   },
+   "worst_pcb_only_db": {
+    "low": 32.286,
+    "mid": 51.733,
+    "high": 77.197
+   },
+   "min_margin_mid_db": 6.196,
+   "min_margin_high_db": -3.246,
+   "fails_mid": 0,
+   "fails_high": 24,
+   "serviceable_fails_mid": 0,
+   "pcb_only_fails_mid": 24,
+   "xsr_mid_links": 0,
+   "screens_in": true,
+   "worst_delay_ns": 4.527,
+   "lanes_ok": true,
+   "exp37_assumed": {
+    "route_m": 0.66,
+    "loss_db": 14.6
+   },
+   "max_rear_pairs": 72,
+   "rear_vs_nvl72": 0.125,
+   "boundary_share_mid": 0.0127,
+   "escape_ok": true,
+   "line_line_worst_mid_db": null
+  },
+  "custom_dram/fullmesh_groups": {
+   "map": "clique blocks",
+   "links": 56,
+   "lane_links": 168,
+   "longest_twinax_mm": 912.87,
+   "worst_loss_db": {
+    "low": 12.867,
+    "mid": 20.73,
+    "high": 30.541
+   },
+   "worst_serviceable_db": {
+    "low": 14.467,
+    "mid": 23.73,
+    "high": 34.941
+   },
+   "worst_pcb_only_db": {
+    "low": 35.179,
+    "mid": 56.196,
+    "high": 83.809
+   },
+   "min_margin_mid_db": 5.27,
+   "min_margin_high_db": -4.541,
+   "fails_mid": 0,
+   "fails_high": 36,
+   "serviceable_fails_mid": 0,
+   "pcb_only_fails_mid": 48,
+   "xsr_mid_links": 0,
+   "screens_in": true,
+   "worst_delay_ns": 4.972,
+   "lanes_ok": true,
+   "exp37_assumed": {
+    "route_m": 0.9,
+    "loss_db": 17.0
+   },
+   "max_rear_pairs": 72,
+   "rear_vs_nvl72": 0.125,
+   "boundary_share_mid": 0.0101,
+   "escape_ok": true,
+   "line_line_worst_mid_db": null
+  }
+ },
+ "package": {
+  "reproduces": true,
+  "worst_mm": 21.2024,
+  "archived_worst_mm": 21.202,
+  "overlay_110": {
+   "overlapping_pairs": 28,
+   "worst_overlap_mm": 0.333,
+   "spacing_violations": 32,
+   "bbox_mm": [
+    103.063,
+    81.9
+   ],
+   "die_w_mm": 7.4253,
+   "die_L_mm": 14.8507,
+   "dram_die_mm2": 110.272,
+   "outline_with_logic_mm": [
+    103.063,
+    81.9
+   ],
+   "side_limit_mm": 105.0,
+   "area_limit_mm2": 8100,
+   "outline_area_mm2": 8440.9,
+   "exceeds_side": false,
+   "exceeds_area": true
+  },
+  "control": {
+   "overlapping_pairs": 0,
+   "worst_overlap_mm": 0.0,
+   "spacing_violations": 0,
+   "bbox_mm": [
+    100.397,
+    79.234
+   ]
+  },
+  "replacement_110": {
+   "40": false,
+   "38": false,
+   "36": false,
+   "34": true,
+   "32": true
+  }
+ },
+ "memory": {
+  "gddr7": {
+   "channels": 16,
+   "devices": 32,
+   "devices_per_board_side": 16,
+   "package_side_mm": 44,
+   "die_side_mm": 22.34,
+   "footprint_mm": 98.0,
+   "site_pitch_mm": 108,
+   "fits_site_pitch": true,
+   "max_board_mm": 38.71,
+   "min_board_mm": 33.57,
+   "max_delay_ps": 322.0,
+   "routing_need_mm_layers": 272.0,
+   "escape_capacity_mm_layers": 1056,
+   "duplicate_load": "clamshell: each x32 channel drives two x16 devices, top and bottom; command/address fans out to both",
+   "limit": "unqualified: no transferable public GDDR7 length limit; geometry and allocation only"
+  },
+  "direct": {
+   "dimms": 12,
+   "channels": 12,
+   "bits_per_channel": 80,
+   "wires_per_channel": 124,
+   "routing_need_mm_layers": 372.0,
+   "escape_capacity_mm_layers": 1600.0,
+   "max_dq_mm": 161.21,
+   "max_cac_mm": 177.71,
+   "dq_over_guide": 10,
+   "cac_over_guide": 0,
+   "width_mm": 250.0
+  },
+  "cxl": {
+   "controllers": 3,
+   "dimms": 12,
+   "pcie6_lanes": 48,
+   "chip_pairs": 96,
+   "chip_routing_need_mm_layers": 76.8,
+   "pcie": [
+    {
+     "controller": 0,
+     "pcie_mm": 235.5,
+     "loss_db": {
+      "low": 11.13,
+      "mid": 18.74,
+      "high": 29.27
+     },
+     "margin_mid_db": 11.26,
+     "margin_high_db": 0.73
+    },
+    {
+     "controller": 1,
+     "pcie_mm": 92.5,
+     "loss_db": {
+      "low": 7.55,
+      "mid": 13.74,
+      "high": 22.12
+     },
+     "margin_mid_db": 16.26,
+     "margin_high_db": 7.88
+    },
+    {
+     "controller": 2,
+     "pcie_mm": 235.5,
+     "loss_db": {
+      "low": 11.13,
+      "mid": 18.74,
+      "high": 29.27
+     },
+     "margin_mid_db": 11.26,
+     "margin_high_db": 0.73
+    }
+   ],
+   "pcie_screens_in": true,
+   "max_dq_mm": 107,
+   "max_cac_mm": 123.5,
+   "dq_over_guide": 6
+  }
+ }
+}

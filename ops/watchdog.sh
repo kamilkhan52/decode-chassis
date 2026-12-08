@@ -86,6 +86,14 @@ if [ -f "$ST/claude_auth_broken" ] && [ $(( now - $(stat -f %m "$ST/claude_auth_
   rm -f "$ST/claude_auth_broken"; log "retrying Claude after auth-broken period"
 fi
 claude_ok() { [ ! -f "$ST/claude_auth_broken" ] && [ "$now" -ge "$claude_until" ]; }
+# Kamil 2026-12-08: with ops/state/STOP_ON_CLAUDE_LIMIT present, the first Claude usage limit recorded after the
+# flag was set stops the project (PAUSE, no auto-resume, no Codex fallback).
+if [ -f "$ST/STOP_ON_CLAUDE_LIMIT" ] && [ "$now" -lt "$claude_until" ] \
+   && [ "$(stat -f %m "$ST/claude_backoff_until")" -gt "$(stat -f %m "$ST/STOP_ON_CLAUDE_LIMIT")" ]; then
+  /bin/bash "$REPO/ops/stop_now.sh"
+  echo "Paused $(date '+%F %T %Z'): Claude usage limit reached (Kamil 12-08: stop at the weekly quota, do not resume when it returns)." > "$ST/PAUSE"
+  rm -f "$ST/STOP_ON_CLAUDE_LIMIT"; log "stopped on Claude usage limit (STOP_ON_CLAUDE_LIMIT)"; exit 0
+fi
 
 # 2. research lane
 research_lane() {

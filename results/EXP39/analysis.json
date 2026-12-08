@@ -41,7 +41,36 @@
    "rear_vs_nvl72": 1.333,
    "boundary_share_mid": 0.081,
    "escape_ok": true,
-   "line_line_worst_mid_db": null
+   "line_line_worst_mid_db": null,
+   "sourced_ball_to_ball": {
+    "low": {
+     "worst_ball_to_ball_db": 11.887,
+     "worst_bump_to_bump_db": 14.887,
+     "min_margin_db": 14.113,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 10,
+     "worst_pcb_only_ball_to_ball_db": 30.324
+    },
+    "mid": {
+     "worst_ball_to_ball_db": 14.939,
+     "worst_bump_to_bump_db": 19.939,
+     "min_margin_db": 11.061,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 30,
+     "worst_pcb_only_ball_to_ball_db": 41.565
+    },
+    "high": {
+     "worst_ball_to_ball_db": 18.961,
+     "worst_bump_to_bump_db": 26.961,
+     "min_margin_db": 7.039,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 32,
+     "worst_pcb_only_ball_to_ball_db": 56.015
+    }
+   }
   },
   "gddr7/mesh2d": {
    "map": "line-line",
@@ -81,37 +110,66 @@
    "rear_vs_nvl72": 0.083,
    "boundary_share_mid": 0.0025,
    "escape_ok": true,
-   "line_line_worst_mid_db": null
+   "line_line_worst_mid_db": null,
+   "sourced_ball_to_ball": {
+    "low": {
+     "worst_ball_to_ball_db": 9.034,
+     "worst_bump_to_bump_db": 12.034,
+     "min_margin_db": 16.966,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 0,
+     "worst_pcb_only_ball_to_ball_db": 21.373
+    },
+    "mid": {
+     "worst_ball_to_ball_db": 11.617,
+     "worst_bump_to_bump_db": 16.617,
+     "min_margin_db": 14.383,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 28,
+     "worst_pcb_only_ball_to_ball_db": 29.63
+    },
+    "high": {
+     "worst_ball_to_ball_db": 15.02,
+     "worst_bump_to_bump_db": 23.02,
+     "min_margin_db": 10.98,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 28,
+     "worst_pcb_only_ball_to_ball_db": 40.499
+    }
+   }
   },
   "gddr7/torus2d": {
-   "map": "line-line",
+   "map": "fold-fold",
    "links": 64,
    "lane_links": 192,
-   "longest_twinax_mm": 870.09,
+   "longest_twinax_mm": 621.17,
    "worst_loss_db": {
-    "low": 13.801,
-    "mid": 22.205,
-    "high": 32.761
+    "low": 12.058,
+    "mid": 19.716,
+    "high": 29.276
    },
    "worst_serviceable_db": {
-    "low": 15.401,
-    "mid": 25.205,
-    "high": 37.161
+    "low": 13.658,
+    "mid": 22.716,
+    "high": 33.676
    },
    "worst_pcb_only_db": {
-    "low": 35.075,
-    "mid": 56.036,
-    "high": 83.572
+    "low": 27.297,
+    "mid": 44.035,
+    "high": 65.792
    },
-   "min_margin_mid_db": 3.795,
-   "min_margin_high_db": -6.761,
+   "min_margin_mid_db": 6.284,
+   "min_margin_high_db": -3.276,
    "fails_mid": 0,
-   "fails_high": 40,
+   "fails_high": 32,
    "serviceable_fails_mid": 0,
-   "pcb_only_fails_mid": 40,
+   "pcb_only_fails_mid": 48,
    "xsr_mid_links": 0,
    "screens_in": true,
-   "worst_delay_ns": 4.995,
+   "worst_delay_ns": 3.801,
    "lanes_ok": true,
    "exp37_assumed": {
     "route_m": 1.54,
@@ -121,7 +179,36 @@
    "rear_vs_nvl72": 0.083,
    "boundary_share_mid": 0.0051,
    "escape_ok": true,
-   "line_line_worst_mid_db": null
+   "line_line_worst_mid_db": 22.205,
+   "sourced_ball_to_ball": {
+    "low": {
+     "worst_ball_to_ball_db": 9.358,
+     "worst_bump_to_bump_db": 12.358,
+     "min_margin_db": 16.642,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 0,
+     "worst_pcb_only_ball_to_ball_db": 22.685
+    },
+    "mid": {
+     "worst_ball_to_ball_db": 11.971,
+     "worst_bump_to_bump_db": 16.971,
+     "min_margin_db": 14.029,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 32,
+     "worst_pcb_only_ball_to_ball_db": 31.38
+    },
+    "high": {
+     "worst_ball_to_ball_db": 15.418,
+     "worst_bump_to_bump_db": 23.418,
+     "min_margin_db": 10.582,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 32,
+     "worst_pcb_only_ball_to_ball_db": 42.774
+    }
+   }
   },
   "gddr7/fullmesh_groups": {
    "map": "clique blocks",
@@ -161,7 +248,36 @@
    "rear_vs_nvl72": 0.056,
    "boundary_share_mid": 0.0034,
    "escape_ok": true,
-   "line_line_worst_mid_db": null
+   "line_line_worst_mid_db": null,
+   "sourced_ball_to_ball": {
+    "low": {
+     "worst_ball_to_ball_db": 11.393,
+     "worst_bump_to_bump_db": 14.393,
+     "min_margin_db": 14.607,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 24,
+     "worst_pcb_only_ball_to_ball_db": 30.94
+    },
+    "mid": {
+     "worst_ball_to_ball_db": 14.194,
+     "worst_bump_to_bump_db": 19.194,
+     "min_margin_db": 11.806,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 64,
+     "worst_pcb_only_ball_to_ball_db": 42.386
+    },
+    "high": {
+     "worst_ball_to_ball_db": 17.923,
+     "worst_bump_to_bump_db": 25.923,
+     "min_margin_db": 8.077,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 72,
+     "worst_pcb_only_ball_to_ball_db": 57.082
+    }
+   }
   },
   "custom_dram/switch": {
    "map": "site order, four switch launch banks",
@@ -198,7 +314,36 @@
    "rear_vs_nvl72": 1.333,
    "boundary_share_mid": 0.081,
    "escape_ok": true,
-   "line_line_worst_mid_db": null
+   "line_line_worst_mid_db": null,
+   "sourced_ball_to_ball": {
+    "low": {
+     "worst_ball_to_ball_db": 10.973,
+     "worst_bump_to_bump_db": 13.973,
+     "min_margin_db": 15.027,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 5,
+     "worst_pcb_only_ball_to_ball_db": 29.272
+    },
+    "mid": {
+     "worst_ball_to_ball_db": 13.816,
+     "worst_bump_to_bump_db": 18.816,
+     "min_margin_db": 12.184,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 16,
+     "worst_pcb_only_ball_to_ball_db": 40.163
+    },
+    "high": {
+     "worst_ball_to_ball_db": 17.575,
+     "worst_bump_to_bump_db": 25.575,
+     "min_margin_db": 8.425,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 16,
+     "worst_pcb_only_ball_to_ball_db": 54.192
+    }
+   }
   },
   "custom_dram/mesh2d": {
    "map": "fold-line",
@@ -238,37 +383,66 @@
    "rear_vs_nvl72": 0.104,
    "boundary_share_mid": 0.0063,
    "escape_ok": true,
-   "line_line_worst_mid_db": 19.734
+   "line_line_worst_mid_db": 19.734,
+   "sourced_ball_to_ball": {
+    "low": {
+     "worst_ball_to_ball_db": 8.318,
+     "worst_bump_to_bump_db": 11.318,
+     "min_margin_db": 17.682,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 0,
+     "worst_pcb_only_ball_to_ball_db": 21.645
+    },
+    "mid": {
+     "worst_ball_to_ball_db": 10.584,
+     "worst_bump_to_bump_db": 15.584,
+     "min_margin_db": 15.416,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 16,
+     "worst_pcb_only_ball_to_ball_db": 29.993
+    },
+    "high": {
+     "worst_ball_to_ball_db": 13.615,
+     "worst_bump_to_bump_db": 21.615,
+     "min_margin_db": 12.385,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 16,
+     "worst_pcb_only_ball_to_ball_db": 40.971
+    }
+   }
   },
   "custom_dram/torus2d": {
-   "map": "line-line",
+   "map": "fold-fold",
    "links": 32,
    "lane_links": 192,
-   "longest_twinax_mm": 820.3,
+   "longest_twinax_mm": 720.74,
    "worst_loss_db": {
-    "low": 12.219,
-    "mid": 19.804,
-    "high": 29.246
+    "low": 11.522,
+    "mid": 18.809,
+    "high": 27.852
    },
    "worst_serviceable_db": {
-    "low": 13.819,
-    "mid": 22.804,
-    "high": 33.646
+    "low": 13.122,
+    "mid": 21.809,
+    "high": 32.252
    },
    "worst_pcb_only_db": {
-    "low": 32.286,
-    "mid": 51.733,
-    "high": 77.197
+    "low": 29.175,
+    "mid": 46.933,
+    "high": 70.085
    },
-   "min_margin_mid_db": 6.196,
-   "min_margin_high_db": -3.246,
+   "min_margin_mid_db": 7.191,
+   "min_margin_high_db": -1.852,
    "fails_mid": 0,
-   "fails_high": 24,
+   "fails_high": 16,
    "serviceable_fails_mid": 0,
    "pcb_only_fails_mid": 24,
    "xsr_mid_links": 0,
    "screens_in": true,
-   "worst_delay_ns": 4.527,
+   "worst_delay_ns": 4.05,
    "lanes_ok": true,
    "exp37_assumed": {
     "route_m": 0.66,
@@ -278,7 +452,36 @@
    "rear_vs_nvl72": 0.125,
    "boundary_share_mid": 0.0127,
    "escape_ok": true,
-   "line_line_worst_mid_db": null
+   "line_line_worst_mid_db": 19.804,
+   "sourced_ball_to_ball": {
+    "low": {
+     "worst_ball_to_ball_db": 8.965,
+     "worst_bump_to_bump_db": 11.965,
+     "min_margin_db": 17.035,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 0,
+     "worst_pcb_only_ball_to_ball_db": 24.27
+    },
+    "mid": {
+     "worst_ball_to_ball_db": 11.291,
+     "worst_bump_to_bump_db": 16.291,
+     "min_margin_db": 14.709,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 24,
+     "worst_pcb_only_ball_to_ball_db": 33.493
+    },
+    "high": {
+     "worst_ball_to_ball_db": 14.412,
+     "worst_bump_to_bump_db": 22.412,
+     "min_margin_db": 11.588,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 24,
+     "worst_pcb_only_ball_to_ball_db": 45.521
+    }
+   }
   },
   "custom_dram/fullmesh_groups": {
    "map": "clique blocks",
@@ -318,7 +521,36 @@
    "rear_vs_nvl72": 0.125,
    "boundary_share_mid": 0.0101,
    "escape_ok": true,
-   "line_line_worst_mid_db": null
+   "line_line_worst_mid_db": null,
+   "sourced_ball_to_ball": {
+    "low": {
+     "worst_ball_to_ball_db": 10.214,
+     "worst_bump_to_bump_db": 13.214,
+     "min_margin_db": 15.786,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 24,
+     "worst_pcb_only_ball_to_ball_db": 29.335
+    },
+    "mid": {
+     "worst_ball_to_ball_db": 12.655,
+     "worst_bump_to_bump_db": 17.655,
+     "min_margin_db": 13.345,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 48,
+     "worst_pcb_only_ball_to_ball_db": 40.247
+    },
+    "high": {
+     "worst_ball_to_ball_db": 15.949,
+     "worst_bump_to_bump_db": 23.949,
+     "min_margin_db": 10.051,
+     "fails": 0,
+     "serviceable_fails": 0,
+     "pcb_only_fails": 48,
+     "worst_pcb_only_ball_to_ball_db": 54.301
+    }
+   }
   }
  },
  "package": {

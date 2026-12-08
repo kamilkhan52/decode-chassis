@@ -66,11 +66,10 @@ def switch_banks():
 
 def folded(k):
     """Folded ring: physical position of logical index i, so every ring edge spans at most two positions."""
-    order = [*range(0, k, 2), *reversed(range(1, k, 2))] if k > 2 else list(range(k))
-    pos = [0] * k
-    for p, i in enumerate(order):
-        pos[i] = p
-    return pos
+    if k <= 2:
+        return list(range(k))
+    h = (k + 1) // 2
+    return [2 * i if i < h else 2 * (k - 1 - i) + 1 for i in range(k)]
 
 
 def mappings(fam, shape):
@@ -239,6 +238,36 @@ def escape_capacity(fam, kind, rows):
     bound = cuts(rows)["worst_boundary_lanes"] * 2
     bp = int(STK["fabric_corridor_mm"]["passive_pcb_backplane"] / pitch) * STK["passive_pcb_backplane"]["fabric_signal"]
     out.update(pcb_backplane_boundary_pairs=bound, pcb_backplane_capacity=bp, pcb_backplane_ok=bound <= bp)
+    return out
+
+
+# Post-hoc (after the sourcing note docs/lit/K3_routing_sources.md, 2026-12-08): sourced values, and the 802.3ck KR
+# objective read as ball to ball (TP0-TP5, packages excluded). The primary screen above keeps the preregistering
+# session's config, which charges both packages against 28 dB (conservative by 2 x package loss).
+SOURCED = dict(pcb_db_per_m={"low": 0.75 / 0.0254, "mid": 1.0 / 0.0254, "high": 1.3 / 0.0254},
+               cable_db_per_m={"low": 6.5, "mid": 7.1, "high": 8.0},          # 30 AWG twinax, Samtec
+               flyover_mate_db={"low": 0.5, "mid": 0.7, "high": 1.0},
+               via_db={"low": 0.3, "mid": 0.6, "high": 1.0},
+               package_db={"low": 1.5, "mid": 2.5, "high": 4.0},
+               backplane_mate_db={"low": 1.0, "mid": 1.5, "high": 2.5})
+
+
+def sourced_screen(rows):
+    """Ball-to-ball loss with sourced inputs; margin = 28 - 2 dB reserve - ball-to-ball loss. Also the bump-to-bump
+    total for reference."""
+    out = {}
+    for s in SCENS:
+        b2b = [r["host_pcb_mm"] / 1e3 * SOURCED["pcb_db_per_m"][s] + r["twinax_mm"] / 1e3 * SOURCED["cable_db_per_m"][s]
+               + 2 * SOURCED["flyover_mate_db"][s] + 2 * SOURCED["via_db"][s] for r in rows]
+        serv = [b + (2 * SOURCED["backplane_mate_db"][s] if r["crosses_trays"] else 0.0) for b, r in zip(b2b, rows)]
+        pcb = [r["pcb_only_mm"] / 1e3 * SOURCED["pcb_db_per_m"][s] + r["pcb_only_mates"] * SOURCED["backplane_mate_db"][s]
+               + r["pcb_only_vias"] * SOURCED["via_db"][s] for r in rows]
+        lim = BUDGET_DB - RESERVE_DB
+        out[s] = dict(worst_ball_to_ball_db=round(max(b2b), 3),
+                      worst_bump_to_bump_db=round(max(b2b) + 2 * SOURCED["package_db"][s], 3),
+                      min_margin_db=round(lim - max(b2b), 3), fails=sum(b > lim for b in b2b),
+                      serviceable_fails=sum(b > lim for b in serv), pcb_only_fails=sum(b > lim for b in pcb),
+                      worst_pcb_only_ball_to_ball_db=round(max(pcb), 3))
     return out
 
 
@@ -496,7 +525,7 @@ def main():
         for kind in ("switch", "mesh2d", "torus2d", "fullmesh_groups"):
             rows, meta = topology_routes(fam, src[fam], kind, depth[fam])
             cell = dict(**meta, lanes=lanes_check(fam, src[fam], kind, rows), **summarize(rows), cuts=cuts(rows),
-                        escape=escape_capacity(fam, kind, rows))
+                        escape=escape_capacity(fam, kind, rows), sourced_ball_to_ball=sourced_screen(rows))
             if kind != "switch":
                 p = src[fam][kind]["hardware"]["path"]
                 cell["exp37_assumed"] = dict(route_m=p["max_route_m"], loss_db=round(p["loss_db"], 2))
@@ -527,7 +556,8 @@ def main():
                        rear_vs_nvl72=v["cuts"]["max_rear_pairs_vs_nvl72_switch_tray"],
                        boundary_share_mid=v["cuts"]["worst_boundary_share"]["mid"],
                        escape_ok=all(x for kk, x in v["escape"].items() if kk.endswith("_ok")),
-                       line_line_worst_mid_db=(v.get("line_line_map") or {}).get("worst_loss_db", {}).get("mid"))
+                       line_line_worst_mid_db=(v.get("line_line_map") or {}).get("worst_loss_db", {}).get("mid"),
+                       sourced_ball_to_ball=v["sourced_ball_to_ball"])
                 for k, v in fabric.items()},
         package=dict(reproduces=pkg["reproduces"], worst_mm=pkg["worst_centreline_mm"],
                      archived_worst_mm=pkg["archived_worst_mm"], overlay_110=pkg["overlay_110"],

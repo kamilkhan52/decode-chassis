@@ -50,6 +50,9 @@ Top designs are believable only after held-out re-scoring, a fresh-agent adversa
 Steps: the plan's "Search track" (S0–S4).
 
 ## How to work a session
+- **Nightly window (Kamil 2026-12-10):** while `ops/state/NIGHTLY` exists, the watchdog runs sessions only from
+  23:00 to 05:00 PT, Claude only (no Codex fallback), and stops for the night after the second Claude 5-hour limit
+  (`ops/night_gate.py`). Sessions are ended at 05:00: commit as you go and write RESUME HERE early.
 - A session is one **work unit** of about 2–4 hours. Pick the top unchecked item in Decode_Chassis_Plan.md, or the one
   named in RESUME HERE, and finish it properly before starting another. A finished item has a result written
   down, not just effort spent.
@@ -64,6 +67,14 @@ Steps: the plan's "Search track" (S0–S4).
   Record the job in Decode_Chassis_Status.md, do other work, and let a later session pick up the results.
 - Subagents: use the Agent tool (Claude Opus 5.5) for parallel literature reading, independent reviews and
   slide building. Brief them fully, since they see nothing else.
+- **Fable 5.2 for hard or creative work (Kamil 2026-12-10).** Opus 5.5 stays the default. Use Fable (`claude-fable-5-2`)
+  now and then where novelty or hard reasoning matters: proposing new memory or architecture ideas, designing a new
+  experiment or search space, finding why a result disagrees with a simulator, or an adversarial review of a headline
+  claim. Two ways: an Agent subagent with `model: "fable"` for one such task; or, when the next work unit as a whole is of
+  that kind, write `fable` into `ops/state/next_model` and say why in RESUME HERE (the next research session then runs on
+  Fable, once). Fable uses the shared quota faster: at most about one Fable session per night, never for routine runs,
+  write-ups, deck edits or bookkeeping. An OpenEvolve run may route a minority of proposals to Fable only if its
+  preregistration says so.
 
 ## Blockers: recover, never stall
 - If something fails (VPN down, a tool will not build, a paper is paywalled, a cluster is full), try two

@@ -101,7 +101,7 @@ research_lane() {
   backing_off "$ST/consecutive_fast_fails" "$ST/last_end" && { log "research lane backing off after fast failures"; return; }
   local provider=""
   if claude_ok; then provider=claude
-  elif [ "$now" -ge "$codex_until" ]; then provider=codex
+  elif [ -z "${NIGHT:-}" ] && [ "$now" -ge "$codex_until" ]; then provider=codex   # no Codex in nightly mode
   fi
   [ -z "$provider" ] && { log "both providers backing off; research lane waiting"; return; }
   log "starting research worker with provider=$provider"
@@ -115,7 +115,7 @@ deck_lane() {
   alive "$ST/deck_worker.pid" && return
   backing_off "$ST/deck_consecutive_fast_fails" "$ST/deck_last_end" && { log "deck lane backing off after fast failures"; return; }
   claude_ok || return
-  local mode slot="" t04 t16 last cur
+  local mode slot="" t04 t16 last cur full
   if [ ! -f "$ST/deck_rebuild_done" ]; then
     mode=deck_rebuild
   else
@@ -123,9 +123,13 @@ deck_lane() {
     t04=$(date -j -f "%Y-%m-%d %H:%M:%S" "$(date +%F) 04:00:00" +%s)
     t16=$(date -j -f "%Y-%m-%d %H:%M:%S" "$(date +%F) 16:00:00" +%s)
     if [ "$now" -ge "$t16" ]; then slot=$t16; elif [ "$now" -ge "$t04" ]; then slot=$t04; else slot=$(( t16 - 86400 )); fi
+    full=$t04
+    if [ -n "${NIGHT:-}" ]; then   # nightly window: whole-deck review at the window start, change-only review 2 h before its end
+      full=$(( NIGHT_END - 21600 )); slot=$full; [ "$now" -ge $(( NIGHT_END - 7200 )) ] && slot=$(( NIGHT_END - 7200 ))
+    fi
     last=$(cat "$ST/deck_last_review_slot" 2>/dev/null || echo 0)
     [ "$slot" -le "$last" ] && return
-    if [ "$(date -r "$slot" +%H)" = "04" ]; then mode=deck_review_full; else
+    if [ "$slot" = "$full" ]; then mode=deck_review_full; else
       mode=deck_review_changes
       cur=$(/usr/bin/python3 -B "$REPO/tools/deck_text.py" --hash 2>/dev/null)
       if [ -n "$cur" ] && [ "$cur" = "$(cat "$ST/deck_reviewed_hash" 2>/dev/null)" ]; then
@@ -138,6 +142,22 @@ deck_lane() {
   echo $! > "$ST/deck_worker.pid"; echo "$now" > "$ST/deck_worker.started"; echo "$mode" > "$ST/deck_worker.mode"
 }
 
+# Nightly window (Kamil 2026-12-10): with ops/state/NIGHTLY present, work only between start_h and end_h (23:00-05:00 PT),
+# Claude only (no Codex fallback), and stop for the night after the second Claude 5-hour limit. ops/night_gate.py decides.
+if [ -f "$ST/NIGHTLY" ]; then
+  read -r gate gcount gtime <<< "$(/usr/bin/python3 -B "$REPO/ops/night_gate.py" 2>>"$LOG")"
+  case "$gate" in
+    run) NIGHT=1; export NIGHT_END=$gtime ;;
+    outside|done)
+      if alive "$ST/worker.pid" || alive "$ST/deck_worker.pid"; then
+        log "nightly: $gate - ending running sessions"; /bin/bash "$REPO/ops/stop_now.sh" --no-pause
+      fi
+      if [ "$gate" = done ]; then msg="$gcount Claude limits reached tonight; next window $(date -r "$gtime" '+%F %T')"
+      else msg="outside the window; next start $(date -r "$gcount" '+%F %T')"; fi
+      log "nightly: $msg"; exit 0 ;;
+    *) log "nightly: gate failed (${gate:-no output}); not starting work"; exit 0 ;;
+  esac
+fi
 research_lane
 deck_lane
 exit 0

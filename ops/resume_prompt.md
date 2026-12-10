@@ -28,4 +28,13 @@ If you are Codex (the fallback provider), you cannot publish the claude.ai artif
 what changed into `slides_deck/PENDING_FROM_RESEARCH.md` for the deck lane, and note in Decode_Chassis_Status.md that the
 deck needs an update.
 
+**Fable 5.2 for hard or creative work (Kamil 2026-12-10).** Opus 5.5 stays the default. Use Fable (`claude-fable-5-2`)
+now and then where novelty or hard reasoning matters: proposing new memory or architecture ideas, designing a new
+experiment or search space, finding why a result disagrees with a simulator, or an adversarial review of a headline
+claim. Two ways: an Agent subagent with `model: "fable"` for one such task; or, when the next work unit as a whole is of
+that kind, write `fable` into `ops/state/next_model` and say why in RESUME HERE (the next research session then runs on
+Fable, once). Fable uses the shared quota faster: at most about one Fable session per night, never for routine runs,
+write-ups, deck edits or bookkeeping. An OpenEvolve run may route a minority of proposals to Fable only if its
+preregistration says so.
+
 Never end the session by asking a question. If blocked, record the blocker and switch to other useful work.

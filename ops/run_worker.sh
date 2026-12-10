@@ -24,6 +24,14 @@ else
 fi
 start=$(date +%s)
 SESSION_CAP=${SESSION_CAP:-20400}   # 5 h 40 min; watchdog hard cap is 6 h
+# Nightly window: end the session 5 min before the window closes (the watchdog ends it at the close anyway).
+if [ -n "${NIGHT_END:-}" ]; then left=$(( NIGHT_END - start - 300 )); [ "$left" -lt "$SESSION_CAP" ] && SESSION_CAP=$(( left > 600 ? left : 600 )); fi
+# Model: Opus 5.5 by default. A research session may hand the NEXT research session to Fable 5.2 (harder, novel or
+# creative work) by writing "fable" into ops/state/next_model; it is used once and removed.
+MODEL=claude-opus-5-5
+if [ "$provider" = claude ] && [ "$lane" = research ] && grep -qi fable "$ST/next_model" 2>/dev/null; then
+  MODEL=claude-fable-5-2; rm -f "$ST/next_model"
+fi
 
 # ---- session context handed to the agent ------------------------------------------------
 deck="$VAULT_PROJ/deck/Decode_Chassis_Deck.html"
@@ -31,7 +39,8 @@ pub=$(cat "$ST/deck_published_at" 2>/dev/null || echo 0)
 pub_age_h=$(( (start - pub) / 3600 ))
 {
   echo "# Session context (written by ops/run_worker.sh — do not edit)"
-  echo "- Session start: $(date '+%F %T %Z')   provider: $provider   lane: $lane   mode: $mode"
+  echo "- Session start: $(date '+%F %T %Z')   provider: $provider   lane: $lane   mode: $mode   model: $MODEL"
+  [ -n "${NIGHT_END:-}" ] && echo "- Nightly window: this session is stopped at $(date -r "$NIGHT_END" '+%H:%M') (cap $(( SESSION_CAP / 60 )) min). Commit as you go; write RESUME HERE and the log before then."
   echo "- Hours since the deck artifact was last published: $pub_age_h (republish if >= 18)"
   echo "- Deck artifact URL: $(cat "$ST/deck_url" 2>/dev/null || echo 'not yet published')"
   if [ -f "$ST/deck_rebuild_done" ]; then echo "- Slides deck: rebuilt (Slides type); edit it only under ops/deck_lock.sh (who = $lane)"
@@ -59,7 +68,7 @@ export CLAUDE_CODE_ENTRYPOINT=t3-code
 export DECODE_CHASSIS_LANE=$lane
 if [ "$provider" = claude ]; then
   perl -e 'alarm shift; exec @ARGV' "$SESSION_CAP" \
-    claude --dangerously-skip-permissions -p "$prompt" --model claude-opus-5-5 \
+    claude --dangerously-skip-permissions -p "$prompt" --model "$MODEL" \
       --output-format stream-json --verbose > "$slog" 2>&1
   rc=$?
   tailtxt=$(tail -c 4000 "$slog")
@@ -89,7 +98,17 @@ elif printf '%s' "$lc" | grep -Eq "usage limit|hit your limit|limit reached|week
   outcome=limit
   # try to read an epoch reset time ("...limit reached|1733356800"); else back off 60 min
   reset=$(printf '%s' "$tailtxt" | grep -Eo '\|[0-9]{10}' | tail -1 | tr -d '|')
-  [ -z "$reset" ] || [ "$reset" -le "$end" ] && reset=$(( end + 3600 ))
+  if [ -z "$reset" ] || [ "$reset" -le "$end" ]; then   # "resets 4:30am" / "try again at 8:21 AM" -> next such clock time
+    reset=$(printf '%s' "$tailtxt" | /usr/bin/python3 -c '
+import re, sys, datetime as dt
+m = re.findall(r"(?:resets?|try again at)\s+(\d{1,2})(?::(\d{2}))?\s*([ap]m)", sys.stdin.read(), re.I)
+if m:
+    h, mi, ap = m[-1]; h = int(h) % 12 + (12 if ap.lower() == "pm" else 0)
+    now = dt.datetime.now(); t = now.replace(hour=h, minute=int(mi or 0), second=0, microsecond=0)
+    if t <= now: t += dt.timedelta(days=1)
+    print(int(t.timestamp()))' 2>/dev/null)
+    [ -z "$reset" ] || [ "$reset" -le "$end" ] && reset=$(( end + 3600 ))
+  fi
   echo "$reset" > "$ST/${provider}_backoff_until"
 elif printf '%s' "$lc" | grep -Eq "/login|please log in|not logged in|authentication|invalid api key|oauth token|401|unauthori[sz]ed|sign-in (has )?expired"; then
   outcome=auth
@@ -108,7 +127,7 @@ if [ "$outcome" = ok ] || [ "$outcome" = timecap ]; then
     [ "$provider" = claude ] && rm -f "$ST/claude_auth_broken"
   fi
 fi
-printf '%s\t%s\t%s\t%s\t%s\n' "$(date -r "$start" '+%F %T')" "$provider" "$outcome" "$dur" "$mode" >> "$SESS"
+printf '%s\t%s\t%s\t%s\t%s\n' "$(date -r "$start" '+%F %T')" "$provider" "$outcome" "$dur" "$mode$([ "${MODEL:-}" = claude-fable-5-2 ] && echo +fable)" >> "$SESS"
 echo "$(date '+%F %T') worker $provider ($mode) ended: $outcome after ${dur}s (rc=$rc) log=$slog"
 # A finished review marks its slot done and records the fingerprint of the deck it left behind.
 if [ "$lane" = deck ] && [ "$mode" != deck_rebuild ] && { [ "$outcome" = ok ] || [ "$outcome" = timecap ]; }; then

@@ -105,8 +105,8 @@ Per workload (steady; only DeepSeek-R1 has a real-traffic replay):
 | GDDR7 | 0.352 | 0.486 / 0.181 | 0.577 | 0.531 / 0.523 | 0.363 | 0.466 | 0.154 | 0.367 | 0.722 |
 
 What it says:
-1. **Memory price is the lever for the HBM designs.** HBM3E reaches 1.0 at about 0.72× today's memory $/GB, HBM4 at about
-   1.2× (interpolated); "memory without the chip maker's margin" is the same as halving its price (margin 0.5). With every
+1. **Memory price is the lever for the HBM designs.** HBM3E reaches 1.0 at about 0.71× today's memory $/GB, HBM4 at about
+   0.97× (linear interpolation between grid points); "memory without the chip maker's margin" is the same as halving its price (margin 0.5). With every
    cost input at its low value HBM4 scores 1.43 and HBM3E 1.12; at high values 0.81 and 0.76. Commodity designs barely
    move with memory price (memory is a small share of their cost); their loss is compute and chip count (EXP42).
 2. **The model decides more than the memory.** In the steady model the HBM designs beat the B300 on dense or small-expert

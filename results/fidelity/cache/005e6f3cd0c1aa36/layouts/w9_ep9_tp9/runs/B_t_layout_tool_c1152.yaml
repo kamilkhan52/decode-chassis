@@ -1,0 +1,43 @@
+traffic:
+  source:
+    type: "trace"
+    format: "mooncake"
+    paths: ["/Users/kamil/vidur-rl-aisim/data/Tool_4000_2000_s4.0.jsonl"]
+    block_size: 64
+  load:
+    type: "concurrency"
+    concurrency: 1152
+  stop:
+    max_virtual_time_seconds: 1000000.0
+engine:
+  model: "nvidia/DeepSeek-R1-NVFP4"
+  hardware: "b300_sxm"
+  backend: "trtllm"
+  backend_version: "1.4.0rc2"
+  mode: "disaggregated"
+  kv_transfer:
+    bytes_per_token: 35136
+    bandwidth_gb_per_second: 400
+  workers:
+    prefill:
+      parallelism:
+        tensor: 8
+        moe_expert: 8
+        replicas: 32
+    decode:
+      parallelism:
+        tensor: 1
+        replicas: 1
+      scheduler:
+        max_sequences: 1152
+        max_batched_tokens: 8192
+      kv_cache:
+        block_size: 64
+        prefix_caching: false
+        bytes_per_token: 35136
+        capacity:
+          type: "fixed"
+          bytes: 108428852736
+      timing:
+        type: "chassis_table"
+        chassis_table_path: "/Users/kamil/decode-chassis/results/fidelity/cache/005e6f3cd0c1aa36/layouts/w9_ep9_tp9/t_layout.provider.json"

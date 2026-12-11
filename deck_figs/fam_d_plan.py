@@ -369,10 +369,10 @@ def fig_operations():
         f"launchd, every\n{every} min; keeps one\nsession per lane;\nkills past {killed} h", title_color=INK,
         body_size=24)
     box(ax, 390, 20, 520, 255, BLUE, "Research lane",
-        "Claude Opus 5.5; Codex\n(gpt-6.2-sol) only while\nClaude is limited; one 2–4 h\nwork unit per session",
+        "Claude Opus 5.5, nightly\n23:00–05:00 PT, Claude only\n(since 10 Dec); one 2–4 h\nwork unit per session",
         body_size=24)
     box(ax, 390, 320, 520, 210, BLUE, "Deck lane (Claude only)",
-        "this rebuild; then a whole-\ndeck review daily after 04:00,\nchange-only review after 16:00", body_size=24)
+        "whole-deck review daily,\nchange-only review when\nslides changed", body_size=24)
     for y0 in (148, 425):
         arrow(ax, (310, 295), (390, y0), color=INK2, rad=0.0)
     outs = [(20, "Repo", "code and results;\ngit, every hour"),

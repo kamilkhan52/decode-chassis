@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 
 REPO = Path("/Users/kamil/decode-chassis")
 RES = REPO / "results"
-OUT = Path("/Users/kamil/hermes-memories/20_Research/Decode_Chassis/slides_deck/figs")
+OUT = Path(__import__("os").environ.get("DECK_FIG_OUT", "/Users/kamil/hermes-memories/20_Research/Decode_Chassis/slides_deck/figs"))
 
 SURFACE = "#FBFBF8"   # slide background
 INK = "#0b0b0b"

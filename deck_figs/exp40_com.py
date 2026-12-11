@@ -10,7 +10,8 @@ import json
 import numpy as np
 
 import style
-from style import AMBER, BLUE, BLUE_L, INK2, LIGHT, MUTED, ORANGE, RED, RES, apply, plt
+from style import BLUE, BLUE_L, INK2, LIGHT, MUTED, ORANGE, RED, RES, VIOLET, apply, plt
+VIOLET_L = "#dcd6f7"
 
 D = RES / "EXP40"
 COM = {p.stem: json.loads(p.read_text()) for p in (D / "com").glob("*.json")}
@@ -18,9 +19,9 @@ PUBLISHED = {  # docs/lit/K3b_com_references.md: Wu 802.3ck Oct 2020 slide 14 (C
     "heck_28dB_0p575m_more_isi": 2.85, "heck_16dB_0p575m_more_isi": 5.75, "heck_28dB_0p575m": 3.07}
 ROUTE_NAMES = {"switch": "switch spoke\n0.88 m", "fullmesh": "full mesh\n0.93 m",
                "torus": "torus\n0.62 m", "mesh": "mesh\n0.57 m"}
-SCEN = [("sourced_high", "unfavourable inputs", "#1b4f8f"),
-        ("sourced_high_svc", "unfavourable + blind-mate\nconnectors", AMBER),
-        ("cfg_high", "routing screen's\nunfavourable inputs", MUTED)]
+SCEN = [("sourced_high", "sourced unfavourable\ninputs", "#52514e"),
+        ("sourced_high_svc", "sourced unfavourable +\nblind-mate connectors", MUTED),
+        ("cfg_high", "routing screen's harsher\ninputs (slide 54)", LIGHT)]
 
 
 def save(fig, name):
@@ -43,7 +44,7 @@ def fig_routes():
     A = json.loads((D / "analysis.json").read_text())["corrected_tool"]
     rows = A["routes"]
     plt.rcParams.update({"font.size": 32, "axes.labelsize": 32, "xtick.labelsize": 32, "ytick.labelsize": 32})
-    fig, ax = plt.subplots(figsize=(13, 6.4))
+    fig, ax = plt.subplots(figsize=(18, 6.4))
     routes = list(ROUTE_NAMES)
     h = 0.24
     for k, (key, label, col) in enumerate(SCEN):
@@ -52,9 +53,15 @@ def fig_routes():
             v = rows.get(f"r_{r}_{key}")
             if v is None:
                 continue
-            ax.barh(y, v["com_corrected_tool_db"], height=h * 0.92, color=col,
-                    label=label if r == routes[0] else None)
+            val = v["com_corrected_tool_db"]
+            fail = val < 3.0
+            ax.barh(y, val, height=h * 0.92, color=col,
+                    edgecolor=RED if fail else "none", linewidth=3 if fail else 0, hatch="//" if fail else None)
+            if fail:
+                ax.text(3.12, y, f"← fails, {val:.1f} dB", color=RED, fontsize=28, va="center")
             ax.plot([v["com_synth_db"]] * 2, [y - h * 0.45, y + h * 0.45], color="black", lw=2.5)
+    for key, label, col in SCEN:
+        ax.barh([0], [0], color=col, label=label)
     ax.axvline(3.0, color=RED, ls=":", lw=3)
     ax.text(3.05, -0.55, "3 dB pass line", color=RED, fontsize=32, va="bottom")
     ax.axvline(0, color=INK2, lw=1.5)
@@ -62,7 +69,7 @@ def fig_routes():
     ax.set_ylim(len(routes) - 0.5, -0.6)
     ax.set_xlabel("channel operating margin (dB)")
     ax.plot([], [], color="black", lw=2.5, label="raw (before synthesis correction)")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=2, fontsize=30)
+    ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), ncol=1, fontsize=28)
     save(fig, "exp40_route_com")
 
 
@@ -88,22 +95,30 @@ def fig_calibration():
 
 
 def fig_switch_tray():
+    """Fabric parts per chassis; family by colour (GDDR7 blue, custom violet), option by fill (light / full / hatched)."""
     apply()
     r = json.loads((D / "v55_rescore.json").read_text())
     fig, ax = plt.subplots(figsize=(13, 6.0))
-    fams = [("gddr7/switch", "GDDR7 chassis"), ("custom_dram/switch", "custom-DRAM chassis")]
+    fams = [("gddr7/switch", "GDDR7 chassis", BLUE, BLUE_L), ("custom_dram/switch", "custom-DRAM chassis", VIOLET, VIOLET_L)]
     x = np.arange(len(fams))
-    bars = [("v5.4", "one 1U switch tray (as before)", LIGHT, ""),
-            ("v5.5", "two 1U switch trays,\nwhole switch chips", BLUE, ""),
-            ("v5.5", "direct torus, no switch", MUTED, "torus")]
-    for k, (v, lab, col, alt) in enumerate(bars):
-        vals = [r[f.replace("switch", "torus2d") if alt else f][v]["fabric_usd"] / 1e3 for f, _ in fams]
-        ax.bar(x + (k - 1) * 0.27, vals, 0.25, color=col, label=lab)
-        for xi, vv in zip(x + (k - 1) * 0.27, vals):
+    bars = [("v5.4", "one 1U switch tray (as before)", "light", ""),
+            ("v5.5", "two 1U switch trays,\nwhole switch chips", "full", ""),
+            ("v5.5", "direct torus, no switch", "hatch", "torus")]
+    for k, (v, lab, kind, alt) in enumerate(bars):
+        for xi, (f, _, col, col_l) in zip(x + (k - 1) * 0.27, fams):
+            rr = r[f.replace("switch", "torus2d") if alt else f]
+            vv = rr[v]["fabric_usd"] / 1e3
+            face = {"light": col_l, "full": col, "hatch": "white"}[kind]
+            ax.bar(xi, vv, 0.25, color=face, edgecolor=col, linewidth=2, hatch="//" if kind == "hatch" else None)
             ax.text(xi, vv + 1, f"${vv:.0f}k", ha="center", va="bottom", fontsize=22, color=INK2)
-    ax.set_xticks(x, [n for _, n in fams])
+            if kind == "full":   # score change from the split tray (evaluator v5.5 vs v5.4)
+                d = (rr["v5.5"]["combined_score"] / rr["v5.4"]["combined_score"] - 1) * 100
+                ax.text(xi, vv + 9, f"score {d:+.1f} %".replace("-", "−"), ha="center", va="bottom", fontsize=24, color=RED)
+        ax.bar([0], [0], 0, color={"light": LIGHT, "full": INK2, "hatch": "white"}[kind], edgecolor=INK2,
+               hatch="//" if kind == "hatch" else None, label=lab)
+    ax.set_xticks(x, [n for _, n, _, _ in fams])
     ax.set_ylabel("fabric parts ($k)")
-    ax.set_ylim(0, 90)
+    ax.set_ylim(0, 95)
     ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=22)
     save(fig, "exp40_switch_tray")
 

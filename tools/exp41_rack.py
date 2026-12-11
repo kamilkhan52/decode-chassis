@@ -28,6 +28,8 @@ NVL72_GPUS = 72
 RACK_U = 48
 CHASSIS_U = 10
 CHASSIS_PER_RACK = 4        # 40U of chassis + 8U for top-of-rack switch and power distribution [estimate]
+B300_PER_RACK = 4           # Supermicro SuperCluster B300 datasheet: four 8U HGX B300 nodes, about 60 kW per rack
+B300_KW_DATASHEET = 15.0    # same datasheet, full load per node (the evaluator's B300 four-year cost uses 14 kW)
 HOOK = {"gddr7_switch": 0.5322, "custom_torus": 0.4893}   # AISim-corrected search scores (EXP40 v5.5, EXP40 c)
 
 
@@ -165,6 +167,47 @@ def main():
               res["mid_typical"]["search_gm"], "range", min(r["search_gm"] for r in res.values()), "-",
               max(r["search_gm"] for r in res.values()), "per rack", row["rack"]["per_rack_gm"], "per kW",
               row["rack"]["per_kw_gm"], flush=True)
+    # Systems side by side per workload (real units): tokens/s per $1M of four-year cost, per 48U rack, joules per token
+    systems = {}
+    for k in search_keys:
+        g = out["gpu"][k]
+        b_srv = g["b300_eval_server_tok_s"]
+        nvl = g["gb300"]["tok_s_gpu"] * NVL72_GPUS
+        row = {"nvl72": dict(tok_s_per_musd_4yr=nvl / four_year(NVL72_PRICE["mid"], NVL72_KW["typical"]) * 1e6,
+                             tok_s_per_rack=nvl, j_per_token=NVL72_KW["typical"] * 1e3 / nvl),
+               "b300": dict(tok_s_per_musd_4yr=b_srv / four_year(GPU_PRICE["mid"], E.GPU_KW) * 1e6,
+                            tok_s_per_rack=B300_PER_RACK * b_srv, j_per_token=E.GPU_KW * 1e3 / b_srv,
+                            j_per_token_datasheet=B300_KW_DATASHEET * 1e3 / b_srv)}
+        for name, r in out["chassis"].items():
+            t = r["rack"]["per_workload"][k]["chassis_tok_s"]
+            cost = r["price_usd"] + r["power_kw"] * E.PER_KW_4YR
+            row[name] = dict(tok_s_per_musd_4yr=t / cost * 1e6, tok_s_per_rack=CHASSIS_PER_RACK * t,
+                             j_per_token=r["power_kw"] * 1e3 / t, j_per_token_provisioned=r["power_kw_provisioned"] * 1e3 / t,
+                             four_year_usd=round(cost))
+        systems[k] = {n: {f: round(v, 4 if f.startswith("j_") else 1) for f, v in d.items()} for n, d in row.items()}
+    out["systems"] = systems
+    gm = lambda xs: math.exp(sum(math.log(x) for x in xs) / len(xs))
+    out["systems_gm"] = {n: {f: round(gm([systems[k][n][f] for k in search_keys]), 4) for f in systems[search_keys[0]][n]
+                             if f != "four_year_usd"} for n in systems[search_keys[0]]}
+    for sc in ("low", "high"):   # NVL72 price band (typical power)
+        out["systems_gm"]["nvl72"][f"tok_s_per_musd_4yr_{sc}"] = round(gm(
+            [out["gpu"][k]["gb300"]["tok_s_gpu"] * NVL72_GPUS / four_year(NVL72_PRICE[sc], NVL72_KW["typical"]) * 1e6
+             for k in search_keys]), 1)
+        out["systems_gm"]["b300"][f"tok_s_per_musd_4yr_{sc}"] = round(gm(
+            [out["gpu"][k]["b300_eval_server_tok_s"] / four_year(GPU_PRICE[sc], E.GPU_KW) * 1e6 for k in search_keys]), 1)
+    # The hand-designed DeepSeek-R1 headline chassis (EXP06/EXP36): its B300 ratios converted to NVL72 at R1, 35 tok/s
+    g = out["gpu"]["deepseek_v3_35"]
+    b_pp = g["b300_eval_server_tok_s"] / GPU_PRICE["mid"]
+    n_pp = g["gb300"]["tok_s_gpu"] * NVL72_GPUS / NVL72_PRICE["mid"]
+    out["headline_chassis"] = dict(
+        b300_over_nvl72_per_purchase_usd=round(b_pp / n_pp, 4),
+        b300_over_nvl72_per_4yr_usd=out["b300_over_nvl72_per_4yr_usd"]["mid_typical"]["deepseek_v3_35"],
+        note="EXP36: 0.87-1.1x B300 per purchase $ on real traffic (steady 1.01x); EXP06: 0.77x per four-year $; "
+             "fails the 14 kW provisioning rule (17.1 kW at unfavourable inputs)",
+        vs_nvl72_per_purchase_usd=[round(x * b_pp / n_pp, 3) for x in (0.865, 1.01, 1.11)],
+        vs_nvl72_per_4yr_usd_steady=round(0.77 * out["b300_over_nvl72_per_4yr_usd"]["mid_typical"]["deepseek_v3_35"], 3))
+    # What would parity need: factor by which the leader's tokens per four-year $ must rise
+    out["parity_factor"] = {n: round(1 / r["vs_nvl72_per_4yr_usd"]["mid_typical"]["search_gm"], 3) for n, r in out["chassis"].items()}
     # verdict per preregistration
     best_mid = max(r["vs_nvl72_per_4yr_usd"]["mid_typical"]["search_gm"] for r in out["chassis"].values())
     best_hi = max(r["vs_nvl72_per_4yr_usd"]["high_max"]["search_gm"] for r in out["chassis"].values())

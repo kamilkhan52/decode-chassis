@@ -931,6 +931,160 @@
    "deepseek_v3_35_128k": 1.0342
   }
  },
+ "systems": {
+  "deepseek_v3_35": {
+   "nvl72": {
+    "tok_s_per_musd_4yr": 88058.2,
+    "tok_s_per_rack": 427090.4,
+    "j_per_token": 0.3161
+   },
+   "b300": {
+    "tok_s_per_musd_4yr": 88240.0,
+    "tok_s_per_rack": 181124.2,
+    "j_per_token": 0.3092,
+    "j_per_token_datasheet": 0.3313
+   },
+   "gddr7_switch": {
+    "tok_s_per_musd_4yr": 39361.7,
+    "tok_s_per_rack": 38136,
+    "j_per_token": 1.1076,
+    "j_per_token_provisioned": 1.4663,
+    "four_year_usd": 242215
+   },
+   "custom_torus": {
+    "tok_s_per_musd_4yr": 31889.4,
+    "tok_s_per_rack": 33952,
+    "j_per_token": 1.1275,
+    "j_per_token_provisioned": 1.5316,
+    "four_year_usd": 266170
+   }
+  },
+  "qwen3_235b_35": {
+   "nvl72": {
+    "tok_s_per_musd_4yr": 60601.3,
+    "tok_s_per_rack": 293921.9,
+    "j_per_token": 0.4593
+   },
+   "b300": {
+    "tok_s_per_musd_4yr": 59734.7,
+    "tok_s_per_rack": 122613.4,
+    "j_per_token": 0.4567,
+    "j_per_token_datasheet": 0.4893
+   },
+   "gddr7_switch": {
+    "tok_s_per_musd_4yr": 27479.7,
+    "tok_s_per_rack": 26624,
+    "j_per_token": 1.5865,
+    "j_per_token_provisioned": 2.1004,
+    "four_year_usd": 242215
+   },
+   "custom_torus": {
+    "tok_s_per_musd_4yr": 25047.9,
+    "tok_s_per_rack": 26668,
+    "j_per_token": 1.4354,
+    "j_per_token_provisioned": 1.9499,
+    "four_year_usd": 266170
+   }
+  },
+  "llama31_70b_35": {
+   "nvl72": {
+    "tok_s_per_musd_4yr": 43106.4,
+    "tok_s_per_rack": 209069.9,
+    "j_per_token": 0.6457
+   },
+   "b300": {
+    "tok_s_per_musd_4yr": 49749.4,
+    "tok_s_per_rack": 102117.2,
+    "j_per_token": 0.5484,
+    "j_per_token_datasheet": 0.5876
+   },
+   "gddr7_switch": {
+    "tok_s_per_musd_4yr": 29366.4,
+    "tok_s_per_rack": 28452,
+    "j_per_token": 1.4846,
+    "j_per_token_provisioned": 1.9654,
+    "four_year_usd": 242215
+   },
+   "custom_torus": {
+    "tok_s_per_musd_4yr": 32644.5,
+    "tok_s_per_rack": 34756,
+    "j_per_token": 1.1014,
+    "j_per_token_provisioned": 1.4961,
+    "four_year_usd": 266170
+   }
+  },
+  "deepseek_v32_35_128k": {
+   "nvl72": {
+    "tok_s_per_musd_4yr": 56371.7,
+    "tok_s_per_rack": 273408.2,
+    "j_per_token": 0.4938
+   },
+   "b300": {
+    "tok_s_per_musd_4yr": 48270.6,
+    "tok_s_per_rack": 99081.8,
+    "j_per_token": 0.5652,
+    "j_per_token_datasheet": 0.6056
+   },
+   "gddr7_switch": {
+    "tok_s_per_musd_4yr": 31955.0,
+    "tok_s_per_rack": 30960,
+    "j_per_token": 1.3643,
+    "j_per_token_provisioned": 1.8062,
+    "four_year_usd": 242215
+   },
+   "custom_torus": {
+    "tok_s_per_musd_4yr": 27824.3,
+    "tok_s_per_rack": 29624,
+    "j_per_token": 1.2922,
+    "j_per_token_provisioned": 1.7553,
+    "four_year_usd": 266170
+   }
+  }
+ },
+ "systems_gm": {
+  "nvl72": {
+   "tok_s_per_musd_4yr": 60008.6225,
+   "tok_s_per_rack": 291047.3845,
+   "j_per_token": 0.4638,
+   "tok_s_per_musd_4yr_low": 63965.1,
+   "tok_s_per_musd_4yr_high": 50007.3
+  },
+  "b300": {
+   "tok_s_per_musd_4yr": 59647.2853,
+   "tok_s_per_rack": 122433.9329,
+   "j_per_token": 0.4574,
+   "j_per_token_datasheet": 0.4901,
+   "tok_s_per_musd_4yr_low": 62702.0,
+   "tok_s_per_musd_4yr_high": 52041.3
+  },
+  "gddr7_switch": {
+   "tok_s_per_musd_4yr": 31740.8711,
+   "tok_s_per_rack": 30752.5086,
+   "j_per_token": 1.3735,
+   "j_per_token_provisioned": 1.8184
+  },
+  "custom_torus": {
+   "tok_s_per_musd_4yr": 29185.2209,
+   "tok_s_per_rack": 31072.9384,
+   "j_per_token": 1.2319,
+   "j_per_token_provisioned": 1.6735
+  }
+ },
+ "headline_chassis": {
+  "b300_over_nvl72_per_purchase_usd": 0.9979,
+  "b300_over_nvl72_per_4yr_usd": 1.0021,
+  "note": "EXP36: 0.87-1.1x B300 per purchase $ on real traffic (steady 1.01x); EXP06: 0.77x per four-year $; fails the 14 kW provisioning rule (17.1 kW at unfavourable inputs)",
+  "vs_nvl72_per_purchase_usd": [
+   0.863,
+   1.008,
+   1.108
+  ],
+  "vs_nvl72_per_4yr_usd_steady": 0.772
+ },
+ "parity_factor": {
+  "gddr7_switch": 1.89,
+  "custom_torus": 2.056
+ },
  "best_mid_floor": 0.5167,
  "verdict": "refuted",
  "best_mid": 0.529,

@@ -127,3 +127,40 @@
 2026-12-11 03:52:24,616 - openevolve.database - INFO - Saved database with 19 programs to /Users/kamil/decode-chassis/results/EXP44/openevolve/checkpoints/checkpoint_20
 2026-12-11 03:52:24,616 - openevolve.controller - INFO - Saved best program at checkpoint 20 with metrics: combined_score=0.9836, ratio_deepseek_v3_35=0.5735, ratio_qwen3_235b_35=1.4112, ratio_llama31_70b_35=1.5769, ratio_deepseek_v32_35_128k=0.7335, feasible_unfavourable=True, capacity_tb=1.5120, bandwidth_tbs=129.0200, price_usd=204795.0000, power_kw=9.7900, power_kw_provisioned=13.6400, die_mm2=742.5000, usd_per_gbs=1.5900, capacity_bin=0.5898, cost_bw_bin=0.3503
 2026-12-11 03:52:24,616 - openevolve.controller - INFO - Saved checkpoint at iteration 20 to /Users/kamil/decode-chassis/results/EXP44/openevolve/checkpoints/checkpoint_20
+2026-12-11 03:52:31,724 - openevolve.process_parallel - INFO - Iteration 21: Program 17b394af-8f80-4793-83bc-ab037b2f0ba3 (parent: 2e6fffa9-16cd-470a-b80a-50da0b90f3bd) completed in 17.57s
+2026-12-11 03:52:31,724 - openevolve.process_parallel - INFO - Metrics: combined_score=0.4210, ratio_deepseek_v3_35=0.3434, ratio_qwen3_235b_35=0.3736, ratio_llama31_70b_35=0.4638, ratio_deepseek_v32_35_128k=0.5280, feasible_unfavourable=1.0000, capacity_tb=2.1120, bandwidth_tbs=63.3600, price_usd=177559.0000, power_kw=10.4900, power_kw_provisioned=13.8900, die_mm2=499.1000, usd_per_gbs=2.8000, capacity_bin=0.6623, cost_bw_bin=0.4738
+2026-12-11 03:52:33,850 - openevolve.database - INFO - Island 3 MAP-Elites cell replaced: {'capacity_bin': 3, 'cost_bw_bin': 3} (fitness: 0.728 -> 0.732)
+2026-12-11 03:52:33,850 - openevolve.database - INFO - Cleaned up 1 stale island best program references
+2026-12-11 03:52:33,850 - openevolve.process_parallel - INFO - Iteration 22: Program 565fc27c-089b-4f11-949a-aa195d570979 (parent: a370ba22-79f1-4acb-b6bd-48335cbf5826) completed in 9.23s
+2026-12-11 03:52:33,850 - openevolve.process_parallel - INFO - Metrics: combined_score=0.7316, ratio_deepseek_v3_35=0.5880, ratio_qwen3_235b_35=0.6837, ratio_llama31_70b_35=0.8677, ratio_deepseek_v32_35_128k=0.8213, feasible_unfavourable=0.0000, capacity_tb=1.7280, bandwidth_tbs=64.5100, price_usd=156891.0000, power_kw=10.3000, power_kw_provisioned=13.8900, die_mm2=1066.5000, usd_per_gbs=2.4300, capacity_bin=0.6188, cost_bw_bin=0.4430
+2026-12-11 03:52:45,654 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'capacity_bin': 2, 'cost_bw_bin': 2}
+2026-12-11 03:52:45,654 - openevolve.process_parallel - INFO - Performing migration at iteration 24
+2026-12-11 03:52:45,654 - openevolve.database - INFO - Performing migration between islands
+2026-12-11 03:52:45,654 - openevolve.database - INFO - Program 746ec7e4 migrated to island 1
+2026-12-11 03:52:45,654 - openevolve.database - INFO - New MAP-Elites cell occupied in island 4: {'capacity_bin': 2, 'cost_bw_bin': 2}
+2026-12-11 03:52:45,654 - openevolve.database - INFO - Program c32ec680 migrated to island 4
+2026-12-11 03:52:45,654 - openevolve.database - INFO - New MAP-Elites cell occupied in island 2: {'capacity_bin': 2, 'cost_bw_bin': 2}
+2026-12-11 03:52:45,654 - openevolve.database - INFO - Program 4b1e8cee migrated to island 2
+2026-12-11 03:52:45,654 - openevolve.database - INFO - Island 0 MAP-Elites cell replaced: {'capacity_bin': 2, 'cost_bw_bin': 2} (fitness: 0.934 -> 0.984)
+2026-12-11 03:52:45,654 - openevolve.database - INFO - Cleaned up 1 stale island best program references
+2026-12-11 03:52:45,654 - openevolve.database - INFO - Program b586c912 migrated to island 0
+2026-12-11 03:52:45,654 - openevolve.database - INFO - Program 88f65f23 migrated to island 3
+2026-12-11 03:52:45,654 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'capacity_bin': 3, 'cost_bw_bin': 3}
+2026-12-11 03:52:45,654 - openevolve.database - INFO - Program fbe197c2 migrated to island 1
+2026-12-11 03:52:45,654 - openevolve.database - INFO - Island 4 MAP-Elites cell replaced: {'capacity_bin': 3, 'cost_bw_bin': 3} (fitness: 0.421 -> 0.732)
+2026-12-11 03:52:45,655 - openevolve.database - INFO - Program 868e5908 migrated to island 4
+2026-12-11 03:52:45,655 - openevolve.database - INFO - Island 2 MAP-Elites cell replaced: {'capacity_bin': 3, 'cost_bw_bin': 3} (fitness: 0.646 -> 0.732)
+2026-12-11 03:52:45,655 - openevolve.database - INFO - Program 02b83eb8 migrated to island 2
+2026-12-11 03:52:45,655 - openevolve.database - INFO - Program 67b25081 migrated to island 0
+2026-12-11 03:52:45,655 - openevolve.database - INFO - Program aadb0164 migrated to island 3
+2026-12-11 03:52:45,655 - openevolve.database - INFO - Migration completed at generation 5
+2026-12-11 03:52:45,655 - openevolve.database - INFO - Island Status:
+2026-12-11 03:52:45,655 - openevolve.database - INFO -  * Island 0: 4 programs, best=0.9836, avg=0.7913, diversity=44.77, gen=4 (best: b586c912-a766-458a-95b7-ae0a9c00652f)
+2026-12-11 03:52:45,655 - openevolve.database - INFO -    Island 1: 8 programs, best=0.9836, avg=0.6761, diversity=35.83, gen=5 (best: c648f362-8379-4fd2-915b-c6eb7a7ff8e5)
+2026-12-11 03:52:45,655 - openevolve.database - INFO -    Island 2: 5 programs, best=0.9836, avg=0.7084, diversity=27.80, gen=4 (best: 4b1e8cee-543d-425f-a403-8306aef07fd8)
+2026-12-11 03:52:45,655 - openevolve.database - INFO -    Island 3: 6 programs, best=0.7316, avg=0.6605, diversity=10.77, gen=4 (best: 565fc27c-089b-4f11-949a-aa195d570979)
+2026-12-11 03:52:45,655 - openevolve.database - INFO -    Island 4: 5 programs, best=0.9340, avg=0.5696, diversity=46.90, gen=4 (best: c32ec680-95e6-49ae-9a61-5fab8beea02c)
+2026-12-11 03:52:45,655 - openevolve.process_parallel - INFO - Iteration 24: Program cea02fa9-bb9e-4782-ac81-1def3360299e (parent: 632e71c6-e860-4324-a8b5-85f4a94af381) completed in 11.80s
+2026-12-11 03:52:45,655 - openevolve.process_parallel - INFO - Metrics: combined_score=0.9836, ratio_deepseek_v3_35=0.5735, ratio_qwen3_235b_35=1.4112, ratio_llama31_70b_35=1.5769, ratio_deepseek_v32_35_128k=0.7335, feasible_unfavourable=1.0000, capacity_tb=1.5120, bandwidth_tbs=129.0200, price_usd=204795.0000, power_kw=9.7900, power_kw_provisioned=13.6400, die_mm2=742.5000, usd_per_gbs=1.5900, capacity_bin=0.5898, cost_bw_bin=0.3503
+2026-12-11 03:52:49,319 - openevolve.process_parallel - INFO - Iteration 23: Program cb74017f-36dc-4613-a2a6-3669895973e6 (parent: 334d631a-c8f8-4f6b-a598-5353db33e118) completed in 17.60s
+2026-12-11 03:52:49,319 - openevolve.process_parallel - INFO - Metrics: combined_score=0.6388, ratio_deepseek_v3_35=0.4201, ratio_qwen3_235b_35=0.5405, ratio_llama31_70b_35=0.8729, ratio_deepseek_v32_35_128k=0.8402, feasible_unfavourable=0.0000, capacity_tb=2.5600, bandwidth_tbs=71.6800, price_usd=157393.0000, power_kw=10.3000, power_kw_provisioned=13.5800, die_mm2=452.4000, usd_per_gbs=2.2000, capacity_bin=0.7041, cost_bw_bin=0.4208

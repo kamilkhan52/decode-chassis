@@ -315,3 +315,9 @@ the reviewer found no public part for (36 GB is open, finding 8). These are now 
 gives 12-high stacks of 24 GB to 36 GB [vendor spec, https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4;
 also https://www.techpowerup.com/346274/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing].
 The 24 GB HBM4 option stays; no rule change. Remaining from the review: finding 6 (cable pairs for direct fabrics).
+
+**Finding 6, cable pairs (03:55 PT) [estimate]: not binding.** The v5.7 HBM bests have 9 chips in 8 compute trays, so at most
+2 chips per tray. Even if every lane left its tray, a tray's rear carries ≤ 2 × 64 lanes × 2 pairs (transmit and receive) =
+256 twinax pairs, 0.44× the 576 pairs a 1U GB200 NVL72 switch tray carries (the reference of the v5.5 tray rule) and
+below EXP39's per-tray escape proxy scaled to 64 lanes. No rule added. Still open from finding 6: a channel-margin (COM)
+run on the 0.66 m torus wrap link and a placement check of a 3 × 3 or 3 × 4 grid within a 19-inch tray width.

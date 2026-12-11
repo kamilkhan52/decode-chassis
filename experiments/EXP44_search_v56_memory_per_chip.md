@@ -80,10 +80,24 @@ before the 05:00 nightly stop), evaluator v5.7 at the launch commit (findings 3 
 handled by test 4's exploit screen: any top design using a 64-lane direct fabric is checked for cable pairs, and HBM4 at
 24 GB stacks is flagged as an unannounced part).
 
-## Result
+## Result (2026-12-11 04:15 PT; hook on the final population still running)
 
-Running (launched 03:48). Observation at 03:52 (checkpoint 15, before any result was analysed): island 0's HBM3E seed
-(0.909) was replaced in its MAP-Elites cell (capacity bin 2, cost-per-bandwidth bin 2) by an HBM4 proposal (0.934). The
-niches are on capacity and price per bandwidth, not memory type, so a family can leave the population; test 1 for HBM3E
-may then have no design ("found: False" in `tools/exp44_analyze.py`). This is a deviation to report, not to fix mid-run;
-the EXP43 v5.7 refinement already gives HBM3E's neighbourhood best (0.909).
+The run stopped on its iteration budget: **150 successful proposer responses, 0 failures** [measured,
+`results/EXP44/llm_calls.jsonl`], 161 programs, 36 distinct feasible designs (`tools/exp44_analyze.py` →
+`results/EXP44/analysis.json`). Evaluator v5.7.
+
+1. **Search value: no family passes** (≥ 1.05× seed). HBM4 0.9836 → 0.9922 (+0.9%; held out 0.891, retention 1.01;
+   FLOP/byte 150 → 159); GDDR7 via chiplets > 32 devices 0.7244 → 0.744 (+2.7%; 4 GB devices, 324 FLOP/byte); ≤ 32
+   devices +1.3%; GDDR7 on the chip +0.2%. HBM3E has no design in the final population: its seed was evicted from its
+   MAP-Elites cell by an HBM4 proposal at iteration ~10 (niches are capacity and price per bandwidth, not memory type).
+2. **Family ruling (hook, so far on the seeds at checkpoint 5):** four-model blend HBM4 0.901, HBM3E 0.756, chiplets
+   0.669, GDDR7 0.489, so HBM4 "leads" by the preregistered rule (≥ 1.10×). **DeepSeek-R1 alone on real traffic reverses
+   the order of the HBM pair: HBM3E 0.661, HBM4 0.586**, chiplets 0.550, GDDR7 0.469 [sim, `results/EXP44/hook/hook.jsonl`].
+   The blend rewards HBM4 for Qwen3 and Llama, which were never replayed. Final-population replays are still running;
+   the search bests differ from the seeds by < 3%, so the ruling is not expected to move.
+3. **Parity: none** (best blend 0.901, best R1 on traffic 0.661). S4 is not triggered.
+4. **Exploit screen:** every top-10 design uses a 64-lane torus (flagged). Review finding 6 found the pair count and the
+   wrap link non-binding, so the flag does not change the ranking.
+
+Prior: right (≤ +2–4% within families; no parity). The search confirms what the grid and v5.7 refinement found; the
+language is exhausted at this level. Deviation: the HBM3E island lost its family (above).

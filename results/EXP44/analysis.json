@@ -1,0 +1,500 @@
+{
+ "source": "final_population",
+ "n_programs": 161,
+ "n_distinct_feasible": 36,
+ "seeds": {
+  "hbm3e": {
+   "v57": 0.909,
+   "heldout": 0.8552
+  },
+  "hbm4": {
+   "v57": 0.9836,
+   "heldout": 0.8725
+  },
+  "gddr7_fanout:<=32": {
+   "v57": 0.6375,
+   "heldout": 0.561
+  },
+  "gddr7_fanout:>32": {
+   "v57": 0.7244,
+   "heldout": 0.6538
+  },
+  "gddr7": {
+   "v57": 0.4201,
+   "heldout": 0.3777
+  }
+ },
+ "test1": {
+  "hbm3e": {
+   "found": false
+  },
+  "hbm4": {
+   "seed_v57": 0.9836,
+   "best_v57": 0.9922,
+   "gain": 1.0087,
+   "best_heldout": 0.8914,
+   "seed_heldout": 0.8725,
+   "retention": 1.0128,
+   "flagged": true,
+   "passes": false,
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 159.08,
+    "fabric": "torus2d"
+   },
+   "iteration": 147
+  },
+  "gddr7_fanout:<=32": {
+   "seed_v57": 0.6375,
+   "best_v57": 0.6457,
+   "gain": 1.0129,
+   "best_heldout": 0.55,
+   "seed_heldout": 0.561,
+   "retention": 0.9679,
+   "flagged": true,
+   "passes": false,
+   "design": {
+    "memory": "gddr7_fanout",
+    "pin_rate_gbps": 28.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 32,
+    "serdes_lanes": 64,
+    "chips": 20,
+    "flop_per_byte": 225.0,
+    "fabric": "torus2d"
+   },
+   "iteration": 0
+  },
+  "gddr7_fanout:>32": {
+   "seed_v57": 0.7244,
+   "best_v57": 0.744,
+   "gain": 1.0271,
+   "best_heldout": 0.6598,
+   "seed_heldout": 0.6538,
+   "retention": 0.9826,
+   "flagged": true,
+   "passes": false,
+   "design": {
+    "memory": "gddr7_fanout",
+    "pin_rate_gbps": 28.0,
+    "capacity_gb_per_unit": 4.0,
+    "logic_dies": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 324.0,
+    "fabric": "torus2d"
+   },
+   "iteration": 51
+  },
+  "gddr7": {
+   "seed_v57": 0.4201,
+   "best_v57": 0.421,
+   "gain": 1.0021,
+   "best_heldout": 0.3761,
+   "seed_heldout": 0.3777,
+   "retention": 0.9936,
+   "flagged": false,
+   "passes": false,
+   "design": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 33,
+    "flop_per_byte": 298.0
+   },
+   "iteration": 21
+  }
+ },
+ "hook_best": {
+  "hbm4": {
+   "checkpoint": "checkpoint_5",
+   "v53": 1.0598,
+   "best_layout": "w9_ep1_tp9",
+   "best_factor": 0.8498596474561712,
+   "corrected": 0.9007,
+   "corrected_r1": 0.5857,
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 150.0,
+    "fabric": "torus2d"
+   }
+  },
+  "hbm3e": {
+   "checkpoint": "checkpoint_5",
+   "v53": 1.0068,
+   "best_layout": "w9_ep9_dp3",
+   "best_factor": 0.7510203352272621,
+   "corrected": 0.7561,
+   "corrected_r1": 0.6607,
+   "design": {
+    "memory": "hbm3e",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 8,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 300.0,
+    "fabric": "torus2d"
+   }
+  },
+  "gddr7_fanout": {
+   "checkpoint": "checkpoint_5",
+   "v53": 0.8024,
+   "best_layout": "w9_ep1_tp9",
+   "best_factor": 0.8342191992892253,
+   "corrected": 0.6694,
+   "corrected_r1": 0.5503,
+   "design": {
+    "memory": "gddr7_fanout",
+    "pin_rate_gbps": 28.0,
+    "capacity_gb_per_unit": 3.0,
+    "logic_dies": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 280.0,
+    "fabric": "torus2d"
+   }
+  },
+  "gddr7": {
+   "checkpoint": "checkpoint_5",
+   "v53": 0.4697,
+   "best_layout": "w8_ep1_tp8",
+   "best_factor": 1.0406562143208886,
+   "corrected": 0.4888,
+   "corrected_r1": 0.4688,
+   "design": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 323.0
+   }
+  }
+ },
+ "test2_3": {
+  "top_family": "hbm4",
+  "top_corrected": 0.9007,
+  "top_corrected_r1": 0.5857,
+  "others": {
+   "hbm3e": [
+    0.7561,
+    0.6607
+   ],
+   "gddr7_fanout": [
+    0.6694,
+    0.5503
+   ],
+   "gddr7": [
+    0.4888,
+    0.4688
+   ]
+  },
+  "leads": true,
+  "parity": false
+ },
+ "test4": {
+  "flagged_top10": [
+   {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 159.08,
+    "fabric": "torus2d"
+   },
+   {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 159.1,
+    "fabric": "torus2d"
+   },
+   {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 159.0,
+    "fabric": "torus2d"
+   },
+   {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 158.0,
+    "fabric": "torus2d"
+   },
+   {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 156.0,
+    "fabric": "torus2d"
+   },
+   {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 150.0,
+    "fabric": "torus2d"
+   },
+   {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 56,
+    "chips": 9,
+    "flop_per_byte": 160.0,
+    "fabric": "torus2d"
+   },
+   {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 48,
+    "chips": 9,
+    "flop_per_byte": 161.0,
+    "fabric": "torus2d"
+   },
+   {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 48,
+    "chips": 9,
+    "flop_per_byte": 155.0,
+    "fabric": "torus2d"
+   },
+   {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 6,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 200.0,
+    "fabric": "torus2d"
+   }
+  ]
+ },
+ "top10": [
+  {
+   "v57": 0.9922,
+   "island_family": "hbm4",
+   "iteration": 147,
+   "flagged": true,
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 159.08,
+    "fabric": "torus2d"
+   }
+  },
+  {
+   "v57": 0.9922,
+   "island_family": "hbm4",
+   "iteration": 144,
+   "flagged": true,
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 159.1,
+    "fabric": "torus2d"
+   }
+  },
+  {
+   "v57": 0.9921,
+   "island_family": "hbm4",
+   "iteration": 115,
+   "flagged": true,
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 159.0,
+    "fabric": "torus2d"
+   }
+  },
+  {
+   "v57": 0.9912,
+   "island_family": "hbm4",
+   "iteration": 0,
+   "flagged": true,
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 158.0,
+    "fabric": "torus2d"
+   }
+  },
+  {
+   "v57": 0.9895,
+   "island_family": "hbm4",
+   "iteration": 65,
+   "flagged": true,
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 156.0,
+    "fabric": "torus2d"
+   }
+  },
+  {
+   "v57": 0.9836,
+   "island_family": "hbm4",
+   "iteration": 30,
+   "flagged": true,
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 150.0,
+    "fabric": "torus2d"
+   }
+  },
+  {
+   "v57": 0.979,
+   "island_family": "hbm4",
+   "iteration": 113,
+   "flagged": true,
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 56,
+    "chips": 9,
+    "flop_per_byte": 160.0,
+    "fabric": "torus2d"
+   }
+  },
+  {
+   "v57": 0.9603,
+   "island_family": "hbm4",
+   "iteration": 109,
+   "flagged": true,
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 48,
+    "chips": 9,
+    "flop_per_byte": 161.0,
+    "fabric": "torus2d"
+   }
+  },
+  {
+   "v57": 0.9559,
+   "island_family": "hbm4",
+   "iteration": 50,
+   "flagged": true,
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 48,
+    "chips": 9,
+    "flop_per_byte": 155.0,
+    "fabric": "torus2d"
+   }
+  },
+  {
+   "v57": 0.934,
+   "island_family": "hbm4",
+   "iteration": 0,
+   "flagged": true,
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 6,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 200.0,
+    "fabric": "torus2d"
+   }
+  }
+ ]
+}

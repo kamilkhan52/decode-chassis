@@ -12,15 +12,15 @@ import numpy as np
 from style import BLUE, BLUE_L, INK2, LIGHT, ORANGE, ORANGE_L, RES, apply, plt, save
 
 A = json.loads((RES / "EXP42" / "analysis.json").read_text())
-STEPS = [("D", "busiest-group\ncharge off"), ("C", "memory\nefficiency"), ("B", "fabric\nbandwidth"),
-         ("A", "compute\nper byte"), ("E", "8 large chips\nnot 32 small")]
+STEPS = [("D", "group\ncharge off"), ("C", "memory\nefficiency"), ("B", "fabric\nbandwidth"),
+         ("A", "compute\nper byte"), ("E", "8 big\nchips")]
 
 
 def fig_gap(key="deepseek_v3_35", name="exp42_gap"):
     apply()
     c = A["cases"][key]
     f = c["factor"]
-    fig, ax = plt.subplots(figsize=(19, 7.6))
+    fig, ax = plt.subplots(figsize=(15, 5.6))
     labels, bottoms, heights, colors = ["GDDR7\nchassis"], [0], [c["chassis_tok_per_tbs"]], [BLUE]
     cur = c["chassis_tok_per_tbs"]
     for t, lab in STEPS:
@@ -31,7 +31,7 @@ def fig_gap(key="deepseek_v3_35", name="exp42_gap"):
         colors.append(BLUE_L)
         cur = nxt
     cur *= f["residual"]
-    labels += ["B300\nour model", "B300\nmeasured"]
+    labels += ["B300\nmodel", "B300\nmeasured"]
     bottoms += [0, c["b300_model_tok_per_tbs"]]
     heights += [c["b300_model_tok_per_tbs"], c["b300_reference_tok_per_tbs"] - c["b300_model_tok_per_tbs"]]
     colors += [ORANGE_L, ORANGE]
@@ -47,11 +47,11 @@ def fig_gap(key="deepseek_v3_35", name="exp42_gap"):
             txt = f"{tp:.0f}"
         else:
             txt = f"×{f['F']:.2f}\n= {tp:.0f}"
-        ax.text(i, tp + 10, txt, ha="center", va="bottom", fontsize=25, color=INK2)
+        ax.text(i, tp + 12, txt, ha="center", va="bottom", fontsize=24, color=INK2)
     for i in range(len(labels) - 1):   # connectors
         ax.plot([i + 0.33, i + 0.67], [tops[i]] * 2 if i < len(STEPS) else [tops[i]] * 2, color=LIGHT, lw=2)
-    ax.set_xticks(x, labels, fontsize=21)
-    ax.set_ylabel("tokens/s per TB/s\nof memory bandwidth", fontsize=25)
+    ax.set_xticks(x, labels, fontsize=22)
+    ax.set_ylabel("tokens/s per TB/s\nof memory bandwidth", fontsize=24)
     ax.set_ylim(0, c["b300_reference_tok_per_tbs"] * 1.22)
     save(fig, name)
 

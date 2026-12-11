@@ -25,7 +25,7 @@ def test_hbm_bandwidth_is_width_times_rate():
 
 
 @pytest.mark.parametrize("bad", [dict(pin_rate_gbps=10.5), dict(pin_rate_gbps=5.0), dict(capacity_gb_per_unit=48),
-                                 dict(logic_dies=3)])
+                                 dict(logic_dies=3), dict(pin_rate_gbps=9.2)])
 def test_hbm_envelope_rejections(bad):
     with pytest.raises(ValueError):
         ev.validate(_d(**bad))
@@ -35,12 +35,25 @@ def test_hbm_at_most_eight_stacks():
     assert ev.build_design(ev.validate(_d(units_per_chip=9)))[0] is None
 
 
-def test_interposer_area_limit():
-    """Two logic dies of about 1,450 mm2 with 8 HBM4 stacks need 1.2 x (1,450 x 1.1 + 8 x 141) > 2,831 mm2."""
+def test_interposer_area_limit(monkeypatch):
+    """Package area = 1.2 x (logic silicon + stacks) must fit the largest interposer in production (4,719 mm2)."""
     ok, _ = ev.build_design(ev.validate(_d("hbm4", units_per_chip=4, flop_per_byte=250.0, logic_dies=2)))
-    assert ok is not None and ok["package_mm2"] <= 2831
-    big, _ = ev.build_design(ev.validate(_d("hbm4", units_per_chip=8, flop_per_byte=330.0, logic_dies=2)), uncapped=True)
-    assert big is None
+    assert ok is not None and ok["package_mm2"] <= 4719
+    import model.chassis as Ch
+    load = Ch.load_inputs
+
+    def small(version=2):
+        I = load(version)
+        I["memory"]["hbm4"]["package"]["area_limit_mm2"] = ok["package_mm2"] - 1
+        return I
+    monkeypatch.setattr(Ch, "load_inputs", small)
+    assert ev.build_design(ev.validate(_d("hbm4", units_per_chip=4, flop_per_byte=250.0, logic_dies=2)))[0] is None
+
+
+def test_stacks_need_logic_perimeter():
+    """Eight stacks need 88 mm of logic-die perimeter: a 150 FLOP/byte die of one stack's bandwidth class is too small."""
+    assert ev.build_design(ev.validate(_d(units_per_chip=8, flop_per_byte=20.0, serdes_lanes=4)))[0] is None
+    assert ev.build_design(ev.validate(_d(units_per_chip=8, flop_per_byte=250.0)))[0] is not None
 
 
 def test_attach_yield_and_memory_margin_are_paid(monkeypatch):

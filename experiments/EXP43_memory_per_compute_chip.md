@@ -89,3 +89,32 @@ small-chip Shapley term on the best H design under 1.1×. Most likely to be wron
 whether H's 14 kW power cap binds before 8 full chips.
 
 Budget: CPU < 2 hours on the Mac (≤ 4 workers), no GPU.
+
+## Addendum A (preregistered 2026-12-11 02:25 PT, before any replay ran): real-traffic replay of each route's best
+
+After the independent review (below) and the first corrected grid (HBM3E only seen: score rises 0.29 → 1.00 with 1 → 8
+stacks per chip), each route's best design gets the AISim serving check with layout re-pick (the method of EXP31/EXP33,
+`tools/g5_hook_watch.hook`, traces as EXP13) in this session if time allows: `tools/exp43_hook.py` →
+`results/EXP43/hook.json`. The reported number for a route is its hook-corrected score. Rule: a route is **supported on
+real traffic** at ≥ 0.90, **partly** at ≥ 0.60 (the G5 GDDR7 leader replays at 0.532 on v5.5). Prior: HBM3E 0.85–1.10,
+GDDR7 via chiplets 0.55–0.70. Known limit: the AISim table provider has no data-parallel imbalance, which flatters
+every chassis; direct fabrics replayed above their steady score in EXP37 and EXP40.
+
+## Independent review of the v5.6 rules (fresh agent, 2026-12-11 02:12 PT) and what changed
+
+No blocker; a manual recomputation of the 8 × 8-stack chip cost matched the model ($2,914). Applied before the grids
+that are reported (the first, partial grids are kept in `results/EXP43/pre_review/` and not used):
+1. HBM pin rate was free with fixed PHY, energy and price inputs (same design 0.687 at 8.0 Gb/s, 0.839 at 9.8): now
+   pinned at 8.0 Gb/s for HBM3E and HBM4 (`RATE_CAP`); higher rates are a reporting sensitivity only.
+2. Stacks must sit against the logic silicon: units × 11 mm ≤ its perimeter (new rule, tested).
+3. Known-good-die test for the memory-interface chiplets now uses the project's $10 per chiplet (`SPLIT_TEST_USD`):
+   $4.5 / 7 / 10 per device instead of $2 / 3 / 5. The two-logic-die path pays the same test and assembly charges as
+   the custom-DRAM split path.
+4. HBM4 unfavourable energy corrected (4.4 → 4.63 pJ/bit).
+5. Interposer limit raised from 2,831 to 4,719 mm² (the envelope's high, 5.5-reticle CoWoS in production), because the
+   1.2× area rule put a B200-class package, which ships, at about 3,080 mm².
+6. `_why_infeasible` names the package limits.
+Reported, not changed (deviations from nothing; the preregistered rule stays the scored one): route G is also given at
+Navi 31's as-built edge (3.05 mm per device) and at the custom-DRAM route's attach yield (0.998 per die instead of
+0.9815); any route G design above 32 devices per chip is flagged for unproven board reach; price shocks scale HBM like
+commodity DRAM.

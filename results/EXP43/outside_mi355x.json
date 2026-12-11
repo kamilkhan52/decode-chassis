@@ -1,0 +1,67 @@
+{
+ "b300": {
+  "tok_s_per_gpu_at_35": 5589.8,
+  "point_above": {
+   "tok_s_user": 42.5,
+   "tok_s_gpu": 5105,
+   "framework": "dynamo-trt",
+   "precision": "fp4",
+   "spec": "mtp",
+   "disagg": true,
+   "decode_gpus": 8,
+   "date": "2026-01-28",
+   "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/21446488308/attempts/1"
+  },
+  "point_below": {
+   "tok_s_user": 26.0,
+   "tok_s_gpu": 6176,
+   "framework": "dynamo-trt",
+   "precision": "fp4",
+   "spec": "mtp",
+   "disagg": true,
+   "decode_gpus": 8,
+   "date": "2026-01-28",
+   "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/21446488308/attempts/1"
+  }
+ },
+ "mi355x": {
+  "tok_s_per_gpu_at_35": 2125.5,
+  "point_above": {
+   "tok_s_user": 51.8,
+   "tok_s_gpu": 1815,
+   "framework": "mori-sglang",
+   "precision": "fp4",
+   "spec": "mtp",
+   "disagg": true,
+   "decode_gpus": 8,
+   "date": "2026-05-31",
+   "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/26714221123/attempts/3"
+  },
+  "point_below": {
+   "tok_s_user": 12.1,
+   "tok_s_gpu": 2550,
+   "framework": "mori-sglang",
+   "precision": "fp4",
+   "spec": "mtp",
+   "disagg": true,
+   "decode_gpus": 8,
+   "date": "2026-05-31",
+   "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/26714221123/attempts/3"
+  }
+ },
+ "mi355x_over_b300_tokens_per_gpu": 0.38,
+ "per_four_year_usd": {
+  "low": {
+   "server_usd": 260000.0,
+   "ratio": 0.56
+  },
+  "mid": {
+   "server_usd": 280000.0,
+   "ratio": 0.53
+  },
+  "high": {
+   "server_usd": 300000.0,
+   "ratio": 0.503
+  }
+ }
+}

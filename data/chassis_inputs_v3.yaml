@@ -75,7 +75,8 @@ memory:
     max_units_per_chip: 8              # B300 and MI355X carry 8 stacks [vendor spec]
     package: &hbm_pkg
       footprint_mm2_per_unit: 121      # 11 x 11 mm stack (envelope hbm_base_die_area)
-      area_limit_mm2: 2831             # envelope interposer_area_2p5d (3.3 reticles)
+      area_limit_mm2: 4719             # envelope interposer_area_2p5d high: 5.5-reticle CoWoS in mass production (a B200-class two-die package is about 3,080 mm2 by the 1.2x rule; review 2026-12-11)
+      adjacent_mm_per_unit: 11         # each stack sits against the logic silicon: units x 11 mm <= its perimeter (review 2026-12-11)
       usd_per_mm2: {low: 0.26, mid: 0.36, high: 0.65, tag: estimate, note: "per mm2 of interposer; from CoWoS-S H100-class about 750 USD and CoWoS-L B200-class 800 / 1,100 / 2,000 USD on about 3,080 mm2 (Silicon Analysts 2026-04-13, assets/prices.csv)"}
       unit_usd: {low: 0, mid: 0, high: 0}
       attaches_per_unit: 1
@@ -89,7 +90,7 @@ memory:
     usd_per_gb: {low: 16, mid: 32, high: 40, tag: press_report, src: "assets/prices.csv: DigiTimes via Seoul Economic Daily 2026-07-12 (2 USD/Gb 2H26; 4-5 USD/Gb 2027), Fubon 31-36"}
     phy_mm2: {low: 15, mid: 16.5, high: 18, tag: vendor_spec, note: "GUC HBM4E PHY 15 mm2 plus controller allowance [estimate]"}
     shoreline_mm: {low: 5, mid: 7, high: 11, tag: estimate, note: "as HBM3E; the 2,048-bit PHY is deeper, not wider [estimate]"}
-    io_pj_per_bit: {low: 2.58, mid: 3.2, high: 4.4, tag: estimate, note: "device 2.2 / 2.7 / 4.0 (KAIST Teralab HBM4 43 W at 2-2.4 TB/s) plus GUC host PHY 0.375 / 0.5 / 0.4"}
+    io_pj_per_bit: {low: 2.58, mid: 3.2, high: 4.63, tag: estimate, note: "device 2.2 / 2.7 / 4.0 (KAIST Teralab HBM4 43 W at 2-2.4 TB/s) plus GUC host PHY 0.375 / 0.5 / 0.63"}
     board_mm2_per_unit: {low: 0, mid: 0, high: 0, tag: derived}
     max_units_per_chip: 8
     package:
@@ -109,7 +110,7 @@ memory:
       footprint_mm2_per_unit: 12.5     # half a 25 mm2 chiplet [estimate from Navi 31]
       area_limit_mm2: 2831
       usd_per_mm2: {low: 0.26, mid: 0.36, high: 0.65, tag: estimate, note: "priced as the silicon-interposer package (conservative: Navi 31 used a cheaper fan-out package)"}
-      unit_usd: {low: 2, mid: 3, high: 5, tag: estimate, note: "per device: 12.5 mm2 of N6 (10,000 USD wafer = about 0.15 USD/mm2 good die) plus known-good-die test"}
+      unit_usd: {low: 4.5, mid: 7, high: 10, tag: estimate, note: "per device: 12.5 mm2 of N6 (10,000 USD wafer = about 0.15 USD/mm2 good die = 2 USD) plus half of the project's known-good-die test charge of 10 USD per chiplet (search/device.py SPLIT_TEST_USD; 5 / 10 / 16 band) (review 2026-12-11)"}
       attaches_per_unit: 0.5
       attach_yield: {low: 0.99, mid: 0.9815, high: 0.972, tag: estimate, note: "as the HBM package per attach"}
       scraps_memory: false             # the GDDR7 devices are on the board

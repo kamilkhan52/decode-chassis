@@ -131,7 +131,11 @@ IN_PACKAGE = ("hbm3e", "hbm4", "gddr7_fanout")
 MEMORY_MARGIN = True
 LIMITS = dict(flop_per_byte=(10, 2000), serdes_lanes=(1, 64), chips=(1, 256))
 RATE_CAP = {("socamm2", None): 9.6, ("gddr7", 6.0): 28.0, ("lpddr5x", 16.0): 9.6,
-            ("gddr7_fanout", None): 28.0}     # v4.2, see _validate_one
+            ("gddr7_fanout", None): 28.0,
+            # v5.6 (review 2026-12-11): the PHY area, energy and price inputs do not move with the HBM pin rate, so a
+            # design may not pick it. 8.0 Gb/s = what shipping accelerators run on HBM3E (B300, MI355X: 8 TB/s over
+            # 8 stacks = 7.8) and the JESD270-4 nominal for HBM4. Higher rates are a reporting sensitivity only.
+            ("hbm3e", None): 8.0, ("hbm4", None): 8.0}     # v4.2, see _validate_one
 
 
 def _case(c):
@@ -448,7 +452,7 @@ def _in_package(b0: dict, D, d: dict, I: dict, scen: str, ps: str):
     substrate; each attach can fail and scrap the logic die, the package and (HBM) the stacks; in-package memory carries
     the chip seller's margin; two logic dies pay die-to-die area and their own yields. Returns the rebuilt design."""
     import model.chassis as Ch
-    from search.device import D2D_AREA_FRAC
+    from search.device import D2D_AREA_FRAC, SPLIT_ASSEMBLY, SPLIT_TEST_USD, split_perimeter_ratio
     M, S = I["memory"][d["memory"]], I["silicon"]
     pk, u, k = M["package"], d["units_per_chip"], d.get("logic_dies", 1)
     f = D2D_AREA_FRAC[scen] if k > 1 else 0.0
@@ -456,10 +460,14 @@ def _in_package(b0: dict, D, d: dict, I: dict, scen: str, ps: str):
     pkg_mm2 = 1.2 * (logic_mm2 + u * pk["footprint_mm2_per_unit"])
     if pkg_mm2 > pk["area_limit_mm2"]:
         return None
+    # Stacks sit against the logic silicon (review 2026-12-11): one footprint side of its perimeter each.
+    perimeter = 4 * math.sqrt(logic_mm2) * (split_perimeter_ratio("1x2") if k > 1 else 1.0)
+    if u * pk.get("adjacent_mm_per_unit", 0.0) > perimeter:
+        return None
     attaches = math.ceil(u * pk["attaches_per_unit"]) + k
     y = pk["attach_yield"][ps] ** attaches
-    S["package_usd"][scen] = (S["package_usd"][scen] * (1 + 0.5 * (k - 1)) + pkg_mm2 * pk["usd_per_mm2"][scen]
-                              + u * pk["unit_usd"][scen]) / y
+    S["package_usd"][scen] = (S["package_usd"][scen] * (1 + SPLIT_ASSEMBLY * (k - 1)) + pkg_mm2 * pk["usd_per_mm2"][scen]
+                              + u * pk["unit_usd"][scen] + (SPLIT_TEST_USD * k if k > 1 else 0.0)) / y
     r = _chiplet_cost_ratio(b0["die_mm2"], k, f, S["defect_per_cm2"][scen]) if k > 1 else 1.0
     S["wafer_usd"][scen] *= r / y
     mm = (1 / y if pk["scraps_memory"] else 1.0)
@@ -574,6 +582,13 @@ def _why_infeasible(d: dict, I: dict, scen: str) -> str:
             why.append(f"package side {max(fp['outline_mm']):.1f} mm > {side_lim:.0f} mm (2026 organic substrate)")
     if b["die_mm2"] > I["silicon"]["max_die_mm2"]:
         why.append(f"die {b['die_mm2']:.0f} mm2 > {I['silicon']['max_die_mm2']} mm2")
+    pk = I["memory"].get(d["memory"], {}).get("package") if d["memory"] != "custom_dram" else None
+    if pk:
+        pkg = 1.2 * (b["die_mm2"] + d["units_per_chip"] * pk["footprint_mm2_per_unit"])
+        if pkg > pk["area_limit_mm2"]:
+            why.append(f"package area {pkg:.0f} mm2 > {pk['area_limit_mm2']} mm2 (interposer limit)")
+        if d["units_per_chip"] * pk.get("adjacent_mm_per_unit", 0.0) > 4 * math.sqrt(b["die_mm2"]):
+            why.append("the stacks need more logic-die perimeter than the die has (11 mm each)")
     if b["power_w"] > I["envelope"]["power_w"]:
         why.append(f"power {b['power_w'] / 1e3:.1f} kW > {I['envelope']['power_w'] / 1e3:.0f} kW")
     lim = I["envelope"]["rack_units"] * Ch._pick(I["envelope"]["board_m2_per_u"], scen)

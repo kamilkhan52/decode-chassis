@@ -21,7 +21,7 @@ GRID = {
                   fpb=FPB, lanes=[8, 12, 16, 24, 32], dies=[1, 2], fabric=["switch", "torus2d"]),
     "hbm4": dict(rate=[8.0], units=[1, 2, 3, 4, 6, 8], chips=[2, 4, 6, 8, 10, 12, 16, 20, 24, 32], cap=[24, 36],
                  fpb=FPB, lanes=[8, 12, 16, 24, 32], dies=[1, 2], fabric=["switch", "torus2d"]),
-    "gddr7_fanout": dict(rate=[28.0], units=[16, 24, 32, 40, 48, 56, 64], chips=[6, 8, 10, 12, 14, 16, 20, 24, 32],
+    "gddr7_fanout": dict(rate=[28.0], units=[16, 20, 24, 28, 32, 36, 40, 48, 56, 64], chips=[6, 8, 10, 12, 14, 16, 20, 24, 32],
                          cap=[2, 3, 4, 6], fpb=FPB[1:7], lanes=[8, 12, 16, 24], dies=[1, 2], fabric=["switch", "torus2d"]),
     "gddr7": dict(rate=[30.0, 28.0], units=[4, 8, 12, 16], chips=[16, 24, 32, 48, 64, 96, 128], cap=[3, 4, 6],
                   fpb=FPB[1:7], lanes=[4, 8, 12, 16], dies=[1], fabric=["switch", "torus2d"]),

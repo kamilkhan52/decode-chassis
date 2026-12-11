@@ -101,7 +101,8 @@ def sensitivities(d):
         with patched(MEMORY_MARGIN=False):
             s["memory_at_cost"] = sc(d)["combined_score"]
         typ = {"hbm3e": 9.2, "hbm4": 11.0}[mem]
-        s[f"pin_rate_typical_{typ}"] = brief(sc({**d, "pin_rate_gbps": typ}))
+        with patched(RATE_CAP={**E.RATE_CAP, (mem, None): 99.0}):      # reporting only: the scored rate is pinned at 8.0
+            s[f"pin_rate_typical_{typ}"] = brief(sc({**d, "pin_rate_gbps": typ}))
         for m in (0.0, 0.65, 0.75):
             def margin(I, m=m):
                 I["silicon"]["silicon_margin"]["mid"] = m
@@ -129,11 +130,57 @@ def sensitivities(d):
     return s
 
 
+def refine(d, need_unfavourable=False):
+    """Local refinement around a grid best: off-grid chips, FLOP per byte and lanes (up to the language's 64), both
+    fabrics (plain sweep). need_unfavourable keeps only designs that still build at unfavourable technology inputs."""
+    def val(c):
+        r = sc(c)
+        if need_unfavourable and not r.get("feasible_unfavourable"):
+            return 0.0
+        return r["combined_score"]
+    best, bs = d, val(d)
+    n, f, l = d["chips"], d["flop_per_byte"], d["serdes_lanes"]
+    for chips in range(max(2, n - 2), n + 3):
+        for fpb in (f - 50, f - 25, f, f + 25, f + 50):
+            for lanes in sorted({l, max(4, l - 4), l + 4, l + 8, l + 16, 48, 64}):
+                if lanes > 64:
+                    continue
+                for fab in ("switch", "torus2d"):
+                    c = {k: v for k, v in d.items() if k != "fabric"} | dict(chips=chips, flop_per_byte=float(fpb), serdes_lanes=lanes)
+                    if fab != "switch":
+                        c["fabric"] = fab
+                    v = val(c)
+                    if v > bs + 1e-9:
+                        best, bs = c, v
+    return best, bs
+
+
+def best_under(rows, k=40, **patch):
+    """Re-score the top k grid designs of each units-per-chip step under a patch; the best legal one."""
+    by = {}
+    for r in rows:
+        by.setdefault(r["design"]["units_per_chip"], []).append(r)
+    top = None
+    with patched(**patch):
+        for u, rs in by.items():
+            for r in sorted(rs, key=lambda r: -r["combined_score"])[:k]:
+                v = sc(r["design"])
+                if v["combined_score"] > 0 and (top is None or v["combined_score"] > top["combined_score"]):
+                    top = brief(v) | {"design": r["design"]}
+    return top
+
+
+def rows_legal_or_edge(rows):
+    """Shortlist for a harsher die-edge rule: legal designs only (a harsher edge never makes an illegal design legal)."""
+    return [r for r in rows if r["combined_score"] > 0]
+
+
 def main():
     a41 = json.loads((ROOT / "results" / "EXP41" / "analysis.json").read_text())
     nvl = a41["b300_over_nvl72_per_4yr_usd"]["mid_typical"]
     out = {"routes": {}, "curves": {}, "grid": {}}
-    for route in ROUTES:
+    routes = tuple(sys.argv[1:]) or ROUTES            # a subset is a dry run: written to analysis_partial.json
+    for route in routes:
         p = OUT / f"grid_{route}.jsonl"
         rows = [json.loads(l) for l in p.read_text().splitlines()]
         ok = [r for r in rows if r["combined_score"] > 0]
@@ -143,13 +190,40 @@ def main():
             u = r["design"]["units_per_chip"]
             if u not in curve or r["combined_score"] > curve[u]["combined_score"]:
                 curve[u] = r
-        out["curves"][route] = [dict(units=u, bw_per_chip_tbs=round(bw_per_chip(r["design"]), 3),
-                                     gb_per_chip=u * r["design"]["capacity_gb_per_unit"], score=r["combined_score"],
-                                     price_usd=r["price_usd"], design=r["design"]) for u, r in sorted(curve.items())]
+        out["curves"][route] = []
+        for u, r in sorted(curve.items()):          # each step's grid best, then refined locally
+            dd, v = refine(r["design"])
+            rr = sc(dd)
+            out["curves"][route].append(dict(units=u, bw_per_chip_tbs=round(bw_per_chip(dd), 3),
+                                             gb_per_chip=u * dd["capacity_gb_per_unit"], score=v, grid_score=r["combined_score"],
+                                             price_usd=rr["price_usd"], feasible_unfavourable=rr["feasible_unfavourable"], design=dd))
+            print("  curve", route, u, r["combined_score"], "->", v, flush=True)
+        top = max(out["curves"][route], key=lambda c: c["score"])
+        d = top["design"]
         best = max(ok, key=lambda r: r["combined_score"])
-        d = best["design"]
+        out["grid"][route].update(grid_best=best["combined_score"], grid_best_design=best["design"], refined_best=top["score"])
+        rob = [r for r in ok if r.get("feasible_unfavourable")]
+        if rob:
+            rb = max(rob, key=lambda r: r["combined_score"])
+            rd, rv = refine(rb["design"], need_unfavourable=True)
+            out["routes_robust"] = out.get("routes_robust", {})
+            out["routes_robust"][route] = brief(sc(rd)) | dict(design=rd, bw_per_chip_tbs=round(bw_per_chip(rd), 3))
+            print("  robust", route, rv, rd, flush=True)
         out["routes"][route] = detail(d, nvl)
         out["routes"][route]["sensitivities"] = sensitivities(d)
+        if route == "gddr7_fanout":
+            def navi(I):
+                M = I["memory"]["gddr7_fanout"]
+                M["shoreline_mm"]["mid"] = M["shoreline_mm"]["high"]
+
+            def gentle(I):       # the custom-DRAM route's attach yield (search/device.py ATTACH_YIELD mid)
+                I["memory"]["gddr7_fanout"]["package"]["attach_yield"]["mid"] = 0.998
+            # every grid design is a candidate: feasibility changes under the patch, so rank by the grid score only as a
+            # shortlist (top 40 per step, including steps that were infeasible designs' neighbours)
+            out["routes"][route]["best_with_chiplet_edge_as_navi31"] = best_under(rows_legal_or_edge(rows), inputs=navi)
+            out["routes"][route]["best_with_attach_yield_0.998"] = best_under(ok, inputs=gentle)
+            out["routes"][route]["best_at_most_32_devices"] = (lambda r: brief(r) | {"design": r["design"]})(
+                max((r for r in ok if r["design"]["units_per_chip"] <= 32), key=lambda r: r["combined_score"]))
         one = [r for r in ok if r["design"].get("logic_dies", 1) == 1]
         if route != "gddr7" and one:
             out["routes"][route]["best_one_logic_die"] = brief(max(one, key=lambda r: r["combined_score"])) | \
@@ -162,7 +236,8 @@ def main():
         r = sc(d)
         bwc = 4.8 if d["memory"] == "custom_dram" else bw_per_chip(d)
         out["routes"][f"leader_{name}"] = brief(r) | dict(design=d, bw_per_chip_tbs=bwc, vs_nvl72=c["vs_nvl72_per_4yr_usd"]["mid_typical"]["search_gm"])
-    (OUT / "analysis.json").write_text(json.dumps(out, indent=1))
+        out["routes"][f"leader_{name}"]["sensitivities"] = sensitivities(d)
+    (OUT / ("analysis.json" if routes == ROUTES else "analysis_partial.json")).write_text(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":

@@ -7,7 +7,8 @@ msg=${1:-"decode-chassis checkpoint"}
 REPO=/Users/kamil/decode-chassis
 VAULT=/Users/kamil/hermes-memories
 PROJ=20_Research/Decode_Chassis
-TRAILER="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+# The session may name its own model (a Fable session sets CHECKPOINT_TRAILER); default Opus 5.5.
+TRAILER=${CHECKPOINT_TRAILER:-"Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"}
 cd "$REPO" && git add -A && { git diff --cached --quiet || git commit -q -m "$msg" -m "$TRAILER"; }
 if git remote get-url origin >/dev/null 2>&1; then git push -q origin HEAD 2>&1 | tail -2; fi
 cd "$VAULT" || exit 1

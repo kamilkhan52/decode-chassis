@@ -120,9 +120,18 @@ MEM = {
     "lpddr5x": dict(bits=16, rate="lpddr5x_pin_rate", caps=(2, 4, 8, 16)),
     "ddr5_rdimm": dict(bits=64, rate="ddr5_rdimm_pin_rate_1dpc", caps=(16, 32, 64, 128), rate_scale=1e-3),
     "socamm2": dict(bits=128, rate="lpddr5x_pin_rate", caps=(96, 192, 256)),
+    # v5.6 (EXP43): memory behind an interposer or fan-out package (data/chassis_inputs_v3.yaml `package` blocks)
+    "hbm3e": dict(bits=1024, rate="hbm3e_pin_rate", caps=(24, 36)),
+    "hbm4": dict(bits=2048, rate="hbm4_pin_rate", caps=(24, 36)),
+    "gddr7_fanout": dict(bits=32, rate="gddr7_pin_rate", caps=(2, 3, 4, 6)),
 }
+IN_PACKAGE = ("hbm3e", "hbm4", "gddr7_fanout")
+# v5.6: in-package memory is sold by the chip maker inside the module and carries the silicon margin. False is a
+# reporting sensitivity only (tools/exp43_memory_per_chip.py).
+MEMORY_MARGIN = True
 LIMITS = dict(flop_per_byte=(10, 2000), serdes_lanes=(1, 64), chips=(1, 256))
-RATE_CAP = {("socamm2", None): 9.6, ("gddr7", 6.0): 28.0, ("lpddr5x", 16.0): 9.6}     # v4.2, see _validate_one
+RATE_CAP = {("socamm2", None): 9.6, ("gddr7", 6.0): 28.0, ("lpddr5x", 16.0): 9.6,
+            ("gddr7_fanout", None): 28.0}     # v4.2, see _validate_one
 
 
 def _case(c):
@@ -191,6 +200,8 @@ def validate(d: dict, E: dict | None = None) -> dict:
             raise ValueError(f"second_memory.memory must be one of {sorted(MEM)} (a commodity memory)")
         if s2["memory"] == out["memory"]:
             raise ValueError("second_memory must be a different memory type from memory")
+        if s2["memory"] in IN_PACKAGE or out["memory"] in IN_PACKAGE:
+            raise ValueError("in-package memory (HBM, GDDR7 behind chiplets) cannot be combined with a second memory")
         m2 = _validate_one(s2, E, second=True)
         u2 = s2.get("units_per_chip")
         if not isinstance(u2, (int, float)) or int(u2) != u2 or u2 < 1:
@@ -242,6 +253,13 @@ def _validate_one(d: dict, E: dict, second: bool = False) -> dict:
     if rmax is not None and rate > rmax + 1e-9:
         raise ValueError(f"pin_rate_gbps {rate} above {rmax} for {mem} at {cap:g} GB per unit (package build limit)")
     out = dict(memory=mem, pin_rate_gbps=rate, capacity_gb_per_unit=cap)
+    if mem in IN_PACKAGE and not second and "logic_dies" in d:      # v5.6: one or two logic dies (as B200/B300)
+        if d["logic_dies"] not in (1, 2):
+            raise ValueError("logic_dies must be 1 or 2")
+        if d["logic_dies"] == 2:
+            out["logic_dies"] = 2
+    elif "logic_dies" in d:
+        raise ValueError("logic_dies applies to in-package memory only")
     return out if second else _validate_common(d, out)
 
 
@@ -350,6 +368,13 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
     else:
         M = I["memory"][d["memory"]]
         M["unit_gbs"] = MEM[d["memory"]]["bits"] * d["pin_rate_gbps"] / 8
+        if M.get("package") and d.get("logic_dies", 1) == 2:     # v5.6: two logic dies, each within the reticle
+            from search.device import D2D_AREA_FRAC, split_perimeter_ratio, d2d_pj_per_memory_bit
+            S, f = I["silicon"], D2D_AREA_FRAC[scen]
+            S["max_die_mm2"] = S["max_die_mm2"] * 2 / (1 + f)
+            S["usable_perimeter"] = S["usable_perimeter"] * split_perimeter_ratio("1x2") * math.sqrt(1 + f)
+            M["io_pj_per_bit"] = {s: v + d2d_pj_per_memory_bit(s) if s in ("low", "mid", "high") else v
+                                  for s, v in M["io_pj_per_bit"].items()}
     mem2 = None
     if d.get("second_memory"):
         s2 = d["second_memory"]
@@ -370,6 +395,8 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
     D = Ch.Design(d["memory"], d["units_per_chip"], d["capacity_gb_per_unit"], d["flop_per_byte"], lanes, d["chips"],
                   mem2=mem2, fabric=d.get("fabric", "switch"))
     b = Ch.build(D, scen, I)
+    if b is not None and I["memory"][d["memory"]].get("package"):
+        b = _in_package(b, D, d, I, scen, price_scen or scen)
     if b is not None and d["memory"] == "custom_dram":
         from search.device import floorplan, substrate_premium_usd, ATTACH_YIELD, SPLITS, D2D_AREA_FRAC
         split = d.get("logic_split", "1x1")
@@ -413,6 +440,36 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
         if k > 1:
             b["chiplet_cost_ratio"], b["chiplet_area_growth"] = r, grow
     return b, I
+
+
+def _in_package(b0: dict, D, d: dict, I: dict, scen: str, ps: str):
+    """v5.6 (EXP43): rules for memory behind an interposer or fan-out package. Package area = 1.2 x (logic silicon +
+    memory or chiplet footprint) within the interposer limit; the package is priced by that area on top of the organic
+    substrate; each attach can fail and scrap the logic die, the package and (HBM) the stacks; in-package memory carries
+    the chip seller's margin; two logic dies pay die-to-die area and their own yields. Returns the rebuilt design."""
+    import model.chassis as Ch
+    from search.device import D2D_AREA_FRAC
+    M, S = I["memory"][d["memory"]], I["silicon"]
+    pk, u, k = M["package"], d["units_per_chip"], d.get("logic_dies", 1)
+    f = D2D_AREA_FRAC[scen] if k > 1 else 0.0
+    logic_mm2 = b0["die_mm2"] * (1 + f)
+    pkg_mm2 = 1.2 * (logic_mm2 + u * pk["footprint_mm2_per_unit"])
+    if pkg_mm2 > pk["area_limit_mm2"]:
+        return None
+    attaches = math.ceil(u * pk["attaches_per_unit"]) + k
+    y = pk["attach_yield"][ps] ** attaches
+    S["package_usd"][scen] = (S["package_usd"][scen] * (1 + 0.5 * (k - 1)) + pkg_mm2 * pk["usd_per_mm2"][scen]
+                              + u * pk["unit_usd"][scen]) / y
+    r = _chiplet_cost_ratio(b0["die_mm2"], k, f, S["defect_per_cm2"][scen]) if k > 1 else 1.0
+    S["wafer_usd"][scen] *= r / y
+    mm = (1 / y if pk["scraps_memory"] else 1.0)
+    if pk["memory_margin"] and MEMORY_MARGIN:
+        mm /= 1 - S["silicon_margin"][scen]
+    M["usd_per_gb"] = {s: (v * mm if s == scen else v) for s, v in M["usd_per_gb"].items()}
+    b = Ch.build(D, scen, I)
+    if b is not None:
+        b["package_mm2"], b["package_yield"], b["logic_dies"] = pkg_mm2, y, k
+    return b
 
 
 # ---------------------------------------------------------------- GPU reference (cached)

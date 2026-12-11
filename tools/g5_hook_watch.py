@@ -33,6 +33,10 @@ from search import fidelity as F  # noqa: E402
 
 dv.RULESET = "v5.3"
 dv._floorplan_cached.cache_clear()
+# EXP44 and later: HOOK_EVALUATOR=v5.7 scores with the v5.5 switch-tray rule and the v5.7 energy basis and joint
+# perimeter (fidelity_run pins the older behaviour at import for EXP31-43 reproducibility).
+if __import__("os").environ.get("HOOK_EVALUATOR") == "v5.7":
+    E.SWITCH_TRAY_RULE, E.ENERGY_ON_PROVISIONED, E.JOINT_PERIMETER = True, True, True
 
 
 def family(d: dict) -> str:
@@ -89,7 +93,8 @@ def hook(d: dict, *, include_layout_rows: bool = False) -> dict:
     E.SERVING_TERM = False                           # the hook measures against the steady-state layout (EXP31/33)
     real = C.evaluate
     try:
-        v53 = E.score(d)["combined_score"]
+        s53 = E.score(d)
+        v53, r1_53 = s53["combined_score"], s53.get("ratio_deepseek_v3_35")
         b, I = E.build_design(d, "mid")
         _, tau, cf, em = E.SETTING
         P = C.chassis_params("mid", tau_layer_us=tau, coll_factor=cf, eta_mem=em, I=I)
@@ -110,6 +115,8 @@ def hook(d: dict, *, include_layout_rows: bool = False) -> dict:
     f = lay["best_factor"]
     return dict(hook_hash=h, v53=v53, anchor_layout=anchor, anchor_scale=round(scale, 4), best_layout=lay["best_layout"],
                 best_factor=f, corrected=round(v53 * scale * f, 4) if f else None,
+                # EXP43 review finding 1: the replay traces are DeepSeek-R1 only; this is R1 alone on traffic
+                r1_steady_serving_off=r1_53, corrected_r1=round(r1_53 * scale * f, 4) if f and r1_53 else None,
                 **({"layouts": lay["rows"]} if include_layout_rows else {}))
 
 

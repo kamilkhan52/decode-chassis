@@ -33,7 +33,8 @@ design() must return a dict with these required keys:
 Memory behind an advanced package (evaluator v5.6; cannot be combined with second_memory):
   memory "hbm3e" or "hbm4": HBM stacks beside the logic die on a silicon interposer. units_per_chip = stacks (max 8),
     capacity_gb_per_unit 24 or 36, pin_rate_gbps exactly 8.0 (1.024 TB/s per HBM3E stack, 2.048 per HBM4 stack). Each
-    stack needs 11 mm of logic-die perimeter; package area 1.2 x (logic + stacks) is priced per mm2 and limited to
+    stack needs 11 mm of logic-die perimeter, and stacks plus SerDes lanes (0.33 mm each) must fit 85 % of that
+    perimeter together (v5.7); package area 1.2 x (logic + stacks) is priced per mm2 and limited to
     4,719 mm2; every attach risks the package (1.85 % each at mid), which scraps the die and the stacks; the stacks
     carry the chip seller's margin (mid 0.5).
   memory "gddr7_fanout": ordinary GDDR7 devices on the board whose interfaces sit on small chiplets around the compute

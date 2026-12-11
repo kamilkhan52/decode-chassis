@@ -39,13 +39,13 @@ FAM = {"gddr7": "GDDR7 chassis", "custom_dram": "custom-DRAM chassis"}
 def fig_layout():
     """Side view (depth vs height) of the 10U chassis with the longest routes, and a plan view of one GDDR7 tray."""
     apply()
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 6.6), gridspec_kw=dict(width_ratios=[1.25, 1]))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6.4), gridspec_kw=dict(width_ratios=[1.7, 1]))
     pitch, (bx, by) = C["tray_pitch_mm"], C["board_mm"]
     for t in range(10):
         z0 = t * pitch
         kind = "compute" if t < C["compute_trays"] else ("switch / spare" if t == C["switch_tray"] else "host and service")
         ax1.add_patch(Rectangle((0, z0 + 3), by, pitch - 6, fc="white", ec=LIGHT, lw=1.5))
-        ax1.text(-12, z0 + pitch / 2, f"{t + 1}", ha="right", va="center", fontsize=22, color=INK2)
+        ax1.text(12, z0 + pitch / 2, f"{t + 1}", ha="left", va="center", fontsize=22, color=INK2)
         if t >= C["compute_trays"]:
             ax1.text(by / 2 - 160 if t == C["switch_tray"] else by / 2 - 40, z0 + pitch / 2, kind, ha="center", va="center", fontsize=22, color=INK2)
     x0, y0, x1, y1 = C["rear_harness_mm"]
@@ -54,21 +54,22 @@ def fig_layout():
     for t in range(C["compute_trays"]):
         ax1.add_patch(Rectangle((C["package_y_mm"] - 22, t * pitch + 8), 44, pitch - 16, fc=BLUE, ec="none", alpha=0.85))
     t = C["switch_tray"]
-    ax1.add_patch(Rectangle((C["switch_package_mm"][1] - 39, t * pitch + 8), 78, pitch - 16, fc=VIOLET, ec="none"))
+    ax1.add_patch(Rectangle((C["switch_package_mm"][1] - 39, t * pitch + 8), 78, pitch - 16, fc=INK2, ec="none"))
 
-    def draw(fam, fabric, color, label):
+    def draw(fam, fabric, color, label, off=0.0):
         rows = [r for r in ROWS if r["family"] == fam and r["fabric"] == fabric]
         r = max(rows, key=lambda r: float(r["twinax_mm"]))
         pts = json.loads(r["waypoints_mm"])
-        ax1.plot([p[1] for p in pts], [p[2] for p in pts], color=color, lw=4.5, solid_capstyle="round",
-                 label=f"{label}: {float(r['twinax_mm']) / 1000:.2f} m twinax, {float(r['loss_mid_db']):.1f} dB")
-    draw("gddr7", "switch", RED, "longest switch spoke")
-    draw("gddr7", "torus2d", BLUE, "longest folded-torus link")
-    ax1.set_xlim(-40, by + 10)
+        ax1.plot([p[1] - off for p in pts], [p[2] + off for p in pts], color=color, lw=4.5, solid_capstyle="round", zorder=4 if color == RED else 3,
+                 label=f"{label}:\n{float(r['twinax_mm']) / 1000:.2f} m, {float(r['loss_mid_db']):.1f} dB")
+    draw("gddr7", "switch", RED, "longest switch cable")
+    draw("gddr7", "torus2d", BLUE, "longest torus link (offset)", off=9.0)
+    ax1.set_xlim(0, by + 10)
+    ax1.set_yticks([])
+    ax1.spines["left"].set_visible(False)
     ax1.set_ylim(0, 10 * pitch + 80)
     ax1.set_xlabel("depth from front panel (mm)")
-    ax1.set_ylabel("height (mm); tray number at left")
-    ax1.legend(loc="upper left", fontsize=22, bbox_to_anchor=(-0.05, -0.2), handlelength=1.5)
+    ax1.set_ylabel("")
     ax1.set_title("10U chassis, side view (GDDR7)", fontsize=26, loc="left", color=INK)
 
     # plan view of one GDDR7 compute tray
@@ -88,15 +89,17 @@ def fig_layout():
         for t_ in mem["gddr7_tangential_mm"]:
             r = mem["gddr7_radial_mm"]
             for dx, dy, w, h in ((t_, r, dev_t, dev_r), (t_, -r, dev_t, dev_r), (r, t_, dev_r, dev_t), (-r, t_, dev_r, dev_t)):
-                ax2.add_patch(Rectangle((x + dx - w / 2, y + dy - h / 2), w, h, fc=AMBER, ec="none", alpha=0.85))
+                ax2.add_patch(Rectangle((x + dx - w / 2, y + dy - h / 2), w, h, fc="#7fb0ea", ec="none"))
         ax2.plot([x], [C["compute_launch_y_mm"]], marker="s", color=RED, ms=11)
     ax2.axhline(C["same_tray_guide_y_mm"], color=INK2, lw=2, ls="--")
-    ax2.text(bx - 6, C["same_tray_guide_y_mm"] + 8, "in-tray cable guide", ha="right", fontsize=20, color=INK2)
-    ax2.text(bx / 2, C["package_y_mm"] - 62, "4 chips, each with\n32 GDDR7 devices",
+    ax2.text(bx - 6, C["same_tray_guide_y_mm"] + 20, "in-tray cable guide", ha="right", fontsize=20, color=INK2)
+    ax2.text(bx / 2, C["package_y_mm"] - 62, "4 chips × 16 GDDR7\nchannels (32 devices)",
              ha="center", va="top", fontsize=19, color=INK)
     ax2.plot([], [], "s", color=RED, ms=11, label="flyover cable launch")
-    ax2.plot([], [], "s", color=AMBER, ms=11, label="GDDR7 device position")
-    ax2.legend(loc="upper left", fontsize=22, bbox_to_anchor=(0.12, -0.2), ncol=1)
+    ax2.plot([], [], "s", color="#7fb0ea", ms=11, label="GDDR7 device")
+    h1, l1 = ax1.get_legend_handles_labels()
+    h2, l2 = ax2.get_legend_handles_labels()
+    ax2.legend(h1 + h2, l1 + l2, loc="center left", fontsize=23, bbox_to_anchor=(1.08, 0.5), ncol=1, labelspacing=0.9, handlelength=1.4)
     ax2.set_xlim(-5, bx + 5)
     ax2.set_ylim(-5, by + 5)
     ax2.set_aspect("equal")
@@ -110,7 +113,7 @@ def fig_loss():
     """Worst cabled 112G loss per topology at central inputs, with the low-high range, against the screen lines."""
     apply()
     keys = [k for k in CH]
-    fig, ax = plt.subplots(figsize=(16, 6.6))
+    fig, ax = plt.subplots(figsize=(11.5, 5.6))
     ys = list(range(len(keys)))[::-1]
     budget = A["budget_db"] - A["reserve_db"]
     for y, k in zip(ys, keys):
@@ -119,25 +122,30 @@ def fig_loss():
         col = BLUE if k.startswith("gddr7") else VIOLET
         ax.barh(y, mid, color=col, height=0.62, alpha=0.9)
         ax.plot([lo, hi], [y, y], color=INK, lw=3)
+        bb = v["sourced_ball_to_ball"]["high"]["worst_ball_to_ball_db"]
+        ax.plot([bb], [y], marker="X", color=INK, mfc="white", ms=17, mew=2.5, ls="none", zorder=5)
         ax.plot([v["worst_serviceable_db"]["mid"]], [y], marker="o", mfc="white", mec=INK, ms=15, mew=3, ls="none")
         if v.get("exp37_assumed"):
-            ax.plot([v["exp37_assumed"]["loss_db"]], [y], marker="D", color=AMBER, ms=15, ls="none")
-        ax.text(hi + 0.6, y, f"{mid:.1f} dB", va="center", fontsize=24, color=INK)
+            ax.plot([v["exp37_assumed"]["loss_db"]], [y], marker="D", color=MUTED, ms=14, ls="none")
+        ax.text(0.5, y, f"{mid:.1f} dB", va="center", fontsize=24, color="white", weight="bold")
     ax.axvline(budget, color=RED, lw=3)
     ax.axvline(A["budget_db"], color=RED, lw=2, ls=":")
     ax.axvline(A["xsr_db"], color=INK2, lw=2, ls="--")
     ax.set_yticks(ys)
-    ax.set_yticklabels([f"{FAM[k.split('/')[0]].split()[0]} · {NAMES[k.split('/')[1]]}" for k in keys], fontsize=24)
-    ax.set_xlabel("worst link insertion loss at 26.56 GHz (dB), bump to bump")
+    ax.set_yticklabels([f"{FAM[k.split('/')[0]].split()[0]} · {NAMES[k.split('/')[1]]}" for k in keys], fontsize=25)
+    ax.set_xlabel("worst link loss at 26.56 GHz (dB)")
     ax.set_xlim(0, 42)
-    ax.set_ylim(-0.7, len(keys) - 0.3)
-    ax.plot([], [], color=INK, lw=3, label="favourable–unfavourable inputs")
-    ax.plot([], [], marker="o", mfc="white", mec=INK, ms=15, mew=3, ls="none", label="rear blind-mate connectors")
-    ax.plot([], [], marker="D", color=AMBER, ms=15, ls="none", label="fabric study’s assumed loss")
-    ax.plot([], [], color=RED, lw=3, label=f"{budget:.0f} dB screen ({A['budget_db']:.0f} dB objective less {A['reserve_db']:.0f} dB reserve)")
+    ax.text(41.8, -0.55, "board traces only: 42–59 dB →", ha="right", va="center", fontsize=22, color=RED,
+            bbox=dict(fc=SURFACE, ec="none", pad=2), zorder=6)
+    ax.set_ylim(-1.0, len(keys) - 0.3)
+    ax.plot([], [], color=INK, lw=3, label="range, favourable to\nunfavourable inputs")
+    ax.plot([], [], marker="o", mfc="white", mec=INK, ms=15, mew=3, ls="none", label="with blind-mate connectors")
+    ax.plot([], [], marker="X", color=INK, mfc="white", ms=17, mew=2.5, ls="none", label="published reading,\nunfavourable inputs")
+    ax.plot([], [], marker="D", color=MUTED, ms=14, ls="none", label="fabric study’s assumption")
+    ax.plot([], [], color=RED, lw=3, label=f"{budget:.0f} dB screen ({A['budget_db']:.0f} less\n{A['reserve_db']:.0f} dB reserve)")
     ax.plot([], [], color=RED, lw=2, ls=":", label=f"{A['budget_db']:.0f} dB objective")
     ax.plot([], [], color=INK2, lw=2, ls="--", label=f"{A['xsr_db']} dB short-reach PHY")
-    ax.legend(loc="upper center", fontsize=21, ncol=2, bbox_to_anchor=(0.35, -0.2), handletextpad=0.4, columnspacing=1.2)
+    ax.legend(loc="center left", fontsize=22, ncol=1, bbox_to_anchor=(1.01, 0.5), handletextpad=0.4, labelspacing=0.7)
     save(fig, "exp39_loss_screen")
 
 
@@ -147,10 +155,10 @@ def fig_package():
     apply()
     fig, ax = plt.subplots(figsize=(8, 6.6))
     W, H = PK["logic_outline_mm"]
-    ax.add_patch(Rectangle((-W / 2, -H / 2), W, H, fc=BLUE, ec="none", alpha=0.85))
+    ax.add_patch(Rectangle((-W / 2, -H / 2), W, H, fc=VIOLET, ec="none", alpha=0.85))
     ax.plot([0, 0], [-H / 2, H / 2], color="white", lw=3)
-    ax.text(0, 0, f"logic, two chiplets\n{W:.1f} × {H:.1f} mm", ha="center", va="center", color="white", fontsize=22,
-            bbox=dict(fc=BLUE, ec="none", pad=4, alpha=0.85))
+    ax.text(-W / 4, 0, "logic", ha="center", va="center", color="white", fontsize=20)
+    ax.text(W / 4, 0, "logic", ha="center", va="center", color="white", fontsize=20)
     big = PK["overlay_110_rects"]
     hits = set()
     for i in range(len(big)):
@@ -160,7 +168,7 @@ def fig_package():
                 hits.update((i, j))
     for i, s in enumerate(PK["sites"]):
         x0, y0, x1, y1 = s["rect"]
-        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc=BLUE_L, ec=BLUE, lw=1.5))
+        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc="#ddd8f7", ec=VIOLET, lw=1.5))
         bx0, by0, bx1, by1 = big[i]
         ax.add_patch(Rectangle((bx0, by0), bx1 - bx0, by1 - by0, fc="none", ec=RED if i in hits else INK2,
                                lw=2.5 if i in hits else 1.2, ls="-" if i in hits else "--"))
@@ -170,7 +178,7 @@ def fig_package():
     tx, ty = ((x0 + x1) / 2, y0 if w["face"] == 0 else y1) if w["face"] in (0, 1) else (x0 if w["face"] == 2 else x1, (y0 + y1) / 2)
     ax.annotate("", xy=(tx, ty), xytext=(px, py), arrowprops=dict(arrowstyle="-|>", color=INK, lw=3))
     ax.plot([], [], marker=r"$\rightarrow$", color=INK, ms=26, ls="none",
-            label=f"longest die link {PK['worst_centreline_mm']:.3f} mm (= evaluator)")
+            label=f"longest die link {PK['worst_centreline_mm']:.1f} mm, as the evaluator")
     ov = PK["overlay_110"]
     lim = ov["side_limit_mm"]
     ox, oy = PK["outline_mm"]
@@ -182,9 +190,12 @@ def fig_package():
     ax.set_aspect("equal")
     ax.set_xlabel("mm")
     ax.set_ylabel("mm")
-    ax.plot([], [], "s", mfc=BLUE_L, mec=BLUE, ms=16, label=f"{PK['dram_die_mm2']:.1f} mm² DRAM die: fits")
+    ax.plot([], [], "s", mfc=VIOLET, mec=VIOLET, alpha=0.85, ms=16, label=f"logic, two chiplets, {W:.1f} × {H:.1f} mm")
+    ax.plot([], [], "s", mfc="#ddd8f7", mec=VIOLET, ms=16, label=f"{PK['dram_die_mm2']:.1f} mm² DRAM die: fits")
     ax.plot([], [], "s", mfc="none", mec=RED, ms=16, mew=2.5,
             label=f"{ov['dram_die_mm2']:.1f} mm² die: {ov['overlapping_pairs']} pairs overlap")
+    ax.plot([], [], "s", mfc="none", mec=INK2, ms=16, mew=1.2, ls="none", label="110.3 mm² die: no overlap (dashed)")
+    ax.plot([], [], color=INK2, lw=2, label="fixed package outline")
     ax.plot([], [], color=RED, ls=":", lw=2,
             label=f"outline {ov['outline_area_mm2']:,.0f} mm² (limit {ov['area_limit_mm2']:,})")
     ax.legend(loc="center left", fontsize=22, ncol=1, bbox_to_anchor=(1.02, 0.5), handletextpad=0.4, labelspacing=1.0)

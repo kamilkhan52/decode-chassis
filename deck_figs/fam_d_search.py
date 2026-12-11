@@ -207,9 +207,10 @@ def fig_search_history():
                       label=f"rejected ({len(a['rejected'])}, repeats counted)"),
                Line2D([], [], color=VIOLET_M, lw=3.4, label="best so far, as the search saw it")]
     ax.legend(handles=handles, loc="lower right", fontsize=FS, handletextpad=0.4, labelspacing=0.25,
-              borderaxespad=0.1, handlelength=1.4)
+              borderaxespad=0.2, handlelength=1.4, frameon=True, framealpha=1.0, facecolor="white",
+              edgecolor=GRID)
     ax.set_xlim(0, X1)
-    ax.set_ylim(0.12, 1.6)
+    ax.set_ylim(-0.32, 1.6)   # empty band below 0.25 holds the legend, clear of the data
     ax.set_xticks([0, 50, 100, 150, 200, 250, 300])
     ax.set_yticks([0.25, 0.5, 0.75, 1.0, 1.25, 1.5])
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}×"))
@@ -223,16 +224,17 @@ def fig_search_history():
     H = 0.42
     for i, (lab, col, sd, bs) in enumerate(labs):
         ax2.barh(i, bs, height=H, color=col, zorder=2)
-        ax2.text(0.005, i - H / 2 - 0.05, lab, ha="left", va="bottom", fontsize=FS, color=INK, zorder=4)
+        ax2.text(0.005, i - H / 2 - 0.05, lab, ha="left", va="bottom", fontsize=FS, color=INK, zorder=4,
+                 bbox=dict(fc=SURFACE, ec="none", pad=0.6))
         if i == 0:
             ax2.text(bs + 0.02, i, "1.00", va="center", ha="left", fontsize=FS, color=INK2, weight="bold")
             continue
-        ax2.plot([sd, sd], [i - H / 2 - 0.06, i + H / 2 + 0.06], color=INK, lw=2.6, zorder=3)
+        ax2.plot([sd, sd], [i - H / 2, i + H / 2 + 0.06], color=INK, lw=2.6, zorder=3)   # not into the row label
         g = sd * (1 + gate35 / 100)
-        ax2.plot([g, g], [i - H / 2 - 0.06, i + H / 2 + 0.06], color=RED, lw=2.6, ls=(0, (2, 1.5)), zorder=3)
+        ax2.plot([g, g], [i - H / 2, i + H / 2 + 0.06], color=RED, lw=2.6, ls=(0, (2, 1.5)), zorder=3)
         val = f"{bs:.3f} = seed" if abs(bs - sd) < 5e-5 else f"{bs:.3f}, seed {sd:.3f}"
         ax2.text(g + 0.025, i, val, va="center", ha="left", fontsize=FS, color=INK2, weight="bold")
-    ax2.set_ylim(len(labs) - 0.45, -1.2)
+    ax2.set_ylim(len(labs) + 0.3, -2.05)
     ax2.set_xlim(0, 1.25)
     ax2.set_yticks([])
     ax2.spines["left"].set_visible(False)
@@ -243,11 +245,11 @@ def fig_search_history():
     ax2.set_xlabel("Tokens per four-year $, HGX B300 = 1", fontsize=FS + 1)
     ax2.set_title(f"Fourth search: {n35} of {budget35} proposals", fontsize=FS + 2, weight="bold", color=INK,
                   loc="left", pad=8)
-    ax2.text(0.0, -1.0, "newest rules: a different scale from the left", fontsize=FS, color=INK2,
-             va="center", ha="left", style="italic")
-    ky = len(labs) - 1   # key beside the last (shortest) bar
-    for x0, col, ls, txt in ((0.70, INK, "-", "seed"), (0.90, RED, (0, (2, 1.5)), f"+{gate35} % gate")):
-        ax2.plot([x0, x0], [ky - H / 2 - 0.06, ky + H / 2 + 0.06], color=col, lw=2.6, ls=ls, zorder=3)
+    ax2.text(0.0, -1.42, "newest rules (evaluator v5.4):\nevery score lower than the left", fontsize=FS,
+             color=INK2, va="center", ha="left", style="italic", linespacing=1.0)
+    ky = len(labs) - 0.25   # key on its own row below the last bar (r18/r19: not on the GDDR7 + LPDDR5X row)
+    for x0, col, ls, txt in ((0.02, INK, "-", "seed"), (0.30, RED, (0, (2, 1.5)), f"+{gate35} % gate")):
+        ax2.plot([x0, x0], [ky - 0.22, ky + 0.22], color=col, lw=2.6, ls=ls, zorder=3, clip_on=False)
         ax2.text(x0 + 0.025, ky, txt, va="center", ha="left", fontsize=FS, color=INK)
     save(fig, "fig_search_history", tight=False)
     return dict(p05=p05[-1], p10=p10[-1], p14=p14[-1], surv=surv, gddr=gddr, end05=end05, end10=end10,

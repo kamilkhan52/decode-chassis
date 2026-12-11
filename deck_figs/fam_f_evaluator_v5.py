@@ -61,7 +61,7 @@ ax.text(old_s + 0.02, 0, f"Earlier best custom,\n{old['units_per_chip']} dies ×
         f"{old_s:.3f}×\nnow fails reach, die size", ha="left", va="center", color=INK2, zorder=5, **LAB)
 rows = [(1, cs, cn, VIOLET, VIOLET_L, f"Custom, one logic die\n{d['units_per_chip']} dies × {d['chips']} chips"),
         (2, ss, sn, VIOLET, VIOLET_L, f"Custom, logic in 2×2 chiplets\n{spt['units']} dies × {spt['chips']} chips"),
-        (3, gs, gn, BLUE, BLUE_L, f"GDDR7 leader\n{gd['units_per_chip']} devices × {gd['chips']} chips")]
+        (3, gs, gn, BLUE, BLUE_L, f"GDDR7 leader\n{gd['units_per_chip']} channels × {gd['chips']} chips")]
 for y, s_, n, col, light, name in rows:
     ax.plot([n, s_], [y, y], color=light, lw=12, solid_capstyle="round", zorder=1)
     ax.plot(n, y, "s", ms=MS - 2, mfc=SURFACE, mec=col, mew=3.5, zorder=3)

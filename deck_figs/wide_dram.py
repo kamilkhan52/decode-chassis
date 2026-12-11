@@ -128,10 +128,10 @@ xs = [0, 1]
 bx.bar(0, area_ref, width=0.62, color=VIOLET)
 bx.bar(1, area_exp, width=0.62, color="#A89FE6")
 for x, v in zip(xs, (area_ref, area_exp)):
-    bx.text(x, v + 2.5, f"{v:.1f}", ha="center", va="bottom", fontsize=FS, color=INK,
-            fontweight="bold" if x == 1 else None)
+    bx.text(x, v + 2.5, f"{v:.1f}", ha="center", va="bottom", fontsize=FS, color=RED if x == 1 else INK,
+            fontweight="bold" if x == 1 else None)   # the over-limit die in red (r18/r19)
 bx.axhline(first_fail["dram_die_mm2"], color=RED, lw=2.5, ls=(0, (4, 3)))
-bx.text(-0.45, 158, f"Dashed: at {first_fail['dram_die_mm2']:.0f} mm², 40 dies\nalready no longer fit",
+bx.text(-0.45, 158, f"Dashed: above {first_fail['dram_die_mm2']:.0f} mm², 40 dies\nno longer fit",
         ha="left", va="top", fontsize=FS - 2, color=RED, linespacing=1.0, bbox=dict(fc=SURFACE, ec="none", pad=1))
 bx.set_xticks(xs)
 bx.set_xticklabels([f"Now\n{ref[3]:.3f} Gb/mm²", f"Either change\n{grp[3]:.3f} Gb/mm²"], fontsize=FS - 2,
@@ -155,14 +155,14 @@ for i, (_, v, kind) in enumerate(bars):
         px.bar(i, v, width=0.64, color="white", edgecolor=VIOLET, hatch="//", lw=2.5)
     px.text(i, v + 0.25, f"{v:.2f}", ha="center", va="bottom", fontsize=FS, color=INK if v <= limit else RED,
             fontweight="bold")
-px.text(2, p150 * 0.42, "if the\nlarger dies\nfit", ha="center", va="center", fontsize=FS - 2, color=VIOLET_D,
-        linespacing=1.0, bbox=dict(fc=SURFACE, ec="none", pad=2))
+px.text(2, p150 + 2.3, "if the larger\ndies fit", ha="center", va="bottom", fontsize=FS - 2, color=VIOLET_D,
+        linespacing=1.0)   # above the value, not over the hatch (r18/r19)
 px.axhline(limit, color=RED, lw=2.5, ls=(0, (4, 3)))
-px.text(-0.45, 19.6, f"Dashed: {limit:g} kW chassis limit", ha="left", va="top", fontsize=FS - 2, color=RED)
+px.text(-0.45, 22.6, f"Dashed: {limit:g} kW chassis limit", ha="left", va="top", fontsize=FS - 2, color=RED)
 px.set_xticks(range(3))
 px.set_xticklabels([b[0] for b in bars], fontsize=FS - 2, linespacing=1.0)
 px.set_xlim(-0.5, 2.5)
-px.set_ylim(0, 20)
+px.set_ylim(0, 23)
 px.set_yticks([0, 5, 10, 15])
 px.tick_params(axis="y", labelsize=FS - 2)
 px.set_ylabel("Chassis power,\nprovisioned (kW)", fontsize=FS - 2, linespacing=1.0)

@@ -1,6 +1,7 @@
 """Family A figures (opening + question) for the decode chassis Slides deck.
 
   fig_answer               slide answer      dot-and-range chart, one row per reading, log ratio axis
+  fig_answer_bars          slide answer      the same readings as bars, HGX B300 = 1 (no ratio axis); EXP35/36 current
   fig_decode_anatomy       slide question    one decode step (bytes, FLOP, tokens) + roofline with knees
   fig_step_breakdown       slide step_time   modelled HGX B300 step at the measured 47 tok/s/user point
   fig_capacity_bandwidth   slide bandwidth   capacity vs bandwidth, lines of equal whole-memory read time
@@ -302,6 +303,138 @@ def fig_answer():
                   labelpad=4)
     fig.subplots_adjust(left=0.425, right=0.975, top=0.975, bottom=0.265)
     return save(fig, "fig_answer", tight=False)
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# fig_answer_bars: the same answer as bars normalised to the HGX B300 = 1 (Kamil's "no ratio axes" rule), with the
+# experiment 35 search standing and the experiment 36 real-traffic range of the headline chassis
+# ----------------------------------------------------------------------------------------------------------------
+def answer_bar_rows():
+    r1 = exp06_row("gpu_equal_overheads")
+    check("R1 central per purchase $", r1["per_usd"], 1.01, 0.01)
+    check("R1 central per four-year $", r1["four_year"], 0.77, 0.01)
+
+    # Experiment 36: the headline chassis replayed on real DeepSeek-R1 traffic [sim, AISim]. Two readings: the pipelined
+    # layout keeps its steady-state edge (1.01 x best-layout factor) or only the single-stage layout the simulator runs.
+    h36 = load("EXP36/hook.json")
+    check("EXP36 headline is EXP06 central", h36["headline_per_purchase_usd"], r1["per_usd"], 0.01)
+    rt_hi = h36["headline_per_purchase_usd"] * h36["best_factor"]
+    rt_lo = h36["corrected_headline"]
+    check("EXP36 real traffic high", rt_hi, 1.11, 0.01)
+    check("EXP36 real traffic low", rt_lo, 0.865, 0.005)
+    check("EXP36 low = 1.01 x anchor x factor", h36["headline_per_purchase_usd"] * h36["anchor_scale"] * h36["best_factor"],
+          rt_lo, 0.01)
+
+    e7 = load("EXP07/analysis.json")
+    launch_lo = next(r for r in e7["part_a"] if r["setting"] == "gpu_equal_overheads" and r["eta_attn"] == 0.078)["per_usd"]
+    check("R1 launch-day low", launch_lo, 0.45, 0.01)
+    note7 = (REPO / "experiments/EXP07_mla_kernel_maturity.md").read_text()   # upper end only in the note's review table
+    launch_hi = float(re.search(r"L40S, our plain kernel at chassis batches \| 0\.201 \| ([\d.]+)×", note7).group(1))
+    check("R1 launch-day high", launch_hi, 0.78)
+
+    e8 = [r for r in load("EXP08/summary.json")
+          if r["model"] == "deepseek_v32" and r["isl"] == 131072 and r["u"] == 35 and r["setting"] == "gpu_equal_overheads"]
+    assert len(e8) == 1
+    v32_p = e8[0]["per_usd"]
+    check("V3.2 128k per purchase $", v32_p, 1.30)
+
+    e9 = [r for r in load("EXP09/analysis.json")["rows"] if r["isl"] == 131072 and r["setting"] == "gpu_equal_overheads"]
+    v32_4y = e9[0]["dram_only_4yr"]
+    check("V3.2 128k per four-year $", v32_4y, 1.03)
+    tier = [r["tiers"][r["best_tier"]]["ratio_4yr"] for r in e9]
+    check("NAND tier low", min(tier), 0.436)
+    check("NAND tier high", max(tier), 0.639)
+
+    bw = {r["scenario"]: r["result"] for r in load("EXP16/bandwidth_sensitivity.json")["rows"]}
+    stress = (bw["observed_low"]["four_year"], bw["observed_high"]["four_year"], bw["reference"]["four_year"])
+    check("H100 stress low", stress[0], 0.23, 0.02)
+    check("H100 stress high", stress[1], 0.40, 0.01)
+    check("H100 stress unstressed", stress[2], 0.71, 0.01)
+
+    # Experiment 35 (fourth search, final): best design per family, search score x real-DeepSeek-R1-traffic factor
+    # at its best layout [sim, AISim hook]; supersedes the experiment 30/31 rows of fig_answer.
+    e35 = load("EXP35/analysis.json")
+    t35 = e35["test2_3"]
+    assert t35["top_family"] == "gddr7"
+    g35, c35 = t35["top_corrected"], t35["others"]["custom_dram"]
+    check("EXP35 GDDR7 real traffic", g35, 0.5818, 0.0005)
+    check("EXP35 custom 1x2 real traffic", c35, 0.4831, 0.0005)
+    assert e35["hook_best"]["gddr7"]["corrected"] == g35 and e35["hook_best"]["custom_dram"]["corrected"] == c35
+    assert e35["hook_best"]["custom_dram"]["design"]["logic_split"] == "1x2"
+
+    P = [("HGX B300", "b300", [1.0], ORANGE, "1.00× (reference)"),
+         ("DeepSeek-R1, model", "bar", [r1["per_usd"]], BLUE, f"{r1['per_usd']:.2f}×"),
+         ("R1, real traffic", "range", [rt_lo, rt_hi], BLUE, f"{rt_lo:.2f}–{rt_hi:.2f}×, not settled"),
+         ("R1, launch-day attention", "range", [launch_lo, launch_hi], BLUE, f"{launch_lo:.2f}–{launch_hi:.2f}×"),
+         ("V3.2, 128k context", "bar", [v32_p], BLUE, f"{v32_p:.2f}×")]
+    F = [("HGX B300", "b300", [1.0], ORANGE, "1.00× (reference)"),
+         ("DeepSeek-R1, model", "bar", [r1["four_year"]], BLUE, f"{r1['four_year']:.2f}×"),
+         ("R1, bandwidth stress", "stress", list(stress), BLUE,
+          f"{stress[0]:.2f}–{stress[1]:.2f}× ({stress[2]:.2f}× unstressed)"),
+         ("V3.2, 128k context", "bar", [v32_4y], BLUE, f"{v32_4y:.2f}×"),
+         ("V3.2 128k, NAND tier", "range", [min(tier), max(tier)], TEAL, f"{min(tier):.2f}–{max(tier):.2f}×"),
+         ("Search: GDDR7", "bar", [g35], BLUE, f"{g35:.2f}×"),
+         ("Search: custom memory", "bar", [c35], VIOLET, f"{c35:.2f}×")]
+    return P, F
+
+
+def fig_answer_bars():
+    P, F = answer_bar_rows()
+    apply()
+    n_p, n_f = len(P), len(F)
+    fig, (axp, axf) = plt.subplots(2, 1, figsize=(17, 7.0), sharex=True,
+                                   gridspec_kw=dict(height_ratios=[n_p + 0.6, n_f + 1.3], hspace=0.38))
+    H = 0.66
+    XMAX = 1.95
+    for ax, rows, title in ((axp, P, "Per purchase dollar"),
+                            (axf, F, "Per four-year dollar (purchase + energy and facility)")):
+        ys = np.arange(len(rows))[::-1].astype(float)
+        if rows is F:   # extra air above the two search rows (search score basis, see aside)
+            ys[-2:] -= 0.55
+        for y, (label, kind, v, col, txt) in zip(ys, rows):
+            if kind in ("b300", "bar"):
+                ax.barh(y, v[0], height=H, color=col, zorder=3)
+                xr = v[0]
+            elif kind == "range":       # solid to the low reading, lighter to the high reading
+                ax.barh(y, v[0], height=H, color=col, zorder=3)
+                ax.barh(y, v[1] - v[0], left=v[0], height=H, color=col, alpha=0.35, zorder=3, hatch="//",
+                        edgecolor=col, lw=0)
+                xr = v[1]
+            elif kind == "stress":      # unstressed value as an outline, stress range filled
+                lo, hi, before = v
+                ax.barh(y, before, height=H, facecolor="none", edgecolor=MUTED, lw=2.2, ls=(0, (3, 2)), zorder=2)
+                ax.barh(y, lo, height=H, color=col, zorder=3)
+                ax.barh(y, hi - lo, left=lo, height=H, color=col, alpha=0.35, hatch="//", edgecolor=col, lw=0, zorder=3)
+                xr = before
+            ax.text(xr + 0.025, y, txt, va="center", ha="left", fontsize=25, color=INK, zorder=6,
+                    bbox=dict(boxstyle="square,pad=0.12", fc=SURFACE, ec="none"))
+        if rows is F:
+            yd = (ys[-3] + ys[-2]) / 2
+            ax.axhline(yd, color=MUTED, lw=1.3, zorder=1)
+            ax.text(1.06, (ys[-1] + ys[-2]) / 2, "search's best designs,\nreal DeepSeek-R1 traffic", ha="left",
+                    va="center", fontsize=24, color=INK2, style="italic", linespacing=1.0, zorder=6,
+                    bbox=dict(boxstyle="square,pad=0.1", fc=SURFACE, ec="none"))
+        ax.set_yticks(ys, [r[0] for r in rows], fontsize=25)
+        for t, r in zip(ax.get_yticklabels(), rows):
+            t.set_color(ORANGE if r[1] == "b300" else INK)
+        ax.tick_params(axis="y", length=0, pad=10)
+        ax.set_ylim(ys[-1] - 0.6, ys[0] + 0.6)
+        ax.axvline(1.0, color=INK2, lw=2.2, zorder=4)
+        ax.grid(axis="x", color=GRID, lw=1, zorder=0)
+        ax.spines["left"].set_visible(False)
+        ax.text(0, 1.02, title, transform=ax.transAxes, ha="left", va="bottom", fontsize=26, fontweight="bold",
+                color=INK)
+    # The preregistered support bar (experiment 2) applies to purchase dollars only
+    axp.axvline(1.5, color=RED, lw=3, ls=(0, (3, 1.6)), zorder=5)
+    axp.text(1.53, 1.02, "support bar 1.5×", transform=axp.get_xaxis_transform(), ha="left", va="bottom", fontsize=24,
+             color=RED)
+    axf.set_xlim(0, XMAX)
+    axf.xaxis.set_major_locator(FixedLocator([0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5]))
+    axf.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    axp.tick_params(axis="x", length=0)
+    axf.set_xlabel("Tokens/s per dollar, HGX B300 = 1 (same workload, same dollar basis)", fontsize=26, labelpad=6)
+    fig.subplots_adjust(left=0.262, right=0.985, top=0.925, bottom=0.12)
+    return save(fig, "fig_answer_bars", tight=False)
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -768,7 +901,7 @@ def fig_chassis_diagram():
     return save(fig, "fig_chassis_diagram", tight=False)
 
 
-FIGS = {f.__name__: f for f in (fig_answer, fig_decode_anatomy, fig_step_breakdown, fig_capacity_bandwidth,
+FIGS = {f.__name__: f for f in (fig_answer, fig_answer_bars, fig_decode_anatomy, fig_step_breakdown, fig_capacity_bandwidth,
                                 fig_cost_per_bw, fig_chassis_diagram)}
 
 if __name__ == "__main__":

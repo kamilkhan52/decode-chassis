@@ -57,4 +57,18 @@ unqualified numbers are reported as diagnostics only.
 (chassis traffic factor ÷ B300's): chat 0.863 ÷ 0.757 = 1.140, tools 0.714 ÷ 0.607 = 1.176, but the chassis trace runs spend
 only 40% and 19% of the replay in the steady window, so neither qualifies and the preregistered factor is undefined
 [sim, AISim, `results/EXP45/hbm4.json`]. Diagnostic only: on Mooncake, real Qwen3 traffic costs the HBM4 chassis no more
-than it costs the B300. HBM3E and the chiplet design were replaying at session end. Arm B not yet run.
+than it costs the B300.
+
+**HBM3E, arm A:** steady 1.143 (off) / 0.929 (on); 9 attention groups, ~356 sequences. Slowest-group adjustment chat
+0.679 ÷ 0.757 = 0.897 (qualified, window 0.63), tools 0.933 (not qualified, 0.47). **Qwen3 on traffic 1.143 × 0.897 =
+1.025× B300** on the one qualifying trace [sim, `results/EXP45/hbm3e.json`].
+
+**GDDR7 via chiplets, arm A:** steady 0.886 / 0.699; adjustments chat 0.934, tools 0.909, both qualified; factor 0.922;
+**Qwen3 on traffic 0.816× B300** [sim, `results/EXP45/gddr7_fanout.json`].
+
+Same construction as the R1 hook's `corrected_r1` (steady ratio with the serving term off × slowest-group adjustment), so
+directly comparable: on DeepSeek-R1 traffic the same seeds gave HBM3E 0.661, HBM4 0.586, chiplets 0.550. **On Qwen3 traffic
+the chassis does 1.5–1.6× better relative to the B300 than on R1, and HBM3E reaches parity on chat traffic.** Decision rule
+(HBM4, both traces qualifying): not applicable yet, because HBM4 qualifies on neither Mooncake trace; arm B decides.
+Caveat: the serving-term-on steady ratio (the evaluator's search basis) is 0.93 for HBM3E, which would give 0.83 on traffic;
+the hook basis is used throughout the project's real-traffic numbers, so it is kept here, and both are reported.

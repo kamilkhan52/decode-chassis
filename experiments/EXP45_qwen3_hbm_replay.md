@@ -72,3 +72,11 @@ the chassis does 1.5–1.6× better relative to the B300 than on R1, and HBM3E r
 (HBM4, both traces qualifying): not applicable yet, because HBM4 qualifies on neither Mooncake trace; arm B decides.
 Caveat: the serving-term-on steady ratio (the evaluator's search basis) is 0.93 for HBM3E, which would give 0.83 on traffic;
 the hook basis is used throughout the project's real-traffic numbers, so it is kept here, and both are reported.
+
+**Arm B, HBM4 (04:32): simulator failure, recorded honestly.** Both the two-mode run and a slowest-only rerun stop at
+concurrency 1,577 on the 8k chat window: AISim's grouped `chassis_table` pass fails with "resolve_attention_lane_order:
+unknown backend 'trtllm' — no framework defaults available" (files in `results/EXP45/failed/`). Likely cause [estimate]:
+the goodput search raises concurrency past the batch range of the 9-group table (HBM4 holds ~700 sequences in the steady
+model, ~78 per group), and the lookup falls back to framework defaults that the custom provider lacks. Next fix: cap the
+concurrency search at the table's largest batch × groups (or extend the table's batch grid) and rerun; the HBM3E and chiplet
+arm B runs continue (`tmux exp45b`, `results/EXP45_armB.log`).

@@ -1,0 +1,23 @@
+{
+ "family": "hbm4",
+ "arm": "B",
+ "design": {
+  "memory": "hbm4",
+  "pin_rate_gbps": 8.0,
+  "capacity_gb_per_unit": 24.0,
+  "logic_dies": 2,
+  "units_per_chip": 7,
+  "serdes_lanes": 64,
+  "chips": 9,
+  "flop_per_byte": 150.0,
+  "fabric": "torus2d"
+ },
+ "steady_qwen3_serving_off": 1.5825,
+ "steady_qwen3_serving_on": 1.4112,
+ "pp": 1,
+ "modes": [
+  "slowest"
+ ],
+ "error": "RuntimeError: B_t_slowest_bltraceA_c1577: exit 1: resolve_attention_lane_order: unknown backend 'trtllm' \u2014 no framework defaults available\naisim predict failed: RuntimeError: AISim replay failed: engine error: generalized engine worker 0 is now poisoned because a rank may have been partially mutated: pricing the attention-DP group pass: external iteration prediction failed: chassis_table: grouped ",
+ "seconds": 7.5
+}

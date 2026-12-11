@@ -40,7 +40,7 @@ CALIB = {
     f"heck_{loss}_{var}": (loss, var)
     for loss, var in [("28dB", "0p575m_more_isi"), ("28dB", "0p575m"), ("16dB", "0p575m_more_isi"),
                       ("16dB", "0p575m"), ("20dB", "0p575m"), ("20dB", "0p995m_updated"),
-                      ("28dB", "0p995m_updated"), ("16dB", "0p995m_updated")]
+                      ("28dB", "0p995_updated"), ("16dB", "0p995m_updated")]
 }
 
 

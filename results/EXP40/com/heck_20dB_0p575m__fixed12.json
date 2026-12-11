@@ -1,0 +1,64 @@
+{
+ "job": "heck_20dB_0p575m",
+ "dfe": "fixed12",
+ "com_db": 3.876,
+ "case_coms_db": [
+  5.433,
+  3.876
+ ],
+ "worst_case": "31/29 mm",
+ "fom_db": 15.082,
+ "tx_ffe": {
+  "c(-3)": -0.019999999999999997,
+  "c(-2)": 0.1,
+  "c(-1)": -0.28,
+  "c(1)": 0.0
+ },
+ "g_dc": -7.0,
+ "g_dc2": -2.0,
+ "dfe_taps": [
+  0.6431,
+  0.3,
+  0.1941,
+  0.1045,
+  0.0884,
+  0.0615,
+  0.0435,
+  0.0343,
+  0.026,
+  0.0215,
+  0.0109,
+  0.0128
+ ],
+ "sigma_v": {
+  "As": 0.006322283333521204,
+  "Ani": 0.004046261333453571,
+  "sigma_ISI": 0.0008312424501814489,
+  "sigma_XT": 0.00023507504334725567,
+  "sigma_J": 0.00017326679671046083,
+  "sigma_N": 0.00038140424117236166,
+  "sigma_Tx": 0.0004469630318770178
+ },
+ "il_nyquist_db": 19.761,
+ "seconds": 489.4,
+ "meta": {
+  "source": "Heck/Akinwale 802.3ck cabled backplane",
+  "files": {
+   "THRU": [
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_thru1.s4p"
+   ],
+   "FEXT": [
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_xtalk1_Fext.s4p",
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_xtalk2_Fext.s4p",
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_xtalk3_Fext.s4p"
+   ],
+   "NEXT": [
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_xtalk4_Next.s4p",
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_xtalk5_Next.s4p",
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_xtalk6_Next.s4p",
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_xtalk7_Next.s4p"
+   ]
+  }
+ },
+ "tool": "PyChOpMarg 3.4.0 (unedited) via tools/exp40_com_config.py"
+}

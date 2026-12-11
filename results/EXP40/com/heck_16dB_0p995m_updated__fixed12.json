@@ -1,0 +1,64 @@
+{
+ "job": "heck_16dB_0p995m_updated",
+ "dfe": "fixed12",
+ "com_db": 4.379,
+ "case_coms_db": [
+  5.827,
+  4.379
+ ],
+ "worst_case": "31/29 mm",
+ "fom_db": 15.662,
+ "tx_ffe": {
+  "c(-3)": -0.019999999999999997,
+  "c(-2)": 0.08,
+  "c(-1)": -0.24000000000000002,
+  "c(1)": -0.06
+ },
+ "g_dc": -4.0,
+ "g_dc2": -2.0,
+ "dfe_taps": [
+  0.6203,
+  0.2558,
+  0.1822,
+  0.0857,
+  0.0774,
+  0.0506,
+  0.0349,
+  0.0266,
+  0.021,
+  0.0141,
+  0.0116,
+  0.0102
+ ],
+ "sigma_v": {
+  "As": 0.008735451772433213,
+  "Ani": 0.005276212870549661,
+  "sigma_ISI": 0.001041429471841716,
+  "sigma_XT": 0.0003192924133230809,
+  "sigma_J": 0.00025560338293011034,
+  "sigma_N": 0.00042248560775783327,
+  "sigma_Tx": 0.0006175654906702266
+ },
+ "il_nyquist_db": 16.321,
+ "seconds": 514.6,
+ "meta": {
+  "source": "Heck/Akinwale 802.3ck cabled backplane",
+  "files": {
+   "THRU": [
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p995m_updated/Cable_BKP_16dB_0p995m_thru1.s4p"
+   ],
+   "FEXT": [
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p995m_updated/Cable_BKP_16dB_0p995m_xtalk1_Fext.s4p",
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p995m_updated/Cable_BKP_16dB_0p995m_xtalk2_Fext.s4p",
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p995m_updated/Cable_BKP_16dB_0p995m_xtalk3_Fext.s4p"
+   ],
+   "NEXT": [
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p995m_updated/Cable_BKP_16dB_0p995m_xtalk4_Next.s4p",
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p995m_updated/Cable_BKP_16dB_0p995m_xtalk5_Next.s4p",
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p995m_updated/Cable_BKP_16dB_0p995m_xtalk6_Next.s4p",
+    "/Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p995m_updated/Cable_BKP_16dB_0p995m_xtalk7_Next.s4p"
+   ]
+  }
+ },
+ "tool": "PyChOpMarg 3.4.0 (unedited) via tools/exp40_com_config.py"
+}

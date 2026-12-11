@@ -1,3 +1,50 @@
 {"job": "heck_28dB_0p575m_more_isi", "dfe": "fixed12", "com_db": 0.772, "case_coms_db": [2.103, 0.772], "il_nyquist_db": 28.811, "seconds": 507.6}
 {"job": "heck_28dB_0p575m", "dfe": "fixed12", "com_db": 1.061, "case_coms_db": [2.545, 1.061], "il_nyquist_db": 28.994, "seconds": 513.4}
 {"job": "heck_16dB_0p575m_more_isi", "dfe": "fixed12", "com_db": 4.129, "case_coms_db": [5.059, 4.129], "il_nyquist_db": 15.171, "seconds": 549.3}
+{"job": "heck_16dB_0p575m", "dfe": "fixed12", "com_db": 5.005, "case_coms_db": [5.898, 5.005], "il_nyquist_db": 16.557, "seconds": 536.1}
+{"job": "heck_20dB_0p575m", "dfe": "fixed12", "com_db": 3.876, "case_coms_db": [5.433, 3.876], "il_nyquist_db": 19.761, "seconds": 489.4}
+{"job": "heck_20dB_0p995m_updated", "dfe": "fixed12", "com_db": 3.931, "case_coms_db": [5.163, 3.931], "il_nyquist_db": 19.941, "seconds": 551.0}
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/concurrent/futures/process.py", line 261, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/concurrent/futures/process.py", line 210, in _process_chunk
+    return [fn(*args) for args in chunk]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/concurrent/futures/process.py", line 210, in <listcomp>
+    return [fn(*args) for args in chunk]
+            ^^^^^^^^^
+  File "/Users/kamil/decode-chassis/tools/exp40_com.py", line 115, in _run
+    return run_job(*jd)
+           ^^^^^^^^^^^^
+  File "/Users/kamil/decode-chassis/tools/exp40_com.py", line 56, in run_job
+    chans = heck_channels(*CALIB[job])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kamil/decode-chassis/tools/exp40_com.py", line 32, in heck_channels
+    raise FileNotFoundError(d)
+FileNotFoundError: /Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_28dB/Cable_BKP_28dB_0p995m_updated
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kamil/decode-chassis/tools/exp40_com.py", line 119, in <module>
+    main(sys.argv[1:])
+  File "/Users/kamil/decode-chassis/tools/exp40_com.py", line 109, in main
+    for res in ex.map(_run, todo):
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/concurrent/futures/process.py", line 620, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.11/3.11.15_3/Frameworks/Python.framework/Versions/3.11/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+FileNotFoundError: /Users/kamil/decode-chassis/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_28dB/Cable_BKP_28dB_0p995m_updated

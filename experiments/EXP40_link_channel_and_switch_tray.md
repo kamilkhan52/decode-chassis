@@ -70,3 +70,28 @@ record the decision and leave the evaluator unchanged.
 ## Budget
 
 COM: about 40 jobs × 5–10 min, three at a time on the Mac (under 7 CPU-hours), 0 GPU. Switch tray: seconds.
+
+## Result (a): switch tray (2026-12-10 23:45 PT; `tools/exp40_switch_tray.py`, `tools/exp40_v55_rescore.py`)
+
+Both switched leaders route 384 lanes, 768 twinax pairs, into one 1U tray. Relief options B (2U switch box, two package
+rows per compute tray) and C (1U at 1.33× NVL72 pair density) cost nothing in the model. Option A (two 1U fabric trays,
+host moved onto a compute tray), with whole 256-lane chips priced, pays for 512 lanes instead of 384 plus 10% of the
+enclosure: +$18.3k per chassis at mid lane price ($10.7k low, $44.8k high) [estimate, `results/EXP40/switch_tray.json`].
+Holding throughput fixed, the four-year-cost factor is 0.924 (GDDR7) and 0.947 (custom) at mid, and 0.870 and 0.900 at the
+high lane price. **The gate triggered** (−7.6% > 5%), so the rule went into the evaluator as **v5.5**
+(`model/chassis.py` `paid_switch_lanes`, `extra_switch_trays`; `search/evaluator.py` `SWITCH_TRAY_RULE`; tests in
+`tests/test_exp40_switch_tray.py`; earlier tools pin it off and reproduce their numbers; 227 tests pass).
+
+Evaluator re-score of the EXP37 fixed leaders [model, `results/EXP40/v55_rescore.json`]:
+
+| Design | search score v5.4 → v5.5 | held-out v5.4 → v5.5 | fabric parts |
+|---|---|---|---|
+| GDDR7 switched | 0.5001 → 0.4575 (−8.5%) | 0.4496 → 0.4112 | $53.4k → $71.2k |
+| custom 1×2 switched | 0.5243 → 0.4928 (−6.0%) | 0.4651 → 0.4372 | $53.4k → $71.2k |
+| direct fabrics (all six) | unchanged | unchanged | unchanged |
+
+Scaling the AISim-corrected scores by the same factors gives GDDR7 0.532 and custom 0.454× HGX B300 per four-year dollar
+(from 0.5818 and 0.4831) [model on sim]. GDDR7 still leads custom by 17%. EXP37's direct-fabric retention rises: the custom
+folded torus keeps **89.9%** of the switched search score (gate 90%) and 105% of the held-out score; the GDDR7 torus keeps 76.4%,
+and its replayed 0.4516 is 85% of the rescaled switched 0.532. K1's "keep the switch" ruling now rests on a 0.1-point margin
+for the custom torus, which needs its own traffic replay. The rule is a bound: a buildable two-row tray would remove it.

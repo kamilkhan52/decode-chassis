@@ -1,0 +1,156 @@
+{
+ "inputs": {
+  "switch_usd_per_lane": {
+   "low": 81,
+   "mid": 139,
+   "high": 344
+  },
+  "mechanical_usd": {
+   "low": 3000,
+   "mid": 5000,
+   "high": 8000
+  },
+  "used_lanes": 384,
+  "whole_chip_lanes_option_A": 512,
+  "extra_tray_fraction_of_mechanical": 0.1
+ },
+ "leaders": {
+  "gddr7": {
+   "four_year_usd_mid": 221540,
+   "fabric_usd_mid": 53376,
+   "hook_score": 0.5818,
+   "by_lane_price": {
+    "low": {
+     "four_year_usd": 199268,
+     "A_per_lane": {
+      "delta_usd": 300,
+      "score_factor": 0.9985
+     },
+     "A_whole_chips": {
+      "delta_usd": 10668,
+      "score_factor": 0.9492
+     },
+     "B_2U_switch_two_rows": {
+      "delta_usd": 0,
+      "score_factor": 1.0
+     },
+     "C_dense_1U": {
+      "delta_usd": 0,
+      "score_factor": 1.0
+     }
+    },
+    "mid": {
+     "four_year_usd": 221540,
+     "A_per_lane": {
+      "delta_usd": 500,
+      "score_factor": 0.9977
+     },
+     "A_whole_chips": {
+      "delta_usd": 18292,
+      "score_factor": 0.9237
+     },
+     "B_2U_switch_two_rows": {
+      "delta_usd": 0,
+      "score_factor": 1.0
+     },
+     "C_dense_1U": {
+      "delta_usd": 0,
+      "score_factor": 1.0
+     }
+    },
+    "high": {
+     "four_year_usd": 300260,
+     "A_per_lane": {
+      "delta_usd": 800,
+      "score_factor": 0.9973
+     },
+     "A_whole_chips": {
+      "delta_usd": 44832,
+      "score_factor": 0.8701
+     },
+     "B_2U_switch_two_rows": {
+      "delta_usd": 0,
+      "score_factor": 1.0
+     },
+     "C_dense_1U": {
+      "delta_usd": 0,
+      "score_factor": 1.0
+     }
+    }
+   },
+   "hook_score_A_whole_chips_mid": 0.5374,
+   "hook_score_A_per_lane_mid": 0.5805
+  },
+  "custom_dram": {
+   "four_year_usd_mid": 323458,
+   "fabric_usd_mid": 53376,
+   "hook_score": 0.4831,
+   "by_lane_price": {
+    "low": {
+     "four_year_usd": 301186,
+     "A_per_lane": {
+      "delta_usd": 300,
+      "score_factor": 0.999
+     },
+     "A_whole_chips": {
+      "delta_usd": 10668,
+      "score_factor": 0.9658
+     },
+     "B_2U_switch_two_rows": {
+      "delta_usd": 0,
+      "score_factor": 1.0
+     },
+     "C_dense_1U": {
+      "delta_usd": 0,
+      "score_factor": 1.0
+     }
+    },
+    "mid": {
+     "four_year_usd": 323458,
+     "A_per_lane": {
+      "delta_usd": 500,
+      "score_factor": 0.9985
+     },
+     "A_whole_chips": {
+      "delta_usd": 18292,
+      "score_factor": 0.9465
+     },
+     "B_2U_switch_two_rows": {
+      "delta_usd": 0,
+      "score_factor": 1.0
+     },
+     "C_dense_1U": {
+      "delta_usd": 0,
+      "score_factor": 1.0
+     }
+    },
+    "high": {
+     "four_year_usd": 402178,
+     "A_per_lane": {
+      "delta_usd": 800,
+      "score_factor": 0.998
+     },
+     "A_whole_chips": {
+      "delta_usd": 44832,
+      "score_factor": 0.8997
+     },
+     "B_2U_switch_two_rows": {
+      "delta_usd": 0,
+      "score_factor": 1.0
+     },
+     "C_dense_1U": {
+      "delta_usd": 0,
+      "score_factor": 1.0
+     }
+    }
+   },
+   "hook_score_A_whole_chips_mid": 0.4573,
+   "hook_score_A_per_lane_mid": 0.4824
+  }
+ },
+ "gate": {
+  "rule": "add a paid-lane rule if option A with whole chips moves either leader by > 5% at mid",
+  "worst_mid_change": 0.0763,
+  "triggered": true
+ }
+}

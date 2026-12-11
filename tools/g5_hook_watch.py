@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import exp31_layouts as XL  # noqa: E402  (imports fidelity_run, which pins v5.1 and the term off; reset below)
 from search import device as dv  # noqa: E402
 from search import evaluator as E  # noqa: E402
+E.SWITCH_TRAY_RULE = False  # ran before evaluator v5.5's switch-tray rule (EXP40)
 from search import fidelity as F  # noqa: E402
 
 dv.RULESET = "v5.3"

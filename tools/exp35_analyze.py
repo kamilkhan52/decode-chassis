@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 import g5_hook_watch as W  # noqa: E402  (sets ruleset v5.3; the evaluator's serving term stays on = v5.4)
 from search import evaluator as E  # noqa: E402
+E.SWITCH_TRAY_RULE = False  # ran before evaluator v5.5's switch-tray rule (EXP40)
 
 SEEDS = {"gddr7": "a_gddr7_leader.py", "custom_dram:1x2": "b_custom_1x2_40x16.py",
          "custom_dram:1x1": "c_custom_1die_32x20.py", "gddr7+lpddr5x": "d_gddr7_lpddr5x.py"}

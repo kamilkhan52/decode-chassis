@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 from search import device as dv  # noqa: E402
 from search import evaluator as ev  # noqa: E402
+ev.SWITCH_TRAY_RULE = False  # ran before evaluator v5.5's switch-tray rule (EXP40)
 ev.SERVING_TERM = False  # EXP29 ran before the v5.4 serving term (EXP34)
 from s3_sensitivity import nre_adjusted  # noqa: E402
 

@@ -175,10 +175,10 @@ def build(d: Design, scen: str = "mid", I: dict = INPUTS, *,
         memory=n * mem_usd,
         boards=board_m2 * g(Y["board_usd_per_m2"]) + n * (chip_w + remote_w) * g(Y["vrm_usd_per_w"]),
         fabric=(direct_lane_links * g(F["direct"]["copper_usd_per_lane_link"]) if direct
-                else switch_lanes * g(F["switch_usd_per_lane"])),
+                else paid_switch_lanes(switch_lanes, F) * g(F["switch_usd_per_lane"])),
         host=g(Y["host_usd"]),
         power_cooling=power * g(Y["psu_cooling_usd_per_w"]),
-        mechanical=g(Y["mechanical_usd"]),
+        mechanical=g(Y["mechanical_usd"]) * (1 + SWITCH_TRAY_MECH_FRAC * extra_switch_trays(switch_lanes, F)),
     )
     if port:
         parts["memory_controllers"] = n * port["endpoint_usd"]
@@ -251,6 +251,30 @@ def skew_extra(t_attn: float, width: int, dpattn: bool, attn_tp, batch: float, c
         return 0.0
     n = max(batch / groups, 1.0)
     return t_attn * cv * expected_max_normal(groups) / math.sqrt(n)
+
+
+# EXP40 (Plan K3b(a), 2026-12-10): switch-tray rule, used when inputs["fabric"]["switch_tray_rule"] is true (evaluator
+# v5.5 sets it). EXP39 found that one 1U switch tray terminating 384 lanes needs 768 twinax pairs, 1.33x a GB200 NVL72
+# switch tray (576). Above SWITCH_TRAY_PAIRS pairs the fabric is split over extra 1U trays (the host moves onto a compute
+# tray), each with its own switch chip; chips are bought whole in SWITCH_CHIP_LANES-lane (25.6 Tb/s) steps and each
+# extra tray adds SWITCH_TRAY_MECH_FRAC of the enclosure allowance. Off (default) reproduces every earlier score.
+SWITCH_TRAY_PAIRS = 576
+SWITCH_CHIP_LANES = 256
+SWITCH_TRAY_MECH_FRAC = 0.10
+
+
+def extra_switch_trays(switch_lanes: int, F: dict) -> int:
+    if not F.get("switch_tray_rule") or switch_lanes <= 0:
+        return 0
+    return max(0, math.ceil(2 * switch_lanes / SWITCH_TRAY_PAIRS) - 1)
+
+
+def paid_switch_lanes(switch_lanes: int, F: dict) -> int:
+    if extra_switch_trays(switch_lanes, F) == 0:
+        return switch_lanes
+    trays = extra_switch_trays(switch_lanes, F) + 1
+    per_tray = math.ceil(switch_lanes / trays)
+    return trays * SWITCH_CHIP_LANES * math.ceil(per_tray / SWITCH_CHIP_LANES)
 
 
 EXCESS_TABLE = ROOT / "results" / "EXP32" / "excess_table.json"

@@ -97,6 +97,12 @@ GROUP_FLOOR = 20.0
 # term cut every family alike by about 3x (EXP34 post-hoc check, results/EXP34/v54_seeds.json).
 TERM_MAX_ISL = 32_768
 
+# Evaluator v5.5 (EXP40, 2026-12-10): switched fabrics above 576 twinax pairs per 1U switch tray (GB200 NVL72's) are split
+# over extra fabric trays with whole 256-lane switch chips and 10% more enclosure cost per extra tray
+# (model/chassis.py paid_switch_lanes). A bound: a 2U switch box with two package rows per compute tray would cost
+# nothing. False reproduces v5.4 and earlier.
+SWITCH_TRAY_RULE = True
+
 
 def serving_params(P):
     """Chassis step parameters with the v5.4 serving term switched on (when SERVING_TERM)."""
@@ -309,6 +315,7 @@ def build_design(d: dict, scen: str = "mid", price_shock: float = 1.0, price_sce
     energy_scen moves only the energy inputs; uncapped lifts the power cap (to measure power). None if infeasible."""
     import model.chassis as Ch
     I = copy.deepcopy(Ch.load_inputs(3))
+    I["fabric"]["switch_tray_rule"] = SWITCH_TRAY_RULE
     if d["memory"] == "custom_dram":
         from search.device import memory_entry
         x = memory_entry(d["device"], envelope())

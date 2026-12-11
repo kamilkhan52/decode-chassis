@@ -7,6 +7,7 @@ sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tools"))
 import exp31_layouts as XL          # imports fidelity_run, which pins v5.1 for EXP31's cache
 from search import device as dv
 from search import evaluator as E
+E.SWITCH_TRAY_RULE = False  # ran before evaluator v5.5's switch-tray rule (EXP40)
 from search import fidelity as F
 from exp30_split_grid import design
 from fidelity_run import write

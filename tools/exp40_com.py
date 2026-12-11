@@ -58,7 +58,11 @@ def run_job(job: str, dfe: str = "fixed12") -> dict:
     else:
         import exp40_routes
         chans, meta = exp40_routes.channels(job)
-    c = make_com(kr1(dfe), chans, n_procs=1)
+    if dfe == "fix":   # post-hoc corrected tool (addendum (d)): MATLAB cursor rule, Rx package order, noise cut-off,
+        from exp40_com_config_fix import kr1_float, make_com_fix   # floating DFE taps
+        c = make_com_fix(kr1_float(), chans, n_procs=1)
+    else:
+        c = make_com(kr1(dfe), chans, n_procs=1)
     com = float(c(opt_mode=OptMode.PRZF))
     r = c.com_rslts
     tx = [float(x) for x in c._tx_combs[c.tx_ix]]
@@ -93,6 +97,9 @@ def main(argv):
         jobs_n = int(argv[k + 1])
         argv = argv[:k] + argv[k + 2:]
     dfes = ["fixed12"]
+    if "--fix" in argv:
+        argv = [a for a in argv if a != "--fix"]
+        dfes = ["fix"]
     if "--tail40" in argv:
         argv = [a for a in argv if a != "--tail40"]
         dfes = ["fixed12", "tail40"]

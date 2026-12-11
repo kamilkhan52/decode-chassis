@@ -66,6 +66,8 @@ g_DC=-5, g_DC2=-2: post-cursors 19-25 are +0.020, +0.023, -0.013, -0.013, +0.014
 ISI power is 0.0003 h0^2 from pre-cursors, 0.0017 from taps 13-40, 0.0010 beyond 40 UI. The floating groups land
 on taps 19-21, 22-24 and 38-40 and take sigma_ISI from 1.24 to 0.85 mV: COM 4.21 -> 5.75 dB at the same EQ.
 At 28 dB the cursor rule dominated instead (cause 1), and floating taps add 0.36 dB (2.52 -> 2.88).
+The package round trip is not the only source: on the more-ISI 16 dB channel floating taps also add 1.25 dB at
+12 mm (5.10 -> 6.35), from the channel's own reflections beyond 12 UI; at 28 dB, 12 mm they add 0.16 dB.
 
 `tools/exp40_com_config_fix.py` adds floating taps (`kr1_float()`) the way MATLAB `floatingDFE()` (3498),
 `findbankloc()` (3326), `applyDFEbk()` (2428) and the tail-RSS block of `optimize_fom` (6214-6230) do: groups
@@ -113,9 +115,9 @@ three corrections; "fixed12" keeps 12 fixed taps, "float" is the sheet's 12 fixe
 | Channel | Package | Before | After, fixed12 | After, float | Published |
 |---|---|---|---|---|---|
 | 28dB_0p575m (IL 29.0) | 31/29 mm | 1.06 | 2.52 | **2.88** | 3.07 (COM 2.7, Li; 24 fixed or 12+float); ~3.08 (Healey, D1.1) |
-| 28dB_0p575m | 12 mm | 2.55 | FIX12_28_12 | **3.92** | none tabulated |
+| 28dB_0p575m | 12 mm | 2.55 | 3.76 | **3.92** | none tabulated |
 | 16dB_0p575m_more_isi (IL 15.2) | 31/29 mm | 4.13 | 4.21 | **5.75** | 5.75 (COM 2.95, Wu); 5.78-5.92 (Li); ~5.87 (Healey) |
-| 16dB_0p575m_more_isi | 12 mm | 5.06 | FIX12_16_12 | **6.35** | ~6.0 at Rx 15 mm (Healey, Tx 31 mm); 5.61 (COM 2.60, Johnston, other config) |
+| 16dB_0p575m_more_isi | 12 mm | 5.06 | 5.10 | **6.35** | ~6.0 at Rx 15 mm (Healey, Tx 31 mm); 5.61 (COM 2.60, Johnston, other config) |
 | 28dB_0p575m_more_isi (IL 28.8) | 31/29 mm | 0.77 | not run | **2.53** | 2.85 (COM 2.95, Wu; package case not stated); ~2.65 (COM 2.76, Ran) |
 | 28dB_0p575m_more_isi | 12 mm | 2.10 | not run | **3.62** | ~3.42 (Ran); 3.5 (Mellitz) |
 

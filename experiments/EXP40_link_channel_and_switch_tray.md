@@ -116,3 +116,17 @@ $53.4k (v5.4) or $71.2k (v5.5). This does not change the family order: GDDR7 swi
 chip of the GDDR7 one (24 against 12), so its torus links are wider and the expert shuffle loses less. Caveats as EXP37:
 uniform expert traffic, no retimers, no torus-specific collective software, AISim lacks attention imbalance across
 data-parallel groups (flatters every chassis alike).
+
+## Addendum (d), preregistered 2026-12-11 00:58 PT: corrected COM tool (post hoc)
+
+Gates T and S both failed (results below). A Fable 5.2 subagent traced the tool gap to four differences from MATLAB COM 3.70
+(`docs/lit/K3b_com_tool_gap.md`): PyChOpMarg's cursor rule (an absolute 1 mV Mueller-Muller tolerance that leaves an
+irreducible pre-cursor), the missing floating DFE taps, the receiver package segment order, and MATLAB's ±3.72σ noise
+cut-off. With all four corrected (`tools/exp40_com_config_fix.py`, upstream unedited) the tool gives 2.88 / 5.75 / 2.53 dB
+against published 3.07 / 5.75 / 2.85 (28 dB, 16 dB more-ISI, 28 dB more-ISI at 31/29 mm). That is within ±1.0 dB on both
+COM 2.95 channels, so **gate T passes post hoc with the corrected tool**. Re-run with it (runner mode `fix`): the four
+gate-S pairs (synthesised and real Intel 16 dB 0.575 m, 20 dB 0.575 m, 28 dB 0.575 m, 20 dB 0.995 m) and the four route
+classes at sourced central, sourced unfavourable, sourced unfavourable with blind-mate connectors, and screen-input
+unfavourable: 24 jobs. Ruling uses the preregistered thresholds (COM ≥ 3 dB at sourced unfavourable: supported; at sourced
+central only: in part; below 3 dB at sourced central: refuted), with the measured synthesis bias added if gate S fails
+pessimistically (raw values reported too). The first-tool route results remain as a relative ranking.

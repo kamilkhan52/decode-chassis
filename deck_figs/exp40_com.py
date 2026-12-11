@@ -37,24 +37,32 @@ def com(job, dfe="fixed12"):
 
 
 def fig_routes():
+    """Bars: route COM after the measured synthesis correction; black ticks: raw synthesised COM (conservative).
+    Orange line: the same tool's COM for the Intel 28 dB channel, which the task force's COM passes (3.07 dB)."""
     apply()
-    fig, ax = plt.subplots(figsize=(15, 7.6))
+    A = json.loads((D / "analysis.json").read_text())
+    rows = A["routes"]
+    fig, ax = plt.subplots(figsize=(15, 8.2))
     routes = list(ROUTE_NAMES)
     h = 0.16
     for k, (key, label, col) in enumerate(SCEN):
         ys = np.arange(len(routes)) + (k - 2) * h
-        vals = [com(f"r_{r}_{key}") for r in routes]
-        ys_ok = [y for y, v in zip(ys, vals) if v is not None]
-        ax.barh(ys_ok, [v for v in vals if v is not None], height=h * 0.92, color=col, label=label)
-    ref = com("heck_28dB_0p575m")
-    if ref is not None:
-        ax.axvline(ref, color=ORANGE, ls="--", lw=3)
-        ax.text(ref + 0.08, len(routes) - 0.45, "Intel 28 dB channel, same tool\n(published COM 3.07 dB: passes)",
-                color=ORANGE, fontsize=22, va="top")
+        for y, r in zip(ys, routes):
+            v = rows.get(f"r_{r}_{key}")
+            if v is None:
+                continue
+            ax.barh(y, v["com_corrected_tool_db"], height=h * 0.92, color=col,
+                    label=label if r == routes[0] else None)
+            ax.plot([v["com_synth_db"]] * 2, [y - h * 0.45, y + h * 0.45], color="black", lw=2.5)
+    ref = A["reference"]["tool_com_db"]
+    ax.axvline(ref, color=ORANGE, ls="--", lw=3)
+    ax.text(ref + 0.1, -0.62, "public 28 dB test channel, same tool:\nthe standard's tool passes it (3.07 dB)",
+            color=ORANGE, fontsize=22, va="bottom")
     ax.axvline(0, color=INK2, lw=1.5)
     ax.set_yticks(range(len(routes)), [ROUTE_NAMES[r] for r in routes])
-    ax.invert_yaxis()
+    ax.set_ylim(len(routes) - 0.5, -0.7)
     ax.set_xlabel("channel operating margin, this tool (dB)")
+    ax.plot([], [], color="black", lw=2.5, label="before synthesis correction")
     ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=22)
     save(fig, "exp40_route_com")
 

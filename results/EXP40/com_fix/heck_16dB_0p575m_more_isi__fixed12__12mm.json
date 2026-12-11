@@ -1,0 +1,42 @@
+{
+ "job": "heck_16dB_0p575m_more_isi",
+ "pkg_case": "12mm",
+ "dfe": "fixed12",
+ "com_db": 5.099,
+ "fom_db": 16.359,
+ "com_db_full_gaussian": 5.078,
+ "tx_ffe": {
+  "c(-3)": -0.02,
+  "c(-2)": 0.08,
+  "c(-1)": -0.24,
+  "c(1)": -0.06
+ },
+ "g_dc": -1.0,
+ "g_dc2": -2.0,
+ "n_fom_evals": 37980,
+ "dfe_taps": [
+  0.5691,
+  0.205,
+  0.1405,
+  0.061,
+  0.0519,
+  0.0342,
+  0.0096,
+  0.0347,
+  -0.0017,
+  -0.0255,
+  0.0189,
+  0.022
+ ],
+ "sigma_mV": {
+  "As": 14.7314,
+  "Ani": 8.19,
+  "sigma_ISI": 1.5536,
+  "sigma_XT": 0.5328,
+  "sigma_J": 0.4473,
+  "sigma_N": 0.4944,
+  "sigma_Tx": 1.0415
+ },
+ "seconds": 259,
+ "tool": "PyChOpMarg 3.4.0 (unedited) via tools/exp40_com_config_fix.py (cursor, rx_pkg, crest all on)"
+}

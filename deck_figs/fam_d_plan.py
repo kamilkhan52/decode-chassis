@@ -252,16 +252,16 @@ def fig_plan():
     fig = plt.figure(figsize=(17, 6.8))
     # top strip: Kamil's directions as chips, two rows
     from matplotlib.patches import FancyBboxPatch
-    axg = fig.add_axes([0.0, 0.62, 1.0, 0.38])
+    axg = fig.add_axes([0.0, 0.57, 1.0, 0.43])
     axg.set_xlim(0, 1700)
-    axg.set_ylim(262, 0)
+    axg.set_ylim(300, 0)
     axg.axis("off")
     # plain words, no codes (r1_visual 35); in plan order. G1b's outcome (EXP22: fails the robustness test)
     # is asserted from the plan line so the chip cannot outlive the result.
     short = {"G1 ": "split decode", "G1b": "harden the expert split", "G2 ": "memory over SerDes/CXL",
              "G3 ": "calibrated simulators", "G4 ": "simulator-checked scoring", "G5 ": "next search",
              "G5b": "read its results", "K1 ": "switchless fabrics", "K2 ": "faster DRAM die",
-             "K3 ": "layout and routing"}  # Kamil 6 Dec deck comments
+             "K3 ": "layout and routing", "K3b": "switch tray, link model"}  # Kamil 6 Dec deck comments
     item = {it["name"][:3]: it for it in gitems}
     if item["G1b"]["done"]:
         short["G1b"] = "harden the expert split: failed"
@@ -275,10 +275,18 @@ def fig_plan():
     if item["K2 "]["done"]:
         assert "fail reach" in item["K2 "]["text"], item["K2 "]["text"]
         short["K2 "] = "faster DRAM die: failed"
+    if item["K3 "]["done"]:
+        assert "screen in at central inputs" in item["K3 "]["text"], item["K3 "]["text"]
+        short["K3 "] = "routing: cables pass"
+    # r18: studies that failed or lost are drawn in the loss colour; the search and its reading share one chip
+    lost = {k for k in ("G1b", "K1 ", "K2 ") if item[k]["done"]}
+    if item["G5b"]["done"]:
+        short["G5 "] = "next search: GDDR7 ahead"
+        gitems = [it for it in gitems if it["name"][:3] != "G5b"]
     first_open = next((it["name"][:3] for it in gitems if not it["done"] and it["name"].startswith("K")), None)
     if first_open:
         short[first_open] = "next: " + short[first_open]
-    axg.text(10, 117, "Your\ndirections\n(first):", fontsize=26, weight="bold", color=INK, va="center",
+    axg.text(10, 150, "Your\ndirections\n(first):", fontsize=26, weight="bold", color=INK, va="center",
              linespacing=1.1)
     x, y = 235, 45
     rend = fig.canvas.get_renderer()
@@ -290,13 +298,13 @@ def fig_plan():
         if x + w > 1690:
             x, y = 235, y + 72
         t.set_position((x + 14, y))
-        c = BLUE if it["done"] else "white"
+        c = (RED if it["name"][:3] in lost else BLUE) if it["done"] else "white"
         axg.add_patch(FancyBboxPatch((x, y - 28), w, 56, boxstyle="round,pad=0,rounding_size=10", facecolor=c,
-                                     edgecolor=BLUE, lw=2.4, zorder=2))
+                                     edgecolor=c if it["done"] else BLUE, lw=2.4, zorder=2))
         x += w + 14
-    assert y <= 45 + 144, "G strip needs a fourth row"
+    assert y <= 45 + 216, "G strip needs a fifth row"
     # phase bars
-    ax = fig.add_axes([0.23, 0.02, 0.72, 0.58])
+    ax = fig.add_axes([0.23, 0.02, 0.72, 0.53])
     n = len(phases)
     for i, (name, items) in enumerate(phases):
         done = sum(it["done"] for it in items)

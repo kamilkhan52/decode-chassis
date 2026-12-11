@@ -103,3 +103,16 @@ The run stopped on its iteration budget: **150 successful proposer responses, 0 
 
 Prior: right (≤ +2–4% within families; no parity). The search confirms what the grid and v5.7 refinement found; the
 language is exhausted at this level. Deviation: the HBM3E island lost its family (above).
+
+### Addendum C: final-population replays (2026-12-11 04:50, Claude Opus 5.5)
+
+All replays done [sim, AISim, `results/EXP44/hook/hook.jsonl`, 20 rows; `tools/exp44_analyze.py` rerun 04:44].
+Search bests (checkpoint 150 and final population are the same designs) on DeepSeek-R1 real traffic: HBM4 iteration
+147 **0.576** (blend 0.860), GDDR7 via chiplets **0.517 / 0.516** (blend 0.616), all *below* their seeds (0.586, 0.550).
+HBM3E has no final-population design (evicted, above), so its seed's 0.661 stands as the best R1-on-traffic value.
+GDDR7 on the chip: no final-population or checkpoint-150 entry could be replayed (`ValueError: grouped attention needs
+attention data parallelism with >= 2 groups`: these layouts have a single attention group, which the AISim grouped
+table does not support); its seed's 0.469 stands, and its steady value (0.41 for the final entry) is below the seed's
+0.470, so nothing is lost. **Ruling unchanged:** R1 on traffic HBM3E 0.661, HBM4 0.586 (search best 0.576), chiplets
+0.550, GDDR7 0.469; no parity. Deck slides 61 and 64 need no number change; slide 61's line "Replays of the final
+population were still running" should read "final-population replays: no search best beats its seed on R1 traffic".

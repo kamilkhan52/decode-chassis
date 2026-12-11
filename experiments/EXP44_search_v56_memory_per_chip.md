@@ -72,6 +72,14 @@ seeds are illegal under it, so the islands are seeded from `search/seeds/v57/` (
 chiplets ≤ 32 devices 0.6375, chiplets 64 devices 0.7244, G5 leader 0.4201. Launch with `results/EXP44_launch.sh`
 (hook in v5.7 mode, `HOOK_EVALUATOR=v5.7`, reporting R1 on traffic alone). The search prompt states the perimeter rule.
 
+## Amendment 3 (2026-12-11 03:49 PT): launch
+
+A 2-iteration smoke test into a scratch directory (two proposer calls, both answered; scores 0.8435 and 0) checked the
+plumbing; it is not part of the run. Launched with `results/EXP44_launch.sh`, `OE_HOURS=0.85` (deadline about 04:40 PT,
+before the 05:00 nightly stop), evaluator v5.7 at the launch commit (findings 3 and 5 in; findings 6 and 8 open and
+handled by test 4's exploit screen: any top design using a 64-lane direct fabric is checked for cable pairs, and HBM4 at
+24 GB stacks is flagged as an unannounced part).
+
 ## Result
 
 Not run yet.

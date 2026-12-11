@@ -2,141 +2,209 @@
  "gddr7/switch": {
   "v5.4": {
    "combined_score": 0.5001,
-   "heldout": null,
+   "heldout": 0.4496,
    "fabric_usd": 53376,
    "mechanical_usd": 5000,
    "four_year_usd": 0
   },
   "v5.5": {
    "combined_score": 0.4575,
-   "heldout": null,
+   "heldout": 0.4112,
    "fabric_usd": 71168,
    "mechanical_usd": 5500,
    "four_year_usd": 0
   },
   "ratio_v55_v54": 0.9148,
+  "heldout_ratio_v55_v54": 0.9146,
   "hook_v54": 0.5818,
   "hook_v55_scaled": 0.5322
  },
  "gddr7/torus2d": {
   "v5.4": {
    "combined_score": 0.3495,
-   "heldout": null,
+   "heldout": 0.3814,
    "fabric_usd": 6144,
    "mechanical_usd": 5000,
    "four_year_usd": 0
   },
   "v5.5": {
    "combined_score": 0.3495,
-   "heldout": null,
+   "heldout": 0.3814,
    "fabric_usd": 6144,
    "mechanical_usd": 5000,
    "four_year_usd": 0
   },
-  "ratio_v55_v54": 1.0
+  "ratio_v55_v54": 1.0,
+  "heldout_ratio_v55_v54": 1.0,
+  "retention": {
+   "v5.4": {
+    "search": 0.6989,
+    "heldout": 0.8483
+   },
+   "v5.5": {
+    "search": 0.7639,
+    "heldout": 0.9275
+   }
+  }
  },
  "gddr7/mesh2d": {
   "v5.4": {
    "combined_score": 0.3081,
-   "heldout": null,
+   "heldout": 0.3419,
    "fabric_usd": 4992,
    "mechanical_usd": 5000,
    "four_year_usd": 0
   },
   "v5.5": {
    "combined_score": 0.3081,
-   "heldout": null,
+   "heldout": 0.3419,
    "fabric_usd": 4992,
    "mechanical_usd": 5000,
    "four_year_usd": 0
   },
-  "ratio_v55_v54": 1.0
+  "ratio_v55_v54": 1.0,
+  "heldout_ratio_v55_v54": 1.0,
+  "retention": {
+   "v5.4": {
+    "search": 0.6161,
+    "heldout": 0.7605
+   },
+   "v5.5": {
+    "search": 0.6734,
+    "heldout": 0.8315
+   }
+  }
  },
  "gddr7/fullmesh_groups": {
   "v5.4": {
    "combined_score": 0.2473,
-   "heldout": null,
+   "heldout": 0.0,
    "fabric_usd": 3584,
    "mechanical_usd": 5000,
    "four_year_usd": 0
   },
   "v5.5": {
    "combined_score": 0.2473,
-   "heldout": null,
+   "heldout": 0.0,
    "fabric_usd": 3584,
    "mechanical_usd": 5000,
    "four_year_usd": 0
   },
-  "ratio_v55_v54": 1.0
+  "ratio_v55_v54": 1.0,
+  "heldout_ratio_v55_v54": null,
+  "retention": {
+   "v5.4": {
+    "search": 0.4945,
+    "heldout": 0.0
+   },
+   "v5.5": {
+    "search": 0.5405,
+    "heldout": 0.0
+   }
+  }
  },
  "custom_dram/switch": {
   "v5.4": {
    "combined_score": 0.5243,
-   "heldout": null,
+   "heldout": 0.4651,
    "fabric_usd": 53376,
    "mechanical_usd": 5000,
    "four_year_usd": 0
   },
   "v5.5": {
    "combined_score": 0.4928,
-   "heldout": null,
+   "heldout": 0.4372,
    "fabric_usd": 71168,
    "mechanical_usd": 5500,
    "four_year_usd": 0
   },
   "ratio_v55_v54": 0.9399,
+  "heldout_ratio_v55_v54": 0.94,
   "hook_v54": 0.4831,
   "hook_v55_scaled": 0.4541
  },
  "custom_dram/torus2d": {
   "v5.4": {
    "combined_score": 0.443,
-   "heldout": null,
+   "heldout": 0.4603,
    "fabric_usd": 6144,
    "mechanical_usd": 5000,
    "four_year_usd": 0
   },
   "v5.5": {
    "combined_score": 0.443,
-   "heldout": null,
+   "heldout": 0.4603,
    "fabric_usd": 6144,
    "mechanical_usd": 5000,
    "four_year_usd": 0
   },
-  "ratio_v55_v54": 1.0
+  "ratio_v55_v54": 1.0,
+  "heldout_ratio_v55_v54": 1.0,
+  "retention": {
+   "v5.4": {
+    "search": 0.8449,
+    "heldout": 0.9897
+   },
+   "v5.5": {
+    "search": 0.8989,
+    "heldout": 1.0528
+   }
+  }
  },
  "custom_dram/mesh2d": {
   "v5.4": {
    "combined_score": 0.382,
-   "heldout": null,
+   "heldout": 0.3755,
    "fabric_usd": 4608,
    "mechanical_usd": 5000,
    "four_year_usd": 0
   },
   "v5.5": {
    "combined_score": 0.382,
-   "heldout": null,
+   "heldout": 0.3755,
    "fabric_usd": 4608,
    "mechanical_usd": 5000,
    "four_year_usd": 0
   },
-  "ratio_v55_v54": 1.0
+  "ratio_v55_v54": 1.0,
+  "heldout_ratio_v55_v54": 1.0,
+  "retention": {
+   "v5.4": {
+    "search": 0.7286,
+    "heldout": 0.8074
+   },
+   "v5.5": {
+    "search": 0.7752,
+    "heldout": 0.8589
+   }
+  }
  },
  "custom_dram/fullmesh_groups": {
   "v5.4": {
    "combined_score": 0.3913,
-   "heldout": null,
+   "heldout": 0.44,
    "fabric_usd": 5376,
    "mechanical_usd": 5000,
    "four_year_usd": 0
   },
   "v5.5": {
    "combined_score": 0.3913,
-   "heldout": null,
+   "heldout": 0.44,
    "fabric_usd": 5376,
    "mechanical_usd": 5000,
    "four_year_usd": 0
   },
-  "ratio_v55_v54": 1.0
+  "ratio_v55_v54": 1.0,
+  "heldout_ratio_v55_v54": 1.0,
+  "retention": {
+   "v5.4": {
+    "search": 0.7463,
+    "heldout": 0.946
+   },
+   "v5.5": {
+    "search": 0.794,
+    "heldout": 1.0064
+   }
+  }
  }
 }

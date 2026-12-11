@@ -319,5 +319,7 @@ The 24 GB HBM4 option stays; no rule change. Remaining from the review: finding 
 **Finding 6, cable pairs (03:55 PT) [estimate]: not binding.** The v5.7 HBM bests have 9 chips in 8 compute trays, so at most
 2 chips per tray. Even if every lane left its tray, a tray's rear carries ≤ 2 × 64 lanes × 2 pairs (transmit and receive) =
 256 twinax pairs, 0.44× the 576 pairs a 1U GB200 NVL72 switch tray carries (the reference of the v5.5 tray rule) and
-below EXP39's per-tray escape proxy scaled to 64 lanes. No rule added. Still open from finding 6: a channel-margin (COM)
-run on the 0.66 m torus wrap link and a placement check of a 3 × 3 or 3 × 4 grid within a 19-inch tray width.
+below EXP39's per-tray escape proxy scaled to 64 lanes. No rule added. The 0.66 m wrap link is bracketed by EXP40's
+synthesised channels at 0.62 m (folded torus, COM 4.22 dB raw at sourced unfavourable inputs) and 0.88–0.93 m (3.92–4.21
+dB), all above the 3 dB gate [sim, `results/EXP40/analysis.json`], so no new COM run is needed at 112G per lane. Still open
+from finding 6: a placement check of the 9-chip grid within a 19-inch tray width.

@@ -21,7 +21,7 @@ GROUPS = [("gddr7", "GDDR7\non the chip", BLUE_L, BLUE), ("gddr7_fanout", "GDDR7
 
 def fig_per_chip(name="exp43_per_chip"):
     apply()
-    fig, ax = plt.subplots(figsize=(17.6, 6.4))
+    fig, ax = plt.subplots(figsize=(14.0, 5.1))
     x, ticks, labels = 0.0, [], []
     for key, lab, face, edge in GROUPS:
         pts = A["curves"][key]
@@ -40,7 +40,7 @@ def fig_per_chip(name="exp43_per_chip"):
     ticks.append(x)
     labels.append("8.0")
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
-    ax.set_xticks(ticks, labels, fontsize=20)
+    ax.set_xticks(ticks, labels, fontsize=15.5)
     ax.set_xlabel("memory bandwidth per compute chip, TB/s", fontsize=26)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=26)
     ax.set_ylim(0, 1.5)
@@ -53,7 +53,7 @@ def fig_routes(name="exp43_routes"):
     apply()
     rows = [("gddr7", "GDDR7\non the chip", BLUE), ("gddr7_fanout", "GDDR7\nvia chiplets", BLUE),
             ("hbm3e", "HBM3E\nstacks", AMBER), ("hbm4", "HBM4\nstacks", AMBER)]
-    fig, ax = plt.subplots(figsize=(15.5, 6.2))
+    fig, ax = plt.subplots(figsize=(12.4, 4.96))
     w = 0.26
     for i, (key, lab, col) in enumerate(rows):
         r = A["routes"][key]
@@ -93,7 +93,7 @@ def fig_attach(name="exp43_attach"):
     R = A["routes"]
     panels = [("gddr7", "gddr7", "GDDR7 on the chip"), ("gddr7_fanout", "gddr7_fanout", "GDDR7 via chiplets"),
               ("hbm3e", "hbm3e", "HBM3E stacks on an interposer")]
-    fig, axes = plt.subplots(1, 3, figsize=(17.6, 6.6))
+    fig, axes = plt.subplots(1, 3, figsize=(15.0, 5.63))
     for ax, (rk, mk, title) in zip(axes, panels):
         r = R[rk]
         d = r["design"]

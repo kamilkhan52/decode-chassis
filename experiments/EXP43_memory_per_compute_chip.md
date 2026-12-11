@@ -206,3 +206,32 @@ Deviations: the first, partial grids ran before the independent review and are n
 and 36 were added and the local refinement (off-grid lanes up to 64) was added after the first HBM3E grid showed the
 best designs at the grid's lane limit. The pin-rate sensitivities (HBM3E 9.2, HBM4 11 Gb/s) are infeasible for the same
 design (power, die size) and were not re-optimised.
+
+## Addendum A result (2026-12-11 03:22 PT): real-traffic replays [sim, AISim; `results/EXP43/hook.json`]
+
+`tools/exp43_hook.py` and `tools/exp43_hook_extra.py`. Corrected = steady score without the serving term × the best
+layout's trace factor (method of EXP31/EXP33; the G5 GDDR7 leader replays at 0.532 on v5.5).
+
+| Design | Steady v5.6 | Without serving term | Best layout on traces | Factor | **Real traffic** |
+|---|---|---|---|---|---|
+| HBM3E, 12 chips × 8 stacks (best) | 0.997 | 1.110 | attention tensor-parallel in groups of 3 | 0.770 | **0.855** |
+| HBM3E, two logic dies (builds at unfavourable inputs) | 0.983 | 1.096 | two replicas of 6, tensor-parallel | 0.809 | **0.887** |
+| GDDR7 via chiplets, 9 chips × 64 devices (best) | 0.797 | 0.891 | one replica of 9, tensor-parallel | 0.787 | **0.701** |
+| GDDR7 via chiplets, 16 chips × 40 devices (builds at unfavourable inputs) | 0.667 | 0.831 | two replicas of 8, tensor-parallel | 1.115 | **0.926** |
+| GDDR7 via chiplets at Navi 31's as-built edge, 16 chips × 36 devices | 0.527 | 0.621 | four replicas of 4, tensor-parallel | 0.949 | **0.589** |
+| HBM4, 9 chips × 6 stacks (best and robust) | 1.015 | — | failed | — | not available |
+
+- By the addendum's rule (route best): HBM3E **partly supported on real traffic** (0.855 < 0.90); GDDR7 via chiplets
+  **partly** (0.701). The variants that build at unfavourable inputs score 0.887 and 0.926 (the latter above 0.90; a
+  variant, so not the rule's number). The two routes are not separated on real traffic (neither leads by 1.10×), both are
+  1.3–1.7× the G5 leader, and none reaches parity. With the as-built chiplet edge route G replays at 0.589, just under
+  the 0.60 bar and 1.11× the leader.
+- Every best layout on traces uses tensor-parallel attention or small replicas, not one attention group per chip: the
+  steady layouts with data-parallel attention lose 34–52% on traces (12 groups of 30 sequences, or 16 of 8). The steady
+  evaluator's serving term already charges this (0.997 against 1.110).
+- The 40-device variant's factor above 1 comes from an anchor layout the v5.4 group floor excludes (7.7 sequences per
+  group); its replayed layout (two replicas of 8 chips) is the number to trust, and it needs the adversarial check.
+- **HBM4 replays failed** twice with `KeyError: 'p90_tpot_ms'` in `tools/exp13_replay.py` (`goodput` → `at` →
+  `part_b`: a run at some concurrency returned no percentile), not yet diagnosed; HBM4 has no real-traffic number.
+- Priors: HBM3E 0.85–1.10 (right, low end); chiplets 0.55–0.70 (right for the best design; the 40-device variant is
+  above it). Known limit unchanged: the table provider has no data-parallel imbalance, which flatters chassis.

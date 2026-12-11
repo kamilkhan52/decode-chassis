@@ -295,8 +295,8 @@
    "flop_per_byte": 175.0,
    "fabric": "torus2d"
   },
-  "seconds": 181.1,
-  "error": "KeyError: 'p90_tpot_ms'"
+  "error": "KeyError: 'p90_tpot_ms'",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/kamil/decode-chassis/tools/exp43_hook_extra.py\", line 34, in <module>\n    h = hook(json.loads(json.dumps(A[\"routes\"][\"hbm4\"][\"design\"])), include_layout_rows=True)\n  File \"/Users/kamil/decode-chassis/tools/g5_hook_watch.py\", line 106, in hook\n    lay = XL.run_design(h, d)\n  File \"/Users/kamil/decode-chassis/tools/exp31_layouts.py\", line 104, in run_design\n    r = rp.goodput(str(p), tr, False, c0, include_runs=True)\n  File \"/Users/kamil/decode-chassis/tools/exp13_replay.py\", line 187, in goodput\n    lo, hi = (n, None) if ok(n) else (lo, n)\n  File \"/Users/kamil/decode-chassis/tools/exp13_replay.py\", line 178, in <lambda>\n    ok = lambda c: at(c)[\"median_tpot_ms\"] <= TPOT_MS\n  File \"/Users/kamil/decode-chassis/tools/exp13_replay.py\", line 176, in at\n    seen[c] = part_b(target, trace, [c], mean)[0]\n  File \"/Users/kamil/decode-chassis/tools/exp13_replay.py\", line 160, in part_b\n    rows.append(dict(run=name, concurrency=conc, median_tpot_ms=w[\"median_tpot_ms\"], p90_tpot_ms=w[\"p90_tpot_ms\"],\nKeyError: 'p90_tpot_ms'\n"
  },
  "hbm3e_robust": {
   "design": {
@@ -742,5 +742,146 @@
   },
   "seconds": 213.3,
   "error": "KeyError: 'p90_tpot_ms'"
+ },
+ "gddr7_fanout_edge_as_navi31": {
+  "design": {
+   "memory": "gddr7_fanout",
+   "pin_rate_gbps": 28.0,
+   "capacity_gb_per_unit": 4,
+   "units_per_chip": 36,
+   "serdes_lanes": 16,
+   "chips": 16,
+   "flop_per_byte": 300.0,
+   "logic_dies": 2
+  },
+  "hook_hash": "f42b194dcf8e19b8",
+  "v53": 0.621,
+  "anchor_layout": null,
+  "anchor_scale": 1.0,
+  "best_layout": "w4_ep1_tp4",
+  "best_factor": 0.9487266015989606,
+  "corrected": 0.5892,
+  "layouts": [
+   {
+    "layout": "w16_ep16_dp2",
+    "steady_tok_s": 4343.049833620087,
+    "steady_rel": 1.0,
+    "grouped": true,
+    "seqs_per_group": 15.510892248146108,
+    "traces": {
+     "conv": {
+      "trace_tok_s": 1988.9585187721264,
+      "concurrency": 59,
+      "window_share": 0.8130692325659431,
+      "qualified": true,
+      "factor": 0.7679041298652275
+     },
+     "tool": {
+      "trace_tok_s": 2093.587395222426,
+      "concurrency": 61,
+      "window_share": 0.7332525770751024,
+      "qualified": true,
+      "factor": 0.6841971414011595
+     }
+    },
+    "factor": 0.7248433006684503
+   },
+   {
+    "layout": "w16_ep16_dp4",
+    "steady_tok_s": 3970.061803671584,
+    "steady_rel": 0.9141184088975548,
+    "grouped": true,
+    "seqs_per_group": 28.35758427519246,
+    "traces": {
+     "conv": {
+      "trace_tok_s": 2392.21995552305,
+      "concurrency": 71,
+      "window_share": 0.8009973972097219,
+      "qualified": true,
+      "factor": 0.9235967296724825
+     },
+     "tool": {
+      "trace_tok_s": 2602.5342406820946,
+      "concurrency": 77,
+      "window_share": 0.7148279967198573,
+      "qualified": true,
+      "factor": 0.8505240774456172
+     }
+    },
+    "factor": 0.886307653378034
+   },
+   {
+    "layout": "w16_ep16_dp1",
+    "steady_tok_s": 3446.2982517620203,
+    "steady_rel": 0.7935203103321077,
+    "grouped": true,
+    "seqs_per_group": 6.154103998175282,
+    "traces": {
+     "conv": {
+      "trace_tok_s": 1016.1647208556619,
+      "concurrency": 30,
+      "window_share": 0.8685849830227623,
+      "qualified": true,
+      "factor": 0.3923244644891507
+     },
+     "tool": {
+      "trace_tok_s": 1084.9078400530911,
+      "concurrency": 32,
+      "window_share": 0.7965471294975922,
+      "qualified": true,
+      "factor": 0.3545545051245254
+     }
+    },
+    "factor": 0.3729616687478692
+   },
+   {
+    "layout": "w8_ep1_tp8",
+    "steady_tok_s": 3018.670101334347,
+    "steady_rel": 0.6950576707562615,
+    "grouped": false,
+    "seqs_per_group": 43.12385850089713,
+    "traces": {
+     "conv": {
+      "trace_tok_s": 2443.1965658729227,
+      "concurrency": 72,
+      "window_share": 0.8326098064080307,
+      "qualified": true,
+      "factor": 0.9432779594441139
+     },
+     "tool": {
+      "trace_tok_s": 2581.6816160140315,
+      "concurrency": 76,
+      "window_share": 0.7804086735241146,
+      "qualified": true,
+      "factor": 0.8437093124058781
+     }
+    },
+    "factor": 0.8921055983291514
+   },
+   {
+    "layout": "w4_ep1_tp4",
+    "steady_tok_s": 2913.350259298667,
+    "steady_rel": 0.6708074673115794,
+    "grouped": false,
+    "seqs_per_group": 20.80964469591287,
+    "traces": {
+     "conv": {
+      "trace_tok_s": 2631.3852824300425,
+      "concurrency": 77,
+      "window_share": 0.8225602198644988,
+      "qualified": true,
+      "factor": 1.0159345238089967
+     },
+     "tool": {
+      "trace_tok_s": 2710.9797697373265,
+      "concurrency": 79,
+      "window_share": 0.7598207007424493,
+      "qualified": true,
+      "factor": 0.8859647383641183
+     }
+    },
+    "factor": 0.9487266015989606
+   }
+  ]
  }
 }

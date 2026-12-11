@@ -247,3 +247,40 @@ layout's trace factor (method of EXP31/EXP33; the G5 GDDR7 leader replays at 0.5
   reported best, so the HBM4 refinement did not search two logic dies at that point; the gap is 0.9%.
 - Priors: HBM3E 0.85–1.10 (right, low end); chiplets 0.55–0.70 (right for the best design; the 40-device variant is
   above it). Known limit unchanged: the table provider has no data-parallel imbalance, which flatters chassis.
+
+## Addendum B (2026-12-11 03:50 PT): fresh adversarial review and novelty check
+
+A fresh agent (Claude Fable 5.2, no earlier context; brief and full text in
+`results/EXP43/adversarial_review_2026-12-11.md`) tried to break the headline. **Verdict: survives with corrections.**
+Triage (each finding checked against the code before acceptance):
+
+| # | Finding | Severity | Checked | Effect | Action |
+|---|---|---|---|---|---|
+| 1 | The "real traffic" number multiplies the **four-workload** steady score (serving term off) by a replay factor measured on **DeepSeek-R1 traces only** (`tools/g5_hook_watch.py`, as in EXP31/33/35/40). For R1 alone (R1 steady ratio × same factor; `tools/exp43_r1_only.py` → `results/EXP43/r1_only.json`): HBM3E **0.666** (robust 0.661), HBM4 **0.610** (0.688), chiplets **0.597** (40 devices 0.735; as-built edge 0.479) | major | reproduced exactly | the blend is not "real traffic for R1"; R1 on traffic is 0.48–0.74 | Accepted. Report both; the blend label becomes "four workloads, R1 traffic factor". Same caveat applies to every earlier hook number (G5 leader 0.532) |
+| 2 | The 1.115 factor behind 0.926 is partly an anchoring artefact (anchor layout 16 groups × 7.7 sequences, below the evaluator's own floor of 20; its slowest-mode synthetic denominator is 6–7% below balanced, against 0.2–2.6% for HBM3E) | major | plausible, not rerun | 0.926 → 0.75–0.87 | Accepted: 0.926 is withdrawn as a headline; quote 0.75–0.87 |
+| 3 | Energy basis: the chassis pays energy at its mid-input draw (10.95 kW for HBM3E), the B300 at its 14 kW rating (`search/evaluator.py` energy term) | major | to verify in code | on provisioned power for both: HBM3E 0.931, HBM4 0.939, chiplets 0.725 (reviewer) | Next session: decide the basis (both rated or both drawn), as evaluator v5.7, re-score all families |
+| 4 | Chiplet edge 1.6 mm per device needs 1.9× Navi 31's escape density on the chiplet's outer edge; no floorplan | major (route G) | agrees with the note's own caveat | at the as-built 3.05 mm: 0.53 steady, 0.59 blend, 0.48 R1 | Route G headline uses the as-built edge until a floorplan exists |
+| 5 | HBM stacks and SerDes are never charged on the same die perimeter: best HBM3E needs 109.1 mm on 105.9 mm | minor–major | to verify | HBM3E best legal ≈ 0.947 (two dies at 0.983 fit) | Next session: joint perimeter rule in v5.7 |
+| 6 | 64 lanes is the language bound, not a sourced limit; 32 lanes gives HBM3E 0.8825; the torus has 768 twinax pairs (tray rule covers switched fabrics only); wrap links 0.66 m have no COM run; a 3 × 4 grid at 0.22 m pitch is wider than a 19-inch tray | minor | — | — | v5.7: apply the pair-count rule to direct fabrics; COM run on the wrap link; layout check |
+| 7 | 64 GDDR7 devices fit as one ring on two board sides, but a dedicated x32 channel per device on both sides at 28 Gb/s is unproven (the shipping 96 GB clamshell card shares controllers) | minor | — | — | Caveat in the route G text |
+| 8 | Interposer not binding (2,003 mm²); thermal load B300-like; no public 24 GB HBM4 stack (at 36 GB the HBM4 best is 1.004); 2026 HBM output is pre-sold | minor | — | HBM4 ≈ 1.00 | HBM4 at 36 GB in v5.7 |
+
+**Combined (reviewer's estimate, not yet re-scored):** HBM3E steady about 0.92 with findings 3 and 5; on R1 traffic about
+0.62–0.67. GDDR7 via chiplets about 0.48–0.50 steady with findings 3 and 4.
+
+**Novelty.** The HBM route is prior art in shipping products: AWS Trn2 (16 Trainium2 chips, 96 GiB HBM and 2.9 TB/s
+each, on a 2D torus) is essentially the HBM design; Microsoft Maia 200 (inference, 216 GB HBM3E, direct links) and Google
+Ironwood (192 GB, 7.37 TB/s per chip, 3D torus) are the same shape. What may be new: (a) memory-interface chiplets to put
+40–64 commodity GDDR7 devices behind one compute die for decode (mechanism known from Navi 31 and Eliyan; the least
+established part), and (b) the quantitative result that the score rises with memory per compute chip because attention
+groups stop spanning chips.
+
+**Also found this session (not adopted).** A neighbourhood check around the HBM4 best (logic dies 1–2, chips ± 3, stacks
+up to 8, 125–250 FLOP/byte, 48/64 lanes) finds 1.081 at 7 stacks × 9 chips, one die, 150 FLOP/byte (the grid had stack
+counts 1/2/3/4/6 only). It sits exactly where finding 5's unenforced joint perimeter rule would bite, so it is recorded,
+not reported, until v5.7. HBM3E's neighbourhood has nothing above 0.997.
+
+**Ruling after review.** Steady: HBM reaches about 0.92–0.98 × B300 per four-year $ at a seller's margin of 0.5, a design
+that shipping hyperscaler accelerators already embody. DeepSeek-R1 on real traffic: 0.61–0.74 for every route; none near
+parity. The chassis hypothesis in Kamil's terms (cheap commodity memory spread over many chips) is not supported; the
+best commodity route (GDDR7 via chiplets at the as-built edge) is about 0.48–0.59.

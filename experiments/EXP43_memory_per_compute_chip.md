@@ -310,3 +310,8 @@ Findings 5, 6 and 8 (joint perimeter, pair rule for direct fabrics, 36 GB HBM4) 
 
 Caveats: HBM3E's and the chiplets' bests sit at the neighbourhood's 300 FLOP/byte edge; HBM4 uses a 24 GB stack, which
 the reviewer found no public part for (36 GB is open, finding 8). These are now the EXP44 seeds (`search/seeds/v57/`).
+
+**Finding 8 resolved (03:53 PT): 24 GB HBM4 is a public part.** Samsung's commercial HBM4 announcement (2026-02-12)
+gives 12-high stacks of 24 GB to 36 GB [vendor spec, https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4;
+also https://www.techpowerup.com/346274/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing].
+The 24 GB HBM4 option stays; no rule change. Remaining from the review: finding 6 (cable pairs for direct fabrics).

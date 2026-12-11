@@ -103,9 +103,20 @@ def run_design(name, d):
         for tr in S["traces"]:
             r = rp.goodput(str(p), tr, False, c0, include_runs=True)
             share = (r.get("selected") or {}).get("window_share")
+            fallback = False
+            if r.get("window_capped") and (share or 0) < F.WINDOW_MIN:
+                # Latency never bound before the trace ran out (capacity-bound layout: throughput flat, TPOT flat).
+                # Use the best run that meets TPOT and has a qualifying window (EXP43 HBM4, 2026-12-11; this path
+                # crashed before, so earlier results are unchanged).
+                good = [x for x in r["runs"].values() if x["median_tpot_ms"] <= rp.TPOT_MS
+                        and (x.get("window_share") or 0) >= F.WINDOW_MIN]
+                if good:
+                    b = max(good, key=lambda x: x["output_tok_s"])
+                    r = dict(r, output_tok_s=b["output_tok_s"], concurrency=b["concurrency"], selected=b)
+                    share, fallback = b["window_share"], True
             g = F.gpu_reference(tr)
             per[tr] = dict(trace_tok_s=r["output_tok_s"], concurrency=r["concurrency"], window_share=share,
-                           qualified=(share or 0) >= F.WINDOW_MIN,
+                           qualified=(share or 0) >= F.WINDOW_MIN, capacity_bound_fallback=fallback,
                            factor=r["output_tok_s"] / synth[tr] / g["factor"])
         q = [x["factor"] for x in per.values() if x["qualified"] and x["factor"] > 0]
         rows.append(dict(layout=layout_tag(L), steady_tok_s=L["tok_s"], steady_rel=L["tok_s"] / best,

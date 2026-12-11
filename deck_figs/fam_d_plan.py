@@ -278,6 +278,9 @@ def fig_plan():
     if item["K3 "]["done"]:
         assert "screen in at central inputs" in item["K3 "]["text"], item["K3 "]["text"]
         short["K3 "] = "routing: cables pass"
+    if item["K3b"]["done"]:   # EXP40 (11 Dec): links pass the link-level check; the tray costs 6-9 %
+        assert "COM" in item["K3b"]["text"], item["K3b"]["text"]
+        short["K3b"] = "switch tray, link check"
     # r18: studies that failed or lost are drawn in the loss colour; the search and its reading share one chip
     lost = {k for k in ("G1b", "K1 ", "K2 ") if item[k]["done"]}
     if item["G5b"]["done"]:

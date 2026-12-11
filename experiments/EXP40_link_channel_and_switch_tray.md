@@ -130,3 +130,23 @@ classes at sourced central, sourced unfavourable, sourced unfavourable with blin
 unfavourable: 24 jobs. Ruling uses the preregistered thresholds (COM ≥ 3 dB at sourced unfavourable: supported; at sourced
 central only: in part; below 3 dB at sourced central: refuted), with the measured synthesis bias added if gate S fails
 pessimistically (raw values reported too). The first-tool route results remain as a relative ranking.
+
+## Result (b), first tool (2026-12-11 00:05–00:55 PT; `results/EXP40/com/*__fixed12.json`, `tools/exp40_analyze.py`)
+
+**Gate T failed.** With the preregistered adaptation (12 fixed DFE taps), PyChOpMarg read 0.77 / 4.13 / 1.06 dB on the three
+Intel channels with published COM (2.85 / 5.75 / 3.07): 1.6–2.1 dB low [sim]. A 40-tap DFE bound added only 0.33 dB
+(28 dB channel: 1.39), so the missing floating taps were not the main cause. Fable 5.2 diagnosis: addendum (d).
+
+**Gate S failed twice.** Synthesis v1 (vias and connectors as pure shunt capacitors sized to their loss, so all their loss
+was reflection, about −9 dB return loss each) gave the 16 dB Intel channel −0.47 dB against 5.0 dB for the real file;
+the v1 array on Cashew was cancelled and its four results set aside (`com_v1_invalid/` on Cashew). Synthesis v2 (dissipative
+element loss plus the COM board-model discontinuities, 29 fF and 19 fF, return loss 18–23 dB) is pessimistic on all four
+pairs: real − synthesised = +1.87, +1.45, +1.67, +1.05 dB at 16.6, 19.8, 19.9 and 29.0 dB of loss. So the synthesised
+routes are conservative; the analysis adds the measured bias, interpolated in loss, and reports both values.
+
+First-tool route ranking (bias-corrected, the same tool's Intel 28 dB channel = 1.06 dB, which MATLAB COM passes at 3.07):
+switch spoke 5.39 / 4.22 / 2.70 / 0.90 dB at sourced central / sourced unfavourable / unfavourable with blind-mate connectors
+/ screen-input unfavourable (29.2 dB of channel loss); full-mesh run 5.11 / 4.51 / – / 1.10; torus and mesh higher where
+run. Every route beats the passing public channel at sourced inputs, including with blind-mate connectors; at the EXP39
+screen's unfavourable inputs the switch spoke falls just below it (0.90 against 1.06) [sim, relative]. The array was
+cancelled at 20 of 36 jobs in favour of the corrected tool.

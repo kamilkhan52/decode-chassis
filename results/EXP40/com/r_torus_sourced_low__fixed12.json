@@ -1,0 +1,64 @@
+{
+ "job": "r_torus_sourced_low",
+ "dfe": "fixed12",
+ "com_db": 2.806,
+ "case_coms_db": [
+  2.992,
+  2.806
+ ],
+ "worst_case": "31/29 mm",
+ "fom_db": 13.891,
+ "tx_ffe": {
+  "c(-3)": 0.0,
+  "c(-2)": 0.02,
+  "c(-1)": -0.14,
+  "c(1)": -0.04000000000000001
+ },
+ "g_dc": -9.0,
+ "g_dc2": -1.0,
+ "dfe_taps": [
+  0.3,
+  0.05,
+  0.0416,
+  0.031,
+  0.0271,
+  0.0225,
+  0.0159,
+  0.0123,
+  0.0098,
+  0.0078,
+  0.0064,
+  0.0052
+ ],
+ "sigma_v": {
+  "As": 0.014157971794420306,
+  "Ani": 0.01025,
+  "sigma_ISI": 0.002527527414852516,
+  "sigma_XT": 0.00022847319318132942,
+  "sigma_J": 0.0003490638781886438,
+  "sigma_N": 0.0003652647506498699,
+  "sigma_Tx": 0.001000918444276518
+ },
+ "il_nyquist_db": 9.571,
+ "seconds": 707.1,
+ "meta": {
+  "kind": "route",
+  "route": {
+   "ROUTES": [
+    "gddr7",
+    "torus2d",
+    "T01C1",
+    "T03C1"
+   ],
+   "twinax_mm": 621.17,
+   "host_pcb_mm": 126.0,
+   "crosses_trays": "True"
+  },
+  "loss_set": "sourced",
+  "scen": "low",
+  "serviceable_mates": 0,
+  "synth_il_db": 9.571,
+  "crosstalk_from": "Cable_BKP_20dB_0p575m"
+ },
+ "tool": "PyChOpMarg 3.4.0 (unedited) via tools/exp40_com_config.py"
+}

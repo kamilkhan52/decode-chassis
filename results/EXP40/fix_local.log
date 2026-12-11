@@ -1,0 +1,8 @@
+{"job": "r_switch_sourced_high_svc", "dfe": "fix", "com_db": 2.938, "case_coms_db": [2.938, 3.388], "il_nyquist_db": 24.005, "seconds": 527.4}
+{"job": "r_fullmesh_sourced_high_svc", "dfe": "fix", "com_db": 3.274, "case_coms_db": [3.274, 3.849], "il_nyquist_db": 22.856, "seconds": 530.8}
+{"job": "r_torus_sourced_high_svc", "dfe": "fix", "com_db": 3.557, "case_coms_db": [3.557, 4.208], "il_nyquist_db": 20.321, "seconds": 567.4}
+{"job": "r_mesh_sourced_high_svc", "dfe": "fix", "com_db": 3.635, "case_coms_db": [3.635, 4.251], "il_nyquist_db": 20.028, "seconds": 506.7}
+{"job": "r_switch_cfg_high", "dfe": "fix", "com_db": 2.004, "case_coms_db": [2.058, 2.004], "il_nyquist_db": 29.208, "seconds": 539.0}
+{"job": "r_fullmesh_cfg_high", "dfe": "fix", "com_db": 2.545, "case_coms_db": [2.545, 2.734], "il_nyquist_db": 27.78, "seconds": 530.5}
+{"job": "r_torus_cfg_high", "dfe": "fix", "com_db": 3.466, "case_coms_db": [3.466, 4.152], "il_nyquist_db": 23.395, "seconds": 509.2}
+{"job": "r_mesh_cfg_high", "dfe": "fix", "com_db": 3.635, "case_coms_db": [3.635, 4.265], "il_nyquist_db": 22.718, "seconds": 500.9}

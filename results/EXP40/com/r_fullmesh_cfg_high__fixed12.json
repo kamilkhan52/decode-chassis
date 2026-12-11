@@ -1,0 +1,64 @@
+{
+ "job": "r_fullmesh_cfg_high",
+ "dfe": "fixed12",
+ "com_db": -0.035,
+ "case_coms_db": [
+  1.629,
+  -0.035
+ ],
+ "worst_case": "31/29 mm",
+ "fom_db": 10.722,
+ "tx_ffe": {
+  "c(-3)": 0.0,
+  "c(-2)": 0.02,
+  "c(-1)": -0.14,
+  "c(1)": 0.0
+ },
+ "g_dc": -16.0,
+ "g_dc2": -3.0,
+ "dfe_taps": [
+  0.7449,
+  0.2133,
+  0.0629,
+  0.0357,
+  0.0342,
+  0.0329,
+  0.0284,
+  0.0237,
+  0.0196,
+  0.0161,
+  0.0132,
+  0.0107
+ ],
+ "sigma_v": {
+  "As": 0.0034283453115942415,
+  "Ani": 0.0034420586928406187,
+  "sigma_ISI": 0.0008493735982728264,
+  "sigma_XT": 0.00023672966420050452,
+  "sigma_J": 9.299277672098044e-05,
+  "sigma_N": 0.0003411997413951901,
+  "sigma_Tx": 0.0002423718669277166
+ },
+ "il_nyquist_db": 27.78,
+ "seconds": 625.1,
+ "meta": {
+  "kind": "route",
+  "route": {
+   "ROUTES": [
+    "gddr7",
+    "fullmesh_groups",
+    "T01C1",
+    "T02C4"
+   ],
+   "twinax_mm": 934.26,
+   "host_pcb_mm": 126.0,
+   "crosses_trays": "True"
+  },
+  "loss_set": "cfg",
+  "scen": "high",
+  "serviceable_mates": 0,
+  "synth_il_db": 27.78,
+  "crosstalk_from": "Cable_BKP_20dB_0p995m_updated"
+ },
+ "tool": "PyChOpMarg 3.4.0 (unedited) via tools/exp40_com_config.py"
+}

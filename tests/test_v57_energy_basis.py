@@ -7,6 +7,13 @@ import pytest
 
 from search import evaluator as ev
 
+
+
+@pytest.fixture(autouse=True)
+def _energy_only(monkeypatch):
+    monkeypatch.setattr(ev, "JOINT_PERIMETER", False)          # isolate the energy rule from the perimeter rule
+
+
 A = json.loads((pathlib.Path(__file__).resolve().parents[1] / "results/EXP43/analysis.json").read_text())
 
 
@@ -26,3 +33,12 @@ def test_provisioned_basis_lowers_score_by_the_energy_share(monkeypatch):
     c0 = r0["price_usd"] + r0["power_kw"] * ev.PER_KW_4YR
     c1 = r1["price_usd"] + r1["power_kw_provisioned"] * ev.PER_KW_4YR
     assert r1["combined_score"] == pytest.approx(r0["combined_score"] * c0 / c1, rel=2e-3)
+
+
+def test_joint_perimeter_rejects_hbm3e_best(monkeypatch):
+    """Finding 5: 8 stacks x 11 mm + 64 lanes x 0.33 mm (109 mm) exceed 0.85 of the ~701 mm2 die's perimeter (90 mm);
+    four stacks and 32 lanes on the same die fit."""
+    monkeypatch.setattr(ev, "JOINT_PERIMETER", True)
+    d = json.loads(json.dumps(A["routes"]["hbm3e"]["design"]))
+    assert ev.build_design(dict(d))[0] is None
+    assert ev.build_design(dict(d, units_per_chip=4, serdes_lanes=32))[0] is not None

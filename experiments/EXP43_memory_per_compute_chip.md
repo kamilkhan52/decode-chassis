@@ -248,7 +248,7 @@ layout's trace factor (method of EXP31/EXP33; the G5 GDDR7 leader replays at 0.5
 - Priors: HBM3E 0.85–1.10 (right, low end); chiplets 0.55–0.70 (right for the best design; the 40-device variant is
   above it). Known limit unchanged: the table provider has no data-parallel imbalance, which flatters chassis.
 
-## Addendum B (2026-12-11 03:50 PT): fresh adversarial review and novelty check
+## Addendum B (2026-12-11 03:37 PT): fresh adversarial review and novelty check
 
 A fresh agent (Claude Fable 5.2, no earlier context; brief and full text in
 `results/EXP43/adversarial_review_2026-12-11.md`) tried to break the headline. **Verdict: survives with corrections.**
@@ -285,7 +285,7 @@ that shipping hyperscaler accelerators already embody. DeepSeek-R1 on real traff
 parity. The chassis hypothesis in Kamil's terms (cheap commodity memory spread over many chips) is not supported; the
 best commodity route (GDDR7 via chiplets at the as-built edge) is about 0.48–0.59.
 
-**Finding 3 applied as evaluator v5.7 (2026-12-11 03:50 PT).** `search/evaluator.py` `ENERGY_ON_PROVISIONED = True`: the
+**Finding 3 applied as evaluator v5.7 (2026-12-11 03:40 PT).** `search/evaluator.py` `ENERGY_ON_PROVISIONED = True`: the
 chassis pays energy and facility on its provisioned power (unfavourable energy inputs, full load), as the B300 pays on its
 14 kW rating; symmetric and GPU-favourable. Tools that reproduce earlier results pin it off (EXP29–43 tools, hook);
 tests `tests/test_v57_energy_basis.py`, 247 pass. Re-score (`tools/v57_energy_rescore.py` →

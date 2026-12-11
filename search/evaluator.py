@@ -108,6 +108,11 @@ SWITCH_TRAY_RULE = True
 # Symmetric and GPU-favourable. False reproduces v5.6 and earlier (chassis charged at its mid-input draw).
 ENERGY_ON_PROVISIONED = True
 
+# Evaluator v5.7 (EXP43 adversarial review, finding 5): HBM stacks and SerDes lanes share one logic-die edge. The stacks'
+# adjacent edge plus the lanes' shoreline must fit the usable share (0.85) of the logic perimeter. v5.6 checked the stacks
+# against the whole perimeter and the lanes only in the die-growth rule, never together. False reproduces v5.6.
+JOINT_PERIMETER = True
+
 
 def serving_params(P):
     """Chassis step parameters with the v5.4 serving term switched on (when SERVING_TERM)."""
@@ -469,6 +474,11 @@ def _in_package(b0: dict, D, d: dict, I: dict, scen: str, ps: str):
     perimeter = 4 * math.sqrt(logic_mm2) * (split_perimeter_ratio("1x2") if k > 1 else 1.0)
     if u * pk.get("adjacent_mm_per_unit", 0.0) > perimeter:
         return None
+    if JOINT_PERIMETER and pk.get("adjacent_mm_per_unit"):
+        lanes = d["serdes_lanes"] if d["chips"] > 1 else 0
+        need = u * pk["adjacent_mm_per_unit"] + lanes * Ch._pick(I["fabric"]["serdes_shoreline_mm"], scen)
+        if need > perimeter * S["usable_perimeter"]:
+            return None
     attaches = math.ceil(u * pk["attaches_per_unit"]) + k
     y = pk["attach_yield"][ps] ** attaches
     S["package_usd"][scen] = (S["package_usd"][scen] * (1 + SPLIT_ASSEMBLY * (k - 1)) + pkg_mm2 * pk["usd_per_mm2"][scen]

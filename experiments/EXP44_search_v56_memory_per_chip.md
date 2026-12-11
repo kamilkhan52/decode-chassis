@@ -58,7 +58,7 @@ layout re-pick, which family leads, and does any design reach parity on real tra
 The search finds at most +2–4% within families (EXP35 found +0.29% on a grid-covered language); HBM stays the steady
 leader and the hook-corrected scores stay below 1.0 (HBM3E about 0.86–0.89, as EXP43's replays).
 
-## Amendment 1 (2026-12-11 03:52 PT, before launch)
+## Amendment 1 (2026-12-11 03:40 PT, before launch)
 
 Evaluator v5.7 energy basis applied (EXP43 addendum B, finding 3). Seed scores on v5.7 (`results/EXP43/v57_energy_rescore.json`):
 HBM3E 0.931, HBM4 0.939, chiplets ≤ 32 devices 0.638, chiplets 64 devices 0.724, G5 leader 0.420. Before launch the

@@ -24,6 +24,7 @@ for k, d in designs.items():
     row = {}
     for on in (False, True):
         E.ENERGY_ON_PROVISIONED = on
+        E.JOINT_PERIMETER = False  # energy-only comparison; perimeter rule in tools/v57_refine.py
         r = E.score(json.loads(json.dumps(d)))
         row["v57" if on else "v56"] = r["combined_score"]
         row.update(power_kw=r.get("power_kw"), power_kw_provisioned=r.get("power_kw_provisioned"),

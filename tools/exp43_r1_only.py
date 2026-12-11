@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 from search import evaluator as E  # noqa: E402
 E.ENERGY_ON_PROVISIONED = False  # EXP43 ran on v5.6: chassis energy at its mid-input draw (v5.7 moved it to provisioned power)
+E.JOINT_PERIMETER = False  # EXP43 ran on v5.6 (v5.7 adds the joint HBM + SerDes perimeter rule)
 from exp43_analyze import patched  # noqa: E402
 
 H = json.loads((ROOT / "results" / "EXP43" / "hook.json").read_text())

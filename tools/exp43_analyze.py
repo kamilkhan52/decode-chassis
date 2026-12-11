@@ -19,6 +19,7 @@ F_GPU = 1.546            # EXP42: B300 measured / model on DeepSeek-R1 (the upli
 
 from search import evaluator as E  # noqa: E402
 E.ENERGY_ON_PROVISIONED = False  # EXP43 ran on v5.6: chassis energy at its mid-input draw (v5.7 moved it to provisioned power)
+E.JOINT_PERIMETER = False  # EXP43 ran on v5.6 (v5.7 adds the joint HBM + SerDes perimeter rule)
 import model.chassis as Ch  # noqa: E402
 
 

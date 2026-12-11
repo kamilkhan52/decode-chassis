@@ -4,6 +4,13 @@ import pytest
 from search import evaluator as ev
 
 
+
+@pytest.fixture(autouse=True)
+def _v56_perimeter(monkeypatch):
+    """These tests pin v5.6 package rules (v5.7 adds the joint HBM + SerDes perimeter check, tests/test_v57_*)."""
+    monkeypatch.setattr(ev, "JOINT_PERIMETER", False)
+
+
 def _d(memory="hbm3e", **kw):
     d = dict(memory=memory, pin_rate_gbps=8.0, capacity_gb_per_unit=36, units_per_chip=8, serdes_lanes=16, chips=8,
              flop_per_byte=250.0)

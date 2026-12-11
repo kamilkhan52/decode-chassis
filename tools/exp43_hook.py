@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from g5_hook_watch import hook  # noqa: E402
 from search import evaluator as _E  # noqa: E402
 _E.ENERGY_ON_PROVISIONED = False  # EXP43 ran on v5.6: chassis energy at its mid-input draw (v5.7 moved it to provisioned power)
+_E.JOINT_PERIMETER = False  # EXP43 ran on v5.6
 
 A = json.loads((ROOT / "results" / "EXP43" / "analysis.json").read_text())
 OUT = ROOT / "results" / "EXP43" / "hook.json"

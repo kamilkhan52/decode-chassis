@@ -25,19 +25,26 @@ def main():
                 E.SWITCH_TRAY_RULE = on
                 s = E.score(E.validate(d))
                 b, _ = E.build_design(E.validate(d))
-                row[v] = {"combined_score": s["combined_score"], "heldout": s.get("heldout_score"),
+                h = E.score(E.validate(d), E.HELDOUT)
+                row[v] = {"combined_score": s["combined_score"], "heldout": h["combined_score"],
                           "fabric_usd": round(b["parts"]["fabric"]), "mechanical_usd": round(b["parts"]["mechanical"]),
                           "four_year_usd": round(b.get("four_year_usd", 0) or 0)}
             row["ratio_v55_v54"] = round(row["v5.5"]["combined_score"] / row["v5.4"]["combined_score"], 4)
+            row["heldout_ratio_v55_v54"] = round(row["v5.5"]["heldout"] / row["v5.4"]["heldout"], 4)
             if fab == "switch":
                 row["hook_v54"] = HOOK[fam]
                 row["hook_v55_scaled"] = round(HOOK[fam] * row["ratio_v55_v54"], 4)
             out[f"{fam}/{fab}"] = row
     E.SWITCH_TRAY_RULE = True
+    for fam in ("gddr7", "custom_dram"):   # K1 retention of each direct fabric against the switch, per version
+        for fab in ("torus2d", "mesh2d", "fullmesh_groups"):
+            r, sw = out[f"{fam}/{fab}"], out[f"{fam}/switch"]
+            r["retention"] = {v: {"search": round(r[v]["combined_score"] / sw[v]["combined_score"], 4),
+                                  "heldout": round(r[v]["heldout"] / sw[v]["heldout"], 4)} for v in ("v5.4", "v5.5")}
     (ROOT / "results" / "EXP40" / "v55_rescore.json").write_text(json.dumps(out, indent=1))
     for k, r in out.items():
         print(k, r["v5.4"]["combined_score"], "->", r["v5.5"]["combined_score"], r["ratio_v55_v54"],
-              r["v5.4"]["fabric_usd"], "->", r["v5.5"]["fabric_usd"], r.get("hook_v55_scaled", ""))
+              r["v5.4"]["fabric_usd"], "->", r["v5.5"]["fabric_usd"], r.get("hook_v55_scaled", ""), r.get("retention", ""))
 
 
 if __name__ == "__main__":

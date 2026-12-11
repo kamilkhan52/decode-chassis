@@ -231,6 +231,20 @@ def main():
         print(route, json.dumps({k: out["routes"][route][k] for k in ("combined_score", "design", "price_usd", "vs_nvl72",
                                                                         "heldout", "tok_per_tbs")}), flush=True)
         print("  sens", json.dumps(out["routes"][route]["sensitivities"]), flush=True)
+    # Memory price per TB/s of bandwidth at mid 2026 prices, smallest capacity per unit [model inputs]
+    I = Ch.load_inputs(3)["memory"]
+    mp = {}
+    for mem, rate, cap in (("gddr7", 30.0, 3), ("gddr7_fanout", 28.0, 3), ("hbm3e", 8.0, 24), ("hbm4", 8.0, 24)):
+        tbs = E.MEM[mem]["bits"] * rate / 8 / 1e3
+        at_cost = cap * I[mem]["usd_per_gb"]["mid"] / tbs
+        pk = I[mem].get("package")
+        row = dict(gb_per_unit=cap, tbs_per_unit=tbs, memory_at_cost_usd_per_tbs=round(at_cost))
+        if pk:
+            row["attach_parts_usd_per_tbs"] = round(pk["unit_usd"]["mid"] / tbs)
+            if pk["memory_margin"]:      # eight stacks plus one die: yield 0.9815^9, then the seller's margin 0.5
+                row["as_sold_in_module_usd_per_tbs"] = round(at_cost / pk["attach_yield"]["mid"] ** 9 / 0.5)
+        mp[mem] = row
+    out["memory_usd_per_tbs"] = mp
     for name, c in a41["chassis"].items():      # the two G5 leaders on the same axis
         d = c["design"]
         r = sc(d)

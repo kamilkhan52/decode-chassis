@@ -15,8 +15,8 @@ from style import AMBER, BLUE, BLUE_L, INK, INK2, LIGHT, ORANGE, RES, apply, plt
 
 A = json.loads((RES / "EXP43" / "analysis.json").read_text())
 AMBER_L = "#f6dcae"
-GROUPS = [("gddr7", "GDDR7 on the chip", BLUE_L, BLUE), ("gddr7_fanout", "GDDR7 via chiplets", BLUE, BLUE),
-          ("hbm3e", "HBM3E stacks", AMBER_L, AMBER), ("hbm4", "HBM4 stacks", AMBER, AMBER)]
+GROUPS = [("gddr7", "GDDR7\non the chip", BLUE_L, BLUE), ("gddr7_fanout", "GDDR7\nvia chiplets", BLUE, BLUE),
+          ("hbm3e", "HBM3E\nstacks", AMBER_L, AMBER), ("hbm4", "HBM4\nstacks", AMBER, AMBER)]
 
 
 def fig_per_chip(name="exp43_per_chip"):
@@ -32,25 +32,26 @@ def fig_per_chip(name="exp43_per_chip"):
         labels += [f"{p['bw_per_chip_tbs']:.1f}" if p["bw_per_chip_tbs"] < 10 else f"{p['bw_per_chip_tbs']:.0f}" for p in pts]
         i = int(np.argmax(ys))
         ax.text(xs[i], ys[i] + 0.025, f"{ys[i]:.2f}", ha="center", va="bottom", fontsize=24, color=INK)
-        ax.text((xs[0] + xs[-1]) / 2, 1.19, lab, ha="center", va="bottom", fontsize=24, color=INK2)
+        ax.text((xs[0] + xs[-1]) / 2, 1.2, lab, ha="center", va="bottom", fontsize=24, color=INK2)
         x = xs[-1] + 1.9
     ax.bar([x], [1.0], 0.78, color=ORANGE, edgecolor=ORANGE, linewidth=2)
     ax.text(x, 1.025, "1.00", ha="center", va="bottom", fontsize=24, color=INK)
-    ax.text(x, 1.19, "B300", ha="center", va="bottom", fontsize=24, color=INK2)
+    ax.text(x, 1.2, "HGX\nB300", ha="center", va="bottom", fontsize=24, color=INK2)
     ticks.append(x)
     labels.append("8.0")
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
     ax.set_xticks(ticks, labels, fontsize=20)
     ax.set_xlabel("memory bandwidth per compute chip, TB/s", fontsize=26)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=26)
-    ax.set_ylim(0, 1.34)
-    ax.set_xlim(-0.8, x + 0.8)
+    ax.set_ylim(0, 1.5)
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.set_xlim(-0.8, x + 1.0)
     save(fig, name)
 
 
 def fig_routes(name="exp43_routes"):
     apply()
-    rows = [("leader_gddr7_switch", "GDDR7\non the chip", BLUE), ("gddr7_fanout", "GDDR7\nvia chiplets", BLUE),
+    rows = [("gddr7", "GDDR7\non the chip", BLUE), ("gddr7_fanout", "GDDR7\nvia chiplets", BLUE),
             ("hbm3e", "HBM3E\nstacks", AMBER), ("hbm4", "HBM4\nstacks", AMBER)]
     fig, ax = plt.subplots(figsize=(15.5, 6.2))
     w = 0.26
@@ -68,7 +69,7 @@ def fig_routes(name="exp43_routes"):
     ax.set_xticks(list(range(n)) + [n], [lab for _, lab, _ in rows] + ["HGX\nB300"], fontsize=24)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=26)
     top = max(A["routes"][k]["sensitivities"]["evaluated_as_b300_measured"] for k, _, _ in rows)
-    ax.set_ylim(0, max(1.3, top * 1.18))
+    ax.set_ylim(0, max(1.3, top * 1.5))
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(facecolor=INK2, alpha=1.0, label="as scored"),
                        Patch(facecolor=INK2, alpha=0.55, label="scored like the B300 model"),
@@ -90,7 +91,7 @@ def fig_attach(name="exp43_attach"):
     apply()
     I = yaml.safe_load((REPO / "data" / "chassis_inputs_v3.yaml").read_text())["memory"]
     R = A["routes"]
-    panels = [("leader_gddr7_switch", "gddr7", "GDDR7 on the chip"), ("gddr7_fanout", "gddr7_fanout", "GDDR7 via chiplets"),
+    panels = [("gddr7", "gddr7", "GDDR7 on the chip"), ("gddr7_fanout", "gddr7_fanout", "GDDR7 via chiplets"),
               ("hbm3e", "hbm3e", "HBM3E stacks on an interposer")]
     fig, axes = plt.subplots(1, 3, figsize=(17.6, 6.6))
     for ax, (rk, mk, title) in zip(axes, panels):
@@ -114,7 +115,7 @@ def fig_attach(name="exp43_attach"):
             ext_w = max(w, per * (fp + 1.5)) / 2 + 3
             ext_h = h / 2 + fp + 5
             ax.add_patch(Rectangle((-ext_w, -ext_h), 2 * ext_w, 2 * ext_h, facecolor="none", edgecolor=MUTED, lw=2, ls="--"))
-            lim = max(ext_w, ext_h) + 6
+            lim = max(ext_w, ext_h) + 12
         else:
             dev_w, dev_h = 14.0, 12.0                       # GDDR7 package outline, as chassis_inputs board note
             if mk == "gddr7_fanout":                         # chiplets: 25 mm2 at aspect 2.5, short side to the die
@@ -131,19 +132,20 @@ def fig_attach(name="exp43_attach"):
                 inner = max(w, h) / 2 + ch + 9
             else:
                 inner = max(w, h) / 2 + 9
+            inner = max(inner, 2 * (dev_w + 1.5))            # room for four devices per side in the first ring
             placed, ring = 0, 0
             while placed < u:
                 rad = inner + ring * (dev_h + 3)
-                per_side = max(1, int((2 * rad) // (dev_w + 1.5)))
-                for s in range(4):
-                    for i in range(per_side):
-                        if placed >= u:
-                            break
-                        t = (i - (per_side - 1) / 2) * (dev_w + 1.5)
-                        cx, cy = [(t, rad + dev_h / 2), (rad + dev_h / 2, t), (t, -rad - dev_h / 2), (-rad - dev_h / 2, t)][s]
-                        ww, hh = (dev_w, dev_h) if s % 2 == 0 else (dev_h, dev_w)
+                cap = max(1, int((2 * rad) // (dev_w + 1.5)))
+                n_ring = min(u - placed, 4 * cap)
+                counts = [n_ring // 4 + (1 if s_ < n_ring % 4 else 0) for s_ in range(4)]
+                for s_, n in enumerate(counts):
+                    for i in range(n):
+                        t = (i - (n - 1) / 2) * (dev_w + 1.5)
+                        cx, cy = [(t, rad + dev_h / 2), (rad + dev_h / 2, t), (t, -rad - dev_h / 2), (-rad - dev_h / 2, t)][s_]
+                        ww, hh = (dev_w, dev_h) if s_ % 2 == 0 else (dev_h, dev_w)
                         ax.add_patch(Rectangle((cx - ww / 2, cy - hh / 2), ww, hh, facecolor="#e6e5df", edgecolor=INK2, lw=1.5))
-                        placed += 1
+                placed += n_ring
                 ring += 1
             lim = inner + ring * (dev_h + 3) + 4
         ax.set_xlim(-lim, lim)

@@ -337,6 +337,8 @@ def test_r11_language_cannot_exceed_liquid_ceiling():
 
     commodity = []
     for kind, spec in ev.MEM.items():
+        if kind in ev.IN_PACKAGE:      # v5.6: these can exceed the bound; score() rejects them (test_exp43 below)
+            continue
         pin_rate = ENV[spec["rate"]]["high"] * spec.get("rate_scale", 1)
         commodity.append(memory_delta(inputs["memory"][kind], spec["bits"] * pin_rate / 8))
     custom = []

@@ -118,3 +118,91 @@ Reported, not changed (deviations from nothing; the preregistered rule stays the
 Navi 31's as-built edge (3.05 mm per device) and at the custom-DRAM route's attach yield (0.998 per die instead of
 0.9815); any route G design above 32 devices per chip is flagged for unproven board reach; price shocks scale HBM like
 commodity DRAM.
+
+## Result (2026-12-11 02:50 PT; steady evaluator v5.6; the replay of addendum A follows below)
+
+Runs: `tools/exp43_grid.py` (54,336 designs: HBM3E 13,320, HBM4 11,160, GDDR7 via chiplets 27,264, GDDR7 on the chip
+2,592; 33,048 legal) → `results/EXP43/grid_*.jsonl`; `tools/exp43_analyze.py` (each step's grid best refined locally:
+chips ± 2, FLOP per byte ± 50, lanes up to the language's 64, both fabrics) → `results/EXP43/analysis.json`. Figures:
+`deck_figs/exp43_memory_per_chip.py`. Regression: the two G5 leaders score 0.4575 and 0.443 (custom torus) as before.
+Cost cross-check (method 4): a B200-like module (8 × 24 GB HBM3E, two logic dies) costs $5,593 before margin against
+Epoch AI's $6,250 (−10.5%, inside ±30%).
+
+**Score rises with memory per compute chip on every route** (tokens per four-year $ ÷ HGX B300, best legal design per
+step) [model]:
+
+| Route | Memory per chip → score |
+|---|---|
+| GDDR7 on the chip (4 / 8 / 12 / 16 devices; 0.4–1.9 TB/s) | 0.12 / 0.32 / 0.43 / **0.54** |
+| GDDR7 via chiplets (16 … 64 devices; 1.8–7.2 TB/s) | 0.46 / 0.60 / 0.66 / 0.67 / 0.70 (32) / 0.74 / 0.73 / 0.78 / 0.80 / **0.80** (64) |
+| HBM3E stacks (1 / 2 / 3 / 4 / 6 / 8; 1.0–8.2 TB/s) | 0.29 / 0.58 / 0.71 / 0.82 / 0.95 / **1.00** |
+| HBM4 stacks (1 / 2 / 3 / 4 / 6; 2.0–12.3 TB/s) | 0.42 / 0.66 / 0.81 / 0.89 / **1.02** |
+
+(The refinement also lifts plain GDDR7 from the G5 leader's 0.4575 to 0.536 with a 64-lane torus; not replayed, and
+EXP37's GDDR7 torus replayed below its switch, so the leader stays the reference for plain GDDR7.)
+
+Best design per route [model, `analysis.json` routes]:
+
+| | HBM3E | HBM4 | GDDR7 via chiplets | G5 GDDR7 leader |
+|---|---|---|---|---|
+| Design | 12 chips × 8 stacks × 24 GB, 250 FLOP/B, 64-lane torus | 9 × 6 stacks × 24 GB, 175 FLOP/B, 64-lane torus | 9 chips × 64 devices × 3 GB, two logic dies, 300 FLOP/B, 64-lane torus | 32 × 16 × 4 GB, 12-lane switch |
+| Search score ÷ B300 | **0.997** | **1.015** | **0.797** | 0.4575 |
+| ÷ GB300 NVL72 | 0.991 | 1.009 | 0.792 | 0.529 |
+| Held-out workloads | 0.954 | 0.970 | 0.719 | 0.411 |
+| Prices low / high | 1.26 / 0.81 | 1.52 / 0.82 | 1.11 / 0.53 | — |
+| Per workload (R1 / Qwen3 / Llama / V3.2 128k) | 0.69 / 1.06 / 1.22 / 1.11 | 0.68 / 1.49 / 1.40 / 0.75 | 0.62 / 0.76 / 0.97 / 0.89 | 0.38 / 0.40 / 0.51 / 0.57 |
+| Price, power (provisioned) | $182k, 10.9 (13.75) kW | $180k, 9.2 (12.3) kW | $157k, 10.0 (13.5) kW | $176k, 10.6 (13.98) kW |
+| Bandwidth, capacity | 98 TB/s, 2.3 TB | 111 TB/s, 1.3 TB | 65 TB/s, 1.7 TB | 61 TB/s, 2.0 TB |
+| Builds at unfavourable inputs | no (variant with two logic dies: 0.983) | no (variant: 1.024) | no (variant, 40 devices: 0.667) | yes |
+| R1 tokens/s per TB/s | 155 | 130 | 185 | 133 |
+
+**Why it works (layouts in `analysis.json`).** With 7–12 TB/s behind each chip, every chip is its own attention group:
+DeepSeek-R1 runs expert-parallel over 9–12 chips with no tensor-parallel attention (the G5 leader needs 4-way), so the
+per-layer all-reduces disappear (collective time 14.9 → 6.9 ms per step, fixed 10.8 → 9.0 ms). Fewer chips also make a
+64-lane torus cheap ($9–12k of fabric against $71k of switch) and cut package and board count. The best designs do not
+turn bandwidth into many more tokens (R1 133 → 155–185 tokens/s per TB/s; B300's model 458): they stay at 175–300 FLOP
+per byte, attention remains compute-bound on R1 (16–25 ms of the 28.6 ms), and they win by buying more bandwidth per
+dollar and per watt (HBM3E 3.9 pJ/bit against GDDR7's 6.5). R1 is the weakest workload on every route (0.62–0.69).
+
+**HBM is not the expensive memory per unit of bandwidth** [model inputs, `memory_usd_per_tbs`]: at 2026 contract
+prices a 24 GB HBM3E stack is $352 per TB/s at cost, GDDR7 (3 GB) $375, HBM4 $375. Sold inside a module (package
+yield 0.845, seller's margin 0.5) HBM3E is $832 per TB/s. The HBM routes reach parity only at that margin: seller's
+margin 0 → 1.36, 0.5 → 1.00, 0.65 → 0.81 (public MI355X street ÷ cost implies 0.60–0.71), 0.75 → 0.65. Memory at cost
+(margin on the logic only): 1.22.
+
+**Route G depends on two estimates.** (a) The compute-die edge per device (1.6 mm): at Navi 31's as-built 3.05 mm the
+best design scores **0.527** (36 devices, two logic dies; still builds at unfavourable inputs). (b) Board reach: above
+32 devices per chip the GDDR7 devices need a second ring; the best design with ≤ 32 devices scores **0.70** (20 chips
+× 32 devices, one die). Package cost and yield at their unfavourable values: 0.62; chiplet attach yield as the
+custom-DRAM route (0.998): 0.81; GDDR7 sold with the chip maker's margin: 0.70. Its best design has a package yield of
+0.53 (33 attaches at 0.9815), which is the preregistered rule and may be harsh for small dies.
+
+**Evaluation asymmetries (as EXP42).** Scored like B300's own model (no busiest-group charge, memory efficiency 0.762):
+HBM3E 1.33, HBM4 1.22, GDDR7 via chiplets 1.06, G5 leader 0.61. With the GPU's measured uplift (×1.546) as well:
+2.05 / 1.88 / 1.63 / 0.95. Compute energy at what B300 demonstrates (0.161 W per TFLOP/s): +3–5%.
+
+**Outside check [measured], `tools/exp43_outside_check.py` → `results/EXP43/outside_mi355x.json`.** AMD's MI355X has
+B300's memory organisation (288 GB HBM3E, 8 TB/s per chip). In the stored InferenceX snapshot (DeepSeek-R1, 8k in / 1k
+out, FP4, MTP, disaggregated) its frontier at 35 tokens/s per user is 2,126 tokens/s per GPU (SGLang + MoRI, May 2026)
+against B300's 5,590 (Dynamo + TensorRT-LLM, January 2026; the project's reference is 5,660): **0.38×**. At a street
+price of $25–30k per card that is about 0.50–0.56× B300 per four-year $ [estimate: 8 cards plus $60k of system, 14
+kW]. Our model gives the HBM3E design 0.69 on the same workload. A real HBM accelerator with a younger software stack
+therefore sits at or below the model: the hardware organisation is necessary, and the software decides the rest.
+
+**Ruling (steady evaluator; preregistered rule).**
+- Route H (HBM3E, HBM4): **supported**: 1.00 and 1.02 at mid inputs, 0.95–0.97 held out, hard rules pass. Conditions:
+  the chip seller's margin is at most 0.5; real traffic (addendum A); the variants that build at unfavourable inputs
+  score 0.98 and 1.02.
+- Route G (commodity GDDR7 behind memory-interface chiplets): **partly supported**: 0.80 (0.70 at ≤ 32 devices,
+  robust variant 0.67), +74% over the G5 leader; **under 0.60 (0.53) if the chiplet is as wide as Navi 31's**.
+- For Kamil's question in its own terms the answer is negative: the route that reaches parity is the GPU's own memory
+  organisation (HBM beside the logic die) sold at a lower margin, which public products already are (MI355X, hyperscaler
+  accelerators), and its measured outside check is 0.38× of B300's tokens per chip. Commodity memory spread over the
+  chassis gets to 0.5–0.8.
+- Priors: H 0.9–1.1 with both charges (right); G 0.55–0.70 (low: 0.80, or right at ≤ 32 devices); power cap binds
+  (yes: 13.5–13.75 kW provisioned).
+
+Deviations: the first, partial grids ran before the independent review and are not used; route G's device steps 20, 28
+and 36 were added and the local refinement (off-grid lanes up to 64) was added after the first HBM3E grid showed the
+best designs at the grid's lane limit. The pin-rate sensitivities (HBM3E 9.2, HBM4 11 Gb/s) are infeasible for the same
+design (power, die size) and were not re-optimised.

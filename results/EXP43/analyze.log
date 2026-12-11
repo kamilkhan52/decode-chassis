@@ -1,0 +1,37 @@
+  curve hbm3e 1 0.2861 -> 0.2861
+  curve hbm3e 2 0.5331 -> 0.5823
+  curve hbm3e 3 0.6479 -> 0.7146
+  curve hbm3e 4 0.7027 -> 0.8158
+  curve hbm3e 6 0.8198 -> 0.9487
+  curve hbm3e 8 0.8825 -> 0.9966
+  robust hbm3e 0.9828 {'memory': 'hbm3e', 'pin_rate_gbps': 8.0, 'capacity_gb_per_unit': 24, 'units_per_chip': 8, 'serdes_lanes': 64, 'chips': 12, 'flop_per_byte': 225.0, 'logic_dies': 2, 'fabric': 'torus2d'}
+hbm3e {"combined_score": 0.9966, "design": {"memory": "hbm3e", "pin_rate_gbps": 8.0, "capacity_gb_per_unit": 24, "units_per_chip": 8, "serdes_lanes": 64, "chips": 12, "flop_per_byte": 250.0, "fabric": "torus2d"}, "price_usd": 182036, "vs_nvl72": 0.9906, "heldout": {"heldout_workloads": 0.9543, "prices_low": 1.2576, "prices_high": 0.8062, "dram_shock_1p5": 0.8417, "dram_pre2025": 1.4667, "launch_day_attention_0.078": 0.6306, "launch_day_attention_0.162": 0.8313, "all_favourable": 1.8799, "all_unfavourable": 0.0}, "tok_per_tbs": {"deepseek_v3_35": 154.8, "qwen3_235b_35": 161.8, "llama31_70b_35": 155.2, "deepseek_v32_35_128k": 136.6}}
+  sens {"serving_charge_off": 1.1098, "memory_efficiency_as_b300_0.762": 1.2117, "evaluated_as_b300_model": 1.3288, "evaluated_as_b300_measured": 2.0543, "credited_gpu_uplift_only": 1.5407, "compute_energy_b300_demonstrated": 1.0453, "memory_at_cost": 1.2214, "pin_rate_typical_9.2": {"combined_score": 0.0, "error": "infeasible: power 15.4 kW with unfavourable energy inputs > 14 kW (provisioning rule; 12.3 kW at mid inputs)", "price_usd": null, "power_kw": 12.26, "power_kw_provisioned": 15.4, "die_mm2": null, "bandwidth_tbs": null, "capacity_tb": null, "feasible_unfavourable": null}, "seller_margin_0.0": 1.3563, "seller_margin_0.65": 0.812, "seller_margin_0.75": 0.6512}
+  curve hbm4 1 0.3658 -> 0.4238
+  curve hbm4 2 0.5651 -> 0.6628
+  curve hbm4 3 0.7152 -> 0.8076
+  curve hbm4 4 0.7865 -> 0.8945
+  curve hbm4 6 0.9232 -> 1.0153
+  robust hbm4 1.0236 {'memory': 'hbm4', 'pin_rate_gbps': 8.0, 'capacity_gb_per_unit': 24, 'units_per_chip': 6, 'serdes_lanes': 64, 'chips': 9, 'flop_per_byte': 200.0, 'logic_dies': 2, 'fabric': 'torus2d'}
+hbm4 {"combined_score": 1.0153, "design": {"memory": "hbm4", "pin_rate_gbps": 8.0, "capacity_gb_per_unit": 24, "units_per_chip": 6, "serdes_lanes": 64, "chips": 9, "flop_per_byte": 175.0, "fabric": "torus2d"}, "price_usd": 180366, "vs_nvl72": 1.0092, "heldout": {"heldout_workloads": 0.9704, "prices_low": 1.5234, "prices_high": 0.8231, "dram_shock_1p5": 0.8296, "dram_pre2025": 1.6641, "launch_day_attention_0.078": 0.6201, "launch_day_attention_0.162": 0.8415, "all_favourable": 2.249, "all_unfavourable": 0.0}, "tok_per_tbs": {"deepseek_v3_35": 129.5, "qwen3_235b_35": 192.2, "llama31_70b_35": 150.5, "deepseek_v32_35_128k": 77.8}}
+  sens {"serving_charge_off": 1.0998, "memory_efficiency_as_b300_0.762": 1.1304, "evaluated_as_b300_model": 1.2161, "evaluated_as_b300_measured": 1.8801, "credited_gpu_uplift_only": 1.5697, "compute_energy_b300_demonstrated": 1.0561, "memory_at_cost": 1.3082, "pin_rate_typical_11.0": {"combined_score": 0.0, "error": "infeasible: die 928 mm2 > 800 mm2", "price_usd": null, "power_kw": null, "power_kw_provisioned": null, "die_mm2": null, "bandwidth_tbs": null, "capacity_tb": null, "feasible_unfavourable": null}, "seller_margin_0.0": 1.4203, "seller_margin_0.65": 0.8159, "seller_margin_0.75": 0.6466}
+  curve gddr7_fanout 16 0.4374 -> 0.4621
+  curve gddr7_fanout 20 0.5031 -> 0.5951
+  curve gddr7_fanout 24 0.5351 -> 0.6623
+  curve gddr7_fanout 28 0.5802 -> 0.6729
+  curve gddr7_fanout 32 0.5818 -> 0.7008
+  curve gddr7_fanout 36 0.6171 -> 0.7399
+  curve gddr7_fanout 40 0.6361 -> 0.7343
+  curve gddr7_fanout 48 0.6649 -> 0.78
+  curve gddr7_fanout 56 0.6922 -> 0.7955
+  curve gddr7_fanout 64 0.7043 -> 0.797
+  robust gddr7_fanout 0.6671 {'memory': 'gddr7_fanout', 'pin_rate_gbps': 28.0, 'capacity_gb_per_unit': 3, 'units_per_chip': 40, 'serdes_lanes': 32, 'chips': 16, 'flop_per_byte': 250.0, 'logic_dies': 2, 'fabric': 'torus2d'}
+gddr7_fanout {"combined_score": 0.797, "design": {"memory": "gddr7_fanout", "pin_rate_gbps": 28.0, "capacity_gb_per_unit": 3, "units_per_chip": 64, "serdes_lanes": 64, "chips": 9, "flop_per_byte": 300.0, "logic_dies": 2, "fabric": "torus2d"}, "price_usd": 156713, "vs_nvl72": 0.7922, "heldout": {"heldout_workloads": 0.7194, "prices_low": 1.1105, "prices_high": 0.5305, "dram_shock_1p5": 0.7472, "dram_pre2025": 0.9017, "launch_day_attention_0.078": 0.5052, "launch_day_attention_0.162": 0.6697, "all_favourable": 1.5796, "all_unfavourable": 0.0}, "tok_per_tbs": {"deepseek_v3_35": 185.1, "qwen3_235b_35": 154.7, "llama31_70b_35": 163.5, "deepseek_v32_35_128k": 146.8}}
+  sens {"serving_charge_off": 0.8909, "memory_efficiency_as_b300_0.762": 0.9554, "evaluated_as_b300_model": 1.0559, "evaluated_as_b300_measured": 1.6324, "credited_gpu_uplift_only": 1.2322, "compute_energy_b300_demonstrated": 0.8319, "chiplet_edge_as_navi31_3.05mm": {"combined_score": 0.0, "error": "infeasible: die 3271 mm2 > 1454.5454545454545 mm2; package area 4885 mm2 > 2831 mm2 (interposer limit)", "price_usd": null, "power_kw": null, "power_kw_provisioned": null, "die_mm2": null, "bandwidth_tbs": null, "capacity_tb": null, "feasible_unfavourable": null}, "energy_unfavourable": {"combined_score": 0.7636, "error": null, "price_usd": 157547, "power_kw": 11.4, "power_kw_provisioned": 13.5, "die_mm2": 1066.5, "bandwidth_tbs": 64.51, "capacity_tb": 1.728, "feasible_unfavourable": false, "ratio_deepseek_v3_35": 0.5902, "ratio_qwen3_235b_35": 0.7285, "ratio_llama31_70b_35": 0.9245, "ratio_deepseek_v32_35_128k": 0.8553}, "package_cost_and_yield_unfavourable": 0.6223, "memory_sold_with_margin": 0.7033}
+  curve gddr7 4 0.1244 -> 0.1245
+  curve gddr7 8 0.2906 -> 0.3194
+  curve gddr7 12 0.3901 -> 0.4279
+  curve gddr7 16 0.4795 -> 0.5362
+  robust gddr7 0.4584 {'memory': 'gddr7', 'pin_rate_gbps': 30.0, 'capacity_gb_per_unit': 4, 'units_per_chip': 16, 'serdes_lanes': 12, 'chips': 33, 'flop_per_byte': 300.0}
+gddr7 {"combined_score": 0.5362, "design": {"memory": "gddr7", "pin_rate_gbps": 30.0, "capacity_gb_per_unit": 4, "units_per_chip": 16, "serdes_lanes": 64, "chips": 32, "flop_per_byte": 250.0, "fabric": "torus2d"}, "price_usd": 152766, "vs_nvl72": 0.533, "heldout": {"heldout_workloads": 0.4533, "prices_low": 0.6875, "prices_high": 0.4296, "dram_shock_1p5": 0.497, "dram_pre2025": 0.6218, "launch_day_attention_0.078": 0.3453, "launch_day_attention_0.162": 0.437, "all_favourable": 0.9254, "all_unfavourable": 0.0}, "tok_per_tbs": {"deepseek_v3_35": 131.1, "qwen3_235b_35": 92.6, "llama31_70b_35": 138.9, "deepseek_v32_35_128k": 101.3}}
+  sens {"serving_charge_off": 0.6022, "memory_efficiency_as_b300_0.762": 0.6483, "evaluated_as_b300_model": 0.7176, "evaluated_as_b300_measured": 1.1094, "credited_gpu_uplift_only": 0.829, "compute_energy_b300_demonstrated": 0.5547}

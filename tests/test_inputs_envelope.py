@@ -76,7 +76,7 @@ def test_scenario_keys_low_is_favourable():
             elif isinstance(v, dict):
                 yield from walk(v, path + (k,))
     for path, v in walk(V3):
-        if path in more_is_better:
+        if path in more_is_better or path[-1] == "attach_yield":      # a yield: favourable = higher (EXP43)
             assert v["low"] >= v["high"], path
         else:
             assert v["low"] <= v["high"], path

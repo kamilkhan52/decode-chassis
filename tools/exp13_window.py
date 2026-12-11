@@ -19,7 +19,10 @@ def window_stats(path: str) -> dict:
     ta = ends[int(0.10 * len(ends))]
     tb = max(r["arrival_time_ms"] for r in R)
     if tb <= ta:
-        return dict(window_ms=0.0, tok_s=float("nan"), median_tpot_ms=float("nan"), n=len(R))
+        # Empty window (concurrency close to the trace's request count: the last arrival comes before 10 % have
+        # finished). Report NaN so goodput treats it as not measurable (EXP43 HBM4 KeyError, fixed 2026-12-11).
+        return dict(window_ms=0.0, window_share=0.0, tok_s=float("nan"), median_tpot_ms=float("nan"),
+                    p90_tpot_ms=float("nan"), n=len(R), n_window=0)
     tok = 0.0
     for r in R:
         f, l, n = r["first_token_ms"], r["last_token_ms"], r["output_length"]

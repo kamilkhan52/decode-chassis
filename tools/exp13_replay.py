@@ -157,7 +157,7 @@ def part_b(target: str, trace: str, concs, mean_lengths: bool = False):
         n_req = 2000 if not mean_lengths else max(10 * conc, 400)
         r = run(name, config(dec, src, conc, n_req))
         w = r["window"]
-        rows.append(dict(run=name, concurrency=conc, median_tpot_ms=w["median_tpot_ms"], p90_tpot_ms=w["p90_tpot_ms"],
+        rows.append(dict(run=name, concurrency=conc, median_tpot_ms=w["median_tpot_ms"], p90_tpot_ms=w.get("p90_tpot_ms", float("nan")),
                          output_tok_s=w["tok_s"], window_share=w.get("window_share"),
                          wholerun_tok_s=r["output_throughput_tok_s"], wholerun_median_tpot_ms=r["median_tpot_ms"]))
         print(json.dumps(rows[-1]), flush=True)
@@ -198,6 +198,8 @@ def goodput(target: str, trace: str, mean: bool, c0: int, *, include_runs=False)
     r = at(lo)
     return dict(target=target, trace=trace, mean=mean, concurrency=lo, output_tok_s=r["output_tok_s"],
                 median_tpot_ms=r["median_tpot_ms"], p90_tpot_ms=r["p90_tpot_ms"], n_runs=len(seen),
+                # True when the bracket stopped at an empty steady window (trace length), not at a TPOT failure
+                window_capped=bool(hi in seen and seen[hi]["median_tpot_ms"] != seen[hi]["median_tpot_ms"]),
                 **({"selected": r, "runs": seen} if include_runs else {}))
 
 

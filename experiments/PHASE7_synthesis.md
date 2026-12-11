@@ -82,3 +82,37 @@ rack's tokens), so the per-dollar figure is the chassis's best case.
    moves with HBM's price share (sensitivity still to be run).
 7. **Power and thermals:** all designs sit under the 14 kW provisioned limit by construction; HBM thermals at 8 stacks per
    chip were not modelled beyond the perimeter rule.
+
+## Sensitivity of the four designs (steady model, evaluator v5.7; 2026-12-11 04:25)
+
+`tools/phase7_sensitivity.py` → `results/PHASE7/sensitivity.json` [model]. A grid over fixed designs, not a search;
+nothing is re-optimised. Tokens per four-year $ ÷ HGX B300 (search score = geometric mean of four workloads):
+
+| Design | Search score | Memory $/GB × 0.5 / 0.75 / 1.5 / 2 | All prices low / high | Memory without chip maker's margin |
+|---|---|---|---|---|
+| HBM3E per chip | 0.909 | 1.078 / 0.987 / 0.786 / 0.692 | 1.118 / 0.755 | 1.078 |
+| HBM4 per chip | 0.984 | 1.265 / 1.107 / 0.805 / 0.681 | 1.435 / 0.813 | 1.265 |
+| GDDR7 via chiplets (3 GB devices) | 0.716 | 0.763 / 0.739 / 0.675 / 0.638 | 0.961 / 0.494 | 0.716 |
+| GDDR7 on the chip | 0.420 | 0.450 / 0.434 / 0.394 / 0.371 | 0.547 / 0.280 | 0.420 |
+
+Per workload (steady; only DeepSeek-R1 has a real-traffic replay):
+
+| Design | R1 35 tok/s | R1 20 / 75 tok/s | R1 128k | V3.2 64k / 128k | Qwen3-235B | Llama-3.1-70B | Kimi K2 | Qwen3.5-397B | gpt-oss-120b |
+|---|---|---|---|---|---|---|---|---|---|
+| HBM3E | 0.719 | 0.898 / 0.785 | 0.861 | 0.957 / 0.956 | 0.929 | 1.069 | 0.541 | 0.896 | 1.188 |
+| HBM4 | 0.574 | 0.670 / 0.703 | 0.695 | 0.705 / 0.734 | 1.411 | 1.577 | 1.042 | 1.189 | 1.346 |
+| chiplets | 0.530 | 0.691 / 0.608 | 0.674 | 0.798 / 0.800 | 0.699 | 0.887 | 0.290 | 0.709 | 0.981 |
+| GDDR7 | 0.352 | 0.486 / 0.181 | 0.577 | 0.531 / 0.523 | 0.363 | 0.466 | 0.154 | 0.367 | 0.722 |
+
+What it says:
+1. **Memory price is the lever for the HBM designs.** HBM3E reaches 1.0 at about 0.72× today's memory $/GB, HBM4 at about
+   1.2× (interpolated); "memory without the chip maker's margin" is the same as halving its price (margin 0.5). With every
+   cost input at its low value HBM4 scores 1.43 and HBM3E 1.12; at high values 0.81 and 0.76. Commodity designs barely
+   move with memory price (memory is a small share of their cost); their loss is compute and chip count (EXP42).
+2. **The model decides more than the memory.** In the steady model the HBM designs beat the B300 on dense or small-expert
+   models (Llama-3.1-70B 1.07–1.58, gpt-oss-120b 1.19–1.35, Qwen3-235B HBM4 1.41) and lose on DeepSeek-R1 (0.57–0.72) and
+   Kimi K2 (HBM3E 0.54). These are unreplayed: on R1 the real-traffic factor was 0.92 for HBM3E (0.661 ÷ 0.719) and 1.02
+   for HBM4 (0.586 ÷ 0.574), and the other models have no traces. A replay of a dense model is the most valuable next
+   check, because it is where a "yes" could still come from.
+3. **Per-user speed:** the GDDR7 design collapses at 75 tok/s per user (0.18) while HBM holds (0.70–0.79); at 20 tok/s
+   every design gains. Long context (R1 at 128k, V3.2) helps every chassis design relative to R1 at 8k.

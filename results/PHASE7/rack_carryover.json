@@ -1,0 +1,99 @@
+{
+ "b300_over_nvl72_r1_35": {
+  "low": 0.9401,
+  "mid": 1.0021,
+  "high": 1.2025
+ },
+ "designs": {
+  "hbm3e": {
+   "name": "HBM3E per chip",
+   "checkpoint": "checkpoint_5",
+   "program": "7aaa10d3-1cb1-4be3-97d0-3329f0c0b50e",
+   "design": {
+    "memory": "hbm3e",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 8,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 300.0,
+    "fabric": "torus2d"
+   },
+   "over_b300_r1_traffic": 0.6607,
+   "blend_traffic": 0.7561,
+   "over_nvl72": {
+    "low": 0.6211,
+    "mid": 0.6621,
+    "high": 0.7945
+   }
+  },
+  "hbm4": {
+   "name": "HBM4 per chip",
+   "checkpoint": "checkpoint_5",
+   "program": "c648f362-8379-4fd2-915b-c6eb7a7ff8e5",
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24.0,
+    "logic_dies": 2,
+    "units_per_chip": 7,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 150.0,
+    "fabric": "torus2d"
+   },
+   "over_b300_r1_traffic": 0.5857,
+   "blend_traffic": 0.9007,
+   "over_nvl72": {
+    "low": 0.5506,
+    "mid": 0.5869,
+    "high": 0.7043
+   }
+  },
+  "gddr7_fanout": {
+   "name": "GDDR7 via chiplets",
+   "checkpoint": "checkpoint_5",
+   "program": "2ab1238e-d823-44f2-8409-17215fc19967",
+   "design": {
+    "memory": "gddr7_fanout",
+    "pin_rate_gbps": 28.0,
+    "capacity_gb_per_unit": 3.0,
+    "logic_dies": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 280.0,
+    "fabric": "torus2d"
+   },
+   "over_b300_r1_traffic": 0.5503,
+   "blend_traffic": 0.6694,
+   "over_nvl72": {
+    "low": 0.5173,
+    "mid": 0.5515,
+    "high": 0.6617
+   }
+  },
+  "gddr7": {
+   "name": "GDDR7 on the chip",
+   "checkpoint": "checkpoint_5",
+   "program": "f4d2bf39-88f9-4ea6-aca9-011f84d65eab",
+   "design": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4.0,
+    "units_per_chip": 16,
+    "serdes_lanes": 12,
+    "chips": 32,
+    "flop_per_byte": 323.0
+   },
+   "over_b300_r1_traffic": 0.4688,
+   "blend_traffic": 0.4888,
+   "over_nvl72": {
+    "low": 0.4407,
+    "mid": 0.4698,
+    "high": 0.5637
+   }
+  }
+ }
+}

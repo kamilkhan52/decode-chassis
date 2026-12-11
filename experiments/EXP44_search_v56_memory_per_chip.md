@@ -65,6 +65,13 @@ HBM3E 0.931, HBM4 0.939, chiplets ≤ 32 devices 0.638, chiplets 64 devices 0.72
 remaining review rules (joint HBM + SerDes perimeter, pair rule for direct fabrics, 36 GB HBM4) go in, the seeds are
 re-scored again, and the launch commit is recorded here. The hook also reports DeepSeek-R1 on traffic alone (finding 1).
 
+## Amendment 2 (2026-12-11 03:47 PT, before launch)
+
+Joint HBM + SerDes perimeter rule applied (v5.7 complete for findings 3 and 5; findings 6 and 8 still open). The v5.6 HBM
+seeds are illegal under it, so the islands are seeded from `search/seeds/v57/` (v5.7 scores): HBM3E 0.909, HBM4 0.9836,
+chiplets ≤ 32 devices 0.6375, chiplets 64 devices 0.7244, G5 leader 0.4201. Launch with `results/EXP44_launch.sh`
+(hook in v5.7 mode, `HOOK_EVALUATOR=v5.7`, reporting R1 on traffic alone). The search prompt states the perimeter rule.
+
 ## Result
 
 Not run yet.

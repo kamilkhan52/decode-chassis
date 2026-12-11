@@ -294,3 +294,19 @@ tests `tests/test_v57_energy_basis.py`, 247 pass. Re-score (`tools/v57_energy_re
 GDDR7 on the chip 0.536 → 0.491, G5 GDDR7 leader 0.4575 → **0.420**, custom torus 0.443 → 0.410. Every design falls
 6.6–10.4%; the ranking is unchanged. Real-traffic numbers scale by the same factors (HBM3E R1 on traffic about 0.62).
 Findings 5, 6 and 8 (joint perimeter, pair rule for direct fabrics, 36 GB HBM4) are still open for v5.7.
+
+**Finding 5 applied (v5.7, 03:42 PT): joint HBM + SerDes perimeter** (`JOINT_PERIMETER`): stacks × 11 mm + lanes ×
+0.33 mm ≤ 0.85 × logic perimeter. Both v5.6 HBM bests become illegal. Local re-optimisation under both v5.7 rules
+(`tools/v57_refine.py`, 1,696–2,284 feasible designs per route, logic dies 1–2, chips ± 3, all stack counts 1–8 or
+24–64 GDDR7 devices, 100–300 FLOP/byte, 16–64 lanes; a neighbourhood re-score, not a search) → `results/EXP43/v57_refine.json`
+[model]:
+
+| Route | v5.6 | v5.7 best | Design | R1 steady | Builds at unfavourable inputs |
+|---|---|---|---|---|---|
+| HBM3E | 0.997 | **0.909** | 9 chips × 8 stacks × 24 GB, two logic dies, 300 FLOP/byte, 64-lane torus, $148k | 0.719 | yes |
+| HBM4 | 1.015 | **0.984** | 9 chips × 7 stacks × 24 GB, two logic dies, 150 FLOP/byte, $205k | 0.574 | yes |
+| GDDR7 via chiplets | 0.797 | **0.724** (robust 0.556) | 9 chips × 64 devices, two dies, 300 FLOP/byte | 0.560 | no |
+| G5 GDDR7 leader | 0.4575 | 0.420 | unchanged | — | — |
+
+Caveats: HBM3E's and the chiplets' bests sit at the neighbourhood's 300 FLOP/byte edge; HBM4 uses a 24 GB stack, which
+the reviewer found no public part for (36 GB is open, finding 8). These are now the EXP44 seeds (`search/seeds/v57/`).

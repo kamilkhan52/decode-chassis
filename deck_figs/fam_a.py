@@ -364,12 +364,12 @@ def answer_bar_rows():
 
     P = [("HGX B300", "b300", [1.0], ORANGE, "1.00× (reference)"),
          ("DeepSeek-R1, model", "bar", [r1["per_usd"]], BLUE, f"{r1['per_usd']:.2f}×"),
-         ("R1, real traffic", "range", [rt_lo, rt_hi], BLUE, f"{rt_lo:.2f}–{rt_hi:.2f}×, not settled"),
+         ("R1, real traffic", "range", [rt_lo, rt_hi], BLUE, f"{rt_lo:.2f}–{rt_hi:.1f}×, not settled"),
          ("R1, launch-day attention", "range", [launch_lo, launch_hi], BLUE, f"{launch_lo:.2f}–{launch_hi:.2f}×"),
          ("V3.2, 128k context", "bar", [v32_p], BLUE, f"{v32_p:.2f}×")]
     F = [("HGX B300", "b300", [1.0], ORANGE, "1.00× (reference)"),
          ("DeepSeek-R1, model", "bar", [r1["four_year"]], BLUE, f"{r1['four_year']:.2f}×"),
-         ("R1, bandwidth stress", "stress", list(stress), BLUE,
+         ("R1, stress (ref. setting)", "stress", list(stress), BLUE,
           f"{stress[0]:.2f}–{stress[1]:.2f}× ({stress[2]:.2f}× unstressed)"),
          ("V3.2, 128k context", "bar", [v32_4y], BLUE, f"{v32_4y:.2f}×"),
          ("V3.2 128k, NAND tier", "range", [min(tier), max(tier)], TEAL, f"{min(tier):.2f}–{max(tier):.2f}×"),

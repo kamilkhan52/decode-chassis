@@ -101,8 +101,10 @@ than expected (25–42% vs 10–20%); fabric bandwidth smaller (3–9% vs 20–3
 **Ruling.** The chassis loses on converting bandwidth into tokens, not on memory cost. About a quarter of the gap is
 the GPU's measured software uplift; the rest is mostly structural for commodity memory: a GDDR7 chip can only
 attach 16 devices (64 GB, 1.92 TB/s), so replicas span many chips and pay collective and fixed time, and the compute
-that latent attention wants does not fit the 14 kW budget. This explains EXP31–EXP41 with one mechanism. A design
-that escapes it needs much more memory per compute chip (HBM-class attach, or a memory that stacks many devices
-behind one edge), which is what the GPU already has.
+that latent attention wants does not fit the 14 kW budget. This is consistent with EXP31–EXP41 (wider layouts lost
+more on real traffic). A design that escapes it needs much more memory bandwidth and capacity per compute chip
+(HBM-class attach, or a memory that stacks many devices behind one edge), which is what the GPU already has. The
+custom-DRAM family is the project's partial attempt (40 dies, 4.8 TB/s and 90 GB per chip on 16 chips) and is
+limited by package reach (EXP18, EXP28, EXP38); this decomposition was run only on the GDDR7 leader.
 
 Deviations: none from the method. CPU < 0.01 h, no GPU.

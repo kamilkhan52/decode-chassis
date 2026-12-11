@@ -38,6 +38,21 @@ def arm_b():
     def replay_module(workdir):
         rp = orig(workdir)
         rp.TRACES.update(traces)
+        if os.environ.get("EXP45_CRASH_AS_FAIL"):
+            # Deviation (04:36, after HBM4 arm B crashed twice): AISim's grouped chassis_table fails when concurrency
+            # exceeds the table's batch grid (<= 1.3 x the model's max batch); count such a point as a TPOT failure so the
+            # goodput bracket stops below it. Only used in this runner; tools/exp13_replay.py is unchanged.
+            pb = rp.part_b
+
+            def part_b(target, trace, concs, mean_lengths=False):
+                try:
+                    return pb(target, trace, concs, mean_lengths)
+                except RuntimeError as e:
+                    if "chassis_table" not in str(e):
+                        raise
+                    return [dict(run=f"crash_c{concs[0]}", concurrency=concs[0], median_tpot_ms=float("inf"),
+                                 p90_tpot_ms=float("inf"), output_tok_s=0.0, window_share=None, crashed=str(e)[:200])]
+            rp.part_b = part_b
         return rp
     F._replay_module = replay_module
     F.gpu_reference = lambda tr: dict(factor=gpu[tr]["gpu_factor"], trace_tok_s=gpu[tr]["gpu_trace_tok_s"])

@@ -106,3 +106,29 @@ HBM3E). Caveats: (1) on the search's own basis (serving term on) HBM3E's steady 
 traffic; the project's R1 traffic numbers use the hook basis, so the comparison 0.66 (R1) against 1.03–1.14 (Qwen3) is like
 for like. (2) The seller's margin 0.5 assumption on HBM (EXP43) still holds under all of these. (3) Not yet reviewed by a
 fresh agent; it is a headline-changing claim and needs the adversarial review before the deck calls it a "yes".
+
+## Adversarial review (2026-12-11 04:40–04:50 PT, Claude Fable 5.2, the research session itself; 10 minutes, partial)
+
+Checked from the result files and the EXP17 note; no new replays.
+
+1. **B300 reference: strong in configuration, not checked against a public measurement.** EXP17 ran the B300 with FP8 and
+   eight-way attention data parallelism, and found that this layout has the best absolute goodput on every trace (the
+   tensor-parallel diagnostic loses less to traffic but is lower in absolute terms), so the denominator is the B300's best
+   simulated setting. It is AISim only: no public measured B300 Qwen3-235B number was looked up. **Open.**
+2. **Hook basis (serving term off) is the right one here.** The replay measures the traffic loss that the serving term
+   models, so keeping the term on would count it twice. The 0.83–0.92 "serving term on" numbers are not a fair alternative.
+3. **Qualification is thin but not biased in one direction.** The Bailian coding window qualifies at a steady-window share
+   of 0.513 against a 0.5 threshold. The four HBM3E slowest-group adjustments are 0.897 and 0.994 (qualified), 0.933 and
+   0.929 (not): 1.03–1.14× B300 whichever are kept. The claim does not rest on the choice of traces.
+4. **The replays do not exercise the 8k-input capacity limit.** The steady model holds 356 sequences at 8k in / 1k out; the
+   replays ran at 456–953 concurrent sequences, because trace requests are shorter. The adjustment is a real ÷ mean-length
+   ratio, so this cancels to first order, but the steady ratio it multiplies is set at 8k. **Unverified.**
+5. **Seller's margin carries the result.** Every number assumes memory sold at a 0.5 margin. EXP43's steady scaling (0.997
+   → 0.81 at 0.65) applied here gives about **0.83–0.92× at 0.65** [estimate; the exact Qwen3 recomputation was not run:
+   the margin sits in a per-design dict inside `evaluator._package`, lines 463–490, and needs a small hook].
+6. HBM4 remains undefined (never qualifies).
+
+**Verdict.** "Yes for Qwen3-class models" is not supported. Supported: **on Qwen3-235B traffic HBM3E per chip is at about
+parity with an HGX B300 (1.03–1.14× per four-year $) if the memory comes at a seller's margin ≤ 0.5, and below it (~0.83–0.92,
+estimate) at 0.65**; against 0.66× on DeepSeek-R1. Parity, not lower cost, and conditional on price. Still to do: items 1,
+4 and the exact margin run in 5.

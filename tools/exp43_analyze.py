@@ -18,6 +18,7 @@ ROUTES = ("hbm3e", "hbm4", "gddr7_fanout", "gddr7")
 F_GPU = 1.546            # EXP42: B300 measured / model on DeepSeek-R1 (the uplift the chassis is not credited with)
 
 from search import evaluator as E  # noqa: E402
+E.ENERGY_ON_PROVISIONED = False  # EXP43 ran on v5.6: chassis energy at its mid-input draw (v5.7 moved it to provisioned power)
 import model.chassis as Ch  # noqa: E402
 
 

@@ -1,0 +1,137 @@
+{
+ "route_hbm3e": {
+  "v56": 0.9966,
+  "power_kw": 10.95,
+  "power_kw_provisioned": 13.75,
+  "price_usd": 182036,
+  "r1_v57": 0.6421,
+  "v57": 0.9311,
+  "change": -0.0657
+ },
+ "route_hbm4": {
+  "v56": 1.0153,
+  "power_kw": 9.24,
+  "power_kw_provisioned": 12.33,
+  "price_usd": 180366,
+  "r1_v57": 0.6289,
+  "v57": 0.9387,
+  "change": -0.0754
+ },
+ "route_gddr7_fanout": {
+  "v56": 0.797,
+  "power_kw": 10.01,
+  "power_kw_provisioned": 13.5,
+  "price_usd": 156713,
+  "r1_v57": 0.5599,
+  "v57": 0.7244,
+  "change": -0.0911
+ },
+ "route_gddr7": {
+  "v56": 0.5362,
+  "power_kw": 10.62,
+  "power_kw_provisioned": 13.83,
+  "price_usd": 152766,
+  "r1_v57": 0.3806,
+  "v57": 0.4909,
+  "change": -0.0845
+ },
+ "route_leader_gddr7_switch": {
+  "v56": 0.4575,
+  "power_kw": 10.56,
+  "power_kw_provisioned": 13.98,
+  "price_usd": 175719,
+  "r1_v57": 0.3522,
+  "v57": 0.4201,
+  "change": -0.0817
+ },
+ "route_leader_custom_torus": {
+  "v56": 0.443,
+  "power_kw": 9.57,
+  "power_kw_provisioned": 13.0,
+  "price_usd": 205908,
+  "r1_v57": 0.3026,
+  "v57": 0.4097,
+  "change": -0.0752
+ },
+ "robust_hbm3e": {
+  "v56": 0.9828,
+  "power_kw": 10.44,
+  "power_kw_provisioned": 13.49,
+  "price_usd": 180501,
+  "r1_v57": 0.5993,
+  "v57": 0.9117,
+  "change": -0.0723
+ },
+ "robust_hbm4": {
+  "v56": 1.0236,
+  "power_kw": 9.94,
+  "power_kw_provisioned": 13.7,
+  "price_usd": 184234,
+  "r1_v57": 0.678,
+  "v57": 0.934,
+  "change": -0.0875
+ },
+ "robust_gddr7_fanout": {
+  "v56": 0.6671,
+  "power_kw": 10.15,
+  "power_kw_provisioned": 13.72,
+  "price_usd": 129289,
+  "r1_v57": 0.4092,
+  "v57": 0.5977,
+  "change": -0.104
+ },
+ "robust_gddr7": {
+  "v56": 0.4584,
+  "power_kw": 10.52,
+  "power_kw_provisioned": 13.93,
+  "price_usd": 177576,
+  "r1_v57": 0.3446,
+  "v57": 0.4213,
+  "change": -0.0809
+ },
+ "seed_a_hbm3e": {
+  "v56": 0.9966,
+  "power_kw": 10.95,
+  "power_kw_provisioned": 13.75,
+  "price_usd": 182036,
+  "r1_v57": 0.6421,
+  "v57": 0.9311,
+  "change": -0.0657
+ },
+ "seed_b_hbm4": {
+  "v56": 1.0153,
+  "power_kw": 9.24,
+  "power_kw_provisioned": 12.33,
+  "price_usd": 180366,
+  "r1_v57": 0.6289,
+  "v57": 0.9387,
+  "change": -0.0754
+ },
+ "seed_c_gddr7_chiplets_32": {
+  "v56": 0.7008,
+  "power_kw": 10.55,
+  "power_kw_provisioned": 13.91,
+  "price_usd": 146693,
+  "r1_v57": 0.4567,
+  "v57": 0.6375,
+  "change": -0.0903
+ },
+ "seed_d_gddr7_chiplets_64": {
+  "v56": 0.797,
+  "power_kw": 10.01,
+  "power_kw_provisioned": 13.5,
+  "price_usd": 156713,
+  "r1_v57": 0.5599,
+  "v57": 0.7244,
+  "change": -0.0911
+ },
+ "seed_e_gddr7_leader": {
+  "v56": 0.4575,
+  "power_kw": 10.56,
+  "power_kw_provisioned": 13.98,
+  "price_usd": 175719,
+  "r1_v57": 0.3522,
+  "v57": 0.4201,
+  "change": -0.0817
+ }
+}

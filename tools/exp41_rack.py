@@ -78,6 +78,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     P = fitted_params()
     E.SWITCH_TRAY_RULE = True
+    E.ENERGY_ON_PROVISIONED = False  # ran before evaluator v5.7's energy basis (EXP43 review)
     a37 = json.loads((ROOT / "results" / "EXP37" / "analysis.json").read_text())
     designs = {"gddr7_switch": copy.deepcopy(a37["gddr7"]["switch"]["design"])}
     t = json.loads((ROOT / "results" / "EXP40" / "custom_torus_hook.json").read_text())

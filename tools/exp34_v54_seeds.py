@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from search import device as dv  # noqa: E402
 from search import evaluator as E  # noqa: E402
 E.SWITCH_TRAY_RULE = False  # ran before evaluator v5.5's switch-tray rule (EXP40)
+E.ENERGY_ON_PROVISIONED = False  # ran before evaluator v5.7's energy basis (EXP43 review)
 from exp30_split_grid import design  # noqa: E402  (pins E.SERVING_TERM = False at import; set per call below)
 
 OUT = ROOT / "results" / "EXP34" / "v54_seeds.json"

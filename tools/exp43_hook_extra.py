@@ -9,6 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 from g5_hook_watch import hook  # noqa: E402
+from search import evaluator as _E  # noqa: E402
+_E.ENERGY_ON_PROVISIONED = False  # EXP43 ran on v5.6: chassis energy at its mid-input draw (v5.7 moved it to provisioned power)
 from exp43_analyze import patched  # noqa: E402
 
 A = json.loads((ROOT / "results" / "EXP43" / "analysis.json").read_text())

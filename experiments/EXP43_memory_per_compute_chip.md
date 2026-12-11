@@ -284,3 +284,13 @@ not reported, until v5.7. HBM3E's neighbourhood has nothing above 0.997.
 that shipping hyperscaler accelerators already embody. DeepSeek-R1 on real traffic: 0.61–0.74 for every route; none near
 parity. The chassis hypothesis in Kamil's terms (cheap commodity memory spread over many chips) is not supported; the
 best commodity route (GDDR7 via chiplets at the as-built edge) is about 0.48–0.59.
+
+**Finding 3 applied as evaluator v5.7 (2026-12-11 03:50 PT).** `search/evaluator.py` `ENERGY_ON_PROVISIONED = True`: the
+chassis pays energy and facility on its provisioned power (unfavourable energy inputs, full load), as the B300 pays on its
+14 kW rating; symmetric and GPU-favourable. Tools that reproduce earlier results pin it off (EXP29–43 tools, hook);
+tests `tests/test_v57_energy_basis.py`, 247 pass. Re-score (`tools/v57_energy_rescore.py` →
+`results/EXP43/v57_energy_rescore.json`) [model]: HBM3E 0.997 → **0.931** (robust 0.983 → 0.912), HBM4 1.015 → **0.939**
+(robust 1.024 → 0.934), GDDR7 via chiplets 0.797 → **0.724** (≤ 32 devices 0.701 → 0.638; 40-device 0.667 → 0.598),
+GDDR7 on the chip 0.536 → 0.491, G5 GDDR7 leader 0.4575 → **0.420**, custom torus 0.443 → 0.410. Every design falls
+6.6–10.4%; the ranking is unchanged. Real-traffic numbers scale by the same factors (HBM3E R1 on traffic about 0.62).
+Findings 5, 6 and 8 (joint perimeter, pair rule for direct fabrics, 36 GB HBM4) are still open for v5.7.

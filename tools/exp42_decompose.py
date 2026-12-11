@@ -27,6 +27,7 @@ def setup():
     from search import evaluator as E
     from model.gpu_step import HW
     E.SWITCH_TRAY_RULE = True
+    E.ENERGY_ON_PROVISIONED = False  # ran before evaluator v5.7's energy basis (EXP43 review)
     a = json.loads((ROOT / "results" / "EXP41" / "analysis.json").read_text())
     d = copy.deepcopy(a["chassis"]["gddr7_switch"]["design"])
     b, I = E.build_design(E.validate(d))

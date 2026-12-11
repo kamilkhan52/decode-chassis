@@ -18,6 +18,13 @@ def test_paid_lanes_and_trays():
     assert [Ch.paid_switch_lanes(n, on) for n in (256, 288, 384, 768)] == [256, 288, 512, 768]
 
 
+
+@pytest.fixture(autouse=True)
+def _v55_energy_basis(monkeypatch):
+    """These tests pin v5.5 values: chassis energy at its mid-input draw (v5.7 moved it to provisioned power)."""
+    monkeypatch.setattr(ev, "ENERGY_ON_PROVISIONED", False)
+
+
 def _leader(fam, fab="switch"):
     a = json.loads((ROOT / "results/EXP37/analysis.json").read_text())
     d = copy.deepcopy(a[fam][fab]["design"])

@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 from model import fabric
 from search import evaluator as E
 E.SWITCH_TRAY_RULE = False  # ran before evaluator v5.5's switch-tray rule (EXP40)
+E.ENERGY_ON_PROVISIONED = False  # ran before evaluator v5.7's energy basis (EXP43 review)
 
 
 OUT = ROOT / "results" / "EXP37"

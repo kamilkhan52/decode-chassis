@@ -103,6 +103,11 @@ TERM_MAX_ISL = 32_768
 # nothing. False reproduces v5.4 and earlier.
 SWITCH_TRAY_RULE = True
 
+# Evaluator v5.7 (EXP43 adversarial review, finding 3, 2026-12-11): the B300 pays energy and facility on its 14 kW rating
+# (GPU_KW), so the chassis pays on its provisioned power (unfavourable energy inputs, full load), not its mid-input draw.
+# Symmetric and GPU-favourable. False reproduces v5.6 and earlier (chassis charged at its mid-input draw).
+ENERGY_ON_PROVISIONED = True
+
 
 def serving_params(P):
     """Chassis step parameters with the v5.4 serving term switched on (when SERVING_TERM)."""
@@ -521,14 +526,16 @@ def gpu_reference(model: str, prec: str, u: int, scen: str = "mid", isl: int = I
 
 # ---------------------------------------------------------------- scoring
 
-def _ratio(b: dict, model: str, prec: str, u: int, P, scen: str, isl: int = ISL, *, single_stage: bool = False) -> tuple[float, dict | None]:
+def _ratio(b: dict, model: str, prec: str, u: int, P, scen: str, isl: int = ISL, *, single_stage: bool = False,
+           energy_w: float | None = None) -> tuple[float, dict | None]:
     from model.chassis import evaluate as ev_layout
     from model.gpu_baseline import drafts_for
     ev = ev_layout(b, model, prec, isl, OSL, 1 / u, P, drafts=drafts_for(model, True), single_stage=single_stage)
     if not ev:
         return 0.0, None
     g = gpu_reference(model, prec, u, scen, isl)
-    ch = ev["tok_s"] / (b["price_usd"] + b["power_w"] / 1e3 * PER_KW_4YR)
+    w = b["power_w"] if energy_w is None else energy_w
+    ch = ev["tok_s"] / (b["price_usd"] + w / 1e3 * PER_KW_4YR)
     gp = g["tok_s"] / (g["price_usd"] + GPU_KW * PER_KW_4YR)
     return ch / gp, ev
 
@@ -633,10 +640,11 @@ def score(d: dict, cases=SEARCH, scen: str = "mid", price_shock: float = 1.0, pr
     if eta_attn is not None:
         P = replace(P, eta_attn=eta_attn)
     per, logs, layouts = {}, [], {}
+    energy_w = p_prov if ENERGY_ON_PROVISIONED and math.isfinite(p_prov) else None
     for c in cases:
         model, prec, u, isl = _case(c)
         Pc = serving_params(P) if isl <= TERM_MAX_ISL else P
-        r, ev = _ratio(b, model, prec, u, Pc, price_scen or scen, isl, single_stage=single_stage)
+        r, ev = _ratio(b, model, prec, u, Pc, price_scen or scen, isl, single_stage=single_stage, energy_w=energy_w)
         key = _case_key(model, u, isl)
         per[key] = round(r, 4)
         layouts[key] = ev

@@ -52,6 +52,7 @@ def test_v54_term_shape():
 
 def test_v54_evaluator_switch_and_hash(monkeypatch):
     d = E.validate(_gddr7())
+    monkeypatch.setattr(E, "ENERGY_ON_PROVISIONED", False)          # v5.7 energy basis off (pinned v5.3 value)
     monkeypatch.setattr(E, "SERVING_TERM", False)
     off = E.score(d)["combined_score"]
     h_off = F.design_hash(d, "serving_slowest")

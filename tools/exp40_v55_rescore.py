@@ -23,6 +23,7 @@ def main():
             row = {}
             for v, on in (("v5.4", False), ("v5.5", True)):
                 E.SWITCH_TRAY_RULE = on
+                E.ENERGY_ON_PROVISIONED = False  # ran before evaluator v5.7's energy basis (EXP43 review)
                 s = E.score(E.validate(d))
                 b, _ = E.build_design(E.validate(d))
                 h = E.score(E.validate(d), E.HELDOUT)
@@ -37,6 +38,7 @@ def main():
                 row["hook_v55_scaled"] = round(HOOK[fam] * row["ratio_v55_v54"], 4)
             out[f"{fam}/{fab}"] = row
     E.SWITCH_TRAY_RULE = True
+    E.ENERGY_ON_PROVISIONED = False  # ran before evaluator v5.7's energy basis (EXP43 review)
     for fam in ("gddr7", "custom_dram"):   # K1 retention of each direct fabric against the switch, per version
         for fab in ("torus2d", "mesh2d", "fullmesh_groups"):
             r, sw = out[f"{fam}/{fab}"], out[f"{fam}/switch"]

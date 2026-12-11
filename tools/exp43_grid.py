@@ -49,6 +49,7 @@ def designs(route: str):
 
 def run(d: dict) -> dict:
     from search import evaluator as E
+    E.ENERGY_ON_PROVISIONED = False  # EXP43 ran on v5.6 (v5.7 charges energy on provisioned power)
     try:
         r = E.score(E.validate(d))
     except Exception as e:  # noqa: BLE001

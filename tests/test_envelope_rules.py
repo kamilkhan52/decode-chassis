@@ -575,6 +575,7 @@ def test_v53_commodity_scores_unchanged(monkeypatch):
     import json
     monkeypatch.setattr(ev, "SERVING_TERM", False)
     monkeypatch.setattr(ev, "SWITCH_TRAY_RULE", False)
+    monkeypatch.setattr(ev, "ENERGY_ON_PROVISIONED", False)          # v5.7 energy basis off (pinned v5.3 value)
     a29 = json.loads((pathlib.Path(__file__).resolve().parents[1] / "results/EXP29/analysis.json").read_text())
     assert ev.score(ev.validate(a29["gddr7_leader"]["design"]))["combined_score"] == pytest.approx(0.5591, abs=1e-4)
 

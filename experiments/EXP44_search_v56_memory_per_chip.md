@@ -94,7 +94,9 @@ The run stopped on its iteration budget: **150 successful proposer responses, 0 
    0.669, GDDR7 0.489, so HBM4 "leads" by the preregistered rule (≥ 1.10×). **DeepSeek-R1 alone on real traffic reverses
    the order of the HBM pair: HBM3E 0.661, HBM4 0.586**, chiplets 0.550, GDDR7 0.469 [sim, `results/EXP44/hook/hook.jsonl`].
    The blend rewards HBM4 for Qwen3 and Llama, which were never replayed. Final-population replays are still running;
-   the search bests differ from the seeds by < 3%, so the ruling is not expected to move.
+   the search bests differ from the seeds by < 3%, so the ruling is not expected to move. First search-best replay
+   (checkpoint 150, 04:22): HBM4 iteration 147 (steady 0.9922) gives blend 0.860, **R1 on traffic 0.576**, below its seed's
+   0.586.
 3. **Parity: none** (best blend 0.901, best R1 on traffic 0.661). S4 is not triggered.
 4. **Exploit screen:** every top-10 design uses a 64-lane torus (flagged). Review finding 6 found the pair count and the
    wrap link non-binding, so the flag does not change the ranking.

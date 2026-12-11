@@ -41,6 +41,20 @@ busiest-group charge should be smaller than for 32-chip designs. Expected: HBM4 
 - Either way, the R1 answer (no design reaches the B300) stands; this test decides only whether the project's answer is
   "no" or "no for DeepSeek-R1, yes for Qwen3-class models with HBM per chip".
 
-## Result
+## Amendment A (registered 2026-12-11 04:31 PT, after the first family's Mooncake replay, before any longer-window run)
 
-Not run.
+The first family (HBM4) qualified on neither Mooncake trace (steady-window share 0.40 and 0.19 against 0.5 for the slowest
+mode), the same failure EXP20 met with 2,000-request windows. Arm B, as EXP20's registered longer-window sensitivity:
+replay every family on the 8,000-request Bailian windows (chat `bl_traceA`, coding `bl_coder`) built by EXP20 in
+`results/EXP20/bailian_extended/traces/`, with the B300 rows of that run (`results/EXP20/bailian_extended/analysis.json`;
+its real ÷ mean-length goodput as the GPU traffic factor). Same decision rule, applied to arm B's qualifying traces; arm A's
+unqualified numbers are reported as diagnostics only.
+
+## Result (interim, 2026-12-11 04:31 PT; arm A only)
+
+**HBM4, arm A (Mooncake): not qualified.** Steady Qwen3 ratio ÷ B300 1.583 (serving term off, the hook's basis) and 1.411
+(on). Layout: one 9-chip replica, 9-way expert parallel, 9 attention groups, ~700 sequences. Slowest-group adjustments
+(chassis traffic factor ÷ B300's): chat 0.863 ÷ 0.757 = 1.140, tools 0.714 ÷ 0.607 = 1.176, but the chassis trace runs spend
+only 40% and 19% of the replay in the steady window, so neither qualifies and the preregistered factor is undefined
+[sim, AISim, `results/EXP45/hbm4.json`]. Diagnostic only: on Mooncake, real Qwen3 traffic costs the HBM4 chassis no more
+than it costs the B300. HBM3E and the chiplet design were replaying at session end. Arm B not yet run.

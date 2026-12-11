@@ -388,22 +388,76 @@
  "corrected_tool": {
   "tool": "fix",
   "gate_T": {
-   "channels": {},
-   "pass": false,
-   "mean_bias_db": null
+   "channels": {
+    "heck_28dB_0p575m_more_isi": {
+     "tool": 2.534,
+     "published": 2.85,
+     "published_minus_tool": 0.316
+    },
+    "heck_16dB_0p575m_more_isi": {
+     "tool": 5.747,
+     "published": 5.75,
+     "published_minus_tool": 0.003
+    },
+    "heck_28dB_0p575m": {
+     "tool": 2.878,
+     "published": 3.07,
+     "published_minus_tool": 0.192
+    }
+   },
+   "pass": true,
+   "mean_bias_db": 0.17
   },
   "gate_S": {
-   "pairs": [],
+   "pairs": [
+    {
+     "synth": "s_heck_16dB_0p575m",
+     "real": "heck_16dB_0p575m",
+     "il_db": 16.557,
+     "synth_com": 3.945,
+     "real_com": 6.125,
+     "real_minus_synth": 2.18
+    },
+    {
+     "synth": "s_heck_20dB_0p995m_updated",
+     "real": "heck_20dB_0p995m_updated",
+     "il_db": 19.941,
+     "synth_com": 3.809,
+     "real_com": 5.465,
+     "real_minus_synth": 1.656
+    },
+    {
+     "synth": "s_heck_28dB_0p575m",
+     "real": "heck_28dB_0p575m",
+     "il_db": 28.994,
+     "synth_com": 2.441,
+     "real_com": 2.878,
+     "real_minus_synth": 0.437
+    }
+   ],
    "pass": false,
    "direction": "pessimistic"
   },
   "reference": {
    "channel": "heck_28dB_0p575m",
-   "tool_com_db": NaN,
+   "tool_com_db": 2.878,
    "published_com_db": 3.07,
    "note": "Intel 28 dB 0.575 m cabled backplane; published COM 3.07 dB (Li 802.3ck Jul 2019) passes"
   },
   "routes": {
+   "r_switch_sourced_high": {
+    "il_ball_to_ball_db": 18.982,
+    "com_synth_db": 3.917,
+    "case_coms_db": [
+     3.917,
+     4.481
+    ],
+    "synthesis_correction_db": 1.804,
+    "com_corrected_tool_db": 5.721,
+    "com_corrected_published_scale_db": null,
+    "raw_beats_reference": true,
+    "corrected_beats_reference": true
+   },
    "r_switch_cfg_high": {
     "il_ball_to_ball_db": 29.208,
     "com_synth_db": 2.004,
@@ -411,8 +465,8 @@
      2.058,
      2.004
     ],
-    "synthesis_correction_db": 0.0,
-    "com_corrected_tool_db": 2.004,
+    "synthesis_correction_db": 0.437,
+    "com_corrected_tool_db": 2.441,
     "com_corrected_published_scale_db": null,
     "raw_beats_reference": false,
     "corrected_beats_reference": false
@@ -424,11 +478,24 @@
      2.938,
      3.388
     ],
-    "synthesis_correction_db": 0.0,
-    "com_corrected_tool_db": 2.938,
+    "synthesis_correction_db": 1.109,
+    "com_corrected_tool_db": 4.047,
     "com_corrected_published_scale_db": null,
-    "raw_beats_reference": false,
-    "corrected_beats_reference": false
+    "raw_beats_reference": true,
+    "corrected_beats_reference": true
+   },
+   "r_fullmesh_sourced_high": {
+    "il_ball_to_ball_db": 18.065,
+    "com_synth_db": 4.208,
+    "case_coms_db": [
+     4.208,
+     4.867
+    ],
+    "synthesis_correction_db": 1.946,
+    "com_corrected_tool_db": 6.154,
+    "com_corrected_published_scale_db": null,
+    "raw_beats_reference": true,
+    "corrected_beats_reference": true
    },
    "r_fullmesh_cfg_high": {
     "il_ball_to_ball_db": 27.78,
@@ -437,11 +504,11 @@
      2.545,
      2.734
     ],
-    "synthesis_correction_db": 0.0,
-    "com_corrected_tool_db": 2.545,
+    "synthesis_correction_db": 0.6,
+    "com_corrected_tool_db": 3.145,
     "com_corrected_published_scale_db": null,
     "raw_beats_reference": false,
-    "corrected_beats_reference": false
+    "corrected_beats_reference": true
    },
    "r_fullmesh_sourced_high_svc": {
     "il_ball_to_ball_db": 22.856,
@@ -450,11 +517,24 @@
      3.274,
      3.849
     ],
-    "synthesis_correction_db": 0.0,
-    "com_corrected_tool_db": 3.274,
+    "synthesis_correction_db": 1.263,
+    "com_corrected_tool_db": 4.537,
     "com_corrected_published_scale_db": null,
-    "raw_beats_reference": false,
-    "corrected_beats_reference": false
+    "raw_beats_reference": true,
+    "corrected_beats_reference": true
+   },
+   "r_torus_sourced_high": {
+    "il_ball_to_ball_db": 15.562,
+    "com_synth_db": 4.223,
+    "case_coms_db": [
+     4.223,
+     4.928
+    ],
+    "synthesis_correction_db": 2.18,
+    "com_corrected_tool_db": 6.403,
+    "com_corrected_published_scale_db": null,
+    "raw_beats_reference": true,
+    "corrected_beats_reference": true
    },
    "r_torus_cfg_high": {
     "il_ball_to_ball_db": 23.395,
@@ -463,11 +543,11 @@
      3.466,
      4.152
     ],
-    "synthesis_correction_db": 0.0,
-    "com_corrected_tool_db": 3.466,
+    "synthesis_correction_db": 1.191,
+    "com_corrected_tool_db": 4.657,
     "com_corrected_published_scale_db": null,
-    "raw_beats_reference": false,
-    "corrected_beats_reference": false
+    "raw_beats_reference": true,
+    "corrected_beats_reference": true
    },
    "r_torus_sourced_high_svc": {
     "il_ball_to_ball_db": 20.321,
@@ -476,11 +556,24 @@
      3.557,
      4.208
     ],
-    "synthesis_correction_db": 0.0,
-    "com_corrected_tool_db": 3.557,
+    "synthesis_correction_db": 1.605,
+    "com_corrected_tool_db": 5.162,
     "com_corrected_published_scale_db": null,
-    "raw_beats_reference": false,
-    "corrected_beats_reference": false
+    "raw_beats_reference": true,
+    "corrected_beats_reference": true
+   },
+   "r_mesh_sourced_high": {
+    "il_ball_to_ball_db": 15.209,
+    "com_synth_db": 4.183,
+    "case_coms_db": [
+     4.183,
+     4.944
+    ],
+    "synthesis_correction_db": 2.18,
+    "com_corrected_tool_db": 6.363,
+    "com_corrected_published_scale_db": null,
+    "raw_beats_reference": true,
+    "corrected_beats_reference": true
    },
    "r_mesh_cfg_high": {
     "il_ball_to_ball_db": 22.718,
@@ -489,11 +582,11 @@
      3.635,
      4.265
     ],
-    "synthesis_correction_db": 0.0,
-    "com_corrected_tool_db": 3.635,
+    "synthesis_correction_db": 1.282,
+    "com_corrected_tool_db": 4.917,
     "com_corrected_published_scale_db": null,
-    "raw_beats_reference": false,
-    "corrected_beats_reference": false
+    "raw_beats_reference": true,
+    "corrected_beats_reference": true
    },
    "r_mesh_sourced_high_svc": {
     "il_ball_to_ball_db": 20.028,
@@ -502,11 +595,11 @@
      3.635,
      4.251
     ],
-    "synthesis_correction_db": 0.0,
-    "com_corrected_tool_db": 3.635,
+    "synthesis_correction_db": 1.644,
+    "com_corrected_tool_db": 5.279,
     "com_corrected_published_scale_db": null,
-    "raw_beats_reference": false,
-    "corrected_beats_reference": false
+    "raw_beats_reference": true,
+    "corrected_beats_reference": true
    }
   },
   "ruling_inputs": {
@@ -523,9 +616,9 @@
     "all_corrected_beat_reference": true
    },
    "sourced_high": {
-    "all_routes_present": false,
-    "min_raw_com_db": null,
-    "min_corrected_tool_db": null,
+    "all_routes_present": true,
+    "min_raw_com_db": 3.917,
+    "min_corrected_tool_db": 5.721,
     "all_corrected_beat_reference": true
    },
    "cfg_mid": {
@@ -537,7 +630,7 @@
    "cfg_high": {
     "all_routes_present": true,
     "min_raw_com_db": 2.004,
-    "min_corrected_tool_db": 2.004,
+    "min_corrected_tool_db": 2.441,
     "all_corrected_beat_reference": false
    },
    "sourced_mid_svc": {
@@ -549,8 +642,8 @@
    "sourced_high_svc": {
     "all_routes_present": true,
     "min_raw_com_db": 2.938,
-    "min_corrected_tool_db": 2.938,
-    "all_corrected_beat_reference": false
+    "min_corrected_tool_db": 4.047,
+    "all_corrected_beat_reference": true
    },
    "cfg_high_svc": {
     "all_routes_present": false,
@@ -575,11 +668,11 @@
     "n": 0
    },
    "sourced_high": {
-    "min_raw_com_db": null,
-    "min_corrected_db": null,
+    "min_raw_com_db": 3.917,
+    "min_corrected_db": 5.721,
     "all_raw_ge_3": true,
     "all_corrected_ge_3": true,
-    "n": 0
+    "n": 4
    },
    "cfg_mid": {
     "min_raw_com_db": null,
@@ -590,7 +683,7 @@
    },
    "cfg_high": {
     "min_raw_com_db": 2.004,
-    "min_corrected_db": 2.004,
+    "min_corrected_db": 2.441,
     "all_raw_ge_3": false,
     "all_corrected_ge_3": false,
     "n": 4
@@ -604,9 +697,9 @@
    },
    "sourced_high_svc": {
     "min_raw_com_db": 2.938,
-    "min_corrected_db": 2.938,
+    "min_corrected_db": 4.047,
     "all_raw_ge_3": false,
-    "all_corrected_ge_3": false,
+    "all_corrected_ge_3": true,
     "n": 4
    },
    "cfg_high_svc": {

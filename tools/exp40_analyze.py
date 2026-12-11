@@ -25,6 +25,12 @@ def select(suffix):
     """Results of one tool: "fixed12" (preregistered adaptation) or "fix" (addendum (d) corrected tool)."""
     C.clear()
     C.update({k[: -len(suffix) - 2]: v for k, v in ALL.items() if k.endswith("__" + suffix)})
+    if suffix == "fix":  # the Fable diagnosis ran the published channels per package case (results/EXP40/com_fix/)
+        for ch in PUBLISHED:
+            cases = [json.loads(p.read_text()) for p in (D / "com_fix").glob(f"{ch}__float__*.json")]
+            if ch not in C and len(cases) == 2:
+                C[ch] = {"com_db": min(c["com_db"] for c in cases), "il_nyquist_db": None,
+                         "case_coms_db": [c["com_db"] for c in cases], "source": "results/EXP40/com_fix"}
 PUBLISHED = {"heck_28dB_0p575m_more_isi": 2.85, "heck_16dB_0p575m_more_isi": 5.75, "heck_28dB_0p575m": 3.07}
 GATE_T = ("heck_28dB_0p575m_more_isi", "heck_16dB_0p575m_more_isi")
 PAIRS = {"s_heck_16dB_0p575m": "heck_16dB_0p575m", "s_heck_20dB_0p575m": "heck_20dB_0p575m",

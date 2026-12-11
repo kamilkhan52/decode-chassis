@@ -1,0 +1,92 @@
+{
+ "job": "heck_16dB_0p575m",
+ "dfe": "fix",
+ "com_db": 6.125,
+ "case_coms_db": [
+  6.313,
+  6.125
+ ],
+ "worst_case": "31/29 mm",
+ "fom_db": 17.415,
+ "tx_ffe": {
+  "c(-3)": -0.019999999999999997,
+  "c(-2)": 0.08,
+  "c(-1)": -0.26,
+  "c(1)": 0.0
+ },
+ "g_dc": -5.0,
+ "g_dc2": -2.0,
+ "dfe_taps": [
+  0.7067,
+  0.3,
+  0.1965,
+  0.0935,
+  0.0817,
+  0.0527,
+  0.0361,
+  0.0271,
+  0.0202,
+  0.0155,
+  0.0065,
+  0.0088,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0033,
+  -0.0039,
+  0.0068,
+  0.0,
+  -0.0068,
+  -0.0134,
+  0.0147,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  -0.0036,
+  0.0065,
+  0.007
+ ],
+ "sigma_v": {
+  "As": 0.009197369718007704,
+  "Ani": 0.004543500640695806,
+  "sigma_ISI": 0.0007050946414551351,
+  "sigma_XT": 0.00029164509867926706,
+  "sigma_J": 0.0002718103257095263,
+  "sigma_N": 0.00040605071054842693,
+  "sigma_Tx": 0.0006502214528504898
+ },
+ "il_nyquist_db": 16.557,
+ "seconds": 645.3,
+ "meta": {
+  "source": "Heck/Akinwale 802.3ck cabled backplane",
+  "files": {
+   "THRU": [
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p575m/Cable_BKP_16dB_0p575m_thru1.s4p"
+   ],
+   "FEXT": [
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p575m/Cable_BKP_16dB_0p575m_xtalk1_Fext.s4p",
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p575m/Cable_BKP_16dB_0p575m_xtalk2_Fext.s4p",
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p575m/Cable_BKP_16dB_0p575m_xtalk3_Fext.s4p"
+   ],
+   "NEXT": [
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p575m/Cable_BKP_16dB_0p575m_xtalk4_Next.s4p",
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p575m/Cable_BKP_16dB_0p575m_xtalk5_Next.s4p",
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p575m/Cable_BKP_16dB_0p575m_xtalk6_Next.s4p",
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_16dB/Cable_BKP_16dB_0p575m/Cable_BKP_16dB_0p575m_xtalk7_Next.s4p"
+   ]
+  }
+ },
+ "tool": "PyChOpMarg 3.4.0 (unedited) via tools/exp40_com_config.py"
+}

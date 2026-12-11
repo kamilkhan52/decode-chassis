@@ -18,9 +18,9 @@ PUBLISHED = {  # docs/lit/K3b_com_references.md: Wu 802.3ck Oct 2020 slide 14 (C
     "heck_28dB_0p575m_more_isi": 2.85, "heck_16dB_0p575m_more_isi": 5.75, "heck_28dB_0p575m": 3.07}
 ROUTE_NAMES = {"switch": "switch spoke\n(0.88 m cable)", "fullmesh": "full-mesh group\n(0.93 m)",
                "torus": "folded torus\n(0.62 m)", "mesh": "mesh neighbour\n(0.57 m)"}
-SCEN = [("sourced_low", "sourced, favourable", BLUE_L), ("sourced_mid", "sourced, central", BLUE),
-        ("sourced_high", "sourced, unfavourable", "#1b4f8f"), ("sourced_high_svc", "unfavourable + blind-mate", AMBER),
-        ("cfg_high", "screen inputs, unfavourable", MUTED)]
+SCEN = [("sourced_mid", "central inputs", BLUE), ("sourced_high", "unfavourable inputs", "#1b4f8f"),
+        ("sourced_high_svc", "unfavourable + blind-mate\nconnectors", AMBER),
+        ("cfg_high", "routing screen's\nunfavourable inputs", MUTED)]
 
 
 def save(fig, name):
@@ -40,13 +40,13 @@ def fig_routes():
     """Bars: route COM after the measured synthesis correction; black ticks: raw synthesised COM (conservative).
     Orange line: the same tool's COM for the Intel 28 dB channel, which the task force's COM passes (3.07 dB)."""
     apply()
-    A = json.loads((D / "analysis.json").read_text())
+    A = json.loads((D / "analysis.json").read_text())["corrected_tool"]
     rows = A["routes"]
     fig, ax = plt.subplots(figsize=(15, 8.2))
     routes = list(ROUTE_NAMES)
     h = 0.16
     for k, (key, label, col) in enumerate(SCEN):
-        ys = np.arange(len(routes)) + (k - 2) * h
+        ys = np.arange(len(routes)) + (k - 1.5) * h * 1.15
         for y, r in zip(ys, routes):
             v = rows.get(f"r_{r}_{key}")
             if v is None:
@@ -54,32 +54,34 @@ def fig_routes():
             ax.barh(y, v["com_corrected_tool_db"], height=h * 0.92, color=col,
                     label=label if r == routes[0] else None)
             ax.plot([v["com_synth_db"]] * 2, [y - h * 0.45, y + h * 0.45], color="black", lw=2.5)
-    ref = A["reference"]["tool_com_db"]
-    ax.axvline(ref, color=ORANGE, ls="--", lw=3)
-    ax.text(ref + 0.1, -0.62, "public 28 dB test channel, same tool:\nthe standard's tool passes it (3.07 dB)",
-            color=ORANGE, fontsize=22, va="bottom")
+    ax.axvline(3.0, color=RED, ls=":", lw=3)
+    ax.text(3.05, -0.62, "3 dB: the standard's pass line", color=RED, fontsize=22, va="bottom")
     ax.axvline(0, color=INK2, lw=1.5)
     ax.set_yticks(range(len(routes)), [ROUTE_NAMES[r] for r in routes])
     ax.set_ylim(len(routes) - 0.5, -0.7)
     ax.set_xlabel("channel operating margin, this tool (dB)")
-    ax.plot([], [], color="black", lw=2.5, label="before synthesis correction")
+    ax.plot([], [], color="black", lw=2.5, label="before correcting the\nsynthesis (conservative)")
     ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=22)
     save(fig, "exp40_route_com")
 
 
 def fig_calibration():
+    """Three public Intel channels: first tool, corrected tool, published MATLAB COM (all in dB)."""
     apply()
-    fig, ax = plt.subplots(figsize=(13, 6.2))
-    jobs = [j for j in PUBLISHED if com(j) is not None]
+    A = json.loads((D / "analysis.json").read_text())
+    first = A["first_tool"]["gate_T"]["channels"]
+    fixed = A["corrected_tool"]["gate_T"]["channels"]
+    fig, ax = plt.subplots(figsize=(14, 6.2))
+    jobs = [j for j in PUBLISHED if j in first and j in fixed]
     x = np.arange(len(jobs))
-    ax.bar(x - 0.2, [com(j) for j in jobs], 0.38, color=BLUE, label="this tool (12 fixed DFE taps)")
-    ax.bar(x + 0.2, [PUBLISHED[j] for j in jobs], 0.38, color=ORANGE, label="published (MATLAB COM 2.7-2.95)")
+    ax.bar(x - 0.27, [first[j]["tool"] for j in jobs], 0.25, color=LIGHT, label="open-source tool as installed")
+    ax.bar(x, [fixed[j]["tool"] for j in jobs], 0.25, color=BLUE, label="after four corrections")
+    ax.bar(x + 0.27, [PUBLISHED[j] for j in jobs], 0.25, color=ORANGE, label="published (standard's MATLAB tool)")
     names = {"heck_28dB_0p575m_more_isi": "28 dB loss,\nextra reflections", "heck_16dB_0p575m_more_isi":
              "16 dB loss,\nextra reflections", "heck_28dB_0p575m": "28 dB loss"}
     ax.set_xticks(x, [names[j] for j in jobs])
     ax.set_ylabel("channel operating margin (dB)")
     ax.axhline(3, color=RED, ls=":", lw=2.5)
-    ax.text(len(jobs) - 0.55, 3.08, "3 dB pass line", color=RED, fontsize=22, ha="right", va="bottom")
     ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=22)
     save(fig, "exp40_com_calibration")
 

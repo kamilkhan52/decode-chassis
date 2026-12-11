@@ -75,7 +75,7 @@ routability, crosstalk, power delivery or warpage.
 cases, each chip stays within its 12 (GDDR7) or 24 (custom) lanes, and the switched case uses 384 of one 512-lane switch's
 lanes, 96 per launch bank. Longest twinax runs: switched 0.88–0.90 m, mesh 0.57–0.62 m, folded torus 0.62–0.72 m,
 full-mesh groups 0.91–0.93 m. Folding the torus ring shortens the GDDR7 torus's longest run from 0.87 to 0.62 m.
-One-way propagation is at most 5.3 ns, under 1% of the 0.5–1.1 µs hop assumed in EXP37 [model, `results/EXP39/channel.json`].
+One-way propagation is at most 5.3 ns, 0.5–1.06% of the 0.5–1.1 µs hop assumed in EXP37 (corrected 2026-12-11; was "under 1%") [model, `results/EXP39/channel.json`].
 
 | Topology | worst loss, central (dB) | central → unfavourable (dB) | links failing at unfavourable | EXP37 assumed (dB) |
 |---|---|---|---|---|

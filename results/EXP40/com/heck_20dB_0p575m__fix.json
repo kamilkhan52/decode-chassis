@@ -1,0 +1,92 @@
+{
+ "job": "heck_20dB_0p575m",
+ "dfe": "fix",
+ "com_db": 5.597,
+ "case_coms_db": [
+  5.917,
+  5.597
+ ],
+ "worst_case": "31/29 mm",
+ "fom_db": 16.866,
+ "tx_ffe": {
+  "c(-3)": -0.019999999999999997,
+  "c(-2)": 0.08,
+  "c(-1)": -0.26,
+  "c(1)": 0.0
+ },
+ "g_dc": -8.0,
+ "g_dc2": -3.0,
+ "dfe_taps": [
+  0.7243,
+  0.2768,
+  0.1816,
+  0.0834,
+  0.0762,
+  0.0487,
+  0.0318,
+  0.0226,
+  0.0155,
+  0.0105,
+  0.0016,
+  0.0034,
+  0.0,
+  -0.0017,
+  -0.0053,
+  -0.004,
+  0.0,
+  -0.0083,
+  0.0023,
+  -0.0052,
+  -0.0113,
+  -0.0169,
+  0.0112,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "sigma_v": {
+  "As": 0.006152186455933513,
+  "Ani": 0.0032298978893650944,
+  "sigma_ISI": 0.0004745602663288062,
+  "sigma_XT": 0.00023527589092603435,
+  "sigma_J": 0.00018583672159077947,
+  "sigma_N": 0.00037209556270886645,
+  "sigma_Tx": 0.00043493778528354304
+ },
+ "il_nyquist_db": 19.761,
+ "seconds": 856.0,
+ "meta": {
+  "source": "Heck/Akinwale 802.3ck cabled backplane",
+  "files": {
+   "THRU": [
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_thru1.s4p"
+   ],
+   "FEXT": [
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_xtalk1_Fext.s4p",
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_xtalk2_Fext.s4p",
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_xtalk3_Fext.s4p"
+   ],
+   "NEXT": [
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_xtalk4_Next.s4p",
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_xtalk5_Next.s4p",
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_xtalk6_Next.s4p",
+    "/home/kamil/decode-chassis/exp40/ext/exp40-dl/heck_3ck_01a_1118_cable_BKP_20dB/Cable_BKP_20dB_0p575m/Cable_BKP_20dB_0p575m_xtalk7_Next.s4p"
+   ]
+  }
+ },
+ "tool": "PyChOpMarg 3.4.0 (unedited) via tools/exp40_com_config.py"
+}

@@ -1,0 +1,4 @@
+{"job": "r_switch_sourced_high", "dfe": "fix", "com_db": 3.917, "case_coms_db": [3.917, 4.481], "il_nyquist_db": 18.982, "seconds": 527.4}
+{"job": "r_fullmesh_sourced_high", "dfe": "fix", "com_db": 4.208, "case_coms_db": [4.208, 4.867], "il_nyquist_db": 18.065, "seconds": 695.5}
+{"job": "r_torus_sourced_high", "dfe": "fix", "com_db": 4.223, "case_coms_db": [4.223, 4.928], "il_nyquist_db": 15.562, "seconds": 556.0}
+{"job": "r_mesh_sourced_high", "dfe": "fix", "com_db": 4.183, "case_coms_db": [4.183, 4.944], "il_nyquist_db": 15.209, "seconds": 618.7}

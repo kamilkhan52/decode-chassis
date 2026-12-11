@@ -295,8 +295,120 @@
    "flop_per_byte": 175.0,
    "fabric": "torus2d"
   },
-  "error": "KeyError: 'p90_tpot_ms'",
-  "traceback": "Traceback (most recent call last):\n  File \"/Users/kamil/decode-chassis/tools/exp43_hook_extra.py\", line 34, in <module>\n    h = hook(json.loads(json.dumps(A[\"routes\"][\"hbm4\"][\"design\"])), include_layout_rows=True)\n  File \"/Users/kamil/decode-chassis/tools/g5_hook_watch.py\", line 106, in hook\n    lay = XL.run_design(h, d)\n  File \"/Users/kamil/decode-chassis/tools/exp31_layouts.py\", line 104, in run_design\n    r = rp.goodput(str(p), tr, False, c0, include_runs=True)\n  File \"/Users/kamil/decode-chassis/tools/exp13_replay.py\", line 187, in goodput\n    lo, hi = (n, None) if ok(n) else (lo, n)\n  File \"/Users/kamil/decode-chassis/tools/exp13_replay.py\", line 178, in <lambda>\n    ok = lambda c: at(c)[\"median_tpot_ms\"] <= TPOT_MS\n  File \"/Users/kamil/decode-chassis/tools/exp13_replay.py\", line 176, in at\n    seen[c] = part_b(target, trace, [c], mean)[0]\n  File \"/Users/kamil/decode-chassis/tools/exp13_replay.py\", line 160, in part_b\n    rows.append(dict(run=name, concurrency=conc, median_tpot_ms=w[\"median_tpot_ms\"], p90_tpot_ms=w[\"p90_tpot_ms\"],\nKeyError: 'p90_tpot_ms'\n"
+  "seconds": 14.8,
+  "hook_hash": "4d2f4abe1abe58e8",
+  "v53": 1.0998,
+  "anchor_layout": null,
+  "anchor_scale": 1.0,
+  "best_layout": "w9_ep9_dp1",
+  "best_factor": 0.7440625505078223,
+  "corrected": 0.8183,
+  "layouts": [
+   {
+    "layout": "w9_ep9_dp1",
+    "steady_tok_s": 13503.544436374197,
+    "steady_rel": 1.0,
+    "grouped": true,
+    "seqs_per_group": 42.86839496089135,
+    "traces": {
+     "conv": {
+      "trace_tok_s": 6027.740557890898,
+      "concurrency": 180,
+      "window_share": 0.662951738552047,
+      "qualified": true,
+      "capacity_bound_fallback": false,
+      "factor": 0.7844892529897933
+     },
+     "tool": {
+      "trace_tok_s": 6753.791028244248,
+      "concurrency": 199,
+      "window_share": 0.5237455028032937,
+      "qualified": true,
+      "capacity_bound_fallback": false,
+      "factor": 0.7057191375895224
+     }
+    },
+    "factor": 0.7440625505078223
+   },
+   {
+    "layout": "w9_ep1_tp9",
+    "steady_tok_s": 9269.207126330448,
+    "steady_rel": 0.6864277131093219,
+    "grouped": false,
+    "seqs_per_group": 264.8344892187854,
+    "traces": {
+     "conv": {
+      "trace_tok_s": 5852.485579731956,
+      "concurrency": 264,
+      "window_share": 0.7051314071482806,
+      "qualified": true,
+      "capacity_bound_fallback": true,
+      "factor": 0.7616804334033781
+     },
+     "tool": {
+      "trace_tok_s": 6655.143463858649,
+      "concurrency": 264,
+      "window_share": 0.6249169493961358,
+      "qualified": true,
+      "capacity_bound_fallback": true,
+      "factor": 0.6954112269994001
+     }
+    },
+    "factor": 0.7277919515730289
+   },
+   {
+    "layout": "w9_ep9_tp9",
+    "steady_tok_s": 9212.91198347591,
+    "steady_rel": 0.6822587970799202,
+    "grouped": false,
+    "seqs_per_group": 263.2260566318407,
+    "traces": {
+     "conv": {
+      "trace_tok_s": 5815.834750330868,
+      "concurrency": 263,
+      "window_share": 0.699926985218929,
+      "qualified": true,
+      "capacity_bound_fallback": true,
+      "factor": 0.7569104567426082
+     },
+     "tool": {
+      "trace_tok_s": 6618.67529586304,
+      "concurrency": 263,
+      "window_share": 0.6160233246781585,
+      "qualified": true,
+      "capacity_bound_fallback": true,
+      "factor": 0.6916005843603694
+     }
+    },
+    "factor": 0.7235189798420371
+   },
+   {
+    "layout": "w9_ep9_dp3",
+    "steady_tok_s": 9160.927460618917,
+    "steady_rel": 0.6784091024236815,
+    "grouped": true,
+    "seqs_per_group": 87.24692816232943,
+    "traces": {
+     "conv": {
+      "trace_tok_s": 5871.010413696988,
+      "concurrency": 174,
+      "window_share": 0.6749822640332616,
+      "qualified": true,
+      "capacity_bound_fallback": false,
+      "factor": 0.7640913754503053
+     },
+     "tool": {
+      "trace_tok_s": 6423.8569920832315,
+      "concurrency": 189,
+      "window_share": 0.5590111108742304,
+      "qualified": true,
+      "capacity_bound_fallback": false,
+      "factor": 0.6712435723125918
+     }
+    },
+    "factor": 0.7161643836651643
+   }
+  ]
  },
  "hbm3e_robust": {
   "design": {
@@ -740,8 +852,120 @@
    "logic_dies": 2,
    "fabric": "torus2d"
   },
-  "seconds": 213.3,
-  "error": "KeyError: 'p90_tpot_ms'"
+  "seconds": 81.2,
+  "hook_hash": "7ee490edaee39c46",
+  "v53": 1.1073,
+  "anchor_layout": null,
+  "anchor_scale": 1.0,
+  "best_layout": "w9_ep9_dp1",
+  "best_factor": 0.7793536833875829,
+  "corrected": 0.863,
+  "layouts": [
+   {
+    "layout": "w9_ep9_dp1",
+    "steady_tok_s": 14995.494187114393,
+    "steady_rel": 1.0,
+    "grouped": true,
+    "seqs_per_group": 47.60474342050576,
+    "traces": {
+     "conv": {
+      "trace_tok_s": 6733.458176736835,
+      "concurrency": 198,
+      "window_share": 0.6464561689172004,
+      "qualified": true,
+      "capacity_bound_fallback": false,
+      "factor": 0.7793536833875829
+     },
+     "tool": {
+      "trace_tok_s": 8124.755385173082,
+      "concurrency": 243,
+      "window_share": 0.4719093326565468,
+      "qualified": false,
+      "capacity_bound_fallback": false,
+      "factor": 0.7609894423675274
+     }
+    },
+    "factor": 0.7793536833875829
+   },
+   {
+    "layout": "w9_ep9_dp3",
+    "steady_tok_s": 9926.413938541373,
+    "steady_rel": 0.6619597736946293,
+    "grouped": true,
+    "seqs_per_group": 94.5372755889759,
+    "traces": {
+     "conv": {
+      "trace_tok_s": 6519.2549042453065,
+      "concurrency": 193,
+      "window_share": 0.6556653109588534,
+      "qualified": true,
+      "capacity_bound_fallback": false,
+      "factor": 0.754561057514194
+     },
+     "tool": {
+      "trace_tok_s": 7151.834557802982,
+      "concurrency": 211,
+      "window_share": 0.5282675182220554,
+      "qualified": true,
+      "capacity_bound_fallback": false,
+      "factor": 0.6698627015872136
+     }
+    },
+    "factor": 0.7109516920993738
+   },
+   {
+    "layout": "w9_ep1_tp9",
+    "steady_tok_s": 9334.331435574572,
+    "steady_rel": 0.6224757463208881,
+    "grouped": false,
+    "seqs_per_group": 266.69518374885644,
+    "traces": {
+     "conv": {
+      "trace_tok_s": 5866.267757997292,
+      "concurrency": 266,
+      "window_share": 0.7033530507973327,
+      "qualified": true,
+      "capacity_bound_fallback": true,
+      "factor": 0.6789820720544874
+     },
+     "tool": {
+      "trace_tok_s": 6674.635174691388,
+      "concurrency": 400,
+      "window_share": 0.5642586645372094,
+      "qualified": true,
+      "capacity_bound_fallback": true,
+      "factor": 0.6251667476493359
+     }
+    },
+    "factor": 0.6515190048636423
+   },
+   {
+    "layout": "w9_ep9_tp9",
+    "steady_tok_s": 9277.677264701391,
+    "steady_rel": 0.6186976667080226,
+    "grouped": false,
+    "seqs_per_group": 265.0764932232763,
+    "traces": {
+     "conv": {
+      "trace_tok_s": 5829.222044821943,
+      "concurrency": 265,
+      "window_share": 0.6977356487316786,
+      "qualified": true,
+      "capacity_bound_fallback": true,
+      "factor": 0.6746942733841584
+     },
+     "tool": {
+      "trace_tok_s": 6638.388490256213,
+      "concurrency": 398,
+      "window_share": 0.5578772995018749,
+      "qualified": true,
+      "capacity_bound_fallback": true,
+      "factor": 0.6217717723093604
+     }
+    },
+    "factor": 0.6476927158221284
+   }
+  ]
  },
  "gddr7_fanout_edge_as_navi31": {
   "design": {

@@ -1,0 +1,63 @@
+# EXP44 — OpenEvolve search on evaluator v5.6 (memory per compute chip), families compared through the AISim hook
+
+Preregistered 2026-12-11 03:35 PT, Claude research worker (Opus 5.5), before any proposer call. Not launched in this
+session (decision 2026-12-11: a fresh adversarial review of the EXP43 headline was running; launching first would let
+the search exploit any rule the review changes, as EXP10 did with an unimplemented coupled rule). Launch at the start
+of the next research session, after the review's corrections are applied and the seeds re-scored. If a correction
+changes a v5.6 rule, record the evaluator commit and the re-scored seeds below as an amendment before launch.
+
+## Question
+
+EXP43 found by grid plus local refinement that tokens per four-year dollar rise with memory per compute chip
+(HBM3E 0.997, HBM4 1.015, GDDR7 via chiplets 0.797 ÷ HGX B300 steady). (1) Does an LLM-guided search over the v5.6
+design language improve any seeded family by at least 5% beyond the dense grid? (2) After the AISim serving check with
+layout re-pick, which family leads, and does any design reach parity on real traffic?
+
+## Setup
+
+- **Evaluator v5.6** (`search/evaluator.py` at the launch commit), objective as in EXP35: geometric mean over the four
+  search cases of decode tokens/s per four-year dollar, chassis ÷ HGX B300, at 35 tokens/s per user.
+- **OpenEvolve v0.4.1 at `73448d7`**, pinned and unedited (`.venv-oe`), via `search/run_search.py` with the v5.6 system
+  prompt (three new memory options, `logic_dies`, pin rates capped by `RATE_CAP`). Proposer: Claude Opus 5.5 through
+  `claude -p` with all tools disabled, at most 4 calls at once. No Codex (`OE_ALLOW_CODEX` unset); no Fable routing.
+- **Islands (one per seed, `search/seeds/v56/`)**, MAP-Elites niches 4 × 4 on capacity and price per unit bandwidth,
+  migration every 25 iterations:
+
+  | Island | Seed | v5.6 steady (EXP43) |
+  |---|---|---:|
+  | HBM3E | `a_hbm3e.py` (12 chips × 8 stacks, 64-lane torus) | 0.997 |
+  | HBM4 | `b_hbm4.py` | 1.015 |
+  | GDDR7 via chiplets, ≤ 32 devices | `c_gddr7_chiplets_32.py` | 0.70 |
+  | GDDR7 via chiplets, 64 devices | `d_gddr7_chiplets_64.py` | 0.797 |
+  | GDDR7 on the chip (G5 leader) | `e_gddr7_leader.py` | 0.4575 |
+
+- **Hook** (`tools/g5_hook_watch.py`, detached): top 2 distinct designs per memory family after each checkpoint and on
+  the final population; corrected = steady score × best-layout replay factor (EXP31/33 method, with the 2026-12-11
+  capacity-bound fallback for layouts whose latency never binds before the trace ends).
+
+## Budget and stopping rule
+
+- One run, **at most 150 iterations or 1.2 wall hours**, 2 evaluator workers. The grid already covers the language
+  densely, so the budget is small on purpose. Stops on the first Claude usage limit, the deadline, a `STOP` file for a
+  confirmed evaluator fault, or the budget. In the nightly window the deadline must fall before 04:50 PT. No top-up
+  under this ID after seeing results.
+- Fewer than 60 completed proposer responses: descriptive only.
+- Local: under 4 CPU-hours for the run plus under 3 CPU-hours of AISim for the hook [estimate]. Zero GPU.
+
+## Tests
+
+1. **Search value per family:** best v5.6 ≥ 1.05× the seed, with held-out retention ≥ 0.9.
+2. **Family ruling (hook only):** a family leads if its best hook-corrected score ≥ 1.10× every other family's.
+3. **Parity:** any design with hook-corrected ≥ 1.0 goes to held-out and price re-scoring (seller's margin 0.65 and
+   0.75, high prices), a fresh-agent adversarial review and a novelty check before any claim.
+4. **Exploit screen:** every top-10 design is checked against the review's findings (lanes, die edge, package area,
+   board reach); a design that uses a parameter at an unvalidated bound is reported but not ranked.
+
+## Prior [estimate]
+
+The search finds at most +2–4% within families (EXP35 found +0.29% on a grid-covered language); HBM stays the steady
+leader and the hook-corrected scores stay below 1.0 (HBM3E about 0.86–0.89, as EXP43's replays).
+
+## Result
+
+Not run yet.

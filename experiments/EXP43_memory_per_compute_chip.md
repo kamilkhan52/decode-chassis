@@ -219,9 +219,10 @@ layout's trace factor (method of EXP31/EXP33; the G5 GDDR7 leader replays at 0.5
 | GDDR7 via chiplets, 9 chips × 64 devices (best) | 0.797 | 0.891 | one replica of 9, tensor-parallel | 0.787 | **0.701** |
 | GDDR7 via chiplets, 16 chips × 40 devices (builds at unfavourable inputs) | 0.667 | 0.831 | two replicas of 8, tensor-parallel | 1.115 | **0.926** |
 | GDDR7 via chiplets at Navi 31's as-built edge, 16 chips × 36 devices | 0.527 | 0.621 | four replicas of 4, tensor-parallel | 0.949 | **0.589** |
-| HBM4, 9 chips × 6 stacks (best and robust) | 1.015 | — | failed | — | not available |
+| HBM4, 9 chips × 6 stacks (best) | 1.015 | 1.100 | one attention group per chip | 0.744 | **0.818** |
+| HBM4, two logic dies (builds at unfavourable inputs) | 1.024 | 1.107 | one attention group per chip | 0.779 | **0.863** |
 
-- By the addendum's rule (route best): HBM3E **partly supported on real traffic** (0.855 < 0.90); GDDR7 via chiplets
+- By the addendum's rule (route best): HBM3E **partly supported on real traffic** (0.855 < 0.90); HBM4 partly (0.818); GDDR7 via chiplets
   **partly** (0.701). The variants that build at unfavourable inputs score 0.887 and 0.926 (the latter above 0.90; a
   variant, so not the rule's number). The two routes are not separated on real traffic (neither leads by 1.10×), both are
   1.3–1.7× the G5 leader, and none reaches parity. With the as-built chiplet edge route G replays at 0.589, just under
@@ -231,7 +232,18 @@ layout's trace factor (method of EXP31/EXP33; the G5 GDDR7 leader replays at 0.5
   evaluator's serving term already charges this (0.997 against 1.110).
 - The 40-device variant's factor above 1 comes from an anchor layout the v5.4 group floor excludes (7.7 sequences per
   group); its replayed layout (two replicas of 8 chips) is the number to trust, and it needs the adversarial check.
-- **HBM4 replays failed** twice with `KeyError: 'p90_tpot_ms'` in `tools/exp13_replay.py` (`goodput` → `at` →
-  `part_b`: a run at some concurrency returned no percentile), not yet diagnosed; HBM4 has no real-traffic number.
+- **HBM4 (rerun 2026-12-11 03:25 after a fix).** The first two replays failed with `KeyError: 'p90_tpot_ms'`: on two
+  tensor-parallel layouts latency never reached the 28.6 ms limit, so the goodput search raised concurrency until the
+  closed loop reached the trace's 2,000 requests and the steady window was empty (`tools/exp13_window.py` returned no
+  percentiles). Cause: with tensor-parallel attention DeepSeek's compressed (latent) KV cache is replicated on every
+  chip, so a 9-chip replica holds one chip's KV (2.47 M tokens) and fills at about 150–260 long-context sequences;
+  throughput stays flat at about 5.8k tokens/s and latency at 26 ms however many requests wait. Fix: an empty window
+  reports NaN (treated as a failure), and only when the search stops there does the layout take its best run that meets
+  latency with a qualifying window (`tools/exp31_layouts.py`, `capacity_bound_fallback`; this path crashed before, so
+  every earlier replay is unchanged; tests `tests/test_exp13_window_empty.py`). Those layouts are not the best ones
+  anyway: HBM4's best layout keeps one attention group per chip (factor 0.744; robust 0.779), giving **0.818** and
+  **0.863** on real traffic, below HBM3E (0.855, 0.887). HBM4's steady lead over HBM3E (1.015 vs 0.997) does not survive
+  traffic. The robust variant (two logic dies, 200 FLOP/byte) also scores higher at mid inputs (1.024) than the
+  reported best, so the HBM4 refinement did not search two logic dies at that point; the gap is 0.9%.
 - Priors: HBM3E 0.85–1.10 (right, low end); chiplets 0.55–0.70 (right for the best design; the 40-device variant is
   above it). Known limit unchanged: the table provider has no data-parallel imbalance, which flatters chassis.

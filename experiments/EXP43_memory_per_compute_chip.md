@@ -321,5 +321,9 @@ The 24 GB HBM4 option stays; no rule change. Remaining from the review: finding 
 256 twinax pairs, 0.44× the 576 pairs a 1U GB200 NVL72 switch tray carries (the reference of the v5.5 tray rule) and
 below EXP39's per-tray escape proxy scaled to 64 lanes. No rule added. The 0.66 m wrap link is bracketed by EXP40's
 synthesised channels at 0.62 m (folded torus, COM 4.22 dB raw at sourced unfavourable inputs) and 0.88–0.93 m (3.92–4.21
-dB), all above the 3 dB gate [sim, `results/EXP40/analysis.json`], so no new COM run is needed at 112G per lane. Still open
-from finding 6: a placement check of the 9-chip grid within a 19-inch tray width.
+dB), all above the 3 dB gate [sim, `results/EXP40/analysis.json`], so no new COM run is needed at 112G per lane. Placement [estimate]: the
+3 × 3 "grid" is the fabric model's wiring abstraction for link length, not a floor plan; physically the 9 packages sit
+1–2 per 1U compute tray over 8 trays. Two modules of about 100 × 100 mm (interposer ≤ 2,003 mm² plus substrate) fit a
+19-inch tray's ~430 mm usable width, at ≤ ~2.2 kW per tray (provisioned 12.15 kW for 9 chips plus host), below a 1U GB200
+NVL72 compute tray (two GB200 superchips, about 5.4 kW, liquid cooled) [estimate, NVIDIA GB200 NVL72 spec]. Finding 6 is
+closed with no rule change; a drawn tray layout of the HBM design is deck material, not a blocker.

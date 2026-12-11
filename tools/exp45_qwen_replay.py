@@ -3,7 +3,9 @@ with the R1 hook's check (search.fidelity.serving_slowest), against EXP17's arch
 Preregistered: experiments/EXP45_qwen3_hbm_replay.md. Not under nice (AISim calls os.nice itself).
 The fidelity cache is keyed by design, not model, so this calls serving_slowest directly with its own work folder.
 Output: results/EXP45/<family>.json (rerun skips finished families).
-Run: python3 -B tools/exp45_qwen_replay.py [family ...]
+Run: python3 -B tools/exp45_qwen_replay.py [--armB] [family ...]
+Arm B (amendment A, registered 04:31): EXP20's 8,000-request Bailian windows, B300 traffic factors from
+results/EXP20/bailian_extended/analysis.json; output results/EXP45/armB_<family>.json, work folders work_B_<family>.
 """
 import json
 import os
@@ -23,12 +25,35 @@ F.GPU_ARCHIVE = ROOT / "results" / "EXP17" / "goodput.jsonl"
 FAMILIES = ("hbm4", "hbm3e", "gddr7_fanout")
 
 
+EXT = ROOT / "results/EXP20/bailian_extended"
+
+
+def arm_b():
+    """Switch the replay to the 8k Bailian windows and their archived B300 factors (amendment A)."""
+    gpu = json.loads((EXT / "analysis.json").read_text())["traces"]
+    traces = {"bltraceA": EXT / "traces/traceA_0_8000.jsonl", "blcoder": EXT / "traces/coder_0_8000.jsonl"}
+    F.SERVING["traces"] = tuple(traces)
+    orig = F._replay_module
+
+    def replay_module(workdir):
+        rp = orig(workdir)
+        rp.TRACES.update(traces)
+        return rp
+    F._replay_module = replay_module
+    F.gpu_reference = lambda tr: dict(factor=gpu[tr]["gpu_factor"], trace_tok_s=gpu[tr]["gpu_trace_tok_s"])
+
+
 def main():
-    fams = sys.argv[1:] or FAMILIES
+    args = sys.argv[1:]
+    b = "--armB" in args
+    if b:
+        arm_b()
+    prefix = "armB_" if b else ""
+    fams = [a for a in args if a != "--armB"] or FAMILIES
     designs = json.loads((ROOT / "results/PHASE7/rack_carryover.json").read_text())["designs"]
     OUT.mkdir(parents=True, exist_ok=True)
     for fam in fams:
-        p = OUT / f"{fam}.json"
+        p = OUT / f"{prefix}{fam}.json"
         if p.exists():
             continue
         d = E.validate(designs[fam]["design"])
@@ -43,13 +68,13 @@ def main():
         P = C.chassis_params("mid", tau_layer_us=tau, coll_factor=cf, eta_mem=em, I=I)
         S = F.SERVING
         ev = C.evaluate(b, S["model"], S["prec"], S["isl"], S["osl"], 1 / S["u"], P, drafts=(0,))
-        row = dict(family=fam, design=d, steady_qwen3_serving_off=steady_off, steady_qwen3_serving_on=steady_on,
+        row = dict(family=fam, arm="B" if b else "A", design=d, steady_qwen3_serving_off=steady_off, steady_qwen3_serving_on=steady_on,
                    pp=ev["pp"] if ev else None)
         if not ev or ev["pp"] != 1:
             row["error"] = "steady layout pipelines over several stages or is infeasible; AISim tables are single-stage"
         else:
             try:
-                r = F.serving_slowest(d, OUT / f"work_{fam}")
+                r = F.serving_slowest(d, OUT / f"work_{'B_' if b else ''}{fam}")
                 row.update(replay=r, factor=r["factor"],
                            corrected_qwen3=round(steady_off * r["factor"], 4) if r["factor"] else None)
             except (Exception, SystemExit) as e:  # noqa: BLE001

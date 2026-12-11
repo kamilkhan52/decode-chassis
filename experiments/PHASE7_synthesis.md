@@ -10,7 +10,9 @@ the per-user speed target.
 Kamil's question: can a chassis-level, decode-only system built from contemporary parts match the decode performance of the
 GPU server in the same space (HGX B300), at lower cost?
 
-**No design reaches the B300 on real DeepSeek-R1 traffic.** Measured as tokens per four-year dollar (purchase price plus
+**No design reaches the B300 on real DeepSeek-R1 traffic.** *(Update 04:38: EXP45 replayed the same designs on Qwen3-235B traffic: HBM3E per
+chip 1.03–1.14× B300 on the traces that reach steady state, chiplets 0.82–0.87×; unreviewed. If it survives review the
+answer becomes model-dependent; see `experiments/EXP45_qwen3_hbm_replay.md`.)* Measured as tokens per four-year dollar (purchase price plus
 four years of energy at provisioned power), divided by the same figure for an HGX B300 server:
 
 | Design (evaluator v5.7) | Steady state, four models | DeepSeek-R1 alone, steady | **DeepSeek-R1 on real traffic** |

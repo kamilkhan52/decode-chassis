@@ -21,7 +21,7 @@ def fig_gap(key="deepseek_v3_35", name="exp42_gap"):
     apply()
     c = A["cases"][key]
     f = c["factor"]
-    fig, ax = plt.subplots(figsize=(17, 5.6))
+    fig, ax = plt.subplots(figsize=(21, 5.6))
     labels, bottoms, heights, colors = ["GDDR7\nchassis"], [FLOOR], [c["chassis_tok_per_tbs"] - FLOOR], [BLUE]
     cur = c["chassis_tok_per_tbs"]
     for t, lab in STEPS:
@@ -48,10 +48,10 @@ def fig_gap(key="deepseek_v3_35", name="exp42_gap"):
             txt = f"{tp:.0f}"
         else:
             txt = f"×{f['F']:.2f}\n= {tp:.0f}"
-        ax.text(i, tp * 1.03, txt, ha="center", va="bottom", fontsize=24, color=INK2)
+        ax.text(i, tp * 1.03, txt, ha="center", va="bottom", fontsize=26, color=INK2)
     for i in range(len(labels) - 1):   # connectors
         ax.plot([i + 0.33, i + 0.67], [tops[i]] * 2 if i < len(STEPS) else [tops[i]] * 2, color=LIGHT, lw=2)
-    ax.set_xticks(x, labels, fontsize=22)
+    ax.set_xticks(x, labels, fontsize=26)
     ax.set_ylabel("tokens/s per TB/s of memory\nbandwidth (log scale)", fontsize=24)
     ax.set_yscale("log")
     ax.set_ylim(FLOOR, c["b300_reference_tok_per_tbs"] * 1.6)

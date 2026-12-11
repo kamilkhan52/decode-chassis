@@ -160,7 +160,41 @@ def fig_attach(name="exp43_attach"):
     save(fig, name)
 
 
+def fig_replay(name="exp43_replay"):
+    """Steady score against real-traffic replay (AISim, layout re-picked) for every replayed EXP43 design.
+    Steady: results/EXP43/analysis.json (routes, routes_robust, best_with_chiplet_edge_as_navi31) [model];
+    real traffic: results/EXP43/hook.json [<key>]["corrected"] [sim]."""
+    H = json.loads((RES / "EXP43" / "hook.json").read_text())
+    R, RR = A["routes"], A["routes_robust"]
+    rows = [("hbm3e", "HBM3E\nbest", R["hbm3e"], AMBER), ("hbm3e_robust", "HBM3E\nrobust", RR["hbm3e"], AMBER),
+            ("hbm4", "HBM4\nbest", R["hbm4"], AMBER), ("hbm4_robust", "HBM4\nrobust", RR["hbm4"], AMBER),
+            ("gddr7_fanout", "chiplets\n64 dev.", R["gddr7_fanout"], BLUE),
+            ("gddr7_fanout_robust", "chiplets\n40 dev.", RR["gddr7_fanout"], BLUE),
+            ("gddr7_fanout_edge_as_navi31", "chiplets\nAMD edge", R["gddr7_fanout"]["best_with_chiplet_edge_as_navi31"], BLUE)]
+    apply()
+    fig, ax = plt.subplots(figsize=(14.0, 5.0))
+    w = 0.38
+    for i, (k, lab, st, col) in enumerate(rows):
+        for j, (v, alpha) in enumerate(((st["combined_score"], 0.35), (H[k]["corrected"], 1.0))):
+            ax.bar(i + (j - 0.5) * w, v, w * 0.92, color=col, alpha=alpha, edgecolor=col, linewidth=2)
+            ax.text(i + (j - 0.5) * w, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=19, color=INK)
+    n = len(rows)
+    ax.bar(n, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE, linewidth=2)
+    ax.text(n, 1.02, "1.00", ha="center", va="bottom", fontsize=19, color=INK)
+    ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
+    ax.set_xticks(list(range(n)) + [n], [r[1] for r in rows] + ["HGX\nB300"], fontsize=19)
+    ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=24)
+    ax.set_ylim(0, 1.32)
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(facecolor=INK2, alpha=0.35, label="steady model"),
+                       Patch(facecolor=INK2, alpha=1.0, label="real traffic (simulated)")],
+              loc="upper right", fontsize=20, ncol=2, frameon=False)
+    save(fig, name)
+
+
 if __name__ == "__main__":
     fig_per_chip()
     fig_routes()
     fig_attach()
+    fig_replay()

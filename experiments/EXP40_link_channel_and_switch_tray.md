@@ -104,3 +104,15 @@ DeepSeek-R1 Mooncake traces, best of the hook's layouts) on the EXP37 custom tor
 value 0.4831 (v5.4) and 0.454 (scaled to v5.5). Gate, as EXP37's replay gate: the torus replaces the switch for the custom
 family only if its replayed value is ≥ 95% of the v5.5 switched value (≥ 0.431). Prior [estimate]: about 0.40–0.44, since
 the GDDR7 torus kept 77.6% on replay against 69.9% of the search score.
+
+### Result (c), 2026-12-11 00:42 PT (`tools/exp40_torus_hook.py`, `results/EXP40/custom_torus_hook.json`)
+
+The custom 1×2 folded torus replays at **0.4893× HGX B300 per four-year dollar** on real DeepSeek-R1 traffic (best layout
+w8_ep1_tp8, eight-chip tensor-parallel groups; factor 0.868 on its steady 0.5636) [sim, AISim with the chassis timing
+table]. That is 107.8% of the v5.5-scaled switched custom value (0.454) and 101.3% of the unscaled v5.4 value (0.4831).
+**Gate passed (≥ 0.431): for the custom-memory family the torus replaces the switch**, at $6.1k of fabric parts instead of
+$53.4k (v5.4) or $71.2k (v5.5). This does not change the family order: GDDR7 switched stays ahead at 0.532 (v5.5) or 0.5818
+(v5.4), 8.7% and 18.9% above the custom torus. The prior (0.40–0.44) was too low: the custom design has twice the lanes per
+chip of the GDDR7 one (24 against 12), so its torus links are wider and the expert shuffle loses less. Caveats as EXP37:
+uniform expert traffic, no retimers, no torus-specific collective software, AISim lacks attention imbalance across
+data-parallel groups (flatters every chassis alike).

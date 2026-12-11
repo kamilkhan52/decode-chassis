@@ -1,0 +1,131 @@
+{
+ "design": {
+  "memory": "custom_dram",
+  "device": {
+   "package": "standard",
+   "link_rate_gts": 16,
+   "die_capacity_gbit": 18.0,
+   "bit_density_gbit_mm2": 0.25,
+   "bandwidth_per_die_gbs": 120.0,
+   "d2d_tbps_per_mm": 0.8959
+  },
+  "capacity_gb_per_unit": 2.25,
+  "pin_rate_gbps": null,
+  "units_per_chip": 40,
+  "serdes_lanes": 24,
+  "chips": 16,
+  "flop_per_byte": 305.0,
+  "logic_split": "1x2",
+  "fabric": "torus2d"
+ },
+ "switched_hook_v54": 0.4831,
+ "switched_hook_v55_scaled": 0.454,
+ "gate_value": 0.4313,
+ "hook_hash": "aa2589d33ff7f6e5",
+ "v53": 0.5636,
+ "anchor_layout": null,
+ "anchor_scale": 1.0,
+ "best_layout": "w8_ep1_tp8",
+ "best_factor": 0.8680952175828915,
+ "corrected": 0.4893,
+ "layouts": [
+  {
+   "layout": "w16_ep16_dp1",
+   "steady_tok_s": 5513.322809769675,
+   "steady_rel": 1.0,
+   "grouped": true,
+   "seqs_per_group": 9.84521928376078,
+   "traces": {
+    "conv": {
+     "trace_tok_s": 1794.4723859950575,
+     "concurrency": 53,
+     "window_share": 0.822072688988709,
+     "qualified": true,
+     "factor": 0.5464630014135177
+    },
+    "tool": {
+     "trace_tok_s": 2107.723070189951,
+     "concurrency": 62,
+     "window_share": 0.7180214155314594,
+     "qualified": true,
+     "factor": 0.556713141722606
+    }
+   },
+   "factor": 0.5515642613078591
+  },
+  {
+   "layout": "w16_ep16_dp2",
+   "steady_tok_s": 4401.454371454688,
+   "steady_rel": 0.7983306117420257,
+   "grouped": true,
+   "seqs_per_group": 15.719479896808682,
+   "traces": {
+    "conv": {
+     "trace_tok_s": 2511.4731500600815,
+     "concurrency": 74,
+     "window_share": 0.7949164186892883,
+     "qualified": true,
+     "factor": 0.7648081777476147
+    },
+    "tool": {
+     "trace_tok_s": 2598.6675657702667,
+     "concurrency": 77,
+     "window_share": 0.7022521966610845,
+     "qualified": true,
+     "factor": 0.6863863689181057
+    }
+   },
+   "factor": 0.7245370301392872
+  },
+  {
+   "layout": "w16_ep16_dp4",
+   "steady_tok_s": 4120.689603436703,
+   "steady_rel": 0.7474058286837097,
+   "grouped": true,
+   "seqs_per_group": 29.433497143069694,
+   "traces": {
+    "conv": {
+     "trace_tok_s": 2715.3821268447573,
+     "concurrency": 80,
+     "window_share": 0.7893911892269224,
+     "qualified": true,
+     "factor": 0.8269037064047049
+    },
+    "tool": {
+     "trace_tok_s": 2883.3893243453035,
+     "concurrency": 85,
+     "window_share": 0.6991327773805033,
+     "qualified": true,
+     "factor": 0.7615899604026402
+    }
+   },
+   "factor": 0.7935751766641618
+  },
+  {
+   "layout": "w8_ep1_tp8",
+   "steady_tok_s": 3703.7329454728024,
+   "steady_rel": 0.6717787209756234,
+   "grouped": false,
+   "seqs_per_group": 52.91047060599553,
+   "traces": {
+    "conv": {
+     "trace_tok_s": 2975.9183590602865,
+     "concurrency": 89,
+     "window_share": 0.8084421627838103,
+     "qualified": true,
+     "factor": 0.9062436909843614
+    },
+    "tool": {
+     "trace_tok_s": 3148.268811018768,
+     "concurrency": 93,
+     "window_share": 0.753319739306722,
+     "qualified": true,
+     "factor": 0.8315526102827149
+    }
+   },
+   "factor": 0.8680952175828915
+  }
+ ],
+ "ratio_to_switched_v55": 1.0778,
+ "passes_gate": true
+}

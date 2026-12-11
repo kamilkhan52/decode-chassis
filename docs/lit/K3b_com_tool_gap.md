@@ -55,10 +55,22 @@ A_ni. Effect at fixed EQ (same case): COM +0.08 dB.
 
 All three together at that fixed EQ: 2.36 -> 2.52 dB (fixed 12 taps).
 
-## Missing feature: floating DFE taps
+## Cause 4 (large at low loss and with the long package): no floating DFE taps
 The sheet has N_bg=3 groups of N_bf=3 floating taps within N_f=40 UI (bmaxg 0.05, tail RSS 0.02 from tap 25).
-PyChOpMarg's PRZF path has none. `tools/exp40_com_config_fix.py` adds them the way MATLAB `floatingDFE()` (3498),
-`findbankloc()` (3326) and the tail-RSS block of `optimize_fom` (6214-6224) do; see that file's docstring.
+PyChOpMarg's PRZF path has none, and our "fixed12" variant dropped them as a "conservative bound". The bound is
+not small: the 31 mm package's own round trip (2 x 32.8 mm x 6.141 ps/mm = 403 ps = 21 UI) puts a reflection at
+taps 19-25, outside the 12 fixed taps but inside the floating span, while the 12 mm package's round trip (9 UI)
+falls inside the fixed taps. That is why our package-case penalty (1.3-1.6 dB) was larger than Ran's (0.8 dB).
+Evidence, 16dB_0p575m_more_isi at 31/29 mm with causes 1-3 fixed, EQ c(-3)=-0.02, c(-2)=0.08, c(-1)=-0.26,
+g_DC=-5, g_DC2=-2: post-cursors 19-25 are +0.020, +0.023, -0.013, -0.013, +0.014, +0.008, +0.007 of h(0);
+ISI power is 0.0003 h0^2 from pre-cursors, 0.0017 from taps 13-40, 0.0010 beyond 40 UI. The floating groups land
+on taps 19-21, 22-24 and 38-40 and take sigma_ISI from 1.24 to 0.85 mV: COM 4.21 -> 5.75 dB at the same EQ.
+At 28 dB the cursor rule dominated instead (cause 1), and floating taps add 0.36 dB (2.52 -> 2.88).
+
+`tools/exp40_com_config_fix.py` adds floating taps (`kr1_float()`) the way MATLAB `floatingDFE()` (3498),
+`findbankloc()` (3326), `applyDFEbk()` (2428) and the tail-RSS block of `optimize_fom` (6214-6230) do: groups
+placed one at a time where they remove the most ISI power, per EQ candidate, and the winner's per-tap bounds
+reused for the final COM (`param.use_bmax`, line 413).
 
 ## Checked and found equal (ruled out)
 - Package build, transmitter side: C_d, L_s, C_b, two line segments with rho = (Z_c - 2 R_0)/(Z_c + 2 R_0),
@@ -92,3 +104,39 @@ PyChOpMarg's PRZF path has none. `tools/exp40_com_config_fix.py` adds them the w
   sigma_N 0.34 mV at 28 dB), so this can only shift the chosen EQ slightly. The final COM uses PDFs in both.
 - MATLAB's `loc_curs` equivalent uses b_max(1) only; PyChOpMarg also clipped at b_min(1). Moot after cause 1 is fixed.
 - Whether the local search finds the global optimum was not tested (a full grid is about an hour per case here).
+
+## Result: before and after, against published values
+"Before" = `exp40_com_config.py`, fixed 12 taps (results/EXP40/com). "After" = `exp40_com_config_fix.py` with all
+three corrections; "fixed12" keeps 12 fixed taps, "float" is the sheet's 12 fixed + 3x3 floating
+(results/EXP40/com_fix, one JSON per channel, package case and DFE variant). All `[sim]`, COM in dB.
+
+| Channel | Package | Before | After, fixed12 | After, float | Published |
+|---|---|---|---|---|---|
+| 28dB_0p575m (IL 29.0) | 31/29 mm | 1.06 | 2.52 | **2.88** | 3.07 (COM 2.7, Li; 24 fixed or 12+float); ~3.08 (Healey, D1.1) |
+| 28dB_0p575m | 12 mm | 2.55 | FIX12_28_12 | **3.92** | none tabulated |
+| 16dB_0p575m_more_isi (IL 15.2) | 31/29 mm | 4.13 | 4.21 | **5.75** | 5.75 (COM 2.95, Wu); 5.78-5.92 (Li); ~5.87 (Healey) |
+| 16dB_0p575m_more_isi | 12 mm | 5.06 | FIX12_16_12 | **6.35** | ~6.0 at Rx 15 mm (Healey, Tx 31 mm); 5.61 (COM 2.60, Johnston, other config) |
+| 28dB_0p575m_more_isi (IL 28.8) | 31/29 mm | 0.77 | not run | **2.53** | 2.85 (COM 2.95, Wu; package case not stated); ~2.65 (COM 2.76, Ran) |
+| 28dB_0p575m_more_isi | 12 mm | 2.10 | not run | **3.62** | ~3.42 (Ran); 3.5 (Mellitz) |
+
+Worst-of-both-packages COM, after (float): 2.88 / 5.75 / 2.53 against 3.07 / 5.75 / 2.85 published. The gap of
+1.5-2 dB is down to 0.0 dB at 16 dB loss and -0.2 to -0.3 dB at 28 dB loss with the 31/29 mm package; at 12 mm
+the 28 dB more-ISI value is 0.1-0.2 dB *above* the two published read-offs, so no one-signed offset remains.
+Chosen EQ (float): c(-3)=-0.02, c(-2)=0.08, c(-1)=-0.26 (-0.24 for 16 dB at 12 mm), c(1)=0 (-0.06 for 16 dB at 12 mm);
+g_DC/g_DC2 = -15/-3 (28dB, 31 mm), -12/-3 (28dB, 12 mm), -5/-2 and -1/-2 (16dB), -14/-4 and -11/-3 (28dB more-ISI).
+
+Share of each cause (28dB_0p575m, 31/29 mm): cursor rule +1.30 dB; receiver package order +0.07; Gaussian cut-off
++0.08 to +0.11; floating taps +0.36. For 16dB_0p575m_more_isi, 31/29 mm: causes 1-3 together +0.08; floating taps
++1.54. Without the Gaussian cut-off the float results would be 0.03-0.11 dB lower (`com_db_full_gaussian` in each JSON).
+
+## Residual and what is not verified
+- The remaining -0.2 to -0.3 dB at 28 dB, 31/29 mm is within the spread between published COM versions (2.65 to
+  2.85 for the same channel between COM 2.76 and 2.95), and the published values use older sheets (for example
+  Li: b_max(2..)=0.3, bmaxg=0.1, 30 mm). No MATLAB run of COM 3.70 with this exact D3.1 sheet exists to compare with,
+  so agreement closer than about 0.3 dB cannot be claimed.
+- Not corrected: MATLAB's frequency-domain crosstalk term in the FOM (see below), which may move the chosen CTLE
+  by a step. Not tested: whether the local search (both tools use it) finds the global optimum.
+- The floating-tap code was checked only by its result (bounded by the fixed-12 value below and consistent with the
+  earlier 40-tap bound) and by reading the chosen tap positions; it has no independent reference.
+- `exp40_com_config.py`, `exp40_com.py` and the installed package are unchanged. The cursor rule is swapped into
+  `pychopmarg.com.loc_curs` only for the duration of each `calc_fom`/`calc_noise` call of a fix instance.

@@ -130,3 +130,13 @@ Checked from the result files and the EXP17 note; no new replays.
 
 **Verdict.** "Yes for Qwen3-class models" is not supported. Supported: **on Qwen3-235B traffic HBM3E per chip is at about
 parity with an HGX B300 (1.03–1.14× per four-year $) if the memory comes at a seller's margin ≤ 0.5, and below it (0.86–0.95) at 0.65**; against 0.66× on DeepSeek-R1. Parity, not lower cost, and conditional on price. Still to do: items 1 and 4.
+
+### Review check (b), part 1: public B300 Qwen3-235B numbers (2026-12-11 04:46, Claude Opus 5.5)
+SemiAnalysis InferenceX does not cover Qwen3-235B (its model list has Qwen3.5 instead). NVIDIA's TensorRT-LLM 1.2.1
+performance page (FP4, 4 GPUs, attention data parallel plus expert parallel, `trtllm-bench` at maximum load, output
+tokens/s per GPU; B300 and GB300 marked beta) gives B300 8,143 / 4,938 / 1,730 / 383 at 1k/1k, 1k/8k, 8k/1k, 32k/1k;
+B200 6,423 / 3,881 / 1,518 / 326; H200 FP8 3,494 / 1,677 / 679 / 143 [vendor spec,
+https://nvidia.github.io/TensorRT-LLM/1.2.1/developer-guide/perf-overview.html]. These are throughput-maximum points with no
+per-user-speed limit, so they bound from above what the B300 does at 35 tok/s per user. Part 2 (next session): compare
+with the analytical model's and AISim's B300 Qwen3 rates at the same lengths, FP4 and FP8; if our B300 is far below the
+vendor bound at equal settings, the 1.03–1.14× parity is flattered.

@@ -86,14 +86,15 @@ AISim's grouped chassis table fails as a TPOT failure, so the goodput bracket st
 at 1.3 × the model's largest batch, so the chassis cannot hold that many sequences in the model either). Used for HBM4 arm B
 (slowest mode only). Reported separately from the families that ran without it.
 
-## Result, arm B (2026-12-11 04:35 PT; chiplet arm still running)
+## Result, arm B (2026-12-11 04:35 PT; chiplet arm added 04:37)
 
 | Design | Steady Qwen3 ÷ B300 (serving term off / on) | Bailian chat 8k: adjustment (qualified?) | Bailian coding 8k | Qwen3 on traffic |
 |---|---|---|---|---|
 | HBM3E per chip | 1.143 / 0.929 | 0.780 ÷ 0.839 = 0.929 (no, window 0.43) | 0.836 ÷ 0.841 = **0.994** (yes, 0.51) | **1.136** |
 | HBM4 per chip (crash-as-failure, slowest only) | 1.583 / 1.411 | 1.089 (no, 0.34) | 1.130 (no, 0.36) | undefined |
+| GDDR7 via chiplets | 0.886 / 0.699 | 0.916 (no) | **0.982** (yes) | **0.869** |
 
-[sim, AISim, `results/EXP45/armB_hbm3e.json`, `armB_hbm4.json`; B300 factors from `results/EXP20/bailian_extended/analysis.json`]
+[sim, AISim, `results/EXP45/armB_hbm3e.json`, `armB_hbm4.json`, `armB_gddr7_fanout.json`; B300 factors from `results/EXP20/bailian_extended/analysis.json`]
 
 **Reading.** HBM3E per chip reaches the B300 on Qwen3-235B traffic on both qualifying traces (1.025 Mooncake chat, 1.136
 Bailian coding); its unqualified traces give 0.93 adjustments, i.e. ~1.06. HBM4 never keeps its chassis replay in steady

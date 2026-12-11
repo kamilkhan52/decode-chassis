@@ -324,6 +324,6 @@ synthesised channels at 0.62 m (folded torus, COM 4.22 dB raw at sourced unfavou
 dB), all above the 3 dB gate [sim, `results/EXP40/analysis.json`], so no new COM run is needed at 112G per lane. Placement [estimate]: the
 3 × 3 "grid" is the fabric model's wiring abstraction for link length, not a floor plan; physically the 9 packages sit
 1–2 per 1U compute tray over 8 trays. Two modules of about 100 × 100 mm (interposer ≤ 2,003 mm² plus substrate) fit a
-19-inch tray's ~430 mm usable width, at ≤ ~2.2 kW per tray (provisioned 12.15 kW for 9 chips plus host), below a 1U GB200
+19-inch tray's ~430 mm usable width, at ≤ about 2.7 kW per two-package tray (12.15 kW provisioned ÷ 9 × 2, an upper bound that includes host and fabric shares), below a 1U GB200
 NVL72 compute tray (two GB200 superchips, about 5.4 kW, liquid cooled) [estimate, NVIDIA GB200 NVL72 spec]. Finding 6 is
 closed with no rule change; a drawn tray layout of the HBM design is deck material, not a blocker.

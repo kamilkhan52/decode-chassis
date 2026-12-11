@@ -80,3 +80,28 @@ the goodput search raises concurrency past the batch range of the 9-group table 
 model, ~78 per group), and the lookup falls back to framework defaults that the custom provider lacks. Next fix: cap the
 concurrency search at the table's largest batch × groups (or extend the table's batch grid) and rerun; the HBM3E and chiplet
 arm B runs continue (`tmux exp45b`, `results/EXP45_armB.log`).
+
+**Deviation (04:36, before the HBM4 rerun's result):** `EXP45_CRASH_AS_FAIL=1` makes the runner count a concurrency at which
+AISim's grouped chassis table fails as a TPOT failure, so the goodput bracket stops below it (the table's batch grid ends
+at 1.3 × the model's largest batch, so the chassis cannot hold that many sequences in the model either). Used for HBM4 arm B
+(slowest mode only). Reported separately from the families that ran without it.
+
+## Result, arm B (2026-12-11 04:35 PT; chiplet arm still running)
+
+| Design | Steady Qwen3 ÷ B300 (serving term off / on) | Bailian chat 8k: adjustment (qualified?) | Bailian coding 8k | Qwen3 on traffic |
+|---|---|---|---|---|
+| HBM3E per chip | 1.143 / 0.929 | 0.780 ÷ 0.839 = 0.929 (no, window 0.43) | 0.836 ÷ 0.841 = **0.994** (yes, 0.51) | **1.136** |
+| HBM4 per chip (crash-as-failure, slowest only) | 1.583 / 1.411 | 1.089 (no, 0.34) | 1.130 (no, 0.36) | undefined |
+
+[sim, AISim, `results/EXP45/armB_hbm3e.json`, `armB_hbm4.json`; B300 factors from `results/EXP20/bailian_extended/analysis.json`]
+
+**Reading.** HBM3E per chip reaches the B300 on Qwen3-235B traffic on both qualifying traces (1.025 Mooncake chat, 1.136
+Bailian coding); its unqualified traces give 0.93 adjustments, i.e. ~1.06. HBM4 never keeps its chassis replay in steady
+state for half the run: it holds ~850–1,100 concurrent sequences, so even 8,000-request windows end before it settles; its
+adjustments are 1.09–1.18 everywhere, so on its steady 1.58 it would be far above the B300, but the preregistered rule
+cannot be applied. **Decision (preregistered rule on HBM4): not applicable after both arms.** Supported by the evidence that
+qualifies: on Qwen3 traffic, HBM per chip matches or beats the B300 per four-year $ on the hook's basis (1.03–1.14 for
+HBM3E). Caveats: (1) on the search's own basis (serving term on) HBM3E's steady Qwen3 ratio is 0.929, so 0.83–0.92 on
+traffic; the project's R1 traffic numbers use the hook basis, so the comparison 0.66 (R1) against 1.03–1.14 (Qwen3) is like
+for like. (2) The seller's margin 0.5 assumption on HBM (EXP43) still holds under all of these. (3) Not yet reviewed by a
+fresh agent; it is a headline-changing claim and needs the adversarial review before the deck calls it a "yes".

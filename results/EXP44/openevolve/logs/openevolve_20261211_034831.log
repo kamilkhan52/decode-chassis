@@ -1,0 +1,41 @@
+2026-12-11 03:48:31,583 - openevolve.controller - INFO - Logging to /Users/kamil/decode-chassis/results/EXP44/openevolve/logs/openevolve_20261211_034831.log
+2026-12-11 03:48:31,591 - openevolve.controller - INFO - Set random seed to 11 for reproducibility
+2026-12-11 03:48:31,591 - openevolve.llm.ensemble - INFO - Initialized LLM ensemble with models: claude-opus-5-5 (weight: 1.00)
+2026-12-11 03:48:31,592 - openevolve.prompt.sampler - INFO - Initialized prompt sampler
+2026-12-11 03:48:31,592 - openevolve.prompt.sampler - INFO - Set custom templates: system=evaluator_system_message, user=None
+2026-12-11 03:48:31,592 - openevolve.database - INFO - Initialized program database with 0 programs
+2026-12-11 03:48:31,596 - openevolve.evaluator - INFO - Successfully loaded evaluation function from /Users/kamil/decode-chassis/search/evaluator.py
+2026-12-11 03:48:31,596 - openevolve.evaluator - INFO - Initialized evaluator with /Users/kamil/decode-chassis/search/evaluator.py
+2026-12-11 03:48:31,596 - openevolve.controller - INFO - Initialized OpenEvolve with /Users/kamil/decode-chassis/search/seeds/v57/a_hbm3e.py
+2026-12-11 03:48:31,596 - openevolve.controller - INFO - Adding initial program to database
+2026-12-11 03:48:31,798 - openevolve.evaluator - INFO - Evaluated program 7aaa10d3-1cb1-4be3-97d0-3329f0c0b50e in 0.20s: combined_score=0.9090, ratio_deepseek_v3_35=0.7192, ratio_qwen3_235b_35=0.9289, ratio_llama31_70b_35=1.0691, ratio_deepseek_v32_35_128k=0.9559, feasible_unfavourable=True, capacity_tb=1.7280, bandwidth_tbs=73.7300, price_usd=148184.0000, power_kw=9.4000, power_kw_provisioned=12.1500, die_mm2=803.8000, usd_per_gbs=2.0100, capacity_bin=0.6188, cost_bw_bin=0.4016
+2026-12-11 03:48:31,798 - openevolve.database - INFO - New MAP-Elites cell occupied in island 0: {'capacity_bin': 2, 'cost_bw_bin': 2}
+2026-12-11 03:48:31,799 - openevolve.controller - INFO - Adding initial program for island 1 to database
+2026-12-11 03:48:31,864 - openevolve.evaluator - INFO - Evaluated program c648f362-8379-4fd2-915b-c6eb7a7ff8e5 in 0.07s: combined_score=0.9836, ratio_deepseek_v3_35=0.5735, ratio_qwen3_235b_35=1.4112, ratio_llama31_70b_35=1.5769, ratio_deepseek_v32_35_128k=0.7335, feasible_unfavourable=True, capacity_tb=1.5120, bandwidth_tbs=129.0200, price_usd=204795.0000, power_kw=9.7900, power_kw_provisioned=13.6400, die_mm2=742.5000, usd_per_gbs=1.5900, capacity_bin=0.5898, cost_bw_bin=0.3503
+2026-12-11 03:48:31,865 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'capacity_bin': 0, 'cost_bw_bin': 0}
+2026-12-11 03:48:31,865 - openevolve.database - INFO - New best program c648f362-8379-4fd2-915b-c6eb7a7ff8e5 replaces 7aaa10d3-1cb1-4be3-97d0-3329f0c0b50e (combined_score: 0.9090 → 0.9836, +0.0746)
+2026-12-11 03:48:31,865 - openevolve.controller - INFO - Adding initial program for island 2 to database
+2026-12-11 03:48:31,944 - openevolve.evaluator - INFO - Evaluated program 6e84f53b-0ea4-4f0f-a150-5053c684903b in 0.08s: combined_score=0.6375, ratio_deepseek_v3_35=0.4567, ratio_qwen3_235b_35=0.5604, ratio_llama31_70b_35=0.9052, ratio_deepseek_v32_35_128k=0.7127, feasible_unfavourable=False, capacity_tb=1.9200, bandwidth_tbs=71.6800, price_usd=146693.0000, power_kw=10.5500, power_kw_provisioned=13.9100, die_mm2=452.4000, usd_per_gbs=2.0500, capacity_bin=0.6417, cost_bw_bin=0.4055
+2026-12-11 03:48:31,944 - openevolve.database - INFO - New MAP-Elites cell occupied in island 2: {'capacity_bin': 3, 'cost_bw_bin': 3}
+2026-12-11 03:48:31,944 - openevolve.controller - INFO - Adding initial program for island 3 to database
+2026-12-11 03:48:32,014 - openevolve.evaluator - INFO - Evaluated program a370ba22-79f1-4acb-b6bd-48335cbf5826 in 0.07s: combined_score=0.7244, ratio_deepseek_v3_35=0.5599, ratio_qwen3_235b_35=0.6911, ratio_llama31_70b_35=0.8770, ratio_deepseek_v32_35_128k=0.8114, feasible_unfavourable=False, capacity_tb=1.7280, bandwidth_tbs=64.5100, price_usd=156713.0000, power_kw=10.0100, power_kw_provisioned=13.5000, die_mm2=1066.5000, usd_per_gbs=2.4300, capacity_bin=0.6188, cost_bw_bin=0.4427
+2026-12-11 03:48:32,014 - openevolve.database - INFO - New MAP-Elites cell occupied in island 3: {'capacity_bin': 2, 'cost_bw_bin': 3}
+2026-12-11 03:48:32,014 - openevolve.controller - INFO - Adding initial program for island 4 to database
+2026-12-11 03:48:32,133 - openevolve.evaluator - INFO - Evaluated program f4d2bf39-88f9-4ea6-aca9-011f84d65eab in 0.12s: combined_score=0.4201, ratio_deepseek_v3_35=0.3522, ratio_qwen3_235b_35=0.3632, ratio_llama31_70b_35=0.4660, ratio_deepseek_v32_35_128k=0.5226, feasible_unfavourable=True, capacity_tb=2.0480, bandwidth_tbs=61.4400, price_usd=175719.0000, power_kw=10.5600, power_kw_provisioned=13.9800, die_mm2=499.1000, usd_per_gbs=2.8600, capacity_bin=0.6557, cost_bw_bin=0.4782
+2026-12-11 03:48:32,133 - openevolve.database - INFO - New MAP-Elites cell occupied in island 4: {'capacity_bin': 3, 'cost_bw_bin': 3}
+2026-12-11 03:48:32,137 - openevolve.process_parallel - INFO - Initialized process parallel controller with 2 workers
+2026-12-11 03:48:32,137 - openevolve.process_parallel - INFO - Set max None tasks per child
+2026-12-11 03:48:32,137 - openevolve.process_parallel - INFO - Started process pool with 2 processes
+2026-12-11 03:48:32,137 - openevolve.controller - INFO - Using island-based evolution with 5 islands
+2026-12-11 03:48:32,137 - openevolve.database - INFO - Island Status:
+2026-12-11 03:48:32,137 - openevolve.database - INFO -  * Island 0: 1 programs, best=0.9090, avg=0.9090, diversity=0.00, gen=0 (best: 7aaa10d3-1cb1-4be3-97d0-3329f0c0b50e)
+2026-12-11 03:48:32,137 - openevolve.database - INFO -    Island 1: 1 programs, best=0.9836, avg=0.9836, diversity=0.00, gen=0 (best: c648f362-8379-4fd2-915b-c6eb7a7ff8e5)
+2026-12-11 03:48:32,137 - openevolve.database - INFO -    Island 2: 1 programs, best=0.6375, avg=0.6375, diversity=0.00, gen=0 (best: 6e84f53b-0ea4-4f0f-a150-5053c684903b)
+2026-12-11 03:48:32,137 - openevolve.database - INFO -    Island 3: 1 programs, best=0.7244, avg=0.7244, diversity=0.00, gen=0 (best: a370ba22-79f1-4acb-b6bd-48335cbf5826)
+2026-12-11 03:48:32,137 - openevolve.database - INFO -    Island 4: 1 programs, best=0.4201, avg=0.4201, diversity=0.00, gen=0 (best: f4d2bf39-88f9-4ea6-aca9-011f84d65eab)
+2026-12-11 03:48:32,137 - openevolve.process_parallel - INFO - Starting process-based evolution from iteration 1 for 150 iterations (total: 151)
+2026-12-11 03:48:32,142 - openevolve.process_parallel - INFO - Early stopping disabled
+2026-12-11 03:48:56,375 - openevolve.process_parallel - WARNING - Iteration 1 error [diff]: None of the 1 SEARCH block(s) matched the parent program
+2026-12-11 03:48:56,638 - openevolve.database - INFO - New MAP-Elites cell occupied in island 1: {'capacity_bin': 3, 'cost_bw_bin': 1}
+2026-12-11 03:48:56,638 - openevolve.process_parallel - INFO - Iteration 2: Program 02111311-5759-46d0-9cf8-e91d52589ba4 (parent: c648f362-8379-4fd2-915b-c6eb7a7ff8e5) completed in 24.25s
+2026-12-11 03:48:56,638 - openevolve.process_parallel - INFO - Metrics: combined_score=0.8781, ratio_deepseek_v3_35=0.4691, ratio_qwen3_235b_35=1.1544, ratio_llama31_70b_35=1.4131, ratio_deepseek_v32_35_128k=0.7767, feasible_unfavourable=1.0000, capacity_tb=2.2680, bandwidth_tbs=129.0200, price_usd=269475.0000, power_kw=9.7900, power_kw_provisioned=13.6400, die_mm2=742.5000, usd_per_gbs=2.0900, capacity_bin=0.6778, cost_bw_bin=0.4099

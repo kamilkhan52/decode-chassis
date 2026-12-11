@@ -1,7 +1,7 @@
 # EXP45: do the HBM designs keep their steady-model lead over the B300 on real traffic for Qwen3-235B?
 
-Preregistration **draft** written 2026-12-11 04:25 PT (Claude Opus 5.5, research session), before any EXP45 code or run.
-The next session finalises the method section against the code (marked "to verify") and commits it before the first run.
+Preregistered 2026-12-11 04:27 PT (Claude Opus 5.5, research session), before any EXP45 run; method checked against the
+code the same session.
 
 ## Question and prior
 
@@ -16,18 +16,22 @@ advantage of the GDDR7 chassis (1.26–1.37 → 0.92–1.01). The HBM designs ha
 busiest-group charge should be smaller than for 32-chip designs. Expected: HBM4 0.95–1.25× on Qwen3 traffic, HBM3E
 0.70–0.95×.
 
-## Method (to verify against the code before running)
+## Method (checked against the code 04:27)
 
 - Designs: the EXP44 seeds of HBM4 (9 chips × 7 stacks × 24 GB, two logic dies, 64-lane torus) and HBM3E (9 × 8 stacks),
-  as stored in `results/PHASE7/rack_carryover.json`; the GDDR7 via chiplets seed as a third arm if time allows. Frozen.
-- Traffic and GPU side: EXP20's frozen paired design (`tools/exp20_qwen_group_replay.py`): Mooncake chat and tool traces,
-  2,000-request windows, B300 denominators archived in `results/EXP17`, slowest-attention-group charging on both sides,
-  steady-window goodput at median time per output token ≤ 1000/35 ms. To verify: how EXP20 built its chassis lookup tables
-  (`gddr7_qwen3`, `custom_qwen3`) and whether the same builder accepts a v5.7 design dict, or needs the AISim
-  `chassis_table` provider path used by the hook (`tools/g5_hook_watch.py`, `exp31_layouts`).
-- Score: the design's steady Qwen3 ratio (`ratio_qwen3_235b_35` from `search/evaluator.py` v5.7) × the replay factor
-  (trace goodput ÷ steady), as in the R1 hook, so the number is tokens per four-year $ ÷ B300 on Qwen3 traffic.
-- Budget: ≤ 20 CPU-hours on the Mac (≤ 4 workers, not under nice for AISim, see memory note), 0 GPU, no proposer calls.
+  as stored in `results/PHASE7/rack_carryover.json`; the GDDR7 via chiplets seed as a third arm. Frozen.
+- Replay: `search/fidelity.serving_slowest` (the check the R1 hook uses) with its workload set to Qwen3-235B-A22B FP8,
+  8k in / 1k out, 35 tok/s per user (`SERVING` patched; `make_table` takes the model), AISim model
+  `Qwen/Qwen3-235B-A22B-FP8` with 96,256 KV bytes per token (EXP17/EXP20 settings, read by `tools/exp13_replay.py` at import),
+  Mooncake chat and tool traces with mean-length synthetic controls, balanced and slowest-group modes.
+- GPU side: B300 rows archived by EXP17 (`results/EXP17/goodput.jsonl`, target `gpu`, traces `conv` and `tool`, real and
+  mean-length: GPU traffic factor = real ÷ synthetic goodput), as in EXP20's primary denominator.
+- Score: the design's steady Qwen3 ratio (`ratio_qwen3_235b_35`, evaluator v5.7) × the slowest-mode adjustment (chassis
+  traffic factor ÷ GPU traffic factor, geometric mean over qualifying traces), the same construction as the R1 hook's
+  `corrected_r1`. The steady layout is used as is (no layout re-pick); if it pipelines over several stages the run stops
+  and says so (AISim tables are single-stage).
+- Budget: ≤ 20 CPU-hours on the Mac, one process (the EXP44 hook runs beside it), not under nice; 0 GPU, no proposer calls.
+  Output `results/EXP45/<family>.json`, written per design; a rerun skips finished designs.
 
 ## Decision rule
 

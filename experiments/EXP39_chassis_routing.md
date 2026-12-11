@@ -100,7 +100,7 @@ ring is folded.
 *Post-hoc, after sourcing (`docs/lit/K3_routing_sources.md`).* The 802.3ck 28 dB backplane objective is ball to ball
 (TP0–TP5) and excludes the packages, so the preregistered screen is conservative by twice the package loss. With the
 sourced values (PCB 1.0 dB/in, 30 AWG twinax 7.1 dB/m, launch 0.7 dB, via 0.6 dB) on that basis, every cabled link in all
-eight topologies passes at unfavourable inputs. The minimum margin is 7.0 dB, and it holds with blind-mate connectors too.
+eight topologies passes at unfavourable inputs. The minimum margin is 7.0 dB without blind-mate connectors and 2.0 dB with them (GDDR7 switched; corrected 2026-12-11 after the deck review recomputed it with the tool's formula, 2 × 2.5 dB of mates).
 The PCB-only backplane still fails on every inter-tray link at central inputs [model and paper].
 
 **Rear volume.** Direct fabrics put at most 72 twinax pairs through a compute tray's rear (0.06–0.13 of a GB200 NVL72

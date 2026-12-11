@@ -1,0 +1,64 @@
+{
+ "job": "r_switch_cfg_mid",
+ "dfe": "fixed12",
+ "com_db": 2.522,
+ "case_coms_db": [
+  3.557,
+  2.522
+ ],
+ "worst_case": "31/29 mm",
+ "fom_db": 13.656,
+ "tx_ffe": {
+  "c(-3)": 0.0,
+  "c(-2)": 0.02,
+  "c(-1)": -0.16000000000000003,
+  "c(1)": 0.0
+ },
+ "g_dc": -15.0,
+ "g_dc2": -2.0,
+ "dfe_taps": [
+  0.4815,
+  0.05,
+  0.002,
+  0.0096,
+  0.0183,
+  0.0203,
+  0.0172,
+  0.0144,
+  0.012,
+  0.01,
+  0.0083,
+  0.0069
+ ],
+ "sigma_v": {
+  "As": 0.005793251145072148,
+  "Ani": 0.0043333518565139666,
+  "sigma_ISI": 0.0009930202889558422,
+  "sigma_XT": 0.00023624818503982666,
+  "sigma_J": 0.00015529607007112745,
+  "sigma_N": 0.00034284997257524023,
+  "sigma_Tx": 0.0004095623305107871
+ },
+ "il_nyquist_db": 19.859,
+ "seconds": 892.5,
+ "meta": {
+  "kind": "route",
+  "route": {
+   "ROUTES": [
+    "gddr7",
+    "switch",
+    "T01C1",
+    "SW1"
+   ],
+   "twinax_mm": 878.43,
+   "host_pcb_mm": 155.0,
+   "crosses_trays": "True"
+  },
+  "loss_set": "cfg",
+  "scen": "mid",
+  "serviceable_mates": 0,
+  "synth_il_db": 19.859,
+  "crosstalk_from": "Cable_BKP_20dB_0p995m_updated"
+ },
+ "tool": "PyChOpMarg 3.4.0 (unedited) via tools/exp40_com_config.py"
+}

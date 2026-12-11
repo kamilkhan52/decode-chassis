@@ -1,0 +1,53 @@
+{
+ "job": "s_heck_20dB_0p995m_updated",
+ "dfe": "fixed12",
+ "com_db": 2.259,
+ "case_coms_db": [
+  3.622,
+  2.259
+ ],
+ "worst_case": "31/29 mm",
+ "fom_db": 13.436,
+ "tx_ffe": {
+  "c(-3)": 0.0,
+  "c(-2)": 0.04,
+  "c(-1)": -0.2,
+  "c(1)": 0.0
+ },
+ "g_dc": -14.0,
+ "g_dc2": -2.0,
+ "dfe_taps": [
+  0.4604,
+  0.0719,
+  0.025,
+  0.024,
+  0.027,
+  0.0258,
+  0.0208,
+  0.0169,
+  0.0138,
+  0.0112,
+  0.0092,
+  0.0075
+ ],
+ "sigma_v": {
+  "As": 0.005517612745241871,
+  "Ani": 0.004254079426581482,
+  "sigma_ISI": 0.0009746473870119102,
+  "sigma_XT": 0.00023545406301565732,
+  "sigma_J": 0.000144963557734692,
+  "sigma_N": 0.00034483009528955746,
+  "sigma_Tx": 0.00039007567222759155
+ },
+ "il_nyquist_db": 19.941,
+ "seconds": 921.4,
+ "meta": {
+  "kind": "synthesis check",
+  "heck": "20dB_0p995m_updated",
+  "heck_il_db": 19.941,
+  "pcb_mm_each_fitted": 131.59,
+  "cable_mm": 995.0,
+  "synth_il_db": 19.941
+ },
+ "tool": "PyChOpMarg 3.4.0 (unedited) via tools/exp40_com_config.py"
+}

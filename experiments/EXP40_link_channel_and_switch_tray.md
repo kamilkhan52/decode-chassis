@@ -95,3 +95,12 @@ Scaling the AISim-corrected scores by the same factors gives GDDR7 0.532 and cus
 folded torus keeps **89.9%** of the switched search score (gate 90%) and 105% of the held-out score; the GDDR7 torus keeps 76.4%,
 and its replayed 0.4516 is 85% of the rescaled switched 0.532. K1's "keep the switch" ruling now rests on a 0.1-point margin
 for the custom torus, which needs its own traffic replay. The rule is a bound: a buildable two-row tray would remove it.
+
+## Addendum (c), preregistered 2026-12-11 00:40 PT, before any run: custom-memory torus on real traffic
+
+Part (a) raised the custom 1×2 folded torus to 89.9% of the switched search score under v5.5 (EXP37's gate is 90%), and
+EXP37 never replayed it. Run the EXP37 hook (`tools/g5_hook_watch.py` `hook`, AISim with the chassis timing table, the
+DeepSeek-R1 Mooncake traces, best of the hook's layouts) on the EXP37 custom torus design. Compare with the switched custom
+value 0.4831 (v5.4) and 0.454 (scaled to v5.5). Gate, as EXP37's replay gate: the torus replaces the switch for the custom
+family only if its replayed value is ≥ 95% of the v5.5 switched value (≥ 0.431). Prior [estimate]: about 0.40–0.44, since
+the GDDR7 torus kept 77.6% on replay against 69.9% of the search score.

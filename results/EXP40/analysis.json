@@ -1,0 +1,150 @@
+{
+ "gate_T": {
+  "channels": {
+   "heck_28dB_0p575m_more_isi": {
+    "tool": 0.772,
+    "published": 2.85,
+    "published_minus_tool": 2.078
+   },
+   "heck_16dB_0p575m_more_isi": {
+    "tool": 4.129,
+    "published": 5.75,
+    "published_minus_tool": 1.621
+   },
+   "heck_28dB_0p575m": {
+    "tool": 1.061,
+    "published": 3.07,
+    "published_minus_tool": 2.009
+   }
+  },
+  "pass": false,
+  "mean_bias_db": 1.903
+ },
+ "gate_S": {
+  "pairs": [
+   {
+    "synth": "s_heck_16dB_0p575m",
+    "real": "heck_16dB_0p575m",
+    "il_db": 16.557,
+    "synth_com": 3.135,
+    "real_com": 5.005,
+    "real_minus_synth": 1.87
+   },
+   {
+    "synth": "s_heck_20dB_0p995m_updated",
+    "real": "heck_20dB_0p995m_updated",
+    "il_db": 19.941,
+    "synth_com": 2.259,
+    "real_com": 3.931,
+    "real_minus_synth": 1.672
+   },
+   {
+    "synth": "s_heck_28dB_0p575m",
+    "real": "heck_28dB_0p575m",
+    "il_db": 28.994,
+    "synth_com": 0.009,
+    "real_com": 1.061,
+    "real_minus_synth": 1.052
+   }
+  ],
+  "pass": false,
+  "direction": "pessimistic"
+ },
+ "reference": {
+  "channel": "heck_28dB_0p575m",
+  "tool_com_db": 1.061,
+  "published_com_db": 3.07,
+  "note": "Intel 28 dB 0.575 m cabled backplane; published COM 3.07 dB (Li 802.3ck Jul 2019) passes"
+ },
+ "routes": {
+  "r_switch_sourced_low": {
+   "il_ball_to_ball_db": 11.893,
+   "com_synth_db": 3.327,
+   "case_coms_db": [
+    3.527,
+    3.327
+   ],
+   "synthesis_correction_db": 1.87,
+   "com_corrected_tool_db": 5.197,
+   "com_corrected_published_scale_db": 7.1,
+   "raw_beats_reference": true,
+   "corrected_beats_reference": true
+  },
+  "r_switch_sourced_mid": {
+   "il_ball_to_ball_db": 14.954,
+   "com_synth_db": 3.517,
+   "case_coms_db": [
+    3.853,
+    3.517
+   ],
+   "synthesis_correction_db": 1.87,
+   "com_corrected_tool_db": 5.387,
+   "com_corrected_published_scale_db": 7.29,
+   "raw_beats_reference": true,
+   "corrected_beats_reference": true
+  },
+  "r_switch_cfg_mid": {
+   "il_ball_to_ball_db": 19.859,
+   "com_synth_db": 2.522,
+   "case_coms_db": [
+    3.557,
+    2.522
+   ],
+   "synthesis_correction_db": 1.677,
+   "com_corrected_tool_db": 4.199,
+   "com_corrected_published_scale_db": 6.102,
+   "raw_beats_reference": true,
+   "corrected_beats_reference": true
+  }
+ },
+ "ruling_inputs": {
+  "sourced_low": {
+   "all_routes_present": false,
+   "min_raw_com_db": 3.327,
+   "min_corrected_tool_db": 5.197,
+   "all_corrected_beat_reference": true
+  },
+  "sourced_mid": {
+   "all_routes_present": false,
+   "min_raw_com_db": 3.517,
+   "min_corrected_tool_db": 5.387,
+   "all_corrected_beat_reference": true
+  },
+  "sourced_high": {
+   "all_routes_present": false,
+   "min_raw_com_db": null,
+   "min_corrected_tool_db": null,
+   "all_corrected_beat_reference": true
+  },
+  "cfg_mid": {
+   "all_routes_present": false,
+   "min_raw_com_db": 2.522,
+   "min_corrected_tool_db": 4.199,
+   "all_corrected_beat_reference": true
+  },
+  "cfg_high": {
+   "all_routes_present": false,
+   "min_raw_com_db": null,
+   "min_corrected_tool_db": null,
+   "all_corrected_beat_reference": true
+  },
+  "sourced_mid_svc": {
+   "all_routes_present": false,
+   "min_raw_com_db": null,
+   "min_corrected_tool_db": null,
+   "all_corrected_beat_reference": true
+  },
+  "sourced_high_svc": {
+   "all_routes_present": false,
+   "min_raw_com_db": null,
+   "min_corrected_tool_db": null,
+   "all_corrected_beat_reference": true
+  },
+  "cfg_high_svc": {
+   "all_routes_present": false,
+   "min_raw_com_db": null,
+   "min_corrected_tool_db": null,
+   "all_corrected_beat_reference": true
+  }
+ }
+}

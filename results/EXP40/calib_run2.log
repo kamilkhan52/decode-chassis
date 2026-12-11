@@ -1,0 +1,2 @@
+{"job": "heck_28dB_0p995_updated", "dfe": "fixed12", "com_db": 1.17, "case_coms_db": [2.441, 1.17], "il_nyquist_db": 27.99, "seconds": 484.9}
+{"job": "heck_16dB_0p995m_updated", "dfe": "fixed12", "com_db": 4.379, "case_coms_db": [5.827, 4.379], "il_nyquist_db": 16.321, "seconds": 514.6}

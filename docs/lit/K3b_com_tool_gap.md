@@ -32,4 +32,63 @@ Re-running the full EQ search with MATLAB's rule substituted for `loc_curs` (not
 |---|---|---|---|
 | 28dB_0p575m, 31/29 mm | 1.06 | 2.36 (FOM 11.36 → 13.74 dB; sigma_ISI 0.70 → 0.26 mV; EQ moves to c(-3)=-0.02, c(-2)=0.08, c(-1)=-0.26) | 3.07 (COM 2.7, 24 fixed taps) |
 
-(more rows below as they finish)
+(Full before/after table at the end.)
+
+## Cause 2 (small): receiver package segment order
+
+**PyChOpMarg** `com.py` `_pkg_models()` (the `rslt = (...)` tuple, Rx entry): `C_p`, then `tline(zp_rx, True)`,
+then the flipped die. `tline()` cascades the segments in the transmitter's order (long 87.5 ohm segment first,
+1.8 mm 92.5 ohm segment second) and is not flipped, so at the receiver the 1.8 mm segment sits next to the die.
+**MATLAB** `make_full_pkg('RX', ...)` (line 5489) builds the receiver package exactly like the transmitter's
+(die, long segment, 1.8 mm segment, C_p) and `s21_pkg_tester` (line 9861) attaches it fully flipped
+(`combines4p(s11, s12, s21, s22, s22in, s21in, s12in, s11in)`), so the 1.8 mm segment is at the ball side.
+(With two segments MATLAB pads to four: lines 8511-8523 add two zero-length 100 ohm segments, which are transparent.)
+Effect at fixed EQ (28dB_0p575m, 31/29 mm): FOM +0.06 dB, COM +0.07 dB.
+
+## Cause 3 (small): MATLAB cuts the Gaussian noise PDF at the DER_0 quantile
+
+**MATLAB** `Create_Noise_PDF` (lines 1210-1215): `NS.ber_q = sqrt(2)*erfcinv(2*param.specBER)` (3.72 for 1e-4) and
+`NS.gaussian_noise_pdf = normal_dist(NS.sigma_G, NS.ber_q, delta_y)`; `normal_dist` (line 5697) spans only
+`+/- nsigma*sigma` and renormalises. **PyChOpMarg** `calc_noise` builds `pG` on the whole grid (support + 10 sigma).
+The standard's equation is the full Gaussian, but every published MATLAB value contains the cut-off, which lowers
+A_ni. Effect at fixed EQ (same case): COM +0.08 dB.
+
+All three together at that fixed EQ: 2.36 -> 2.52 dB (fixed 12 taps).
+
+## Missing feature: floating DFE taps
+The sheet has N_bg=3 groups of N_bf=3 floating taps within N_f=40 UI (bmaxg 0.05, tail RSS 0.02 from tap 25).
+PyChOpMarg's PRZF path has none. `tools/exp40_com_config_fix.py` adds them the way MATLAB `floatingDFE()` (3498),
+`findbankloc()` (3326) and the tail-RSS block of `optimize_fom` (6214-6224) do; see that file's docstring.
+
+## Checked and found equal (ruled out)
+- Package build, transmitter side: C_d, L_s, C_b, two line segments with rho = (Z_c - 2 R_0)/(Z_c + 2 R_0),
+  C_p; `make_pkg` (5646), `synth_tline` (10333) vs `sDieLadderSegment`, `sLseries`, `sCshunt`, `sPkgTline`. Same formulas,
+  same reference impedance handling (single-ended values, differential S-parameters at 100 ohm; no z0 mismatch
+  is inserted in the cascade: channel and package networks both carry z0 = 100).
+- Termination: R_d = R_0 = 50, so gamma = 0 in both; (93A-18) is the same expression.
+- Transmitter rise-time filter: FORCE_TR=1 sets T_r_filter_type=1, T_r_meas_point=0 (lines 8638-8640), giving
+  `exp(-2 (pi f T_r / 1.6832)^2)` times a pure delay (line 9852). PyChOpMarg `calc_Ht` is the same magnitude.
+- Receiver noise filter: 4th-order Butterworth at f_r f_b in both (`Butterworth_Filter` 849 vs `calc_Hr`).
+- CTLE (93A-22) and its low-frequency stage: same (`optimize_fom` 5880-5912 vs `calc_Hctle`).
+- Frequency-to-time conversion: PyChOpMarg's "vtf" path mirrors `s21_to_impulse_DC` (9895) and `interp_Sparam`,
+  including the 1e-3 impulse-response truncation. The sheet's `Tukey_Window = 1` is used only for TDR/ERL (4365).
+- A_v scaling, A_s = R_LM h(0)/(L-1), sigma_TX = h(0) 10^(-SNR_TX/20), sigma_X^2 = (L^2-1)/(3 (L-1)^2): same.
+- Jitter: FOM uses sqrt(A_DD^2 + sigma_RJ^2) sigma_X |h_J| in both (line 6278); the final COM uses Gaussian sigma_RJ
+  plus a dual-Dirac PDF from A_DD h_J in both (lines 1205, 1225).
+- sigma_N: eta_0 * sum |H_r H_ctf|^2 df in both. MATLAB integrates over the channel file's axis (to 60 GHz for the
+  Heck files), PyChOpMarg to 850 GHz; the Butterworth filter makes the difference negligible (< 1 %).
+- ISI in the FOM: MATLAB sums all pre-cursors (line 6262: `norm([precursors; excess_dfe_cursors; far_cursors])`),
+  which confirms the `n_pre = 40` adaptation already in `exp40_com_config.py`.
+- DFE bounds: `dfe_clipper` applies b_min literally, as assumed.
+- Final PDF: thru ISI at the cursor phase over all UI, each aggressor at its worst phase, samples below
+  delta_y = min(A_s/1000, 10 uV) dropped, A_ni at the first CDF bin above DER_0: same in both.
+- Tx FFE: three-post-tap padding puts c(0) in the right place (`np.insert(bs, -3, b0)`); the `_NoFFE` stand-in only
+  skips the Rx FFE stage. Neither mis-shapes the pulse.
+- Local search rule and loop order (g_DC, g_DC2, c(-3), c(-2), c(-1), c(1), ascending values): same as lines 6019-6031.
+
+## Differences seen but not corrected
+- Crosstalk in the FOM: MATLAB uses a frequency-domain integral up to f_b (`get_xtlk_noise`, 5106), PyChOpMarg the
+  time-domain worst-phase RSS of (93A-33). Crosstalk is small on these channels (sigma_XT about 0.19 mV against
+  sigma_N 0.34 mV at 28 dB), so this can only shift the chosen EQ slightly. The final COM uses PDFs in both.
+- MATLAB's `loc_curs` equivalent uses b_max(1) only; PyChOpMarg also clipped at b_min(1). Moot after cause 1 is fixed.
+- Whether the local search finds the global optimum was not tested (a full grid is about an hour per case here).

@@ -21,7 +21,7 @@ contemporary parts: many identical custom chips, each wired to its own memory de
 lanes, in the space and power of one HGX B300 server (10 rack units, 14 kW).
 
 design() must return a dict with these required keys:
-  memory: "gddr7" | "lpddr5x" | "ddr5_rdimm" | "socamm2"
+  memory: "gddr7" | "lpddr5x" | "ddr5_rdimm" | "socamm2" (or "hbm3e" | "hbm4" | "gddr7_fanout", described below)
   pin_rate_gbps: per-pin data rate inside the sourced envelope (gddr7 28-30, but at most 28 with 6 GB clamshell;
                  lpddr5x 8.533-10.7, but at most 9.6 with 16 GB per channel; socamm2 8.533-9.6; ddr5_rdimm 4.8-8.0)
   units_per_chip: integer; x32 GDDR7 devices (max 16), x16 LPDDR5X channels (max 64), RDIMM channels (max 12) or
@@ -30,6 +30,18 @@ design() must return a dict with these required keys:
   flop_per_byte: FP8 FLOP/s per byte/s of the chip's memory bandwidth, 10-2000
   serdes_lanes: integer 1-64 (112G lanes per chip)
   chips: integer 1-256
+Memory behind an advanced package (evaluator v5.6; cannot be combined with second_memory):
+  memory "hbm3e" or "hbm4": HBM stacks beside the logic die on a silicon interposer. units_per_chip = stacks (max 8),
+    capacity_gb_per_unit 24 or 36, pin_rate_gbps exactly 8.0 (1.024 TB/s per HBM3E stack, 2.048 per HBM4 stack). Each
+    stack needs 11 mm of logic-die perimeter; package area 1.2 x (logic + stacks) is priced per mm2 and limited to
+    4,719 mm2; every attach risks the package (1.85 % each at mid), which scraps the die and the stacks; the stacks
+    carry the chip seller's margin (mid 0.5).
+  memory "gddr7_fanout": ordinary GDDR7 devices on the board whose interfaces sit on small chiplets around the compute
+    die (two devices per chiplet). units_per_chip = devices (max 64), capacity_gb_per_unit 2/3/4/6, pin_rate_gbps 28.0.
+    The compute die spends about 1.6 mm of edge per device instead of 4.5; each chiplet attach risks the die and the
+    package; chiplet silicon and test cost 7 USD per device at mid; the GDDR7 is bought at cost.
+  Optional with these three: "logic_dies": 2 splits the logic into two dies, each within 800 mm2 (10 % die-to-die area,
+    die-to-die energy, per-die yield and test).
 Optional fabric: "switch" (default), "torus2d", "mesh2d", or "fullmesh_groups". Direct variants wire whole
 112G lanes per physical link, with the lane budget divided among a chip's maximum degree, and must pass passive
 copper reach. Grid layouts must tile the fabric, and attention groups must tile each replica. Full-mesh groups

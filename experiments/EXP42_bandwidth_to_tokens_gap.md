@@ -52,3 +52,57 @@ difference is reported as a residual term and the cause named if it can be found
 
 Follow-up (only if a chassis-side term is material): price the swap (more compute die area, more SerDes lanes, fewer
 larger chips) in evaluator v5.5 and report tokens per four-year $ against B300 and NVL72. Budget: CPU < 1 hour, Mac.
+
+## Result (2026-12-11 01:50 PT)
+
+Run: `python3 -B tools/exp42_decompose.py` → `results/EXP42/analysis.json` (3 s). Figure:
+`deck_figs/exp42_gap.py` → `slides_deck/figs/exp42_gap.png`.
+
+**Closure passes on all four workloads.** With A–E swapped, the chassis model gives 0.976–0.989 of B300's own
+modeled tokens per TB/s (residual 1.1–2.4%) [model]. The decomposition therefore accounts for the modeled gap.
+
+Tokens/s per TB/s of memory bandwidth at 35 tok/s per user, and each term's factor (Shapley, exp of the log share):
+
+| Workload | chassis | B300 model | B300 reference | gap | F GPU measured ÷ model | E 32 small chips | A compute per byte | D serving charge | B fabric | C memory efficiency |
+|---|---|---|---|---|---|---|---|---|---|---|
+| DeepSeek-R1 8k | 133 | 458 | 708 | 5.30× | 1.55 (26%) | 1.53 (25%) | 1.50 (24%) | 1.22 (12%) | 1.12 (7%) | 1.09 (5%) |
+| Qwen3-235B 8k | 93 | 310 | 479 | 5.14× | 1.55 (27%) | 1.83 (37%) | 1.00 (0%) | 1.16 (9%) | 1.12 (7%) | 1.36 (19%) |
+| Llama-3.1-70B 8k | 100 | 258 | 399 | 4.01× | 1.55 (31%) | 1.80 (42%) | 1.02 (1%) | 1.00 (0%) | 1.13 (9%) | 1.24 (15%) |
+| DeepSeek-V3.2 128k | 108 | 250 | 387 | 3.57× | 1.55 (34%) | 1.70 (42%) | 1.18 (13%) | 1.00 (0%) | 1.03 (3%) | 1.09 (7%) |
+
+Material on R1 (≥ 15% of the log gap): **F, E and A**, about a quarter each. Prior: F right (26% vs ~30%); E larger
+than expected (25–42% vs 10–20%); fabric bandwidth smaller (3–9% vs 20–30%).
+
+**Mechanisms (from the layouts in `combos`).**
+- **E, many small chips (largest hardware term on every workload, 1.53–1.83×).** Each chip holds 64 GB, so a model
+  replica must span more chips: R1 runs expert-parallel over 32 chips with 4-way tensor-parallel attention instead of
+  over 8; Llama-3.1-70B needs 8-way tensor parallelism instead of 2-way. Wider layouts pay more collective time (R1:
+  14.9 → 6.3 ms per step with 8 large chips) and more per-layer fixed time (10.8 → 9.0 ms), so less of the 28.6 ms
+  per-token budget is left for batch-proportional work: batch 234 → 361.
+- **A, compute per byte (R1 1.50×, V3.2 1.18×, others ≈ 1.0).** DeepSeek's latent attention is compute-bound on a chip
+  with 323 FLOP per byte at batch 234 and 8.7k context (attention 16.4 ms per step). Raising to B300's 562 FLOP per byte
+  lets attention use 2-way instead of 4-way tensor parallelism and raises the batch to 322. The premise "compute sized
+  near the roofline knee" fails for latent attention at 8k context.
+- **F, evaluation asymmetry (1.55× everywhere).** B300 is credited with its measured frontier, 1.55× above our
+  calibrated model on R1 (and that factor is applied to its model-only workloads), while the chassis is scored by the
+  model alone. This is the GPU-favourable rule (EXP03). **Crediting the chassis with the same factor gives 0.82× B300
+  and 0.82× NVL72 per four-year $ (GDDR7), 0.76× and 0.75× (custom torus)** [model, `credited_F`]: still below
+  parity, so the EXP41 verdict holds without the asymmetry.
+- D (busiest-group charge, chassis only) 1.16–1.22× on the two ≤ 32k MoE workloads; B and C are small.
+
+**Can the chassis buy back E or A? (preregistered follow-up, evaluator v5.5)** [model, `pricing`]
+- More compute per byte is infeasible: the leader already provisions 13.98 kW at unfavourable inputs; 400 FLOP/byte
+  needs 15.4 kW, 562.5 needs 18.4 kW. Without the power cap it is worth only +2% (search score 0.4575 → 0.466): R1
+  gains 1.26×, but the energy cost lowers Qwen3 and Llama.
+- Fewer, larger chips are infeasible with GDDR7: 16 devices per chip is the shoreline limit (32 or 64 rejected).
+  Keeping 16 devices but fewer chips removes bandwidth: 24 chips 0.369, 16 chips 0.297.
+- More SerDes lanes (16 or 24) break the provisioning cap.
+
+**Ruling.** The chassis loses on converting bandwidth into tokens, not on memory cost. About a quarter of the gap is
+the GPU's measured software uplift; the rest is mostly structural for commodity memory: a GDDR7 chip can only
+attach 16 devices (64 GB, 1.92 TB/s), so replicas span many chips and pay collective and fixed time, and the compute
+that latent attention wants does not fit the 14 kW budget. This explains EXP31–EXP41 with one mechanism. A design
+that escapes it needs much more memory per compute chip (HBM-class attach, or a memory that stacks many devices
+behind one edge), which is what the GPU already has.
+
+Deviations: none from the method. CPU < 0.01 h, no GPU.

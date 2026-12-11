@@ -1,0 +1,90 @@
+{
+ "note": "seller's margin applies to the compute chip and in-package memory alike (inputs silicon_margin mid)",
+ "adjustments_hbm3e": {
+  "mooncake_chat": 0.897,
+  "bailian_chat_8k_unqualified": 0.929,
+  "mooncake_tools_unqualified": 0.933,
+  "bailian_coding_8k": 0.994
+ },
+ "by_family": {
+  "hbm3e": {
+   "0.0": {
+    "steady_qwen3": 1.4856,
+    "steady_r1": null,
+    "traffic": {
+     "mooncake_chat": 1.3325832,
+     "bailian_chat_8k_unqualified": 1.3801224,
+     "mooncake_tools_unqualified": 1.3860648000000002,
+     "bailian_coding_8k": 1.4766864
+    }
+   },
+   "0.5": {
+    "steady_qwen3": 1.1426,
+    "steady_r1": null,
+    "traffic": {
+     "mooncake_chat": 1.0249122000000002,
+     "bailian_chat_8k_unqualified": 1.0614754000000002,
+     "mooncake_tools_unqualified": 1.0660458000000002,
+     "bailian_coding_8k": 1.1357444
+    }
+   },
+   "0.6": {
+    "steady_qwen3": 1.0244,
+    "steady_r1": null,
+    "traffic": {
+     "mooncake_chat": 0.9188868,
+     "bailian_chat_8k_unqualified": 0.9516676000000001,
+     "mooncake_tools_unqualified": 0.9557652,
+     "bailian_coding_8k": 1.0182536
+    }
+   },
+   "0.65": {
+    "steady_qwen3": 0.9539,
+    "steady_r1": null,
+    "traffic": {
+     "mooncake_chat": 0.8556483,
+     "bailian_chat_8k_unqualified": 0.8861731,
+     "mooncake_tools_unqualified": 0.8899887,
+     "bailian_coding_8k": 0.9481765999999999
+    }
+   },
+   "0.75": {
+    "steady_qwen3": 0.7817,
+    "steady_r1": null,
+    "traffic": {
+     "mooncake_chat": 0.7011849,
+     "bailian_chat_8k_unqualified": 0.7261993,
+     "mooncake_tools_unqualified": 0.7293261,
+     "bailian_coding_8k": 0.7770098
+    }
+   }
+  },
+  "gddr7_fanout": {
+   "0.0": {
+    "steady_qwen3": 1.067,
+    "steady_r1": null,
+    "traffic": null
+   },
+   "0.5": {
+    "steady_qwen3": 0.8856,
+    "steady_r1": null,
+    "traffic": null
+   },
+   "0.6": {
+    "steady_qwen3": 0.8162,
+    "steady_r1": null,
+    "traffic": null
+   },
+   "0.65": {
+    "steady_qwen3": 0.773,
+    "steady_r1": null,
+    "traffic": null
+   },
+   "0.75": {
+    "steady_qwen3": 0.6609,
+    "steady_r1": null,
+    "traffic": null
+   }
+  }
+ }
+}

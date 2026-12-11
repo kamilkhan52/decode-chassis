@@ -107,7 +107,7 @@ traffic; the project's R1 traffic numbers use the hook basis, so the comparison 
 for like. (2) The seller's margin 0.5 assumption on HBM (EXP43) still holds under all of these. (3) Not yet reviewed by a
 fresh agent; it is a headline-changing claim and needs the adversarial review before the deck calls it a "yes".
 
-## Adversarial review (2026-12-11 04:40–04:50 PT, Claude Fable 5.2, the research session itself; 10 minutes, partial)
+## Adversarial review (2026-12-11 04:39–04:43 PT, Claude Fable 5.2, the research session itself; partial)
 
 Checked from the result files and the EXP17 note; no new replays.
 
@@ -123,12 +123,10 @@ Checked from the result files and the EXP17 note; no new replays.
 4. **The replays do not exercise the 8k-input capacity limit.** The steady model holds 356 sequences at 8k in / 1k out; the
    replays ran at 456–953 concurrent sequences, because trace requests are shorter. The adjustment is a real ÷ mean-length
    ratio, so this cancels to first order, but the steady ratio it multiplies is set at 8k. **Unverified.**
-5. **Seller's margin carries the result.** Every number assumes memory sold at a 0.5 margin. EXP43's steady scaling (0.997
-   → 0.81 at 0.65) applied here gives about **0.83–0.92× at 0.65** [estimate; the exact Qwen3 recomputation was not run:
-   the margin sits in a per-design dict inside `evaluator._package`, lines 463–490, and needs a small hook].
+5. **Seller's margin carries the result.** Every number assumes the chip and its in-package memory sold at a 0.5 margin.
+   Recomputed exactly for the HBM3E design on Qwen3: at 0.6 it is 0.92–1.02, at 0.65 **0.86–0.95**, at 0.75 0.70–0.78 (steady 1.143 / 1.024 / 0.954 / 0.782 at margins 0.5 / 0.6 / 0.65 / 0.75, times the measured adjustments 0.897–0.994; break-even margin about 0.52 on Mooncake chat and 0.61 on Bailian coding) [model, `tools/exp45_margin.py`, `results/EXP45/review_margin.json`].
+   The margin applies to the compute chip and the memory alike; the B300's price is its market price.
 6. HBM4 remains undefined (never qualifies).
 
 **Verdict.** "Yes for Qwen3-class models" is not supported. Supported: **on Qwen3-235B traffic HBM3E per chip is at about
-parity with an HGX B300 (1.03–1.14× per four-year $) if the memory comes at a seller's margin ≤ 0.5, and below it (~0.83–0.92,
-estimate) at 0.65**; against 0.66× on DeepSeek-R1. Parity, not lower cost, and conditional on price. Still to do: items 1,
-4 and the exact margin run in 5.
+parity with an HGX B300 (1.03–1.14× per four-year $) if the memory comes at a seller's margin ≤ 0.5, and below it (0.86–0.95) at 0.65**; against 0.66× on DeepSeek-R1. Parity, not lower cost, and conditional on price. Still to do: items 1 and 4.

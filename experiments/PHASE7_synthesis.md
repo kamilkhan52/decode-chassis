@@ -119,9 +119,7 @@ What it says:
 3. **Per-user speed:** the GDDR7 design collapses at 75 tok/s per user (0.18) while HBM holds (0.70–0.79); at 20 tok/s
    every design gains. Long context (R1 at 128k, V3.2) helps every chassis design relative to R1 at 8k.
 
-## EXP45 review outcome (2026-12-11 04:50, Fable 5.2, partial)
+## EXP45 review outcome (2026-12-11 04:43, Fable 5.2, partial)
 
 The answer as it stands: **no for DeepSeek-R1-class models (best 0.66× B300); about parity, not lower cost, for Qwen3-235B
-with HBM3E per chip (1.03–1.14× B300 per four-year $ on real traffic) and only if memory is sold at a margin ≤ 0.5 (~0.83–0.92
-at 0.65, estimate).** Open checks: a public measured B300 Qwen3 number, the 8k-input capacity limit under traffic, the exact
-margin recomputation, HBM4 (never qualifies). Details: `experiments/EXP45_qwen3_hbm_replay.md`, "Adversarial review".
+with HBM3E per chip (1.03–1.14× B300 per four-year $ on real traffic) and only if memory is sold at a margin ≤ 0.5 (0.86–0.95 at 0.65, 0.70–0.78 at 0.75; break-even margin 0.52–0.61).** Open checks: a public measured B300 Qwen3 number, the 8k-input capacity limit under traffic, HBM4 (never qualifies). Details: `experiments/EXP45_qwen3_hbm_replay.md`, "Adversarial review".

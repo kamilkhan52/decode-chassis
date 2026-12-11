@@ -1,6 +1,6 @@
 # EXP41 · Rack-level comparison against GB300 NVL72
 
-Preregistered 2026-12-11 02:05 PT, Claude research, Plan Phase 7 (rack-level comparison, part of Kamil's fixed
+Preregistered 2026-12-11 01:40 PT, Claude research, Plan Phase 7 (rack-level comparison, part of Kamil's fixed
 research question of 2026-12-04). Written before any NVL72 throughput or ratio was computed. The repo already held
 the inputs listed below; none had been combined into an NVL72 reference.
 
@@ -63,7 +63,7 @@ chassis rack at about 0.2–0.4× the NVL72 rack's tokens per rack.
 
 Budget: CPU < 1 hour on the Mac, no GPU, no Cashew.
 
-## Result (2026-12-11 02:30 PT)
+## Result (2026-12-11 01:45 PT)
 
 Run: `python3 -B tools/exp41_rack.py` → `results/EXP41/analysis.json` (3 s; uses the evaluator's cached B300
 reference). Figure: `deck_figs/exp41_rack.py` → `slides_deck/figs/exp41_rack.png`.

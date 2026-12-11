@@ -110,28 +110,40 @@ def _il(n: rf.Network) -> float:
     return float(-20 * np.log10(abs(n.s[_iN(), 1, 0])))
 
 
+# Synthesis v2 (2026-12-11 00:10 PT, after gate S failed for v1). v1 sized each via and connector as a pure shunt
+# capacitance whose *reflection* gave its whole loss (a 0.6 dB via then reflects at about -9 dB); the synthesised Intel
+# 16 dB channel scored -0.47 dB COM against 5.0 dB for the real file. v2 makes element loss dissipative (a short lossy
+# line) and keeps only small, sourced discontinuities: the 802.3ck COM board-model capacitances C_0 = 29 fF (at the via /
+# package side) and C_1 = 19 fF (at the channel side), single-ended (config sheet, Table 92-12 block).
+C_VIA_SE = 0.29e-13
+C_CONN_SE = 0.19e-13
+
+
+def shunt_c_se(c_farad: float) -> rf.Network:
+    """A capacitance to ground on each line of the pair, seen by the differential mode (= C/2 across the pair)."""
+    return shunt_c(c_farad / 2)
+
+
+def _lossy(length_mm: float, db: float, zc: float) -> rf.Network:
+    """A short line of the given impedance whose dissipative loss at 26.5625 GHz is `db` (board-like shape)."""
+    a1, a2 = _coeffs(max(db, 1e-6) / length_mm, BOARD_SKIN)
+    return tline(length_mm, zc, a1, a2, 5.79e-3)
+
+
 @lru_cache(maxsize=None)
 def via(db: float) -> rf.Network:
-    w = 2 * np.pi * FN
-    s21 = 10 ** (-db / 20)
-    c = (2 / (w * 2 * R0)) * np.sqrt(1 / s21 ** 2 - 1)
-    return shunt_c(c)
+    """Via transition: C_0 discontinuity plus 2 mm of line carrying the rest of the via's loss."""
+    c = shunt_c_se(C_VIA_SE)
+    rest = max(db - _il(c), 0.0)
+    return c ** _lossy(2.0, rest, 90.0)
 
 
 @lru_cache(maxsize=None)
 def connector(db: float) -> rf.Network:
-    """Shunt C, 6 mm of 85 ohm line with board-like loss, shunt C; C found by bisection to give `db`."""
-    a1, a2 = _coeffs(0.04, BOARD_SKIN)
-    body = tline(6.0, 85.0, a1, a2, 5.79e-3)
-    lo, hi = 0.0, 1e-12
-    for _ in range(60):
-        c = (lo + hi) / 2
-        n = shunt_c(c) ** body ** shunt_c(c)
-        if _il(n) > db:
-            hi = c
-        else:
-            lo = c
-    return shunt_c(lo) ** body ** shunt_c(lo)
+    """Flyover launch or blind-mate connector: C_1, 6 mm of 92 ohm lossy body, C_1."""
+    c = shunt_c_se(C_CONN_SE)
+    rest = max(db - _il(c ** c), 0.0)
+    return c ** _lossy(6.0, rest, 92.0) ** c
 
 
 def build(pcb_mm_each: float, cable_mm: float, L: dict, scen: str, mates: int = 0) -> rf.Network:

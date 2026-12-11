@@ -165,6 +165,7 @@ def fig_replay(name="exp43_replay"):
     Steady: results/EXP43/analysis.json (routes, routes_robust, best_with_chiplet_edge_as_navi31) [model];
     real traffic: results/EXP43/hook.json [<key>]["corrected"] [sim]."""
     H = json.loads((RES / "EXP43" / "hook.json").read_text())
+    R1 = json.loads((RES / "EXP43" / "r1_only.json").read_text())     # tools/exp43_r1_only.py (review finding 1)
     R, RR = A["routes"], A["routes_robust"]
     rows = [("hbm3e", "HBM3E\nbest", R["hbm3e"], AMBER), ("hbm3e_robust", "HBM3E\nrobust", RR["hbm3e"], AMBER),
             ("hbm4", "HBM4\nbest", R["hbm4"], AMBER), ("hbm4_robust", "HBM4\nrobust", RR["hbm4"], AMBER),
@@ -173,23 +174,25 @@ def fig_replay(name="exp43_replay"):
             ("gddr7_fanout_edge_as_navi31", "chiplets\nAMD edge", R["gddr7_fanout"]["best_with_chiplet_edge_as_navi31"], BLUE)]
     apply()
     fig, ax = plt.subplots(figsize=(14.0, 5.0))
-    w = 0.38
+    w = 0.28
     for i, (k, lab, st, col) in enumerate(rows):
-        for j, (v, alpha) in enumerate(((st["combined_score"], 0.35), (H[k]["corrected"], 1.0))):
-            ax.bar(i + (j - 0.5) * w, v, w * 0.92, color=col, alpha=alpha, edgecolor=col, linewidth=2)
-            ax.text(i + (j - 0.5) * w, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=19, color=INK)
+        vals = ((st["combined_score"], 0.3, None), (H[k]["corrected"], 0.65, None), (R1[k]["r1_real_traffic"], 1.0, None))
+        for j, (v, alpha, hatch) in enumerate(vals):
+            ax.bar(i + (j - 1) * w, v, w * 0.92, color=col, alpha=alpha, edgecolor=col, linewidth=2, hatch=hatch)
+            ax.text(i + (j - 1) * w, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=15, color=INK, rotation=0)
     n = len(rows)
     ax.bar(n, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE, linewidth=2)
-    ax.text(n, 1.02, "1.00", ha="center", va="bottom", fontsize=19, color=INK)
+    ax.text(n, 1.02, "1.00", ha="center", va="bottom", fontsize=15, color=INK)
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
     ax.set_xticks(list(range(n)) + [n], [r[1] for r in rows] + ["HGX\nB300"], fontsize=19)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=24)
     ax.set_ylim(0, 1.32)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(facecolor=INK2, alpha=0.35, label="steady model"),
-                       Patch(facecolor=INK2, alpha=1.0, label="real traffic (simulated)")],
-              loc="upper right", fontsize=20, ncol=2, frameon=False)
+    ax.legend(handles=[Patch(facecolor=INK2, alpha=0.3, label="steady, four models"),
+                       Patch(facecolor=INK2, alpha=0.65, label="four models × R1 traffic factor"),
+                       Patch(facecolor=INK2, alpha=1.0, label="DeepSeek-R1 on real traffic")],
+              loc="upper right", fontsize=18, ncol=3, frameon=False)
     save(fig, name)
 
 

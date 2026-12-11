@@ -82,4 +82,8 @@ handled by test 4's exploit screen: any top design using a 64-lane direct fabric
 
 ## Result
 
-Not run yet.
+Running (launched 03:48). Observation at 03:52 (checkpoint 15, before any result was analysed): island 0's HBM3E seed
+(0.909) was replaced in its MAP-Elites cell (capacity bin 2, cost-per-bandwidth bin 2) by an HBM4 proposal (0.934). The
+niches are on capacity and price per bandwidth, not memory type, so a family can leave the population; test 1 for HBM3E
+may then have no design ("found: False" in `tools/exp44_analyze.py`). This is a deviation to report, not to fix mid-run;
+the EXP43 v5.7 refinement already gives HBM3E's neighbourhood best (0.909).

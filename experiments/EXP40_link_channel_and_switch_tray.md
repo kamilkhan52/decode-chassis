@@ -150,3 +150,33 @@ switch spoke 5.39 / 4.22 / 2.70 / 0.90 dB at sourced central / sourced unfavoura
 run. Every route beats the passing public channel at sourced inputs, including with blind-mate connectors; at the EXP39
 screen's unfavourable inputs the switch spoke falls just below it (0.90 against 1.06) [sim, relative]. The array was
 cancelled at 20 of 36 jobs in favour of the corrected tool.
+
+## Result (b), corrected tool (addendum (d); 2026-12-11 01:00–01:45 PT; `results/EXP40/com/*__fix.json`, `analysis.json`)
+
+**Gate T passes with the corrected tool** (post hoc): 2.88 / 5.75 / 2.53 dB against published 3.07 / 5.75 / 2.85 (28 dB,
+16 dB more-ISI, 28 dB more-ISI), mean bias +0.17 dB; the runner reproduces the diagnosis run's 2.878 dB exactly [sim
+against paper]. Real Intel channels with the corrected tool: 16 dB 6.13, 20 dB 5.60, 20 dB 0.995 m 5.47, 28 dB 2.88 dB.
+
+**Gate S still fails, pessimistically:** real − synthesised = +2.18 (16.6 dB), +1.66 (19.9 dB), +0.44 dB (29.0 dB),
+and +1.72 dB for the 20 dB 0.575 m pair (19.8 dB): 1 of 4 within ±1 dB. The synthesised routes are conservative; the bias is added by linear interpolation in channel loss.
+
+| Route (worst link) | channel loss, sourced unfavourable | COM raw → corrected, sourced unfavourable | + blind-mate connectors | EXP39 screen inputs, unfavourable |
+|---|---|---|---|---|
+| GDDR7 switch spoke, 0.88 m | 19.0 dB | 3.92 → 5.75 | 2.94 → 4.05 | 2.00 → 2.44 (29.2 dB) |
+| GDDR7 full-mesh group, 0.93 m | 18.1 dB | 4.21 → 6.17 | 3.27 → 4.54 | 2.54 → 3.15 (27.8 dB) |
+| GDDR7 folded torus, 0.62 m | 15.6 dB | 4.22 → 6.40 | 3.56 → 5.16 | 3.47 → 4.66 (23.4 dB) |
+| GDDR7 mesh, 0.57 m | 15.2 dB | 4.18 → 6.36 | 3.63 → 5.28 | 3.63 → 4.92 (22.7 dB) |
+
+Central inputs (sourced mid), raw → corrected: switch 3.99 → 6.17, full mesh 4.12 → 6.29, torus 3.88 → 6.05, mesh
+3.74 → 5.92 dB. Central values sit slightly below the unfavourable ones: with less loss the reflections are damped
+less, so COM is not monotonic in loss (the first tool showed the same).
+
+**Ruling (preregistered thresholds): supported.** Every route class keeps COM ≥ 3 dB at sourced unfavourable inputs, even
+before the synthesis correction. With rear blind-mate connectors the switch spoke is 2.94 dB raw (4.05 corrected): pass
+after correction, marginal raw. Only the harshest corner, EXP39's own unfavourable allocation (80 dB/m board, 14 dB/m
+twinax), fails, on the switch spoke (2.4 dB) and marginally on the full-mesh run raw. No evaluator change: the fabric
+needs no retimer at sourced inputs. Prior was right in direction (all pass) but the switch-spoke corner is tighter than
+expected. Caveats: synthesised (not measured) route channels with borrowed Intel crosstalk; 802.3ck reference packages,
+not our chips'; the corrected tool's floating-tap code has no independent reference beyond the published-value match;
+the local EQ search may miss the global optimum (MATLAB uses the same heuristic). CPU: about 10 CPU-hours over the Mac and
+Cashew (first tool, v1/v2 synthesis, corrected tool, diagnosis) [estimate]; GPU 0.

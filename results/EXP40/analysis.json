@@ -419,6 +419,14 @@
      "real_minus_synth": 2.18
     },
     {
+     "synth": "s_heck_20dB_0p575m",
+     "real": "heck_20dB_0p575m",
+     "il_db": 19.761,
+     "synth_com": 3.876,
+     "real_com": 5.597,
+     "real_minus_synth": 1.721
+    },
+    {
      "synth": "s_heck_20dB_0p995m_updated",
      "real": "heck_20dB_0p995m_updated",
      "il_db": 19.941,
@@ -445,6 +453,19 @@
    "note": "Intel 28 dB 0.575 m cabled backplane; published COM 3.07 dB (Li 802.3ck Jul 2019) passes"
   },
   "routes": {
+   "r_switch_sourced_mid": {
+    "il_ball_to_ball_db": 14.954,
+    "com_synth_db": 3.988,
+    "case_coms_db": [
+     3.988,
+     4.612
+    ],
+    "synthesis_correction_db": 2.18,
+    "com_corrected_tool_db": 6.168,
+    "com_corrected_published_scale_db": null,
+    "raw_beats_reference": true,
+    "corrected_beats_reference": true
+   },
    "r_switch_sourced_high": {
     "il_ball_to_ball_db": 18.982,
     "com_synth_db": 3.917,
@@ -452,8 +473,8 @@
      3.917,
      4.481
     ],
-    "synthesis_correction_db": 1.804,
-    "com_corrected_tool_db": 5.721,
+    "synthesis_correction_db": 1.833,
+    "com_corrected_tool_db": 5.75,
     "com_corrected_published_scale_db": null,
     "raw_beats_reference": true,
     "corrected_beats_reference": true
@@ -484,6 +505,19 @@
     "raw_beats_reference": true,
     "corrected_beats_reference": true
    },
+   "r_fullmesh_sourced_mid": {
+    "il_ball_to_ball_db": 14.347,
+    "com_synth_db": 4.115,
+    "case_coms_db": [
+     4.115,
+     4.944
+    ],
+    "synthesis_correction_db": 2.18,
+    "com_corrected_tool_db": 6.295,
+    "com_corrected_published_scale_db": null,
+    "raw_beats_reference": true,
+    "corrected_beats_reference": true
+   },
    "r_fullmesh_sourced_high": {
     "il_ball_to_ball_db": 18.065,
     "com_synth_db": 4.208,
@@ -491,8 +525,8 @@
      4.208,
      4.867
     ],
-    "synthesis_correction_db": 1.946,
-    "com_corrected_tool_db": 6.154,
+    "synthesis_correction_db": 1.964,
+    "com_corrected_tool_db": 6.172,
     "com_corrected_published_scale_db": null,
     "raw_beats_reference": true,
     "corrected_beats_reference": true
@@ -519,6 +553,19 @@
     ],
     "synthesis_correction_db": 1.263,
     "com_corrected_tool_db": 4.537,
+    "com_corrected_published_scale_db": null,
+    "raw_beats_reference": true,
+    "corrected_beats_reference": true
+   },
+   "r_torus_sourced_mid": {
+    "il_ball_to_ball_db": 12.146,
+    "com_synth_db": 3.875,
+    "case_coms_db": [
+     3.875,
+     4.696
+    ],
+    "synthesis_correction_db": 2.18,
+    "com_corrected_tool_db": 6.055,
     "com_corrected_published_scale_db": null,
     "raw_beats_reference": true,
     "corrected_beats_reference": true
@@ -558,6 +605,19 @@
     ],
     "synthesis_correction_db": 1.605,
     "com_corrected_tool_db": 5.162,
+    "com_corrected_published_scale_db": null,
+    "raw_beats_reference": true,
+    "corrected_beats_reference": true
+   },
+   "r_mesh_sourced_mid": {
+    "il_ball_to_ball_db": 11.822,
+    "com_synth_db": 3.741,
+    "case_coms_db": [
+     3.741,
+     4.659
+    ],
+    "synthesis_correction_db": 2.18,
+    "com_corrected_tool_db": 5.921,
     "com_corrected_published_scale_db": null,
     "raw_beats_reference": true,
     "corrected_beats_reference": true
@@ -610,15 +670,15 @@
     "all_corrected_beat_reference": true
    },
    "sourced_mid": {
-    "all_routes_present": false,
-    "min_raw_com_db": null,
-    "min_corrected_tool_db": null,
+    "all_routes_present": true,
+    "min_raw_com_db": 3.741,
+    "min_corrected_tool_db": 5.921,
     "all_corrected_beat_reference": true
    },
    "sourced_high": {
     "all_routes_present": true,
     "min_raw_com_db": 3.917,
-    "min_corrected_tool_db": 5.721,
+    "min_corrected_tool_db": 5.75,
     "all_corrected_beat_reference": true
    },
    "cfg_mid": {
@@ -661,15 +721,15 @@
     "n": 0
    },
    "sourced_mid": {
-    "min_raw_com_db": null,
-    "min_corrected_db": null,
+    "min_raw_com_db": 3.741,
+    "min_corrected_db": 5.921,
     "all_raw_ge_3": true,
     "all_corrected_ge_3": true,
-    "n": 0
+    "n": 4
    },
    "sourced_high": {
     "min_raw_com_db": 3.917,
-    "min_corrected_db": 5.721,
+    "min_corrected_db": 5.75,
     "all_raw_ge_3": true,
     "all_corrected_ge_3": true,
     "n": 4

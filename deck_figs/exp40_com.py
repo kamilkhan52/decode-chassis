@@ -16,9 +16,9 @@ D = RES / "EXP40"
 COM = {p.stem: json.loads(p.read_text()) for p in (D / "com").glob("*.json")}
 PUBLISHED = {  # docs/lit/K3b_com_references.md: Wu 802.3ck Oct 2020 slide 14 (COM 2.95), Li Jul 2019 slide 6 (COM 2.7)
     "heck_28dB_0p575m_more_isi": 2.85, "heck_16dB_0p575m_more_isi": 5.75, "heck_28dB_0p575m": 3.07}
-ROUTE_NAMES = {"switch": "switch spoke\n(0.88 m cable)", "fullmesh": "full-mesh group\n(0.93 m)",
-               "torus": "folded torus\n(0.62 m)", "mesh": "mesh neighbour\n(0.57 m)"}
-SCEN = [("sourced_mid", "central inputs", BLUE), ("sourced_high", "unfavourable inputs", "#1b4f8f"),
+ROUTE_NAMES = {"switch": "switch spoke\n0.88 m", "fullmesh": "full mesh\n0.93 m",
+               "torus": "torus\n0.62 m", "mesh": "mesh\n0.57 m"}
+SCEN = [("sourced_high", "unfavourable inputs", "#1b4f8f"),
         ("sourced_high_svc", "unfavourable + blind-mate\nconnectors", AMBER),
         ("cfg_high", "routing screen's\nunfavourable inputs", MUTED)]
 
@@ -42,11 +42,12 @@ def fig_routes():
     apply()
     A = json.loads((D / "analysis.json").read_text())["corrected_tool"]
     rows = A["routes"]
-    fig, ax = plt.subplots(figsize=(15, 8.2))
+    plt.rcParams.update({"font.size": 32, "axes.labelsize": 32, "xtick.labelsize": 32, "ytick.labelsize": 32})
+    fig, ax = plt.subplots(figsize=(13, 6.4))
     routes = list(ROUTE_NAMES)
-    h = 0.16
+    h = 0.24
     for k, (key, label, col) in enumerate(SCEN):
-        ys = np.arange(len(routes)) + (k - 1.5) * h * 1.15
+        ys = np.arange(len(routes)) + (k - 1) * h * 1.1
         for y, r in zip(ys, routes):
             v = rows.get(f"r_{r}_{key}")
             if v is None:
@@ -55,13 +56,13 @@ def fig_routes():
                     label=label if r == routes[0] else None)
             ax.plot([v["com_synth_db"]] * 2, [y - h * 0.45, y + h * 0.45], color="black", lw=2.5)
     ax.axvline(3.0, color=RED, ls=":", lw=3)
-    ax.text(3.05, -0.62, "3 dB: the standard's pass line", color=RED, fontsize=22, va="bottom")
+    ax.text(3.05, -0.55, "3 dB pass line", color=RED, fontsize=32, va="bottom")
     ax.axvline(0, color=INK2, lw=1.5)
     ax.set_yticks(range(len(routes)), [ROUTE_NAMES[r] for r in routes])
-    ax.set_ylim(len(routes) - 0.5, -0.7)
-    ax.set_xlabel("channel operating margin, this tool (dB)")
-    ax.plot([], [], color="black", lw=2.5, label="before correcting the\nsynthesis (conservative)")
-    ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=22)
+    ax.set_ylim(len(routes) - 0.5, -0.6)
+    ax.set_xlabel("channel operating margin (dB)")
+    ax.plot([], [], color="black", lw=2.5, label="raw (before synthesis correction)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=2, fontsize=30)
     save(fig, "exp40_route_com")
 
 

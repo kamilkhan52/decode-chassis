@@ -11,17 +11,21 @@ import json
 
 import numpy as np
 
-from style import AMBER, BLUE, BLUE_L, INK, INK2, LIGHT, ORANGE, RES, apply, plt, save
+from style import HBM, HBM_L, BLUE, BLUE_L, INK, INK2, LIGHT, ORANGE, RES, apply, plt, save
 
 A = json.loads((RES / "EXP43" / "analysis.json").read_text())
-AMBER_L = "#f6dcae"
 GROUPS = [("gddr7", "GDDR7\non the chip", BLUE_L, BLUE), ("gddr7_fanout", "GDDR7\nvia chiplets", BLUE, BLUE),
-          ("hbm3e", "HBM3E\nstacks", AMBER_L, AMBER), ("hbm4", "HBM4\nstacks", AMBER, AMBER)]
+          ("hbm3e", "HBM3E\nstacks", HBM_L, HBM), ("hbm4", "HBM4\nstacks", HBM, HBM)]
 
 
 def fig_per_chip(name="exp43_per_chip"):
     apply()
-    fig, ax = plt.subplots(figsize=(14.0, 5.1))
+    fig, ax = plt.subplots(figsize=(12.0, 4.37))
+    # After review (evaluator v5.7, 11 Dec): each family's best, drawn as a dark tick on its best bar.
+    V57 = json.loads((RES / "EXP43" / "v57_refine.json").read_text())
+    S44 = json.loads((RES / "EXP44" / "analysis.json").read_text())["seeds"]
+    after = {k: V57[k]["best"]["score"] for k in ("hbm3e", "hbm4", "gddr7_fanout")}
+    after["gddr7"] = S44["gddr7"]["v57"]
     x, ticks, labels = 0.0, [], []
     for key, lab, face, edge in GROUPS:
         pts = A["curves"][key]
@@ -29,21 +33,29 @@ def fig_per_chip(name="exp43_per_chip"):
         ys = [p["score"] for p in pts]
         ax.bar(xs, ys, 0.78, color=face, edgecolor=edge, linewidth=2)
         ticks += xs
-        labels += [f"{p['bw_per_chip_tbs']:.1f}" if p["bw_per_chip_tbs"] < 10 else f"{p['bw_per_chip_tbs']:.0f}" for p in pts]
+        fmt = [f"{p['bw_per_chip_tbs']:.1f}" if p["bw_per_chip_tbs"] < 10 else f"{p['bw_per_chip_tbs']:.0f}" for p in pts]
+        labels += [s if k in (0, len(fmt) - 1) else "" for k, s in enumerate(fmt)]   # ends only: legible on a phone
         i = int(np.argmax(ys))
-        ax.text(xs[i], ys[i] + 0.025, f"{ys[i]:.2f}", ha="center", va="bottom", fontsize=24, color=INK)
-        ax.text((xs[0] + xs[-1]) / 2, 1.2, lab, ha="center", va="bottom", fontsize=24, color=INK2)
+        ax.text(xs[i], ys[i] + 0.025, f"{ys[i]:.2f}", ha="center", va="bottom", fontsize=20, color=INK)
+        a = after[key]
+        ax.plot([xs[i] - 0.5, xs[i] + 0.5], [a, a], color=INK, lw=4, zorder=5, solid_capstyle="butt")
+        ax.text(xs[i] - 0.55, a, f"{a:.2f}", ha="right", va="center", fontsize=19, color=INK, zorder=6,
+                bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none", alpha=0.85))
+        ax.text((xs[0] + xs[-1]) / 2, 1.13, lab, ha="center", va="bottom", fontsize=21, color=INK2)
         x = xs[-1] + 1.9
     ax.bar([x], [1.0], 0.78, color=ORANGE, edgecolor=ORANGE, linewidth=2)
-    ax.text(x, 1.025, "1.00", ha="center", va="bottom", fontsize=24, color=INK)
-    ax.text(x, 1.2, "HGX\nB300", ha="center", va="bottom", fontsize=24, color=INK2)
+    ax.text(x, 1.025, "1.00", ha="center", va="bottom", fontsize=20, color=INK)
+    ax.text(x, 1.13, "HGX\nB300", ha="center", va="bottom", fontsize=21, color=INK2)
     ticks.append(x)
     labels.append("8.0")
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
-    ax.set_xticks(ticks, labels, fontsize=15.5)
-    ax.set_xlabel("memory bandwidth per compute chip, TB/s", fontsize=26)
-    ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=26)
-    ax.set_ylim(0, 1.5)
+    ax.set_xticks(ticks, labels, fontsize=18)
+    ax.set_xlabel("memory bandwidth per compute chip, TB/s", fontsize=21)
+    ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=21)
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[Line2D([], [], color=INK, lw=4, label="best after review (v5.7)")], loc="upper left",
+              bbox_to_anchor=(0.0, 1.0), fontsize=19, frameon=False)
+    ax.set_ylim(0, 1.62)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.set_xlim(-0.8, x + 1.0)
     save(fig, name)
@@ -52,7 +64,7 @@ def fig_per_chip(name="exp43_per_chip"):
 def fig_routes(name="exp43_routes"):
     apply()
     rows = [("gddr7", "GDDR7\non the chip", BLUE), ("gddr7_fanout", "GDDR7\nvia chiplets", BLUE),
-            ("hbm3e", "HBM3E\nstacks", AMBER), ("hbm4", "HBM4\nstacks", AMBER)]
+            ("hbm3e", "HBM3E\nstacks", HBM), ("hbm4", "HBM4\nstacks", HBM)]
     fig, ax = plt.subplots(figsize=(12.4, 4.96))
     w = 0.26
     for i, (key, lab, col) in enumerate(rows):
@@ -74,7 +86,8 @@ def fig_routes(name="exp43_routes"):
     ax.legend(handles=[Patch(facecolor=INK2, alpha=1.0, label="as scored"),
                        Patch(facecolor=INK2, alpha=0.55, label="scored like the B300 model"),
                        Patch(facecolor=INK2, alpha=0.25, hatch="//", label="plus the GPU's measured uplift")],
-              loc="upper left", fontsize=22, ncol=1)
+              loc="lower left", bbox_to_anchor=(0.0, 1.0), fontsize=21, ncol=3, frameon=False, handlelength=1.2,
+              columnspacing=1.0)
     save(fig, name)
 
 
@@ -103,7 +116,8 @@ def fig_attach(name="exp43_attach"):
         ax.add_patch(Rectangle((-w / 2, -h / 2), w, h, facecolor=BLUE_L, edgecolor=BLUE, lw=2.5))
         if two:
             ax.plot([0, 0], [-h / 2, h / 2], color=BLUE, lw=2)
-        ax.text(0, 0, "compute\ndie" + ("s" if two else ""), ha="center", va="center", fontsize=20, color=INK)
+        if not (mk == "gddr7_fanout"):
+            ax.text(0, 0, "compute\ndie" + ("s" if two else ""), ha="center", va="center", fontsize=22, color=INK)
         if mk == "hbm3e":
             fp = math.sqrt(I[mk]["package"]["footprint_mm2_per_unit"])
             per = (u + 1) // 2
@@ -111,7 +125,7 @@ def fig_attach(name="exp43_attach"):
                 row, i = divmod(k, per)
                 x = (i - (per - 1) / 2) * (fp + 1.5)
                 y = (h / 2 + 2 + fp / 2) * (1 if row == 0 else -1)
-                ax.add_patch(Rectangle((x - fp / 2, y - fp / 2), fp, fp, facecolor=AMBER_L, edgecolor=AMBER, lw=2))
+                ax.add_patch(Rectangle((x - fp / 2, y - fp / 2), fp, fp, facecolor=HBM_L, edgecolor=HBM, lw=2))
             ext_w = max(w, per * (fp + 1.5)) / 2 + 3
             ext_h = h / 2 + fp + 5
             ax.add_patch(Rectangle((-ext_w, -ext_h), 2 * ext_w, 2 * ext_h, facecolor="none", edgecolor=MUTED, lw=2, ls="--"))
@@ -128,7 +142,7 @@ def fig_attach(name="exp43_attach"):
                         t = (i - (n - 1) / 2) * cw
                         cx, cy = [(t, h / 2 + ch / 2), (w / 2 + ch / 2, t), (t, -h / 2 - ch / 2), (-w / 2 - ch / 2, t)][s]
                         ww, hh = (cw, ch) if s % 2 == 0 else (ch, cw)
-                        ax.add_patch(Rectangle((cx - ww / 2, cy - hh / 2), ww * 0.92, hh, facecolor=AMBER_L, edgecolor=AMBER, lw=1.5))
+                        ax.add_patch(Rectangle((cx - ww / 2, cy - hh / 2), ww * 0.92, hh, facecolor="#9fc3ec", edgecolor=BLUE, lw=1.5))
                 inner = max(w, h) / 2 + ch + 9
             else:
                 inner = max(w, h) / 2 + 9
@@ -152,11 +166,22 @@ def fig_attach(name="exp43_attach"):
         ax.set_ylim(-lim, lim)
         ax.set_aspect("equal")
         ax.axis("off")
-        unit = "stacks" if mk == "hbm3e" else "devices"
-        ax.set_title(f"{title}\n{u} {unit} · {r['bw_per_chip_tbs']:.1f} TB/s · {u * d['capacity_gb_per_unit']:.0f} GB",
-                     fontsize=24, color=INK, pad=12)
-        ax.plot([-lim + 2, -lim + 22], [-lim + 2, -lim + 2], color=INK2, lw=3)
-        ax.text(-lim + 12, -lim + 3.5, "20 mm", ha="center", va="bottom", fontsize=18, color=INK2)
+        # 4 and 6 GB per GDDR7 unit are clamshell channels (two devices share an x32 channel; chassis_inputs_v3 note)
+        if mk == "hbm3e":
+            count = f"{u} stacks"
+        elif d["capacity_gb_per_unit"] in (4, 6):
+            count = f"{u} channels, {2 * u} devices"
+        else:
+            count = f"{u} devices"
+        ax.set_title(f"{title}\n{count}\n{r['bw_per_chip_tbs']:.1f} TB/s · {u * d['capacity_gb_per_unit']:.0f} GB",
+                     fontsize=22, color=INK, pad=12)
+        if mk == "gddr7_fanout":
+            ax.annotate("two compute dies", xy=(0, -h / 4), xytext=(0, -lim - 9), ha="center", va="bottom",
+                        fontsize=22, color=INK, arrowprops=dict(arrowstyle="-", color=INK, lw=1.5),
+                        bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none"))
+        ax.set_ylim(-lim - 10, lim)
+        ax.plot([lim - 22, lim - 2], [-lim - 8, -lim - 8], color=INK2, lw=3)
+        ax.text(lim - 12, -lim - 6.5, "20 mm", ha="center", va="bottom", fontsize=22, color=INK2)
     save(fig, name)
 
 
@@ -167,8 +192,8 @@ def fig_replay(name="exp43_replay"):
     H = json.loads((RES / "EXP43" / "hook.json").read_text())
     R1 = json.loads((RES / "EXP43" / "r1_only.json").read_text())     # tools/exp43_r1_only.py (review finding 1)
     R, RR = A["routes"], A["routes_robust"]
-    rows = [("hbm3e", "HBM3E\nbest", R["hbm3e"], AMBER), ("hbm3e_robust", "HBM3E\nrobust", RR["hbm3e"], AMBER),
-            ("hbm4", "HBM4\nbest", R["hbm4"], AMBER), ("hbm4_robust", "HBM4\nrobust", RR["hbm4"], AMBER),
+    rows = [("hbm3e", "HBM3E\nbest", R["hbm3e"], HBM), ("hbm3e_robust", "HBM3E\nrobust", RR["hbm3e"], HBM),
+            ("hbm4", "HBM4\nbest", R["hbm4"], HBM), ("hbm4_robust", "HBM4\nrobust", RR["hbm4"], HBM),
             ("gddr7_fanout", "chiplets\n64 dev.", R["gddr7_fanout"], BLUE),
             ("gddr7_fanout_robust", "chiplets\n40 dev.", RR["gddr7_fanout"], BLUE),
             ("gddr7_fanout_edge_as_navi31", "chiplets\nAMD edge", R["gddr7_fanout"]["best_with_chiplet_edge_as_navi31"], BLUE)]
@@ -176,23 +201,28 @@ def fig_replay(name="exp43_replay"):
     fig, ax = plt.subplots(figsize=(14.0, 5.0))
     w = 0.28
     for i, (k, lab, st, col) in enumerate(rows):
-        vals = ((st["combined_score"], 0.3, None), (H[k]["corrected"], 0.65, None), (R1[k]["r1_real_traffic"], 1.0, None))
+        # middle bar = the superseded four-model blend, drawn as a hatched outline; only the R1 bar is labelled
+        vals = ((st["combined_score"], 0.3, None), (H[k]["corrected"], 0.0, "//"), (R1[k]["r1_real_traffic"], 1.0, None))
         for j, (v, alpha, hatch) in enumerate(vals):
-            ax.bar(i + (j - 1) * w, v, w * 0.92, color=col, alpha=alpha, edgecolor=col, linewidth=2, hatch=hatch)
-            ax.text(i + (j - 1) * w, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=15, color=INK, rotation=0)
+            if hatch:
+                ax.bar(i + (j - 1) * w, v, w * 0.92, facecolor="none", edgecolor=col, linewidth=1.5, hatch=hatch)
+            else:
+                ax.bar(i + (j - 1) * w, v, w * 0.92, color=col, alpha=alpha, edgecolor=col, linewidth=2)
+        v = R1[k]["r1_real_traffic"]
+        ax.text(i + w, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=20, color=INK)
     n = len(rows)
     ax.bar(n, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE, linewidth=2)
-    ax.text(n, 1.02, "1.00", ha="center", va="bottom", fontsize=15, color=INK)
+    ax.text(n, 1.02, "1.00", ha="center", va="bottom", fontsize=20, color=INK)
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
-    ax.set_xticks(list(range(n)) + [n], [r[1] for r in rows] + ["HGX\nB300"], fontsize=19)
-    ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=24)
-    ax.set_ylim(0, 1.32)
+    ax.set_xticks(list(range(n)) + [n], [r[1] for r in rows] + ["HGX\nB300"], fontsize=20)
+    ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
+    ax.set_ylim(0, 1.42)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(facecolor=INK2, alpha=0.3, label="steady, four models"),
-                       Patch(facecolor=INK2, alpha=0.65, label="four models × R1 traffic factor"),
+                       Patch(facecolor="none", edgecolor=INK2, hatch="//", label="four-model blend (superseded)"),
                        Patch(facecolor=INK2, alpha=1.0, label="DeepSeek-R1 on real traffic")],
-              loc="upper right", fontsize=18, ncol=3, frameon=False)
+              loc="upper right", fontsize=20, ncol=3, frameon=False, handlelength=1.2, columnspacing=1.0)
     save(fig, name)
 
 

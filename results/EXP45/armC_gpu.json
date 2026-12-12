@@ -1,0 +1,21 @@
+{
+ "bltraceA": {
+  "cells": {
+   "trace": {
+    "concurrency": 469,
+    "output_tok_s": 16437.202816696405,
+    "median_tpot_ms": 28.301097266304208,
+    "window_share": 0.8092321748472403
+   },
+   "synthetic": {
+    "concurrency": 565,
+    "output_tok_s": 19659.85844873954,
+    "median_tpot_ms": 28.518516937349375,
+    "window_share": 0.7058881911988789
+   }
+  },
+  "gpu_factor": 0.8360794081785594,
+  "gpu_trace_tok_s": 16437.202816696405,
+  "gpu_qualified": true
+ }
+}

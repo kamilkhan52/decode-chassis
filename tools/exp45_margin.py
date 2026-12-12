@@ -13,7 +13,11 @@ import exp43_analyze as A  # noqa: E402
 E.ENERGY_ON_PROVISIONED = True   # exp43_analyze switches the evaluator to v5.6 at import; restore v5.7
 E.JOINT_PERIMETER = True
 
-ADJ = {"mooncake_chat": 0.897, "bailian_chat_8k_unqualified": 0.929, "mooncake_tools_unqualified": 0.933, "bailian_coding_8k": 0.994}
+# 23:30 12-11: exact adjustments from the arm files (the first version used values rounded to 3 decimals: 1.0249 vs 1.0252)
+_A = json.load(open(ROOT / "results/EXP45/hbm3e.json"))["replay"]["adjustments"]
+_B = json.load(open(ROOT / "results/EXP45/armB_hbm3e.json"))["replay"]["adjustments"]
+ADJ = {"mooncake_chat": _A["slowest|conv"]["adjustment"], "bailian_chat_8k_unqualified": _B["slowest|bltraceA"]["adjustment"],
+       "mooncake_tools_unqualified": _A["slowest|tool"]["adjustment"], "bailian_coding_8k": _B["slowest|blcoder"]["adjustment"]}
 out = {}
 for fam in ("hbm3e", "gddr7_fanout"):
     row = json.load(open(ROOT / f"results/EXP45/armB_{fam}.json"))

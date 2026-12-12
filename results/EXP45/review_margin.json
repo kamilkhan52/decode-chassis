@@ -1,10 +1,10 @@
 {
  "note": "seller's margin applies to the compute chip and in-package memory alike (inputs silicon_margin mid)",
  "adjustments_hbm3e": {
-  "mooncake_chat": 0.897,
-  "bailian_chat_8k_unqualified": 0.929,
-  "mooncake_tools_unqualified": 0.933,
-  "bailian_coding_8k": 0.994
+  "mooncake_chat": 0.8972687081931615,
+  "bailian_chat_8k_unqualified": 0.9291985268425799,
+  "mooncake_tools_unqualified": 0.9325901344579289,
+  "bailian_coding_8k": 0.9939460254618604
  },
  "by_family": {
   "hbm3e": {
@@ -12,50 +12,50 @@
     "steady_qwen3": 1.4856,
     "steady_r1": null,
     "traffic": {
-     "mooncake_chat": 1.3325832,
-     "bailian_chat_8k_unqualified": 1.3801224,
-     "mooncake_tools_unqualified": 1.3860648000000002,
-     "bailian_coding_8k": 1.4766864
+     "mooncake_chat": 1.3329823928917608,
+     "bailian_chat_8k_unqualified": 1.3804173314773367,
+     "mooncake_tools_unqualified": 1.3854559037506993,
+     "bailian_coding_8k": 1.47660621542614
     }
    },
    "0.5": {
     "steady_qwen3": 1.1426,
     "steady_r1": null,
     "traffic": {
-     "mooncake_chat": 1.0249122000000002,
-     "bailian_chat_8k_unqualified": 1.0614754000000002,
-     "mooncake_tools_unqualified": 1.0660458000000002,
-     "bailian_coding_8k": 1.1357444
+     "mooncake_chat": 1.0252192259815065,
+     "bailian_chat_8k_unqualified": 1.0617022367703317,
+     "mooncake_tools_unqualified": 1.0655774876316297,
+     "bailian_coding_8k": 1.1356827286927218
     }
    },
    "0.6": {
     "steady_qwen3": 1.0244,
     "steady_r1": null,
     "traffic": {
-     "mooncake_chat": 0.9188868,
-     "bailian_chat_8k_unqualified": 0.9516676000000001,
-     "mooncake_tools_unqualified": 0.9557652,
-     "bailian_coding_8k": 1.0182536
+     "mooncake_chat": 0.9191620646730746,
+     "bailian_chat_8k_unqualified": 0.9518709708975388,
+     "mooncake_tools_unqualified": 0.9553453337387023,
+     "bailian_coding_8k": 1.0181983084831299
     }
    },
    "0.65": {
     "steady_qwen3": 0.9539,
     "steady_r1": null,
     "traffic": {
-     "mooncake_chat": 0.8556483,
-     "bailian_chat_8k_unqualified": 0.8861731,
-     "mooncake_tools_unqualified": 0.8899887,
-     "bailian_coding_8k": 0.9481765999999999
+     "mooncake_chat": 0.8559046207454567,
+     "bailian_chat_8k_unqualified": 0.8863624747551369,
+     "mooncake_tools_unqualified": 0.8895977292594184,
+     "bailian_coding_8k": 0.9481251136880686
     }
    },
    "0.75": {
     "steady_qwen3": 0.7817,
     "steady_r1": null,
     "traffic": {
-     "mooncake_chat": 0.7011849,
-     "bailian_chat_8k_unqualified": 0.7261993,
-     "mooncake_tools_unqualified": 0.7293261,
-     "bailian_coding_8k": 0.7770098
+     "mooncake_chat": 0.7013949491945943,
+     "bailian_chat_8k_unqualified": 0.7263544884328447,
+     "mooncake_tools_unqualified": 0.729005708105763,
+     "bailian_coding_8k": 0.7769676081035363
     }
    }
   },

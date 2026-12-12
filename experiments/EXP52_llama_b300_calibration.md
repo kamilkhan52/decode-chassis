@@ -99,7 +99,7 @@ withdrawn); still without speculative decoding on either side (review M3), which
 to 02:17 from `date` in the next commit; fit.json was written at 02:18:02; the runner code was committed with the results.
 Per-layer times above are on the R1 basis (hidden 7,168); at Llama's size they are 38.4 (TRT refit) / 46.7 / 57.0 µs.
 
-## After the fresh review (2026-12-12 02:36 PT; `results/EXP52/review_2026-12-12.md`, verdict "stands with changes")
+## After the fresh review (2026-12-12 02:30 PT; `results/EXP52/review_2026-12-12.md`, verdict "stands with changes")
 - **B1 / M1 accepted.** The reference above (B_trt = Llama-calibrated model × R1's 1.55/1.62) is 13–38 % above the model's own
   zero-overhead ceiling (Llama chat at 35 tok/s: 84,040 vs 60,906 tok/s per server), and the old reference A already was
   1.07–1.30× above it. By contrast the Qwen3 reference is 0.83–0.86 of its zero-overhead ceiling and R1's measured B300

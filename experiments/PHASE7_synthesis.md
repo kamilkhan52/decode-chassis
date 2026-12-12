@@ -275,7 +275,7 @@ Whole request with GPU prefill: HBM3E 1.01–1.02 chat, 0.97–0.98 coding; HBM4
 chassis design is clearly ahead of the B300.** The Llama-calibrated model without R1's factor is 26 % lower than the old
 reference; using it would lift every Llama ratio ×1.55, so the Llama comparison now rests on a GPU-favourable borrowed uplift.
 
-**Update 02:36 (after the fresh review of EXP52, `results/EXP52/review_2026-12-12.md`): the paragraph above is superseded.**
+**Update 02:30 (after the fresh review of EXP52, `results/EXP52/review_2026-12-12.md`): the paragraph above is superseded.**
 The "R1 factor on top" reference exceeds the Llama model's zero-overhead ceiling by 13–38 % and the Llama data show no uplift,
 so the central Llama reference is the Llama-calibrated model alone, chassis at overhead parity. Llama-3.1-70B at 35 tok/s,
 chat / coding: **HBM4 1.44 / 1.52, HBM3E 1.77 / 1.64, chiplets 1.39 / 1.20**; with R1's uplift borrowed (GPU-favourable bound)

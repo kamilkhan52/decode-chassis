@@ -23,7 +23,7 @@ it includes the speculation gain. As with Llama (EXP52), the model's own family 
 
 Budget < 0.1 CPU-h. Runner `tools/exp55_qwen_factor.py` → `results/EXP55/`.
 
-## Result (2026-12-12 02:53 PT; review running)
+## Result (2026-12-12 02:52 PT; review running)
 [model against measured, `results/EXP55/factors.json`, `results/EXP55/applied.json`] Control: R1 B300 FP4 at 35 tok/s, measured
 45,281 vs model (drafts, α 0.708) 29,284 tok/s per server → **1.546, reproduced exactly**; R1 GB300 FP4 1.41. Qwen3.5-397B with
 drafts (α 0.6): **GB300 FP4 1.18 (87,193 vs 73,793), GB300 FP8 0.99**; no B300 disaggregated Qwen3.5 rows. At 50 tok/s: R1 1.62,
@@ -37,3 +37,19 @@ GB300 as B300-equivalent as preregistered). Qwen3-235B with speculation on both 
 | GDDR7 via chiplets | 0.78 / 0.96 | 0.71 / 0.88 | 0.60 / 0.74 |
 
 Not on the deck until the fresh review (`results/EXP55/review_2026-12-12.md`) is read.
+
+## After the fresh review (2026-12-12 02:58 PT; `results/EXP55/review_2026-12-12.md`): the switch does not stand
+- **Blocker accepted.** Qwen3.5's disaggregated GB300 runs start at 45.6 tok/s per user (FP4) and 54.6 (FP8); below the slowest
+  run `interp_frontier` returns that run's throughput, so "1.18 at 35" divided a throughput measured at 45.6 tok/s by a model
+  value at 35, the reading least favourable to the GPU (FP8's 0.99 has the same flaw). **In range** the Qwen3.5 factor is
+  close to R1's: 1.44 vs 1.62 at 45.6 tok/s (11 %), 1.56 vs 1.62 at 50 (4 %). The preregistered trigger (> 10 % at 35 tok/s)
+  cannot be evaluated at 35 and is not met at 50. **Ruling: the Qwen3 reference keeps R1's factor; Qwen3 HBM4 per chip with
+  speculation on both sides stays 0.83 chat / 0.92 coding** (Qwen3.5 in-range factor 1.44 would give 0.89 / 0.99; the clamped
+  1.18 gives 1.08 / 1.21, an upper bound for the chassis, not an estimate). EXP54 part A holds under both defensible references
+  (0 designs ≥ 1.0 on both windows; best HBM4 0.91 / 0.94, or 0.97 / 1.01 at 1.44); part B is not triggered.
+- **Majors accepted:** GB300 NVL72's slowest Qwen3.5 runs use 16-GPU layouts an HGX B300 cannot run; `gpu_baseline.layouts`
+  omits `qwen35_397b` from its MoE list (no expert parallelism for Qwen3.5 in the model) — both push the factor up; the "scaled"
+  1.30 variant has no sound basis (R1's B300 ÷ GB300 swings 1.10–1.31 with speed); `applied.json`'s α band held the factor
+  fixed (with the factor refitted per α the band runs 0.79 / 0.89 / 1.04 for HBM4 chat at α 0.5 / 0.6 / 0.7).
+- **Follow-ups (not done tonight):** EXP03's `qwen_factors` (2.59 at 35, used for the Qwen3.5 workload in `gpu_reference`)
+  probably rests on the same clamp; add `qwen35_397b` to the MoE layouts and re-derive; both affect only the Qwen3.5 workload.

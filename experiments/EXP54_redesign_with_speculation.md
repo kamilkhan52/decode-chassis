@@ -33,7 +33,7 @@ exclude compute-rich designs that gain most from speculation (the grid spans 150
 widened to every design with a no-speculation ratio ≥ 0.3 (10,529 designs; `EXP54_MIN=0.3`), same decision rule. This widening
 can only help the chassis.
 
-## Result, part A (2026-12-12 02:53 PT)
+## Result, part A (2026-12-12 02:52 PT)
 10,529 designs re-scored (10,516 in the three families with a traffic adjustment; 0 errors) [model × sim proxy,
 `results/EXP54/rescore_a0.6.jsonl`, `results/EXP54/partA_summary.json`, `tools/exp54_analyze.py`]. Against the EXP53 reference
 (model with drafts × R1's factor) **no design qualifies** (none ≥ 1.0 on both windows at α 0.6). Best per family (proxy chat /

@@ -294,3 +294,8 @@ Llama-70B against a Llama-calibrated B300: HBM3E ~1.65, HBM4 1.24 / 1.00, chiple
 they stand do not beat an HGX B300 on DeepSeek-R1 (0.54–0.65) or Qwen3-235B (0.60–0.95); only on dense Llama-70B, and only if the
 B300 gets no more than what public Llama runs show, do they lead (1.0–1.65). The designs were sized without speculation
 (review M2), so a search with drafts enabled is the fair next test.
+
+**Checks after EXP53 (02:58, both reviewed).** EXP54 part A: none of 10,516 known designs reaches the B300 on both Qwen3 windows
+with speculation (best HBM4 0.91 / 0.94; more compute per byte does not help) [model × sim proxy, `results/EXP54/`]. EXP55: the
+Qwen family's own measured ÷ model factor, where Qwen3.5 has data (45–50 tok/s), is within 4–11 % of R1's, so the Qwen3
+reference stands; the Qwen-family factor would put HBM4 at 0.89 / 0.99 [model against measured, `results/EXP55/`].

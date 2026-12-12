@@ -148,3 +148,14 @@ another matter: one HBM4 chassis gives ~24,500 tok/s on Qwen3 in the steady mode
 Yes for Qwen3-class (grouped-query attention, ~22B active) models with HBM4 per chip: 1.74× B300 per four-year $, above 1 at
 every seller's margin up to 0.75 and against an NVL72 rack per four-year $.** The held-out models agree in the steady model
 (Kimi K2 1.04, Qwen3.5-397B 1.19, gpt-oss-120b 1.35) but have no replay.
+
+## After the fresh review (2026-12-11 23:45): length-matched answer
+The 23:25 section above quoted 8k-basis numbers (1.74 / 1.11 / 0.84); the review (EXP45 note, "Fresh adversarial review")
+showed the steady ratio must be taken at each trace's own lengths. Length-matched, margin 0.5, chassis ÷ HGX B300 per
+four-year $: **HBM4 per chip 1.62 on Bailian coding (5.8k in), 1.11 on Bailian chat (2.2k)**; HBM3E 1.14 / 0.94; chiplets
+0.87 / 0.74. NVL72 carry-over scales the same way (× 0.975 / 1.039 / 1.247): HBM4 1.58–2.02 on coding, 1.08–1.38 on chat.
+DeepSeek-R1 unchanged (HBM3E 0.65, HBM4 0.59). **Project answer: model- and context-dependent. No on DeepSeek-R1-class
+(latent-attention) models at any length. On Qwen3-class grouped-query models, an HBM4-per-chip chassis sized for decode
+(150 FLOP/byte) beats the B300 per four-year $ at long contexts and is about even on short chat, if sold at a merchant
+margin (0.5; break-even ~0.75); decode share only (~1.2× for the whole request); not tested against Rubin. Nothing here
+supports the original commodity-memory thesis: commodity GDDR7 stays at 0.47–0.87× on every model.**

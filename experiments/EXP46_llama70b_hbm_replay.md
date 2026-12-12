@@ -28,3 +28,10 @@ layout (nine one-chip replicas, capacity-bound at 53 sequences each) may lose mo
 - **Supports "the HBM lead holds on dense grouped-query models"**: HBM4 ≥ 1.0× on both windows, both qualifying.
 - **Refutes**: HBM4 < 0.9× on both windows.
 - Otherwise not settled. HBM3E and chiplets are reported alongside. The seller's-margin condition of EXP45 applies unchanged.
+
+## Deviation (2026-12-11 23:50 PT, after HBM4's first attempt failed, before any HBM4 number)
+HBM4's layout on Llama (nine one-chip replicas, KV-capacity-bound) queues requests beyond its capacity instead of slowing,
+so the goodput bracket climbed to concurrency 5,485 on the chat mean-length control and AISim refused the 54,850-request run
+("resource_limited: candidate exceeds the host memory budget"). The runner now counts that refusal as a failure, like EXP45's
+crash-as-failure rule, so the bracket stops below it; throughput there is already on the capacity plateau. HBM4 is rerun with
+this rule; HBM3E and chiplets are unaffected unless they hit the same refusal (reported if so).

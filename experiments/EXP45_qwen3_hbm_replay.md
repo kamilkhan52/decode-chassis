@@ -285,3 +285,45 @@ The HBM3E and chiplet numbers agree with arms A and B (HBM3E 1.03 and 1.14; chip
 not move the families that already qualified; they only let HBM4 qualify. Why HBM4 loses less to traffic than HBM3E (chassis
 factor 0.89–0.90 against 0.77–0.82): its 9 attention groups hold ~120 sequences each against HBM3E's ~50–80, so the busiest
 group's excess over the mean is a smaller share [estimate, from the concurrencies above].
+
+## Fresh adversarial review of the arm C claim (2026-12-11 23:30–23:42 PT, Claude Fable 5.2 subagent)
+Full text: `results/EXP45/review_hbm4_fable_2026-12-12.md`. **Verdict: "does not stand as worded"; a narrower claim stands
+with conditions.** Findings, and what this session did with each:
+1. **Blocker, length mismatch (accepted, applied).** The 1.58 steady ratio is at 8k / 1k; the adjustment comes from traces
+   with other mean lengths. Re-scored at each trace's own mean lengths (`tools/exp45_length_rescore.py` →
+   `results/EXP45/length_rescore.json`; trace means: Bailian chat 24k 2,151 / 416, coding 24k 5,836 / 796, Mooncake chat
+   14,006 / 352, tools 9,437 / 183):
+
+   | Design (margin 0.5) | Bailian chat (2.2k in) | Bailian coding (5.8k) | Mooncake chat (14k; qualified for HBM3E) | Mooncake tools (9.4k; not qualified) |
+   |---|---|---|---|---|
+   | HBM4 per chip | **1.11** | **1.62** | 2.01 (not qualified) | 1.90 |
+   | HBM3E per chip | 0.94 | 1.14 | 1.05 | 1.07 |
+   | GDDR7 via chiplets | 0.74 | 0.87 | 0.84 | 0.81 |
+
+   [model × sim]. The chassis's edge grows with context: at 2k-token chat the fixed step floor and the 9-chip collectives
+   dominate, at long contexts its 2× bandwidth pays. **DeepSeek-R1's real-traffic numbers barely move** (length factor
+   0.99–1.00, because the Mooncake traces average 9–14k input): HBM3E 0.65, HBM4 0.59, chiplets 0.54. The R1 "no" stands.
+2. **Major, B300 traffic factor at a smaller batch (accepted as an estimate, not applied to the headline).** AISim's B300
+   runs 2–4× fewer sequences than the reference B300; on the project's own 1/√n imbalance scaling its traffic loss would
+   shrink, giving adjustments ~0.98–1.05: HBM4 at trace lengths ~1.0 (chat) and ~1.45–1.5 (coding). Untested by replay.
+3. **Major, price not architecture (accepted, into the wording).** The design makes 0.90× the B300's tokens with 2× its
+   bandwidth and wins on dollars ($291k against $513k over four years); a merchant-silicon margin (0.5) against NVIDIA's
+   (~0.85 implied by the project's B200 cost note). Break-even margin ~0.75 at 8k / 1k; at 0.75 on traffic lengths: chat
+   ~0.7, coding ~1.0.
+4. **Major, Rubin (accepted as a condition).** HBM4 at 2027 prices is Rubin's generation; not tested against Rubin.
+5. HBM4 price attack failed (break-even ~$74/GB at cost against a 2027 band of $24–44); with the 8-high premium 1.48, at the
+   top of the band 1.26 (steady, 8k).
+6. **Major, decode-only accounting (accepted, wording).** With prefill on GPUs on both sides the whole-request saving is
+   ~1.15–1.2× [estimate].
+7. **Major, torus collective latency (sensitivity).** Collective latency × 2 gives 1.10 (steady, 8k).
+8–9. Feasible at the limits (1,349 of 1,400 W per package; 13.6 of 14 kW); thin statistics (two windows, one provider).
+Novelty: a compute-light HBM4 accelerator on a TPU-style torus; the decode-only sizing (150 FLOP/byte) is the project's,
+the advantage comes from the margin.
+
+**Ruling (research session, 23:45):** the preregistered rule on the 8k basis says "supports"; on the length-matched basis
+both windows are still ≥ 1.0 (1.11 chat, 1.62 coding), but chat falls to ~1.0 under finding 2. **Recorded outcome:
+supported for long-context Qwen3-class traffic, borderline for short chat.** Wording for notes and deck: *"On Qwen3-235B
+traffic an HBM4-per-chip chassis beats the B300 per four-year dollar where contexts are long: 1.6× on coding traffic (5.8k
+tokens in), about 1.1× on short chat (2k), at a 0.5 seller's margin (merchant silicon against NVIDIA's margin). At a 0.75
+margin it is at best parity. Decode only (about 1.2× for the whole request), not tested against Rubin. On DeepSeek-R1 it
+loses (0.59×)."*

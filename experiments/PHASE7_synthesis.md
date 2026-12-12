@@ -178,3 +178,10 @@ only stricter) [model, steady, serving term on, margin 0.5; `results/PHASE7/pare
   R1 0.72 / Qwen3 0.93; at 250 0.64 / 0.98; HBM4 at 175 0.63 / 1.38, at 150 0.57 / 1.41, at 125 0.50 / 1.43. No design is
   ≥ 0.75 on R1 and ≥ 1.0 on Qwen3: a box sized for grouped-query models is a poor DeepSeek box and vice versa.
 - Price frontier: below ~$60k only GDDR7 designs exist and they score ≤ 0.27.
+
+## Against Rubin (2026-12-11 23:55, EXP48)
+Against an HGX Rubin NVL8 (modelled; public specs; price scaled from analyst rack estimates) the HBM4 chassis is **about even
+on Qwen3 coding traffic (0.97×, band 0.64–1.31)**, below on chat (0.69×) and far below on DeepSeek-R1 (0.36×). The Qwen3
+result is a win against the B300 only; against the HBM4-generation GPU it is at best a tie, and only if Rubin is priced high.
+**Answer (final wording for now): no on DeepSeek-R1-class models; on long-context grouped-query models an HBM4 chassis sized
+for decode beats the B300 by ~1.5× per four-year $ at a merchant margin, and ties a modelled Rubin server.**

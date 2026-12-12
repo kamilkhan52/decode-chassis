@@ -1,6 +1,6 @@
 # EXP61: does a stateless grouped-query MoE model share DeepSeek-R1's measured ÷ model uplift? (gpt-oss-120b)
 
-Preregistered 2026-12-12 04:01 PT (Claude Opus 5.5, research session), before any gpt-oss factor is computed. Known before
+Preregistered 2026-12-12 04:00 PT (committed 3ea45d84) (Claude Opus 5.5, research session), before any gpt-oss factor is computed. Known before
 writing: the repo's InferenceX snapshot (`data/external/inferencex_2026-12-04/bench_gpt-oss-120b.json`) has 21 disaggregated
 plain (no speculation) GB200 FP4 runs of gpt-oss-120b at 1k/1k, 30.7–527 tok/s per user, layouts TP2/EP1, TP2/EP2, TP4/EP1,
 TP4/EP4; and 20 DeepSeek-R1 GB200 FP4 disaggregated plain runs (18–175 tok/s per user). No B300 gpt-oss runs exist. Llama-70B
@@ -36,7 +36,7 @@ measured ÷ model factor near R1's, or lower by about as much as Llama's?
 
 Budget < 0.05 CPU-h, 0 GPU. Runner `tools/exp61_gptoss_factor.py` → `results/EXP61/factors.json`.
 
-## Result (2026-12-12 04:03 PT; exploratory; no review run): indeterminate, the Qwen3 range is unchanged
+## Result (2026-12-12 04:02 PT; exploratory; no review run): indeterminate, the Qwen3 range is unchanged
 [model against measured; runner `tools/exp61_gptoss_factor.py` (`--1k` = the preregistered 1k/1k basis); outputs
 `results/EXP61/factors_1k1k.json`, `factors_8k1k.json`, `same_point_tpot_1k1k.txt`.]
 - **Deviation, stated once:** the runner's first pass read the frontier at 8k/1k (the import it reused carries the project's
@@ -50,13 +50,15 @@ Budget < 0.05 CPU-h, 0 GPU. Runner `tools/exp61_gptoss_factor.py` → `results/E
      against 17,435 measured; best layout 5,643, a TP16 non-expert-parallel layout at batch 150). The R1 factor there (3.1–25)
      measures a model cliff, not an uplift.
   2. At 50 tok/s gpt-oss's factor (0.60) is set by an engine ceiling. Same-point check (each measured run against our model
-     at its own layout, batch and length): gpt-oss runs up to ~250 sequences per GPU match within 0.88–1.00 (measured ÷ model
-     time per token), as R1's do (0.85–1.09 at every point up to 960 sequences per GPU). Above ~350 sequences and ~25k
-     tokens/s per GPU the gpt-oss runs fall behind 1.07–1.68× while measured throughput plateaus at 37–39k tokens/s per GPU
+     at its own layout, batch and length): every gpt-oss run below ~15k output tokens/s per GPU matches within 0.88–1.00
+     (measured ÷ model time per token), as R1's runs do (0.85–1.09 at every point, all below 11k tokens/s per GPU). From
+     ~18k tokens/s per GPU upward the gpt-oss runs fall behind 1.07–1.68× (TP4 runs sooner than TP2 runs) and measured
+     throughput plateaus at 37–39k tokens/s per GPU
      (conc 2,048–2,560 gives less than 1,024 does). That looks like a per-token serving cost (scheduling, sampling) that our
      bandwidth-and-FLOP model does not have.
   3. Qwen3-235B on an HGX B300 at 35 tok/s per user runs at ~90 sequences and 3–5k tokens/s per GPU [model, × 1.33–1.546],
-     far inside the regime where both gpt-oss and R1 match the model per point. gpt-oss's ceiling therefore says nothing
+     far inside the regime where both gpt-oss and R1 match the model per point (gpt-oss's slowest
+     runs inside that regime are at ~118 tok/s per user, so no gpt-oss frontier factor exists there at 35–50). gpt-oss's ceiling therefore says nothing
      about the B300 uplift for Qwen3-235B.
 - **Reading:** indeterminate. The range stays as EXP60 set it (Qwen3 HBM4 0.83–0.97× chat, 0.92–1.08× coding, neither end
   preferred). Not applying the rule's "low end" is the conservative direction: that reading would have favoured the chassis.

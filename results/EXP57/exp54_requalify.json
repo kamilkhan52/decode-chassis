@@ -1,0 +1,62 @@
+{
+ "multiplier": 1.1662304617737038,
+ "note": "EXP54 part A proxies x 1.546/1.3256 (EXP57 primary); alpha moves only Qwen3's head here",
+ "by_alpha": {
+  "0.5": {
+   "n": 30,
+   "qualified": 7,
+   "best_worse_window": 1.2079127646487726,
+   "best": {
+    "chat": 1.2846754348290785,
+    "coding": 1.2079127646487726,
+    "design": {
+     "memory": "hbm4",
+     "pin_rate_gbps": 8.0,
+     "capacity_gb_per_unit": 24,
+     "units_per_chip": 6,
+     "serdes_lanes": 64,
+     "chips": 9,
+     "flop_per_byte": 175.0,
+     "fabric": "torus2d"
+    }
+   }
+  },
+  "0.6": {
+   "n": 10516,
+   "qualified": 4,
+   "best_worse_window": 1.0556364440071788,
+   "best": {
+    "chat": 1.0556364440071788,
+    "coding": 1.0930544065732806,
+    "design": {
+     "memory": "hbm4",
+     "pin_rate_gbps": 8.0,
+     "capacity_gb_per_unit": 24,
+     "units_per_chip": 6,
+     "serdes_lanes": 64,
+     "chips": 9,
+     "flop_per_byte": 175.0,
+     "fabric": "torus2d"
+    }
+   }
+  },
+  "0.7": {
+   "n": 30,
+   "qualified": 16,
+   "best_worse_window": 1.0827576060627773,
+   "best": {
+    "chat": 1.1696542110702166,
+    "coding": 1.0827576060627773,
+    "design": {
+     "memory": "hbm4",
+     "pin_rate_gbps": 8.0,
+     "capacity_gb_per_unit": 24,
+     "units_per_chip": 6,
+     "serdes_lanes": 8,
+     "chips": 6,
+     "flop_per_byte": 200.0
+    }
+   }
+  }
+ }
+}

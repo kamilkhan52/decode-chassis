@@ -61,16 +61,30 @@ def main():
     (ROOT / "results/EXP57/result.json").write_text(json.dumps(out, indent=1))
 
 
-def apply(primary: str):
-    """Write results/EXP57/applied.json: the multiplier the deck figures apply to EXP53's Qwen3 applied_spec ratios
-    (1.0 if R1's factor stays primary; 1.546 / f_Q if the Qwen-family factor becomes primary), with both readings."""
-    r = json.loads((ROOT / "results/EXP57/result.json").read_text())
-    assert primary in ("r1", "qwen")
-    mult = 1.0 if primary == "r1" else F_R1 / r["f_Q"]
-    out = dict(primary=primary, f_r1=F_R1, f_Q=r["f_Q"], multiplier=mult, ratios=r["ratios"])
+def apply():
+    """After the Fable review (results/EXP57/review_fable_2026-12-12.md): primary Qwen-family factor = measured ÷ model in the
+    measured layout (TP16 EP16, GB300 FP4, 50 tok/s; results/EXP57/same_layout_factors.json, computed by the review and
+    reproduced); chassis-favourable end = model's best layout (1.19); GPU-favourable bound = R1's 1.546. Writes
+    results/EXP57/applied.json with the multiplier the deck figures apply to EXP53's Qwen3 applied_spec ratios, and the band
+    with acceptance moved on both sides of the fit (α 0.5 / 0.6 / 0.7)."""
+    sl = json.loads((ROOT / "results/EXP57/same_layout_factors.json").read_text())
+    qs = json.loads((ROOT / "results/EXP53/qwen3_spec.json").read_text())["families"]
+    f = {k: sl[f"{k}|a0.6"]["factor"] for k in ("tp16ep16", "best")}
+    out = dict(primary="qwen_same_layout", f_primary=f["tp16ep16"], f_chassis_favourable=f["best"], f_r1=F_R1,
+               multiplier=F_R1 / f["tp16ep16"], families={})
+    for fam, row in qs.items():
+        for tr in TRS:
+            a = row[f"a0.6|{tr}"]["applied_spec"]
+            out["families"].setdefault(fam, {})[tr] = dict(
+                primary=a * F_R1 / f["tp16ep16"], chassis_favourable=a * F_R1 / f["best"], gpu_favourable_r1=a,
+                alpha_comoved={al: row[f"a{al}|{tr}"]["applied_spec"] * F_R1 / sl[f"tp16ep16|a{al}"]["factor"]
+                               for al in (0.5, 0.6, 0.7)})
     (ROOT / "results/EXP57/applied.json").write_text(json.dumps(out, indent=1))
-    print(primary, round(mult, 4))
+    print("multiplier", round(out["multiplier"], 4))
+    for fam, v in out["families"].items():
+        print(fam, {tr: (round(x["primary"], 3), round(x["chassis_favourable"], 3), round(x["gpu_favourable_r1"], 3),
+                         {al: round(y, 2) for al, y in x["alpha_comoved"].items()}) for tr, x in v.items()})
 
 
 if __name__ == "__main__":
-    apply(sys.argv[2]) if sys.argv[1:2] == ["apply"] else main()
+    apply() if sys.argv[1:2] == ["apply"] else main()

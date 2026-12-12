@@ -1,6 +1,6 @@
 # Public draft acceptance for Qwen3-235B and Llama-3.3-70B EAGLE-3 heads (2026-12-12)
 
-Collected 2026-12-12 03:10 PT (Claude Opus 5.5; model cards fetched and read by a web-fetch subagent; all values are
+Collected 2026-12-12 03:09 PT (Claude Opus 5.5; model cards fetched and read by a web-fetch subagent; all values are
 self-reported by the card owners [vendor spec]). Acceptance length τ = mean tokens accepted per verification step,
 including the bonus token. Per-position acceptance α by the geometric chain τ = (1 − α^(K+1)) / (1 − α), K = 6 or 7
 (the Nebius cards train with K = 6 and print K = 7 in their tables). Real acceptance falls with draft position, so a

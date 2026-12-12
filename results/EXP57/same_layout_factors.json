@@ -1,0 +1,56 @@
+{
+ "best|a0.5": {
+  "measured": 86078.53492563785,
+  "model": 58185.69248917344,
+  "factor": 1.4793763078724966,
+  "layout": "tp8 ep8 dp=True a=1 d=2"
+ },
+ "best|a0.6": {
+  "measured": 86078.53492563785,
+  "model": 72475.2407579233,
+  "factor": 1.1876957430628112,
+  "layout": "tp4 ep4 dp=True a=1 d=3"
+ },
+ "best|a0.7": {
+  "measured": 86078.53492563785,
+  "model": 92321.08325164394,
+  "factor": 0.9323822023514339,
+  "layout": "tp4 ep4 dp=True a=1 d=3"
+ },
+ "tp8ep8|a0.5": {
+  "measured": 86078.53492563785,
+  "model": 58185.69248917344,
+  "factor": 1.4793763078724966,
+  "layout": "tp8 ep8 dp=True a=1 d=2"
+ },
+ "tp8ep8|a0.6": {
+  "measured": 86078.53492563785,
+  "model": 68917.30687931563,
+  "factor": 1.249011878487563,
+  "layout": "tp8 ep8 dp=True a=1 d=2"
+ },
+ "tp8ep8|a0.7": {
+  "measured": 86078.53492563785,
+  "model": 83588.71899116664,
+  "factor": 1.0297865066544964,
+  "layout": "tp8 ep8 dp=True a=1 d=3"
+ },
+ "tp16ep16|a0.5": {
+  "measured": 86078.53492563785,
+  "model": 55619.94106209913,
+  "factor": 1.5476200312677784,
+  "layout": "tp16 ep16 dp=True a=1 d=2"
+ },
+ "tp16ep16|a0.6": {
+  "measured": 86078.53492563785,
+  "model": 64935.747324047996,
+  "factor": 1.3255955074495607,
+  "layout": "tp16 ep16 dp=True a=1 d=2"
+ },
+ "tp16ep16|a0.7": {
+  "measured": 86078.53492563785,
+  "model": 75523.76490215736,
+  "factor": 1.1397542884303296,
+  "layout": "tp16 ep16 dp=True a=1 d=3"
+ }
+}

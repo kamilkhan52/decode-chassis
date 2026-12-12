@@ -238,3 +238,12 @@ behind at 75. **Withdrawn after the fresh review (01:12):** at 50 tok/s these ra
 our own like-for-like table (its mean-length goodput 1.24–1.41× the reference), and at 75 the B300 factor came from a table in
 the wrong layout. Against the stronger B300, HBM4 at 50 is 1.37 coding / 1.19 chat and HBM3E 0.90 / 0.76; 75 is not
 established. Being redone with a B300 table in the reference's own layout at each speed (EXP50 amendment C).
+
+## Speed after the review (2026-12-12 01:22, EXP50 amendment C) — the numbers that stand
+Against the strongest simulated B300 at each speed (AISim's, EXP47's table, a table in the reference's own layout):
+Qwen3 coding / chat, HBM4 per chip **1.52 / 1.11 at 35, 1.40 / 1.20 at 50, 1.49 / 1.35 at 75 tok/s per user**; HBM3E
+1.07 / 0.94, 0.91 / 0.77, 0.76 / 0.67; GDDR7 via chiplets 0.81 / 0.74, 0.72 / 0.62, 0.55 / 0.44 [model × sim,
+`results/EXP50/applied_review.json`]. Reading: HBM4 per chip is ahead of the B300 at every per-user speed tested, by a roughly
+constant margin on coding traffic; context length, not speed, is what moves its lead (1.06× at 2k → 1.6–1.9× from 8k, steady
+model). HBM3E per chip is at parity only at 35 tok/s and loses above it. Open: a ±20 % check of the shared per-layer fixed
+time at 50–75 tok/s, and a measured B300 Qwen3 point above 35 tok/s.

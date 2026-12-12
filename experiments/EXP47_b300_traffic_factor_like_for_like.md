@@ -30,3 +30,21 @@ and do not raise the published numbers (asymmetric rule, vault Decisions 11 Dec 
 The B300 table's mean-length control on the chat window climbed past the table's batch grid (concurrency 2,956 > 1.3 × the
 model's capacity-bound batch) and AISim's grouped table pass failed, as in EXP45 arm B. The runner now uses EXP45 arm C's
 crash-as-failure rule (and EXP46's refusal rule); finished runs are reused.
+
+## Result (2026-12-12 00:35 PT)
+B300 timed by our step-model table (Qwen3-235B FP8, tp8 ep8, 8 attention groups, slowest group charged), 24k Bailian
+windows, all cells qualified (shares 0.55–0.73) [sim, AISim × model, `results/EXP47/b300_table.json`]:
+
+| B300 traffic factor (trace ÷ mean) | chat | coding |
+|---|---|---|
+| AISim's native B300 (EXP45 arm C; ~470 / 310 sequences) | 0.836 | 0.794 |
+| Variant A, raw step model (1,036 / 583 sequences on trace) | 0.766 | 0.807 |
+| **Variant B, model sped up ×1.231 to the reference's throughput (primary)** | **0.788** | **0.846** |
+
+Reading (rule fixed before the run): on coding the like-for-like B300 loses less (0.846 against 0.794), so its adjustment
+replaces the published one and the chassis numbers go down; on chat it loses more (0.788 against 0.836), which would raise
+the chassis numbers, so it is reported and not applied (asymmetric rule). Finding 2's direction (a larger batch loses less:
+A → B) is confirmed on both windows, but the timing model matters as much as the batch: AISim's B300 loses less than ours on
+chat at a smaller batch. **Applied Qwen3 numbers (`tools/exp47_apply.py` → `results/EXP47/applied.json`), length-matched, margin
+0.5, chat / coding: HBM4 1.11 / 1.52, HBM3E 0.94 / 1.07, chiplets 0.74 / 0.81** (like-for-like chat values, not applied: 1.17,
+1.00, 0.79). Llama (EXP46) adjustments still use AISim's B300; not re-timed here.

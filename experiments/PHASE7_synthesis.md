@@ -159,3 +159,9 @@ DeepSeek-R1 unchanged (HBM3E 0.65, HBM4 0.59). **Project answer: model- and cont
 (150 FLOP/byte) beats the B300 per four-year $ at long contexts and is about even on short chat, if sold at a merchant
 margin (0.5; break-even ~0.75); decode share only (~1.2× for the whole request); not tested against Rubin. Nothing here
 supports the original commodity-memory thesis: commodity GDDR7 stays at 0.47–0.87× on every model.**
+
+## After EXP47 (2026-12-12 00:35): the numbers that stand
+Qwen3-235B on real traffic, length-matched, B300 traffic factor by the asymmetric rule (EXP47): **HBM4 per chip 1.52× B300 per
+four-year $ on coding traffic (5.8k in), 1.11× on chat (2.2k)**; HBM3E 1.07 / 0.94; chiplets 0.81 / 0.74 (margin 0.5).
+NVL72 (× 0.975 / 1.039 / 1.247): HBM4 1.48–1.90 on coding. Llama-3.1-70B: HBM3E 1.18 / 1.11 (AISim B300 factor).
+DeepSeek-R1: 0.54–0.65. The answer of the 23:45 section stands with 1.52 in place of 1.62.

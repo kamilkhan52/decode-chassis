@@ -14,9 +14,10 @@ FAMS = [("hbm4", "HBM4 per chip", HBM_L), ("hbm3e", "HBM3E per chip", HBM), ("gd
 def main(name="exp45_length"):
     apply()
     q = json.loads((RES / "EXP45" / "length_rescore.json").read_text())["families"]
+    ap = json.loads((RES / "EXP47" / "applied.json").read_text())["families"]   # EXP47 rule (12 Dec 00:35)
     groups = [("DeepSeek-R1\n(9–14k in)", {k: q[k]["r1"]["length_matched"] for k, *_ in FAMS}),
-              ("Qwen3 chat\n(2.2k in)", {k: q[k]["qwen3"]["C|bltraceA"]["length_matched"] for k, *_ in FAMS}),
-              ("Qwen3 coding\n(5.8k in)", {k: q[k]["qwen3"]["C|blcoder"]["length_matched"] for k, *_ in FAMS})]
+              ("Qwen3 chat\n(2.2k in)", {k: ap[k]["bltraceA"]["applied"] for k, *_ in FAMS}),
+              ("Qwen3 coding\n(5.8k in)", {k: ap[k]["blcoder"]["applied"] for k, *_ in FAMS})]
     lp = RES / "EXP46" / "length_rescore.json"
     if lp.exists():
         ll = json.loads(lp.read_text())["families"]

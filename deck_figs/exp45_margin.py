@@ -13,6 +13,7 @@ def main(name="exp45_margin"):
     apply()
     lm = json.loads((RES / "EXP45" / "length_rescore.json").read_text())["families"]
     mg = json.loads((RES / "EXP45" / "armC_margin.json").read_text())
+    ap = json.loads((RES / "EXP47" / "applied.json").read_text())["families"]
     rows = [("HBM4 per chip", HBM_L, "hbm4"), ("HBM3E per chip", HBM, "hbm3e")]
     ms = ["0.0", "0.5", "0.6", "0.65", "0.75"]
     fig, ax = plt.subplots(figsize=(14.0, 5.0))
@@ -20,8 +21,8 @@ def main(name="exp45_margin"):
     for i, m in enumerate(ms):
         for j, (lab, col, k) in enumerate(rows):
             sc = mg[k]["by_margin"][m]["steady_qwen3"] / mg[k]["by_margin"]["0.5"]["steady_qwen3"]
-            lo = lm[k]["qwen3"]["C|bltraceA"]["length_matched"] * sc
-            hi = lm[k]["qwen3"]["C|blcoder"]["length_matched"] * sc
+            lo = ap[k]["bltraceA"]["applied"] * sc        # EXP47 rule (results/EXP47/applied.json)
+            hi = ap[k]["blcoder"]["applied"] * sc
             x = i + (j - 0.5) * w
             ax.bar(x, lo, w * 0.92, color=col, edgecolor=HBM, linewidth=2)
             ax.bar(x, hi - lo, w * 0.92, bottom=lo, color="none", edgecolor=HBM, hatch="//", linewidth=2)

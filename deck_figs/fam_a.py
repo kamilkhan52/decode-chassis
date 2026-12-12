@@ -374,10 +374,11 @@ def answer_bar_rows():
     # 12 Dec: Qwen3 rows length-matched after the fresh review (results/EXP45/length_rescore.json, 24k-request Bailian
     # chat and coding windows, arm C; vault Decisions 11 Dec 23:45) replace the 8k-basis HBM3E range above.
     lm = load("EXP45/length_rescore.json")["families"]
-    q4 = [lm["hbm4"]["qwen3"]["C|bltraceA"]["length_matched"], lm["hbm4"]["qwen3"]["C|blcoder"]["length_matched"]]
-    q3 = [lm["hbm3e"]["qwen3"]["C|bltraceA"]["length_matched"], lm["hbm3e"]["qwen3"]["C|blcoder"]["length_matched"]]
-    check("Qwen3 HBM4 chat, length-matched", q4[0], 1.106, 0.002)
-    check("Qwen3 HBM4 coding, length-matched", q4[1], 1.623, 0.002)
+    ap = load("EXP47/applied.json")["families"]          # EXP47 rule (vault Decisions 12 Dec 00:35)
+    q4 = [ap["hbm4"]["bltraceA"]["applied"], ap["hbm4"]["blcoder"]["applied"]]
+    q3 = [ap["hbm3e"]["bltraceA"]["applied"], ap["hbm3e"]["blcoder"]["applied"]]
+    check("Qwen3 HBM4 chat, applied", q4[0], 1.106, 0.002)
+    check("Qwen3 HBM4 coding, applied", q4[1], 1.523, 0.002)
 
     # Hand design with the switch-tray cost (vault Decisions 11 Dec 23:45; results/PHASE7/hand_design_v57.json, 64f612f4)
     hd = load("PHASE7/hand_design_v57.json")

@@ -243,7 +243,7 @@ established. Being redone with a B300 table in the reference's own layout at eac
 Against the strongest simulated B300 at each speed (AISim's, EXP47's table, a table in the reference's own layout):
 Qwen3 coding / chat, HBM4 per chip **1.52 / 1.11 at 35, 1.40 / 1.20 at 50, 1.49 / 1.35 at 75 tok/s per user**; HBM3E
 1.07 / 0.94, 0.91 / 0.77, 0.76 / 0.67; GDDR7 via chiplets 0.81 / 0.74, 0.72 / 0.62, 0.55 / 0.44 [model × sim,
-`results/EXP50/applied_review.json`]. Reading: HBM4 per chip is ahead of the B300 at every per-user speed tested, by a roughly
-constant margin on coding traffic; context length, not speed, is what moves its lead (1.06× at 2k → 1.6–1.9× from 8k, steady
-model). HBM3E per chip is at parity only at 35 tok/s and loses above it. Open: a ±20 % check of the shared per-layer fixed
-time at 50–75 tok/s, and a measured B300 Qwen3 point above 35 tok/s.
+`results/EXP50/applied_review.json`]. Reading: HBM4 per chip leads the B300 at 35 tok/s per user robustly (1.48–1.54 coding over ±20 % of the shared fixed
+per-layer time); at 50–75 tok/s the lead depends on that fixed time (HBM4 coding 1.00–1.49 at 50, chat 0.85–1.20; sensitivity
+D, `results/EXP50/fixed_time.json`). Context length is what moves its lead most (1.06× at 2k → 1.6–1.9× from 8k, steady model).
+HBM3E per chip is at parity only at 35 tok/s and loses above it. Open: a measured B300 Qwen3 point above 35 tok/s.

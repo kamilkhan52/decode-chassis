@@ -1,0 +1,32 @@
+{
+ "qwen3_235b|fp8|35|mid|2151": {
+  "tok_s": 74082.01644411264,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "qwen3_235b|fp8|50|mid|2151": {
+  "tok_s": 32299.538390019243,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "qwen3_235b|fp8|75|mid|2151": {
+  "tok_s": 13620.742054843682,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "qwen3_235b|fp8|35|mid|5836": {
+  "tok_s": 39717.06455590423,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "qwen3_235b|fp8|50|mid|5836": {
+  "tok_s": 19662.159265115155,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "qwen3_235b|fp8|75|mid|5836": {
+  "tok_s": 8739.95230880468,
+  "price_usd": 425000.0,
+  "measured": false
+ }
+}

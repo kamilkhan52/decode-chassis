@@ -127,3 +127,27 @@ batch rows; kept, see Decisions 01:22.) **Decision rule: claim cut to "roughly f
 traffic at high speed") is withdrawn: on the reference-layout tables the B300's factor at 50–75 is 0.73–0.94, not uniformly
 lower than at 35. Remaining caveats from the review: the steady ratio at 50–75 rests on a shared fixed per-layer term (a
 ±20 % sensitivity is still to run) and no measured B300 Qwen3 point exists above 35 tok/s per user.
+
+## Sensitivity D (registered 2026-12-12 01:25 PT, before any run): the shared fixed per-layer time (review major 4)
+All fixed step terms (per layer 53 µs, per collective, per expert dispatch) × 0.8 and × 1.2 on both sides (B300 fit and
+chassis), the B300 reference re-anchored to R1's measured point as usual; steady ratios recomputed for HBM4 and HBM3E per chip
+at 35 / 50 / 75 tok/s on both windows (Qwen3); amendment C's traffic adjustments held. Script `tools/exp50_fixed_time.py` →
+`results/EXP50/fixed_time.json`. Read-out: if HBM4 coding stays ≥ 1.2 at every speed under both settings, "ahead at every
+speed" stands; report the spread.
+
+## Sensitivity D result (2026-12-12 01:26 PT)
+Fixed step terms × 0.8 / 1.0 / 1.2 on both sides (Qwen3, ÷ B300 per four-year $, traffic adjustments held)
+[model × sim, `results/EXP50/fixed_time.json`; × 1.0 reproduces the applied values exactly]:
+
+| HBM4 per chip, coding / chat | 35 tok/s | 50 | 75 |
+|---|---|---|---|
+| × 0.8 | 1.54 / 1.16 | 1.49 / 1.09 | 1.63 / 1.46 |
+| × 1.0 | 1.52 / 1.11 | 1.40 / 1.20 | 1.49 / 1.35 |
+| × 1.2 | 1.48 / 1.11 | **1.00 / 0.85** | 1.33 / 1.27 |
+| HBM3E, coding / chat, range over k | 0.98–1.15 / 0.87–1.01 | 0.87–0.97 / 0.77–0.78 | 0.65–0.93 / 0.54–0.90 |
+
+**Read-out: "ahead at every speed" does not stand as a general statement.** At 35 tok/s HBM4's lead is robust to the shared
+fixed time (1.48–1.54 coding, 1.11–1.16 chat). At 50 tok/s it hinges on it: with 20 % more fixed time per layer HBM4 is at
+parity on coding (1.00) and behind on chat (0.85), because both machines spend most of the 20 ms step on fixed overhead and
+the B300 re-picks a cheaper layout. Supported wording: "HBM4 per chip leads the B300 at 35 tok/s per user; above that its
+lead depends on per-layer overheads that no public measurement pins down for either machine at those speeds."

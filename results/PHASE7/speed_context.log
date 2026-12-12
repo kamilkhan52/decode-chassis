@@ -1,0 +1,78 @@
+hbm4 qwen3 bltraceA|u20 {'steady': 1.0767, 'adjustment_at_35': 1.0755343055202946, 'traffic': 1.1580277867537012}
+hbm4 qwen3 bltraceA|u35 {'steady': 1.0285, 'adjustment_at_35': 1.0755343055202946, 'traffic': 1.106187033227623}
+hbm4 qwen3 bltraceA|u50 {'steady': 1.5158, 'adjustment_at_35': 1.0755343055202946, 'traffic': 1.6302949003076626}
+hbm4 qwen3 bltraceA|u75 {'steady': 1.306, 'adjustment_at_35': 1.0755343055202946, 'traffic': 1.4046478030095049}
+hbm4 qwen3 blcoder|u20 {'steady': 1.2537, 'adjustment_at_35': 1.0510869204354152, 'traffic': 1.31774767214988}
+hbm4 qwen3 blcoder|u35 {'steady': 1.4493, 'adjustment_at_35': 1.0510869204354152, 'traffic': 1.5233402737870472}
+hbm4 qwen3 blcoder|u50 {'steady': 1.6801, 'adjustment_at_35': 1.0510869204354152, 'traffic': 1.765931135023541}
+hbm4 qwen3 blcoder|u75 {'steady': 1.4751, 'adjustment_at_35': 1.0510869204354152, 'traffic': 1.550458316334281}
+hbm4 qwen3 ctx2k|u35 {'steady': 1.0569}
+hbm4 qwen3 ctx8k|u35 {'steady': 1.5825}
+hbm4 qwen3 ctx32k|u35 {'steady': 1.8528}
+hbm4 qwen3 ctx64k|u35 {'steady': 1.847}
+hbm4 qwen3 ctx128k|u35 {'steady': 1.7173}
+hbm4 llama bltraceA|u20 {'steady': 0.997, 'adjustment_at_35': 1.0388997775402689, 'traffic': 1.035783078207648}
+hbm4 llama bltraceA|u35 {'steady': 0.9087, 'adjustment_at_35': 1.0388997775402689, 'traffic': 0.9440482278508423}
+hbm4 llama bltraceA|u50 {'steady': 1.3727, 'adjustment_at_35': 1.0388997775402689, 'traffic': 1.426097724629527}
+hbm4 llama bltraceA|u75 {'steady': 1.0993, 'adjustment_at_35': 1.0388997775402689, 'traffic': 1.1420625254500174}
+hbm4 llama blcoder|u20 {'steady': 1.2259, 'adjustment_at_35': 0.8499463220517868, 'traffic': 1.0419491962032854}
+hbm4 llama blcoder|u35 {'steady': 1.4674, 'adjustment_at_35': 0.8499463220517868, 'traffic': 1.2472112329787919}
+hbm4 llama blcoder|u50 {'steady': 1.9537, 'adjustment_at_35': 0.8499463220517868, 'traffic': 1.660540129392576}
+hbm4 llama blcoder|u75 {'steady': 1.131, 'adjustment_at_35': 0.8499463220517868, 'traffic': 0.9612892902405709}
+hbm4 llama ctx2k|u35 {'steady': 0.9276}
+hbm4 llama ctx8k|u35 {'steady': 1.5769}
+hbm4 llama ctx32k|u35 {'steady': 1.5882}
+hbm4 llama ctx64k|u35 {'steady': 1.6388}
+hbm4 llama ctx128k|u35 {'steady': 1.6001}
+hbm3e qwen3 bltraceA|u20 {'steady': 1.0859, 'adjustment_at_35': 0.924737722348603, 'traffic': 1.004172692698348}
+hbm3e qwen3 bltraceA|u35 {'steady': 1.0157, 'adjustment_at_35': 0.924737722348603, 'traffic': 0.9392561045894761}
+hbm3e qwen3 bltraceA|u50 {'steady': 0.9072, 'adjustment_at_35': 0.924737722348603, 'traffic': 0.8389220617146527}
+hbm3e qwen3 bltraceA|u75 {'steady': 0.6452, 'adjustment_at_35': 0.924737722348603, 'traffic': 0.5966407784593186}
+hbm3e qwen3 blcoder|u20 {'steady': 1.3244, 'adjustment_at_35': 0.9641676967705194, 'traffic': 1.2769436976028758}
+hbm3e qwen3 blcoder|u35 {'steady': 1.1136, 'adjustment_at_35': 0.9641676967705194, 'traffic': 1.0736971471236503}
+hbm3e qwen3 blcoder|u50 {'steady': 0.9478, 'adjustment_at_35': 0.9641676967705194, 'traffic': 0.9138381429990983}
+hbm3e qwen3 blcoder|u75 {'steady': 0.7335, 'adjustment_at_35': 0.9641676967705194, 'traffic': 0.7072170055811761}
+hbm3e qwen3 ctx2k|u35 {'steady': 1.024}
+hbm3e qwen3 ctx8k|u35 {'steady': 1.1426}
+hbm3e qwen3 ctx32k|u35 {'steady': 1.1518}
+hbm3e qwen3 ctx64k|u35 {'steady': 1.1149}
+hbm3e qwen3 ctx128k|u35 {'steady': 1.1736}
+hbm3e llama bltraceA|u20 {'steady': 1.2244, 'adjustment_at_35': 1.0498418378450365, 'traffic': 1.2854263462574627}
+hbm3e llama bltraceA|u35 {'steady': 1.0885, 'adjustment_at_35': 1.0498418378450365, 'traffic': 1.1427528404943221}
+hbm3e llama bltraceA|u50 {'steady': 0.7427, 'adjustment_at_35': 1.0498418378450365, 'traffic': 0.7797175329675087}
+hbm3e llama bltraceA|u75 {'steady': 0.7293, 'adjustment_at_35': 1.0498418378450365, 'traffic': 0.7656496523403851}
+hbm3e llama blcoder|u20 {'steady': 1.2719, 'adjustment_at_35': 0.9989444767496768, 'traffic': 1.270557479977914}
+hbm3e llama blcoder|u35 {'steady': 1.0643, 'adjustment_at_35': 0.9989444767496768, 'traffic': 1.063176606604681}
+hbm3e llama blcoder|u50 {'steady': 0.9408, 'adjustment_at_35': 0.9989444767496768, 'traffic': 0.9398069637260958}
+hbm3e llama blcoder|u75 {'steady': 0.8752, 'adjustment_at_35': 0.9989444767496768, 'traffic': 0.8742762060513171}
+hbm3e llama ctx2k|u35 {'steady': 1.0977}
+hbm3e llama ctx8k|u35 {'steady': 1.0691}
+hbm3e llama ctx32k|u35 {'steady': 1.1877}
+hbm3e llama ctx64k|u35 {'steady': 1.1936}
+hbm3e llama ctx128k|u35 {'steady': 1.1654}
+gddr7_fanout qwen3 bltraceA|u20 {'steady': 0.9235, 'adjustment_at_35': 0.9017954882265384, 'traffic': 0.8328081333772083}
+gddr7_fanout qwen3 bltraceA|u35 {'steady': 0.8197, 'adjustment_at_35': 0.9017954882265384, 'traffic': 0.7392017616992935}
+gddr7_fanout qwen3 bltraceA|u50 {'steady': 0.7349, 'adjustment_at_35': 0.9017954882265384, 'traffic': 0.6627295042976831}
+gddr7_fanout qwen3 bltraceA|u75 {'steady': 0.4344, 'adjustment_at_35': 0.9017954882265384, 'traffic': 0.3917399600856083}
+gddr7_fanout qwen3 blcoder|u20 {'steady': 1.1028, 'adjustment_at_35': 0.9331068358542314, 'traffic': 1.0290302185800464}
+gddr7_fanout qwen3 blcoder|u35 {'steady': 0.871, 'adjustment_at_35': 0.9331068358542314, 'traffic': 0.8127360540290355}
+gddr7_fanout qwen3 blcoder|u50 {'steady': 0.7466, 'adjustment_at_35': 0.9331068358542314, 'traffic': 0.6966575636487692}
+gddr7_fanout qwen3 blcoder|u75 {'steady': 0.5316, 'adjustment_at_35': 0.9331068358542314, 'traffic': 0.4960395939401094}
+gddr7_fanout qwen3 ctx2k|u35 {'steady': 0.8242}
+gddr7_fanout qwen3 ctx8k|u35 {'steady': 0.8856}
+gddr7_fanout qwen3 ctx32k|u35 {'steady': 0.8724}
+gddr7_fanout qwen3 ctx64k|u35 {'steady': 0.8401}
+gddr7_fanout qwen3 ctx128k|u35 {'steady': 0.9395}
+gddr7_fanout llama bltraceA|u20 {'steady': 0.964, 'adjustment_at_35': 1.04718417440523, 'traffic': 1.0094855441266417}
+gddr7_fanout llama bltraceA|u35 {'steady': 0.7983, 'adjustment_at_35': 1.04718417440523, 'traffic': 0.8359671264276951}
+gddr7_fanout llama bltraceA|u50 {'steady': 0.6094, 'adjustment_at_35': 1.04718417440523, 'traffic': 0.6381540358825472}
+gddr7_fanout llama bltraceA|u75 {'steady': 0.6248, 'adjustment_at_35': 1.04718417440523, 'traffic': 0.6542806721683877}
+gddr7_fanout llama blcoder|u20 {'steady': 1.0621, 'adjustment_at_35': 1.003494646824664, 'traffic': 1.0658116643924755}
+gddr7_fanout llama blcoder|u35 {'steady': 0.7876, 'adjustment_at_35': 1.003494646824664, 'traffic': 0.7903523838391053}
+gddr7_fanout llama blcoder|u50 {'steady': 0.7479, 'adjustment_at_35': 1.003494646824664, 'traffic': 0.7505136463601662}
+gddr7_fanout llama blcoder|u75 {'steady': 0.7289, 'adjustment_at_35': 1.003494646824664, 'traffic': 0.7314472480704975}
+gddr7_fanout llama ctx2k|u35 {'steady': 0.7658}
+gddr7_fanout llama ctx8k|u35 {'steady': 0.8866}
+gddr7_fanout llama ctx32k|u35 {'steady': 0.9517}
+gddr7_fanout llama ctx64k|u35 {'steady': 0.9628}
+gddr7_fanout llama ctx128k|u35 {'steady': 0.9541}

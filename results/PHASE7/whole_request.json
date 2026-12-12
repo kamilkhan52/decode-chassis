@@ -55,15 +55,20 @@
   "decode_tok_s_per_gpu": 9890.58216862766,
   "prefill_flops_per_out_tok": 733319269454.7693,
   "designs": {
+   "hbm4": {
+    "decode_only": 0.9440482278508422,
+    "whole_low_eff": 0.9910720431697606,
+    "whole_high_eff": 0.9829538996769916
+   },
    "hbm3e": {
-    "decode_only": 1.1815676904217784,
-    "whole_low_eff": 1.0239150379847688,
-    "whole_high_eff": 1.0470795002955915
+    "decode_only": 1.1427528404943221,
+    "whole_low_eff": 1.019354633031,
+    "whole_high_eff": 1.0379381499840228
    },
    "gddr7_fanout": {
-    "decode_only": 0.864361664079898,
-    "whole_low_eff": 0.9767042223543119,
-    "whole_high_eff": 0.9561001953163576
+    "decode_only": 0.8359671264276951,
+    "whole_low_eff": 0.9710395177762193,
+    "whole_high_eff": 0.9457038453178064
    }
   },
   "x_low_eff": 5.5791957618310795,
@@ -75,6 +80,11 @@
   "decode_tok_s_per_gpu": 4247.778735363395,
   "prefill_flops_per_out_tok": 1075208149516.8644,
   "designs": {
+   "hbm4": {
+    "decode_only": 1.2472112329787919,
+    "whole_low_eff": 1.045934800187865,
+    "whole_high_eff": 1.0852813168859892
+   },
    "hbm3e": {
     "decode_only": 1.063176606604681,
     "whole_low_eff": 1.0133418450100629,

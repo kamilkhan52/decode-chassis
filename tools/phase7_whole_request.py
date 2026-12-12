@@ -30,9 +30,13 @@ def main():
     ll = json.loads((ROOT / "results/EXP46/length_rescore.json").read_text())["families"]
     lr = json.loads((ROOT / "results/EXP45/length_rescore.json").read_text())["families"]
     la = json.loads((ROOT / "results/EXP47/llama_table.json").read_text())["applied"]
+    e49 = ROOT / "results/EXP49/applied_p90_2000.json"          # EXP49 (12 Dec): TTFT-limited goodput + extended tables
+    if e49.exists():
+        la = {f: {tr: v for tr, v in row.items() if v["qualified"]}
+              for f, row in json.loads(e49.read_text())["families"].items()}
     R = {"qwen3_chat": {f: ap[f]["bltraceA"]["applied"] for f in ap}, "qwen3_coding": {f: ap[f]["blcoder"]["applied"] for f in ap},
-         "llama_chat": {f: la[f]["bltraceA"]["applied"] for f in la},       # EXP47 amendment A rule
-         "llama_coding": {f: la[f]["blcoder"]["applied"] for f in la},
+         "llama_chat": {f: la[f]["bltraceA"]["applied"] for f in la if "bltraceA" in la[f]},   # EXP47 A / EXP49 rule
+         "llama_coding": {f: la[f]["blcoder"]["applied"] for f in la if "blcoder" in la[f]},
          "r1_mooncake": {f: lr[f]["r1"]["length_matched"] for f in lr}}
     out = {}
     for c, (mk, prec, isl, osl, mtp) in CASES.items():

@@ -1,0 +1,380 @@
+{
+ "adjustment_at_35": {
+  "qwen3": {
+   "hbm4": {
+    "bltraceA": 1.0755343055202946,
+    "blcoder": 1.0510869204354152
+   },
+   "hbm3e": {
+    "bltraceA": 0.924737722348603,
+    "blcoder": 0.9641676967705194
+   },
+   "gddr7_fanout": {
+    "bltraceA": 0.9017954882265384,
+    "blcoder": 0.9331068358542314
+   }
+  },
+  "llama": {
+   "hbm4": {
+    "bltraceA": 1.0388997775402689,
+    "blcoder": 0.8499463220517868
+   },
+   "hbm3e": {
+    "bltraceA": 1.0498418378450365,
+    "blcoder": 0.9989444767496768
+   },
+   "gddr7_fanout": {
+    "bltraceA": 1.04718417440523,
+    "blcoder": 1.003494646824664
+   }
+  }
+ },
+ "hbm4": {
+  "qwen3": {
+   "bltraceA|u20": {
+    "steady": 1.0767,
+    "adjustment_at_35": 1.0755343055202946,
+    "traffic": 1.1580277867537012
+   },
+   "bltraceA|u35": {
+    "steady": 1.0285,
+    "adjustment_at_35": 1.0755343055202946,
+    "traffic": 1.106187033227623
+   },
+   "bltraceA|u50": {
+    "steady": 1.5158,
+    "adjustment_at_35": 1.0755343055202946,
+    "traffic": 1.6302949003076626
+   },
+   "bltraceA|u75": {
+    "steady": 1.306,
+    "adjustment_at_35": 1.0755343055202946,
+    "traffic": 1.4046478030095049
+   },
+   "blcoder|u20": {
+    "steady": 1.2537,
+    "adjustment_at_35": 1.0510869204354152,
+    "traffic": 1.31774767214988
+   },
+   "blcoder|u35": {
+    "steady": 1.4493,
+    "adjustment_at_35": 1.0510869204354152,
+    "traffic": 1.5233402737870472
+   },
+   "blcoder|u50": {
+    "steady": 1.6801,
+    "adjustment_at_35": 1.0510869204354152,
+    "traffic": 1.765931135023541
+   },
+   "blcoder|u75": {
+    "steady": 1.4751,
+    "adjustment_at_35": 1.0510869204354152,
+    "traffic": 1.550458316334281
+   },
+   "ctx2k|u35": {
+    "steady": 1.0569
+   },
+   "ctx8k|u35": {
+    "steady": 1.5825
+   },
+   "ctx32k|u35": {
+    "steady": 1.8528
+   },
+   "ctx64k|u35": {
+    "steady": 1.847
+   },
+   "ctx128k|u35": {
+    "steady": 1.7173
+   }
+  },
+  "llama": {
+   "bltraceA|u20": {
+    "steady": 0.997,
+    "adjustment_at_35": 1.0388997775402689,
+    "traffic": 1.035783078207648
+   },
+   "bltraceA|u35": {
+    "steady": 0.9087,
+    "adjustment_at_35": 1.0388997775402689,
+    "traffic": 0.9440482278508423
+   },
+   "bltraceA|u50": {
+    "steady": 1.3727,
+    "adjustment_at_35": 1.0388997775402689,
+    "traffic": 1.426097724629527
+   },
+   "bltraceA|u75": {
+    "steady": 1.0993,
+    "adjustment_at_35": 1.0388997775402689,
+    "traffic": 1.1420625254500174
+   },
+   "blcoder|u20": {
+    "steady": 1.2259,
+    "adjustment_at_35": 0.8499463220517868,
+    "traffic": 1.0419491962032854
+   },
+   "blcoder|u35": {
+    "steady": 1.4674,
+    "adjustment_at_35": 0.8499463220517868,
+    "traffic": 1.2472112329787919
+   },
+   "blcoder|u50": {
+    "steady": 1.9537,
+    "adjustment_at_35": 0.8499463220517868,
+    "traffic": 1.660540129392576
+   },
+   "blcoder|u75": {
+    "steady": 1.131,
+    "adjustment_at_35": 0.8499463220517868,
+    "traffic": 0.9612892902405709
+   },
+   "ctx2k|u35": {
+    "steady": 0.9276
+   },
+   "ctx8k|u35": {
+    "steady": 1.5769
+   },
+   "ctx32k|u35": {
+    "steady": 1.5882
+   },
+   "ctx64k|u35": {
+    "steady": 1.6388
+   },
+   "ctx128k|u35": {
+    "steady": 1.6001
+   }
+  }
+ },
+ "hbm3e": {
+  "qwen3": {
+   "bltraceA|u20": {
+    "steady": 1.0859,
+    "adjustment_at_35": 0.924737722348603,
+    "traffic": 1.004172692698348
+   },
+   "bltraceA|u35": {
+    "steady": 1.0157,
+    "adjustment_at_35": 0.924737722348603,
+    "traffic": 0.9392561045894761
+   },
+   "bltraceA|u50": {
+    "steady": 0.9072,
+    "adjustment_at_35": 0.924737722348603,
+    "traffic": 0.8389220617146527
+   },
+   "bltraceA|u75": {
+    "steady": 0.6452,
+    "adjustment_at_35": 0.924737722348603,
+    "traffic": 0.5966407784593186
+   },
+   "blcoder|u20": {
+    "steady": 1.3244,
+    "adjustment_at_35": 0.9641676967705194,
+    "traffic": 1.2769436976028758
+   },
+   "blcoder|u35": {
+    "steady": 1.1136,
+    "adjustment_at_35": 0.9641676967705194,
+    "traffic": 1.0736971471236503
+   },
+   "blcoder|u50": {
+    "steady": 0.9478,
+    "adjustment_at_35": 0.9641676967705194,
+    "traffic": 0.9138381429990983
+   },
+   "blcoder|u75": {
+    "steady": 0.7335,
+    "adjustment_at_35": 0.9641676967705194,
+    "traffic": 0.7072170055811761
+   },
+   "ctx2k|u35": {
+    "steady": 1.024
+   },
+   "ctx8k|u35": {
+    "steady": 1.1426
+   },
+   "ctx32k|u35": {
+    "steady": 1.1518
+   },
+   "ctx64k|u35": {
+    "steady": 1.1149
+   },
+   "ctx128k|u35": {
+    "steady": 1.1736
+   }
+  },
+  "llama": {
+   "bltraceA|u20": {
+    "steady": 1.2244,
+    "adjustment_at_35": 1.0498418378450365,
+    "traffic": 1.2854263462574627
+   },
+   "bltraceA|u35": {
+    "steady": 1.0885,
+    "adjustment_at_35": 1.0498418378450365,
+    "traffic": 1.1427528404943221
+   },
+   "bltraceA|u50": {
+    "steady": 0.7427,
+    "adjustment_at_35": 1.0498418378450365,
+    "traffic": 0.7797175329675087
+   },
+   "bltraceA|u75": {
+    "steady": 0.7293,
+    "adjustment_at_35": 1.0498418378450365,
+    "traffic": 0.7656496523403851
+   },
+   "blcoder|u20": {
+    "steady": 1.2719,
+    "adjustment_at_35": 0.9989444767496768,
+    "traffic": 1.270557479977914
+   },
+   "blcoder|u35": {
+    "steady": 1.0643,
+    "adjustment_at_35": 0.9989444767496768,
+    "traffic": 1.063176606604681
+   },
+   "blcoder|u50": {
+    "steady": 0.9408,
+    "adjustment_at_35": 0.9989444767496768,
+    "traffic": 0.9398069637260958
+   },
+   "blcoder|u75": {
+    "steady": 0.8752,
+    "adjustment_at_35": 0.9989444767496768,
+    "traffic": 0.8742762060513171
+   },
+   "ctx2k|u35": {
+    "steady": 1.0977
+   },
+   "ctx8k|u35": {
+    "steady": 1.0691
+   },
+   "ctx32k|u35": {
+    "steady": 1.1877
+   },
+   "ctx64k|u35": {
+    "steady": 1.1936
+   },
+   "ctx128k|u35": {
+    "steady": 1.1654
+   }
+  }
+ },
+ "gddr7_fanout": {
+  "qwen3": {
+   "bltraceA|u20": {
+    "steady": 0.9235,
+    "adjustment_at_35": 0.9017954882265384,
+    "traffic": 0.8328081333772083
+   },
+   "bltraceA|u35": {
+    "steady": 0.8197,
+    "adjustment_at_35": 0.9017954882265384,
+    "traffic": 0.7392017616992935
+   },
+   "bltraceA|u50": {
+    "steady": 0.7349,
+    "adjustment_at_35": 0.9017954882265384,
+    "traffic": 0.6627295042976831
+   },
+   "bltraceA|u75": {
+    "steady": 0.4344,
+    "adjustment_at_35": 0.9017954882265384,
+    "traffic": 0.3917399600856083
+   },
+   "blcoder|u20": {
+    "steady": 1.1028,
+    "adjustment_at_35": 0.9331068358542314,
+    "traffic": 1.0290302185800464
+   },
+   "blcoder|u35": {
+    "steady": 0.871,
+    "adjustment_at_35": 0.9331068358542314,
+    "traffic": 0.8127360540290355
+   },
+   "blcoder|u50": {
+    "steady": 0.7466,
+    "adjustment_at_35": 0.9331068358542314,
+    "traffic": 0.6966575636487692
+   },
+   "blcoder|u75": {
+    "steady": 0.5316,
+    "adjustment_at_35": 0.9331068358542314,
+    "traffic": 0.4960395939401094
+   },
+   "ctx2k|u35": {
+    "steady": 0.8242
+   },
+   "ctx8k|u35": {
+    "steady": 0.8856
+   },
+   "ctx32k|u35": {
+    "steady": 0.8724
+   },
+   "ctx64k|u35": {
+    "steady": 0.8401
+   },
+   "ctx128k|u35": {
+    "steady": 0.9395
+   }
+  },
+  "llama": {
+   "bltraceA|u20": {
+    "steady": 0.964,
+    "adjustment_at_35": 1.04718417440523,
+    "traffic": 1.0094855441266417
+   },
+   "bltraceA|u35": {
+    "steady": 0.7983,
+    "adjustment_at_35": 1.04718417440523,
+    "traffic": 0.8359671264276951
+   },
+   "bltraceA|u50": {
+    "steady": 0.6094,
+    "adjustment_at_35": 1.04718417440523,
+    "traffic": 0.6381540358825472
+   },
+   "bltraceA|u75": {
+    "steady": 0.6248,
+    "adjustment_at_35": 1.04718417440523,
+    "traffic": 0.6542806721683877
+   },
+   "blcoder|u20": {
+    "steady": 1.0621,
+    "adjustment_at_35": 1.003494646824664,
+    "traffic": 1.0658116643924755
+   },
+   "blcoder|u35": {
+    "steady": 0.7876,
+    "adjustment_at_35": 1.003494646824664,
+    "traffic": 0.7903523838391053
+   },
+   "blcoder|u50": {
+    "steady": 0.7479,
+    "adjustment_at_35": 1.003494646824664,
+    "traffic": 0.7505136463601662
+   },
+   "blcoder|u75": {
+    "steady": 0.7289,
+    "adjustment_at_35": 1.003494646824664,
+    "traffic": 0.7314472480704975
+   },
+   "ctx2k|u35": {
+    "steady": 0.7658
+   },
+   "ctx8k|u35": {
+    "steady": 0.8866
+   },
+   "ctx32k|u35": {
+    "steady": 0.9517
+   },
+   "ctx64k|u35": {
+    "steady": 0.9628
+   },
+   "ctx128k|u35": {
+    "steady": 0.9541
+   }
+  }
+ }
+}

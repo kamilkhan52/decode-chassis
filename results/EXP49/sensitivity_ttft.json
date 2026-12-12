@@ -1,0 +1,71 @@
+{
+ "note": "HBM4 per chip on Llama-3.1-70B, extended tables, TTFT-limit sensitivity; AISim B300 factors held at their p90<=2s cells (TPOT-bound, p90 TTFT 0.14-0.27 s); asymmetric rule as EXP47",
+ "gpu_aisim": {
+  "bltraceA": 0.851597706146732,
+  "blcoder": 0.9097557839261431
+ },
+ "p90_2000": {
+  "bltraceA": {
+   "chassis_factor": 0.9148,
+   "table_factor": 0.8805,
+   "with_aisim": 0.976,
+   "with_table": 0.944,
+   "applied": 0.944
+  },
+  "blcoder": {
+   "chassis_factor": 0.8084,
+   "table_factor": 0.9511,
+   "with_aisim": 1.304,
+   "with_table": 1.247,
+   "applied": 1.247
+  }
+ },
+ "p90_450": {
+  "bltraceA": {
+   "chassis_factor": 0.9022,
+   "table_factor": 0.8805,
+   "with_aisim": 0.963,
+   "with_table": 0.931,
+   "applied": 0.931
+  },
+  "blcoder": {
+   "chassis_factor": 0.7781,
+   "table_factor": 0.9511,
+   "with_aisim": 1.255,
+   "with_table": 1.2,
+   "applied": 1.2
+  }
+ },
+ "p90_5000": {
+  "bltraceA": {
+   "chassis_factor": 0.9202,
+   "table_factor": 0.8805,
+   "with_aisim": 0.982,
+   "with_table": 0.95,
+   "applied": 0.95
+  },
+  "blcoder": {
+   "chassis_factor": 0.8531,
+   "table_factor": 0.9511,
+   "with_aisim": 1.376,
+   "with_table": 1.316,
+   "applied": 1.316
+  }
+ },
+ "p99_2000": {
+  "bltraceA": {
+   "chassis_factor": 0.9022,
+   "table_factor": 0.8844,
+   "with_aisim": 0.963,
+   "with_table": 0.927,
+   "applied": 0.927
+  },
+  "blcoder": {
+   "chassis_factor": 0.7172,
+   "table_factor": 1.0891,
+   "with_aisim": 1.157,
+   "with_table": 0.966,
+   "applied": 0.966
+  }
+ }
+}

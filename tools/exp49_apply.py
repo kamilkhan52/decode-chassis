@@ -20,10 +20,24 @@ def factor(cells, name, tr):
     return f, q, t, s
 
 
-def main(tag):
+def ext_cells(cells):
+    """Amendment A: replace the HBM4 and Llama B300-table cells by the extended-batch-table cells (results/EXP49/ext.json)."""
+    x = json.loads((OUT / "ext.json").read_text())
+    cells = dict(cells)
+    for name, key in (("hbm4", "E46_hbm4"), ("llama_b300", "E47_llama")):
+        for k, c in x[name]["cells"].items():
+            cells[f"{key}|{k}"] = dict(new=dict(c), source="ext")
+    return cells
+
+
+def main(tag, use_ext=True):
     cells = json.loads((OUT / f"cells_{tag}.json").read_text())
+    if use_ext and (OUT / "ext.json").exists():
+        cells = ext_cells(cells)
+    else:
+        use_ext = False
     ll = json.loads((ROOT / "results/EXP46/length_rescore.json").read_text())["families"]
-    res = dict(limit=tag, gpu={}, table={}, families={})
+    res = dict(limit=tag, extended_tables=use_ext, gpu={}, table={}, families={})
     for tr in TRS:
         g, gq, gt, _ = factor(cells, "E46_gpu_tp2", tr)
         # EXP46's best-layout choice: largest absolute trace goodput among TP1/2/4 (recheck under the new rule)
@@ -54,8 +68,8 @@ def main(tag):
     v = [h[tr]["applied"] for tr in TRS]
     res["decision_hbm4"] = ("supports" if all(ok) and min(v) >= 1.0 else
                             "refutes" if all(ok) and max(v) < 0.9 else "not settled")
-    (OUT / f"applied_{tag}.json").write_text(json.dumps(res, indent=1, default=float))
-    print(tag, "gpu", {tr: (res["gpu"][tr]["layout"], round(res["gpu"][tr]["factor"], 3)) for tr in TRS},
+    (OUT / f"applied_{tag}{'' if use_ext else '_primary_only'}.json").write_text(json.dumps(res, indent=1, default=float))
+    print(tag, "ext" if use_ext else "primary only", "gpu", {tr: (res["gpu"][tr]["layout"], round(res["gpu"][tr]["factor"], 3)) for tr in TRS},
           "table", {tr: (round(res["table"][tr]["factor"], 3), res["table"][tr]["qualified"]) for tr in TRS})
     for fam, row in res["families"].items():
         print(f"  {fam:13s}", {tr: (round(row[tr]["chassis_factor"], 3), round(row[tr]["applied"], 3), row[tr]["qualified"])
@@ -65,4 +79,5 @@ def main(tag):
 
 if __name__ == "__main__":
     for tag in sys.argv[1:] or ["p90_2000"]:
+        main(tag, use_ext=False)
         main(tag)

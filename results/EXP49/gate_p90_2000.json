@@ -1,0 +1,13 @@
+{
+ "limit": "p90<=2000ms",
+ "n_cells": 52,
+ "changed_unflagged": [],
+ "gate_pass": true,
+ "changed_flagged": [
+  "E46_hbm4|bltraceA|trace",
+  "E46_hbm4|bltraceA|synthetic",
+  "E46_hbm4|blcoder|trace",
+  "E46_hbm4|blcoder|synthetic",
+  "E47_llama|bltraceA|synthetic"
+ ]
+}

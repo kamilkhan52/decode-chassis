@@ -1,6 +1,6 @@
 # EXP49: a goodput rule that also holds for KV-capacity-bound layouts (TTFT limit), and the two cells it decides
 
-Preregistered 2026-12-12 00:12 PT (Claude Opus 5.5, research session), before any run with the new rule.
+Preregistered 2026-12-12 00:06 PT (Claude Opus 5.5, research session), before any run with the new rule.
 
 ## Question
 Our replay goodput (`tools/exp13_replay.goodput`) is the largest closed-loop concurrency whose median TPOT is ≤ 28.6 ms
@@ -48,3 +48,64 @@ c 1,082 → 1,624: p90 0.67 → 7.1 s; coding trace already 3.75 s at c 480). So
 ## Prior
 HBM4 drops on both windows (its trace runs queue earlier than its mean-length controls because long requests hold KV):
 coding near 1.2, chat near 0.7, so "not settled". The Llama chat control should land near the AISim B300's 0.85.
+
+## Amendment A (registered 2026-12-12 00:14 PT, after the primary run, before any extended-table run)
+The primary run (gate passed, below) exposed a second artefact in the same cells: plain (one-group) replay tables cover
+batch only up to 1.3× the maximum batch at 8k + 1k context, and AISim's `chassis_table` **clamps** at the table edge
+(`crates/core/src/chassis_table.rs`, "clamped to the table's edges"). HBM4 on Llama has a 68-sequence grid top per replica
+while its KV holds ~190 sequences at chat lengths, so its chat cells (trace 1,217 / 9 = 135, control 1,827 / 9 = 203 per
+replica) were timed at batch 68. The Llama B300 table (grid top 342 per replica) has the same problem on its chat control
+(3,928 / 4 = 982 per replica; 143k tok/s, an artefact). Grouped tables error out instead of clamping, and every other cell's
+selected batch per replica lies inside its grid (HBM3E 167 ≤ 384, chiplets, Qwen3 1,215 ≤ 1,536), so only these cells move.
+- **Change:** `tools/chassis_timing_table.make_table` gains `batch_cap` (default None = unchanged, byte-identical). The
+  extended tables use batch rows up to the KV capacity in sequences at 1,024 tokens of context (HBM4 480, Llama B300 table
+  2,454), same step model, same context grid; rows inside the old grid must equal the old values exactly (checked).
+  Llama B300 table: the same rows added to EXP47's table builder.
+- **Runs:** new work folders with unique table stems (`results/EXP49/work_hbm4_ext/t_ext.json`,
+  `results/EXP49/work_llama_ext/b300_llama_ext.json`), TTFT rule p90 ≤ 2 s, both windows, trace and mean-length controls.
+- **Applied numbers** use the extended cells for HBM4 and for the Llama B300-table factor; HBM3E and chiplets keep their
+  (unchanged) cells. Same decision rule. Budget unchanged.
+
+## Result (2026-12-12 00:21 PT)
+**Gate passed; rule adopted.** With the TTFT limit (p90 ≤ 2 s) every one of the 46 unflagged cells of EXP45 arm C, EXP46 and
+EXP47 (Qwen3 and Llama, B300 and chassis, trace and mean-length) keeps its concurrency exactly; their selected points have
+p90 TTFT 0.14–0.29 s. Only the four flagged HBM4 Llama cells and the Llama table's chat control move
+[sim, `results/EXP49/gate_p90_2000.json`, `cells_p90_2000.json`]. The cache-only pass reproduced every stored cell after one
+runner fix (deviation): a run that AISim had refused for host memory in the original bracket can succeed on a rerun (the
+budget depends on free memory), so runs first written after EXP49 started are replayed as the original failure.
+
+**Amendment A (extended batch range) mattered more than the TTFT limit.** Rows inside the old grids reproduce exactly. HBM4
+chat trace: 1,059 sequences, 37.1k tok/s (TPOT-bound, p90 TTFT 1.66 s) against 61.4k on the clamped table at 1,217; the
+Llama B300-table chat control: 51.8k tok/s at 1,470 (TPOT-bound) against 143k on the clamped table [sim, `results/EXP49/ext.json`].
+
+| Llama-3.1-70B, per four-year $ ÷ HGX B300, length-matched, margin 0.5 | chat (2.2k in) | coding (5.8k in) |
+|---|---|---|
+| B300 traffic factor: AISim (TP2 × 4) / our table timed like the chassis | 0.852 / **0.881** | 0.910 / 0.951 |
+| HBM4 per chip: chassis factor; applied (asymmetric rule) | 0.915; **0.94** | 0.808; **1.25** |
+| HBM3E per chip (unchanged cells; chat now cut by the table factor) | **1.14** (was 1.18) | **1.06** |
+| GDDR7 via chiplets | **0.84** (was 0.86) | **0.79** |
+
+[model × sim, `results/EXP49/applied_p90_2000.json`; primary-rule-only values in `applied_p90_2000_primary_only.json`]
+
+**Decision rule (EXP46, HBM4 on both windows): not settled** — 0.94 on chat, 1.25 on coding, both qualified (window shares
+0.70–0.75). Not ≥ 1.0 on both, not < 0.9 on both. **Llama chat control:** the corrected table factor 0.881 is above AISim's
+0.852 (the B300 timed like the chassis loses less to chat traffic), so by the asymmetric rule the Llama chat numbers are cut:
+HBM3E 1.18 → 1.14, chiplets 0.86 → 0.84.
+
+**Sensitivity (HBM4, extended tables)** [`results/EXP49/sensitivity_ttft.json`]: p90 ≤ 0.45 s gives 0.93 / 1.20; p90 ≤ 5 s
+0.95 / 1.32; p99 ≤ 2 s 0.93 / 0.97 (the B300 table's coding control is then itself cut by the start-up burst, factor 1.09 > 1,
+an artefact of whole-run p99). Chat is below 1 at every limit; coding above 1 except under p99.
+
+**Audit of other replays for the clamp** (post-hoc): five fidelity-cache layout tables of the R1 hook (nine-chip
+tensor-parallel layouts) had passing runs at concurrency per replica above their grid top (336–420), but at the Mooncake
+traces' lengths their KV holds only 174–324 sequences per replica, below the grid top, so the running batch never left the
+grid: the R1 numbers are unaffected. EXP43's plateau fallback (best TPOT-passing run when the window is capped) was used only
+on layouts that were not picked. Grouped tables error out rather than clamp.
+
+**Dependent numbers rerun:** whole-request cost with prefill on GPUs (`results/PHASE7/whole_request.json`): Llama HBM3E 1.02–1.04
+chat / 1.01–1.02 coding; HBM4 0.98–0.99 chat / 1.05–1.09 coding.
+
+**Learned.** (1) Two artefacts hide in a TPOT-only goodput on a fixed table: queueing at KV capacity (TTFT catches it) and
+the table's batch edge (step time frozen past it; only a wider table catches it). Both inflate a capacity-rich system at
+short contexts. (2) On a dense 70B model the HBM4 per-chip chassis (nine one-chip replicas) wins only at coding lengths;
+at 2.2k-token chat its nine small replicas cannot use their bandwidth. Compute: ~0.5 CPU-h (AISim), 0 GPU, no subagents.

@@ -17,7 +17,7 @@ def main(name="exp52_llama_check"):
            if (r["hw"], r["framework"], r["isl"], r["osl"], r["conc"]) == ("b200", "trt", 1024, 1024, 4)]
     pts.sort(key=lambda r: r["tp"])
     rf = json.loads((RES / "EXP52" / "refs.json").read_text())["35|5836|796"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(16.0, 5.6), gridspec_kw=dict(width_ratios=[1.45, 1.0]))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(16.0, 5.6), gridspec_kw=dict(width_ratios=[1.38, 1.0]))
     w = 0.27
     series = [("tpot_ms_measured", "measured (InferenceX)", ORANGE, None),
               ("tpot_ms_current", "model, R1-fitted overheads", "white", "//"),
@@ -34,7 +34,7 @@ def main(name="exp52_llama_check"):
     from matplotlib.patches import Patch
     a.legend(handles=[Patch(facecolor=c, edgecolor=ORANGE, hatch=h, linewidth=2, label=l) for _, l, c, h in series],
              loc="upper right", fontsize=20, frameon=False)
-    labs = ["Llama-fitted\nmodel (used)", "old: R1-fitted\n× R1 uplift", "bound: Llama-\nfitted × R1 uplift"]
+    labs = ["Llama fit\n(used)", "old: R1 fit\n× R1 uplift", "bound: Llama\nfit × R1 uplift"]
     vals = [rf["C_trt"] / 8, rf["A"] / 8, rf["reference"] / 8]
     for i, (val, col, hatch) in enumerate(zip(vals, [ORANGE, "white", ORANGE_L], [None, "//", "xx"])):
         b.bar(i, val, 0.62, color=col, edgecolor=ORANGE, linewidth=2, hatch=hatch)

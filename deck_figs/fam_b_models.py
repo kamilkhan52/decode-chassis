@@ -105,8 +105,10 @@ for ax, k in zip(axes, order):
         base = y + top * 0.015
         if base - top * 0.03 < line < base + top * 0.10:   # label would sit on the dashed tick: lift it above
             base = line + top * 0.02
-        ax.text(x, base, f"{y / v['gpu']:.2f}×", ha="center", va="bottom", fontsize=fs, color=col,
-                fontweight=wt, zorder=4)
+        if wt == "bold":   # r29: "as fitted" label inside the solid bar top, so it never straddles two bars
+            ax.text(x, y - top * 0.03, f"{y / v['gpu']:.2f}×", ha="center", va="top", fontsize=fs, color="white", rotation=90, zorder=4)
+        else:
+            ax.text(x, base, f"{y / v['gpu']:.2f}×", ha="center", va="bottom", fontsize=fs, color=col, zorder=4)
     ax.yaxis.set_major_locator(MaxNLocator(nbins=2, steps=[1, 2, 5, 10]))
     ax.yaxis.set_major_formatter(FuncFormatter(kfmt))
     ax.tick_params(axis="y", labelsize=fs, pad=3)

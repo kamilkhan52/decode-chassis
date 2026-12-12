@@ -13,6 +13,7 @@ def main(name="exp53_speculation"):
     apply()
     t = json.loads((RES / "EXP53" / "throughput_qwen3.json").read_text())["blcoder"]
     a = json.loads((RES / "EXP53" / "alpha_check.json").read_text())
+    q57 = json.loads((RES / "EXP57" / "applied.json").read_text())
     fig, (l, r) = plt.subplots(1, 2, figsize=(16.0, 5.6), gridspec_kw=dict(width_ratios=[1.2, 1.0]))
     sys_ = [("b300", "HGX B300", ORANGE), ("hbm4", "HBM4\nper chip", HBM_L), ("hbm3e", "HBM3E\nper chip", HBM),
             ("gddr7_fanout", "GDDR7 via\nchiplets", BLUE)]
@@ -21,15 +22,24 @@ def main(name="exp53_speculation"):
         for j, (kk, hatch, fc) in enumerate((("nospec", "//", "white"), ("spec", None, col))):
             v = t[k][kk] / 1e3
             x = i + (j - 0.5) * w
+            if k == "b300" and kk == "spec":   # r29: primary = Qwen-family factor (EXP57); R1's uplift as a dashed outline
+                vb = v
+                v = vb * q57["f_primary"] / q57["f_r1"]
+                l.bar(x, vb, w * 0.92, fill=False, edgecolor=ORANGE, linewidth=2, linestyle="--")
+                l.text(x, vb + 1.2, f"{vb:.0f}*", ha="center", va="bottom", fontsize=18, color=INK)
             l.bar(x, v, w * 0.92, color=fc, edgecolor=col if k != "hbm4" else HBM, linewidth=2, hatch=hatch)
-            l.text(x, v + 1.2, f"{v:.0f}", ha="center", va="bottom", fontsize=18, color=INK)
+            if not (k == "b300" and kk == "spec"):
+                l.text(x, v + 1.2, f"{v:.0f}", ha="center", va="bottom", fontsize=18, color=INK)
+            else:
+                l.text(x, v - 1.5, f"{v:.0f}", ha="center", va="top", fontsize=18, color="white")
     l.set_xticks(range(4), [s[1] for s in sys_], fontsize=19)
     l.set_ylabel("decode tokens/s per system\n(thousands)", fontsize=22)
     l.set_ylim(0, 100)
     l.set_title("Qwen3-235B coding, 35 tok/s per user", fontsize=22, color=INK2, loc="left")
     from matplotlib.patches import Patch
     l.legend(handles=[Patch(facecolor="white", edgecolor=INK, hatch="//", label="hatched: without"),
-                      Patch(facecolor=INK2, edgecolor=INK2, label="solid: with, both sides")], loc="upper right", fontsize=18,
+                      Patch(facecolor=INK2, edgecolor=INK2, label="solid: with, both sides"),
+                      Patch(facecolor="white", edgecolor=ORANGE, linestyle="--", label="*B300 with R1’s uplift")], loc="upper right", fontsize=18,
              frameon=False)
     rows = [(k, v) for k, v in a.items() if k.split("|")[0] in ("b300", "gb300") or "qwen35" in k
             or k.startswith("b200|dynamo-sglang|deepseek_v3")]   # r27: SGLang rows for both families

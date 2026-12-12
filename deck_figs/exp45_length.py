@@ -47,7 +47,8 @@ def main(name="exp45_length"):
             if v:
                 ax.bar(x, v, w * 0.92, color=col, edgecolor=HBM if "hbm" in k else BLUE, linewidth=2)
                 bd = bounds.get((lab, k))
-                ax.text(x, (bd if bd and 0 < bd - v < 0.2 else v) + 0.04, f"{v:.2f}", ha="center", va="bottom", fontsize=18, color=INK)
+                # r29: every value label inside its bar at the base, clear of the ticks near the top
+                ax.text(x, 0.04, f"{v:.2f}", ha="center", va="bottom", fontsize=20, color=INK if col == HBM_L else "white", zorder=5)
                 if bd:
                     ax.plot([x - w * 0.42, x + w * 0.42], [bd, bd], color=INK, lw=4, solid_capstyle="butt")
                 rb = r1b.get((lab, k))

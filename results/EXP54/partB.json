@@ -1,0 +1,173 @@
+{
+ "q1_hbm4_9x6_175_torus": {
+  "design": {
+   "memory": "hbm4",
+   "pin_rate_gbps": 8.0,
+   "capacity_gb_per_unit": 24,
+   "units_per_chip": 6,
+   "serdes_lanes": 64,
+   "chips": 9,
+   "flop_per_byte": 175.0,
+   "fabric": "torus2d"
+  },
+  "proxy": {
+   "bltraceA": {
+    "steady_spec_r1": 0.8416,
+    "proxy_r1": 0.9051696715258799,
+    "proxy_primary": 1.0556706810748282
+   },
+   "blcoder": {
+    "steady_spec_r1": 0.8917,
+    "proxy_r1": 0.9372542069522598,
+    "proxy_primary": 1.0930898572039165
+   }
+  },
+  "seed_factor": {
+   "bltraceA": 0.8992320856351458,
+   "blcoder": 0.8888300385469872
+  },
+  "cells": {
+   "bltraceA|trace": {
+    "concurrency": 1025,
+    "output_tok_s": 36158.23261383194,
+    "median_tpot_ms": 28.164438033251347,
+    "window_share": 0.7036198811649764,
+    "win_p99_ttft_ms": 311.9415910000098
+   },
+   "bltraceA|synthetic": {
+    "concurrency": 1196,
+    "output_tok_s": 41616.93515670305,
+    "median_tpot_ms": 28.5178792506023,
+    "window_share": 0.7143374827935164,
+    "win_p99_ttft_ms": 114.37516400000459
+   },
+   "blcoder|trace": {
+    "concurrency": 721,
+    "output_tok_s": 25381.516674552673,
+    "median_tpot_ms": 28.427689835175794,
+    "window_share": 0.5956147195593736,
+    "win_p99_ttft_ms": 342.6059110000497
+   },
+   "blcoder|synthetic": {
+    "concurrency": 835,
+    "output_tok_s": 29086.508461324644,
+    "median_tpot_ms": 28.504405872956067,
+    "window_share": 0.7109427358754159,
+    "win_p99_ttft_ms": 194.69313300000795
+   }
+  },
+  "table": {
+   "max_batch_at_ctx_max": 977.7254404920212,
+   "kv_capacity_tokens_per_replica": 9010717,
+   "replicas": 1,
+   "op": {
+    "batch_per_replica": 607.2916440780093,
+    "tpot_ms": 28.571428564913333,
+    "tok_s_chassis": 21255.20754757722,
+    "step_ms_check": 26.815812831963747,
+    "kv_limited": false
+   }
+  },
+  "applied": {
+   "bltraceA": {
+    "design_factor": 0.868834585672465,
+    "qualified": true,
+    "factor_ratio": 0.9661961573121466,
+    "applied_primary": 1.0199849554415956,
+    "applied_r1_bound": 0.8745714583438031
+   },
+   "blcoder": {
+    "design_factor": 0.8726216385958331,
+    "qualified": true,
+    "factor_ratio": 0.9817643427334536,
+    "applied_primary": 1.0731566452064079,
+    "applied_r1_bound": 0.9201627604626497
+   }
+  }
+ },
+ "q2_hbm4_6x6_200_l8": {
+  "design": {
+   "memory": "hbm4",
+   "pin_rate_gbps": 8.0,
+   "capacity_gb_per_unit": 24,
+   "units_per_chip": 6,
+   "serdes_lanes": 8,
+   "chips": 6,
+   "flop_per_byte": 200.0
+  },
+  "proxy": {
+   "bltraceA": {
+    "steady_spec_r1": 0.8329,
+    "proxy_r1": 0.8958125230678533,
+    "proxy_primary": 1.0447577355836792
+   },
+   "blcoder": {
+    "steady_spec_r1": 0.8453,
+    "proxy_r1": 0.8884837738440565,
+    "proxy_primary": 1.0362104477901433
+   }
+  },
+  "seed_factor": {
+   "bltraceA": 0.8992320856351458,
+   "blcoder": 0.8888300385469872
+  },
+  "cells": {
+   "bltraceA|trace": {
+    "concurrency": 236,
+    "output_tok_s": 8218.872878949485,
+    "median_tpot_ms": 28.512937628644913,
+    "window_share": 0.8721769170406029,
+    "win_p99_ttft_ms": 314.20106099988334
+   },
+   "bltraceA|synthetic": {
+    "concurrency": 253,
+    "output_tok_s": 8811.280583513057,
+    "median_tpot_ms": 28.49104348192767,
+    "window_share": 0.7031462933489143,
+    "win_p99_ttft_ms": 160.23929499999576
+   },
+   "blcoder|trace": {
+    "concurrency": 196,
+    "output_tok_s": 6872.756389097083,
+    "median_tpot_ms": 28.38839839239438,
+    "window_share": 0.8522405412211881,
+    "win_p99_ttft_ms": 341.5246459997725
+   },
+   "blcoder|synthetic": {
+    "concurrency": 213,
+    "output_tok_s": 7449.51970219664,
+    "median_tpot_ms": 28.37113827043947,
+    "window_share": 0.7021948484224937,
+    "win_p99_ttft_ms": 190.49230399998487
+   }
+  },
+  "table": {
+   "max_batch_at_ctx_max": 566.4836269946809,
+   "kv_capacity_tokens_per_replica": 5220713,
+   "replicas": 1,
+   "op": {
+    "batch_per_replica": 180.76726458678058,
+    "tpot_ms": 28.571428555563745,
+    "tok_s_chassis": 6326.8542640504265,
+    "step_ms_check": 27.568031385058497,
+    "kv_limited": false
+   }
+  },
+  "applied": {
+   "bltraceA": {
+    "design_factor": 0.9327671274397917,
+    "qualified": true,
+    "factor_ratio": 1.0372929773529593,
+    "applied_primary": 1.0837198621561306,
+    "applied_r1_bound": 0.9292200392031202
+   },
+   "blcoder": {
+    "design_factor": 0.9225771142091904,
+    "qualified": true,
+    "factor_ratio": 1.0379679738517515,
+    "applied_primary": 1.0755532589767511,
+    "applied_r1_bound": 0.922217702537073
+   }
+  }
+ }
+}

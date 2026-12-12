@@ -2,7 +2,8 @@
 (review finding 1), tokens per four-year $ with the HGX B300 = 1, seller's margin 0.5. Groups: DeepSeek-R1 (Mooncake traces,
 9-14k tokens in; results/EXP45/length_rescore.json r1.length_matched), Qwen3-235B Bailian chat (2.2k in) and coding (5.8k in)
 (24k-request windows, arm C rows of the same file), and Llama-3.1-70B chat and coding if results/EXP46/length_rescore.json
-exists (qualified windows only; others labelled 'not steady'). [model x sim]  Run: python3 -B deck_figs/exp45_length.py
+exists (qualified windows only; others labelled 'not steady'); Llama from results/EXP52/applied.json (B300
+reference calibrated on public Llama runs, 12 Dec) when present. [model x sim]  Run: python3 -B deck_figs/exp45_length.py
 """
 import json
 
@@ -27,6 +28,10 @@ def main(name="exp45_length"):
         if e49.exists():
             la = {k: {tr: (v if v["qualified"] else None) for tr, v in row.items()}
                   for k, row in json.loads(e49.read_text())["families"].items()}
+        e52 = RES / "EXP52" / "applied.json"                # EXP52 (12 Dec): B300 reference calibrated on Llama runs
+        if e52.exists():
+            la = {k: {tr: dict(applied=row[f"{tr}|u35"]["applied_new"]) for tr in ("bltraceA", "blcoder")}
+                  for k, row in json.loads(e52.read_text())["families"].items()}
         for tr, lab in (("bltraceA", "Llama-70B chat\n(2.2k in)"), ("blcoder", "Llama-70B coding\n(5.8k in)")):
             groups.append((lab, {k: (la.get(k, {}).get(tr) or {}).get("applied") for k, *_ in FAMS}))
     fig, ax = plt.subplots(figsize=(17.0, 5.6))

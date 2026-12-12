@@ -212,6 +212,23 @@ def apply():
     return out
 
 
+def points():
+    """Per-point measured and predicted TPOT (figure data): current, refit, refit_trt parameters."""
+    P0 = fitted_params()
+    fj = json.loads((OUT / "fit.json").read_text())
+    Ps = {"current": P0, "refit": replace(P0, tau_layer=fj["refit"]["tau_layer"], tau_coll=fj["refit"]["tau_coll"]),
+          "refit_trt": replace(P0, tau_layer=fj["refit_trt"]["tau_layer"], tau_coll=fj["refit_trt"]["tau_coll"])}
+    rows = []
+    for r in llama_points():
+        row = {k: r[k] for k in ("hw", "framework", "tp", "conc", "isl", "osl")}
+        row["tpot_ms_measured"] = r["tpot"] * 1e3
+        for k, P in Ps.items():
+            row[f"tpot_ms_{k}"] = C.predict(r, P).tpot * 1e3
+        rows.append(row)
+    (OUT / "points.json").write_text(json.dumps(rows, indent=1))
+    return rows
+
+
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
@@ -219,6 +236,8 @@ if __name__ == "__main__":
         o = refs()
         for k, v in o.items():
             print(k, v if isinstance(v, float) else {kk: (round(vv) if isinstance(vv, float) and vv > 10 else (round(vv, 3) if isinstance(vv, float) else vv)) for kk, vv in v.items()})
+    if sys.argv[1:2] == ["points"]:
+        points()
     if sys.argv[1:2] == ["apply"]:
         apply()
     if sys.argv[1:2] == ["fit"]:

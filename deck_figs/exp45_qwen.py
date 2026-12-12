@@ -19,6 +19,8 @@ def main(name="exp45_qwen"):
         q = json.loads((RES / "EXP45" / f"{k}.json").read_text())
         pb = RES / "EXP45" / f"armB_{k}.json"
         qb = json.loads(pb.read_text()) if pb.exists() else {}
+        if not q.get("corrected_qwen3") and pb.exists() and not qb.get("corrected_qwen3"):
+            ax.text(i + w / 2, 0.06, "not steady\n(both windows)", ha="center", va="bottom", fontsize=19, color=INK2)
         for j, (v, alpha, have) in enumerate([(R1[k]["over_b300_r1_traffic"], 0.3, True),
                                               (q.get("corrected_qwen3"), 0.65, True),
                                               (qb.get("corrected_qwen3"), 1.0, pb.exists())]):
@@ -26,21 +28,21 @@ def main(name="exp45_qwen"):
             if v:
                 ax.bar(x, v, w * 0.92, color=col, alpha=alpha, edgecolor=col, linewidth=2)
                 ax.text(x, v + 0.025, f"{v:.2f}", ha="center", va="bottom", fontsize=20, color=INK)
-            else:
-                ax.text(x, 0.05, "not\nsteady" if have else "pending", ha="center", va="bottom", fontsize=19, color=INK2)
+            elif not have:
+                ax.text(x, 0.05, "pending", ha="center", va="bottom", fontsize=19, color=INK2)
     n = len(ROWS)
     ax.bar(n, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE)
     ax.text(n, 1.025, "1.00", ha="center", va="bottom", fontsize=20, color=INK)
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
-    ax.set_xticks(list(range(n)) + [n], [r[1] for r in ROWS] + ["HGX B300\n(simulated)"], fontsize=20)
+    ax.set_xticks(list(range(n)) + [n], [r[1] for r in ROWS] + ["HGX B300\n(Qwen3: sim.)"], fontsize=20)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
-    ax.set_ylim(0, 1.45)
+    ax.set_ylim(0, 1.5)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(facecolor="#777", alpha=0.3, label="DeepSeek-R1 traffic"),
                        Patch(facecolor="#777", alpha=0.65, label="Qwen3, 2k-request windows"),
                        Patch(facecolor="#777", alpha=1.0, label="Qwen3, 8k-request windows")],
-              loc="upper right", fontsize=20, ncol=3, frameon=False)
+              loc="upper center", bbox_to_anchor=(0.47, 1.02), fontsize=20, ncol=1, frameon=False, handlelength=1.2)
     save(fig, name)
 
 

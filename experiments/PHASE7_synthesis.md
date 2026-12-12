@@ -123,3 +123,14 @@ What it says:
 
 The answer as it stands: **no for DeepSeek-R1-class models (best 0.66× B300); about parity, not lower cost, for Qwen3-235B
 with HBM3E per chip (1.03–1.14× B300 per four-year $ on real traffic) and only if memory is sold at a margin ≤ 0.5 (0.86–0.95 at 0.65, 0.70–0.78 at 0.75; break-even margin 0.52–0.61).** Open checks: a public measured B300 Qwen3 number, the 8k-input capacity limit under traffic, HBM4 (never qualifies). Details: `experiments/EXP45_qwen3_hbm_replay.md`, "Adversarial review".
+
+## Hand-designed headline chassis on the search's rules (2026-12-11 23:45, deck-lane request rounds 22–23)
+`tools/hand_design_v57.py` → `results/PHASE7/hand_design_v57.json`. The EXP06 chassis (24 chips × 16 GDDR7 × 3 GB, 750 FLOP/B,
+16 lanes, $137,548) has the same 384 fabric lanes as the search leaders; evaluator v5.5's switch-tray rule adds **$20,670**
+(v5.7 prices). Its headline then becomes **0.88× HGX B300 per purchase $** (was 1.015) and **0.71× per four-year $** (was
+0.768), DeepSeek-R1 at 35 tok/s per user, GPU-equal setting [model]. On the search's own rules (v5.7, reference setting, tray
+rule on) it scores 0.26 on the four-workload score (R1 0.45, Llama-3.1-70B 0.40, V3.2 at 128k 0.20, Qwen3 0.13), and it stays
+infeasible: 17.1 kW provisioned at unfavourable energy inputs against the 14 kW cap (scored with that one rule lifted). The
+"1.8× the tokens of the 32-chip search leader" on the deck is mostly the setting: the same design gets 1.57× more R1 tokens
+per four-year $ on the GPU-equal setting (which credits the chassis with the GPU's measured overheads) than on the reference
+setting the search uses. The deck's 1.01× should be read as 0.88× with the tray, and as a design that does not meet the power rule.

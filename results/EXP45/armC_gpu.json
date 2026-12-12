@@ -17,5 +17,24 @@
   "gpu_factor": 0.8360794081785594,
   "gpu_trace_tok_s": 16437.202816696405,
   "gpu_qualified": true
+ },
+ "blcoder": {
+  "cells": {
+   "trace": {
+    "concurrency": 312,
+    "output_tok_s": 11016.014720214316,
+    "median_tpot_ms": 28.245630187500257,
+    "window_share": 0.790279759019631
+   },
+   "synthetic": {
+    "concurrency": 397,
+    "output_tok_s": 13876.362876922709,
+    "median_tpot_ms": 28.38657798364798,
+    "window_share": 0.7045640509970127
+   }
+  },
+  "gpu_factor": 0.7938690287881317,
+  "gpu_trace_tok_s": 11016.014720214316,
+  "gpu_qualified": true
  }
 }

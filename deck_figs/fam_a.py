@@ -24,7 +24,7 @@ import yaml
 from matplotlib.patches import FancyBboxPatch, Rectangle
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 
-from style import (AMBER, BLUE, BLUE_L, GRID, INK, INK2, LIGHT, MUTED, ORANGE, ORANGE_L, RED, REPO, RES, SURFACE,
+from style import (AMBER, HBM, BLUE, BLUE_L, GRID, INK, INK2, LIGHT, MUTED, ORANGE, ORANGE_L, RED, REPO, RES, SURFACE,
                    TEAL, VIOLET, apply, save)
 import matplotlib.pyplot as plt
 
@@ -382,11 +382,11 @@ def answer_bar_rows():
           f"{stress[0]:.2f}–{stress[1]:.2f}× ({stress[2]:.2f}× unstressed)"),
          ("V3.2, 128k context", "bar", [v32_4y], BLUE, f"{v32_4y:.2f}×"),
          ("V3.2 128k, NAND tier", "range", [min(tier), max(tier)], TEAL, f"{min(tier):.2f}–{max(tier):.2f}×"),
-         ("HBM3E per chip, R1", "bar", [hbm3e_r1], AMBER, f"{hbm3e_r1:.2f}×"),
+         ("HBM3E per chip, R1", "bar", [hbm3e_r1], HBM, f"{hbm3e_r1:.2f}×"),
          ("GDDR7 via chiplets, R1", "bar", [fan_r1], BLUE, f"{fan_r1:.2f}×"),
          ("GDDR7 on the chip, R1", "bar", [g7_r1], BLUE, f"{g7_r1:.2f}×"),
-         ("HBM3E per chip, Qwen3", "range", [min(qw), max(qw)], AMBER,
-          f"{min(qw):.2f}–{max(qw):.2f}×, seller's margin 0.5")]
+         ("HBM3E per chip, Qwen3", "range", [min(qw), max(qw)], HBM,
+          f"{min(qw):.2f}–{max(qw):.2f}×: margin 0.5, sim. B300")]
     return P, F
 
 

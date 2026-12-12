@@ -39,7 +39,7 @@ def main(name="phase7_rack"):
     apply()
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(14.0, 5.0), sharey=True)
     panel(a1, None, "B300", "against the 8-GPU server")
-    panel(a2, "nvl72", "NVL72", "against the 72-GPU rack (whiskers: price $3.7–5.0M)")
+    panel(a2, "nvl72", "NVL72", "against the 72-GPU rack (whiskers: rack price)")
     a1.set_ylabel("tokens per four-year $\n(GPU system = 1)", fontsize=22)
     save(fig, name)
 

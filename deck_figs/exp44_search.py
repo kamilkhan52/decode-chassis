@@ -27,8 +27,8 @@ def main(name="exp44_search"):
                 continue
             ax.bar(i + (j - 1) * w, v, w * 0.92, color=col, alpha=alpha, edgecolor=col, linewidth=2)
             if j == 1:      # search best sits beside a near-equal seed: write its gain above the pair instead
-                ax.text(i - w / 2, max(v, vals[0][0]) + 0.10, f"+{(v / vals[0][0] - 1) * 100:.1f} %", ha="center",
-                        va="bottom", fontsize=19, color=INK2)
+                ax.text(i, v / 2, f"+{(v / vals[0][0] - 1) * 100:.1f} %", ha="center", va="center", rotation=90,
+                        fontsize=19, color="white", fontweight="bold")
                 continue
             ax.text(i + (j - 1) * w, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=19, color=INK)
     n = len(ROWS)

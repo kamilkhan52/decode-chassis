@@ -52,9 +52,6 @@ def fig_per_chip(name="exp43_per_chip"):
     ax.set_xticks(ticks, labels, fontsize=18)
     ax.set_xlabel("memory bandwidth per compute chip, TB/s", fontsize=21)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=21)
-    from matplotlib.lines import Line2D
-    ax.legend(handles=[Line2D([], [], color=INK, lw=4, label="best after review (v5.7)")], loc="upper left",
-              bbox_to_anchor=(0.0, 1.0), fontsize=19, frameon=False)
     ax.set_ylim(0, 1.62)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.set_xlim(-0.8, x + 1.0)
@@ -73,7 +70,8 @@ def fig_routes(name="exp43_routes"):
         vals = [r["combined_score"], s["evaluated_as_b300_model"], s["evaluated_as_b300_measured"]]
         for j, (v, alpha, hatch) in enumerate(zip(vals, (1.0, 0.55, 0.25), (None, None, "//"))):
             ax.bar(i + (j - 1) * w, v, w * 0.92, color=col, alpha=alpha, edgecolor=col, linewidth=2, hatch=hatch)
-            ax.text(i + (j - 1) * w, v + 0.025, f"{v:.2f}", ha="center", va="bottom", fontsize=22, color=INK)
+            if j != 1:      # middle value in the alt text and notes: adjacent labels would touch
+                ax.text(i + (j - 1) * w, v + 0.025, f"{v:.2f}", ha="center", va="bottom", fontsize=22, color=INK)
     n = len(rows)
     ax.bar(n, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE, linewidth=2)
     ax.text(n, 1.025, "1.00", ha="center", va="bottom", fontsize=22, color=INK)
@@ -81,13 +79,13 @@ def fig_routes(name="exp43_routes"):
     ax.set_xticks(list(range(n)) + [n], [lab for _, lab, _ in rows] + ["HGX\nB300"], fontsize=24)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=26)
     top = max(A["routes"][k]["sensitivities"]["evaluated_as_b300_measured"] for k, _, _ in rows)
-    ax.set_ylim(0, max(1.3, top * 1.5))
+    ax.set_ylim(0, max(1.3, top * 1.58))
+    ax.set_yticks([0, 0.5, 1.0, 1.5, 2.0])
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(facecolor=INK2, alpha=1.0, label="as scored"),
                        Patch(facecolor=INK2, alpha=0.55, label="scored like the B300 model"),
                        Patch(facecolor=INK2, alpha=0.25, hatch="//", label="plus the GPU's measured uplift")],
-              loc="lower left", bbox_to_anchor=(0.0, 1.0), fontsize=21, ncol=3, frameon=False, handlelength=1.2,
-              columnspacing=1.0)
+              loc="upper left", fontsize=21, ncol=1, frameon=False, handlelength=1.2)
     save(fig, name)
 
 
@@ -117,7 +115,7 @@ def fig_attach(name="exp43_attach"):
         if two:
             ax.plot([0, 0], [-h / 2, h / 2], color=BLUE, lw=2)
         if not (mk == "gddr7_fanout"):
-            ax.text(0, 0, "compute\ndie" + ("s" if two else ""), ha="center", va="center", fontsize=22, color=INK)
+            ax.text(0, 0, "compute\ndie" + ("s" if two else ""), ha="center", va="center", fontsize=18, color=INK)
         if mk == "hbm3e":
             fp = math.sqrt(I[mk]["package"]["footprint_mm2_per_unit"])
             per = (u + 1) // 2
@@ -176,7 +174,7 @@ def fig_attach(name="exp43_attach"):
         ax.set_title(f"{title}\n{count}\n{r['bw_per_chip_tbs']:.1f} TB/s · {u * d['capacity_gb_per_unit']:.0f} GB",
                      fontsize=22, color=INK, pad=12)
         if mk == "gddr7_fanout":
-            ax.annotate("two compute dies", xy=(0, -h / 4), xytext=(0, -lim - 9), ha="center", va="bottom",
+            ax.annotate("two compute dies", xy=(0, -h / 4), xytext=(-lim + 1, -lim - 9), ha="left", va="bottom",
                         fontsize=22, color=INK, arrowprops=dict(arrowstyle="-", color=INK, lw=1.5),
                         bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none"))
         ax.set_ylim(-lim - 10, lim)

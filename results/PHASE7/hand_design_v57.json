@@ -1,0 +1,44 @@
+{
+ "design": {
+  "memory": "gddr7",
+  "pin_rate_gbps": 30,
+  "units_per_chip": 16,
+  "capacity_gb_per_unit": 3,
+  "flop_per_byte": 750,
+  "serdes_lanes": 16,
+  "chips": 24
+ },
+ "exp06": {
+  "per_purchase_usd": 1.015,
+  "per_four_year_usd": 0.768,
+  "price_usd": 137548.0,
+  "setting": "gpu_equal_overheads"
+ },
+ "v57_no_tray": {
+  "combined_score": 0.2836,
+  "ratio_deepseek_v3_35": 0.488,
+  "ratio_qwen3_235b_35": 0.1411,
+  "ratio_llama31_70b_35": 0.4339,
+  "ratio_deepseek_v32_35_128k": 0.2163,
+  "price_usd": 137548,
+  "power_kw": 12.98,
+  "power_kw_provisioned": 17.12,
+  "feasible_unfavourable": false
+ },
+ "v57_tray": {
+  "combined_score": 0.2615,
+  "ratio_deepseek_v3_35": 0.4501,
+  "ratio_qwen3_235b_35": 0.1302,
+  "ratio_llama31_70b_35": 0.4002,
+  "ratio_deepseek_v32_35_128k": 0.1995,
+  "price_usd": 158218,
+  "power_kw": 12.98,
+  "power_kw_provisioned": 17.12,
+  "feasible_unfavourable": false
+ },
+ "tray_usd": 20670,
+ "headline_per_purchase_usd_with_tray": 0.8823978308409913,
+ "headline_per_four_year_usd_with_tray": 0.7083540983606558,
+ "setting_effect_r1_four_year": 1.5737704918032787,
+ "note": "scored with the provisioning rule lifted (infeasible: 17.1 kW provisioned > 14 kW); the GPU-equal setting credits the chassis with the GPU's measured overheads, the reference setting does not"
+}

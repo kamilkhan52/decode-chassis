@@ -127,3 +127,10 @@ The review reproduced steps 1 and 2 byte for byte and raised four majors; step 2
 (`full_attention_interval` 4), `dtype` bfloat16 → 64 × 128 × 128 × 4 bytes × 45 = 189 MB per sequence, as in
 `data/workloads.yaml`. Whether TensorRT-LLM keeps the state in FP32 is not public; a 16-bit state would halve the term, which
 is in the direction of both its plain-run error (model 36 % slow) and its over-correction (0.86).
+
+## Side result: acceptance read directly from the streaming data (03:54 PT)
+[measured, `results/EXP59/alpha_from_chunks.json`] If the TensorRT-LLM runs draft three tokens per step (depth not published),
+the tokens per step above imply an acceptance per position of **0.65–0.71 for DeepSeek-R1** (eight groups; the timing fit of
+EXP03 gave 0.708 and EXP53's run-by-run check 0.68–0.72) and **0.73 for Qwen3.5** (one group; the Qwen3 comparison assumes
+0.6). This is the first acceptance estimate in the project that does not come from fitting step times. A deeper draft would
+mean a lower acceptance for the same tokens per step.

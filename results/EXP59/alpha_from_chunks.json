@@ -1,0 +1,38 @@
+{
+ "b200|dynamo-trt|deepseek_v3|fp4": {
+  "tokens_per_step": 2.424854616527752,
+  "alpha_depth3": 0.6714065854320364
+ },
+ "b200|dynamo-trt|deepseek_v3|fp8": {
+  "tokens_per_step": 2.556578794237607,
+  "alpha_depth3": 0.7060632061206593
+ },
+ "b300|dynamo-trt|deepseek_v3|fp4": {
+  "tokens_per_step": 2.4547657008636046,
+  "alpha_depth3": 0.6794483283072335
+ },
+ "b300|dynamo-trt|deepseek_v3|fp8": {
+  "tokens_per_step": 2.5140836849501276,
+  "alpha_depth3": 0.6950928044852558
+ },
+ "gb200|dynamo-trt|deepseek_v3|fp4": {
+  "tokens_per_step": 2.436469341444285,
+  "alpha_depth3": 0.6745417740381712
+ },
+ "gb200|dynamo-trt|deepseek_v3|fp8": {
+  "tokens_per_step": 2.3390189773990904,
+  "alpha_depth3": 0.6477235322763322
+ },
+ "gb300|dynamo-trt|deepseek_v3|fp4": {
+  "tokens_per_step": 2.4191055663226844,
+  "alpha_depth3": 0.6698487800729835
+ },
+ "gb300|dynamo-trt|deepseek_v3|fp8": {
+  "tokens_per_step": 2.339550727788012,
+  "alpha_depth3": 0.6478731304458214
+ },
+ "gb300|dynamo-trt|qwen35_397b|fp4": {
+  "tokens_per_step": 2.649598967539913,
+  "alpha_depth3": 0.7294286166157977
+ }
+}

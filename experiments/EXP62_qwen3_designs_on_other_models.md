@@ -44,3 +44,40 @@ Budget < 0.1 CPU-h, 0 GPU. Runner `tools/exp62_other_models.py` → `results/EXP
 - No design reaches the B300 on R1; on Llama both stay at the seed's 1.0–1.25 against the Llama-calibrated B300.
 - **Stage 2 (next):** the 9-chip design qualifies for AISim replays on R1 and Llama traffic (within 10 % of the seed or above
   on both); the 6-chip design qualifies on Llama only.
+
+## Stage 2 method, Llama-70B part (fixed 2026-12-12 04:10 PT, before any replay of these designs)
+Llama first (fits this session); the R1 replay of the 9-chip design (EXP44 hook path) follows in a later session.
+- Each design's plain Llama table built as the seed's EXP49 extended table: `make_table(d, "llama31_70b", "fp8", 8192, 1024,
+  35, batch_cap = KV capacity per replica ÷ 1,024)`, after a first build reads the KV capacity.
+- Cells as EXP51 (steady-window p99 TTFT ≤ 2 s, EXP45 arm C 24k Bailian windows, chat `bltraceA` and coding `blcoder`,
+  start concurrency `P51.ch(table)`, crash or refusal counted as failure), trace and mean-length (synthetic) per trace.
+- **Applied = stage-1 Llama estimate × (design trace ÷ synthetic factor) ÷ (seed's factor, EXP51 `L_hbm4`).** This is
+  EXP54 part B's rule moved to Llama. A cell with window share < 0.5 makes that trace's number unqualified.
+- Reading: a design stays "general on Llama" if its applied number is within 10 % of the seed's (1.24 chat / 1.00 coding)
+  or above it on both traces; otherwise it is a Llama loser on real traffic.
+Runner `tools/exp62_stage2_llama.py` → `results/EXP62/stage2_llama.json`. Budget < 0.5 CPU-h, 0 GPU. Not under nice.
+
+## Result, stage 2 Llama part (2026-12-12 04:15 PT; AISim replay × model, exploratory, no review)
+[sim × model, `results/EXP62/stage2_llama.json`, runner `tools/exp62_stage2_llama.py`; logs `stage2_llama*.log`]
+
+| Design | Traffic factor chat / coding (seed 0.902 / 0.688) | Applied Llama chat / coding (seed 1.24 / 1.00) | Reading |
+|---|---|---|---|
+| 9 chips × 6 stacks, 175, torus ($180k) | 0.816 / 0.625 (× 0.90 / 0.91 of seed) | **1.13 / 0.92** | −9 % / −8 %: inside the 10 % line, just |
+| 6 chips × 6 stacks, 200, 8 lanes ($132k), replayed single-stage layout | 0.784 / 0.587 (× 0.87 / 0.85) | **0.75 / 0.60** | −39 % / −40 %: Llama loser |
+| same, model's best layout (6 pipeline stages), not replayable | same factor assumed | 1.10 / 0.87 | −12 % / −13 %: still outside the line |
+
+All cells qualified (window share 0.71–0.85); synthetic cells' median time per token 21–28 ms (≤ 28.6 ms).
+
+- **Deviation (04:14, after the first run):** the 6-chip design's best Llama layout pipelines the layers over all six chips
+  (pp = 6, batch 77 per stage, not KV-limited), which AISim's table cannot replay. Added `single_stage` to
+  `tools/chassis_timing_table.make_table` (default off, earlier tables unchanged) and replayed the best single-stage layout
+  (one chip per replica, KV-limited at 39 sequences, 0.69 of the pipelined layout's steady tokens/s). Two readings are
+  given; the pipelined one assumes the single-stage traffic factor carries over, which nothing here checks.
+- **Why the factors drop:** both redesigns have less memory per chip than the seed (144 GB against 168 GB; Llama-70B FP8 takes
+  70 GB of each), so less room for the KV cache; real traffic's long requests hit the cap earlier and the p99 first-token
+  limit binds at lower concurrency (chat trace concurrency 642 and 462 against the seed's 946) [sim].
+- **Reading against the rule:** 9 × 6 stays general on Llama, at the edge (−8 to −9 %); with stage 1's R1 +10 % (model only)
+  it is the one Qwen3-matching design that does not give up the other models. 6 × 6 is a Qwen3 specialist: −38 % on R1
+  (model), −12 % to −40 % on Llama (replay). No design reaches the B300 on R1; on Llama coding neither redesign reaches 1.
+- Not done: the R1 replay of the 9-chip design (EXP44 hook path), next.
+- Compute < 0.2 CPU-h (two designs × 4 cells, about 6 min), 0 GPU.

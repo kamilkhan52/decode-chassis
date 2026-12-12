@@ -1,0 +1,171 @@
+{
+ "q1_hbm4_9x6_175_torus": {
+  "design": {
+   "memory": "hbm4",
+   "pin_rate_gbps": 8.0,
+   "capacity_gb_per_unit": 24,
+   "units_per_chip": 6,
+   "serdes_lanes": 64,
+   "chips": 9,
+   "flop_per_byte": 175.0,
+   "fabric": "torus2d"
+  },
+  "stage1": {
+   "chat": 1.2518779564806055,
+   "coding": 1.0095789971617786
+  },
+  "seed_factor": {
+   "bltraceA": 0.902200280116958,
+   "blcoder": 0.6882796311277476
+  },
+  "cells": {
+   "bltraceA|trace": {
+    "concurrency": 642,
+    "output_tok_s": 31898.809655159937,
+    "median_tpot_ms": 19.60225232188844,
+    "window_share": 0.7453503308953052,
+    "win_p99_ttft_ms": 1707.0295225993323
+   },
+   "bltraceA|synthetic": {
+    "concurrency": 1112,
+    "output_tok_s": 39090.248802387636,
+    "median_tpot_ms": 28.216888838554386,
+    "window_share": 0.7199650016002268,
+    "win_p99_ttft_ms": 130.38662959998328
+   },
+   "blcoder|trace": {
+    "concurrency": 263,
+    "output_tok_s": 14268.326899568929,
+    "median_tpot_ms": 18.224393940911984,
+    "window_share": 0.7973740287373624,
+    "win_p99_ttft_ms": 1994.871070999885
+   },
+   "blcoder|synthetic": {
+    "concurrency": 483,
+    "output_tok_s": 22818.290715863124,
+    "median_tpot_ms": 20.986723838364746,
+    "window_share": 0.7079509783491901,
+    "win_p99_ttft_ms": 174.62822619996587
+   }
+  },
+  "table": {
+   "max_batch_at_ctx_max": 39.1056884765625,
+   "replicas": 9,
+   "kv_capacity_tokens_per_replica": 360398,
+   "op": {
+    "batch_per_replica": 39.1056884765625,
+    "tpot_ms": 21.151721280835467,
+    "tok_s_chassis": 16639.36431537362,
+    "step_ms_check": 21.151721280835467,
+    "kv_limited": true
+   },
+   "price_usd": 180365.75527242437
+  },
+  "applied": {
+   "chat": {
+    "design_factor": 0.8160298445890566,
+    "seed_factor": 0.902200280116958,
+    "qualified": true,
+    "factor_ratio": 0.9044885737380501,
+    "applied": 1.1323093073512478
+   },
+   "coding": {
+    "design_factor": 0.6253021787319802,
+    "seed_factor": 0.6882796311277476,
+    "qualified": true,
+    "factor_ratio": 0.9085001944738962,
+    "applied": 0.9172027152582369
+   }
+  }
+ },
+ "q2_hbm4_6x6_200_l8": {
+  "design": {
+   "memory": "hbm4",
+   "pin_rate_gbps": 8.0,
+   "capacity_gb_per_unit": 24,
+   "units_per_chip": 6,
+   "serdes_lanes": 8,
+   "chips": 6,
+   "flop_per_byte": 200.0
+  },
+  "stage1": {
+   "chat": 1.262142857142857,
+   "coding": 1.0178571428571428
+  },
+  "seed_factor": {
+   "bltraceA": 0.902200280116958,
+   "blcoder": 0.6882796311277476
+  },
+  "cells": {
+   "bltraceA|trace": {
+    "concurrency": 462,
+    "output_tok_s": 22588.484855919844,
+    "median_tpot_ms": 20.251387833508062,
+    "window_share": 0.7962569432342101,
+    "win_p99_ttft_ms": 976.6864820003393
+   },
+   "bltraceA|synthetic": {
+    "concurrency": 830,
+    "output_tok_s": 28805.139198475776,
+    "median_tpot_ms": 28.434285289156605,
+    "window_share": 0.7627446001319582,
+    "win_p99_ttft_ms": 137.69955939999272
+   },
+   "blcoder|trace": {
+    "concurrency": 162,
+    "output_tok_s": 8932.878590686865,
+    "median_tpot_ms": 17.884046232390947,
+    "window_share": 0.8488518766370777,
+    "win_p99_ttft_ms": 952.5502920015715
+   },
+   "blcoder|synthetic": {
+    "concurrency": 322,
+    "output_tok_s": 15210.755182162526,
+    "median_tpot_ms": 20.990212221383715,
+    "window_share": 0.706013305587351,
+    "win_p99_ttft_ms": 172.8567288000122
+   }
+  },
+  "table": {
+   "max_batch_at_ctx_max": 39.1056884765625,
+   "replicas": 6,
+   "kv_capacity_tokens_per_replica": 360398,
+   "op": {
+    "batch_per_replica": 39.1056884765625,
+    "tpot_ms": 21.151721280835467,
+    "tok_s_chassis": 11092.909543582413,
+    "step_ms_check": 21.151721280835467,
+    "kv_limited": true
+   },
+   "price_usd": 132031.57569074683,
+   "single_stage_fallback": true,
+   "single_stage_ratio": 0.687802510693707,
+   "best_layout": {
+    "pp": 6,
+    "width": 1,
+    "groups": 6,
+    "batch": 76.80021217500625,
+    "tok_s": 16128.044563830214,
+    "kv_limited": false
+   }
+  },
+  "applied": {
+   "chat": {
+    "design_factor": 0.7841824578690151,
+    "seed_factor": 0.902200280116958,
+    "qualified": true,
+    "factor_ratio": 0.8691888876019375,
+    "applied": 1.097040545994731,
+    "applied_single_stage": 0.7545472418679712
+   },
+   "coding": {
+    "design_factor": 0.5872738390505652,
+    "seed_factor": 0.6882796311277476,
+    "qualified": true,
+    "factor_ratio": 0.8532489013052962,
+    "applied": 0.868485488828605,
+    "applied_single_stage": 0.597346499717366
+   }
+  }
+ }
+}

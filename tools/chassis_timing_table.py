@@ -28,8 +28,10 @@ def load_design(arg: str) -> dict:
     return E.validate(json.loads(p.read_text()) if p.suffix == ".json" else E.load_design(str(p)))
 
 
-def make_table(design: dict, model: str, prec: str, isl: int, osl: int, u: float, batch_cap: float | None = None) -> dict:
-    """batch_cap (EXP49 amendment A): extend the batch rows up to this value (default: 1.3x the max batch at isl + osl)."""
+def make_table(design: dict, model: str, prec: str, isl: int, osl: int, u: float, batch_cap: float | None = None,
+               single_stage: bool = False) -> dict:
+    """batch_cap (EXP49 amendment A): extend the batch rows up to this value (default: 1.3x the max batch at isl + osl).
+    single_stage (EXP62): best layout without pipeline stages (AISim tables support pp = 1 only)."""
     from dataclasses import replace
     from search import evaluator as E
     from model.chassis import chassis_params, evaluate
@@ -41,7 +43,7 @@ def make_table(design: dict, model: str, prec: str, isl: int, osl: int, u: float
         raise SystemExit("design infeasible at mid inputs")
     _, tau, cf, em = E.SETTING
     P = E.serving_params(chassis_params("mid", tau_layer_us=tau, coll_factor=cf, eta_mem=em, I=I))
-    ev = evaluate(b, model, prec, isl, osl, 1 / u, P, drafts=(0,))
+    ev = evaluate(b, model, prec, isl, osl, 1 / u, P, drafts=(0,), single_stage=single_stage)
     if ev is None:
         raise SystemExit("no layout meets the per-user speed target")
     if ev["pp"] != 1:

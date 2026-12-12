@@ -204,7 +204,7 @@ by the like-for-like B300 table, 0.881 vs AISim 0.852), chiplets 0.84 / 0.79. Wh
 1.01–1.02; HBM4 0.98–0.99 / 1.05–1.09 [model × sim, `results/EXP49/applied_p90_2000.json`, `results/PHASE7/whole_request.json`].
 R1 numbers unaffected (audit in the EXP49 note).
 
-## Per-user speed and context on the length-matched basis (2026-12-12 00:24)
+## Per-user speed and context on the length-matched basis (2026-12-12 00:22)
 `tools/phase7_speed_context.py` → `results/PHASE7/speed_context.json`. Steady ratio at each Bailian window's own lengths and
 u = 20 / 35 / 50 / 75 tok/s per user, times the window's traffic adjustment **measured at 35 only** (held) [model × sim;
 an approximation]. Per four-year $ ÷ B300, margin 0.5:

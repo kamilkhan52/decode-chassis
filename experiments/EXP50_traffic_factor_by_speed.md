@@ -87,3 +87,21 @@ its KV capacity at 1k), the three seeds' Llama tables at 50 tok/s with extended 
 asymmetric rule; steady ratios from `results/PHASE7/speed_context.json` (llama, u50). Runner `tools/exp50_llama.py` →
 `results/EXP50/llama_u50.json`. Read-out only (no separate decision rule): does HBM4's Llama lead at 50 tok/s hold on both
 windows once the adjustment is measured?
+
+## Fresh review (Fable 5.2, 2026-12-12 01:12) and amendment C (registered 01:16 PT, before any run)
+Review: `results/EXP50/review_fable_2026-12-12.md`. Blocker 1: at 50 tok/s the steady denominator (our B300 reference: the
+step model's best layout at that speed × R1's measured ÷ model factor) and the like-for-like table (EXP47's 35 tok/s layout
+tp8/ep8 with a step-time scale) are different machines: the table's mean-length goodput is 1.24× (coding) and 1.41× (chat)
+the reference (at 35 they agree within 3 %); against the stronger one HBM4 is 1.37 / 1.19, not 1.73 / 1.61. Blocker 2: at
+75 the table stays in tp8/ep8 at 1.4–1.8k tok/s (13–16 % of the reference, which uses tp8 without expert parallel) and its
+factor (0.79) is an imbalance artefact of ~2 sequences per expert group; chassis-favourable. Majors: AISim's B300 at 50 is
+also off-regime (its ~18 ms floor); the steady ratio at 50 is sensitive to the shared fixed term; Llama HBM4 coding 1.25 is set
+by the TTFT threshold (0.97–1.32). Accepted in full; the slide-70 claim "lead grows with speed" is withdrawn now.
+**Amendment C:** a B300 table **in the reference's own layout at each speed and window** (best_at_target: 35 chat/coding and
+50 chat tp8 ep8 attention-DP; 50 coding tp4 × 2 replicas; 75 tp8 no expert parallel), its step time scaled so that its
+throughput at the speed target equals the reference at that window's lengths, batch rows to the KV capacity at 1k; replayed
+like the chassis (grouped slowest-group when attention-DP, plain otherwise), u ∈ {35, 50, 75}, both windows, EXP49 goodput
+rule. 35 tok/s is the check (its factor should be near EXP47's 0.79–0.85). **Applied number from now on (GPU-favourable):**
+the minimum over every qualified B300 variant: AISim's B300, EXP47's table, and the reference-layout table, each with its
+mean-length level capped from below by the reference (i.e. steady ratio × chassis factor × reference ÷ max(reference ×
+factor, the variant's trace goodput)). Decision rule unchanged (HBM4 coding at 50 vs at 35).

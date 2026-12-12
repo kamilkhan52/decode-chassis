@@ -1,0 +1,45 @@
+{"run": "B_gpu_bltraceA_c256", "concurrency": 256, "median_tpot_ms": 18.4473551475997, "p90_tpot_ms": 19.33157636246741, "output_tok_s": 13733.172496043031, "window_share": 0.8463229486273854, "median_ttft_ms": 57.86858600040432, "p90_ttft_ms": 144.92295979929622, "p99_ttft_ms": 298.444745985209, "wholerun_tok_s": 12930.613908247735, "wholerun_median_tpot_ms": 18.412984408758877}
+{"run": "B_gpu_bltraceA_c385", "concurrency": 385, "median_tpot_ms": 19.405315078497463, "p90_tpot_ms": 20.344835345944976, "output_tok_s": 19594.843317583098, "window_share": 0.8038378299982607, "median_ttft_ms": 60.65700299607124, "p90_ttft_ms": 150.34772000199882, "p99_ttft_ms": 322.970484000165, "wholerun_tok_s": 17626.82434492348, "wholerun_median_tpot_ms": 19.357756513512435}
+{"run": "B_gpu_bltraceA_c578", "concurrency": 578, "median_tpot_ms": 21.90109621785596, "p90_tpot_ms": 23.195693788991065, "output_tok_s": 26129.444218405293, "window_share": 0.7606990009213919, "median_ttft_ms": 67.5724520003132, "p90_ttft_ms": 161.3516879978124, "p99_ttft_ms": 402.16375459999995, "wholerun_tok_s": 22446.704792876848, "wholerun_median_tpot_ms": 21.77344966978899}
+{"run": "B_gpu_bltraceA_c481", "concurrency": 481, "median_tpot_ms": 20.587795841521945, "p90_tpot_ms": 22.099629190471855, "output_tok_s": 23102.630682886138, "window_share": 0.7811588578962483, "median_ttft_ms": 64.16674800019246, "p90_ttft_ms": 155.65149579866556, "p99_ttft_ms": 350.6542946, "wholerun_tok_s": 20296.820701230452, "wholerun_median_tpot_ms": 20.47962014533079}
+{"run": "B_gpu_bltraceA_c433", "concurrency": 433, "median_tpot_ms": 19.849080583704293, "p90_tpot_ms": 21.244936158120783, "output_tok_s": 21478.8760987106, "window_share": 0.7922383222807371, "median_ttft_ms": 62.13002359976235, "p90_ttft_ms": 152.77355699866894, "p99_ttft_ms": 332.8270995997591, "wholerun_tok_s": 19092.479639243906, "wholerun_median_tpot_ms": 19.78119361553391}
+{"run": "B_gpu_bltraceA_c457", "concurrency": 457, "median_tpot_ms": 20.073021638802068, "p90_tpot_ms": 21.998730778909955, "output_tok_s": 22323.503778659473, "window_share": 0.7858601156695789, "median_ttft_ms": 63.28384719917085, "p90_ttft_ms": 154.2764685996517, "p99_ttft_ms": 339.1683006, "wholerun_tok_s": 19701.28675731335, "wholerun_median_tpot_ms": 19.998262168865413}
+{"run": "B_gpu_bltraceA_c445", "concurrency": 445, "median_tpot_ms": 20.021711651933547, "p90_tpot_ms": 21.507856686217192, "output_tok_s": 21910.95487624626, "window_share": 0.78957001075063, "median_ttft_ms": 62.62268380384194, "p90_ttft_ms": 153.40995999998995, "p99_ttft_ms": 336.17898259987123, "wholerun_tok_s": 19420.232088330293, "wholerun_median_tpot_ms": 19.92884722020734}
+gpu_tp1 bltraceA|trace {'concurrency': 433, 'output_tok_s': 21478.8760987106, 'median_tpot_ms': 19.849080583704293, 'p90_ttft_ms': 152.77355699866894, 'window_share': 0.7922383222807371}
+{"run": "B_gpu_bltraceA_mean_c256", "concurrency": 256, "median_tpot_ms": 17.831267513253067, "p90_tpot_ms": 17.832843730120526, "output_tok_s": 14209.88540326479, "window_share": 0.7024018893553822, "median_ttft_ms": 86.2595080000001, "p90_ttft_ms": 103.28651799999898, "p99_ttft_ms": 415.2066754, "wholerun_tok_s": 14162.169830229619, "wholerun_median_tpot_ms": 17.831227151807223}
+{"run": "B_gpu_bltraceA_mean_c385", "concurrency": 385, "median_tpot_ms": 18.69473009638559, "p90_tpot_ms": 18.700079751807262, "output_tok_s": 20464.011936395877, "window_share": 0.7106773958093847, "median_ttft_ms": 93.37278299998434, "p90_ttft_ms": 110.24483500000042, "p99_ttft_ms": 595.8634674, "wholerun_tok_s": 20291.28991328401, "wholerun_median_tpot_ms": 18.68985778795184}
+{"run": "B_gpu_bltraceA_mean_c578", "concurrency": 578, "median_tpot_ms": 20.480947390361443, "p90_tpot_ms": 20.532030901204898, "output_tok_s": 27913.19753842409, "window_share": 0.706480633199841, "median_ttft_ms": 101.14321099999506, "p90_ttft_ms": 123.37254300000131, "p99_ttft_ms": 841.4076814, "wholerun_tok_s": 27674.17544661008, "wholerun_median_tpot_ms": 20.480408913253246}
+{"run": "B_gpu_bltraceA_mean_c481", "concurrency": 481, "median_tpot_ms": 19.411161409638467, "p90_tpot_ms": 19.518058662650617, "output_tok_s": 24501.363349718078, "window_share": 0.7071445352463772, "median_ttft_ms": 94.5829650000087, "p90_ttft_ms": 115.08094400000027, "p99_ttft_ms": 705.9088323999999, "wholerun_tok_s": 24187.187710166578, "wholerun_median_tpot_ms": 19.410511195180757}
+{"run": "B_gpu_bltraceA_mean_c529", "concurrency": 529, "median_tpot_ms": 20.112005253012132, "p90_tpot_ms": 20.156286091566244, "output_tok_s": 26022.799848549632, "window_share": 0.7058468520471882, "median_ttft_ms": 97.90030699989438, "p90_ttft_ms": 119.98262899999827, "p99_ttft_ms": 782.0640924, "wholerun_tok_s": 25795.94569458994, "wholerun_median_tpot_ms": 20.111350744578434}
+{"run": "B_gpu_bltraceA_mean_c505", "concurrency": 505, "median_tpot_ms": 19.805311291567815, "p90_tpot_ms": 19.913672881927752, "output_tok_s": 25215.180229067108, "window_share": 0.7073223076399898, "median_ttft_ms": 96.1687510000047, "p90_ttft_ms": 113.84327700000358, "p99_ttft_ms": 743.4702224, "wholerun_tok_s": 24903.404837556496, "wholerun_median_tpot_ms": 19.804557272289102}
+{"run": "B_gpu_bltraceA_mean_c517", "concurrency": 517, "median_tpot_ms": 20.021223718072374, "p90_tpot_ms": 20.05919345783137, "output_tok_s": 25578.34832857744, "window_share": 0.7065601881588707, "median_ttft_ms": 96.54880299999786, "p90_ttft_ms": 110.01699799999733, "p99_ttft_ms": 762.5741884, "wholerun_tok_s": 25335.969284118928, "wholerun_median_tpot_ms": 20.01870416626506}
+gpu_tp1 bltraceA|synthetic {'concurrency': 505, 'output_tok_s': 25215.180229067108, 'median_tpot_ms': 19.805311291567815, 'p90_ttft_ms': 113.84327700000358, 'window_share': 0.7073223076399898}
+{"run": "B_gpu_blcoder_c256", "concurrency": 256, "median_tpot_ms": 21.173622399144367, "p90_tpot_ms": 23.15194357046545, "output_tok_s": 11930.134577901594, "window_share": 0.7970896265891162, "median_ttft_ms": 90.93907682527788, "p90_ttft_ms": 241.68178140006785, "p99_ttft_ms": 341.94951260241214, "wholerun_tok_s": 10793.879884879467, "wholerun_median_tpot_ms": 21.10463776624943}
+{"run": "B_gpu_blcoder_c170", "concurrency": 170, "median_tpot_ms": 19.134113750004847, "p90_tpot_ms": 20.69841976363748, "output_tok_s": 8775.535298389437, "window_share": 0.8469892709078745, "median_ttft_ms": 85.81427476019599, "p90_ttft_ms": 234.7582489908673, "p99_ttft_ms": 321.98736940015806, "wholerun_tok_s": 8390.04610043108, "wholerun_median_tpot_ms": 19.075041937759906}
+{"run": "B_gpu_blcoder_c213", "concurrency": 213, "median_tpot_ms": 20.137547164389908, "p90_tpot_ms": 21.95478264146877, "output_tok_s": 10421.339721162827, "window_share": 0.8315065868297911, "median_ttft_ms": 88.53177499998128, "p90_ttft_ms": 238.8501457993989, "p99_ttft_ms": 330.09977899998194, "wholerun_tok_s": 9813.122656665237, "wholerun_median_tpot_ms": 20.078355621621757}
+{"run": "B_gpu_blcoder_c191", "concurrency": 191, "median_tpot_ms": 19.662340475371956, "p90_tpot_ms": 21.24299727132284, "output_tok_s": 9601.412377913142, "window_share": 0.8417137976356696, "median_ttft_ms": 87.1463354206644, "p90_ttft_ms": 236.90008796844631, "p99_ttft_ms": 325.539219008293, "wholerun_tok_s": 9132.957860763228, "wholerun_median_tpot_ms": 19.598357081772036}
+Traceback (most recent call last):
+  File "/Users/kamil/decode-chassis/tools/exp50_llama.py", line 151, in <module>
+    main()
+  File "/Users/kamil/decode-chassis/tools/exp50_llama.py", line 93, in main
+    cells_for(res, f"gpu_tp{tp}", module(BASE / f"work_gpu_tp{tp}", tp), "gpu", 256)
+  File "/Users/kamil/decode-chassis/tools/exp50_llama.py", line 79, in cells_for
+    d["cells"][k] = cell(rp, target, tr, mean, c0)
+  File "/Users/kamil/decode-chassis/tools/exp50_llama.py", line 61, in cell
+    g = rp.goodput(target, tr, mean, c0, include_runs=True)
+  File "/Users/kamil/decode-chassis/tools/exp13_replay.py", line 208, in goodput
+    lo, hi = (mid, hi) if ok(mid) else (lo, mid)
+  File "/Users/kamil/decode-chassis/tools/exp13_replay.py", line 186, in ok
+    r = at(c)
+  File "/Users/kamil/decode-chassis/tools/exp13_replay.py", line 179, in at
+    seen[c] = part_b(target, trace, [c], mean)[0]
+  File "/Users/kamil/decode-chassis/tools/exp50_llama.py", line 50, in part_b
+    return pb(target, trace, concs, mean_lengths)
+  File "/Users/kamil/decode-chassis/tools/exp13_replay.py", line 158, in part_b
+    r = run(name, config(dec, src, conc, n_req))
+  File "/Users/kamil/decode-chassis/tools/exp13_replay.py", line 91, in run
+    raise RuntimeError(f"{name}: exit {p.returncode}: {p.stderr[-1500:]}")
+RuntimeError: B_gpu_blcoder_c202: exit 1: resolve_attention_lane_order: unknown backend 'trtllm' — no framework defaults available
+aisim predict failed: OSError: [Errno 28] No space left on device
+aisim: execution process exited with status 1
+

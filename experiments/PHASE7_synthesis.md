@@ -165,3 +165,16 @@ Qwen3-235B on real traffic, length-matched, B300 traffic factor by the asymmetri
 four-year $ on coding traffic (5.8k in), 1.11× on chat (2.2k)**; HBM3E 1.07 / 0.94; chiplets 0.81 / 0.74 (margin 0.5).
 NVL72 (× 0.975 / 1.039 / 1.247): HBM4 1.48–1.90 on coding. Llama-3.1-70B: HBM3E 1.18 / 1.11 (AISim B300 factor).
 DeepSeek-R1: 0.54–0.65. The answer of the 23:45 section stands with 1.52 in place of 1.62.
+
+## Pareto frontier on evaluator v5.7 (2026-12-12 00:45)
+`tools/phase7_pareto.py` re-scored every design feasible in the EXP43 grids (33,063 designs, 32,585 feasible on v5.7; v5.7 is
+only stricter) [model, steady, serving term on, margin 0.5; `results/PHASE7/pareto_v57.json`].
+- **Best overall: the HBM4 seed itself** (9 chips × 7 HBM4 × 24 GB, 150 FLOP/byte, 64-lane torus, two dies), 0.984 on the
+  four-workload score; the replayed designs are on the frontier, so no better grid design was missed.
+- **Capacity costs score**: best at ≥ 1.5 TB 0.984 (HBM4), ≥ 2 TB 0.881 (12 × 8 HBM3E), ≥ 3 TB 0.717 (HBM3E 36 GB stacks),
+  ≥ 4 TB 0.567 (GDDR7 via chiplets, 12 × 56 × 6 GB). Long-context or many-model serving that needs > 2 TB per box loses the
+  HBM advantage.
+- **Model frontier (R1 against Qwen3, steady)**: compute per byte trades one model against the other: HBM3E at 300 FLOP/byte
+  R1 0.72 / Qwen3 0.93; at 250 0.64 / 0.98; HBM4 at 175 0.63 / 1.38, at 150 0.57 / 1.41, at 125 0.50 / 1.43. No design is
+  ≥ 0.75 on R1 and ≥ 1.0 on Qwen3: a box sized for grouped-query models is a poor DeepSeek box and vice versa.
+- Price frontier: below ~$60k only GDDR7 designs exist and they score ≤ 0.27.

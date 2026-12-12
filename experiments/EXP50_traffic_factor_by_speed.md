@@ -78,3 +78,12 @@ windows (1.11–1.76), and its lead grows from 35 to 50–75 tok/s. HBM3E per ch
 and behind at 75 (0.76–0.90); GDDR7 via chiplets is behind except at 20 tok/s coding (1.09). Conditions as before: seller's
 margin 0.5, decode only, B300 not Rubin; at 75 tok/s the B300 factor rests on our table alone. Compute: ~0.7 CPU-h (AISim),
 0 GPU, no subagents.
+
+## Amendment B (registered 2026-12-12 01:10 PT, before any run): Llama-3.1-70B at 50 tok/s per user
+Same question for the dense model (EXP46 / EXP49 at 35 tok/s: HBM4 0.94 chat / 1.25 coding; held at 35, the steady model
+gives HBM4 1.43 / 1.66 at 50). Method as EXP49 + this note: AISim B300 at TP1 × 8, TP2 × 4 and TP4 × 2 (best absolute trace
+goodput per window, EXP46's rule), the Llama B300 table (EXP47 amendment A scale, operating point at 50 tok/s, batch rows to
+its KV capacity at 1k), the three seeds' Llama tables at 50 tok/s with extended batch rows; TPOT ≤ 20 ms and p90 TTFT ≤ 2 s;
+asymmetric rule; steady ratios from `results/PHASE7/speed_context.json` (llama, u50). Runner `tools/exp50_llama.py` →
+`results/EXP50/llama_u50.json`. Read-out only (no separate decision rule): does HBM4's Llama lead at 50 tok/s hold on both
+windows once the adjustment is measured?

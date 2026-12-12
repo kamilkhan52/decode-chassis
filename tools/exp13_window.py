@@ -32,7 +32,11 @@ def window_stats(path: str) -> dict:
         ov = max(0.0, min(l, tb) - max(f, ta))
         tok += 1 * (ta <= f <= tb) + (n - 1) * ov / (l - f)
     itl = [r["itl_ms"] for r in R if ta <= r["first_token_ms"] <= tb and r.get("itl_ms") and r["output_length"] > 1]
-    return dict(window_ms=tb - ta, window_share=(tb - ta) / ends[-1], tok_s=tok / ((tb - ta) / 1e3),
+    # EXP51: TTFT of requests arriving inside the steady window (no start-up burst); additive keys
+    tt = sorted(r["first_token_ms"] - r["arrival_time_ms"] for r in R if ta <= r["arrival_time_ms"] <= tb)
+    pc = (lambda q: tt[min(len(tt) - 1, int(q * len(tt)))] if tt else float("nan"))
+    return dict(win_p50_ttft_ms=pc(0.50), win_p90_ttft_ms=pc(0.90), win_p99_ttft_ms=pc(0.99), n_win_arrivals=len(tt),
+                window_ms=tb - ta, window_share=(tb - ta) / ends[-1], tok_s=tok / ((tb - ta) / 1e3),
                 median_tpot_ms=statistics.median(itl) if itl else float("nan"),
                 p90_tpot_ms=sorted(itl)[int(0.9 * len(itl))] if itl else float("nan"), n=len(R), n_window=len(itl))
 

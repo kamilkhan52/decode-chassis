@@ -162,6 +162,7 @@ def part_b(target: str, trace: str, concs, mean_lengths: bool = False):
                          # EXP49: AISim whole-run TTFT percentiles (used only when GOODPUT_TTFT_MS is set)
                          median_ttft_ms=r.get("median_ttft_ms"), p90_ttft_ms=r.get("p90_ttft_ms"),
                          p99_ttft_ms=r.get("p99_ttft_ms"),
+                         win_p90_ttft_ms=w.get("win_p90_ttft_ms"), win_p99_ttft_ms=w.get("win_p99_ttft_ms"),
                          wholerun_tok_s=r["output_throughput_tok_s"], wholerun_median_tpot_ms=r["median_tpot_ms"]))
         print(json.dumps(rows[-1]), flush=True)
     return rows

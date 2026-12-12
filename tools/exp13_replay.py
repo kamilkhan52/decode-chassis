@@ -159,6 +159,9 @@ def part_b(target: str, trace: str, concs, mean_lengths: bool = False):
         w = r["window"]
         rows.append(dict(run=name, concurrency=conc, median_tpot_ms=w["median_tpot_ms"], p90_tpot_ms=w.get("p90_tpot_ms", float("nan")),
                          output_tok_s=w["tok_s"], window_share=w.get("window_share"),
+                         # EXP49: AISim whole-run TTFT percentiles (used only when GOODPUT_TTFT_MS is set)
+                         median_ttft_ms=r.get("median_ttft_ms"), p90_ttft_ms=r.get("p90_ttft_ms"),
+                         p99_ttft_ms=r.get("p99_ttft_ms"),
                          wholerun_tok_s=r["output_throughput_tok_s"], wholerun_median_tpot_ms=r["median_tpot_ms"]))
         print(json.dumps(rows[-1]), flush=True)
     return rows
@@ -175,7 +178,15 @@ def goodput(target: str, trace: str, mean: bool, c0: int, *, include_runs=False)
         if c not in seen:
             seen[c] = part_b(target, trace, [c], mean)[0]
         return seen[c]
-    ok = lambda c: at(c)["median_tpot_ms"] <= TPOT_MS
+    # EXP49 (2026-12-12): optional TTFT limit for KV-capacity-bound layouts, which queue instead of slowing. Off by default.
+    lim = float(os.environ["GOODPUT_TTFT_MS"]) if os.environ.get("GOODPUT_TTFT_MS") else None
+    pct = os.environ.get("GOODPUT_TTFT_PCT", "p90")
+
+    def ok(c):
+        r = at(c)
+        if not r["median_tpot_ms"] <= TPOT_MS:
+            return False
+        return lim is None or (r.get(f"{pct}_ttft_ms") if r.get(f"{pct}_ttft_ms") is not None else float("inf")) <= lim
     c = max(1, c0)
     if ok(c):
         lo, hi = c, None
@@ -198,6 +209,8 @@ def goodput(target: str, trace: str, mean: bool, c0: int, *, include_runs=False)
     r = at(lo)
     return dict(target=target, trace=trace, mean=mean, concurrency=lo, output_tok_s=r["output_tok_s"],
                 median_tpot_ms=r["median_tpot_ms"], p90_tpot_ms=r["p90_tpot_ms"], n_runs=len(seen),
+                **({"ttft_limit": f"{pct}<={lim:g}ms", "p90_ttft_ms": r.get("p90_ttft_ms"), "p99_ttft_ms": r.get("p99_ttft_ms")}
+                   if lim is not None else {}),
                 # True when the bracket stopped at an empty steady window (trace length), not at a TPOT failure
                 window_capped=bool(hi in seen and seen[hi]["median_tpot_ms"] != seen[hi]["median_tpot_ms"]),
                 **({"selected": r, "runs": seen} if include_runs else {}))

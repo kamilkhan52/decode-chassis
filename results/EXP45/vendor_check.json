@@ -1,0 +1,200 @@
+{
+ "source": "https://nvidia.github.io/TensorRT-LLM/1.2.1/developer-guide/perf-overview.html",
+ "provenance": "[vendor spec] page numbers; [model] model/gpu_baseline.py decode, prefill FLOPs from data/workloads.yaml",
+ "fit_on_r1": {
+  "eta": 0.96,
+  "F_flops": 1300000000000000.0,
+  "r1_residuals": {
+   "deepseek_v3|1024/1024": 0.763891470300003,
+   "deepseek_v3|1024/8192": 1.044224395252369,
+   "deepseek_v3|1024/32768": 1.0618944260588086,
+   "deepseek_v3|8192/1024": 1.1631630185106265
+  }
+ },
+ "qwen3_vendor_over_predicted": {
+  "min": 0.7617336698288103,
+  "max": 1.1842121262935192,
+  "geomean": 0.9605328955045725
+ },
+ "ratio_check": {
+  "1024/1024": {
+   "vendor_b300": 1.346840886536553,
+   "vendor_b200": 1.1156852527357999,
+   "model_decode": 1.1501670819754493,
+   "vendor_over_model": 1.1709958558571423
+  },
+  "1024/8192": {
+   "vendor_b300": 0.7919807538091419,
+   "vendor_b200": 0.9179280983916746,
+   "model_decode": 0.9077155320488142,
+   "vendor_over_model": 0.8724988455596369
+  },
+  "1024/32768": {
+   "vendor_b300": 0.8828663298116675,
+   "vendor_b200": 0.8260869565217391,
+   "model_decode": 0.9224914821533255,
+   "vendor_over_model": 0.957045508703058
+  },
+  "8192/1024": {
+   "vendor_b300": 1.1618535930154466,
+   "vendor_b200": 1.2908163265306123,
+   "model_decode": 0.8683747468888083,
+   "vendor_over_model": 1.3379633587666004
+  }
+ },
+ "rows": {
+  "deepseek_v3|1024/1024": {
+   "model": "deepseek_v3",
+   "isl": 1024,
+   "osl": 1024,
+   "vendor": 6046,
+   "vendor_b200": 5757,
+   "decode_model": 15311.20657071448,
+   "layout": "tp4 ep4 dp=True",
+   "batch": 7344.64452413479,
+   "kv_limited": true,
+   "tok_s_user": 8.338705308555781,
+   "prefill_flops_per_out_tok": 75807719424.0,
+   "predicted": 7914.7368900788415,
+   "vendor_over_predicted": 0.763891470300003,
+   "prefill_share_of_time": 0.4615370411368301,
+   "vendor_over_decode_model": 0.39487417089415383
+  },
+  "deepseek_v3|1024/8192": {
+   "model": "deepseek_v3",
+   "isl": 1024,
+   "osl": 8192,
+   "vendor": 6235,
+   "vendor_b200": 4228,
+   "decode_model": 6502.74966917536,
+   "layout": "tp4 ep4 dp=True",
+   "batch": 1632.143227585509,
+   "kv_limited": true,
+   "tok_s_user": 15.936713296406278,
+   "prefill_flops_per_out_tok": 9475964928.0,
+   "predicted": 5970.938840681958,
+   "vendor_over_predicted": 1.044224395252369,
+   "prefill_share_of_time": 0.04352339003195016,
+   "vendor_over_decode_model": 0.9588251612322461
+  },
+  "deepseek_v3|1024/32768": {
+   "model": "deepseek_v3",
+   "isl": 1024,
+   "osl": 32768,
+   "vendor": 2177,
+   "vendor_b200": 1472,
+   "decode_model": 2143.5389585450134,
+   "layout": "tp4 ep4 dp=True",
+   "batch": 445.12997115968426,
+   "kv_limited": true,
+   "tok_s_user": 19.262140025849195,
+   "prefill_flops_per_out_tok": 2368991232.0,
+   "predicted": 2050.109640446908,
+   "vendor_over_predicted": 1.0618944260588086,
+   "prefill_share_of_time": 0.0037359167406595365,
+   "vendor_over_decode_model": 1.0156101858198552
+  },
+  "deepseek_v3|8192/1024": {
+   "model": "deepseek_v3",
+   "isl": 8192,
+   "osl": 1024,
+   "vendor": 1489,
+   "vendor_b200": 1176,
+   "decode_model": 5095.016335076546,
+   "layout": "tp4 ep4 dp=True",
+   "batch": 1632.143227585509,
+   "kv_limited": true,
+   "tok_s_user": 12.486689278155557,
+   "prefill_flops_per_out_tok": 749739180032.0,
+   "predicted": 1280.1301075635913,
+   "vendor_over_predicted": 1.1631630185106265,
+   "prefill_share_of_time": 0.7382797670607715,
+   "vendor_over_decode_model": 0.2922463643048614
+  },
+  "qwen3_235b|1024/1024": {
+   "model": "qwen3_235b",
+   "isl": 1024,
+   "osl": 1024,
+   "vendor": 8143,
+   "vendor_b200": 6423,
+   "decode_model": 17610.445782961997,
+   "layout": "tp2 ep2 dp=True",
+   "batch": 1753.4534055019947,
+   "kv_limited": true,
+   "tok_s_user": 20.086585395088175,
+   "prefill_flops_per_out_tok": 44712329216.0,
+   "predicted": 10690.08804853018,
+   "vendor_over_predicted": 0.7617336698288103,
+   "prefill_share_of_time": 0.3676759509030065,
+   "vendor_over_decode_model": 0.4623960177020791
+  },
+  "qwen3_235b|1024/8192": {
+   "model": "qwen3_235b",
+   "isl": 1024,
+   "osl": 8192,
+   "vendor": 4938,
+   "vendor_b200": 3881,
+   "decode_model": 5902.6468757357625,
+   "layout": "tp4 ep4 dp=True",
+   "batch": 923.3126246675532,
+   "kv_limited": true,
+   "tok_s_user": 25.571606920726605,
+   "prefill_flops_per_out_tok": 5589041152.0,
+   "predicted": 5531.7761640771805,
+   "vendor_over_predicted": 0.892660847715946,
+   "prefill_share_of_time": 0.02378255740360005,
+   "vendor_over_decode_model": 0.8365738462686675
+  },
+  "qwen3_235b|1024/32768": {
+   "model": "qwen3_235b",
+   "isl": 1024,
+   "osl": 32768,
+   "vendor": 1922,
+   "vendor_b200": 1216,
+   "decode_model": 1977.3964309215853,
+   "layout": "tp4 ep1 dp=False",
+   "batch": 255.9611075012089,
+   "kv_limited": true,
+   "tok_s_user": 30.901513909291808,
+   "prefill_flops_per_out_tok": 1397260288.0,
+   "predicted": 1894.4353135874946,
+   "vendor_over_predicted": 1.014550344482497,
+   "prefill_share_of_time": 0.0020361686398927947,
+   "vendor_over_decode_model": 0.9719851669319706
+  },
+  "qwen3_235b|8192/1024": {
+   "model": "qwen3_235b",
+   "isl": 8192,
+   "osl": 1024,
+   "vendor": 1730,
+   "vendor_b200": 1518,
+   "decode_model": 4424.383520366439,
+   "layout": "tp4 ep4 dp=True",
+   "batch": 923.3126246675532,
+   "kv_limited": true,
+   "tok_s_user": 19.167434310602985,
+   "prefill_flops_per_out_tok": 446013898752.0,
+   "predicted": 1728.5328407544466,
+   "vendor_over_predicted": 1.0008487887594388,
+   "prefill_share_of_time": 0.5930382087890468,
+   "vendor_over_decode_model": 0.3910149271726599
+  },
+  "qwen3_235b|32768/1024": {
+   "model": "qwen3_235b",
+   "isl": 32768,
+   "osl": 1024,
+   "vendor": 383,
+   "vendor_b200": 326,
+   "decode_model": 1322.063534546936,
+   "layout": "tp4 ep1 dp=False",
+   "batch": 255.9611075012089,
+   "kv_limited": true,
+   "tok_s_user": 20.660381531451094,
+   "prefill_flops_per_out_tok": 2995236372480.0,
+   "predicted": 323.42178524953687,
+   "vendor_over_predicted": 1.1842121262935192,
+   "prefill_share_of_time": 0.7451728421783295,
+   "vendor_over_decode_model": 0.28969863398528123
+  }
+ }
+}

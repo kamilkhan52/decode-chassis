@@ -140,3 +140,91 @@ https://nvidia.github.io/TensorRT-LLM/1.2.1/developer-guide/perf-overview.html].
 per-user-speed limit, so they bound from above what the B300 does at 35 tok/s per user. Part 2 (next session): compare
 with the analytical model's and AISim's B300 Qwen3 rates at the same lengths, FP4 and FP8; if our B300 is far below the
 vendor bound at equal settings, the 1.03–1.14× parity is flattered.
+
+### Review check (b), part 2: our B300 Qwen3 reference against NVIDIA's numbers (2026-12-11 23:30, Claude Opus 5.5)
+NVIDIA's page has both models in the same benchmark (B300 beta, DEP4, FP4, `trtllm-bench throughput` at maximum load,
+prefill on the same GPUs, no MTP): DeepSeek-R1-0528 6,046 / 6,235 / 2,177 / 1,489 output tok/s per GPU at 1k/1k, 1k/8k,
+1k/32k, 8k/1k; Qwen3-235B 8,143 / 4,938 / 1,922 / 1,730 (and 383 at 32k/1k) [vendor spec, page of 2026-04-16]. Absolute
+levels are not comparable with a disaggregated decode reference at 35 tok/s per user (our measured R1 decode is 5,660 per
+GPU at 8k/1k against the page's aggregated 1,489), but the Qwen3 ÷ R1 relation inside one benchmark is. The evaluator's
+B300 Qwen3 reference (30,653 tok/s per server, FP8, 35 tok/s per user) is our step model (19,830) times R1's measured ÷
+model factor (1.546); AISim's own B300 is lower still (check (c) below).
+That factor transfers only if the model gets the Qwen3 ÷ R1 relation right.
+
+Method (`tools/exp45_vendor_check.py` → `results/EXP45/vendor_check.json`): our model's decode-only maximum throughput (FP4,
+no MTP, layouts of ≤ 4 GPUs) plus prefill FLOPs per output token from each model's shape; two shared constants (decode
+efficiency 0.96, effective prefill rate 1.30 PFLOP/s per GPU) fitted on the R1 column only; the Qwen3 column predicted with
+them. **Result: NVIDIA's Qwen3 numbers ÷ predicted = 0.76–1.18 over five lengths, geometric mean 0.96; 1.00 at 8k/1k, 0.89
+at 1k/8k, 1.01 at 1k/32k** (R1's own residuals 0.76–1.16, so the check resolves about ±15–20 %; the same Qwen3 ÷ R1 ratios
+differ by up to 0.13–0.24 between the page's B300 and B200 columns). Reading: the B300 does not do relatively better on
+Qwen3 than our model says, so transferring R1's factor does not understate the B300 and does not flatter the chassis's
+Qwen3 parity; if anything the reference is ~4 % generous to the GPU. Caveats: B300 numbers are beta; FP4 on the page, FP8
+in the reference; no per-user-speed limit on the page, so the 35 tok/s operating point itself stays model-plus-AISim only.
+**Check (b) passes** [vendor spec, model].
+
+### Review check (c), preregistered 2026-12-11 23:35 PT before any run
+Question: the steady ratio that the EXP45 adjustments multiply is set at 8k in / 1k out (356 chassis sequences), but the
+replays ran shorter requests. Does AISim, run at exactly 8k / 1k on both sides, give the same chassis ÷ B300 rate as the
+step model? Method (`tools/exp45_fixed8k.py`): AISim goodput (median TPOT ≤ 28.6 ms, same bracket and window rule as
+every replay) with all requests 8,192 in / 1,024 out, for the HBM3E arm B tables (`results/EXP45/work_B_hbm3e/t_slowest.json`,
+`t_balanced.json`) and the B300 (EXP17 settings, DEP8, FP8). Compare AISim chassis ÷ AISim B300 with the model's
+12,469 ÷ 19,830 = 0.629 (both uncorrected). Rule: within ±10 % → the steady ratio stands and the review's item 4 is closed;
+AISim lower by more than 10 % → multiply the EXP45 Qwen3 numbers by AISim ÷ model and report them as the corrected values;
+higher by more than 10 % → report, do not raise the claimed numbers (asymmetric on purpose). Also run the GDDR7 chiplet arm B
+table if time allows (same rule). Budget: ≤ 2 CPU-h on the Mac, no GPU.
+
+### Review check (d), preregistered 2026-12-11 23:50 PT before any run: AISim's own B300 against NVIDIA's numbers
+Why: check (c)'s first runs show AISim's native B300 on Qwen3-235B FP8 at 0.39–0.60× our step model at matched lengths
+(Bailian chat means 1,889 / 371: 19,882 vs 51,156 tok/s per server; coding 5,501 / 847: 14,100 vs 26,682; 8k / 1k: 11,816
+vs 19,830), with a fixed step floor of ~18 ms against the model's 10.5 ms. The claimed numbers use the stronger (model ×
+1.546) reference, so this cannot flatter the chassis directly, but the B300 traffic factors in every Qwen3 adjustment come
+from AISim's B300. If AISim's B300 is far too slow, its traffic losses may be wrong too. Method
+(`tools/exp45_aisim_vendor.py` → `results/EXP45/aisim_vendor.json`): AISim B300 decode, 4 GPUs (attention data parallel 4,
+expert parallel 4, trtllm 1.4.0rc2), synthetic 1,024 in / 8,192 out (prefill ≈ 2–4 % of GPU time on the page's numbers, so
+decode-only is comparable), concurrency 256 / 512 / 1,024 / 1,500 with 1,500 requests (the page's count), whole-run output
+tok/s per GPU, best over concurrency; models nvidia/Qwen3-235B-A22B-NVFP4 and nvidia/DeepSeek-R1-NVFP4 (FP4 as on the page).
+Compare with the page: B300 Qwen3 4,938, R1 6,235. Reading rule: AISim ÷ page within 0.8–1.25 on both → AISim's B300 is
+plausible and the traffic factors stand; Qwen3 below 0.8 while R1 is within → AISim's Qwen3 B300 profile is pessimistic,
+and the Qwen3 adjustments are flagged as possibly flattering the chassis (they would then need a B300 traffic factor from
+another source before any parity claim). Budget ≤ 1 CPU-h.
+
+### Result, check (c) (2026-12-11 23:06 PT): AISim at exactly 8k / 1k
+| | AISim goodput, tok/s per server (concurrency) | step model | AISim ÷ model |
+|---|---|---|---|
+| B300 (DEP8, FP8, AISim's own trtllm model) | 11,816 (338) | 19,830 (567) | 0.60 |
+| HBM3E per chip, slowest-group table | 15,074 (433) | 12,469 (356) | 1.21 |
+| GDDR7 via chiplets, slowest-group table | 12,425 (356) | 9,980 | 1.24 |
+
+**AISim's chassis ÷ B300 at 8k / 1k: HBM3E 1.28 (model 0.63), chiplets 1.05 (model 0.50), about 2.0× the model's ratio.**
+Preregistered rule: AISim higher by more than 10 % → report, do not raise the claimed numbers. The 8k capacity limit does not
+hurt the chassis in AISim; the review's item 4 is closed. Two causes, neither a chassis advantage that should be claimed:
+(1) the chassis tables' step time at the model's operating point is 26.5 ms against the evaluator's 28.6 ms (the evaluator
+carries ~2 ms per step that the table leaves out), so AISim fits 21–24 % more sequences; it cancels in every trace ÷ steady
+adjustment, because both runs use the same table. (2) AISim's own B300 step is 20–23 % slower than our model's at 8k, FP8,
+DEP8 (28.4 vs 23.7 ms at 338 sequences, 35.1 vs 28.6 ms at 567; floor ~18 vs 10.5 ms), and on a flat TPOT curve that costs
+40 % of the batch at the 28.6 ms target. At matched trace mean lengths AISim's B300 is 0.39× the model on Bailian chat
+(19,882 vs 51,156) and 0.53× on coding (14,100 vs 26,682). The evaluator's reference (model × 1.546) is therefore 1.7–2.6×
+AISim's B300: GPU-favourable [sim, AISim; model; `results/EXP45/fixed8k.json`, `tools/exp45_fixed8k.py`].
+
+### Result, check (d) (2026-12-11 23:07 PT): AISim's B300 against NVIDIA at maximum load
+AISim B300, 4 GPUs, attention DP 4 + EP 4, FP4, 1k / 8k, 1,500 requests, whole-run output tok/s per GPU, best over
+concurrency: **Qwen3-235B 4,479 (page 4,938, 0.91); DeepSeek-R1 6,121 (page 6,235, 0.98)**. Both inside the preregistered
+0.8–1.25 band: AISim's B300 is plausible at maximum load, and the B300 traffic factors in the EXP45 adjustments stand.
+AISim is ~8 % relatively weaker on Qwen3 than on R1 there; at 1k / 8k FP4 its step times are 0.95× our model's on R1 and
+1.08–1.14× on Qwen3 (B = 256 / 512: 30.3 / 37.9 ms vs 32.0 / 37.0 on R1; 24.7 / 33.2 vs 22.8 / 29.1 on Qwen3). So the large
+AISim-vs-model gap of check (c) is specific to the latency-bound point (per-step floor), not to bandwidth or compute at
+load [sim, AISim; vendor spec; `results/EXP45/aisim_vendor.json`, `tools/exp45_aisim_vendor.py`].
+
+### Sensitivity: if the B300's simulated traffic loss were an artefact
+EXP17 traced the B300's larger traffic loss (Mooncake 24–39 %, Bailian 8k 16 %) to attention-data-parallel imbalance, a real
+effect that the chassis is also charged for (slowest group). As a bound, if the B300 lost nothing to traffic (factor 1),
+HBM3E per chip on Qwen3 traffic would be 1.143 × its own factor 0.679 / 0.836 = **0.78 (Mooncake chat) / 0.96 (Bailian
+coding)** at a seller's margin of 0.5, instead of 1.03 / 1.14 [model × sim].
+
+### Review closed (2026-12-11 23:10 PT)
+Checks (b), (c), (d) done. The B300 reference is not understated (vendor ratio check, geometric mean 0.96; AISim's own B300
+is 0.4–0.6× the reference at the operating point and matches NVIDIA at maximum load). **Final wording: on Qwen3-235B
+traffic, HBM3E per chip reaches about parity with an HGX B300 per four-year $ (1.03–1.14×) at a seller's margin of 0.5;
+0.86–0.95× at 0.65; 0.78–0.96× if the B300's simulated traffic loss is set to zero. Against 0.66× on DeepSeek-R1.**
+Parity, not lower cost: the research question's "match at lower cost" holds only at the optimistic margin on Qwen3-class
+(grouped-query attention, 22B active) models.

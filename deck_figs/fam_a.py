@@ -351,16 +351,25 @@ def answer_bar_rows():
     check("H100 stress high", stress[1], 0.40, 0.01)
     check("H100 stress unstressed", stress[2], 0.71, 0.01)
 
-    # Experiment 35 (fourth search, final): best design per family, search score x real-DeepSeek-R1-traffic factor
-    # at its best layout [sim, AISim hook]; supersedes the experiment 30/31 rows of fig_answer.
-    e35 = load("EXP35/analysis.json")
-    t35 = e35["test2_3"]
-    assert t35["top_family"] == "gddr7"
-    g35, c35 = t35["top_corrected"], t35["others"]["custom_dram"]
-    check("EXP35 GDDR7 real traffic", g35, 0.5818, 0.0005)
-    check("EXP35 custom 1x2 real traffic", c35, 0.4831, 0.0005)
-    assert e35["hook_best"]["gddr7"]["corrected"] == g35 and e35["hook_best"]["custom_dram"]["corrected"] == c35
-    assert e35["hook_best"]["custom_dram"]["design"]["logic_split"] == "1x2"
+    # Current search standing (Phase 7 synthesis, 11 Dec): the fifth search's seeds on evaluator v5.7, replayed on real
+    # DeepSeek-R1 traffic [sim, AISim hook, corrected_r1]; supersedes the experiment 35 rows (0.58 / 0.48, v5.4).
+    rc = load("PHASE7/rack_carryover.json")["designs"]
+    hbm3e_r1, fan_r1, g7_r1 = (rc[k]["over_b300_r1_traffic"] for k in ("hbm3e", "gddr7_fanout", "gddr7"))
+    check("HBM3E per chip on R1 traffic", hbm3e_r1, 0.661, 0.001)
+    check("GDDR7 via chiplets on R1 traffic", fan_r1, 0.550, 0.001)
+    check("GDDR7 on the chip on R1 traffic", g7_r1, 0.469, 0.001)
+    # Experiment 45 (and its review): the HBM3E design on Qwen3-235B traffic, the two qualified replays, at a seller's
+    # margin of 0.5 and 0.65 [sim x model, results/EXP45/review_margin.json].
+    mg = load("EXP45/review_margin.json")["by_family"]["hbm3e"]
+    q = [k for k in mg["0.5"]["traffic"] if "unqualified" not in k]
+    assert sorted(q) == ["bailian_coding_8k", "mooncake_chat"], q
+    # Low end from the replay file itself (factor at full precision: 1.0252); review_margin.json rounds it to 1.0249.
+    qw = [load("EXP45/hbm3e.json")["corrected_qwen3"], mg["0.5"]["traffic"]["bailian_coding_8k"]]
+    q65 = [mg["0.65"]["traffic"][k] for k in q]
+    check("Qwen3 HBM3E low at 0.5", min(qw), 1.025, 0.002)
+    check("Qwen3 low matches review file", mg["0.5"]["traffic"]["mooncake_chat"], qw[0], 0.001)
+    check("Qwen3 HBM3E high at 0.5", max(qw), 1.136, 0.002)
+    check("Qwen3 HBM3E high at 0.65", max(q65), 0.948, 0.002)
 
     P = [("HGX B300", "b300", [1.0], ORANGE, "1.00× (reference)"),
          ("DeepSeek-R1, model", "bar", [r1["per_usd"]], BLUE, f"{r1['per_usd']:.2f}×"),
@@ -373,8 +382,11 @@ def answer_bar_rows():
           f"{stress[0]:.2f}–{stress[1]:.2f}× ({stress[2]:.2f}× unstressed)"),
          ("V3.2, 128k context", "bar", [v32_4y], BLUE, f"{v32_4y:.2f}×"),
          ("V3.2 128k, NAND tier", "range", [min(tier), max(tier)], TEAL, f"{min(tier):.2f}–{max(tier):.2f}×"),
-         ("Search: GDDR7", "bar", [g35], BLUE, f"{g35:.2f}×"),
-         ("Search: custom memory", "bar", [c35], VIOLET, f"{c35:.2f}×")]
+         ("HBM3E per chip, R1", "bar", [hbm3e_r1], AMBER, f"{hbm3e_r1:.2f}×"),
+         ("GDDR7 via chiplets, R1", "bar", [fan_r1], BLUE, f"{fan_r1:.2f}×"),
+         ("GDDR7 on the chip, R1", "bar", [g7_r1], BLUE, f"{g7_r1:.2f}×"),
+         ("HBM3E per chip, Qwen3", "range", [min(qw), max(qw)], AMBER,
+          f"{min(qw):.2f}–{max(qw):.2f}×, seller's margin 0.5")]
     return P, F
 
 
@@ -382,7 +394,7 @@ def fig_answer_bars():
     P, F = answer_bar_rows()
     apply()
     n_p, n_f = len(P), len(F)
-    fig, (axp, axf) = plt.subplots(2, 1, figsize=(17, 7.0), sharex=True,
+    fig, (axp, axf) = plt.subplots(2, 1, figsize=(17, 8.2), sharex=True,
                                    gridspec_kw=dict(height_ratios=[n_p + 0.6, n_f + 1.3], hspace=0.38))
     H = 0.66
     XMAX = 1.95
@@ -390,7 +402,7 @@ def fig_answer_bars():
                             (axf, F, "Per four-year dollar (purchase + energy and facility)")):
         ys = np.arange(len(rows))[::-1].astype(float)
         if rows is F:   # extra air above the two search rows (search score basis, see aside)
-            ys[-2:] -= 0.55
+            ys[-4:] -= 0.55
         for y, (label, kind, v, col, txt) in zip(ys, rows):
             if kind in ("b300", "bar"):
                 ax.barh(y, v[0], height=H, color=col, zorder=3)
@@ -409,9 +421,9 @@ def fig_answer_bars():
             ax.text(xr + 0.025, y, txt, va="center", ha="left", fontsize=25, color=INK, zorder=6,
                     bbox=dict(boxstyle="square,pad=0.12", fc=SURFACE, ec="none"))
         if rows is F:
-            yd = (ys[-3] + ys[-2]) / 2
+            yd = (ys[-5] + ys[-4]) / 2
             ax.axhline(yd, color=MUTED, lw=1.3, zorder=1)
-            ax.text(1.06, (ys[-1] + ys[-2]) / 2, "search's best designs,\nreal DeepSeek-R1 traffic", ha="left",
+            ax.text(1.06, (ys[-3] + ys[-4]) / 2, "search's best designs,\nreal traffic (replayed)", ha="left",
                     va="center", fontsize=24, color=INK2, style="italic", linespacing=1.0, zorder=6,
                     bbox=dict(boxstyle="square,pad=0.1", fc=SURFACE, ec="none"))
         ax.set_yticks(ys, [r[0] for r in rows], fontsize=25)

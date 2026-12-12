@@ -1,0 +1,83 @@
+{
+ "source": "https://nvidia.github.io/TensorRT-LLM/1.2.1/developer-guide/perf-overview.html (B300 beta, DEP4, FP4, 1k/8k)",
+ "qwen3": {
+  "runs": {
+   "256": {
+    "wholerun_tok_s": 10158.08444856287,
+    "wholerun_per_gpu": 2539.5211121407174,
+    "window_tok_s": 10341.978814963784,
+    "window_per_gpu": 2585.494703740946,
+    "median_tpot_ms": 24.744622979855922,
+    "window_share": 0.6705885912397033
+   },
+   "512": {
+    "wholerun_tok_s": 15168.905442749196,
+    "wholerun_per_gpu": 3792.226360687299,
+    "window_tok_s": 15410.589698430422,
+    "window_per_gpu": 3852.6474246076054,
+    "median_tpot_ms": 33.20546142033947,
+    "window_share": 0.3366327665984272
+   },
+   "1024": {
+    "wholerun_tok_s": 17914.156226455703,
+    "wholerun_per_gpu": 4478.539056613926,
+    "window_tok_s": 21825.775351334625,
+    "window_per_gpu": 5456.443837833656,
+    "median_tpot_ms": 50.41903384458558,
+    "window_share": 0.001212557290038704
+   },
+   "1500": {
+    "wholerun_tok_s": 17914.1676844376,
+    "wholerun_per_gpu": 4478.5419211094,
+    "window_tok_s": NaN,
+    "window_per_gpu": NaN,
+    "median_tpot_ms": 50.41903384458558,
+    "window_share": 0.0
+   }
+  },
+  "best_per_gpu": 4478.5419211094,
+  "page": 4938,
+  "aisim_over_page": 0.9069546215288377,
+  "aisim_over_page_b200": 1.153965967819995
+ },
+ "r1": {
+  "runs": {
+   "256": {
+    "wholerun_tok_s": 8271.538607574948,
+    "wholerun_per_gpu": 2067.884651893737,
+    "window_tok_s": 8442.1236002907,
+    "window_per_gpu": 2110.530900072675,
+    "median_tpot_ms": 30.313257488462934,
+    "window_share": 0.66889822200168
+   },
+   "512": {
+    "wholerun_tok_s": 13312.992277723712,
+    "wholerun_per_gpu": 3328.248069430928,
+    "window_tok_s": 13514.304967554615,
+    "window_per_gpu": 3378.576241888654,
+    "median_tpot_ms": 37.87012542265901,
+    "window_share": 0.3367053460919506
+   },
+   "1024": {
+    "wholerun_tok_s": 17113.986499475872,
+    "wholerun_per_gpu": 4278.496624868968,
+    "window_tok_s": 20719.783261682795,
+    "window_per_gpu": 5179.945815420699,
+    "median_tpot_ms": 50.70342802234159,
+    "window_share": 0.0007994366375379305
+   },
+   "1500": {
+    "wholerun_tok_s": 24482.861311688514,
+    "wholerun_per_gpu": 6120.715327922128,
+    "window_tok_s": NaN,
+    "window_per_gpu": NaN,
+    "median_tpot_ms": 61.07448413343911,
+    "window_share": 0.0
+   }
+  },
+  "best_per_gpu": 6120.715327922128,
+  "page": 6235,
+  "aisim_over_page": 0.9816704615753213,
+  "aisim_over_page_b200": 1.4476620926968138
+ }
+}

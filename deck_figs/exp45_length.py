@@ -42,7 +42,7 @@ def main(name="exp45_length"):
             if v:
                 ax.bar(x, v, w * 0.92, color=col, edgecolor=HBM if "hbm" in k else BLUE, linewidth=2)
                 bd = bounds.get((lab, k))
-                ax.text(x, max(v, bd or 0) + 0.04, f"{v:.2f}", ha="center", va="bottom", fontsize=18, color=INK)
+                ax.text(x, (bd if bd and 0 < bd - v < 0.2 else v) + 0.04, f"{v:.2f}", ha="center", va="bottom", fontsize=18, color=INK)
                 if bd:
                     ax.plot([x - w * 0.42, x + w * 0.42], [bd, bd], color=INK, lw=4, solid_capstyle="butt")
             else:

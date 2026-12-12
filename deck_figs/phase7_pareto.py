@@ -16,9 +16,9 @@ def main(name="phase7_pareto"):
     w = 0.36
     for i, p in enumerate(pts):
         d = p["raw"]
-        for j, (v, col) in enumerate([(p["r1"], HBM_L), (p["qwen3"], HBM)]):
+        for j, (v, col, hat) in enumerate([(p["r1"], "white", "//"), (p["qwen3"], HBM, None)]):   # r27: model by hatch
             x = i + (j - 0.5) * w
-            ax.bar(x, v, w * 0.92, color=col, edgecolor=HBM, linewidth=2)
+            ax.bar(x, v, w * 0.92, color=col, edgecolor=HBM, linewidth=2, hatch=hat)
             ax.text(x, v + 0.03, f"{v:.2f}", ha="center", va="bottom", fontsize=20, color=INK)
     n = len(pts)
     ax.bar(n, 1.0, 0.5, color=ORANGE, edgecolor=ORANGE)
@@ -30,7 +30,7 @@ def main(name="phase7_pareto"):
     ax.set_ylim(0, 1.85)
     ax.set_yticks([0, 0.5, 1.0, 1.5])
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(facecolor=HBM_L, edgecolor=HBM, linewidth=2, label="DeepSeek-R1"),
+    ax.legend(handles=[Patch(facecolor="white", edgecolor=HBM, hatch="//", linewidth=2, label="DeepSeek-R1"),
                        Patch(facecolor=HBM, edgecolor=HBM, linewidth=2, label="Qwen3-235B")],
               loc="upper left", fontsize=20, ncol=2, frameon=False)
     save(fig, name)

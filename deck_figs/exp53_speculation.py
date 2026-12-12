@@ -6,7 +6,7 @@ Run: python3 -B deck_figs/exp53_speculation.py
 """
 import json
 
-from style import BLUE, HBM, HBM_L, INK, INK2, ORANGE, RES, apply, plt, save
+from style import BLUE, HBM, HBM_L, INK, INK2, ORANGE, ORANGE_L, RES, apply, plt, save
 
 
 def main(name="exp53_speculation"):
@@ -28,8 +28,8 @@ def main(name="exp53_speculation"):
     l.set_ylim(0, 100)
     l.set_title("Qwen3-235B coding, 35 tok/s per user", fontsize=22, color=INK2, loc="left")
     from matplotlib.patches import Patch
-    l.legend(handles=[Patch(facecolor="white", edgecolor=INK, hatch="//", label="without speculation"),
-                      Patch(facecolor=INK2, edgecolor=INK2, label="with, both sides")], loc="upper right", fontsize=18,
+    l.legend(handles=[Patch(facecolor="white", edgecolor=INK, hatch="//", label="hatched: without"),
+                      Patch(facecolor=INK2, edgecolor=INK2, label="solid: with, both sides")], loc="upper right", fontsize=18,
              frameon=False)
     rows = [(k, v) for k, v in a.items() if k.split("|")[0] in ("b300", "gb300") or "qwen35" in k]
     rows.sort(key=lambda kv: (kv[0].split("|")[2] != "deepseek_v3", kv[0]))
@@ -37,11 +37,11 @@ def main(name="exp53_speculation"):
     for k, v in rows:
         hw, fw, mk, pr = k.split("|")
         labs.append(f"{'R1' if mk == 'deepseek_v3' else 'Qwen3.5'} {hw.upper()} {pr.upper()}"
-                    + ("" if fw.endswith("trt") else " SGL"))
+                    + ("" if fw.endswith("trt") else " SGLang"))
         vals.append(v["alpha_match"])
-        cols.append(ORANGE if mk == "deepseek_v3" else HBM)
+        cols.append(ORANGE if mk == "deepseek_v3" else ORANGE_L)   # r27: GPU runs in GPU colours
     y = range(len(rows))
-    r.barh(list(y), vals, 0.7, color=cols)
+    r.barh(list(y), vals, 0.7, color=cols, edgecolor=ORANGE, linewidth=2)
     for i, v in zip(y, vals):
         r.text(v + 0.01, i, f"{v:.2f}", va="center", fontsize=19, color=INK)
     r.axvline(0.6, color=INK, lw=2, ls="--")

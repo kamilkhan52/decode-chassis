@@ -26,14 +26,14 @@ def main(name="exp52_llama_check"):
         for j, (k, _, col, hatch) in enumerate(series):
             x = i + (j - 1) * w
             a.bar(x, r[k], w * 0.92, color=col, edgecolor=ORANGE, linewidth=2, hatch=hatch)
-            a.text(x, r[k] + 0.25, f"{r[k]:.1f}", ha="center", va="bottom", fontsize=17, color=INK)
+            a.text(x, r[k] + 0.25, f"{r[k]:.1f}", ha="center", va="bottom", fontsize=20, color=INK)
     a.set_xticks(range(len(pts)), [f"{r['tp']} GPU{'s' if r['tp'] > 1 else ''}" for r in pts], fontsize=22)
     a.set_ylabel("ms per output token", fontsize=24)
     a.set_ylim(0, 22)
     a.set_title("B200, Llama-70B FP8, TensorRT-LLM, 4 requests", fontsize=22, color=INK2, loc="left")
     from matplotlib.patches import Patch
     a.legend(handles=[Patch(facecolor=c, edgecolor=ORANGE, hatch=h, linewidth=2, label=l) for _, l, c, h in series],
-             loc="upper right", fontsize=18, frameon=False)
+             loc="upper right", fontsize=20, frameon=False)
     labs = ["Llama-fitted\nmodel (used)", "old: R1-fitted\n× R1 uplift", "bound: Llama-\nfitted × R1 uplift"]
     vals = [rf["C_trt"] / 8, rf["A"] / 8, rf["reference"] / 8]
     for i, (val, col, hatch) in enumerate(zip(vals, [ORANGE, "white", ORANGE_L], [None, "//", "xx"])):

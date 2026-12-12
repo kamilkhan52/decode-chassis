@@ -1,6 +1,6 @@
 # EXP56: Qwen3.5 reference hygiene (MoE layouts, in-range factors) and the held-out re-score
 
-Preregistered 2026-12-12 03:09 PT (Claude Opus 5.5, research session), before any EXP56 computation.
+Preregistered 2026-12-12 03:01 PT (Claude Opus 5.5, research session), before any EXP56 computation.
 
 ## Question
 The EXP55 review found two flaws in how the Qwen3.5-397B B300 reference is built, which enters the evaluator as a held-out

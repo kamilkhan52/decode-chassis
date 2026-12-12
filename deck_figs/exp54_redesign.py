@@ -18,6 +18,7 @@ def main(name="exp54_redesign"):
         for i, fb in enumerate(fbs):
             v = s.get(f"{fam}|{fb}")
             if not v:
+                ax.text(i + (j - 0.5) * w, 0.03, "none", ha="center", va="bottom", fontsize=19, color=INK, rotation=90)
                 continue
             y = min(v["proxy_chat"], v["proxy_coding"])
             x = i + (j - 0.5) * w
@@ -29,7 +30,7 @@ def main(name="exp54_redesign"):
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
     ax.set_xticks(list(range(n)) + [n + 0.2], [f"{int(f)}" for f in fbs] + ["HGX\nB300"], fontsize=19)
     ax.set_xlabel("chip compute per byte of memory bandwidth (FLOP/byte)", fontsize=21)
-    ax.set_ylabel("tokens per four-year $\n(B300 = 1), worse window", fontsize=21)
+    ax.set_ylabel("tokens per four-year $ (B300 = 1),\nlower of chat and coding", fontsize=21)
     ax.set_ylim(0, 1.35)
     ax.legend(loc="upper right", fontsize=19, frameon=False, ncol=2)
     save(fig, name)

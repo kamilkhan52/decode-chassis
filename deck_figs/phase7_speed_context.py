@@ -30,7 +30,7 @@ def panel(ax, groups, title, held=(), whisk=None):
                 else:
                     ax.bar(x, v, w * 0.92, color=col, edgecolor=edge, linewidth=2)
                 top = max(v, (whisk or {}).get((gi, k), (0, 0))[1])
-                ax.text(x, top + 0.07, f"{v:.2f}", ha="center", va="bottom", fontsize=18, color=INK, rotation=90)
+                ax.text(x, top + 0.10, f"{v:.2f}", ha="center", va="bottom", fontsize=21, color=INK, rotation=90)
         ax.bar(gi + 1.5 * w, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE)
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
     ax.set_xticks(range(len(groups)), [g[0] for g in groups], fontsize=20)
@@ -58,9 +58,9 @@ def main(name="phase7_speed_context"):
     ctx = [(f"{c}k in", {k: r[k]["qwen3"][f"ctx{c}k|u35"]["steady"] for k, *_ in FAMS}) for c in (2, 8, 32, 128)]
     fig, (a, b) = plt.subplots(1, 2, figsize=(17.0, 6.4), sharey=True)
     panel(a, speed, "Qwen3 coding traffic (5.8k in), by per-user speed", held, whisk)
-    fig.text(0.07, 0.01, "whiskers: shared fixed per-layer time of both machines ×0.8 to ×1.2", fontsize=18, color=INK)
+    fig.text(0.07, 0.01, "whiskers: shared fixed per-layer time of both machines ×0.8 to ×1.2", fontsize=21, color=INK)
     if held:
-        fig.text(0.07, 0.01, "hatched: replay at this speed not steady (under half the run); bar uses the 35 tok/s traffic adjustment", fontsize=18, color=INK)
+        fig.text(0.07, 0.01, "hatched: replay at this speed not steady (under half the run); bar uses the 35 tok/s traffic adjustment", fontsize=21, color=INK)
     panel(b, ctx, "Qwen3 steady model at 35 tok/s, by context")
     a.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
     from matplotlib.patches import Patch

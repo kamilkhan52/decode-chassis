@@ -1,6 +1,6 @@
 # EXP52: calibrate the HGX B300 reference for Llama-3.1-70B on public Llama data
 
-Preregistered 2026-12-12 02:27 PT (Claude Opus 5.5, research session), before any EXP52 computation. Motivated by the fresh
+Preregistered 2026-12-12 02:17 PT (Claude Opus 5.5, research session), before any EXP52 computation. Motivated by the fresh
 review of EXP50 amendment B (`results/EXP50/review_llama50_2026-12-12.md`, blocker B1).
 
 ## Question

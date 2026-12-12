@@ -1,0 +1,197 @@
+{
+ "rule": "reference = max(A, B, B_trt) (EXP52); chassis unchanged (primary) or per-layer/collective refit too (symmetric)",
+ "families": {
+  "hbm4": {
+   "bltraceA|u35": {
+    "ref_old": 79113.40371952958,
+    "ref_new": 84039.70624372606,
+    "steady_reproduced": 0.9087,
+    "steady_new": 0.8554,
+    "steady_symmetric": 0.909,
+    "steady_published": 0.9087,
+    "applied_old": 0.9310707972337527,
+    "applied_new": 0.8764586331613867,
+    "applied_symmetric": 0.9313781827726216,
+    "change": -0.05865522174535043
+   },
+   "bltraceA|u50": {
+    "ref_old": 48094.80567113141,
+    "ref_new": 61780.65861816207,
+    "steady_reproduced": 1.3727,
+    "steady_new": 1.0686,
+    "steady_symmetric": 1.1728,
+    "steady_published": 1.3727,
+    "applied_old": 1.441190496828245,
+    "b300_variants": {
+     "gpu_tp2": 49318.63394772565,
+     "gpu_e47_table": 53902.382433486404,
+     "gpu_ref_bltraceA": 53543.18583092748,
+     "exp52_ref_table": 54127.17480264538
+    },
+    "binding": "exp52_ref_table",
+    "applied_new": 1.117258139954072,
+    "applied_symmetric": 1.2262028322460563,
+    "change": -0.22476720293887553
+   },
+   "blcoder|u35": {
+    "ref_old": 33977.396706534375,
+    "ref_new": 39141.73962956432,
+    "steady_reproduced": 1.4674,
+    "steady_new": 1.2738,
+    "steady_symmetric": 1.3602,
+    "steady_published": 1.4674,
+    "applied_old": 1.0618961944606287,
+    "applied_new": 0.9217959469155982,
+    "applied_symmetric": 0.9843200243323887,
+    "change": -0.13193403298350825
+   },
+   "blcoder|u50": {
+    "ref_old": 24403.512893071078,
+    "ref_new": 31981.459445351604,
+    "steady_reproduced": 1.9537,
+    "steady_new": 1.4908,
+    "steady_symmetric": 1.636,
+    "steady_published": 1.9537,
+    "applied_old": 1.4180087911597263,
+    "b300_variants": {
+     "gpu_tp4": 29834.288892920613,
+     "gpu_e47_table": 29632.716681152968,
+     "gpu_ref_blcoder": 30416.847265701235,
+     "exp52_ref_table": 30154.580216310565
+    },
+    "binding": "gpu_ref_blcoder",
+    "applied_new": 1.1440844924059193,
+    "applied_symmetric": 1.2555153136410544,
+    "change": -0.19317531771419882
+   }
+  },
+  "hbm3e": {
+   "bltraceA|u35": {
+    "ref_old": 79113.40371952958,
+    "ref_new": 84039.70624372606,
+    "steady_reproduced": 1.0885,
+    "steady_new": 1.0246,
+    "steady_symmetric": 1.0888,
+    "steady_published": 1.0885,
+    "applied_old": 1.1427528404943221,
+    "applied_new": 1.0756679470560242,
+    "applied_symmetric": 1.1430677930456756,
+    "change": -0.058704639412034965
+   },
+   "bltraceA|u50": {
+    "ref_old": 48094.80567113141,
+    "ref_new": 61780.65861816207,
+    "steady_reproduced": 0.7427,
+    "steady_new": 0.5782,
+    "steady_symmetric": 0.7241,
+    "steady_published": 0.7427,
+    "applied_old": 0.7759174262489831,
+    "b300_variants": {
+     "gpu_tp2": 49318.63394772565,
+     "gpu_e47_table": 53902.382433486404,
+     "gpu_ref_bltraceA": 53543.18583092748,
+     "exp52_ref_table": 54127.17480264538
+    },
+    "binding": "exp52_ref_table",
+    "applied_new": 0.6015514399798587,
+    "applied_symmetric": 0.7533438216696915,
+    "change": -0.22472234850048634
+   },
+   "blcoder|u35": {
+    "ref_old": 33977.396706534375,
+    "ref_new": 39141.73962956432,
+    "steady_reproduced": 1.0643,
+    "steady_new": 0.9239,
+    "steady_symmetric": 1.0613,
+    "steady_published": 1.0643,
+    "applied_old": 1.063176606604681,
+    "applied_new": 0.9229248020690265,
+    "applied_symmetric": 1.060179773174432,
+    "change": -0.13191769237996798
+   },
+   "blcoder|u50": {
+    "ref_old": 24403.512893071078,
+    "ref_new": 31981.459445351604,
+    "steady_reproduced": 0.9408,
+    "steady_new": 0.7179,
+    "steady_symmetric": 0.9712,
+    "steady_published": 0.9408,
+    "applied_old": 0.8753756350898789,
+    "b300_variants": {
+     "gpu_tp4": 29834.288892920613,
+     "gpu_e47_table": 29632.716681152968,
+     "gpu_ref_blcoder": 30416.847265701235,
+     "exp52_ref_table": 30154.580216310565
+    },
+    "binding": "gpu_ref_blcoder",
+    "applied_new": 0.7062830228324068,
+    "applied_symmetric": 0.9554841506823144,
+    "change": -0.19316577418802672
+   }
+  },
+  "gddr7_fanout": {
+   "bltraceA|u35": {
+    "ref_old": 79113.40371952958,
+    "ref_new": 84039.70624372606,
+    "steady_reproduced": 0.7983,
+    "steady_new": 0.7515,
+    "steady_symmetric": 0.8573,
+    "steady_published": 0.7983,
+    "applied_old": 0.8359671264276951,
+    "applied_new": 0.7869589070655303,
+    "applied_symmetric": 0.8977509927176036,
+    "change": -0.05862457722660663
+   },
+   "bltraceA|u50": {
+    "ref_old": 48094.80567113141,
+    "ref_new": 61780.65861816207,
+    "steady_reproduced": 0.6094,
+    "steady_new": 0.4744,
+    "steady_symmetric": 0.6125,
+    "steady_published": 0.6094,
+    "applied_old": 0.6140541387692542,
+    "b300_variants": {
+     "gpu_tp2": 49318.63394772565,
+     "gpu_e47_table": 53902.382433486404,
+     "gpu_ref_bltraceA": 53543.18583092748,
+     "exp52_ref_table": 54127.17480264538
+    },
+    "binding": "exp52_ref_table",
+    "applied_new": 0.47603786081091587,
+    "applied_symmetric": 0.61461464955035,
+    "change": -0.22476239348368154
+   },
+   "blcoder|u35": {
+    "ref_old": 33977.396706534375,
+    "ref_new": 39141.73962956432,
+    "steady_reproduced": 0.7876,
+    "steady_new": 0.6837,
+    "steady_symmetric": 0.7734,
+    "steady_published": 0.7876,
+    "applied_old": 0.7903523838391053,
+    "applied_new": 0.6860892900340227,
+    "applied_symmetric": 0.7761027598541952,
+    "change": -0.13191975622143215
+   },
+   "blcoder|u50": {
+    "ref_old": 24403.512893071078,
+    "ref_new": 31981.459445351604,
+    "steady_reproduced": 0.7479,
+    "steady_new": 0.5707,
+    "steady_symmetric": 0.7907,
+    "steady_published": 0.7479,
+    "applied_old": 0.6771105845332237,
+    "b300_variants": {
+     "gpu_tp4": 29834.288892920613,
+     "gpu_e47_table": 29632.716681152968,
+     "gpu_ref_blcoder": 30416.847265701235,
+     "exp52_ref_table": 30154.580216310565
+    },
+    "binding": "gpu_ref_blcoder",
+    "applied_new": 0.546313094372529,
+    "applied_symmetric": 0.7569121495012416,
+    "change": -0.1931700569277941
+   }
+  }
+ }
+}

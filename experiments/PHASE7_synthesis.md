@@ -257,7 +257,8 @@ HBM3E per chip leads on chat (1.14), HBM4 and HBM3E are at about parity on codin
 
 ## Llama at 50 tok/s per user (2026-12-12 02:06, EXP50 amendment B)
 Against the strongest simulated B300, EXP51 rule: **HBM4 per chip 1.44 chat / 1.42 coding** (fixed-time ±20 %: 1.40–1.55 /
-1.42–1.43), HBM3E 0.78 / 0.88, chiplets 0.61 / 0.68 [model × sim, `results/EXP50/llama_u50_v2.json`]. With 35 tok/s (0.93 /
-1.06) this makes HBM4 per chip a high-speed design: its one-chip replicas keep their throughput as per-user speed rises,
-while every other design and the B300 trade batch for speed. On Qwen3 the same trend exists in the model but is not robust to
-the expert-parallel fixed time; on dense Llama it is.
+1.42–1.43), HBM3E 0.78 / 0.88, chiplets 0.61 / 0.68 [model × sim, `results/EXP50/llama_u50_v2.json`]. **Withdrawn as a headline after a
+fresh review (02:13):** the gain is all in the steady model, where the B300's fixed and collective overheads (fitted on
+DeepSeek-R1) exceed what public InferenceX B200 Llama-70B runs imply at 1–8 GPUs; refitted, HBM4 is ~1.20 / 1.14 at 50 and
+~0.93 / 0.97 at 35. Our Llama B300 reference has no measured Llama point; it is to be calibrated (EXP52) before any Llama
+number is headlined. Reported meanwhile: HBM4 Llama at 50 tok/s 1.14–1.44 depending on the overhead fit.

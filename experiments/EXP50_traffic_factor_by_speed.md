@@ -30,3 +30,13 @@ other batches and the B300's loss to traffic changes. Does the measured adjustme
 ## Prior
 At higher per-user speed both systems run smaller batches, so both lose less to traffic variation; the adjustment should
 stay within ±10 % and the claim be kept or cut to flat.
+
+## Amendment A (registered 2026-12-12 00:47 PT, after the 20 tok/s B300-table cells, before any rerun)
+At 20 tok/s the B300 table (EXP47's builder, batch rows to 1.3× the max batch at 8k + 1k) stopped both its trace and its
+mean-length control at 2,309 sequences with TPOT 30–45 ms under the 50 ms target: the grouped table fails past its last
+batch row, which the runner counts as a failure, so the cell is grid-bound, not latency-bound (the EXP49 amendment-A artefact
+on the B300 side). Change: the B300 table's batch rows are extended to its KV capacity at 1k context, as the chassis tables
+already are; rows inside the old grid are unchanged (checked). Every B300-table cell at each speed whose selected
+concurrency reached the old grid top (2,310 sequences per replica) is rerun in a new work folder (`work_b300_table_ext`), and so
+is every cell of that speed whose bracket met a grid crash (at 20 tok/s all four: the coding trace stopped at 1,962 after a
+crash at 2,771, window share 0.40); cells that stopped below the top without a crash are kept (50 tok/s: all four). The chassis cells are not affected (their tables were extended from the start).

@@ -1,6 +1,6 @@
 """Slide 'speed_context' figure (12 Dec): how the HBM designs' lead over the HGX B300 moves with per-user speed and context.
 Left: Qwen3-235B coding window (5.8k in / 0.8k out), tokens per four-year $ with the B300 = 1, at 20 / 35 / 50 / 75 output
-tokens/s per user; steady ratio at the window's lengths × the traffic adjustment measured at 35 tok/s (held) [model × sim].
+tokens/s per user; steady ratio at the window's lengths × the traffic adjustment measured at that speed (EXP50; 35 tok/s: EXP47) [model × sim].
 Right: Qwen3-235B steady ratio at 2k / 8k / 32k / 128k tokens in, 1k out, 35 tok/s [model]. B300 bar = 1 drawn in each group.
 Data: results/PHASE7/speed_context.json (tools/phase7_speed_context.py). Run: python3 -B deck_figs/phase7_speed_context.py
 """
@@ -12,14 +12,14 @@ FAMS = [("hbm4", "HBM4 per chip", HBM_L, HBM), ("hbm3e", "HBM3E per chip", HBM, 
         ("gddr7_fanout", "GDDR7 via chiplets", BLUE, BLUE)]
 
 
-def panel(ax, groups, title):
+def panel(ax, groups, title, held=()):
     w = 0.2
     for gi, (lab, vals) in enumerate(groups):
         for j, (k, _, col, edge) in enumerate(FAMS):
             v = vals.get(k)
             x = gi + (j - 1.5) * w
             if v:
-                ax.bar(x, v, w * 0.92, color=col, edgecolor=edge, linewidth=2)
+                ax.bar(x, v, w * 0.92, color=col, edgecolor=edge, linewidth=2, hatch="//" if (gi, k) in held else None)
                 ax.text(x, v + 0.03, f"{v:.2f}", ha="center", va="bottom", fontsize=18, color=INK, rotation=90)
         ax.bar(gi + 1.5 * w, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE)
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
@@ -32,10 +32,23 @@ def panel(ax, groups, title):
 def main(name="phase7_speed_context"):
     apply()
     r = json.loads((RES / "PHASE7" / "speed_context.json").read_text())
-    speed = [(f"{u} tok/s\nper user", {k: r[k]["qwen3"][f"blcoder|u{u}"]["traffic"] for k, *_ in FAMS}) for u in (20, 35, 50, 75)]
+    speed, held = [], set()
+    for u in (20, 35, 50, 75):
+        v = {k: r[k]["qwen3"][f"blcoder|u{u}"]["traffic"] for k, *_ in FAMS}
+        m = RES / "EXP50" / f"u{u}.json"          # EXP50: adjustment measured at this speed (35: EXP47, already measured)
+        fam = json.loads(m.read_text()).get("families", {}) if m.exists() else {}
+        for k in v:
+            row = (fam.get(k) or {}).get("blcoder") or {}
+            if row.get("qualified") and row.get("applied"):
+                v[k] = row["applied"]
+            elif u != 35:
+                held.add((len(speed), k))
+        speed.append((f"{u} tok/s\nper user", v))
     ctx = [(f"{c}k in", {k: r[k]["qwen3"][f"ctx{c}k|u35"]["steady"] for k, *_ in FAMS}) for c in (2, 8, 32, 128)]
     fig, (a, b) = plt.subplots(1, 2, figsize=(17.0, 6.4), sharey=True)
-    panel(a, speed, "Qwen3 coding traffic (5.8k in), by per-user speed")
+    panel(a, speed, "Qwen3 coding traffic (5.8k in), by per-user speed", held)
+    if held:
+        fig.text(0.07, 0.01, "hatched: traffic adjustment not yet measured at this speed (held at 35 tok/s)", fontsize=18, color=INK)
     panel(b, ctx, "Qwen3 steady model at 35 tok/s, by context")
     a.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
     from matplotlib.patches import Patch

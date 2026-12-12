@@ -142,8 +142,60 @@ def run_u(u):
     F._replay_module = ORIG
 
 
+def table_ext(u):
+    """Amendment A: B300 table with batch rows to its KV capacity at 1k context; all four cells at speed u; re-applies."""
+    op = OUT / f"u{u}.json"
+    res = json.loads(op.read_text())
+    save = lambda: op.write_text(json.dumps(res, indent=1, default=float))  # noqa: E731
+    P = B.fitted_params()
+    s = json.loads((ROOT / "results/EXP47/b300_table.json").read_text())["scale_B"]
+    B.U = float(u)
+    old = B.table(P, s)
+    cap = old["kv_capacity_tokens_per_replica"] / 1024
+    t = json.loads(json.dumps(old))
+    pc = t["provider_config"]
+    batches = sorted(set(pc["batch"]) | {float(x) for x in (3072, 4096, 6144, 8192) if x <= cap} | {float(round(cap))})
+    pc.update(batch=batches, decode_ms=[[B.step_ms(b, c, P, s) for c in pc["context"]] for b in batches])
+    for i, b in enumerate(old["provider_config"]["batch"]):           # rows inside the old grid unchanged
+        assert pc["decode_ms"][batches.index(b)] == old["provider_config"]["decode_ms"][i]
+    gt = F.grouped_tables(t)
+    wd = OUT / f"u{u}" / "work_b300_table_ext"
+    wd.mkdir(parents=True, exist_ok=True)
+    p = wd / f"b300_u{u}_ext.json"
+    p.write_text(json.dumps(gt["tables"]["slowest"]))
+    p.with_suffix(".provider.json").write_text(json.dumps(gt["tables"]["slowest"]["provider_config"]))
+    tb = res.setdefault("gpu_table_ext", dict(scale=s, batch_cap=cap, grid_top=batches[-1], cells={}))
+    rp = module(wd, u)
+    c0 = max(8, int(t["model_operating_point"]["batch_per_replica"]))
+    for tr in TR:
+        for mean in (False, True):
+            k = f"{tr}|{'synthetic' if mean else 'trace'}"
+            if k not in tb["cells"]:
+                tb["cells"][k] = cell(rp, str(p), tr, mean, c0)
+                save()
+                print(u, "table_ext", k, tb["cells"][k], flush=True)
+    for tr in TR:
+        tb[f"factor_{tr}"], tb[f"qualified_{tr}"] = factor(tb["cells"], tr)
+    g = res["gpu_aisim"]
+    for fam, row in res.get("families", {}).items():
+        for tr in TR:
+            r = row.get(tr)
+            if not r or not r.get("chassis_factor"):
+                continue
+            tt = r["steady"] * r["chassis_factor"] / tb[f"factor_{tr}"] if tb[f"factor_{tr}"] else None
+            r.update(with_table_b300_old_grid=r["with_table_b300"], with_table_b300=tt,
+                     applied=min(r["with_aisim_b300"], tt) if (tb[f"qualified_{tr}"] and tt) else r["with_aisim_b300"])
+        print(u, fam, {tr: (round(row[tr]["applied"] or 0, 3), row[tr]["qualified"]) for tr in TR if tr in row}, flush=True)
+    res["table_used"] = "gpu_table_ext"
+    save()
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    if sys.argv[1:2] == ["--table-ext"]:
+        for u in [int(x) for x in sys.argv[2:]]:
+            table_ext(u)
+        return
     for u in [int(x) for x in sys.argv[1:]] or [50, 20, 75]:
         run_u(u)
 

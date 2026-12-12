@@ -20,7 +20,7 @@ four years of energy at provisioned power), divided by the same figure for an HG
 | HBM3E per chip: 9 chips × 8 stacks × 24 GB, two logic dies, 64-lane torus | 0.909 | 0.72 | **0.661** |
 | HBM4 per chip: 9 chips × 7 stacks × 24 GB, two logic dies | 0.984 (search 0.992) | — | 0.586 |
 | GDDR7 behind memory-interface chiplets: 9 chips × 64 devices | 0.724 (search 0.744) | — | 0.550 |
-| GDDR7 on the chip (the original idea): 33 chips × 16 devices | 0.420 | — | 0.469 |
+| GDDR7 on the chip (the original idea): 32 chips × 16 devices (replayed seed f4d2bf39; the 33-chip search best could not be replayed) | 0.420 | — | 0.469 |
 
 Sources: steady scores [model, `search/evaluator.py` v5.7, `results/EXP44/analysis.json`]; real traffic [sim, AISim replay
 hook in v5.7 mode on the EXP44 seeds, `results/EXP44/hook/hook.jsonl`, column `corrected_r1`]. The four-model blend on

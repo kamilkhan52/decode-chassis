@@ -1,0 +1,45 @@
+traffic:
+  source:
+    type: "trace"
+    format: "mooncake"
+    paths: ["/Users/kamil/decode-chassis/results/EXP45/armC_traces/coder_0_24000.jsonl"]
+    block_size: 64
+  load:
+    type: "concurrency"
+    concurrency: 1962
+  stop:
+    max_virtual_time_seconds: 1000000.0
+engine:
+  model: "Qwen/Qwen3-235B-A22B-FP8"
+  hardware: "b300_sxm"
+  backend: "trtllm"
+  backend_version: "1.4.0rc2"
+  mode: "disaggregated"
+  kv_transfer:
+    bytes_per_token: 96256
+    bandwidth_gb_per_second: 400
+  workers:
+    prefill:
+      parallelism:
+        tensor: 8
+        moe_expert: 8
+        replicas: 32
+    decode:
+      parallelism:
+        tensor: 1
+        replicas: 1
+        attention_data: 8
+        moe_expert: 8
+      scheduler:
+        max_sequences: 1962
+        max_batched_tokens: 8192
+      kv_cache:
+        block_size: 64
+        prefix_caching: false
+        bytes_per_token: 96256
+        capacity:
+          type: "fixed"
+          bytes: 204814286848
+      timing:
+        type: "chassis_table"
+        chassis_table_path: "/Users/kamil/decode-chassis/results/EXP50/u20/work_b300_table/b300_u20.provider.json"

@@ -38,7 +38,7 @@ GB300 as B300-equivalent as preregistered). Qwen3-235B with speculation on both 
 
 Not on the deck until the fresh review (`results/EXP55/review_2026-12-12.md`) is read.
 
-## After the fresh review (2026-12-12 02:58 PT; `results/EXP55/review_2026-12-12.md`): the switch does not stand
+## After the fresh review (2026-12-12 02:57 PT; `results/EXP55/review_2026-12-12.md`): the switch does not stand
 - **Blocker accepted.** Qwen3.5's disaggregated GB300 runs start at 45.6 tok/s per user (FP4) and 54.6 (FP8); below the slowest
   run `interp_frontier` returns that run's throughput, so "1.18 at 35" divided a throughput measured at 45.6 tok/s by a model
   value at 35, the reading least favourable to the GPU (FP8's 0.99 has the same flaw). **In range** the Qwen3.5 factor is

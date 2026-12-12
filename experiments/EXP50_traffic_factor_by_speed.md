@@ -176,3 +176,16 @@ user (steady model 22.8k → 21.0k tok/s) and at 50 are no longer KV-capacity-bo
 real traffic they stop queueing (chat factor 0.92); the B300's throughput falls with its batch. HBM3E and the chiplet design
 (three 3-chip tensor-parallel replicas) lose ground as on Qwen3. On the dense model the fixed-time band is narrow (no expert
 dispatch term). All cells qualified. Compute ~0.3 CPU-h.
+
+## Fresh review of amendment B (Opus 5.5 subagent, 2026-12-12 02:13; `results/EXP50/review_llama50_2026-12-12.md`)
+Verdict: stands with changes; **"HBM4 ~1.4× on Llama at 50 tok/s" is not reported.** The arithmetic and all replay cells check
+out (none grid-, crash- or window-bound). Blocker: the jump comes from the B300 step model's fixed and collective overheads,
+fitted on DeepSeek-R1; at 50 tok/s the model puts Llama on 2–4 GPUs and charges ~7 ms fixed + 2.5–3.8 ms communication, while
+public InferenceX B200 Llama-70B FP8 runs (in the repo) measure 14.6 / 9.7 / 6.6 / 5.4 ms per token at 1 / 2 / 4 / 8 GPUs
+against the model's 16.3 / 13.0 / 10.1 / 8.6. Refitted to those (33 µs per layer, 5 µs per collective), HBM4 is ~1.20 chat /
+1.14 coding at 50 and ~0.93 / 0.97 at 35; HBM3E ~0.71 / 0.77 at 50. Majors: the stated mechanism was wrong (the traffic
+adjustment barely moves; the gain is all in the steady ratio); HBM4 is still capacity-limited on coding at 50; the ±20 %
+band scales both sides and cannot detect a GPU-only overhead error; no speculative decoding on either side for Llama. Our
+Llama B300 reference has **no measured B300 Llama point** (`run_exp03.gpu_side`: measured 0, model only × R1's correction).
+**Reported instead:** Llama HBM4 at 50 tok/s 1.14–1.44 depending on the B300 overhead fit; the Llama B300 reference is to be
+calibrated on public Llama data before any Llama number is headlined (next: EXP52).

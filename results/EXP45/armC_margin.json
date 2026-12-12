@@ -50,5 +50,109 @@
    "bltraceA": ">0.75",
    "blcoder": ">0.75"
   }
+ },
+ "hbm3e": {
+  "adjustments": {
+   "bltraceA": 0.924737722348603,
+   "blcoder": 1.0270316072197456
+  },
+  "by_margin": {
+   "0.0": {
+    "steady_qwen3": 1.4856,
+    "traffic": {
+     "bltraceA": 1.3737903603210846,
+     "blcoder": 1.525758155685654
+    },
+    "price_usd": 96311
+   },
+   "0.5": {
+    "steady_qwen3": 1.1426,
+    "traffic": {
+     "bltraceA": 1.0566053215555138,
+     "blcoder": 1.1734863144092813
+    },
+    "price_usd": 148184
+   },
+   "0.6": {
+    "steady_qwen3": 1.0244,
+    "traffic": {
+     "bltraceA": 0.9473013227739089,
+     "blcoder": 1.0520911784359075
+    },
+    "price_usd": 174120
+   },
+   "0.65": {
+    "steady_qwen3": 0.9539,
+    "traffic": {
+     "bltraceA": 0.8821073133483324,
+     "blcoder": 0.9796854501269153
+    },
+    "price_usd": 192646
+   },
+   "0.75": {
+    "steady_qwen3": 0.7817,
+    "traffic": {
+     "bltraceA": 0.7228674775599029,
+     "blcoder": 0.8028306073636751
+    },
+    "price_usd": 251929
+   }
+  },
+  "break_even_margin": {
+   "bltraceA": 0.5517870546242449,
+   "blcoder": 0.6359717246497458
+  }
+ },
+ "gddr7_fanout": {
+  "adjustments": {
+   "bltraceA": 0.9017954882265384,
+   "blcoder": 0.9939455724818728
+  },
+  "by_margin": {
+   "0.0": {
+    "steady_qwen3": 1.067,
+    "traffic": {
+     "bltraceA": 0.9622157859377165,
+     "blcoder": 1.0605399258381583
+    },
+    "price_usd": 115887
+   },
+   "0.5": {
+    "steady_qwen3": 0.8856,
+    "traffic": {
+     "bltraceA": 0.7986300843734225,
+     "blcoder": 0.8802381989899466
+    },
+    "price_usd": 156535
+   },
+   "0.6": {
+    "steady_qwen3": 0.8162,
+    "traffic": {
+     "bltraceA": 0.7360454774905008,
+     "blcoder": 0.8112583762597045
+    },
+    "price_usd": 176859
+   },
+   "0.65": {
+    "steady_qwen3": 0.773,
+    "traffic": {
+     "bltraceA": 0.6970879123991143,
+     "blcoder": 0.7683199275284877
+    },
+    "price_usd": 191376
+   },
+   "0.75": {
+    "steady_qwen3": 0.6609,
+    "traffic": {
+     "bltraceA": 0.5959966381689192,
+     "blcoder": 0.6568986288532698
+    },
+    "price_usd": 237830
+   }
+  },
+  "break_even_margin": {
+   "bltraceA": null,
+   "blcoder": 0.16788504163669005
+  }
  }
 }

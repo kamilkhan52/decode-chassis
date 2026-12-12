@@ -386,7 +386,7 @@ def answer_bar_rows():
          ("GDDR7 via chiplets, R1", "bar", [fan_r1], BLUE, f"{fan_r1:.2f}×"),
          ("GDDR7 on the chip, R1", "bar", [g7_r1], BLUE, f"{g7_r1:.2f}×"),
          ("HBM3E per chip, Qwen3", "range", [min(qw), max(qw)], HBM,
-          f"{min(qw):.2f}–{max(qw):.2f}×: margin 0.5, sim. B300")]
+          f"{min(qw):.2f}–{max(qw):.2f}×, margin 0.5")]
     return P, F
 
 

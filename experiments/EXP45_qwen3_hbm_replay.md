@@ -270,3 +270,18 @@ Checks run at once (not preregistered; reported as sensitivities):
   gpt-oss-120b 1.35; DeepSeek variants 0.67–0.71 [model].
 - A fresh adversarial review (Claude Fable 5.2 subagent) and a novelty check run next; the claim is not on the deck as a
   "yes" until they report.
+
+## Result, arm C, all families (2026-12-11 23:18 PT)
+All six slowest-mode cells qualify (window shares 0.57–0.78). Qwen3 on traffic = steady (serving term off) × geometric-mean
+adjustment over both windows [model × sim, `results/EXP45/armC_<family>.json`, margins `results/EXP45/armC_margin.json`]:
+
+| Design | steady | chat adj. (chassis factor) | coding adj. | **on traffic, margin 0.5** | margin 0.65 | margin 0.75 | break-even margin |
+|---|---|---|---|---|---|---|---|
+| HBM4 per chip | 1.583 | 1.076 (0.899) | 1.120 (0.889) | **1.74** (1.70–1.77) | 1.38–1.43 | 1.10–1.14 | > 0.75 |
+| HBM3E per chip | 1.143 | 0.925 (0.773) | 1.027 (0.815) | **1.11** (1.06–1.17) | 0.88–0.98 | 0.72–0.80 | 0.55–0.64 |
+| GDDR7 via chiplets | 0.886 | 0.902 (0.754) | 0.994 (0.789) | **0.84** (0.80–0.88) | 0.70–0.77 | 0.60–0.66 | (< 0.2) |
+
+The HBM3E and chiplet numbers agree with arms A and B (HBM3E 1.03 and 1.14; chiplets 0.82 and 0.87), so longer windows do
+not move the families that already qualified; they only let HBM4 qualify. Why HBM4 loses less to traffic than HBM3E (chassis
+factor 0.89–0.90 against 0.77–0.82): its 9 attention groups hold ~120 sequences each against HBM3E's ~50–80, so the busiest
+group's excess over the mean is a smaller share [estimate, from the concurrencies above].

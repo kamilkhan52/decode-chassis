@@ -299,3 +299,12 @@ B300 gets no more than what public Llama runs show, do they lead (1.0–1.65). T
 with speculation (best HBM4 0.91 / 0.94; more compute per byte does not help) [model × sim proxy, `results/EXP54/`]. EXP55: the
 Qwen family's own measured ÷ model factor, where Qwen3.5 has data (45–50 tok/s), is within 4–11 % of R1's, so the Qwen3
 reference stands; the Qwen-family factor would put HBM4 at 0.89 / 0.99 [model against measured, `results/EXP55/`].
+
+## Amendment (2026-12-12 03:30 PT): Qwen3 with speculation at rack level (carry-over)
+[model × sim, carry-over; `tools/phase7_rack_qwen_spec.py` → `results/PHASE7/rack_qwen3_spec.json`] EXP57's Qwen3 ratios with
+speculative decoding on both sides × B300 ÷ NVL72 on Qwen3 (0.975 / 1.039 / 1.247 at low / mid / high rack price; NVIDIA's
+TensorRT-LLM perf page scaled from EXP41's measured R1 frontiers), assuming the NVL72 gains from speculation in the B300's
+proportion. HBM4 per chip ÷ GB300 NVL72 per four-year $: **chat 1.00 (0.94–1.20), coding 1.12 (1.05–1.34)** at the primary
+reference; 0.86 (0.81–1.03) / 0.96 (0.90–1.15) at the R1-factor bound. HBM3E 0.93 / 1.15 (bound 0.80 / 0.99). Replayed EXP54
+part B designs: 9 × 6 HBM4 1.06 / 1.12, 6 × 6 HBM4 1.13 / 1.12 (bound 0.91–0.97). Rack level on Qwen3: about even, as at
+server level; per rack unit the chassis still loses (about 0.35×).

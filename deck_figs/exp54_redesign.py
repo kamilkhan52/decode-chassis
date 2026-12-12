@@ -30,10 +30,24 @@ def main(name="exp54_redesign"):
             ax.bar(x, y, w * 0.92, color=col, edgecolor=HBM, linewidth=2, label=lab if i == 0 or (fam == "hbm3e" and fb == 150) else None)
             ax.text(x, y + 0.02, f"{y:.2f}", ha="center", va="bottom", fontsize=19, color=INK, rotation=90)
     n = len(fbs)
-    ax.bar(n + 0.2, 1.0, 0.5, color=ORANGE)
-    ax.text(n + 0.2, 1.03, "1.00", ha="center", va="bottom", fontsize=18, color=INK)
+    # Part B (12 Dec 03:27): the two best qualifiers replayed in AISim (own traffic factor; results/EXP54/partB.json),
+    # lower of the two windows, primary reference; tick = R1-factor bound.
+    pb = json.loads((RES / "EXP54" / "partB.json").read_text())
+    reps = [("q1_hbm4_9x6_175_torus", "9×6\n175"), ("q2_hbm4_6x6_200_l8", "6×6\n200")]
+    for i, (k, lab) in enumerate(reps):
+        a = pb[k]["applied"]
+        y = min(a[t]["applied_primary"] for t in a)
+        yb = min(a[t]["applied_r1_bound"] for t in a)
+        x = n + 0.3 + i * 0.75
+        ax.bar(x, y, 0.55, color=HBM_L, edgecolor=HBM, linewidth=2, hatch="//")
+        ax.plot([x - 0.25, x + 0.25], [yb, yb], color=INK, lw=4, solid_capstyle="butt", zorder=3)
+        ax.text(x, y + 0.02, f"{y:.2f}", ha="center", va="bottom", fontsize=19, color=INK, rotation=90)
+    ax.text(n + 0.675, -0.33, "replayed", ha="center", va="top", fontsize=19, color=INK)
+    xb = n + 1.95
+    ax.bar(xb, 1.0, 0.5, color=ORANGE)
+    ax.text(xb, 1.03, "1.00", ha="center", va="bottom", fontsize=18, color=INK)
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
-    ax.set_xticks(list(range(n)) + [n + 0.2], [f"{int(f)}" for f in fbs] + ["HGX\nB300"], fontsize=19)
+    ax.set_xticks(list(range(n)) + [n + 0.3, n + 1.05, xb], [f"{int(f)}" for f in fbs] + [r[1] for r in reps] + ["HGX\nB300"], fontsize=19)
     ax.set_xlabel("chip compute per byte of memory bandwidth (FLOP/byte)", fontsize=21)
     ax.set_ylabel("tokens per four-year $ (B300 = 1),\nlower of chat and coding", fontsize=21)
     ax.set_ylim(0, 1.62)

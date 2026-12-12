@@ -58,7 +58,7 @@ if ≥ 1.0 on both windows at the primary reference, and it is called a win only
 rule 2). If the selected synthetic concurrency sits at the table's last batch row, the table is flagged (EXP49 edge effect).
 Runner `tools/exp54_partB.py` → `results/EXP54/partB.json`. Budget < 1 CPU-h, 0 GPU.
 
-## Result, part B (2026-12-12 03:28 PT)
+## Result, part B (2026-12-12 03:27 PT)
 [sim, AISim × model; `results/EXP54/partB.json`, `tools/exp54_partB.py`; tables built as the seed's, EXP51 cells.] Both
 replays qualify (every cell ≥ 0.5 of its time in the steady window). Traffic factor (trace ÷ synthetic goodput) and applied
 ratio with speculation on both sides, tokens per four-year $ ÷ HGX B300, margin 0.5, chat / coding:

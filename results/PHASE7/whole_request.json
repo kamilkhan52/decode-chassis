@@ -56,12 +56,12 @@
   "prefill_flops_per_out_tok": 733319269454.7693,
   "designs": {
    "hbm3e": {
-    "decode_only": 1.1815676904217787,
+    "decode_only": 1.1815676904217784,
     "whole_low_eff": 1.0239150379847688,
     "whole_high_eff": 1.0470795002955915
    },
    "gddr7_fanout": {
-    "decode_only": 0.8643616640798982,
+    "decode_only": 0.864361664079898,
     "whole_low_eff": 0.9767042223543119,
     "whole_high_eff": 0.9561001953163576
    }
@@ -76,14 +76,14 @@
   "prefill_flops_per_out_tok": 1075208149516.8644,
   "designs": {
    "hbm3e": {
-    "decode_only": 1.1115063659007767,
-    "whole_low_eff": 1.0227331208033201,
-    "whole_high_eff": 1.0414186999918407
+    "decode_only": 1.063176606604681,
+    "whole_low_eff": 1.0133418450100629,
+    "whole_high_eff": 1.0241261328767115
    },
    "gddr7_fanout": {
-    "decode_only": 0.8262801311510269,
-    "whole_low_eff": 0.955490022870113,
-    "whole_high_eff": 0.9230627281413248
+    "decode_only": 0.7903523838391053,
+    "whole_low_eff": 0.9444894773589398,
+    "whole_high_eff": 0.9048459669655955
    }
   },
   "x_low_eff": 3.5132663950824323,

@@ -20,10 +20,9 @@ def main(name="exp45_length"):
               ("Qwen3 coding\n(5.8k in)", {k: ap[k]["blcoder"]["applied"] for k, *_ in FAMS})]
     lp = RES / "EXP46" / "length_rescore.json"
     if lp.exists():
-        ll = json.loads(lp.read_text())["families"]
+        la = json.loads((RES / "EXP47" / "llama_table.json").read_text())["applied"]   # EXP47 amendment A rule
         for tr, lab in (("bltraceA", "Llama-70B chat\n(2.2k in)"), ("blcoder", "Llama-70B coding\n(5.8k in)")):
-            groups.append((lab, {k: ((ll.get(k, {}).get(tr) or {}).get("length_matched")
-                                     if (ll.get(k, {}).get(tr) or {}).get("qualified") else None) for k, *_ in FAMS}))
+            groups.append((lab, {k: (la.get(k, {}).get(tr) or {}).get("applied") for k, *_ in FAMS}))
     fig, ax = plt.subplots(figsize=(17.0, 5.6))
     w = 0.26
     for gi, (lab, vals) in enumerate(groups):

@@ -29,9 +29,10 @@ def main():
     ap = json.loads((ROOT / "results/EXP47/applied.json").read_text())["families"]
     ll = json.loads((ROOT / "results/EXP46/length_rescore.json").read_text())["families"]
     lr = json.loads((ROOT / "results/EXP45/length_rescore.json").read_text())["families"]
+    la = json.loads((ROOT / "results/EXP47/llama_table.json").read_text())["applied"]
     R = {"qwen3_chat": {f: ap[f]["bltraceA"]["applied"] for f in ap}, "qwen3_coding": {f: ap[f]["blcoder"]["applied"] for f in ap},
-         "llama_chat": {f: ll[f]["bltraceA"]["length_matched"] for f in ll if ll[f]["bltraceA"]["qualified"]},
-         "llama_coding": {f: ll[f]["blcoder"]["length_matched"] for f in ll if ll[f]["blcoder"]["qualified"]},
+         "llama_chat": {f: la[f]["bltraceA"]["applied"] for f in la},       # EXP47 amendment A rule
+         "llama_coding": {f: la[f]["blcoder"]["applied"] for f in la},
          "r1_mooncake": {f: lr[f]["r1"]["length_matched"] for f in lr}}
     out = {}
     for c, (mk, prec, isl, osl, mtp) in CASES.items():

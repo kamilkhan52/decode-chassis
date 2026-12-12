@@ -61,5 +61,16 @@ def main():
     (ROOT / "results/EXP57/result.json").write_text(json.dumps(out, indent=1))
 
 
+def apply(primary: str):
+    """Write results/EXP57/applied.json: the multiplier the deck figures apply to EXP53's Qwen3 applied_spec ratios
+    (1.0 if R1's factor stays primary; 1.546 / f_Q if the Qwen-family factor becomes primary), with both readings."""
+    r = json.loads((ROOT / "results/EXP57/result.json").read_text())
+    assert primary in ("r1", "qwen")
+    mult = 1.0 if primary == "r1" else F_R1 / r["f_Q"]
+    out = dict(primary=primary, f_r1=F_R1, f_Q=r["f_Q"], multiplier=mult, ratios=r["ratios"])
+    (ROOT / "results/EXP57/applied.json").write_text(json.dumps(out, indent=1))
+    print(primary, round(mult, 4))
+
+
 if __name__ == "__main__":
-    main()
+    apply(sys.argv[2]) if sys.argv[1:2] == ["apply"] else main()

@@ -29,7 +29,7 @@ How much do the fixes move the Qwen3.5 B300 reference and the held-out scores of
 
 Budget < 0.5 CPU-h, 0 GPU. Runner `tools/exp56_qwen35_hygiene.py` → `results/EXP56/`.
 
-## Result (2026-12-12 03:14 PT)
+## Result (2026-12-12 03:07 PT)
 [model against measured, `results/EXP56/hygiene.json`, `results/EXP56/exp55_recheck.json`; runners `tools/exp56_qwen35_hygiene.py`,
 `tools/exp56_exp55_recheck.py`; 248 tests pass.] The preregistration and the first results went into one commit (3d7db771); the
 note was written before the runner.

@@ -1,0 +1,98 @@
+[
+ {
+  "target": "Qwen3-235B-A22B-Instruct-2507",
+  "draft": "nebius LK (T=1)",
+  "bench": "MT-bench",
+  "tau": 3.18,
+  "alpha_K6": 0.716,
+  "alpha_K7": 0.705
+ },
+ {
+  "target": "Qwen3-235B-A22B-Instruct-2507",
+  "draft": "nebius LK (T=1)",
+  "bench": "HumanEval",
+  "tau": 4.42,
+  "alpha_K6": 0.841,
+  "alpha_K7": 0.82
+ },
+ {
+  "target": "Qwen3-235B-A22B-Instruct-2507",
+  "draft": "nebius LK (T=1)",
+  "bench": "GSM8K",
+  "tau": 4.65,
+  "alpha_K6": 0.859,
+  "alpha_K7": 0.837
+ },
+ {
+  "target": "Qwen3-235B-A22B-Instruct-2507",
+  "draft": "zhuyksir FP8 (T=1)",
+  "bench": "MT-bench",
+  "tau": 2.64,
+  "alpha_K6": 0.637,
+  "alpha_K7": 0.631
+ },
+ {
+  "target": "Qwen3-235B-A22B-Instruct-2507",
+  "draft": "zhuyksir FP8 (T=1)",
+  "bench": "HumanEval",
+  "tau": 4.03,
+  "alpha_K6": 0.807,
+  "alpha_K7": 0.789
+ },
+ {
+  "target": "Qwen3-235B-A22B-Instruct-2507",
+  "draft": "RedHatAI speculator (T=1)",
+  "bench": "MT-bench",
+  "tau": 2.56,
+  "alpha_K6": 0.624,
+  "alpha_K7": 0.618
+ },
+ {
+  "target": "Qwen3-235B-A22B-Instruct-2507",
+  "draft": "RedHatAI speculator (T=1)",
+  "bench": "HumanEval",
+  "tau": 3.52,
+  "alpha_K6": 0.756,
+  "alpha_K7": 0.742
+ },
+ {
+  "target": "Llama-3.3-70B-Instruct",
+  "draft": "nebius LK (T=1)",
+  "bench": "MT-bench",
+  "tau": 3.89,
+  "alpha_K6": 0.794,
+  "alpha_K7": 0.777
+ },
+ {
+  "target": "Llama-3.3-70B-Instruct",
+  "draft": "nebius LK (T=1)",
+  "bench": "HumanEval",
+  "tau": 5.08,
+  "alpha_K6": 0.891,
+  "alpha_K7": 0.865
+ },
+ {
+  "target": "Llama-3.3-70B-Instruct",
+  "draft": "nebius LK (T=1)",
+  "bench": "GSM8K",
+  "tau": 5.01,
+  "alpha_K6": 0.886,
+  "alpha_K7": 0.86
+ },
+ {
+  "target": "Llama-3.3-70B-Instruct",
+  "draft": "RedHatAI speculator (T=1)",
+  "bench": "MT-bench",
+  "tau": 2.88,
+  "alpha_K6": 0.675,
+  "alpha_K7": 0.666
+ },
+ {
+  "target": "Llama-3.3-70B-Instruct",
+  "draft": "RedHatAI speculator (T=1)",
+  "bench": "HumanEval",
+  "tau": 3.62,
+  "alpha_K6": 0.767,
+  "alpha_K7": 0.752
+ }
+]

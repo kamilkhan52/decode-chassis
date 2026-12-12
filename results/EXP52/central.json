@@ -1,0 +1,130 @@
+{
+ "rule": "central: B300 = Llama-calibrated model (C_trt), chassis at overhead parity; spec: both sides, gains capped at measured Blackwell MTP gains",
+ "cap": {
+  "35": 1.69,
+  "50": 2.1
+ },
+ "alpha": 0.708,
+ "refs": {
+  "35|bltraceA": {
+   "C_trt": 54367.180222541,
+   "spec_model": 63162.105684475755,
+   "gain_b300": 1.1617690199479633,
+   "gain_b300_capped": 1.1617690199479633,
+   "spec_layout": "tp1 d=1 B=226"
+  },
+  "35|blcoder": {
+   "C_trt": 25321.67362047586,
+   "spec_model": 43958.49324880978,
+   "gain_b300": 1.736002679272496,
+   "gain_b300_capped": 1.69,
+   "spec_layout": "tp1 d=2 B=157"
+  },
+  "50|bltraceA": {
+   "C_trt": 38239.912114184895,
+   "spec_model": 61071.167825902885,
+   "gain_b300": 1.5970530382900345,
+   "gain_b300_capped": 1.5970530382900345,
+   "spec_layout": "tp1 d=1 B=153"
+  },
+  "50|blcoder": {
+   "C_trt": 19795.324715332343,
+   "spec_model": 42629.74142090166,
+   "gain_b300": 2.1535257457981007,
+   "gain_b300_capped": 2.1,
+   "spec_layout": "tp1 d=2 B=107"
+  }
+ },
+ "families": {
+  "hbm4": {
+   "bltraceA|u35": {
+    "steady_central": 1.4051,
+    "applied_central": 1.4396914022154135,
+    "gain_chassis": 1.00029048490004,
+    "applied_central_spec": 1.239583416411791,
+    "applied_gpu_favourable": 0.8764586331613867
+   },
+   "blcoder|u35": {
+    "steady_central": 2.1026,
+    "applied_central": 1.521563948802588,
+    "gain_chassis": 1.1384003111295147,
+    "applied_central_spec": 1.0249401613729698,
+    "applied_gpu_favourable": 0.9217959469155982
+   },
+   "bltraceA|u50": {
+    "steady_central": 1.8947,
+    "applied_central": 1.9809741697276626,
+    "gain_chassis": 1.022781525656372,
+    "applied_central_spec": 1.2686515319298812,
+    "applied_gpu_favourable": 1.117258139954072
+   },
+   "blcoder|u50": {
+    "steady_central": 2.6432,
+    "applied_central": 2.0284707072225157,
+    "gain_chassis": 1.1584000096003855,
+    "applied_central_spec": 1.1189430889146013,
+    "applied_gpu_favourable": 1.1440844924059193
+   }
+  },
+  "hbm3e": {
+   "bltraceA|u35": {
+    "steady_central": 1.6831,
+    "applied_central": 1.7669887972769809,
+    "gain_chassis": 1.08660019678099,
+    "applied_central_spec": 1.6526610211356567,
+    "applied_gpu_favourable": 1.0756679470560242
+   },
+   "blcoder|u35": {
+    "steady_central": 1.6405,
+    "applied_central": 1.638768414107845,
+    "gain_chassis": 1.7471139429923135,
+    "applied_central_spec": 1.638768414107845,
+    "applied_gpu_favourable": 0.9229248020690265
+   },
+   "bltraceA|u50": {
+    "steady_central": 1.1699,
+    "applied_central": 1.2171480969083994,
+    "gain_chassis": 2.146377034022926,
+    "applied_central_spec": 1.6004546763483578,
+    "applied_gpu_favourable": 0.6015514399798587
+   },
+   "blcoder|u50": {
+    "steady_central": 1.569,
+    "applied_central": 1.543610618225444,
+    "gain_chassis": 2.274584363248319,
+    "applied_central_spec": 1.543610618225444,
+    "applied_gpu_favourable": 0.7062830228324068
+   }
+  },
+  "gddr7_fanout": {
+   "bltraceA|u35": {
+    "steady_central": 1.3252,
+    "applied_central": 1.3877284679218107,
+    "gain_chassis": 1.0746275767070734,
+    "applied_central_spec": 1.2836383609859312,
+    "applied_gpu_favourable": 0.7869589070655303
+   },
+   "blcoder|u35": {
+    "steady_central": 1.1955,
+    "applied_central": 1.1996778502788858,
+    "gain_chassis": 1.8892007408896003,
+    "applied_central_spec": 1.199677850278886,
+    "applied_gpu_favourable": 0.6860892900340227
+   },
+   "bltraceA|u50": {
+    "steady_central": 0.9895,
+    "applied_central": 0.9929162379266471,
+    "gain_chassis": 1.9731150473062828,
+    "applied_central_spec": 1.2267206678780453,
+    "applied_gpu_favourable": 0.47603786081091587
+   },
+   "blcoder|u50": {
+    "steady_central": 1.2774,
+    "applied_central": 1.2228146955518986,
+    "gain_chassis": 2.1865687273368843,
+    "applied_central_spec": 1.2228146955518986,
+    "applied_gpu_favourable": 0.546313094372529
+   }
+  }
+ }
+}

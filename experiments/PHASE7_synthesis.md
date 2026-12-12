@@ -274,3 +274,12 @@ Whole request with GPU prefill: HBM3E 1.01–1.02 chat, 0.97–0.98 coding; HBM4
 `results/PHASE7/whole_request.json`]. Every Llama steady number on the 8k basis (table above) is ×0.85. **On dense Llama-70B no
 chassis design is clearly ahead of the B300.** The Llama-calibrated model without R1's factor is 26 % lower than the old
 reference; using it would lift every Llama ratio ×1.55, so the Llama comparison now rests on a GPU-favourable borrowed uplift.
+
+**Update 02:36 (after the fresh review of EXP52, `results/EXP52/review_2026-12-12.md`): the paragraph above is superseded.**
+The "R1 factor on top" reference exceeds the Llama model's zero-overhead ceiling by 13–38 % and the Llama data show no uplift,
+so the central Llama reference is the Llama-calibrated model alone, chassis at overhead parity. Llama-3.1-70B at 35 tok/s,
+chat / coding: **HBM4 1.44 / 1.52, HBM3E 1.77 / 1.64, chiplets 1.39 / 1.20**; with R1's uplift borrowed (GPU-favourable bound)
+0.88 / 0.92, 1.08 / 0.92, 0.79 / 0.69 [model × sim, `results/EXP52/central.json`]. The Llama answer therefore turns on one
+assumption, the B300's uplift over a calibrated model; the evidence we have favours "none". Speculative decoding on both
+sides (EXP53, preliminary, under review) lowers HBM4 most (Llama 1.24 / 1.02; Qwen3 HBM4 1.11 / 1.52 → 1.01 / 1.31 with each
+side's gain capped at measured Blackwell MTP gains, 0.73 / 0.87 uncapped), because HBM4 per chip is capacity-bound.

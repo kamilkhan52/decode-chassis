@@ -94,3 +94,37 @@ the upper end. **On dense Llama-70B no chassis design is clearly ahead of a Llam
 HBM3E on chat 1.08 (1.14 symmetric) is the only value above 1. At 50 tok/s HBM4 per chip is 1.12–1.26× (EXP50-B's 1.42–1.44
 withdrawn); still without speculative decoding on either side (review M3), which favours the GPU. Compute: < 0.1 CPU-h
 (fits, evaluator), ~0.1 CPU-h AISim; no GPU.
+
+**Timestamp note (review m1).** The preregistration was committed at 02:17:42 with the text "02:27" (an estimate), corrected
+to 02:17 from `date` in the next commit; fit.json was written at 02:18:02; the runner code was committed with the results.
+Per-layer times above are on the R1 basis (hidden 7,168); at Llama's size they are 38.4 (TRT refit) / 46.7 / 57.0 µs.
+
+## After the fresh review (2026-12-12 02:36 PT; `results/EXP52/review_2026-12-12.md`, verdict "stands with changes")
+- **B1 / M1 accepted.** The reference above (B_trt = Llama-calibrated model × R1's 1.55/1.62) is 13–38 % above the model's own
+  zero-overhead ceiling (Llama chat at 35 tok/s: 84,040 vs 60,906 tok/s per server), and the old reference A already was
+  1.07–1.30× above it. By contrast the Qwen3 reference is 0.83–0.86 of its zero-overhead ceiling and R1's measured B300
+  reference 1.19 (measured). The Llama data show no uplift: the refit model is already 0.945× measured TPOT at concurrency
+  64–128, and the near-decode-only 1k/8k B200 TRT points (best 2,977 tok/s per GPU at ≤ 28.6 ms) match C_trt (3,165 per GPU
+  at coding lengths, 1.06×), not B_trt (1.64×). **The central Llama reference is now C_trt** (Llama-calibrated model, no
+  borrowed factor); B_trt stays as the labelled GPU-favourable bound.
+- **M2 accepted.** The published numbers kept overhead parity (chassis per-layer time = the GPU's fit); the central case keeps
+  parity with the Llama refit (chassis 35.6 µs R1-basis, collectives 7.0 µs × the chassis fabric factor).
+- **M3 accepted:** the 1k/8k check above replaces the uninformative 8k/1k aggregated one. **m3:** with two parameters the refit
+  is 1.06× slow at small concurrency and 0.95× fast at large, and the reference extrapolates past 128 requests, so C_trt is
+  probably still 5–10 % GPU-favourable. **m4:** at 50 tok/s the B300 traffic factor is now the max over the variants'
+  factors only. **m5:** 50 tok/s numbers stay off the headline.
+
+**Central Llama numbers** [model × sim, `results/EXP52/central.json`, `tools/exp52_central.py`], ÷ HGX B300 per four-year $,
+margin 0.5, chat / coding:
+
+| Llama-3.1-70B | 35 tok/s central | with speculative decoding on both sides (EXP53, capped) | GPU-favourable bound (B_trt, chassis 53 µs) |
+|---|---|---|---|
+| HBM4 per chip | **1.44 / 1.52** | 1.24 / 1.02 | 0.88 / 0.92 |
+| HBM3E per chip | **1.77 / 1.64** | 1.65 / 1.64 | 1.08 / 0.92 |
+| GDDR7 via chiplets | **1.39 / 1.20** | 1.28 / 1.20 | 0.79 / 0.69 |
+
+The no-speculation central values match the reviewer's independent recomputation. At 50 tok/s: HBM4 1.98 / 2.03 central,
+1.27 / 1.12 with speculation, 1.12 / 1.14 bound (off the headline). **Ruling:** on Llama-70B the answer depends on the B300's
+assumed uplift over a model calibrated on public Llama runs: with none (what the Llama data support) every HBM design is
+ahead (1.4–1.8×); with R1's uplift borrowed, none is clearly ahead (0.69–1.08×). Speculative decoding (EXP53, under review)
+lowers HBM4 most.

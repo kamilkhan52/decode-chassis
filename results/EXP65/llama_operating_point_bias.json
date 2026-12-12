@@ -1,0 +1,197 @@
+{
+ "source": "results/EXP52/points.json (InferenceX B200 Llama-3.3-70B FP8)",
+ "n_b200": 132,
+ "band_35_50_tok_s": {
+  "tpot_ms_current": {
+   "n": 16,
+   "median_model_over_measured_tpot": 0.996,
+   "min": 0.742,
+   "max": 1.126
+  },
+  "tpot_ms_refit": {
+   "n": 16,
+   "median_model_over_measured_tpot": 0.962,
+   "min": 0.639,
+   "max": 1.077
+  },
+  "tpot_ms_refit_trt": {
+   "n": 16,
+   "median_model_over_measured_tpot": 0.935,
+   "min": 0.617,
+   "max": 1.051
+  }
+ },
+ "band_35_50_trt": {
+  "tpot_ms_refit_trt": {
+   "n": 8,
+   "median_model_over_measured_tpot": 0.958,
+   "min": 0.855,
+   "max": 1.051
+  }
+ },
+ "band_points": [
+  {
+   "framework": "trt",
+   "tp": 1,
+   "conc": 128,
+   "isl": 1024,
+   "osl": 8192,
+   "tok_s_user": 37.4,
+   "refit_trt_ratio": 0.88,
+   "tok_s_gpu": 4784
+  },
+  {
+   "framework": "trt",
+   "tp": 2,
+   "conc": 128,
+   "isl": 1024,
+   "osl": 8192,
+   "tok_s_user": 47.6,
+   "refit_trt_ratio": 0.982,
+   "tok_s_gpu": 3047
+  },
+  {
+   "framework": "trt",
+   "tp": 1,
+   "conc": 64,
+   "isl": 1024,
+   "osl": 1024,
+   "tok_s_user": 46.1,
+   "refit_trt_ratio": 0.977,
+   "tok_s_gpu": 2954
+  },
+  {
+   "framework": "trt",
+   "tp": 1,
+   "conc": 64,
+   "isl": 1024,
+   "osl": 8192,
+   "tok_s_user": 40.5,
+   "refit_trt_ratio": 0.936,
+   "tok_s_gpu": 2592
+  },
+  {
+   "framework": "vllm",
+   "tp": 1,
+   "conc": 64,
+   "isl": 1024,
+   "osl": 1024,
+   "tok_s_user": 43.1,
+   "refit_trt_ratio": 0.918,
+   "tok_s_gpu": 2759
+  },
+  {
+   "framework": "vllm",
+   "tp": 1,
+   "conc": 64,
+   "isl": 1024,
+   "osl": 8192,
+   "tok_s_user": 40.4,
+   "refit_trt_ratio": 0.934,
+   "tok_s_gpu": 2585
+  },
+  {
+   "framework": "vllm",
+   "tp": 4,
+   "conc": 64,
+   "isl": 8192,
+   "osl": 1024,
+   "tok_s_user": 35.7,
+   "refit_trt_ratio": 0.743,
+   "tok_s_gpu": 571
+  },
+  {
+   "framework": "vllm",
+   "tp": 8,
+   "conc": 64,
+   "isl": 8192,
+   "osl": 1024,
+   "tok_s_user": 45.5,
+   "refit_trt_ratio": 0.617,
+   "tok_s_gpu": 364
+  },
+  {
+   "framework": "trt",
+   "tp": 4,
+   "conc": 64,
+   "isl": 8192,
+   "osl": 1024,
+   "tok_s_user": 41.0,
+   "refit_trt_ratio": 0.855,
+   "tok_s_gpu": 656
+  },
+  {
+   "framework": "trt",
+   "tp": 1,
+   "conc": 32,
+   "isl": 1024,
+   "osl": 8192,
+   "tok_s_user": 49.7,
+   "refit_trt_ratio": 0.938,
+   "tok_s_gpu": 1589
+  },
+  {
+   "framework": "vllm",
+   "tp": 1,
+   "conc": 32,
+   "isl": 1024,
+   "osl": 8192,
+   "tok_s_user": 48.6,
+   "refit_trt_ratio": 0.918,
+   "tok_s_gpu": 1554
+  },
+  {
+   "framework": "vllm",
+   "tp": 2,
+   "conc": 32,
+   "isl": 8192,
+   "osl": 1024,
+   "tok_s_user": 38.8,
+   "refit_trt_ratio": 0.88,
+   "tok_s_gpu": 621
+  },
+  {
+   "framework": "trt",
+   "tp": 2,
+   "conc": 32,
+   "isl": 8192,
+   "osl": 1024,
+   "tok_s_user": 44.1,
+   "refit_trt_ratio": 1.004,
+   "tok_s_gpu": 706
+  },
+  {
+   "framework": "trt",
+   "tp": 1,
+   "conc": 16,
+   "isl": 8192,
+   "osl": 1024,
+   "tok_s_user": 39.2,
+   "refit_trt_ratio": 1.051,
+   "tok_s_gpu": 628
+  },
+  {
+   "framework": "vllm",
+   "tp": 1,
+   "conc": 16,
+   "isl": 8192,
+   "osl": 1024,
+   "tok_s_user": 35.5,
+   "refit_trt_ratio": 0.944,
+   "tok_s_gpu": 568
+  },
+  {
+   "framework": "vllm",
+   "tp": 1,
+   "conc": 8,
+   "isl": 8192,
+   "osl": 1024,
+   "tok_s_user": 47.0,
+   "refit_trt_ratio": 0.972,
+   "tok_s_gpu": 376
+  }
+ ],
+ "max_conc_in_band": 128,
+ "max_conc_all": 128,
+ "precisions": "FP8 only (InferenceX Llama set; no FP4 Llama points in the snapshot)"
+}

@@ -1,0 +1,54 @@
+{
+ "hbm4": {
+  "adjustments": {
+   "bltraceA": 1.0755343055202946,
+   "blcoder": 1.119617980189776
+  },
+  "by_margin": {
+   "0.0": {
+    "steady_qwen3": 2.184,
+    "traffic": {
+     "bltraceA": 2.3489669232563237,
+     "blcoder": 2.4452456687344712
+    },
+    "price_usd": 124727
+   },
+   "0.5": {
+    "steady_qwen3": 1.5825,
+    "traffic": {
+     "bltraceA": 1.7020330384858662,
+     "blcoder": 1.7717954536503207
+    },
+    "price_usd": 204795
+   },
+   "0.6": {
+    "steady_qwen3": 1.3909,
+    "traffic": {
+     "bltraceA": 1.4959606655481779,
+     "blcoder": 1.5572766486459595
+    },
+    "price_usd": 244829
+   },
+   "0.65": {
+    "steady_qwen3": 1.2802,
+    "traffic": {
+     "bltraceA": 1.3768990179270812,
+     "blcoder": 1.4333349382389513
+    },
+    "price_usd": 273425
+   },
+   "0.75": {
+    "steady_qwen3": 1.0204,
+    "traffic": {
+     "bltraceA": 1.0974752053529087,
+     "blcoder": 1.1424581869856476
+    },
+    "price_usd": 364931
+   }
+  },
+  "break_even_margin": {
+   "bltraceA": ">0.75",
+   "blcoder": ">0.75"
+  }
+ }
+}

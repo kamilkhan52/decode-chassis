@@ -93,5 +93,10 @@
   "tok_s": 24770.440406325506,
   "price_usd": 500000.0,
   "measured": false
+ },
+ "qwen3_235b|fp4|35|mid": {
+  "tok_s": 38749.114994724194,
+  "price_usd": 425000.0,
+  "measured": false
  }
 }

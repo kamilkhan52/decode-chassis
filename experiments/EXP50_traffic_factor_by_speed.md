@@ -48,7 +48,7 @@ is therefore the like-for-like table's alone (qualification from the table cells
 The runner's first pass stopped on the missing factor (no chassis number was produced); it was patched and rerun from the
 cached runs.
 
-## Result (2026-12-12 01:08 PT)
+## Result (2026-12-12 01:07 PT)
 Qwen3-235B, tokens per four-year $ ÷ HGX B300, seller's margin 0.5, steady ratio at each window's own lengths × the traffic
 adjustment **measured at that speed** (35 tok/s: EXP47's applied values). In brackets the value with the 35 tok/s adjustment
 held (slide 70 before this experiment). "n.q." = a cell under half its run in steady state (diagnostic only)
@@ -68,7 +68,7 @@ above 13.3 ms); the like-for-like table 0.742 / 0.786 at 50 and 0.792 / 0.795 at
 extended table's trace cells ran under half their window in steady state (amendment A), so the AISim factor is used there.
 
 **Decision rule: claim kept.** HBM4 on coding at 50 tok/s is 1.73 (qualified) ≥ its 1.52 at 35. The held adjustment was
-close for HBM4 (within 2 % at 50, 13 % low at 75) but **understated HBM3E and the chiplet design by 20–30 % at 50–75 tok/s**:
+close for HBM4 (within 2 % at 50, 12 % low at 75) but **understated HBM3E and the chiplet design at 50–75 tok/s (held values 18–24 % below the measured ones)**:
 the B300 loses more of its goodput to real traffic at high per-user speed (0.69–0.80) than at 35 (0.79–0.85), while the
 chassis loses about the same (0.81–0.97). At 20 tok/s the coding cells of both HBM designs miss steady state (share 0.49):
 the B300 and the chassis run 1,500–2,300 concurrent sequences against a 24,000-request window.

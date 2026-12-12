@@ -19,7 +19,11 @@ def panel(ax, groups, title, held=()):
             v = vals.get(k)
             x = gi + (j - 1.5) * w
             if v:
-                ax.bar(x, v, w * 0.92, color=col, edgecolor=edge, linewidth=2, hatch="//" if (gi, k) in held else None)
+                if (gi, k) in held:      # white hatching shows on every fill; outline redrawn in the design colour
+                    ax.bar(x, v, w * 0.92, color=col, edgecolor="white", linewidth=0, hatch="//")
+                    ax.bar(x, v, w * 0.92, fill=False, edgecolor=edge, linewidth=2)
+                else:
+                    ax.bar(x, v, w * 0.92, color=col, edgecolor=edge, linewidth=2)
                 ax.text(x, v + 0.03, f"{v:.2f}", ha="center", va="bottom", fontsize=18, color=INK, rotation=90)
         ax.bar(gi + 1.5 * w, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE)
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
@@ -48,7 +52,7 @@ def main(name="phase7_speed_context"):
     fig, (a, b) = plt.subplots(1, 2, figsize=(17.0, 6.4), sharey=True)
     panel(a, speed, "Qwen3 coding traffic (5.8k in), by per-user speed", held)
     if held:
-        fig.text(0.07, 0.01, "hatched: traffic adjustment not yet measured at this speed (held at 35 tok/s)", fontsize=18, color=INK)
+        fig.text(0.07, 0.01, "hatched: replay at this speed not steady (under half the run); bar uses the 35 tok/s traffic adjustment", fontsize=18, color=INK)
     panel(b, ctx, "Qwen3 steady model at 35 tok/s, by context")
     a.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
     from matplotlib.patches import Patch

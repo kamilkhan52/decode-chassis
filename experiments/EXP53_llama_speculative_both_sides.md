@@ -54,7 +54,7 @@ serving). Next: calibrate the speculation cost (acceptance or a verification-eff
 rerun; until then the Qwen3 headline carries "without speculative decoding on either side; with it, 1.0–1.3× (capped) or
 0.7–0.9× (model)". Compute < 0.1 CPU-h.
 
-## After the Fable review (2026-12-12 02:39 PT; `results/EXP53/review_fable_2026-12-12.md`, verdict "stands with changes")
+## After the Fable review (2026-12-12 02:36 PT; `results/EXP53/review_fable_2026-12-12.md`, verdict "stands with changes")
 - **B1 / B2 accepted: the 1.69 cap is withdrawn.** It cut only the B300's gain, was hard-coded, and came from whole-system
   frontiers (prefill GPUs and prefill interference included) rather than decode-only time per token. The like-for-like check,
   now committed as `tools/exp53_alpha_check.py` → `results/EXP53/alpha_check.json` [model against measured], compares predicted

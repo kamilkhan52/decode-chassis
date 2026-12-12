@@ -1,0 +1,110 @@
+{
+ "bltraceA": {
+  "b300": {
+   "nospec": 74082.01644411264,
+   "spec": 140794.10177265614
+  },
+  "hbm4": {
+   "nospec": 43160.91123037792,
+   "nospec_layout": {
+    "draft": 0,
+    "width": 9,
+    "batch": 1233.16889184201,
+    "kv_limited": false
+   },
+   "spec": 61382.193308407775,
+   "spec_layout": {
+    "draft": 1,
+    "width": 3,
+    "batch": 584.592317116721,
+    "kv_limited": false
+   }
+  },
+  "hbm3e": {
+   "nospec": 32949.44849269697,
+   "nospec_layout": {
+    "draft": 0,
+    "width": 9,
+    "batch": 941.4128129922419,
+    "kv_limited": false
+   },
+   "spec": 51030.548292397005,
+   "spec_layout": {
+    "draft": 2,
+    "width": 3,
+    "batch": 486.00522131964385,
+    "kv_limited": false
+   }
+  },
+  "gddr7_fanout": {
+   "nospec": 28295.925142120595,
+   "nospec_layout": {
+    "draft": 0,
+    "width": 9,
+    "batch": 808.4550028116461,
+    "kv_limited": false
+   },
+   "spec": 43374.71511401596,
+   "spec_layout": {
+    "draft": 2,
+    "width": 3,
+    "batch": 413.09252467093035,
+    "kv_limited": false
+   }
+  }
+ },
+ "blcoder": {
+  "b300": {
+   "nospec": 39717.06455590423,
+   "spec": 84183.98522357323
+  },
+  "hbm4": {
+   "nospec": 32608.86442931338,
+   "nospec_layout": {
+    "draft": 0,
+    "width": 9,
+    "batch": 931.6818405254835,
+    "kv_limited": false
+   },
+   "spec": 41923.92355924872,
+   "spec_layout": {
+    "draft": 2,
+    "width": 3,
+    "batch": 317.23663154787874,
+    "kv_limited": true
+   }
+  },
+  "hbm3e": {
+   "nospec": 19368.108163176665,
+   "nospec_layout": {
+    "draft": 0,
+    "width": 9,
+    "batch": 553.3745187081652,
+    "kv_limited": false
+   },
+   "spec": 36414.66716363119,
+   "spec_layout": {
+    "draft": 3,
+    "width": 3,
+    "batch": 346.8063538695455,
+    "kv_limited": false
+   }
+  },
+  "gddr7_fanout": {
+   "nospec": 16119.972178157172,
+   "nospec_layout": {
+    "draft": 0,
+    "width": 9,
+    "batch": 460.57063324628893,
+    "kv_limited": false
+   },
+   "spec": 30980.150863084455,
+   "spec_layout": {
+    "draft": 3,
+    "width": 3,
+    "batch": 295.0490556588326,
+    "kv_limited": false
+   }
+  }
+ }
+}

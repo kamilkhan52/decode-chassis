@@ -17,28 +17,22 @@ def main(name="exp45_length"):
     apply()
     q = json.loads((RES / "EXP45" / "length_rescore.json").read_text())["families"]
     ap = json.loads((RES / "EXP47" / "applied.json").read_text())["families"]   # EXP47 rule (11 Dec 23:48)
-    groups = [("DeepSeek-R1\n(9–14k in)", {k: q[k]["r1"]["length_matched"] for k, *_ in FAMS}),
-              ("Qwen3 chat\n(2.2k in)", {k: ap[k]["bltraceA"]["applied"] for k, *_ in FAMS}),
-              ("Qwen3 coding\n(5.8k in)", {k: ap[k]["blcoder"]["applied"] for k, *_ in FAMS})]
-    lp = RES / "EXP46" / "length_rescore.json"
-    LL = (("bltraceA", "Llama-70B chat\n(2.2k in)"), ("blcoder", "Llama-70B coding\n(5.8k in)"))
+    # 12 Dec 02:40 (EXP53, Fable-reviewed): bars = speculative decoding on both sides (R1 always had MTP); ticks = the
+    # earlier numbers without speculation on Qwen3 / Llama. Qwen3 alpha 0.6 (results/EXP53/qwen3_spec.json), Llama alpha
+    # 0.708 [estimate] against the Llama-calibrated B300 (results/EXP52/central.json).
+    qs = json.loads((RES / "EXP53" / "qwen3_spec.json").read_text())["families"]
+    lc = json.loads((RES / "EXP52" / "central.json").read_text())["families"]
+    LL = (("bltraceA", "chat\n(2.2k in)"), ("blcoder", "coding\n(5.8k in)"))
+    groups = [("DeepSeek-R1\n(9–14k in)", {k: q[k]["r1"]["length_matched"] for k, *_ in FAMS})]
     bounds = {}
-    if lp.exists():
-        la = json.loads((RES / "EXP47" / "llama_table.json").read_text())["applied"]   # EXP47 amendment A rule
-        e49 = RES / "EXP51" / "applied_llama.json"          # EXP51 (12 Dec): steady-window p99 TTFT rule (replaces EXP49's)
-        if not e49.exists():
-            e49 = RES / "EXP49" / "applied_p90_2000.json"   # EXP49 (12 Dec): TTFT-limited goodput, all Llama cells
-        if e49.exists():
-            la = {k: {tr: (v if v["qualified"] else None) for tr, v in row.items()}
-                  for k, row in json.loads(e49.read_text())["families"].items()}
-        e52 = RES / "EXP52" / "central.json"                # EXP52 after review (12 Dec): Llama-calibrated B300, parity
-        if e52.exists():
-            la = {k: {tr: dict(applied=row[f"{tr}|u35"]["applied_central"],
-                               bound=row[f"{tr}|u35"]["applied_gpu_favourable"]) for tr in ("bltraceA", "blcoder")}
-                  for k, row in json.loads(e52.read_text())["families"].items()}
-            bounds.update({(lab, k): la[k][tr]["bound"] for tr, lab in LL for k in la})
-        for tr, lab in LL:
-            groups.append((lab, {k: (la.get(k, {}).get(tr) or {}).get("applied") for k, *_ in FAMS}))
+    for tr, lab in LL:
+        g = "Qwen3 " + lab
+        groups.append((g, {k: qs[k][f"a0.6|{tr}"]["applied_spec"] for k, *_ in FAMS}))
+        bounds.update({(g, k): ap[k][tr]["applied"] for k, *_ in FAMS})
+    for tr, lab in LL:
+        g = "Llama-70B " + lab
+        groups.append((g, {k: lc[k][f"{tr}|u35"]["applied_central_spec"] for k, *_ in FAMS}))
+        bounds.update({(g, k): lc[k][f"{tr}|u35"]["applied_central"] for k, *_ in FAMS})
     fig, ax = plt.subplots(figsize=(17.0, 5.6))
     w = 0.26
     for gi, (lab, vals) in enumerate(groups):
@@ -47,8 +41,8 @@ def main(name="exp45_length"):
             x = gi + (j - 1) * w
             if v:
                 ax.bar(x, v, w * 0.92, color=col, edgecolor=HBM if "hbm" in k else BLUE, linewidth=2)
-                ax.text(x, v + 0.03, f"{v:.2f}", ha="center", va="bottom", fontsize=18, color=INK)
                 bd = bounds.get((lab, k))
+                ax.text(x, max(v, bd or 0) + 0.04, f"{v:.2f}", ha="center", va="bottom", fontsize=18, color=INK)
                 if bd:
                     ax.plot([x - w * 0.42, x + w * 0.42], [bd, bd], color=INK, lw=4, solid_capstyle="butt")
             else:
@@ -65,7 +59,7 @@ def main(name="exp45_length"):
     from matplotlib.lines import Line2D
     hs = [Patch(facecolor=c, edgecolor=HBM if "hbm" in k else BLUE, linewidth=2, label=l) for k, l, c in FAMS]
     if bounds:
-        hs.append(Line2D([0], [0], color=INK, lw=4, label="Llama, B300 with R1's uplift"))
+        hs.append(Line2D([0], [0], color=INK, lw=4, label="without speculative decoding"))
     ax.legend(handles=hs, loc="upper left", fontsize=19, ncol=4, frameon=False)
     save(fig, name)
 

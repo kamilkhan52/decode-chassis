@@ -283,3 +283,14 @@ chat / coding: **HBM4 1.44 / 1.52, HBM3E 1.77 / 1.64, chiplets 1.39 / 1.20**; wi
 assumption, the B300's uplift over a calibrated model; the evidence we have favours "none". Speculative decoding on both
 sides (EXP53, preliminary, under review) lowers HBM4 most (Llama 1.24 / 1.02; Qwen3 HBM4 1.11 / 1.52 → 1.01 / 1.31 with each
 side's gain capped at measured Blackwell MTP gains, 0.73 / 0.87 uncapped), because HBM4 per chip is capacity-bound.
+
+## After EXP53 (2026-12-12 02:36, Fable-reviewed): speculative decoding on both sides changes the Qwen3 answer
+R1 always had MTP on both sides; Qwen3 and Llama had none. With an EAGLE-style draft head on both sides (acceptance α 0.6 for
+the Qwen family from a run-by-run check against InferenceX MTP runs, `tools/exp53_alpha_check.py`; Llama α 0.708 [estimate]),
+the B300 gains ×1.9–2.1 on Qwen3 while HBM4 per chip, short of compute and capacity per unit of bandwidth, gains less.
+**Qwen3-235B: HBM4 per chip 0.83 chat / 0.92 coding (α 0.5–0.7: 0.74–1.00 / 0.88–1.03), HBM3E 0.77 / 0.95, chiplets 0.60 / 0.74;
+Llama-70B against a Llama-calibrated B300: HBM3E ~1.65, HBM4 1.24 / 1.00, chiplets 1.28 / 1.31 [estimate]** [model × sim,
+`results/EXP53/`, `results/EXP52/central.json`]. **Answer now:** with speculative decoding on both sides the chassis designs as
+they stand do not beat an HGX B300 on DeepSeek-R1 (0.54–0.65) or Qwen3-235B (0.60–0.95); only on dense Llama-70B, and only if the
+B300 gets no more than what public Llama runs show, do they lead (1.0–1.65). The designs were sized without speculation
+(review M2), so a search with drafts enabled is the fair next test.

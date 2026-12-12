@@ -379,6 +379,13 @@ def answer_bar_rows():
     q3 = [ap["hbm3e"]["bltraceA"]["applied"], ap["hbm3e"]["blcoder"]["applied"]]
     check("Qwen3 HBM4 chat, applied", q4[0], 1.106, 0.002)
     check("Qwen3 HBM4 coding, applied", q4[1], 1.523, 0.002)
+    # 12 Dec 02:40 (EXP53, Fable-reviewed; vault Decisions 12 Dec 02:36): speculative decoding on both sides is primary
+    # (R1 rows already had MTP); Qwen-family acceptance 0.6 [model x sim, results/EXP53/qwen3_spec.json].
+    qs = load("EXP53/qwen3_spec.json")["families"]
+    q4 = [qs["hbm4"]["a0.6|bltraceA"]["applied_spec"], qs["hbm4"]["a0.6|blcoder"]["applied_spec"]]
+    q3 = [qs["hbm3e"]["a0.6|bltraceA"]["applied_spec"], qs["hbm3e"]["a0.6|blcoder"]["applied_spec"]]
+    check("Qwen3 HBM4 with speculation, chat", q4[0], 0.828, 0.002)
+    check("Qwen3 HBM4 with speculation, coding", q4[1], 0.924, 0.002)
 
     # Hand design with the switch-tray cost (vault Decisions 11 Dec 23:12; results/PHASE7/hand_design_v57.json, 64f612f4)
     hd = load("PHASE7/hand_design_v57.json")

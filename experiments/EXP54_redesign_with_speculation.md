@@ -57,3 +57,22 @@ best qualifier (HBM4, 9 chips × 6 stacks, 175 FLOP/byte, 64-lane torus) and, as
 if ≥ 1.0 on both windows at the primary reference, and it is called a win only if also ≥ 1.0 at the R1-factor bound (frozen
 rule 2). If the selected synthetic concurrency sits at the table's last batch row, the table is flagged (EXP49 edge effect).
 Runner `tools/exp54_partB.py` → `results/EXP54/partB.json`. Budget < 1 CPU-h, 0 GPU.
+
+## Result, part B (2026-12-12 03:28 PT)
+[sim, AISim × model; `results/EXP54/partB.json`, `tools/exp54_partB.py`; tables built as the seed's, EXP51 cells.] Both
+replays qualify (every cell ≥ 0.5 of its time in the steady window). Traffic factor (trace ÷ synthetic goodput) and applied
+ratio with speculation on both sides, tokens per four-year $ ÷ HGX B300, margin 0.5, chat / coding:
+
+| Design | Price, power | Own traffic factor (seed 0.900 / 0.889) | Primary (Qwen factor 1.33) | R1-factor bound |
+|---|---|---|---|---|
+| HBM4, 9 chips × 6 stacks, 175 FLOP/byte, 64-lane torus (1.30 TB, 111 TB/s) | $180k, 9.2 kW | 0.869 / 0.873 | **1.02 / 1.07** | 0.88 / 0.92 |
+| HBM4, 6 chips × 6 stacks, 200 FLOP/byte, 8 lanes (0.86 TB, 74 TB/s) | $132k, 6.7 kW | 0.933 / 0.923 | **1.08 / 1.08** | 0.93 / 0.92 |
+
+- **Reading: two known HBM4 designs match the B300 on Qwen3-235B against the primary reference (1.02–1.08×), none against the
+  R1-factor bound (0.88–0.93×) → "matches, not a win"** (frozen rule 2). The 9-chip design loses a little to traffic relative
+  to the seed (factor ratio 0.97 / 0.98); the 6-chip design a little less (1.04).
+- Table edge: the 9-chip chat synthetic cell runs at concurrency 1,196 against a last batch row of 1,223, but it stopped on the
+  time-per-token limit (28.52 ms vs 28.57 ms) and KV use is about a third of capacity, so the edge did not bind.
+- Context: the 6-chip design is small (about 6,300 tokens/s steady, one twelfth of a B300 with speculation) and scores only
+  0.62 on the evaluator's search workloads (DeepSeek-R1, Llama, Qwen3 blend) against 0.94 for the 9-chip design: a Qwen3-only
+  box. Per rack unit both lose to the B300, as every design does (slide 72's rack-space note).

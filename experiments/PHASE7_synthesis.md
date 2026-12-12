@@ -218,10 +218,10 @@ an approximation]. Per four-year $ ÷ B300, margin 0.5:
 | GDDR7 via chiplets, Qwen3 chat / coding | 0.83 / 1.03 | 0.74 / 0.81 | 0.66 / 0.70 | 0.39 / 0.50 |
 
 Why the designs split: the B300 is a large-batch machine; from 20 to 75 tok/s per user its Qwen3 coding throughput falls
-55k → 8.7k tok/s per server, while the HBM4 chassis (one nine-chip replica, ~7 TB/s per chip) falls 37.8k → 7.3k, so its
+55k → 8.7k tok/s per server, while the HBM4 chassis (one nine-chip replica, 14.3 TB/s raw per chip) falls 37.8k → 7.3k, so its
 ratio rises with speed up to ~50 tok/s, where its layout changes (expert parallel 9 → 1 at 75). HBM3E and the chiplet design
 have less bandwidth per chip and need more batch for the same speed, so they lose ground as speed rises. The B300 side also
-moves with R1's measured ÷ model factor at each speed (1.48 at 20 → 1.73 at 75; the evaluator rule). Context (steady only,
+moves with R1's measured ÷ model factor at each speed (reference ÷ 8 × model: 1.37 at 20 → 1.63 at 75; the evaluator rule). Context (steady only,
 35 tok/s, 1k out): HBM4 Qwen3 1.06 at 2k → 1.58 at 8k → 1.85 at 32–64k → 1.72 at 128k; HBM3E 1.02–1.17 flat; chiplets
 0.82–0.94; on Llama HBM4 0.93 at 2k, 1.58–1.64 from 8k [model]. Reading: the HBM4 advantage is a long-context,
 high-per-user-speed advantage; at short chat contexts and low speeds it is near parity. Traffic adjustments at speeds other
@@ -234,4 +234,7 @@ steady) / 1.06, 1.07 / 0.94, 1.13 / 1.03, 0.90 / 0.76; GDDR7 via chiplets 1.09 /
 [model × sim, `results/EXP50/`]. The B300 loses more of its goodput to real traffic at 50–75 tok/s (0.69–0.80) than at 35;
 at 75 tok/s AISim's own B300 cannot run (step floor ~18 ms) and the B300 factor is our table's alone. The HBM4 answer on
 Qwen3 is therefore "ahead at every speed from 20 to 75 tok/s per user, most at 50–75"; HBM3E is near parity up to 50 and
-behind at 75. Under fresh review (Fable 5.2, `results/EXP50/review_fable_2026-12-12.md` when written).
+behind at 75. **Withdrawn after the fresh review (01:12):** at 50 tok/s these ratios were taken against a weaker B300 than
+our own like-for-like table (its mean-length goodput 1.24–1.41× the reference), and at 75 the B300 factor came from a table in
+the wrong layout. Against the stronger B300, HBM4 at 50 is 1.37 coding / 1.19 chat and HBM3E 0.90 / 0.76; 75 is not
+established. Being redone with a B300 table in the reference's own layout at each speed (EXP50 amendment C).

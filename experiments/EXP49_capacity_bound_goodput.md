@@ -67,10 +67,10 @@ selected batch per replica lies inside its grid (HBM3E 167 ≤ 384, chiplets, Qw
   (unchanged) cells. Same decision rule. Budget unchanged.
 
 ## Result (2026-12-12 00:21 PT)
-**Gate passed; rule adopted.** With the TTFT limit (p90 ≤ 2 s) every one of the 46 unflagged cells of EXP45 arm C, EXP46 and
+**Gate passed; rule adopted.** With the TTFT limit (p90 ≤ 2 s) every one of the 47 unflagged cells (52 in all, 5 flagged) of EXP45 arm C, EXP46 and
 EXP47 (Qwen3 and Llama, B300 and chassis, trace and mean-length) keeps its concurrency exactly; their selected points have
 p90 TTFT 0.14–0.29 s. Only the four flagged HBM4 Llama cells and the Llama table's chat control move
-[sim, `results/EXP49/gate_p90_2000.json`, `cells_p90_2000.json`]. The cache-only pass reproduced every stored cell after one
+[sim, `results/EXP49/gate_p90_2000.json`, `cells_p90_2000.json`]. The cache-only pass reproduced every stored cell (52) after one
 runner fix (deviation): a run that AISim had refused for host memory in the original bracket can succeed on a rerun (the
 budget depends on free memory), so runs first written after EXP49 started are replayed as the original failure.
 
@@ -98,8 +98,9 @@ an artefact of whole-run p99). Chat is below 1 at every limit; coding above 1 ex
 
 **Audit of other replays for the clamp** (post-hoc): five fidelity-cache layout tables of the R1 hook (nine-chip
 tensor-parallel layouts) had passing runs at concurrency per replica above their grid top (336–420), but at the Mooncake
-traces' lengths their KV holds only 174–324 sequences per replica, below the grid top, so the running batch never left the
-grid: the R1 numbers are unaffected. EXP43's plateau fallback (best TPOT-passing run when the window is capped) was used only
+traces' lengths their KV holds only 174–324 sequences per replica, below the grid top, so at mean lengths the running batch stays inside the
+grid: the R1 numbers are very likely unaffected (plausible, not verified: admission is by tokens, so a cluster of short
+requests could exceed the mean-length count; the fresh review asks for a rerun with extended tables or a logged maximum batch). EXP43's plateau fallback (best TPOT-passing run when the window is capped) was used only
 on layouts that were not picked. Grouped tables error out rather than clamp.
 
 **Dependent numbers rerun:** whole-request cost with prefill on GPUs (`results/PHASE7/whole_request.json`): Llama HBM3E 1.02–1.04
@@ -109,3 +110,12 @@ chat / 1.01–1.02 coding; HBM4 0.98–0.99 chat / 1.05–1.09 coding.
 the table's batch edge (step time frozen past it; only a wider table catches it). Both inflate a capacity-rich system at
 short contexts. (2) On a dense 70B model the HBM4 per-chip chassis (nine one-chip replicas) wins only at coding lengths;
 at 2.2k-token chat its nine small replicas cannot use their bandwidth. Compute: ~0.5 CPU-h (AISim), 0 GPU, no subagents.
+
+## After the fresh review (Fable 5.2, 2026-12-12 01:12; `results/EXP50/review_fable_2026-12-12.md`)
+- Gate count corrected: 52 cells, 5 flagged, **47** unchanged (not 46).
+- **Llama HBM4 coding 1.25 is queue-limited** (both cells capacity-bound, TPOT 18.6 / 23.3 ms against 28.6): it is set by the
+  TTFT threshold and is quoted as **1.25 (0.97–1.32 over p90 0.45–5 s and p99 2 s)**. Chat 0.94 (0.93–0.95) is robust.
+- MLCommons states its LLM latency limits at the 99th percentile (Llama-3.1-405B server 6 s; Llama-2-70B interactive 450 ms;
+  the 2 s Llama-2-70B server limit is very likely p99 as well), so our p90 is laxer than MLPerf. A p99 limit over the
+  steady window (per-request records kept) is the follow-up; whole-run p99 is distorted by the start-up burst.
+- R1 clamp audit: plausible, not verified (see the Result).

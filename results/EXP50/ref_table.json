@@ -1,0 +1,26 @@
+{
+ "u35|bltraceA": {
+  "layout": {
+   "tp": 8,
+   "ep": 8,
+   "dpattn": true,
+   "attn_tp": 1,
+   "replicas": 1
+  },
+  "scale": 1.25208706794328,
+  "batch": 2116.629041260357,
+  "tok_s": 74082.0164441126,
+  "reference_tok_s": 74082.01644411264,
+  "grouped": true,
+  "grid_top": 16624,
+  "cells": {
+   "trace": {
+    "concurrency": 1674,
+    "output_tok_s": 58760.40870304759,
+    "median_tpot_ms": 28.50659416666652,
+    "p90_ttft_ms": 237.33928399999968,
+    "window_share": 0.6192951902405379
+   }
+  }
+ }
+}

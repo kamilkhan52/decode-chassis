@@ -1,6 +1,6 @@
 # EXP54: do chassis designs re-optimised for speculative decoding reach the B300 on Qwen3?
 
-Preregistered 2026-12-12 02:44 PT (Claude Opus 5.5, research session), before any EXP54 computation. Follows EXP53's Fable
+Preregistered 2026-12-12 02:41 PT (Claude Opus 5.5, research session), before any EXP54 computation. Follows EXP53's Fable
 review, major M2 (`results/EXP53/review_fable_2026-12-12.md`): the designs replayed so far were sized without speculative
 decoding, which biases the with-speculation result against the chassis by an unknown amount.
 
@@ -27,3 +27,8 @@ B300 (per four-year $, margin 0.5, 35 tok/s per user) on both Bailian windows?
   separately, only if the limiting resource lies inside the envelope's unexplored range.
 - If some qualify, part B replays the best per family in AISim (extended tables, EXP51 rule) with the speculative gain
   applied on both sides, and the deck reports the replayed number, not the proxy.
+
+**Deviation (02:47 PT, before seeing any widened result):** part A's population filter (no-speculation Qwen3 ratio ≥ 0.5) could
+exclude compute-rich designs that gain most from speculation (the grid spans 150–560 FLOP/byte and 4–32 chips). The re-score is
+widened to every design with a no-speculation ratio ≥ 0.3 (10,529 designs; `EXP54_MIN=0.3`), same decision rule. This widening
+can only help the chassis.

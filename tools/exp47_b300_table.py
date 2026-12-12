@@ -75,6 +75,7 @@ def main():
         t = table(P, s)
         g = F.grouped_tables(t)
         wd = OUT / f"work_{var}"
+        wd.mkdir(parents=True, exist_ok=True)
         rp = F._replay_module(wd)
         rp.TRACES.update(TRACES)
         p = wd / "b300_slowest.json"

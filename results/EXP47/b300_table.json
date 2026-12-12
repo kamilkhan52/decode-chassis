@@ -1,0 +1,22 @@
+{
+ "reference_tok_s": 30653.351354440336,
+ "model_tok_s": 19830.343917179354,
+ "scale_B": 1.2312651288311827,
+ "B": {
+  "scale": 1.2312651288311827,
+  "op": {
+   "batch_per_replica": 875.8100386982502,
+   "tok_s_chassis": 30653.351354438753,
+   "scale": 1.2312651288311827
+  },
+  "groups": 8,
+  "cells": {
+   "bltraceA|trace": {
+    "concurrency": 1600,
+    "output_tok_s": 56554.480653946724,
+    "median_tpot_ms": 28.260585518927595,
+    "window_share": 0.6265767333970474
+   }
+  }
+ }
+}

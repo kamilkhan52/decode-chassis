@@ -4,7 +4,7 @@
 (24k-request windows, arm C rows of the same file), and Llama-3.1-70B chat and coding if results/EXP46/length_rescore.json
 exists (qualified windows only; others labelled 'not steady'); Llama from results/EXP52/applied.json (B300
 reference calibrated on public Llama runs, 12 Dec): bars = results/EXP52/central.json applied_central,
-dark ticks = applied_gpu_favourable (B300 with DeepSeek-R1's measured / model factor borrowed). [model x sim]  Run: python3 -B deck_figs/exp45_length.py
+dark ticks = without speculative decoding (EXP47 applied for Qwen3, EXP52 applied_central for Llama). [model x sim]  Run: python3 -B deck_figs/exp45_length.py
 """
 import json
 

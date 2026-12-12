@@ -31,7 +31,8 @@ def main(name="exp53_speculation"):
     l.legend(handles=[Patch(facecolor="white", edgecolor=INK, hatch="//", label="hatched: without"),
                       Patch(facecolor=INK2, edgecolor=INK2, label="solid: with, both sides")], loc="upper right", fontsize=18,
              frameon=False)
-    rows = [(k, v) for k, v in a.items() if k.split("|")[0] in ("b300", "gb300") or "qwen35" in k]
+    rows = [(k, v) for k, v in a.items() if k.split("|")[0] in ("b300", "gb300") or "qwen35" in k
+            or k.startswith("b200|dynamo-sglang|deepseek_v3")]   # r27: SGLang rows for both families
     rows.sort(key=lambda kv: (kv[0].split("|")[2] != "deepseek_v3", kv[0]))
     labs, vals, cols = [], [], []
     for k, v in rows:

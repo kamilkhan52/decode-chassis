@@ -45,8 +45,10 @@ def main(name="exp48_rubin"):
     ax.legend(handles=[Patch(facecolor=c, edgecolor=HBM if "hbm" in f else BLUE, linewidth=2, label=l) for f, l, c in FAMS] +
               [Patch(facecolor=ORANGE_L, edgecolor=ORANGE, linewidth=2, label="HGX B300")],
               loc="upper right", fontsize=19, ncol=4, frameon=False, handlelength=1.2, columnspacing=1.0)
+    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.24)
     fig.text(0.07, 0.01, "whiskers: all 36 combinations of Rubin bandwidth, FP8 rate, price and power", fontsize=21, color=INK)
-    save(fig, name)
+    save(fig, name, tight=False)
 
 
 if __name__ == "__main__":

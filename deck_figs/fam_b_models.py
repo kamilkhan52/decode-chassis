@@ -70,6 +70,16 @@ assert vals["deepseek_v3"]["measured"] and not any(vals[k]["measured"] for k in 
 assert all(abs(vals[k]["calib"] - SYM) < 1e-3 for k in order if k != "qwen35_397b"), {k: vals[k]["calib"] for k in order}
 QF = vals["qwen35_397b"]["calib"]          # Qwen3.5's own GB300 factor (results/EXP03/frontier_factors.csv, 2.59)
 assert abs(QF - 2.59) < 0.01, QF
+# EXP56 (12 Dec 2026): Qwen3.5 is mixture-of-experts, so our B300 model now gets expert-parallel layouts (30,875 -> 43,900
+# tok/s per server) and its GB300 factor is read inside the measured range only (2.59 -> 1.70); the B300 reference falls
+# to 0.933x the stored value (results/EXP56/hygiene.json). The chassis side is unchanged.
+H56 = json.loads((RES / "EXP56/hygiene.json").read_text())
+S56 = H56["evaluator"]["new_over_old"]
+assert abs(vals["qwen35_397b"]["gpu"] * gp / 1e6 - H56["evaluator"]["old"]) < 1, (vals["qwen35_397b"]["gpu"], H56["evaluator"]["old"])
+vals["qwen35_397b"]["gpu"] *= S56
+QF_NEW = H56["evaluator"]["qwen_factors_new"]["35"]
+print(f"EXP56: Qwen3.5 B300 x {S56:.3f}; factor {QF:.2f} -> {QF_NEW:.2f}; ratios "
+      f"{vals['qwen35_397b']['ch'] / vals['qwen35_397b']['gpu']:.3f} / {vals['qwen35_397b']['sh'] / vals['qwen35_397b']['gpu']:.3f}")
 
 
 def kfmt(v, _=None):
@@ -107,7 +117,7 @@ for ax, k in zip(axes, order):
 fig.supylabel("Output tokens/s per $1M\nof purchase price", fontsize=fs, x=0.012, linespacing=1.15)
 row1 = [Patch(fc=ORANGE, ec=ORANGE, lw=2, label="HGX B300, measured"),
         Patch(fc=SURFACE, ec=ORANGE, lw=2, hatch="//",
-              label=f"HGX B300, our model × measured calibration ({SYM:.2f}; Qwen3.5 its own {QF:.2f})")]
+              label=f"HGX B300, our model × measured calibration ({SYM:.2f}; Qwen3.5 its own {QF_NEW:.2f})")]
 row2 = [Patch(fc=BLUE, ec=BLUE, label="Chassis, as fitted"),
         Patch(fc=BLUE_L, ec=BLUE, lw=2, label=f"Chassis, shared speed-up (also × {SYM:.2f})"),
         Line2D([], [], color=RED, lw=3, ls=(0, (4, 2.5)), label=f"{SUPPORT:g}× B300: support bar")]

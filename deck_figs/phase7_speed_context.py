@@ -57,11 +57,11 @@ def main(name="phase7_speed_context"):
             whisk[(gi, k)] = (min(vals), max(vals))
     ctx = [(f"{c}k in", {k: r[k]["qwen3"][f"ctx{c}k|u35"]["steady"] for k, *_ in FAMS}) for c in (2, 8, 32, 128)]
     fig, (a, b) = plt.subplots(1, 2, figsize=(17.0, 6.4), sharey=True)
-    panel(a, speed, "Qwen3 coding traffic (5.8k in), by per-user speed", held, whisk)
+    panel(a, speed, "Qwen3 coding (5.8k in), by speed; no speculation", held, whisk)
     fig.text(0.07, 0.01, "whiskers: shared fixed per-layer time of both machines ×0.8 to ×1.2", fontsize=21, color=INK)
     if held:
         fig.text(0.07, 0.01, "hatched: replay at this speed not steady (under half the run); bar uses the 35 tok/s traffic adjustment", fontsize=21, color=INK)
-    panel(b, ctx, "Qwen3 steady model at 35 tok/s, by context")
+    panel(b, ctx, "Qwen3 steady, 35 tok/s, by context; no speculation")
     a.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
     from matplotlib.patches import Patch
     h = [Patch(facecolor=c, edgecolor=e, linewidth=2, label=l) for _, l, c, e in FAMS] + \

@@ -31,7 +31,7 @@ def main(name="exp45_b300_check"):
     a.legend(handles=[Patch(facecolor=ORANGE, edgecolor=ORANGE, label="NVIDIA published"),
                       Patch(facecolor=ORANGE_L, edgecolor=ORANGE, hatch="//", label="AISim B300")],
              loc="upper left", fontsize=21, ncol=2, frameon=False)
-    labs = ["AISim\nB300", "our step\nmodel", "reference used\nin every ratio"]
+    labs = ["AISim\nB300", "our step\nmodel", "reference,\nno speculation"]
     vals = [aisim, model, ref]
     for i, (val, col, hatch) in enumerate(zip(vals, [ORANGE_L, ORANGE_L, ORANGE], ["//", None, None])):
         b.bar(i, val, 0.62, color=col, edgecolor=ORANGE, linewidth=2, hatch=hatch)

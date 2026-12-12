@@ -2,7 +2,7 @@
 speculative decoding on both sides, 35 tok/s per user, for the HBM4 seed (9 chips x 7 stacks, 150 FLOP/byte) and the two EXP54
 part B designs, on Qwen3-235B (chat, coding windows; B300 with the lower uplift x 1.33; results/EXP59/applied_bound.json,
 results/EXP54/partB.json), DeepSeek-R1 (stage 1: model estimate scaled from the seed's real-traffic 0.59;
-results/EXP62/stage1_r1.json) and Llama-3.1-70B (stage 2: AISim replay factor x stage-1 estimate; results/EXP62/stage2_llama.json).
+results/EXP62/stage1_r1.json; the 9-chip design replaced by its AISim replay, results/EXP62/stage2_r1.json) and Llama-3.1-70B (stage 2: AISim replay factor x stage-1 estimate; results/EXP62/stage2_llama.json).
 Run: python3 -B deck_figs/exp62_other_models.py
 """
 import json
@@ -22,6 +22,7 @@ def main(name="exp62_other_models"):
     pb = json.loads((RES / "EXP54" / "partB.json").read_text())
     r1 = json.loads((RES / "EXP62" / "stage1_r1.json").read_text())["designs"]
     ll = json.loads((RES / "EXP62" / "stage2_llama.json").read_text())
+    r2 = json.loads((RES / "EXP62" / "stage2_r1.json").read_text())["applied"]["applied_r1"]
     vals = {}
     for k, _ in DES:
         q = ((ab["bltraceA"]["primary"], ab["blcoder"]["primary"]) if k.startswith("seed") else
@@ -30,8 +31,9 @@ def main(name="exp62_other_models"):
         # layout; the pipelined reading is written above the group.
         key = "applied_single_stage" if ll.get(k, {}).get("table", {}).get("single_stage_fallback") else "applied"
         la = (1.24, 1.00) if k.startswith("seed") else (ll[k]["applied"]["chat"][key], ll[k]["applied"]["coding"][key])
-        vals[k] = [q[0], q[1], r1[k]["estimate"]["r1_traffic"], la[0], la[1]]
-    bars = [("Qwen3 chat", HBM_L, None), ("Qwen3 coding", HBM_L, "//"), ("DeepSeek-R1 (model estimate)", "white", ".."),
+        rr = r2 if k == "q1_hbm4_9x6_175_torus" else r1[k]["estimate"]["r1_traffic"]
+        vals[k] = [q[0], q[1], rr, la[0], la[1]]
+    bars = [("Qwen3 chat", HBM_L, None), ("Qwen3 coding", HBM_L, "//"), ("DeepSeek-R1 (real traffic)", "white", ".."),
             ("Llama-70B chat", HBM, None), ("Llama-70B coding", HBM, "//")]
     fig, ax = plt.subplots(figsize=(16.0, 5.4))
     w = 0.16
@@ -40,7 +42,7 @@ def main(name="exp62_other_models"):
             x = i + (j - 2) * w
             y = vals[k][j]
             ax.bar(x, y, w * 0.92, color=col, edgecolor="white" if col == HBM else HBM, linewidth=2, hatch=hat)
-            ax.text(x, y + 0.03, f"{y:.2f}", ha="center", va="bottom", fontsize=17, color=INK, rotation=90)
+            ax.text(x, y + 0.03, f"{y:.2f}" + (" model" if (k, j) == ("q2_hbm4_6x6_200_l8", 2) else ""), ha="center", va="bottom", fontsize=17, color=INK, rotation=90)
     k2 = DES[2][0]
     a2 = ll[k2]["applied"]
     ax.text(2 + 1.5 * w, 1.22, f"Llama, layout over 6 pipeline\nstages (not replayable):\n{a2['chat']['applied']:.2f} chat, "

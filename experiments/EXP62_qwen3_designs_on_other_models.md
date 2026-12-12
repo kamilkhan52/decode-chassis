@@ -81,3 +81,31 @@ All cells qualified (window share 0.71–0.85); synthetic cells' median time per
   (model), −12 % to −40 % on Llama (replay). No design reaches the B300 on R1; on Llama coding neither redesign reaches 1.
 - Not done: the R1 replay of the 9-chip design (EXP44 hook path), next.
 - Compute < 0.2 CPU-h (two designs × 4 cells, about 6 min), 0 GPU.
+
+## Stage 2 method, R1 part (fixed 2026-12-12 04:20 PT, before the replay)
+- EXP44 hook path (`tools/g5_hook_watch.hook`, v5.7 evaluator mode as `tools/exp44_analyze.py`) on the 9-chip design and,
+  in the same process, on the seed (`search/seeds/v57/b_hbm4.py`), so both factors come from one code state.
+- **Applied R1 = stage-1 estimate (0.65) × (design best_factor ÷ seed best_factor).** `corrected` (four-model blend) and
+  `corrected_r1` reported beside it (memory: the hook's corrected is a blend). If the hook anchors on a single-stage layout
+  (pipelined best), its `anchor_scale` is already in `corrected`; the applied rule uses best_factor only and states the scale.
+- Reading: general on R1 if applied ≥ 0.59 × 0.9 = 0.53; otherwise an R1 loser on real traffic.
+Runner `tools/exp62_stage2_r1.py` → `results/EXP62/stage2_r1.json`. Budget < 0.3 CPU-h, 0 GPU. Not under nice.
+
+## Result, stage 2 R1 part (2026-12-12 04:23 PT; AISim replay × model, exploratory, no review)
+[sim × model, `results/EXP62/stage2_r1.json`, runner `tools/exp62_stage2_r1.py`, log `stage2_r1.log`]
+
+| Design | Best layout on R1 traffic | Traffic factor (seed 0.850, `w9_ep1_tp9`) | Applied R1 (seed 0.59) | corrected_r1 (seed 0.586) |
+|---|---|---|---|---|
+| HBM4, 9 chips × 6 stacks, 175, torus ($180k) | `w9_ep9_dp1` (9-way expert parallel) | 0.744 (× 0.876 of seed) | **0.57** | 0.564 |
+
+- **Both hook results came from the fidelity cache (0.3 s).** The 9 × 6 design is exactly the design EXP43 picked on the
+  HBM4 route (memory, stacks, chips, 175 FLOP/byte, torus, 64 lanes); its AISim R1 replays were run on 11 Dec 02:58
+  (`results/fidelity/cache/62ec46f3202530dc`, commit a6a99149) and are the same tables under the v5.7 hash. Nothing new was
+  simulated; this run reads the existing replays against the seed's in one code state. Compute ≈ 0.
+- **Reading:** 0.57 is −4 % against the seed's 0.59, inside the 10 % line (≥ 0.53): **general on R1**, and still far
+  below 1 (refuted on R1, as before). Stage 1's steady +10 % disappears on traffic: the seed's best traffic layout is
+  tensor-parallel over 9 chips (factor 0.85), while the 9 × 6 design's tensor-parallel layout keeps only 0.73 (less memory
+  per chip, 144 GB against 168 GB, the same cause as on Llama).
+- **EXP62 conclusion (both stages):** the 9-chip Qwen3-matching design (1.02–1.08 on Qwen3, EXP54 part B) costs little on
+  the other models: R1 0.57 (seed 0.59), Llama 1.13 / 0.92 (seed 1.24 / 1.00). It is the general design; the 6-chip design
+  is a Qwen3 specialist. Neither changes the R1 refutation or the Llama "open" reading.

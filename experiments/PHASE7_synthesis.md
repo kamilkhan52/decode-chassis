@@ -185,3 +185,12 @@ on Qwen3 coding traffic (0.97×, band 0.64–1.31)**, below on chat (0.69×) and
 result is a win against the B300 only; against the HBM4-generation GPU it is at best a tie, and only if Rubin is priced high.
 **Answer (final wording for now): no on DeepSeek-R1-class models; on long-context grouped-query models an HBM4 chassis sized
 for decode beats the B300 by ~1.5× per four-year $ at a merchant margin, and ties a modelled Rubin server.**
+
+## Whole-request cost with prefill on GPUs (2026-12-11 23:57; EXP45 review finding 6)
+`tools/phase7_whole_request.py` → `results/PHASE7/whole_request.json`. Both sides prefill on B300s (the chassis cannot
+prefill); x = B300 prefill GPU-time ÷ decode GPU-time per output token, from the model shape and an effective prefill rate of
+1.3–3.0 PFLOP/s per GPU [estimate; 1.3 fitted to NVIDIA's aggregated max-load page]; whole-request ratio = (1 + x) ÷ (1/R + x).
+Qwen3 coding (x 0.6–1.5): HBM4 1.52 → **1.16–1.27**; chat (x 0.7–1.7): 1.11 → 1.04–1.06; Llama-70B (x 1.5–5.6): HBM3E
+1.11–1.18 → 1.02–1.05; DeepSeek-R1 Mooncake (x 6.6–15, short outputs): 0.59–0.65 → 0.92–0.97 [model, estimate]. A decode box
+changes the whole serving bill by at most ~20–25 % either way; the R1 traffic is prefill-dominated, so its decode loss costs
+little in total. (The research question is decode-only; this is the buyer's view.)

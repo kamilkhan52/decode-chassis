@@ -243,3 +243,30 @@ deviation for all three families (stated before the run; it changes nothing wher
 Decision rule (unchanged, applied to arm C): HBM4 ≥ 1.0× on both windows, both qualifying → supports "yes for Qwen3-class
 models" (still subject to the seller's-margin condition found by the review); < 0.9× on both → refutes; otherwise not settled.
 Runner: `tools/exp45_qwen_replay.py --armC` (B300 rows first, `results/EXP45/armC_gpu.json`). Budget ≤ 6 CPU-h, one process.
+
+## Result, arm C (amendment B), HBM4 (2026-12-11 23:20–23:25 PT)
+B300 on the 24k windows (EXP17 settings, DEP8): chat 16,437 ÷ 19,660 = **0.836** (window shares 0.81 / 0.71), coding
+11,016 ÷ 13,876 = **0.794** (0.79 / 0.70); both qualify (8k windows: 0.839, 0.841) [sim, AISim, `results/EXP45/armC_gpu.json`].
+HBM4 per chip, slowest-group table, no AISim crash (every bracket stopped at a TPOT failure):
+
+| Window (24,000 requests) | chassis trace ÷ mean (concurrency) | window shares | B300 factor | adjustment |
+|---|---|---|---|---|
+| Bailian chat | 38,461 ÷ 42,770 = 0.899 (1,099 / 1,215) | 0.70 / 0.72 | 0.836 | **1.076** (qualified) |
+| Bailian coding | 28,463 ÷ 32,023 = 0.889 (809 / 919) | 0.57 / 0.71 | 0.794 | **1.120** (qualified) |
+
+**HBM4 per chip on Qwen3-235B traffic: 1.5825 × 1.097 = 1.74× HGX B300 per four-year $** (seller's margin 0.5) [model × sim,
+`results/EXP45/armC_hbm4.json`]. **Preregistered decision rule: HBM4 ≥ 1.0 on both windows, both qualifying → supports a
+model-dependent "yes"** (no for DeepSeek-R1-class models, yes for Qwen3-class models with HBM4 per chip), subject to review.
+Same rule as amendments A and B, applied for the first time; HBM4's 2k and 8k diagnostics (1.09–1.18) agree in direction.
+
+Checks run at once (not preregistered; reported as sensitivities):
+- **Seller's margin** (`tools/exp45_margin_c.py` → `results/EXP45/armC_margin.json`): steady 2.18 / 1.58 / 1.39 / 1.28 / 1.02
+  at margins 0 / 0.5 / 0.6 / 0.65 / 0.75 (chassis $125k / $205k / $245k / $273k / $365k); on traffic 1.70–1.77 at 0.5,
+  1.38–1.43 at 0.65, **1.10–1.14 at 0.75**; break-even margin above 0.75 on both windows [model × sim].
+- **FP4 on both sides** (B300 Qwen3 FP4 reference 38,749 tok/s per server): HBM4 steady 1.508 (FP8 1.583), HBM3E 1.187,
+  chiplets 0.965: precision does not drive the result [model].
+- **Held-out re-score** (evaluator `heldout()`, serving term on, steady): Qwen3 at high prices 1.167, DRAM price × 1.5 1.154,
+  launch-day attention kernels 0.958–1.411, every input unfavourable 0.828; held-out models Kimi K2 1.04, Qwen3.5-397B 1.19,
+  gpt-oss-120b 1.35; DeepSeek variants 0.67–0.71 [model].
+- A fresh adversarial review (Claude Fable 5.2 subagent) and a novelty check run next; the claim is not on the deck as a
+  "yes" until they report.

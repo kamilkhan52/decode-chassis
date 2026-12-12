@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "resource_limited",
+  "stack": "engine",
+  "host": {
+    "total_memory_bytes": 51539607552,
+    "available_memory_bytes": 7230226432,
+    "cpu_count": 12.0,
+    "process_memory_bytes": 137773056
+  },
+  "budget": {
+    "memory_limit_bytes": 6238041600,
+    "cpu_limit": 11,
+    "reserved_host_memory_bytes": 1000000000,
+    "coordinator_memory_bytes": 457261056
+  },
+  "estimate": {
+    "allocation_model": "engine-session-metadata-v2",
+    "request_count": 27710,
+    "input_token_bytes": 64686224,
+    "lower_bound_bytes": 3184,
+    "estimated_peak_bytes": 6595784336,
+    "reason": "",
+    "api_version": 1
+  },
+  "requested_parallelism": 1,
+  "effective_parallelism": 0,
+  "reason": "candidate exceeds the host memory budget"
+}

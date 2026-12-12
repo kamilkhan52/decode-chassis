@@ -111,10 +111,13 @@ def run_u(u):
     # 3. Chassis seeds at u
     F.SERVING = dict(model="qwen3_235b", prec="fp8", isl=8192, osl=1024, u=float(u), traces=tuple(TR))
     F._replay_module = lambda w: module(w, u)
-    F.gpu_reference = lambda tr: dict(factor=g[f"factor_{tr}"], trace_tok_s=g["cells"][f"{tr}|trace"]["output_tok_s"])
+    # serving_slowest's own adjustment needs a B300 factor; at 75 tok/s AISim's B300 has none, so the table's is passed there
+    # (the applied numbers below are computed from the chassis factor directly, with the rule stated there).
+    F.gpu_reference = lambda tr: dict(factor=g[f"factor_{tr}"] or tb[f"factor_{tr}"],
+                                      trace_tok_s=g["cells"][f"{tr}|trace"]["output_tok_s"])
     sc = json.loads((ROOT / "results/PHASE7/speed_context.json").read_text())
     for fam in FAMS:
-        if fam in res.get("families", {}):
+        if fam in res.get("families", {}) and "error" not in res["families"][fam]:
             continue
         d = E.validate(json.loads((ROOT / f"results/EXP45/armC_{fam}.json").read_text())["design"])
         try:
@@ -129,10 +132,16 @@ def run_u(u):
             st = sc[fam]["qwen3"][f"{tr}|u{u}"]["steady"]
             held = sc[fam]["qwen3"][f"{tr}|u{u}"]["traffic"]
             cf = a["chassis_factor"]
-            q = a["qualified"] and g[f"qualified_{tr}"]
-            ai = st * cf / g[f"factor_{tr}"] if cf else None
+            # Deviation (00:58): at 75 tok/s AISim's B300 has no goodput (its step floor is above 13.3 ms), so its factor is
+            # None; the B300 factor then comes from the like-for-like table alone (qualification from the table cells).
+            ai = st * cf / g[f"factor_{tr}"] if (cf and g[f"factor_{tr}"]) else None
             tt = st * cf / tb[f"factor_{tr}"] if (cf and tb[f"factor_{tr}"]) else None
-            app = min(x for x in (ai, tt) if x) if (tb[f"qualified_{tr}"] and tt and ai) else ai
+            if ai is None:
+                q = a["qualified"] and tb[f"qualified_{tr}"]
+                app = tt
+            else:
+                q = a["qualified"] and g[f"qualified_{tr}"]
+                app = min(ai, tt) if (tb[f"qualified_{tr}"] and tt) else ai
             row[tr] = dict(steady=st, chassis_factor=cf, qualified=q, with_aisim_b300=ai, with_table_b300=tt,
                            applied=app, held_at_35=held)
         res.setdefault("families", {})[fam] = row
@@ -184,7 +193,8 @@ def table_ext(u):
                 continue
             tt = r["steady"] * r["chassis_factor"] / tb[f"factor_{tr}"] if tb[f"factor_{tr}"] else None
             r.update(with_table_b300_old_grid=r["with_table_b300"], with_table_b300=tt,
-                     applied=min(r["with_aisim_b300"], tt) if (tb[f"qualified_{tr}"] and tt) else r["with_aisim_b300"])
+                     applied=(min(x for x in (r["with_aisim_b300"], tt) if x) if (tb[f"qualified_{tr}"] and tt)
+                              else r["with_aisim_b300"]))
         print(u, fam, {tr: (round(row[tr]["applied"] or 0, 3), row[tr]["qualified"]) for tr in TR if tr in row}, flush=True)
     res["table_used"] = "gpu_table_ext"
     save()

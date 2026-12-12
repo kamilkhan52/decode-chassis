@@ -40,3 +40,41 @@ already are; rows inside the old grid are unchanged (checked). Every B300-table 
 concurrency reached the old grid top (2,310 sequences per replica) is rerun in a new work folder (`work_b300_table_ext`), and so
 is every cell of that speed whose bracket met a grid crash (at 20 tok/s all four: the coding trace stopped at 1,962 after a
 crash at 2,771, window share 0.40); cells that stopped below the top without a crash are kept (50 tok/s: all four). The chassis cells are not affected (their tables were extended from the start).
+
+## Deviation (decided 2026-12-12 00:58 PT, written 01:04; after the 75 tok/s B300 cells, before any 75 tok/s chassis number)
+At 75 tok/s (13.3 ms per token) AISim's own B300 has no goodput on any window: its step floor (~18 ms, EXP45 check c) is
+above the target, so every B300 AISim cell is concurrency 0 and its traffic factor undefined. At 75 tok/s the B300 factor
+is therefore the like-for-like table's alone (qualification from the table cells), and the asymmetric rule cannot apply.
+The runner's first pass stopped on the missing factor (no chassis number was produced); it was patched and rerun from the
+cached runs.
+
+## Result (2026-12-12 01:08 PT)
+Qwen3-235B, tokens per four-year $ ÷ HGX B300, seller's margin 0.5, steady ratio at each window's own lengths × the traffic
+adjustment **measured at that speed** (35 tok/s: EXP47's applied values). In brackets the value with the 35 tok/s adjustment
+held (slide 70 before this experiment). "n.q." = a cell under half its run in steady state (diagnostic only)
+[model × sim, `results/EXP50/u20.json`, `u50.json`, `u75.json`]:
+
+| design, window | 20 tok/s | 35 | 50 | 75 |
+|---|---|---|---|---|
+| HBM4 per chip, coding (5.8k in) | 1.22 n.q. (1.32) | **1.52** | **1.73** (1.77) | **1.76** (1.55) |
+| HBM4 per chip, chat (2.2k in) | 1.13 (1.16) | 1.11 | 1.61 (1.63) | 1.52 (1.40) |
+| HBM3E per chip, coding | 1.32 n.q. (1.28) | 1.07 | 1.13 (0.91) | 0.90 (0.71) |
+| HBM3E per chip, chat | 1.06 (1.00) | 0.94 | 1.03 (0.84) | 0.76 (0.60) |
+| GDDR7 via chiplets, coding | 1.09 (1.03) | 0.81 | 0.90 (0.70) | 0.65 (0.50) |
+| GDDR7 via chiplets, chat | 0.90 (0.83) | 0.74 | 0.83 (0.66) | 0.50 (0.39) |
+
+B300 traffic factors (trace ÷ mean-length goodput): AISim 0.878 / 0.898 at 20, 0.780 / 0.692 at 50, none at 75 (step floor
+above 13.3 ms); the like-for-like table 0.742 / 0.786 at 50 and 0.792 / 0.795 at 75 (chat / coding). At 20 tok/s the
+extended table's trace cells ran under half their window in steady state (amendment A), so the AISim factor is used there.
+
+**Decision rule: claim kept.** HBM4 on coding at 50 tok/s is 1.73 (qualified) ≥ its 1.52 at 35. The held adjustment was
+close for HBM4 (within 2 % at 50, 13 % low at 75) but **understated HBM3E and the chiplet design by 20–30 % at 50–75 tok/s**:
+the B300 loses more of its goodput to real traffic at high per-user speed (0.69–0.80) than at 35 (0.79–0.85), while the
+chassis loses about the same (0.81–0.97). At 20 tok/s the coding cells of both HBM designs miss steady state (share 0.49):
+the B300 and the chassis run 1,500–2,300 concurrent sequences against a 24,000-request window.
+
+**Reading.** On Qwen3 the HBM4 per-chip chassis is ahead of the B300 at every speed from 20 to 75 tok/s per user on both
+windows (1.11–1.76), and its lead grows from 35 to 50–75 tok/s. HBM3E per chip is near parity at ≤ 50 tok/s (0.94–1.13)
+and behind at 75 (0.76–0.90); GDDR7 via chiplets is behind except at 20 tok/s coding (1.09). Conditions as before: seller's
+margin 0.5, decode only, B300 not Rubin; at 75 tok/s the B300 factor rests on our table alone. Compute: ~0.7 CPU-h (AISim),
+0 GPU, no subagents.

@@ -120,3 +120,10 @@ The review reproduced steps 1 and 2 byte for byte and raised four majors; step 2
 - **Decision (Decisions 12 Dec, this session):** the numbers do not change in this experiment and frozen rule 3 (no reference
   change without new public runs) is kept; the deck and Status now say that the R1-uplift numbers are the better supported
   ones and why. EXP60 (preregistered next) decides the formal switch with a rule fixed before computing.
+
+## State size checked against the model card (03:54 PT)
+[vendor spec] Hugging Face `Qwen/Qwen3.5-397B-A17B` config.json (fetched this session): `linear_num_value_heads` 64,
+`linear_key_head_dim` 128, `linear_value_head_dim` 128, `mamba_ssm_dtype` float32, 45 `linear_attention` layers of 60
+(`full_attention_interval` 4), `dtype` bfloat16 → 64 × 128 × 128 × 4 bytes × 45 = 189 MB per sequence, as in
+`data/workloads.yaml`. Whether TensorRT-LLM keeps the state in FP32 is not public; a 16-bit state would halve the term, which
+is in the direction of both its plain-run error (model 36 % slow) and its over-correction (0.86).

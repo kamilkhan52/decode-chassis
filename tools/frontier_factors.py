@@ -29,18 +29,18 @@ def main():
     with open(out, "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["hw", "model", "prec", "tok_s_user", "meas_tok_s_gpu", "model_exp01_tok_s_gpu", "model_scaled_tok_s_gpu",
-                    "factor_exp01", "factor_scaled"])
+                    "factor_exp01", "factor_scaled", "slowest_meas_tok_s_user"])
         for hw, mk, prec in cases:
             front = [(u, g) for u, g, *_ in measured_frontier(pts, hw, mk, prec, 8192, 1024)]
             for u in SPEEDS:
-                meas = interp_frontier(front, u)
+                meas = interp_frontier(front, u, strict=True)   # EXP56: in range only
                 if not meas:
                     continue
                 m0 = best_at_target(hw, mk, prec, 8192 + 512, 8192 + 1024, 1 / u, P0)
                 m1 = best_at_target(hw, mk, prec, 8192 + 512, 8192 + 1024, 1 / u, P1)
                 g0, g1 = (m0["tok_s_gpu"] if m0 else 0), (m1["tok_s_gpu"] if m1 else 0)
                 row = [hw, mk, prec, u, round(meas, 1), round(g0, 1), round(g1, 1),
-                       round(meas / g0, 2) if g0 else "", round(meas / g1, 2) if g1 else ""]
+                       round(meas / g0, 2) if g0 else "", round(meas / g1, 2) if g1 else "", round(front[0][0], 1)]
                 w.writerow(row)
                 print(*row)
 

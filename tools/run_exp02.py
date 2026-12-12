@@ -56,11 +56,15 @@ def measured_frontier(model, prec):
     return [(u, g) for u, g, *_ in pareto(sel)]
 
 
-def interp_frontier(front, u):
+def interp_frontier(front, u, strict: bool = False):
     """Throughput at speed u, interpolated linearly between the two bracketing Pareto points (for one layout
     TPOT ~ a + bB, so throughput is close to linear in per-user speed; linear sits above log-linear, which favours
-    the GPU; review 1, finding 6). 0 outside the measured range."""
+    the GPU; review 1, finding 6). 0 above the measured range. Below the slowest run the default returns that run's
+    throughput (a clamp); strict=True returns 0 there (EXP56; decision 12 Dec 02:57: never read a frontier below its
+    slowest run)."""
     if not front or u > front[-1][0]:
+        return 0.0
+    if u < front[0][0] and strict:
         return 0.0
     if u <= front[0][0]:
         return front[0][1]

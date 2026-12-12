@@ -41,7 +41,7 @@ def drafts_for(model_key: str, mtp: bool) -> tuple:
 
 
 def layouts(hw_key: str, model_key: str):
-    moe = model_key in ("deepseek_v3", "deepseek_v32", "kimi_k2", "qwen3_235b", "gpt_oss_120b")
+    moe = model_key in ("deepseek_v3", "deepseek_v32", "kimi_k2", "qwen3_235b", "gpt_oss_120b", "qwen35_397b")  # qwen35: EXP56
     dom = HW[hw_key].get("nvl_domain", 8)
     for tp in (1, 2, 4, 8, 16, 32, 64, 72):
         if tp > dom:

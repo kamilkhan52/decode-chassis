@@ -19,11 +19,6 @@
   "price_usd": 425000.0,
   "measured": false
  },
- "qwen35_397b|fp4|35|mid": {
-  "tok_s": 79965.13957935794,
-  "price_usd": 425000.0,
-  "measured": false
- },
  "gpt_oss_120b|mxfp4|35|mid": {
   "tok_s": 300625.2053270829,
   "price_usd": 425000.0,
@@ -96,6 +91,11 @@
  },
  "qwen3_235b|fp4|35|mid": {
   "tok_s": 38749.114994724194,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "qwen35_397b|fp4|35|mid": {
+  "tok_s": 74629.41310513718,
   "price_usd": 425000.0,
   "measured": false
  }

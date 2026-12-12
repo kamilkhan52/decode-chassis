@@ -23,11 +23,17 @@ NRE_USD, VOLUMES = 250e6, (2000, 10000)
 
 
 def qwen_factors():
+    """Qwen3.5 GB300 FP4 measured ÷ model factor by target speed, read only inside the measured range (EXP56). Below the
+    slowest in-range target speed the factor (not the throughput) of that speed is held; above the fastest, likewise."""
     f = {}
     for r in csv.DictReader(open(R / "frontier_factors.csv")):
         if (r["hw"], r["model"], r["prec"]) == ("gb300", "qwen35_397b", "fp4") and r["factor_scaled"]:
             f[int(r["tok_s_user"])] = float(r["factor_scaled"])
-    f.setdefault(100, f[max(f)])
+    if not f:
+        return {}
+    for u in (20, 35, 50, 75, 100):
+        if u not in f:
+            f[u] = f[min(f)] if u < min(f) else f[max(k for k in f if k < u)]
     return f
 
 

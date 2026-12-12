@@ -167,7 +167,7 @@ def part_b(target: str, trace: str, concs, mean_lengths: bool = False):
     return rows
 
 
-TPOT_MS = 1000 / 35
+TPOT_MS = float(os.environ.get("GOODPUT_TPOT_MS", 1000 / 35))   # EXP50: other per-user speeds
 
 
 def goodput(target: str, trace: str, mean: bool, c0: int, *, include_runs=False) -> dict:

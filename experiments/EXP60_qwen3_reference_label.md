@@ -25,5 +25,17 @@ Should the primary return to R1's factor, with 1.33 kept as a labelled chassis-f
 - If the reviewer finds either, the labels stay and the deck keeps both numbers side by side as now.
 - Either way the ruling and its reasons go to Decisions; the deck relabel (if any) is one pass under the edit lock.
 
-## Ruling
-(pending)
+## Ruling (2026-12-12 03:58 PT; fresh Opus 5.5 agent, `results/EXP60/ruling_2026-12-12.md`): labels stay, neither end preferred
+- **Condition (i) met:** nothing in the Qwen3.5 data still argues for a Qwen-family uplift below R1's. Without speculation
+  Qwen3.5's factor is 1.60 against R1's 1.55; interpolating the state charge to zero shortfall puts the speculative factor at
+  about 1.5–1.6 [estimate, the reviewer's arithmetic on `results/EXP59/state_per_token.json`]. The 1.33 has no measured basis
+  left. The idea that the state is over-charged is not supported (SGLang plain runs match with the full charge, 1.00–1.07).
+- **Condition (ii) not met:** R1's factor may over-credit the B300 on a grouped-query-attention model by more than 10 %. On
+  Llama-70B (EXP52), the one such model with public runs, the R1-factor reference sits 1.35–1.49× above the Llama-calibrated
+  one. Caveats: dense, B200, extrapolated past 128 requests. EXP45's check (b) (0.96) is a maximum-throughput point without
+  speculation with ±15–20 % resolution and cannot close this.
+- **Adopted (Decisions 03:58):** no "primary". Qwen3-235B HBM4 per chip is **0.83–0.97× chat, 0.92–1.08× coding, neither end
+  preferred**: the B300-high end is R1's measured uplift (1.546); the B300-low end (× 1.33) now stands for "R1's uplift
+  over-credits as on Llama" (1.546 ÷ 1.33 = 1.16, inside Llama's 1.15–1.37). No third factor. Revisit with public Blackwell
+  runs of a stateless grouped-query MoE model at ≤ 50 tok/s per user; the repo's gpt-oss runs were not checked (next).
+

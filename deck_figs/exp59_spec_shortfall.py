@@ -42,7 +42,8 @@ def main(name="exp59_spec_shortfall"):
     hh, ll = ax.get_legend_handles_labels()
     ax.legend(hh, ll, loc="upper left", fontsize=19, ncol=1, frameon=False)
     h = ab["families"]["hbm4"]
-    rows = [("B300: Qwen3.5\nfactor 1.33", "primary", "white"), ("B300: R1\nfactor 1.55", "r1_bound", HBM_L)]
+    # EXP60 ruling (12 Dec): neither end preferred; 1.33 kept as "a lower uplift, as Llama-70B suggests", 1.55 = R1's measured.
+    rows = [("B300 × 1.33\n(lower uplift)", "primary", HBM_L), ("B300 × 1.55\n(R1's uplift)", "r1_bound", HBM_L)]
     for i, (lab, k, col) in enumerate(rows):
         for j, (w, wl) in enumerate((("bltraceA", "chat"), ("blcoder", "coding"))):
             y = h[w][k]

@@ -194,3 +194,4 @@ Qwen3 coding (x 0.6–1.5): HBM4 1.52 → **1.16–1.27**; chat (x 0.7–1.7): 1
 1.11–1.18 → 1.02–1.05; DeepSeek-R1 Mooncake (x 6.6–15, short outputs): 0.59–0.65 → 0.92–0.97 [model, estimate]. A decode box
 changes the whole serving bill by at most ~20–25 % either way; the R1 traffic is prefill-dominated, so its decode loss costs
 little in total. (The research question is decode-only; this is the buyer's view.)
+Update 00:00: Llama coding after EXP47 amendment A: HBM3E 1.06 (was 1.11), chiplets 0.79; chat unchanged (1.18, 0.86).

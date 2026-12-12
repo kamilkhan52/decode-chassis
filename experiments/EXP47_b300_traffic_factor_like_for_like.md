@@ -55,3 +55,12 @@ best AISim layout, TP2 × 4 replicas; also our model's best layout at 35 tok/s p
 TPOT target equals the evaluator's Llama reference (25,529 tok/s per server); plain (non-grouped) table, 4 replicas; EXP46's
 24k windows. Same asymmetric rule applied to EXP46's length-matched HBM3E and chiplet numbers. Runner
 `tools/exp47_llama.py` → `results/EXP47/llama_table.json`.
+
+## Result, amendment A (2026-12-12 00:00 PT)
+Llama B300 table (TP2 × 4, step model ×1.315 to the reference): coding trace 30,241 ÷ mean 31,795 = **0.951** (AISim's B300
+0.910); chat trace 45,828 ÷ mean 142,915 = 0.321 — **an artefact, not a traffic loss**: the mean-length control climbed to
+6,065 concurrent sequences on the table's capacity plateau (TPOT never reaches the target at 2.2k-token contexts), while the
+trace run stopped at 1,299 (AISim's B300: 52,454 at 1,506). It would raise the chassis numbers, so the asymmetric rule does not
+apply it anyway; it shows the TPOT-only goodput rule fails for capacity-bound controls (as HBM4 on Llama, EXP46).
+**Applied Llama numbers: HBM3E 1.18 (chat) / 1.06 (coding), chiplets 0.86 / 0.79** (coding cut from 1.11 / 0.83)
+[sim × model, `results/EXP47/llama_table.json`, `tools/exp47_llama.py`].

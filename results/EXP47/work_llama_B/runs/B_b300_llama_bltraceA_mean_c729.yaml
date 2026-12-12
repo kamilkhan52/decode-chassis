@@ -1,0 +1,42 @@
+traffic:
+  source:
+    type: "synthetic"
+    input_tokens: 2151
+    output_tokens: 416
+  load:
+    type: "concurrency"
+    concurrency: 729
+  stop:
+    requests: 7290
+engine:
+  model: "nvidia/Llama-3.1-70B-Instruct-FP8"
+  hardware: "b300_sxm"
+  backend: "trtllm"
+  backend_version: "1.4.0rc2"
+  mode: "disaggregated"
+  kv_transfer:
+    bytes_per_token: 163840
+    bandwidth_gb_per_second: 400
+  workers:
+    prefill:
+      parallelism:
+        tensor: 8
+        moe_expert: 8
+        replicas: 32
+    decode:
+      parallelism:
+        tensor: 1
+        replicas: 4
+      scheduler:
+        max_sequences: 729
+        max_batched_tokens: 8192
+      kv_cache:
+        block_size: 64
+        prefix_caching: false
+        bytes_per_token: 163840
+        capacity:
+          type: "fixed"
+          bytes: 411847557120
+      timing:
+        type: "chassis_table"
+        chassis_table_path: "/Users/kamil/decode-chassis/results/EXP47/work_llama_B/b300_llama.provider.json"

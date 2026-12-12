@@ -1,0 +1,62 @@
+{
+ "reference_tok_s": 25529.311969451275,
+ "model_tok_s": 16515.487343287383,
+ "scale_B": 1.3150994913748946,
+ "op": {
+  "batch_per_replica": 182.35222835319098,
+  "tok_s_chassis": 25529.311969446735,
+  "scale": 1.3150994913748946
+ },
+ "cells": {
+  "bltraceA|trace": {
+   "concurrency": 1299,
+   "output_tok_s": 45827.504490164814,
+   "window_share": 0.7044688553330388
+  },
+  "bltraceA|synthetic": {
+   "concurrency": 6065,
+   "output_tok_s": 142914.68221010856,
+   "window_share": 0.7835473556342013
+  },
+  "blcoder|trace": {
+   "concurrency": 842,
+   "output_tok_s": 30240.94884060542,
+   "window_share": 0.599939919857666
+  },
+  "blcoder|synthetic": {
+   "concurrency": 911,
+   "output_tok_s": 31795.38190953325,
+   "window_share": 0.7192867361359225
+  }
+ },
+ "applied": {
+  "hbm3e": {
+   "bltraceA": {
+    "with_aisim_b300": 1.1815676904217784,
+    "with_table_b300": 3.1379334524979705,
+    "applied": 1.1815676904217784
+   },
+   "blcoder": {
+    "with_aisim_b300": 1.1115063659007764,
+    "with_table_b300": 1.063176606604681,
+    "applied": 1.063176606604681
+   }
+  },
+  "gddr7_fanout": {
+   "bltraceA": {
+    "with_aisim_b300": 0.864361664079898,
+    "with_table_b300": 2.2955175592224646,
+    "applied": 0.864361664079898
+   },
+   "blcoder": {
+    "with_aisim_b300": 0.8262801311510269,
+    "with_table_b300": 0.7903523838391053,
+    "applied": 0.7903523838391053
+   }
+  }
+ },
+ "factor_bltraceA": 0.32066337608889406,
+ "qualified_bltraceA": true,
+ "factor_blcoder": 0.9511113571980161,
+ "qualified_blcoder": true
+}

@@ -151,3 +151,12 @@ fixed time (1.48–1.54 coding, 1.11–1.16 chat). At 50 tok/s it hinges on it: 
 parity on coding (1.00) and behind on chat (0.85), because both machines spend most of the 20 ms step on fixed overhead and
 the B300 re-picks a cheaper layout. Supported wording: "HBM4 per chip leads the B300 at 35 tok/s per user; above that its
 lead depends on per-layer overheads that no public measurement pins down for either machine at those speeds."
+
+## Amendment B, revised (registered 2026-12-12 01:50 PT, before any run of this version)
+The first Llama attempt (01:13) stopped on a full disk after one AISim B300 cell and used the pre-review method. Redone with
+the reviewed method: Llama-3.1-70B FP8 at 50 tok/s per user; AISim B300 TP1/2/4 (best absolute trace goodput per window), the
+EXP47-layout Llama table at 50 tok/s, and a B300 table in the reference's own layout (best_at_target at each window's lengths,
+step-time scale to the reference); the three seeds on extended tables; goodput rule TPOT ≤ 20 ms and steady-window p99 TTFT ≤
+2 s (EXP51); applied = against the strongest simulated B300 (Decisions 01:16); fixed per-layer time ±20 % band on the steady
+ratio (sensitivity D method). Runner `tools/exp50_llama.py` (rewritten), fresh folders `results/EXP50/llama_u50_v2/`. Read-out
+only: Llama HBM4 / HBM3E at 50 tok/s against 35 (0.93 / 1.06 HBM4, 1.14 / 1.06 HBM3E).

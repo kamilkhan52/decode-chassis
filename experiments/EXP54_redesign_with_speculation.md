@@ -44,3 +44,16 @@ designs rise with α (1.00 / 0.93 at 0.7). What limits the best design: memory c
 compute (one draft only) on coding. **Ruling:** no known design reaches the B300 on Qwen3 with speculation against this
 reference; part B (a search) is not triggered by this result. EXP55 (preregistered 02:45) changes the reference itself; part A
 under EXP55's reference is in that note.
+
+## Part B start (2026-12-12 03:22 PT, before any part B computation)
+Triggered by EXP57 (vault Decisions 12 Dec 03:13): against the primary Qwen3 reference (same-layout Qwen factor 1.33) four
+designs qualify, all HBM4 (≥ 1.0 on both windows at α 0.6; ≥ 0.9 at α 0.7 holds for every top-30 design). As preregistered
+above, part B replays the best qualifier in AISim, not a search. Method (EXP53's construction): AISim has no speculative
+decoding, so the replay measures the design's own traffic factor (trace ÷ synthetic goodput, EXP51 rule: steady-window p99
+TTFT ≤ 2 s, 24k Bailian windows) from a table built exactly as the HBM4 seed's (EXP45 arm C, `F.serving_slowest`, slowest
+mode), and the applied ratio = proxy × (design's factor ÷ seed's factor) (the proxy used the seed's adjustment). Designs: the
+best qualifier (HBM4, 9 chips × 6 stacks, 175 FLOP/byte, 64-lane torus) and, as a second shape, the best 6-chip qualifier
+(6 × 6 stacks, 200 FLOP/byte, 8 lanes). Rule: the deck reports the replayed number; a design "matches the B300 on Qwen3" only
+if ≥ 1.0 on both windows at the primary reference, and it is called a win only if also ≥ 1.0 at the R1-factor bound (frozen
+rule 2). If the selected synthetic concurrency sits at the table's last batch row, the table is flagged (EXP49 edge effect).
+Runner `tools/exp54_partB.py` → `results/EXP54/partB.json`. Budget < 1 CPU-h, 0 GPU.

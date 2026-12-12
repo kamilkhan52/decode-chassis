@@ -17,7 +17,7 @@ def main(name="exp52_llama_check"):
            if (r["hw"], r["framework"], r["isl"], r["osl"], r["conc"]) == ("b200", "trt", 1024, 1024, 4)]
     pts.sort(key=lambda r: r["tp"])
     rf = json.loads((RES / "EXP52" / "refs.json").read_text())["35|5836|796"]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(16.0, 5.6), gridspec_kw=dict(width_ratios=[1.25, 1.0]))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(16.0, 5.6), gridspec_kw=dict(width_ratios=[1.45, 1.0]))
     w = 0.27
     series = [("tpot_ms_measured", "measured (InferenceX)", ORANGE, None),
               ("tpot_ms_current", "model, R1-fitted overheads", "white", "//"),
@@ -26,10 +26,10 @@ def main(name="exp52_llama_check"):
         for j, (k, _, col, hatch) in enumerate(series):
             x = i + (j - 1) * w
             a.bar(x, r[k], w * 0.92, color=col, edgecolor=ORANGE, linewidth=2, hatch=hatch)
-            a.text(x, r[k] + 0.25, f"{r[k]:.1f}", ha="center", va="bottom", fontsize=20, color=INK)
+            a.text(x, r[k] + 0.25, f"{r[k]:.1f}", ha="center", va="bottom", fontsize=19, color=INK)
     a.set_xticks(range(len(pts)), [f"{r['tp']} GPU{'s' if r['tp'] > 1 else ''}" for r in pts], fontsize=22)
     a.set_ylabel("ms per output token", fontsize=24)
-    a.set_ylim(0, 22)
+    a.set_ylim(0, 26)   # r28: room for the legend above the 20 pt labels
     a.set_title("B200, Llama-70B FP8, TensorRT-LLM, 4 requests", fontsize=22, color=INK2, loc="left")
     from matplotlib.patches import Patch
     a.legend(handles=[Patch(facecolor=c, edgecolor=ORANGE, hatch=h, linewidth=2, label=l) for _, l, c, h in series],

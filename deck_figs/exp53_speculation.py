@@ -46,7 +46,7 @@ def main(name="exp53_speculation"):
     for i, v in zip(y, vals):
         r.text(v + 0.01, i, f"{v:.2f}", va="center", fontsize=19, color=INK)
     r.axvline(0.6, color=INK, lw=2, ls="--")
-    r.text(0.605, -0.75, "0.6 used for Qwen", fontsize=19, color=INK, ha="left")
+    r.text(0.612, -0.75, "0.6 used for Qwen", fontsize=19, color=INK, ha="left")
     r.set_yticks(list(y), labs, fontsize=19)
     r.set_ylim(len(rows) - 0.5, -1.2)
     r.set_xlim(0.4, 0.85)

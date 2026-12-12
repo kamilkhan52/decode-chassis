@@ -21,14 +21,19 @@ def main(name="exp45_length"):
     # earlier numbers without speculation on Qwen3 / Llama. Qwen3 alpha 0.6 (results/EXP53/qwen3_spec.json), Llama alpha
     # 0.708 [estimate] against the Llama-calibrated B300 (results/EXP52/central.json).
     qs = json.loads((RES / "EXP53" / "qwen3_spec.json").read_text())["families"]
+    # 12 Dec 03:13 (EXP57, Fable-reviewed; vault Decisions 12 Dec 03:13): Qwen3 bars use the Qwen family's own same-layout
+    # factor (1.33) as primary; dashed ticks = the GPU-favourable bound with DeepSeek-R1's factor (results/EXP57/applied.json).
+    q57 = json.loads((RES / "EXP57" / "applied.json").read_text())["families"]
+    r1b = {}
     lc = json.loads((RES / "EXP52" / "central.json").read_text())["families"]
     LL = (("bltraceA", "chat\n(2.2k in)"), ("blcoder", "coding\n(5.8k in)"))
     groups = [("DeepSeek-R1\n(9–14k in)", {k: q[k]["r1"]["length_matched"] for k, *_ in FAMS})]
     bounds = {}
     for tr, lab in LL:
         g = "Qwen3 " + lab
-        groups.append((g, {k: qs[k][f"a0.6|{tr}"]["applied_spec"] for k, *_ in FAMS}))
+        groups.append((g, {k: q57[k][tr]["primary"] for k, *_ in FAMS}))
         bounds.update({(g, k): ap[k][tr]["applied"] for k, *_ in FAMS})
+        r1b.update({(g, k): q57[k][tr]["gpu_favourable_r1"] for k, *_ in FAMS})
     for tr, lab in LL:
         g = "Llama-70B " + lab
         groups.append((g, {k: lc[k][f"{tr}|u35"]["applied_central_spec"] for k, *_ in FAMS}))
@@ -45,6 +50,9 @@ def main(name="exp45_length"):
                 ax.text(x, (bd if bd and 0 < bd - v < 0.2 else v) + 0.04, f"{v:.2f}", ha="center", va="bottom", fontsize=18, color=INK)
                 if bd:
                     ax.plot([x - w * 0.42, x + w * 0.42], [bd, bd], color=INK, lw=4, solid_capstyle="butt")
+                rb = r1b.get((lab, k))
+                if rb:
+                    ax.plot([x - w * 0.42, x + w * 0.42], [rb, rb], color=ORANGE, lw=4, ls=(0, (2, 1)), solid_capstyle="butt")
             else:
                 ax.text(x, 0.05, "not\nsteady", ha="center", va="bottom", fontsize=18, color=INK, rotation=90)
     n = len(groups)
@@ -60,7 +68,9 @@ def main(name="exp45_length"):
     hs = [Patch(facecolor=c, edgecolor=HBM if "hbm" in k else BLUE, linewidth=2, label=l) for k, l, c in FAMS]
     if bounds:
         hs.append(Line2D([0], [0], color=INK, lw=4, label="without speculative decoding"))
-    ax.legend(handles=hs, loc="upper left", fontsize=19, ncol=4, frameon=False)
+    if r1b:
+        hs.append(Line2D([0], [0], color=ORANGE, lw=4, ls=(0, (2, 1)), label="Qwen3: B300 with R1's uplift (GPU-favourable)"))
+    ax.legend(handles=hs, loc="upper left", fontsize=19, ncol=3, frameon=False)
     save(fig, name)
 
 

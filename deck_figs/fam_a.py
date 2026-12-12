@@ -386,6 +386,14 @@ def answer_bar_rows():
     q3 = [qs["hbm3e"]["a0.6|bltraceA"]["applied_spec"], qs["hbm3e"]["a0.6|blcoder"]["applied_spec"]]
     check("Qwen3 HBM4 with speculation, chat", q4[0], 0.828, 0.002)
     check("Qwen3 HBM4 with speculation, coding", q4[1], 0.924, 0.002)
+    # 12 Dec 03:13 (EXP57, Fable-reviewed; vault Decisions 12 Dec 03:13): primary = the Qwen family's own same-layout factor
+    # (1.33); the R1-factor values above are the GPU-favourable bound, shown in the label [model x sim, results/EXP57/applied.json].
+    q57 = load("EXP57/applied.json")["families"]
+    q4b, q3b = q4, q3
+    q4 = [q57["hbm4"]["bltraceA"]["primary"], q57["hbm4"]["blcoder"]["primary"]]
+    q3 = [q57["hbm3e"]["bltraceA"]["primary"], q57["hbm3e"]["blcoder"]["primary"]]
+    check("Qwen3 HBM4 primary, chat", q4[0], 0.966, 0.002)
+    check("Qwen3 HBM4 primary, coding", q4[1], 1.078, 0.002)
 
     # Hand design with the switch-tray cost (vault Decisions 11 Dec 23:12; results/PHASE7/hand_design_v57.json, 64f612f4)
     hd = load("PHASE7/hand_design_v57.json")
@@ -409,9 +417,9 @@ def answer_bar_rows():
          ("GDDR7 via chiplets, R1", "bar", [fan_r1], BLUE, f"{fan_r1:.2f}×"),
          ("GDDR7 on the chip, R1", "bar", [g7_r1], BLUE, f"{g7_r1:.2f}×"),
          ("HBM4 per chip, Qwen3", "range", [q4[0], q4[1]], HBM,
-          f"{q4[0]:.2f}–{q4[1]:.2f}×"),
+          f"{q4[0]:.2f}–{q4[1]:.2f}× ({q4b[0]:.2f}–{q4b[1]:.2f} bound)"),
          ("HBM3E per chip, Qwen3", "range", [q3[0], q3[1]], HBM,
-          f"{q3[0]:.2f}–{q3[1]:.2f}×")]
+          f"{q3[0]:.2f}–{q3[1]:.2f}× ({q3b[0]:.2f}–{q3b[1]:.2f} bound)")]
     return P, F
 
 

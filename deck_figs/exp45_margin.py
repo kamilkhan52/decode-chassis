@@ -26,7 +26,7 @@ def main(name="exp45_margin"):
             x = i + (j - 0.5) * w
             ax.bar(x, lo, w * 0.92, color=col, edgecolor=HBM, linewidth=2)
             ax.bar(x, hi - lo, w * 0.92, bottom=lo, color="none", edgecolor=HBM, hatch="//", linewidth=2)
-            ax.text(x, hi + 0.03, f"{lo:.2f}–\n{hi:.2f}", ha="center", va="bottom", fontsize=19, color=INK)
+            ax.text(x + (0.05 if j else -0.05), hi + 0.03, f"{lo:.2f}–\n{hi:.2f}", ha="center", va="bottom", fontsize=19, color=INK)
     n = len(ms)
     ax.bar(n, 1.0, 0.5, color=ORANGE, edgecolor=ORANGE)
     ax.text(n, 1.03, "1.00", ha="center", va="bottom", fontsize=18, color=INK)

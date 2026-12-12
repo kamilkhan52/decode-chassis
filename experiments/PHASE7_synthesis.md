@@ -197,9 +197,9 @@ little in total. (The research question is decode-only; this is the buyer's view
 Update 00:00: Llama coding after EXP47 amendment A: HBM3E 1.06 (was 1.11), chiplets 0.79; chat unchanged (1.18, 0.86).
 
 ## Llama after EXP49 (2026-12-12 00:21): capacity-bound goodput and extended tables
-TTFT-limited goodput (p90 ≤ 2 s; reproduces all 46 earlier TPOT-bound cells) and replay tables whose batch rows reach the
+TTFT-limited goodput (p90 ≤ 2 s; reproduces all 47 earlier TPOT-bound cells) and replay tables whose batch rows reach the
 KV capacity (AISim clamped step time at the old 1.3× edge). Llama-3.1-70B per four-year $ ÷ B300, margin 0.5:
-**HBM4 per chip 0.94 chat / 1.25 coding** (was "not steady"; EXP46 rule not settled), **HBM3E 1.14 / 1.06** (chat cut from 1.18
+**HBM4 per chip 0.94 chat / 1.25 coding (0.97–1.32, queue-limited)** (was "not steady"; EXP46 rule not settled), **HBM3E 1.14 / 1.06** (chat cut from 1.18
 by the like-for-like B300 table, 0.881 vs AISim 0.852), chiplets 0.84 / 0.79. Whole request with GPU prefill: HBM3E 1.02–1.04 /
 1.01–1.02; HBM4 0.98–0.99 / 1.05–1.09 [model × sim, `results/EXP49/applied_p90_2000.json`, `results/PHASE7/whole_request.json`].
 R1 numbers unaffected (audit in the EXP49 note).

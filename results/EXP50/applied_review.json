@@ -1,0 +1,302 @@
+{
+ "hbm4": {
+  "bltraceA": {
+   "u35": {
+    "steady": 1.0285,
+    "chassis_factor": 0.8992320856351458,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 59037.85964819803,
+     "aisim_b300": 61938.448465268004,
+     "exp47_layout_table": 58358.052781598315
+    },
+    "binding": "aisim_b300",
+    "applied": 1.106187033227623,
+    "by_variant": {
+     "reference_layout_table": 1.1605351033861215,
+     "aisim_b300": 1.106187033227623,
+     "exp47_layout_table": 1.174054055691889
+    }
+   },
+   "u50": {
+    "steady": 1.5158,
+    "chassis_factor": 0.8295997747250272,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 23589.582722691684,
+     "aisim_b300": 25194.970664944372,
+     "exp47_layout_table": 33741.90846521031
+    },
+    "binding": "exp47_layout_table",
+    "applied": 1.203752496643768,
+    "by_variant": {
+     "reference_layout_table": 1.7218153891909038,
+     "aisim_b300": 1.61210374469837,
+     "exp47_layout_table": 1.203752496643768
+    }
+   },
+   "u75": {
+    "steady": 1.306,
+    "chassis_factor": 0.9242310607023237,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 12165.845160139275
+    },
+    "binding": "reference_layout_table",
+    "applied": 1.351394728506013,
+    "by_variant": {
+     "reference_layout_table": 1.351394728506013
+    }
+   }
+  },
+  "blcoder": {
+   "u35": {
+    "steady": 1.4493,
+    "chassis_factor": 0.8888300385469872,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 33835.67128379182,
+     "aisim_b300": 31530.14746531122,
+     "exp47_layout_table": 33585.918855858006
+    },
+    "binding": "reference_layout_table",
+    "applied": 1.5120959887614411,
+    "by_variant": {
+     "reference_layout_table": 1.5120959887614411,
+     "aisim_b300": 1.6226623386890424,
+     "exp47_layout_table": 1.5233402737870474
+    }
+   },
+   "u50": {
+    "steady": 1.6801,
+    "chassis_factor": 0.8096476015309036,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 18494.994519697226,
+     "aisim_b300": 13611.35445832812,
+     "exp47_layout_table": 19141.704159366876
+    },
+    "binding": "exp47_layout_table",
+    "applied": 1.3972746350269452,
+    "by_variant": {
+     "reference_layout_table": 1.4461327720096542,
+     "aisim_b300": 1.9649931074058844,
+     "exp47_layout_table": 1.3972746350269452
+    }
+   },
+   "u75": {
+    "steady": 1.4751,
+    "chassis_factor": 0.9464437744427546,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 8178.123497082004
+    },
+    "binding": "reference_layout_table",
+    "applied": 1.4920098153080132,
+    "by_variant": {
+     "reference_layout_table": 1.4920098153080132
+    }
+   }
+  }
+ },
+ "hbm3e": {
+  "bltraceA": {
+   "u35": {
+    "steady": 1.0157,
+    "chassis_factor": 0.7731541676216089,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 59037.85964819803,
+     "aisim_b300": 61938.448465268004,
+     "exp47_layout_table": 58358.052781598315
+    },
+    "binding": "aisim_b300",
+    "applied": 0.9392561045894761,
+    "by_variant": {
+     "reference_layout_table": 0.9854026920432117,
+     "aisim_b300": 0.9392561045894761,
+     "exp47_layout_table": 0.9968815451660844
+    }
+   },
+   "u50": {
+    "steady": 0.9072,
+    "chassis_factor": 0.8823323745783297,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 23589.582722691684,
+     "aisim_b300": 25194.970664944372,
+     "exp47_layout_table": 33741.90846521031
+    },
+    "binding": "exp47_layout_table",
+    "applied": 0.7662348997265804,
+    "by_variant": {
+     "reference_layout_table": 1.096001915479147,
+     "aisim_b300": 1.0261662215545573,
+     "exp47_layout_table": 0.7662348997265804
+    }
+   },
+   "u75": {
+    "steady": 0.6452,
+    "chassis_factor": 0.9282997362556578,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 12165.845160139275
+    },
+    "binding": "reference_layout_table",
+    "applied": 0.6705652899332948,
+    "by_variant": {
+     "reference_layout_table": 0.6705652899332948
+    }
+   }
+  },
+  "blcoder": {
+   "u35": {
+    "steady": 1.1136,
+    "chassis_factor": 0.8153285845582534,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 33835.67128379182,
+     "aisim_b300": 31530.14746531122,
+     "exp47_layout_table": 33585.918855858006
+    },
+    "binding": "reference_layout_table",
+    "applied": 1.0657718286894275,
+    "by_variant": {
+     "reference_layout_table": 1.0657718286894275,
+     "aisim_b300": 1.1437023977999088,
+     "exp47_layout_table": 1.0736971471236505
+    }
+   },
+   "u50": {
+    "steady": 0.9478,
+    "chassis_factor": 0.9390697783723404,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 18494.994519697226,
+     "aisim_b300": 13611.35445832812,
+     "exp47_layout_table": 19141.704159366876
+    },
+    "binding": "exp47_layout_table",
+    "applied": 0.9142504404804261,
+    "by_variant": {
+     "reference_layout_table": 0.9462187966916825,
+     "aisim_b300": 1.2857141817021442,
+     "exp47_layout_table": 0.9142504404804261
+    }
+   },
+   "u75": {
+    "steady": 0.7335,
+    "chassis_factor": 0.9754595539393053,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 8178.123497082004
+    },
+    "binding": "reference_layout_table",
+    "applied": 0.7646536803949537,
+    "by_variant": {
+     "reference_layout_table": 0.7646536803949537
+    }
+   }
+  }
+ },
+ "gddr7_fanout": {
+  "bltraceA": {
+   "u35": {
+    "steady": 0.8197,
+    "chassis_factor": 0.7539726380945393,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 59037.85964819803,
+     "aisim_b300": 61938.448465268004,
+     "exp47_layout_table": 58358.052781598315
+    },
+    "binding": "aisim_b300",
+    "applied": 0.7392017616992936,
+    "by_variant": {
+     "reference_layout_table": 0.7755194801315004,
+     "aisim_b300": 0.7392017616992936,
+     "exp47_layout_table": 0.7845534256222497
+    }
+   },
+   "u50": {
+    "steady": 0.7349,
+    "chassis_factor": 0.8806373928003739,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 23589.582722691684,
+     "aisim_b300": 25194.970664944372,
+     "exp47_layout_table": 33741.90846521031
+    },
+    "binding": "exp47_layout_table",
+    "applied": 0.6195153081400261,
+    "by_variant": {
+     "reference_layout_table": 0.8861381341836689,
+     "aisim_b300": 0.8296746639654591,
+     "exp47_layout_table": 0.6195153081400261
+    }
+   },
+   "u75": {
+    "steady": 0.4344,
+    "chassis_factor": 0.902461279415713,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 12165.845160139275
+    },
+    "binding": "reference_layout_table",
+    "applied": 0.43891141679379053,
+    "by_variant": {
+     "reference_layout_table": 0.43891141679379053
+    }
+   }
+  },
+  "blcoder": {
+   "u35": {
+    "steady": 0.871,
+    "chassis_factor": 0.7890626062944479,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 33835.67128379182,
+     "aisim_b300": 31530.14746531122,
+     "exp47_layout_table": 33585.918855858006
+    },
+    "binding": "reference_layout_table",
+    "applied": 0.8067369768698858,
+    "by_variant": {
+     "reference_layout_table": 0.8067369768698858,
+     "aisim_b300": 0.8657265936317112,
+     "exp47_layout_table": 0.8127360540290356
+    }
+   },
+   "u50": {
+    "steady": 0.7466,
+    "chassis_factor": 0.9439846275520526,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 18494.994519697226,
+     "aisim_b300": 13611.35445832812,
+     "exp47_layout_table": 19141.704159366876
+    },
+    "binding": "exp47_layout_table",
+    "applied": 0.7239415735391582,
+    "by_variant": {
+     "reference_layout_table": 0.7492554493376493,
+     "aisim_b300": 1.0180820337739716,
+     "exp47_layout_table": 0.7239415735391582
+    }
+   },
+   "u75": {
+    "steady": 0.5316,
+    "chassis_factor": 0.974366559964745,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "reference_layout_table": 8178.123497082004
+    },
+    "binding": "reference_layout_table",
+    "applied": 0.5535575025119696,
+    "by_variant": {
+     "reference_layout_table": 0.5535575025119696
+    }
+   }
+  }
+ }
+}

@@ -105,3 +105,25 @@ rule. 35 tok/s is the check (its factor should be near EXP47's 0.79–0.85). **A
 the minimum over every qualified B300 variant: AISim's B300, EXP47's table, and the reference-layout table, each with its
 mean-length level capped from below by the reference (i.e. steady ratio × chassis factor × reference ÷ max(reference ×
 factor, the variant's trace goodput)). Decision rule unchanged (HBM4 coding at 50 vs at 35).
+
+## Result after the review (amendment C, 2026-12-12 01:22 PT) — supersedes the 01:07 table for 50 and 75 tok/s
+Reference-layout B300 tables reproduce the reference within 1–2 % at every speed (control ÷ reference 0.984–0.995); their
+traffic factors: 35 tok/s 0.797 chat / 0.852 coding (EXP47's table 0.788 / 0.846: check passed), 50 tok/s 0.730 / 0.941
+(tp4 × 2 on coding), 75 tok/s 0.893 / 0.936 (tp8, no expert parallel) [sim, `results/EXP50/ref_table.json`]. Applied =
+steady × chassis factor × reference ÷ the strongest B300 variant (AISim's, EXP47's table, the reference-layout table; each
+max(reference × factor, own trace goodput)) [model × sim, `results/EXP50/applied_review.json`]:
+
+| Qwen3, ÷ HGX B300 per four-year $ | 35 tok/s | 50 | 75 | binding B300 at 50 / 75 |
+|---|---|---|---|---|
+| HBM4 per chip, coding / chat | **1.52** / 1.11 | **1.40** / 1.20 | **1.49** / 1.35 | EXP47 table / reference-layout table |
+| HBM3E per chip, coding / chat | 1.07 / 0.94 | 0.91 / 0.77 | 0.76 / 0.67 | same |
+| GDDR7 via chiplets, coding / chat | 0.81 / 0.74 | 0.72 / 0.62 | 0.55 / 0.44 | same |
+
+(35 tok/s: the published EXP47 values; the reference-layout table there gives HBM4 coding 1.51, within 1 %, from its extended
+batch rows; kept, see Decisions 01:22.) **Decision rule: claim cut to "roughly flat with speed"** — HBM4 coding at 50 is
+1.40 = 0.92 × its 35 value (0.9–1.0 band). HBM4 per chip stays ahead of the B300 at 35, 50 and 75 tok/s on both windows
+(1.11–1.52); HBM3E and the chiplet design fall behind as speed rises (HBM3E 0.67–0.91 at 50–75). 20 tok/s stays diagnostic
+(coding cells not steady; no reference-layout table run). The mechanism sentence of the 01:07 result ("the B300 loses more to
+traffic at high speed") is withdrawn: on the reference-layout tables the B300's factor at 50–75 is 0.73–0.94, not uniformly
+lower than at 35. Remaining caveats from the review: the steady ratio at 50–75 rests on a shared fixed per-layer term (a
+±20 % sensitivity is still to run) and no measured B300 Qwen3 point exists above 35 tok/s per user.

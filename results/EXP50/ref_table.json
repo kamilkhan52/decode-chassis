@@ -20,7 +20,181 @@
     "median_tpot_ms": 28.50659416666652,
     "p90_ttft_ms": 237.33928399999968,
     "window_share": 0.6192951902405379
+   },
+   "synthetic": {
+    "concurrency": 2116,
+    "output_tok_s": 73733.86484099645,
+    "median_tpot_ms": 28.490251132530016,
+    "p90_ttft_ms": 141.71748899999875,
+    "window_share": 0.7287603172123738
    }
-  }
+  },
+  "factor": 0.796925657291417,
+  "qualified": true
+ },
+ "u35|blcoder": {
+  "layout": {
+   "tp": 8,
+   "ep": 8,
+   "dpattn": true,
+   "attn_tp": 1,
+   "replicas": 1
+  },
+  "scale": 1.2312651288311323,
+  "batch": 1134.773273025833,
+  "tok_s": 39717.06455590417,
+  "reference_tok_s": 39717.06455590423,
+  "grouped": true,
+  "grid_top": 16624,
+  "cells": {
+   "trace": {
+    "concurrency": 945,
+    "output_tok_s": 33668.68094720713,
+    "median_tpot_ms": 28.4016401440249,
+    "p90_ttft_ms": 288.0123400000157,
+    "window_share": 0.5425417369985738
+   },
+   "synthetic": {
+    "concurrency": 1134,
+    "output_tok_s": 39521.047579538725,
+    "median_tpot_ms": 28.49406129308184,
+    "p90_ttft_ms": 221.3114399999904,
+    "window_share": 0.7167463250964056
+   }
+  },
+  "factor": 0.8519177250918434,
+  "qualified": true
+ },
+ "u50|bltraceA": {
+  "layout": {
+   "tp": 8,
+   "ep": 8,
+   "dpattn": true,
+   "attn_tp": 1,
+   "replicas": 1
+  },
+  "scale": 1.1088156540497287,
+  "batch": 645.990767800382,
+  "tok_s": 32299.538390019137,
+  "reference_tok_s": 32299.538390019243,
+  "grouped": true,
+  "grid_top": 16624,
+  "cells": {
+   "trace": {
+    "concurrency": 469,
+    "output_tok_s": 23356.833007378875,
+    "median_tpot_ms": 19.887152348272764,
+    "p90_ttft_ms": 157.41563800000586,
+    "window_share": 0.7976288693888469
+   },
+   "synthetic": {
+    "concurrency": 645,
+    "output_tok_s": 31980.85075347277,
+    "median_tpot_ms": 19.958220045783122,
+    "p90_ttft_ms": 119.83057400000143,
+    "window_share": 0.7071001716860705
+   }
+  },
+  "factor": 0.730338075976374,
+  "qualified": true
+ },
+ "u50|blcoder": {
+  "layout": {
+   "tp": 4,
+   "ep": 1,
+   "dpattn": false,
+   "attn_tp": null,
+   "replicas": 2
+  },
+  "scale": 1.1482822475559178,
+  "batch": 196.62159265115207,
+  "tok_s": 19662.15926511522,
+  "reference_tok_s": 19662.159265115155,
+  "grouped": false,
+  "grid_top": 7403,
+  "cells": {
+   "trace": {
+    "concurrency": 368,
+    "output_tok_s": 18357.249953056875,
+    "median_tpot_ms": 19.919379603546332,
+    "p90_ttft_ms": 250.60373800003435,
+    "window_share": 0.7874206819498946
+   },
+   "synthetic": {
+    "concurrency": 393,
+    "output_tok_s": 19515.722043719794,
+    "median_tpot_ms": 19.923755720754812,
+    "p90_ttft_ms": 182.78893399999652,
+    "window_share": 0.7065811235209624
+   }
+  },
+  "factor": 0.9406390351293347,
+  "qualified": true
+ },
+ "u75|bltraceA": {
+  "layout": {
+   "tp": 8,
+   "ep": 1,
+   "dpattn": false,
+   "attn_tp": null,
+   "replicas": 1
+  },
+  "scale": 1.1393800500582636,
+  "batch": 181.60989406458333,
+  "tok_s": 13620.74205484375,
+  "reference_tok_s": 13620.742054843682,
+  "grouped": false,
+  "grid_top": 8596,
+  "cells": {
+   "trace": {
+    "concurrency": 161,
+    "output_tok_s": 11971.5785332793,
+    "median_tpot_ms": 13.313543428395022,
+    "p90_ttft_ms": 132.1794819998322,
+    "window_share": 0.8910783821275609
+   },
+   "synthetic": {
+    "concurrency": 181,
+    "output_tok_s": 13403.24334599985,
+    "median_tpot_ms": 13.27516592771079,
+    "p90_ttft_ms": 142.95548099998996,
+    "window_share": 0.7034243140858678
+   }
+  },
+  "factor": 0.8931851958691905,
+  "qualified": true
+ },
+ "u75|blcoder": {
+  "layout": {
+   "tp": 8,
+   "ep": 1,
+   "dpattn": false,
+   "attn_tp": null,
+   "replicas": 1
+  },
+  "scale": 1.1444842434798057,
+  "batch": 116.53269745072826,
+  "tok_s": 8739.95230880464,
+  "reference_tok_s": 8739.95230880468,
+  "grouped": false,
+  "grid_top": 8596,
+  "cells": {
+   "trace": {
+    "concurrency": 108,
+    "output_tok_s": 8062.184908461319,
+    "median_tpot_ms": 13.273906633090363,
+    "p90_ttft_ms": 226.61607799999183,
+    "window_share": 0.8742860054895989
+   },
+   "synthetic": {
+    "concurrency": 116,
+    "output_tok_s": 8616.048856422669,
+    "median_tpot_ms": 13.270871743396215,
+    "p90_ttft_ms": 183.23619700002018,
+    "window_share": 0.7018025948201132
+   }
+  },
+  "factor": 0.9357171764934361,
+  "qualified": true
  }
 }

@@ -1,6 +1,6 @@
 """Slide 'speed_context' figure (12 Dec): how the HBM designs' lead over the HGX B300 moves with per-user speed and context.
-Left: Qwen3-235B coding window (5.8k in / 0.8k out), tokens per four-year $ with the B300 = 1, at 20 / 35 / 50 / 75 output
-tokens/s per user; steady ratio at the window's lengths × the traffic adjustment measured at that speed (EXP50; 35 tok/s: EXP47) [model × sim].
+Left: Qwen3-235B coding window (5.8k in / 0.8k out), tokens per four-year $ with the B300 = 1, at 35 / 50 / 75 output
+tokens/s per user; 35: EXP47 applied; 50 and 75: EXP50 amendment C, against the strongest B300 variant [model × sim].
 Right: Qwen3-235B steady ratio at 2k / 8k / 32k / 128k tokens in, 1k out, 35 tok/s [model]. B300 bar = 1 drawn in each group.
 Data: results/PHASE7/speed_context.json (tools/phase7_speed_context.py). Run: python3 -B deck_figs/phase7_speed_context.py
 """
@@ -36,18 +36,13 @@ def panel(ax, groups, title, held=()):
 def main(name="phase7_speed_context"):
     apply()
     r = json.loads((RES / "PHASE7" / "speed_context.json").read_text())
-    speed, held = [], set()
-    for u in (20, 35, 50, 75):
-        v = {k: r[k]["qwen3"][f"blcoder|u{u}"]["traffic"] for k, *_ in FAMS}
-        m = RES / "EXP50" / f"u{u}.json"          # EXP50: adjustment measured at this speed (35: EXP47, already measured)
-        fam = json.loads(m.read_text()).get("families", {}) if m.exists() else {}
-        for k in v:
-            row = (fam.get(k) or {}).get("blcoder") or {}
-            if row.get("qualified") and row.get("applied"):
-                v[k] = row["applied"]
-            elif u != 35:
-                held.add((len(speed), k))
-        speed.append((f"{u} tok/s\nper user", v))
+    # EXP50 after the fresh review (amendment C): 50 and 75 tok/s against the strongest B300 variant at that speed
+    # (results/EXP50/applied_review.json); 35 tok/s: the published EXP47 values (Decisions 12 Dec 01:22).
+    ar = json.loads((RES / "EXP50" / "applied_review.json").read_text())
+    e47 = json.loads((RES / "EXP47" / "applied.json").read_text())["families"]
+    speed, held = [("35 tok/s\nper user", {k: e47[k]["blcoder"]["applied"] for k, *_ in FAMS})], set()
+    for u in (50, 75):
+        speed.append((f"{u} tok/s\nper user", {k: ar[k]["blcoder"][f"u{u}"]["applied"] for k, *_ in FAMS}))
     ctx = [(f"{c}k in", {k: r[k]["qwen3"][f"ctx{c}k|u35"]["steady"] for k, *_ in FAMS}) for c in (2, 8, 32, 128)]
     fig, (a, b) = plt.subplots(1, 2, figsize=(17.0, 6.4), sharey=True)
     panel(a, speed, "Qwen3 coding traffic (5.8k in), by per-user speed", held)

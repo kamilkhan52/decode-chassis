@@ -40,10 +40,18 @@ def main():
          "llama_chat": {f: la[f]["bltraceA"]["applied"] for f in la if "bltraceA" in la[f]},   # EXP47 A / EXP49 rule
          "llama_coding": {f: la[f]["blcoder"]["applied"] for f in la if "blcoder" in la[f]},
          "r1_mooncake": {f: lr[f]["r1"]["length_matched"] for f in lr}}
+    e52 = ROOT / "results/EXP52/applied.json"                   # EXP52 (12 Dec): Llama B300 reference calibrated on Llama
+    e52r = json.loads((ROOT / "results/EXP52/refs.json").read_text()) if e52.exists() else None
+    if e52.exists():
+        a52 = json.loads(e52.read_text())["families"]
+        R["llama_chat"] = {f: a52[f]["bltraceA|u35"]["applied_new"] for f in a52}
+        R["llama_coding"] = {f: a52[f]["blcoder|u35"]["applied_new"] for f in a52}
     out = {}
     for c, (mk, prec, isl, osl, mtp) in CASES.items():
         m = best_at_target("b300", mk, prec, isl + osl / 2, isl + osl, 1 / 35.0, P, mtp=mtp)
         dec_tok_s_gpu = m["tok_s_gpu"] * UPLIFT
+        if e52r and mk == "llama31_70b":                          # EXP52 reference (strongest of A, B, B_trt)
+            dec_tok_s_gpu = e52r[f"35|{isl}|{osl}"]["reference"] / 8
         pf = prefill_flops(W[mk], isl) / osl                      # FLOPs per output token
         row = dict(isl=isl, osl=osl, decode_tok_s_per_gpu=dec_tok_s_gpu, prefill_flops_per_out_tok=pf, designs={})
         for k, rate in RATES.items():

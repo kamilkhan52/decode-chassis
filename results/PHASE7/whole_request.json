@@ -52,52 +52,52 @@
  "llama_chat": {
   "isl": 2151,
   "osl": 416,
-  "decode_tok_s_per_gpu": 9890.58216862766,
+  "decode_tok_s_per_gpu": 10504.963280465758,
   "prefill_flops_per_out_tok": 733319269454.7693,
   "designs": {
    "hbm4": {
-    "decode_only": 0.9310707972337527,
-    "whole_low_eff": 0.9888727422720675,
-    "whole_high_eff": 0.9787975690630929
+    "decode_only": 0.8764586331613867,
+    "whole_low_eff": 0.9800536606580662,
+    "whole_high_eff": 0.9619942572659202
    },
    "hbm3e": {
-    "decode_only": 1.1427528404943221,
-    "whole_low_eff": 1.019354633031,
-    "whole_high_eff": 1.0379381499840228
+    "decode_only": 1.0756679470560242,
+    "whole_low_eff": 1.0102612385349916,
+    "whole_high_eff": 1.0201130433769778
    },
    "gddr7_fanout": {
-    "decode_only": 0.8359671264276951,
-    "whole_low_eff": 0.9710395177762193,
-    "whole_high_eff": 0.9457038453178064
+    "decode_only": 0.7869589070655303,
+    "whole_low_eff": 0.9623823763696729,
+    "whole_high_eff": 0.9294747418290675
    }
   },
-  "x_low_eff": 5.5791957618310795,
-  "x_high_eff": 2.417651496793468
+  "x_low_eff": 5.925763075754096,
+  "x_high_eff": 2.5678306661601087
  },
  "llama_coding": {
   "isl": 5836,
   "osl": 796,
-  "decode_tok_s_per_gpu": 4247.778735363395,
+  "decode_tok_s_per_gpu": 4892.71745369554,
   "prefill_flops_per_out_tok": 1075208149516.8644,
   "designs": {
    "hbm4": {
-    "decode_only": 1.0618961944606287,
-    "whole_low_eff": 1.0130838729223588,
-    "whole_high_eff": 1.0236547729514707
+    "decode_only": 0.9217959469155982,
+    "whole_low_eff": 0.9834671329122907,
+    "whole_high_eff": 0.9701103684943624
    },
    "hbm3e": {
-    "decode_only": 1.063176606604681,
-    "whole_low_eff": 1.0133418450100629,
-    "whole_high_eff": 1.0241261328767115
+    "decode_only": 0.9229248020690265,
+    "whole_low_eff": 0.9837215012074525,
+    "whole_high_eff": 0.9705640879681899
    },
    "gddr7_fanout": {
-    "decode_only": 0.7903523838391053,
-    "whole_low_eff": 0.9444894773589398,
-    "whole_high_eff": 0.9048459669655955
+    "decode_only": 0.6860892900340227,
+    "whole_low_eff": 0.9168753821776146,
+    "whole_high_eff": 0.8575141506364302
    }
   },
-  "x_low_eff": 3.5132663950824323,
-  "x_high_eff": 1.522415437869054
+  "x_low_eff": 4.046684368843728,
+  "x_high_eff": 1.7535632264989487
  },
  "r1_mooncake": {
   "isl": 11500,

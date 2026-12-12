@@ -43,7 +43,7 @@ ratios at 35 and 50 tok/s per user?
 Budget: < 0.5 CPU-h on the Mac (fits and evaluator calls); the optional table replay ≤ 0.5 CPU-h. No GPU.
 Runner: `tools/exp52_llama_b300.py` → `results/EXP52/`.
 
-## Result (2026-12-12 02:24 PT)
+## Result (2026-12-12 02:23 PT)
 **Fit** [model against measured, `results/EXP52/fit.json`]. 132 B200 Llama FP8 points (InferenceX, TRT-LLM 72 and vLLM 60,
 TP1–8, three length pairs, measured-lengths mode). With the current parameters the model's TPOT is 1.18× measured (median;
 TRT TP2–8 1.29–1.38×, TP1 1.08×); H200 1.19×. Refit on all B200 points: 43.3 µs per layer (R1-basis; current 52.9) and

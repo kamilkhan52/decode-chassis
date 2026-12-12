@@ -262,3 +262,15 @@ fresh review (02:13):** the gain is all in the steady model, where the B300's fi
 DeepSeek-R1) exceed what public InferenceX B200 Llama-70B runs imply at 1–8 GPUs; refitted, HBM4 is ~1.20 / 1.14 at 50 and
 ~0.93 / 0.97 at 35. Our Llama B300 reference has no measured Llama point; it is to be calibrated (EXP52) before any Llama
 number is headlined. Reported meanwhile: HBM4 Llama at 50 tok/s 1.14–1.44 depending on the overhead fit.
+
+## Llama after EXP52 (2026-12-12 02:25): B300 reference calibrated on public Llama-70B runs
+The Llama B300 reference had no Llama measurement (step model with R1-fitted overheads × R1's measured ÷ model factor).
+Refitting the per-layer and per-collective overheads on 132 InferenceX B200 Llama-70B FP8 points (TRT-only refit 35.6 µs /
+7.0 µs against 52.9 / 14.3; held-out H200 1.04×) and keeping R1's factor on top (GPU-favourable) raises the reference by
+6 % (chat) and 15 % (coding) at 35 tok/s per user, 28–31 % at 50, 17 % at 8k/1k. Llama-3.1-70B per four-year $ ÷ B300, margin
+0.5, chassis unchanged (symmetric overhead refit in brackets): **HBM4 0.88 chat / 0.92 coding (0.93 / 0.98), HBM3E 1.08 / 0.92
+(1.14 / 1.06), chiplets 0.79 / 0.69 (0.90 / 0.78)** at 35 tok/s; HBM4 1.12 / 1.14 (1.23 / 1.26) and HBM3E 0.60 / 0.71 at 50.
+Whole request with GPU prefill: HBM3E 1.01–1.02 chat, 0.97–0.98 coding; HBM4 0.96–0.98 [model × sim, `results/EXP52/`,
+`results/PHASE7/whole_request.json`]. Every Llama steady number on the 8k basis (table above) is ×0.85. **On dense Llama-70B no
+chassis design is clearly ahead of the B300.** The Llama-calibrated model without R1's factor is 26 % lower than the old
+reference; using it would lift every Llama ratio ×1.55, so the Llama comparison now rests on a GPU-favourable borrowed uplift.

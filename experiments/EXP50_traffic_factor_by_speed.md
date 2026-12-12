@@ -160,3 +160,19 @@ step-time scale to the reference); the three seeds on extended tables; goodput r
 2 s (EXP51); applied = against the strongest simulated B300 (Decisions 01:16); fixed per-layer time ±20 % band on the steady
 ratio (sensitivity D method). Runner `tools/exp50_llama.py` (rewritten), fresh folders `results/EXP50/llama_u50_v2/`. Read-out
 only: Llama HBM4 / HBM3E at 50 tok/s against 35 (0.93 / 1.06 HBM4, 1.14 / 1.06 HBM3E).
+
+## Amendment B result (2026-12-12 02:06 PT): Llama-3.1-70B at 50 tok/s per user
+[model × sim, `results/EXP50/llama_u50_v2.json`; rule: TPOT ≤ 20 ms and steady-window p99 TTFT ≤ 2 s; against the strongest
+simulated B300, which is the EXP47-layout table on both windows (AISim TP2 / TP4 and the reference-layout table weaker)]
+
+| Llama-70B, ÷ HGX B300 per four-year $ | 35 tok/s (EXP51) | 50 tok/s | fixed time ±20 % at 50 |
+|---|---|---|---|
+| HBM4 per chip, chat / coding | 0.93 / 1.06 | **1.44 / 1.42** | 1.40–1.55 / 1.42–1.43 |
+| HBM3E per chip | 1.14 / 1.06 | 0.78 / 0.88 | 0.73–0.81 / 0.77–0.98 |
+| GDDR7 via chiplets | 0.84 / 0.79 | 0.61 / 0.68 | 0.57–0.66 / 0.58–0.77 |
+
+Why HBM4 gains: its nine one-chip replicas (14.3 TB/s raw each) keep almost their whole throughput from 35 to 50 tok/s per
+user (steady model 22.8k → 21.0k tok/s) and at 50 are no longer KV-capacity-bound (batch 47 against a limit of 53), so on
+real traffic they stop queueing (chat factor 0.92); the B300's throughput falls with its batch. HBM3E and the chiplet design
+(three 3-chip tensor-parallel replicas) lose ground as on Qwen3. On the dense model the fixed-time band is narrow (no expert
+dispatch term). All cells qualified. Compute ~0.3 CPU-h.

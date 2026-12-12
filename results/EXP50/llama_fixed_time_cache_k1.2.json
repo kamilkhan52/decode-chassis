@@ -1,0 +1,12 @@
+{
+ "llama31_70b|fp8|50|mid|2151": {
+  "tok_s": 42006.59017518565,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "llama31_70b|fp8|50|mid|5836": {
+  "tok_s": 22805.388547851304,
+  "price_usd": 425000.0,
+  "measured": false
+ }
+}

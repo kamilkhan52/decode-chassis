@@ -1,0 +1,338 @@
+{
+ "gpu_tp1": {
+  "cells": {
+   "bltraceA|trace": {
+    "concurrency": 433,
+    "output_tok_s": 21478.8760987106,
+    "median_tpot_ms": 19.849080583704293,
+    "win_p99_ttft_ms": 291.95972700000857,
+    "window_share": 0.7922383222807371
+   },
+   "bltraceA|synthetic": {
+    "concurrency": 505,
+    "output_tok_s": 25215.180229067108,
+    "median_tpot_ms": 19.805311291567815,
+    "win_p99_ttft_ms": 104.97648600001048,
+    "window_share": 0.7073223076399898
+   },
+   "blcoder|trace": {
+    "concurrency": 207,
+    "output_tok_s": 10197.02566753125,
+    "median_tpot_ms": 19.994094811713683,
+    "win_p99_ttft_ms": 317.9656445988221,
+    "window_share": 0.8318719054163112
+   },
+   "blcoder|synthetic": {
+    "concurrency": 228,
+    "output_tok_s": 11292.24855653829,
+    "median_tpot_ms": 19.97876259371142,
+    "win_p99_ttft_ms": 169.9573349999955,
+    "window_share": 0.7050123253977353
+   }
+  },
+  "factor_bltraceA": 0.8518232232958843,
+  "qualified_bltraceA": true,
+  "factor_blcoder": 0.9030110891091838,
+  "qualified_blcoder": true
+ },
+ "gpu_tp2": {
+  "cells": {
+   "bltraceA|trace": {
+    "concurrency": 723,
+    "output_tok_s": 36082.666620141645,
+    "median_tpot_ms": 19.89007899845732,
+    "win_p99_ttft_ms": 292.19244100002106,
+    "window_share": 0.7604793327858616
+   },
+   "bltraceA|synthetic": {
+    "concurrency": 895,
+    "output_tok_s": 45200.175472312,
+    "median_tpot_ms": 19.604237033734968,
+    "win_p99_ttft_ms": 110.7525959999839,
+    "window_share": 0.714880276727779
+   },
+   "blcoder|trace": {
+    "concurrency": 403,
+    "output_tok_s": 20099.910447994407,
+    "median_tpot_ms": 19.739474664179436,
+    "win_p99_ttft_ms": 317.9418469980301,
+    "window_share": 0.753059062608651
+   },
+   "blcoder|synthetic": {
+    "concurrency": 445,
+    "output_tok_s": 22110.379630162253,
+    "median_tpot_ms": 19.912886542138285,
+    "win_p99_ttft_ms": 171.8670010000278,
+    "window_share": 0.710047260895826
+   }
+  },
+  "factor_bltraceA": 0.7982859854657994,
+  "qualified_bltraceA": true,
+  "factor_blcoder": 0.9090712499831876,
+  "qualified_blcoder": true
+ },
+ "gpu_tp4": {
+  "cells": {
+   "bltraceA|trace": {
+    "concurrency": 587,
+    "output_tok_s": 29401.654486103227,
+    "median_tpot_ms": 19.807953628482956,
+    "win_p99_ttft_ms": 292.61204699997324,
+    "window_share": 0.8179901274371918
+   },
+   "bltraceA|synthetic": {
+    "concurrency": 686,
+    "output_tok_s": 34130.07124805118,
+    "median_tpot_ms": 19.896142055421766,
+    "win_p99_ttft_ms": 99.9969520000086,
+    "window_share": 0.7154796013945719
+   },
+   "blcoder|trace": {
+    "concurrency": 421,
+    "output_tok_s": 21068.885929263884,
+    "median_tpot_ms": 19.93535445639417,
+    "win_p99_ttft_ms": 319.2764920000918,
+    "window_share": 0.7721873535343886
+   },
+   "blcoder|synthetic": {
+    "concurrency": 445,
+    "output_tok_s": 22585.211376208852,
+    "median_tpot_ms": 19.494823006289383,
+    "win_p99_ttft_ms": 174.41497600000002,
+    "window_share": 0.7119543950275025
+   }
+  },
+  "factor_bltraceA": 0.8614589249585014,
+  "qualified_bltraceA": true,
+  "factor_blcoder": 0.9328620210062654,
+  "qualified_blcoder": true
+ },
+ "gpu_best": {
+  "bltraceA": "gpu_tp2",
+  "blcoder": "gpu_tp4"
+ },
+ "gpu_e47_table": {
+  "cells": {
+   "bltraceA|trace": {
+    "concurrency": 813,
+    "output_tok_s": 40749.43836967789,
+    "median_tpot_ms": 19.701590613735767,
+    "win_p99_ttft_ms": 291.6437489997479,
+    "window_share": 0.7473852396541781
+   },
+   "bltraceA|synthetic": {
+    "concurrency": 936,
+    "output_tok_s": 46705.30368310607,
+    "median_tpot_ms": 19.83831172530126,
+    "win_p99_ttft_ms": 99.76443299999664,
+    "window_share": 0.7159705774630781
+   },
+   "blcoder|trace": {
+    "concurrency": 491,
+    "output_tok_s": 24540.64280541963,
+    "median_tpot_ms": 19.92031283432879,
+    "win_p99_ttft_ms": 316.8043659988325,
+    "window_share": 0.6997211875222686
+   },
+   "blcoder|synthetic": {
+    "concurrency": 529,
+    "output_tok_s": 26485.77857674338,
+    "median_tpot_ms": 19.75851500125787,
+    "win_p99_ttft_ms": 170.82573600000615,
+    "window_share": 0.7121367600114192
+   }
+  },
+  "factor_bltraceA": 0.8724798932078779,
+  "qualified_bltraceA": true,
+  "factor_blcoder": 0.9265592376041483,
+  "qualified_blcoder": true
+ },
+ "gpu_ref_bltraceA": {
+  "cells": {
+   "bltraceA|trace": {
+    "concurrency": 820,
+    "output_tok_s": 41542.745350630925,
+    "median_tpot_ms": 19.668923132927173,
+    "win_p99_ttft_ms": 290.6008670015726,
+    "window_share": 0.7461717364918273
+   },
+   "bltraceA|synthetic": {
+    "concurrency": 961,
+    "output_tok_s": 47933.98317150735,
+    "median_tpot_ms": 19.83925653975925,
+    "win_p99_ttft_ms": 111.32706399998278,
+    "window_share": 0.7183904558024904
+   }
+  },
+  "factor_bltraceA": 0.8666658308363685,
+  "qualified_bltraceA": true,
+  "layout": {
+   "tp": 2,
+   "ep": 1,
+   "dpattn": false,
+   "attn_tp": null,
+   "replicas": 4
+  },
+  "scale": 1.3400148911099852,
+  "reference_tok_s": 48094.80567113141,
+  "c0": 961
+ },
+ "gpu_ref_blcoder": {
+  "cells": {
+   "blcoder|trace": {
+    "concurrency": 457,
+    "output_tok_s": 23137.51351399806,
+    "median_tpot_ms": 19.75520776681784,
+    "win_p99_ttft_ms": 318.0724910000572,
+    "window_share": 0.752960579147538
+   },
+   "blcoder|synthetic": {
+    "concurrency": 488,
+    "output_tok_s": 24327.684051220294,
+    "median_tpot_ms": 19.873185826415188,
+    "win_p99_ttft_ms": 158.22074500001327,
+    "window_share": 0.711943151163436
+   }
+  },
+  "factor_blcoder": 0.9510775240784773,
+  "qualified_blcoder": true,
+  "layout": {
+   "tp": 4,
+   "ep": 1,
+   "dpattn": false,
+   "attn_tp": null,
+   "replicas": 2
+  },
+  "scale": 1.3726233999986583,
+  "reference_tok_s": 24403.512893071078,
+  "c0": 488
+ },
+ "families": {
+  "hbm4": {
+   "layout": {
+    "replicas": 9,
+    "width": 1,
+    "ep": 1,
+    "attn_tp": null,
+    "batch_per_replica": 46.690481544163134,
+    "seqs_per_group": 46.690481544163134
+   },
+   "bltraceA": {
+    "steady": 1.3727,
+    "chassis_factor": 0.9160120425183329,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "gpu_tp2": 38393.409340965256,
+     "gpu_e47_table": 41961.750915802375,
+     "gpu_ref_bltraceA": 41682.12471588479
+    },
+    "binding": "gpu_e47_table",
+    "applied": 1.441190496828245,
+    "band": {
+     "k0.8": 1.3946801602583525,
+     "k1.2": 1.552269359336024
+    }
+   },
+   "blcoder": {
+    "steady": 1.9537,
+    "chassis_factor": 0.7298853275918992,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "gpu_tp4": 22765.11035708274,
+     "gpu_e47_table": 24540.64280541963,
+     "gpu_ref_blcoder": 23209.632621159242
+    },
+    "binding": "gpu_e47_table",
+    "applied": 1.4180087911597263,
+    "band": {
+     "k0.8": 1.4175007263832449,
+     "k1.2": 1.4274442798658102
+    }
+   }
+  },
+  "hbm3e": {
+   "layout": {
+    "replicas": 3,
+    "width": 3,
+    "ep": 1,
+    "attn_tp": null,
+    "batch_per_replica": 54.59629854055575,
+    "seqs_per_group": 54.59629854055575
+   },
+   "bltraceA": {
+    "steady": 0.7427,
+    "chassis_factor": 0.9115017546678931,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "gpu_tp2": 38393.409340965256,
+     "gpu_e47_table": 41961.750915802375,
+     "gpu_ref_bltraceA": 41682.12471588479
+    },
+    "binding": "gpu_e47_table",
+    "applied": 0.7759174262489831,
+    "band": {
+     "k0.8": 0.8090352159515449,
+     "k1.2": 0.728382428410921
+    }
+   },
+   "blcoder": {
+    "steady": 0.9408,
+    "chassis_factor": 0.9356872944060568,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "gpu_tp4": 22765.11035708274,
+     "gpu_e47_table": 24540.64280541963,
+     "gpu_ref_blcoder": 23209.632621159242
+    },
+    "binding": "gpu_e47_table",
+    "applied": 0.8753756350898789,
+    "band": {
+     "k0.8": 0.9749347262406199,
+     "k1.2": 0.7680937359339872
+    }
+   }
+  },
+  "gddr7_fanout": {
+   "layout": {
+    "replicas": 3,
+    "width": 3,
+    "ep": 1,
+    "attn_tp": null,
+    "batch_per_replica": 45.70902679237824,
+    "seqs_per_group": 45.70902679237824
+   },
+   "bltraceA": {
+    "steady": 0.6094,
+    "chassis_factor": 0.8791432382954616,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "gpu_tp2": 38393.409340965256,
+     "gpu_e47_table": 41961.750915802375,
+     "gpu_ref_bltraceA": 41682.12471588479
+    },
+    "binding": "gpu_e47_table",
+    "applied": 0.6140541387692542,
+    "band": {
+     "k0.8": 0.6599016335411627,
+     "k1.2": 0.5647806773550491
+    }
+   },
+   "blcoder": {
+    "steady": 0.7479,
+    "chassis_factor": 0.9104364905685586,
+    "chassis_qualified": true,
+    "b300_variants": {
+     "gpu_tp4": 22765.11035708274,
+     "gpu_e47_table": 24540.64280541963,
+     "gpu_ref_blcoder": 23209.632621159242
+    },
+    "binding": "gpu_e47_table",
+    "applied": 0.6771105845332237,
+    "band": {
+     "k0.8": 0.7647483764610431,
+     "k1.2": 0.5820489300660644
+    }
+   }
+  }
+ }
+}

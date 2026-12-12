@@ -1,0 +1,330 @@
+{
+ "hw": "gb200",
+ "prec": "fp4",
+ "isl": 8192,
+ "osl": 1024,
+ "r1_b300_factor": 1.546,
+ "models": {
+  "deepseek_v3": {
+   "n_points": 14,
+   "frontier": [
+    [
+     23.602435612559834,
+     43613.259677894064,
+     [
+      16,
+      16,
+      true
+     ]
+    ],
+    [
+     37.53164500618155,
+     36595.86982667804,
+     [
+      16,
+      16,
+      true
+     ]
+    ],
+    [
+     62.75624977074788,
+     15465.162403407849,
+     [
+      32,
+      32,
+      true
+     ]
+    ],
+    [
+     71.32069960004253,
+     6841.362677162594,
+     [
+      48,
+      48,
+      true
+     ]
+    ],
+    [
+     71.50366594148599,
+     6442.523716582954,
+     [
+      48,
+      48,
+      true
+     ]
+    ],
+    [
+     78.800197265951,
+     4879.496997428581,
+     [
+      32,
+      32,
+      true
+     ]
+    ],
+    [
+     102.14746593842521,
+     1588.559765426194,
+     [
+      8,
+      8,
+      false
+     ]
+    ],
+    [
+     113.68274535469598,
+     1138.9487994774686,
+     [
+      8,
+      8,
+      false
+     ]
+    ],
+    [
+     138.8168469364141,
+     521.0803244786845,
+     [
+      4,
+      1,
+      false
+     ]
+    ],
+    [
+     139.87738160921,
+     389.7597017110955,
+     [
+      8,
+      8,
+      false
+     ]
+    ],
+    [
+     147.50210943446012,
+     279.6940599949152,
+     [
+      4,
+      1,
+      false
+     ]
+    ],
+    [
+     166.80292140488808,
+     127.36424361772652,
+     [
+      8,
+      8,
+      false
+     ]
+    ]
+   ],
+   "speeds": {
+    "35": {
+     "measured": 37871.286074020485,
+     "model_best": 30823.03010731779,
+     "factor_best": 1.2286684969700414,
+     "best_layout": "tp64 ep64 dp=True a=1 kvlim=False",
+     "same_layout": "tp16 ep16 dp=True",
+     "model_same": 27172.193561687316,
+     "factor_same": 1.3937515198411823,
+     "same_detail": "a=1 kvlim=False batch=1553"
+    },
+    "50": {
+     "measured": 26151.101161999337,
+     "model_best": 20183.369073971775,
+     "factor_best": 1.2956757152958907,
+     "best_layout": "tp64 ep64 dp=True a=1 kvlim=False",
+     "same_layout": "tp16 ep16 dp=True",
+     "model_same": 13138.490532681588,
+     "factor_same": 1.9904189980537934,
+     "same_detail": "a=1 kvlim=False batch=526"
+    },
+    "75": {
+     "measured": 5693.556390941063,
+     "model_best": 2894.0742171411384,
+     "factor_best": 1.9673152669060938,
+     "best_layout": "tp8 ep1 dp=False a=8 kvlim=False",
+     "same_layout": "tp48 ep48 dp=True",
+     "model_same": 0.0,
+     "factor_same": null,
+     "same_detail": ""
+    }
+   }
+  },
+  "gpt_oss_120b": {
+   "n_points": 13,
+   "frontier": [
+    [
+     67.93896389564657,
+     97865.2719711891,
+     [
+      2,
+      2,
+      true
+     ]
+    ],
+    [
+     72.06618100801063,
+     94552.64538701955,
+     [
+      2,
+      1,
+      false
+     ]
+    ],
+    [
+     93.43473761765055,
+     87007.72703593822,
+     [
+      2,
+      1,
+      false
+     ]
+    ],
+    [
+     121.97521320010145,
+     58766.16183172629,
+     [
+      2,
+      2,
+      true
+     ]
+    ],
+    [
+     134.5709934147149,
+     51629.9998005585,
+     [
+      4,
+      1,
+      false
+     ]
+    ],
+    [
+     177.06957231073383,
+     41223.162279220945,
+     [
+      4,
+      1,
+      false
+     ]
+    ],
+    [
+     234.28144512743717,
+     24418.449636674522,
+     [
+      4,
+      1,
+      false
+     ]
+    ],
+    [
+     274.50978182833956,
+     15917.34349529025,
+     [
+      4,
+      1,
+      false
+     ]
+    ],
+    [
+     333.6854322703129,
+     9902.69005541767,
+     [
+      4,
+      1,
+      false
+     ]
+    ],
+    [
+     391.0529070941699,
+     5871.7203310945015,
+     [
+      4,
+      1,
+      false
+     ]
+    ],
+    [
+     442.0359705570942,
+     3326.67846740219,
+     [
+      4,
+      1,
+      false
+     ]
+    ],
+    [
+     479.4791969173541,
+     1805.664675334344,
+     [
+      4,
+      1,
+      false
+     ]
+    ],
+    [
+     535.2693084137402,
+     503.4669040689141,
+     [
+      8,
+      1,
+      false
+     ]
+    ]
+   ],
+   "speeds": {
+    "35": {
+     "measured": 0.0,
+     "model_best": 196197.50383071817,
+     "factor_best": null,
+     "best_layout": "tp8 ep8 dp=True a=1 kvlim=False",
+     "same_layout": "tp2 ep2 dp=True",
+     "model_same": 183125.3526346263,
+     "factor_same": null,
+     "same_detail": "a=1 kvlim=False batch=1308"
+    },
+    "50": {
+     "measured": 0.0,
+     "model_best": 181914.42184893985,
+     "factor_best": null,
+     "best_layout": "tp16 ep16 dp=True a=1 kvlim=False",
+     "same_layout": "tp2 ep2 dp=True",
+     "model_same": 151027.14277674395,
+     "factor_same": null,
+     "same_detail": "a=1 kvlim=False batch=755"
+    },
+    "75": {
+     "measured": 93516.75769671923,
+     "model_best": 161867.46690354886,
+     "factor_best": 0.5777365858974156,
+     "best_layout": "tp32 ep32 dp=True a=1 kvlim=False",
+     "same_layout": "tp2 ep1 dp=False",
+     "model_same": 113887.65912433242,
+     "factor_same": 0.8211316170317097,
+     "same_detail": "a=2 kvlim=False batch=380"
+    }
+   }
+  }
+ },
+ "g": {
+  "35": {
+   "g_best": null,
+   "g_same": null,
+   "implied_b300_uplift_best": null
+  },
+  "50": {
+   "g_best": null,
+   "g_same": null,
+   "implied_b300_uplift_best": null
+  },
+  "75": {
+   "g_best": 0.29366751512379374,
+   "g_same": null,
+   "implied_b300_uplift_best": 0.4540099783813851
+  }
+ },
+ "reading": {
+  "best": "indeterminate",
+  "same": "indeterminate",
+  "final": "indeterminate"
+ }
+}

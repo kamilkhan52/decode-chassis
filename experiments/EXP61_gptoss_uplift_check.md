@@ -35,3 +35,32 @@ measured ÷ model factor near R1's, or lower by about as much as Llama's?
   is modelled as in `model/gpu_step.py`.
 
 Budget < 0.05 CPU-h, 0 GPU. Runner `tools/exp61_gptoss_factor.py` → `results/EXP61/factors.json`.
+
+## Result (2026-12-12 04:03 PT; exploratory; no review run): indeterminate, the Qwen3 range is unchanged
+[model against measured; runner `tools/exp61_gptoss_factor.py` (`--1k` = the preregistered 1k/1k basis); outputs
+`results/EXP61/factors_1k1k.json`, `factors_8k1k.json`, `same_point_tpot_1k1k.txt`.]
+- **Deviation, stated once:** the runner's first pass read the frontier at 8k/1k (the import it reused carries the project's
+  8k/1k basis, which is also the basis of R1's 1.546). The preregistered 1k/1k basis was then run as written. At 8k/1k gpt-oss
+  has no frontier point below 68 tok/s per user, so only 75 is covered: indeterminate there.
+- **Letter of the rule (1k/1k):** g = gpt-oss factor ÷ R1 factor on GB200 FP4 disaggregated plain runs = 0.66 / 0.61 at 50
+  tok/s (best / same layout), 0.20 / 0.03 at 75; none at 35 (gpt-oss's slowest frontier point is 40.7). Two of three speeds
+  ≤ 0.86 → "Llama-like (low end)".
+- **Why that reading is not applied (both inputs are artefacts):**
+  1. At 75 tok/s our R1 model barely reaches the speed with large-batch layouts (same layout TP32 / EP32: 698 tok/s per 8 GPUs
+     against 17,435 measured; best layout 5,643, a TP16 non-expert-parallel layout at batch 150). The R1 factor there (3.1–25)
+     measures a model cliff, not an uplift.
+  2. At 50 tok/s gpt-oss's factor (0.60) is set by an engine ceiling. Same-point check (each measured run against our model
+     at its own layout, batch and length): gpt-oss runs up to ~250 sequences per GPU match within 0.88–1.00 (measured ÷ model
+     time per token), as R1's do (0.85–1.09 at every point up to 960 sequences per GPU). Above ~350 sequences and ~25k
+     tokens/s per GPU the gpt-oss runs fall behind 1.07–1.68× while measured throughput plateaus at 37–39k tokens/s per GPU
+     (conc 2,048–2,560 gives less than 1,024 does). That looks like a per-token serving cost (scheduling, sampling) that our
+     bandwidth-and-FLOP model does not have.
+  3. Qwen3-235B on an HGX B300 at 35 tok/s per user runs at ~90 sequences and 3–5k tokens/s per GPU [model, × 1.33–1.546],
+     far inside the regime where both gpt-oss and R1 match the model per point. gpt-oss's ceiling therefore says nothing
+     about the B300 uplift for Qwen3-235B.
+- **Reading:** indeterminate. The range stays as EXP60 set it (Qwen3 HBM4 0.83–0.97× chat, 0.92–1.08× coding, neither end
+  preferred). Not applying the rule's "low end" is the conservative direction: that reading would have favoured the chassis.
+- **Learned:** a frontier factor mixes three things: per-point model error, layout choice and the regime the runs sit in. For a
+  small model the measured frontier at low speed sits in a regime (tens of thousands of tokens/s per GPU) that a large model
+  never reaches. Compare factors only after a same-point check in the regime that matters. Of the public data in the repo,
+  only Blackwell runs of a large stateless grouped-query MoE model at ≤ 50 tok/s per user (none yet) can narrow the range.

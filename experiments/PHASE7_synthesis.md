@@ -134,3 +134,17 @@ infeasible: 17.1 kW provisioned at unfavourable energy inputs against the 14 kW 
 "1.8× the tokens of the 32-chip search leader" on the deck is mostly the setting: the same design gets 1.57× more R1 tokens
 per four-year $ on the GPU-equal setting (which credits the chassis with the GPU's measured overheads) than on the reference
 setting the search uses. The deck's 1.01× should be read as 0.88× with the tray, and as a design that does not meet the power rule.
+
+## Qwen3-235B on real traffic, both levels (2026-12-11 23:25, EXP45 arm C; under fresh adversarial review)
+24,000-request Bailian windows, every family qualifying (EXP45 "Result, arm C"). Chassis ÷ HGX B300 per four-year $ at a
+seller's margin of 0.5: **HBM4 per chip 1.74**, HBM3E 1.11, GDDR7 via chiplets 0.84 (DeepSeek-R1 traffic: 0.59, 0.66, 0.55).
+At a 0.75 margin HBM4 keeps 1.10–1.14 [model × sim]. Rack level (`tools/phase7_rack_qwen.py` → `results/PHASE7/rack_qwen3.json`):
+EXP41's measured B300 ÷ NVL72 on R1 rescaled by NVIDIA's own B300 ÷ GB300 per-GPU ratio on Qwen3 against R1 (×1.037 at 8k/1k,
+×1.060 at 1k/8k) gives B300 ÷ NVL72 on Qwen3 0.975 / 1.039 / 1.247 (low / mid / high rack price); so per four-year $ **HBM4
+1.69 / 1.81 / 2.17× NVL72**, HBM3E 1.09 / 1.16 / 1.39×, chiplets 0.82 / 0.87 / 1.05× [model × sim × vendor spec]. Density is
+another matter: one HBM4 chassis gives ~24,500 tok/s on Qwen3 in the steady model against an NVL72 rack's ~280,000 [estimate:
+72 GPUs × ~3,900], so four chassis in a 48U rack give ~0.35× the rack's tokens.
+**Answer if the review lets it stand: model-dependent. No for DeepSeek-R1-class models (latent attention: best 0.66× B300).
+Yes for Qwen3-class (grouped-query attention, ~22B active) models with HBM4 per chip: 1.74× B300 per four-year $, above 1 at
+every seller's margin up to 0.75 and against an NVL72 rack per four-year $.** The held-out models agree in the steady model
+(Kimi K2 1.04, Qwen3.5-397B 1.19, gpt-oss-120b 1.35) but have no replay.

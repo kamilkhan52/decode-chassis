@@ -1,0 +1,130 @@
+{
+ "rule": "central: B300 = Llama-calibrated model (C_trt), chassis at overhead parity; spec: both sides, gains capped at measured Blackwell MTP gains",
+ "cap": {
+  "35": 1000000000.0,
+  "50": 1000000000.0
+ },
+ "alpha": 0.6,
+ "refs": {
+  "35|bltraceA": {
+   "C_trt": 54367.180222541,
+   "spec_model": 58864.75454177248,
+   "gain_b300": 1.0827259074467643,
+   "gain_b300_capped": 1.0827259074467643,
+   "spec_layout": "tp1 d=1 B=210"
+  },
+  "35|blcoder": {
+   "C_trt": 25321.67362047586,
+   "spec_model": 38648.9905436967,
+   "gain_b300": 1.52632053958882,
+   "gain_b300_capped": 1.52632053958882,
+   "spec_layout": "tp1 d=2 B=138"
+  },
+  "50|bltraceA": {
+   "C_trt": 38239.912114184895,
+   "spec_model": 56752.760162050676,
+   "gain_b300": 1.4841237080405982,
+   "gain_b300_capped": 1.4841237080405982,
+   "spec_layout": "tp1 d=1 B=142"
+  },
+  "50|blcoder": {
+   "C_trt": 19795.324715332343,
+   "spec_model": 37320.238715783315,
+   "gain_b300": 1.885305709932465,
+   "gain_b300_capped": 1.885305709932465,
+   "spec_layout": "tp1 d=2 B=93"
+  }
+ },
+ "families": {
+  "hbm4": {
+   "bltraceA|u35": {
+    "steady_central": 1.4051,
+    "applied_central": 1.4396914022154135,
+    "gain_chassis": 1.0000438991419907,
+    "applied_central_spec": 1.3297498411466544,
+    "applied_gpu_favourable": 0.8764586331613867
+   },
+   "blcoder|u35": {
+    "steady_central": 2.1026,
+    "applied_central": 1.521563948802588,
+    "gain_chassis": 1.0664498738276114,
+    "applied_central_spec": 1.0631264135764684,
+    "applied_gpu_favourable": 0.9217959469155982
+   },
+   "bltraceA|u50": {
+    "steady_central": 1.8947,
+    "applied_central": 1.9809741697276626,
+    "gain_chassis": 1.0000426125800557,
+    "applied_central_spec": 1.3348338641955488,
+    "applied_gpu_favourable": 1.117258139954072
+   },
+   "blcoder|u50": {
+    "steady_central": 2.6432,
+    "applied_central": 2.0284707072225157,
+    "gain_chassis": 1.080455920628669,
+    "applied_central_spec": 1.1625028099654457,
+    "applied_gpu_favourable": 1.1440844924059193
+   }
+  },
+  "hbm3e": {
+   "bltraceA|u35": {
+    "steady_central": 1.6831,
+    "applied_central": 1.7669887972769809,
+    "gain_chassis": 1.0125426762053398,
+    "applied_central_spec": 1.6524510527680878,
+    "applied_gpu_favourable": 1.0756679470560242
+   },
+   "blcoder|u35": {
+    "steady_central": 1.6405,
+    "applied_central": 1.638768414107845,
+    "gain_chassis": 1.607637464404463,
+    "applied_central_spec": 1.7260761613757665,
+    "applied_gpu_favourable": 0.9229248020690265
+   },
+   "bltraceA|u50": {
+    "steady_central": 1.1699,
+    "applied_central": 1.2171480969083994,
+    "gain_chassis": 1.9940969798008514,
+    "applied_central_spec": 1.635383446046938,
+    "applied_gpu_favourable": 0.6015514399798587
+   },
+   "blcoder|u50": {
+    "steady_central": 1.569,
+    "applied_central": 1.543610618225444,
+    "gain_chassis": 2.0686694137793067,
+    "applied_central_spec": 1.6937412621650254,
+    "applied_gpu_favourable": 0.7062830228324068
+   }
+  },
+  "gddr7_fanout": {
+   "bltraceA|u35": {
+    "steady_central": 1.3252,
+    "applied_central": 1.3877284679218107,
+    "gain_chassis": 1.001268185614254,
+    "applied_central_spec": 1.283324205733609,
+    "applied_gpu_favourable": 0.7869589070655303
+   },
+   "blcoder|u35": {
+    "steady_central": 1.1955,
+    "applied_central": 1.1996778502788858,
+    "gain_chassis": 1.7418311268599138,
+    "applied_central_spec": 1.369067746662889,
+    "applied_gpu_favourable": 0.6860892900340227
+   },
+   "bltraceA|u50": {
+    "steady_central": 0.9895,
+    "applied_central": 0.9929162379266471,
+    "gain_chassis": 1.8326940463413912,
+    "applied_central_spec": 1.2261185963846082,
+    "applied_gpu_favourable": 0.47603786081091587
+   },
+   "blcoder|u50": {
+    "steady_central": 1.2774,
+    "applied_central": 1.2228146955518986,
+    "gain_chassis": 2.004115095911456,
+    "applied_central_spec": 1.2998748043603594,
+    "applied_gpu_favourable": 0.546313094372529
+   }
+  }
+ }
+}

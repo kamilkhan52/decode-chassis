@@ -43,7 +43,7 @@ def main():
     base.write_text(json.dumps(old, indent=1))
     out = dict(refs={}, families={})
     GB.MTP_MODELS = set(GB.MTP_MODELS) | {MODEL}
-    for al in (0.6, 0.708, 0.8):
+    for al in (0.5, 0.6, 0.7, 0.708, 0.8):
         P = replace(P0, mtp_alpha=al)
         cache = dict(old)
         for tr, (isl, osl) in X.TRS.items():

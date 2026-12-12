@@ -1,5 +1,17 @@
 {
  "refs": {
+  "a0.5|bltraceA": {
+   "reference": 106802.30000709867,
+   "nospec": 74082.01644411264,
+   "ratio": 1.441676470667752,
+   "layout": "tp4 ep4 dp=True d=1 B=987"
+  },
+  "a0.5|blcoder": {
+   "reference": 69892.45920534355,
+   "nospec": 39717.06455590423,
+   "ratio": 1.7597589345246192,
+   "layout": "tp4 ep4 dp=True d=2 B=646"
+  },
   "a0.6|bltraceA": {
    "reference": 140794.10177265614,
    "nospec": 74082.01644411264,
@@ -11,6 +23,18 @@
    "nospec": 39717.06455590423,
    "ratio": 2.119592325487173,
    "layout": "tp4 ep4 dp=True d=2 B=778"
+  },
+  "a0.7|bltraceA": {
+   "reference": 171132.84376856298,
+   "nospec": 74082.01644411264,
+   "ratio": 2.310045703165563,
+   "layout": "tp2 ep2 dp=True d=2 B=791"
+  },
+  "a0.7|blcoder": {
+   "reference": 99277.77843334399,
+   "nospec": 39717.06455590423,
+   "ratio": 2.4996252755186465,
+   "layout": "tp4 ep4 dp=True d=2 B=918"
   },
   "a0.708|bltraceA": {
    "reference": 174002.28353080963,
@@ -39,6 +63,20 @@
  },
  "families": {
   "hbm4": {
+   "a0.5|bltraceA": {
+    "steady_nospec": 1.0285,
+    "steady_spec": 0.9314,
+    "applied_exp47": 1.106187033227623,
+    "applied_spec": 1.0017526521616025,
+    "change": -0.09440933398152651
+   },
+   "a0.5|blcoder": {
+    "steady_nospec": 1.4493,
+    "steady_spec": 0.9823,
+    "applied_exp47": 1.5233402737870472,
+    "applied_spec": 1.0324826819437083,
+    "change": -0.3222245221831229
+   },
    "a0.6|bltraceA": {
     "steady_nospec": 1.0285,
     "steady_spec": 0.7696,
@@ -52,6 +90,20 @@
     "applied_exp47": 1.5233402737870472,
     "applied_spec": 0.9240105117547734,
     "change": -0.3934313116677016
+   },
+   "a0.7|bltraceA": {
+    "steady_nospec": 1.0285,
+    "steady_spec": 0.6851,
+    "applied_exp47": 1.106187033227623,
+    "applied_spec": 0.7368485527119539,
+    "change": -0.33388429752066107
+   },
+   "a0.7|blcoder": {
+    "steady_nospec": 1.4493,
+    "steady_spec": 0.8329,
+    "applied_exp47": 1.5233402737870472,
+    "applied_spec": 0.8754502960306572,
+    "change": -0.42530876975091425
    },
    "a0.708|bltraceA": {
     "steady_nospec": 1.0285,
@@ -83,6 +135,20 @@
    }
   },
   "hbm3e": {
+   "a0.5|bltraceA": {
+    "steady_nospec": 1.0157,
+    "steady_spec": 0.876,
+    "applied_exp47": 0.9392561045894761,
+    "applied_spec": 0.8100702447773761,
+    "change": -0.13754061238554693
+   },
+   "a0.5|blcoder": {
+    "steady_nospec": 1.1136,
+    "steady_spec": 1.0188,
+    "applied_exp47": 1.0736971471236503,
+    "applied_spec": 0.9822940494698051,
+    "change": -0.08512931034482762
+   },
    "a0.6|bltraceA": {
     "steady_nospec": 1.0157,
     "steady_spec": 0.8277,
@@ -96,6 +162,20 @@
     "applied_exp47": 1.0736971471236503,
     "applied_spec": 0.952404850869919,
     "change": -0.1129669540229884
+   },
+   "a0.7|bltraceA": {
+    "steady_nospec": 1.0157,
+    "steady_spec": 0.8321,
+    "applied_exp47": 0.9392561045894761,
+    "applied_spec": 0.7694742587662725,
+    "change": -0.18076203603426222
+   },
+   "a0.7|blcoder": {
+    "steady_nospec": 1.1136,
+    "steady_spec": 1.0544,
+    "applied_exp47": 1.0736971471236503,
+    "applied_spec": 1.0166184194748356,
+    "change": -0.053160919540229834
    },
    "a0.708|bltraceA": {
     "steady_nospec": 1.0157,
@@ -127,6 +207,20 @@
    }
   },
   "gddr7_fanout": {
+   "a0.5|bltraceA": {
+    "steady_nospec": 0.8197,
+    "steady_spec": 0.7488,
+    "applied_exp47": 0.7392017616992935,
+    "applied_spec": 0.6752644615840321,
+    "change": -0.08649505916798828
+   },
+   "a0.5|blcoder": {
+    "steady_nospec": 0.871,
+    "steady_spec": 0.8548,
+    "applied_exp47": 0.8127360540290355,
+    "applied_spec": 0.797619723288197,
+    "change": -0.018599311136624608
+   },
    "a0.6|bltraceA": {
     "steady_nospec": 0.8197,
     "steady_spec": 0.6611,
@@ -140,6 +234,20 @@
     "applied_exp47": 0.8127360540290355,
     "applied_spec": 0.7368744682740864,
     "change": -0.09334098737083818
+   },
+   "a0.7|bltraceA": {
+    "steady_nospec": 0.8197,
+    "steady_spec": 0.6761,
+    "applied_exp47": 0.7392017616992935,
+    "applied_spec": 0.6097039295899627,
+    "change": -0.17518604367451496
+   },
+   "a0.7|blcoder": {
+    "steady_nospec": 0.871,
+    "steady_spec": 0.8792,
+    "applied_exp47": 0.8127360540290355,
+    "applied_spec": 0.8203875300830401,
+    "change": 0.009414466130883925
    },
    "a0.708|bltraceA": {
     "steady_nospec": 0.8197,

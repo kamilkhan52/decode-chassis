@@ -1,7 +1,7 @@
 """EXP52 after its fresh review (results/EXP52/review_2026-12-12.md): Llama-3.1-70B with the Llama-calibrated B300 model as the
 central reference (C_trt: TRT-only refit, no borrowed R1 factor) and the chassis at overhead parity (per-layer and
-per-collective times = the same refit), and the same with speculative decoding on both sides (EAGLE-style head, alpha 0.708,
-each side's gain capped at the largest measured Blackwell MTP gain at that speed: 1.69 at 35 tok/s, 2.1 at 50; EXP53).
+per-collective times = the same refit), and the same with speculative decoding on both sides (EAGLE-style head, alpha from
+EXP52_ALPHA, default 0.708; uncapped after the Fable review of EXP53; central.json for 0.708, central_a<alpha>.json otherwise).
 50 tok/s: B300 traffic factor = max over the qualified B300 variants' factors (factors only, review m4).
 Run: python3 -B tools/exp52_central.py       Output: results/EXP52/central.json
 """
@@ -18,8 +18,8 @@ from model.gpu_baseline import best_at_target, fitted_params  # noqa: E402
 from search import evaluator as E  # noqa: E402
 
 OUT = ROOT / "results" / "EXP52"
-CAP = {35: 1.69, 50: 2.1}
-ALPHA = 0.708
+CAP = {35: 1e9, 50: 1e9}      # Fable review of EXP53 (B1): no cap; acceptance band instead
+ALPHA = float(__import__("os").environ.get("EXP52_ALPHA", "0.708"))
 
 
 def main():
@@ -47,7 +47,7 @@ def main():
                                      spec_layout=f"tp{m['tp']} d={m['draft']} B={m['batch']:.0f}")
             cache0[k] = dict(old[k], tok_s=c0)
             cache1[k] = dict(old[k], tok_s=8 * m["tok_s_gpu"])
-    p0, p1 = OUT / "gpu_cache_central.json", OUT / "gpu_cache_central_spec.json"
+    p0, p1 = OUT / "gpu_cache_central.json", OUT / f"gpu_cache_central_spec_a{ALPHA}.json"
     p0.write_text(json.dumps(cache0, indent=1))
     p1.write_text(json.dumps(cache1, indent=1))
     out = dict(rule="central: B300 = Llama-calibrated model (C_trt), chassis at overhead parity; spec: both sides, gains "
@@ -79,7 +79,7 @@ def main():
                 out["families"].setdefault(fam, {})[f"{tr}|u{u}"] = c
                 print(fam, tr, u, {k: round(v, 2) for k, v in c.items()}, flush=True)
     print({k: {kk: (round(vv, 2) if isinstance(vv, float) else vv) for kk, vv in v.items()} for k, v in refs.items()})
-    (OUT / "central.json").write_text(json.dumps(out, indent=1))
+    (OUT / ("central.json" if ALPHA == 0.708 else f"central_a{ALPHA}.json")).write_text(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":

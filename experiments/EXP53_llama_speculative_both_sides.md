@@ -53,3 +53,39 @@ chiplets 1.28 / 1.20. **Not settled:** the cap is crude (same on both sides; mea
 serving). Next: calibrate the speculation cost (acceptance or a verification-efficiency term) on the InferenceX MTP rows and
 rerun; until then the Qwen3 headline carries "without speculative decoding on either side; with it, 1.0–1.3× (capped) or
 0.7–0.9× (model)". Compute < 0.1 CPU-h.
+
+## After the Fable review (2026-12-12 02:39 PT; `results/EXP53/review_fable_2026-12-12.md`, verdict "stands with changes")
+- **B1 / B2 accepted: the 1.69 cap is withdrawn.** It cut only the B300's gain, was hard-coded, and came from whole-system
+  frontiers (prefill GPUs and prefill interference included) rather than decode-only time per token. The like-for-like check,
+  now committed as `tools/exp53_alpha_check.py` → `results/EXP53/alpha_check.json` [model against measured], compares predicted
+  ÷ measured time per token run by run on the disaggregated 8k/1k InferenceX groups with and without MTP: the draft path is
+  unbiased for DeepSeek-R1 on Blackwell (model speed-up ÷ measured 0.98–1.08 on B300 / GB300 / GB200 TRT; matching α
+  0.66–0.74) and 13–32 % optimistic for Qwen3.5's native head (matching α 0.52–0.63). **Rule: α = 0.6 for the Qwen family
+  (band 0.5–0.7), the same on both sides, depth ≤ 3; Llama keeps α 0.708 as an [estimate] (no public Llama speculative run),
+  band 0.6–0.8.**
+- **M1 accepted:** the Qwen3 arm is exploratory (filed after the Llama result; its direction is against our hypothesis).
+  **M2 accepted:** the chassis designs were sized without speculation and are not re-optimised, which biases against the
+  chassis by an unknown amount; next is a preregistered search with drafts in the evaluator. **M3 accepted:** HBM4 is
+  KV-capacity-bound with drafts on coding only; on chat it is compute- or collective-bound. Mechanism, restated:
+  speculation makes decode compute- and capacity-bound, and HBM4 per chip has the least of both per unit of bandwidth.
+  **M4 accepted:** Llama with speculation is an [estimate]. m1: R1's measured ÷ model factor cancels in every gain (no double
+  counting). m3 (aggregated prefill share not scaled with drafts) noted for later; unused here.
+
+**Final numbers** [model × sim; `results/EXP53/qwen3_spec.json`, `results/EXP52/central*.json`; traffic factors from the
+no-speculation replays], chassis ÷ HGX B300 per four-year $, margin 0.5, 35 tok/s per user, chat / coding:
+
+| | without speculation | with speculation on both sides (central α) | α band |
+|---|---|---|---|
+| Qwen3 HBM4 per chip | 1.11 / 1.52 | **0.83 / 0.92** (α 0.6) | 0.74–1.00 / 0.88–1.03 (α 0.5–0.7) |
+| Qwen3 HBM3E per chip | 0.94 / 1.07 | **0.77 / 0.95** | 0.77–0.81 / 0.95–1.02 |
+| Qwen3 GDDR7 via chiplets | 0.74 / 0.81 | **0.60 / 0.74** | 0.60–0.68 / 0.74–0.82 |
+| Llama HBM4 (Llama-calibrated B300) | 1.44 / 1.52 | **1.24 / 1.00** [estimate] (α 0.708) | 1.22–1.33 / 0.95–1.06 (α 0.6–0.8) |
+| Llama HBM3E | 1.77 / 1.64 | **1.65 / 1.65** [estimate] | 1.62–1.65 / 1.61–1.73 |
+| Llama chiplets | 1.39 / 1.20 | **1.28 / 1.31** [estimate] | 1.26–1.28 / 1.29–1.37 |
+
+**Ruling (prereg rule: moves > 5 % toward the GPU, so the no-speculation number cannot be the headline alone).** Because
+speculative decoding is shipping practice on the B300 for these model families, and our R1 numbers already include MTP on
+both sides, **the with-speculation numbers are the primary ones from now on**: on Qwen3-235B the HBM chassis as designed do
+not beat the B300 (HBM4 0.83 / 0.92; at best about parity at α 0.5); on Llama-70B against a Llama-calibrated B300 they still
+lead (HBM3E ~1.65, HBM4 1.0–1.24) [estimate], and lose against the GPU-favourable bound. Designs not re-optimised for
+speculation.

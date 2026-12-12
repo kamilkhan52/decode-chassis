@@ -42,3 +42,55 @@ ratios at 35 and 50 tok/s per user?
 
 Budget: < 0.5 CPU-h on the Mac (fits and evaluator calls); the optional table replay ≤ 0.5 CPU-h. No GPU.
 Runner: `tools/exp52_llama_b300.py` → `results/EXP52/`.
+
+## Result (2026-12-12 02:24 PT)
+**Fit** [model against measured, `results/EXP52/fit.json`]. 132 B200 Llama FP8 points (InferenceX, TRT-LLM 72 and vLLM 60,
+TP1–8, three length pairs, measured-lengths mode). With the current parameters the model's TPOT is 1.18× measured (median;
+TRT TP2–8 1.29–1.38×, TP1 1.08×); H200 1.19×. Refit on all B200 points: 43.3 µs per layer (R1-basis; current 52.9) and
+6.0 µs per collective (current 14.3); median error 5.9 %, bias +0.7 %; **held-out H200 1.06×** (median error 12 %).
+TRT-only refit (the stronger framework): 35.6 µs and 7.0 µs, H200 held out 1.04×. Even refit, TRT TP2/TP4 stay 1.10× slow in
+the model, so the refit is still slightly GPU-unfavourable on TRT.
+
+**Candidate references** [model, `results/EXP52/refs.json`], tokens/s per HGX B300 (B200 and B300 model identically for
+FP8 Llama: same 8 TB/s and FP8 rate):
+
+| speed, lengths | A current | B | B_trt (used) | C (no R1 factor) | change A → used |
+|---|---|---|---|---|---|
+| 35, 8k/1k | 25,529 | 29,198 | 29,985 | 18,889 | +17 % |
+| 35, chat 2,151/416 | 79,113 | 81,844 | 84,040 | 52,947 | +6 % |
+| 35, coding 5,836/796 | 33,977 | 38,359 | 39,142 | 24,815 | +15 % |
+| 50, chat | 48,095 | 59,872 | 61,781 | 37,059 | +28 % |
+| 50, coding | 24,404 | 30,418 | 31,981 | 18,827 | +31 % |
+
+Reference = max(A, B, B_trt) = B_trt everywhere. **Deviation (GPU-favourable):** the prereg named max(A, B); B_trt (the TRT-only
+refit) was added because it is the stronger B300 and TRT-LLM is the best public stack for Llama on Blackwell. C is 26 % below A
+at 8k/1k (> 20 %): **the borrowed R1 factor probably over-credits the B300 on Llama; we keep it as a GPU-favourable bias.**
+Plausibility check: the measured B200 aggregated 8k/1k frontier (678 tok/s per GPU at 22.7 ms, TP2, 32 requests) is not
+informative, because InferenceX caps concurrency at 64–128 requests with 8k-token prefills on the same GPUs; the reference
+(3,748 per GPU) extrapolates the calibrated model to batch ~140 per TP2 replica, decode only.
+
+**Rebuilt B300 table check** (prereg step 6) [sim, AISim, `results/EXP52/ref_table_u50.json`]: the reference-layout table at
+50 tok/s rebuilt with the Llama overheads and scaled to the new reference (TP2 × 4 on both windows) loses 0.876 (chat) and
+0.943 (coding) to traffic against the held 0.867 / 0.951: within 1 %, so the held factors stand; the rebuilt table is
+added as one more B300 variant (max rule).
+
+**Applied numbers** (÷ HGX B300 per four-year $, margin 0.5, steady ratio at each window's lengths × traffic factors; EXP51
+rule at 35, EXP50-B strongest-variant rule at 50) [model × sim, `results/EXP52/applied.json`]. Steady ratios reproduce the
+published ones exactly with the old reference.
+
+| Llama-3.1-70B | 35 tok/s chat / coding: published | EXP52 primary | symmetric | 50 tok/s: EXP50-B (not published) | EXP52 primary | symmetric |
+|---|---|---|---|---|---|---|
+| HBM4 per chip | 0.93 / 1.06 | **0.88 / 0.92** | 0.93 / 0.98 | 1.44 / 1.42 | **1.12 / 1.14** | 1.23 / 1.26 |
+| HBM3E per chip | 1.14 / 1.06 | **1.08 / 0.92** | 1.14 / 1.06 | 0.78 / 0.88 | **0.60 / 0.71** | 0.75 / 0.96 |
+| GDDR7 via chiplets | 0.84 / 0.79 | **0.79 / 0.69** | 0.90 / 0.78 | 0.61 / 0.68 | **0.48 / 0.55** | 0.62 / 0.76 |
+
+Primary = chassis unchanged (GPU-favourable); symmetric = the chassis's per-layer and per-collective times set to the TRT
+refit too (35.6 µs, 7.0 µs). At 35 tok/s chat both sides are single-chip replicas with no collectives, so the symmetric
+case moves both by the same 6.2 % and returns the published numbers exactly.
+
+**Ruling (decision rule):** every published Llama number moves by more than 5 % (−6 % chat, −13 % coding at 35 tok/s), so
+the Llama numbers on the deck and in the synthesis are replaced by the EXP52 primary values, with the symmetric value as
+the upper end. **On dense Llama-70B no chassis design is clearly ahead of a Llama-calibrated B300 at 35 tok/s per user:**
+HBM3E on chat 1.08 (1.14 symmetric) is the only value above 1. At 50 tok/s HBM4 per chip is 1.12–1.26× (EXP50-B's 1.42–1.44
+withdrawn); still without speculative decoding on either side (review M3), which favours the GPU. Compute: < 0.1 CPU-h
+(fits, evaluator), ~0.1 CPU-h AISim; no GPU.

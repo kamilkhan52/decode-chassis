@@ -34,7 +34,7 @@ the right hardware, in HGX layouts and in range at 35 tok/s per user.
 
 Budget < 0.2 CPU-h, 0 GPU. Runner `tools/exp58_b300_factor.py` → `results/EXP58/`. Next session.
 
-## Result (2026-12-12 03:32 PT; reviewed 03:40, `results/EXP58/review_2026-12-12.md`: "not applying stands, with changes")
+## Result (2026-12-12 03:32 PT; reviewed 03:37, `results/EXP58/review_2026-12-12.md`: "not applying stands, with changes")
 [model against measured; `results/EXP58/factor.json`, `tools/exp58_b300_factor.py`] 29 plain and 29 MTP aggregated 8k/1k runs
 on B300 (measured lengths).
 - **Gate passes as written:** median |TPOT error| 23 % (signed −23 %: the model is too fast) ≤ 25 %.
@@ -52,7 +52,7 @@ on B300 (measured lengths).
   decode uplift; applying it would put Qwen3 HBM4 near 4× the B300, which no other evidence supports. Qwen3 reference unchanged
   (1.33 primary, R1's 1.546 bound).
 
-## After the review (2026-12-12 03:41 PT)
+## After the review (2026-12-12 03:37 PT)
 - **Bug fixed (review B1):** in `model/gpu_step.py`'s draft path the aggregated prefill share was charged once per step although
   each step emits `accept` tokens per sequence (≈ 2.2×), so prefill was undercharged in every aggregated run with drafts. Now
   scaled by acceptance; unit test `tests/test_mtp_scaling.py::test_aggregated_prefill_scales_with_acceptance`; 249 tests pass.

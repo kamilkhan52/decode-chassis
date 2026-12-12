@@ -23,7 +23,7 @@ def main():
     def proxy(r):
         f = r["design"]["memory"]
         return (r["bltraceA"] * adj[f]["bltraceA"], r["blcoder"] * adj[f]["blcoder"])
-    rows = sorted(A[0.6].values(), key=lambda r: -min(proxy(r)))
+    rows = sorted((r for r in A[0.6].values() if r["design"]["memory"] in adj), key=lambda r: -min(proxy(r)))
     out = dict(n_scored=len(rows), adjustments=adj, best_by_family={}, best_by_flop_per_byte={}, qualified=[])
     for r in rows:
         f, fb = r["design"]["memory"], r["design"]["flop_per_byte"]

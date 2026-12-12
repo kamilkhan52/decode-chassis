@@ -32,3 +32,15 @@ B300 (per four-year $, margin 0.5, 35 tok/s per user) on both Bailian windows?
 exclude compute-rich designs that gain most from speculation (the grid spans 150–560 FLOP/byte and 4–32 chips). The re-score is
 widened to every design with a no-speculation ratio ≥ 0.3 (10,529 designs; `EXP54_MIN=0.3`), same decision rule. This widening
 can only help the chassis.
+
+## Result, part A (2026-12-12 02:53 PT)
+10,529 designs re-scored (10,516 in the three families with a traffic adjustment; 0 errors) [model × sim proxy,
+`results/EXP54/rescore_a0.6.jsonl`, `results/EXP54/partA_summary.json`, `tools/exp54_analyze.py`]. Against the EXP53 reference
+(model with drafts × R1's factor) **no design qualifies** (none ≥ 1.0 on both windows at α 0.6). Best per family (proxy chat /
+coding): HBM4 0.905 / 0.937 (9 chips × 6 stacks, 175 FLOP/byte, torus; the seed was 0.83 / 0.92), HBM3E 0.77 / 0.97 (the seed),
+GDDR7 via chiplets 0.60 / 0.74. More compute per byte does not help: the best HBM4 by compute per byte peaks at 175–200 and
+falls to 0.57–0.63 at 560. Top-30 held-out α: at 0.5 the best HBM4 reaches 1.10 / 1.04, at 0.7 0.79 / 0.86; the 6-chip HBM4
+designs rise with α (1.00 / 0.93 at 0.7). What limits the best design: memory capacity on chat (KV-limited at width 3) and
+compute (one draft only) on coding. **Ruling:** no known design reaches the B300 on Qwen3 with speculation against this
+reference; part B (a search) is not triggered by this result. EXP55 (preregistered 02:45) changes the reference itself; part A
+under EXP55's reference is in that note.

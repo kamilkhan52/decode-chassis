@@ -1,6 +1,6 @@
 # EXP55: calibrate the Qwen-family B300 reference with speculative decoding on measured frontiers
 
-Preregistered 2026-12-12 02:46 PT (Claude Opus 5.5, research session), before any EXP55 computation.
+Preregistered 2026-12-12 02:45 PT (Claude Opus 5.5, research session), before any EXP55 computation.
 
 ## Question
 After EXP53 the Qwen3-235B B300 reference is our step model with drafts (α 0.6) × DeepSeek-R1's measured ÷ model factor (1.546
@@ -22,3 +22,18 @@ it includes the speculation gain. As with Llama (EXP52), the model's own family 
   "B300-equivalent" if no B300 group qualifies (stated).
 
 Budget < 0.1 CPU-h. Runner `tools/exp55_qwen_factor.py` → `results/EXP55/`.
+
+## Result (2026-12-12 02:53 PT; review running)
+[model against measured, `results/EXP55/factors.json`, `results/EXP55/applied.json`] Control: R1 B300 FP4 at 35 tok/s, measured
+45,281 vs model (drafts, α 0.708) 29,284 tok/s per server → **1.546, reproduced exactly**; R1 GB300 FP4 1.41. Qwen3.5-397B with
+drafts (α 0.6): **GB300 FP4 1.18 (87,193 vs 73,793), GB300 FP8 0.99**; no B300 disaggregated Qwen3.5 rows. At 50 tok/s: R1 1.62,
+Qwen3.5 FP4 1.56. By the rule (> 10 % apart at 35 tok/s) the Qwen3 reference uses the Qwen-family factor, 1.18 (best group,
+GB300 as B300-equivalent as preregistered). Qwen3-235B with speculation on both sides, chat / coding:
+
+| | Qwen factor 1.18 (rule) | 1.30 (× R1's B300 ÷ GB300) | R1 factor 1.546 (EXP53, bound) |
+|---|---|---|---|
+| HBM4 per chip | **1.08 / 1.21** | 0.99 / 1.10 | 0.83 / 0.92 |
+| HBM3E per chip | **1.00 / 1.25** | 0.91 / 1.13 | 0.77 / 0.95 |
+| GDDR7 via chiplets | 0.78 / 0.96 | 0.71 / 0.88 | 0.60 / 0.74 |
+
+Not on the deck until the fresh review (`results/EXP55/review_2026-12-12.md`) is read.

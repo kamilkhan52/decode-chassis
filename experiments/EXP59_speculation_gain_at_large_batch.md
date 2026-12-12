@@ -72,3 +72,18 @@ Budget < 0.1 CPU-h, 0 GPU. Runner `tools/exp59_spec_gain.py` → `results/EXP59/
 - DeepSeek-R1: the draft path is right to within about 10 % on the best public software; R1's result (refuted) is unchanged.
   Llama-70B with speculation (EXP53) uses the same path on both sides with a plain-calibrated B300, so it corresponds to the
   "gains in full" reading already.
+
+## Step 2b, added after step 2 (post hoc, 03:47 PT): tokens per streamed chunk
+[measured; `results/EXP59/tokens_per_chunk.json`, `tools/exp59_tokens_per_chunk.py`.] InferenceX reports the inter-token
+latency (time between streamed chunks) beside the time per output token. Their ratio, divided by the same ratio of the group's
+plain runs (one token per chunk), reads the tokens delivered per chunk, which for TensorRT-LLM runs behaves as accepted tokens
+per step: DeepSeek 2.3–2.6 (the model's depth-3 value at α 0.708 is 2.56), falling to 1.77 at the highest concurrency of the FP4
+groups (the model's depth-1 value is 1.71, and the model also picks depth 1 there). **Qwen3.5 on GB300 TensorRT-LLM: 2.65 in
+eight runs and 2.34 at the slowest run (concurrency 4,301, the run behind the 1.33 factor).** Qwen3.5 on SGLang: 2.27 throughout.
+- **Cause (a), a shallow draft depth at high concurrency, is ruled out for Qwen3.5:** the runs keep 2.3–2.7 tokens per step, as
+  many as the model assumes. The equivalent "acceptance 0.52" and the depth-1 fit above are therefore descriptions of the time,
+  not of what was run. The shortfall is a **cost**: each speculative step on Qwen3.5 takes about 18 % longer than our draft path
+  says once the plain step is matched. That leaves (b) Qwen3.5's recurrent layers and (c) serving-software cost per verified
+  token; the conclusion (0.82–0.92 for HBM4 under either) is unchanged.
+- Caveat: a chunk is not always a step (one SGLang DeepSeek FP4 group reads 3.9–4.3 tokens per chunk, above any depth-3
+  acceptance), so this reading is used for the TensorRT-LLM groups only.

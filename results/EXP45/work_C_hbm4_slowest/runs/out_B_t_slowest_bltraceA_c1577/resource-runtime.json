@@ -4,10 +4,10 @@
   "reason": "execution process exited with status 1",
   "exit_code": 1,
   "budget": {
-    "memory_limit_bytes": 6125483520,
+    "memory_limit_bytes": 6796178944,
     "cpu_limit": 11,
     "reserved_host_memory_bytes": 1000000000,
-    "coordinator_memory_bytes": 319406080
+    "coordinator_memory_bytes": 319438848
   },
   "requested_resources": {
     "initialization_timeout_seconds": 60.0,
@@ -18,8 +18,8 @@
     "reserve_memory_fraction": 0.0,
     "available_memory_fraction": 0.9
   },
-  "peak_observed_rss_bytes": 333185024,
-  "wall_seconds": 1.7622662079520524,
+  "peak_observed_rss_bytes": 327614464,
+  "wall_seconds": 1.710028124973178,
   "thread_limit_per_runtime": 1,
   "termination_complete": true
 }

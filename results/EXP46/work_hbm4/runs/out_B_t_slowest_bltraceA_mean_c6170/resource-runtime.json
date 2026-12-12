@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "status": "resource_limited",
-  "reason": "execution process exited with status 3",
-  "exit_code": 3,
+  "status": "completed",
+  "reason": "",
+  "exit_code": 0,
   "budget": {
-    "memory_limit_bytes": 6205765120,
+    "memory_limit_bytes": 6425605632,
     "cpu_limit": 11,
     "reserved_host_memory_bytes": 1000000000,
     "coordinator_memory_bytes": 319373312
@@ -18,8 +18,8 @@
     "reserve_memory_fraction": 0.0,
     "available_memory_fraction": 0.9
   },
-  "peak_observed_rss_bytes": 188792832,
-  "wall_seconds": 0.45954712526872754,
+  "peak_observed_rss_bytes": 1077919744,
+  "wall_seconds": 8.227497207932174,
   "thread_limit_per_runtime": 1,
   "termination_complete": true
 }

@@ -21,6 +21,10 @@ def main(name="exp45_length"):
     lp = RES / "EXP46" / "length_rescore.json"
     if lp.exists():
         la = json.loads((RES / "EXP47" / "llama_table.json").read_text())["applied"]   # EXP47 amendment A rule
+        e49 = RES / "EXP49" / "applied_p90_2000.json"       # EXP49 (12 Dec): TTFT-limited goodput, all Llama cells
+        if e49.exists():
+            la = {k: {tr: (v if v["qualified"] else None) for tr, v in row.items()}
+                  for k, row in json.loads(e49.read_text())["families"].items()}
         for tr, lab in (("bltraceA", "Llama-70B chat\n(2.2k in)"), ("blcoder", "Llama-70B coding\n(5.8k in)")):
             groups.append((lab, {k: (la.get(k, {}).get(tr) or {}).get("applied") for k, *_ in FAMS}))
     fig, ax = plt.subplots(figsize=(17.0, 5.6))

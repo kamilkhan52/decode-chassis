@@ -17,6 +17,7 @@ TR = {"bltraceA": ROOT / "results/EXP45/armC_traces/traceA_0_24000.jsonl",
       "blcoder": ROOT / "results/EXP45/armC_traces/coder_0_24000.jsonl"}
 QWEN = dict(AISIM_MODEL="Qwen/Qwen3-235B-A22B-FP8", KV_BYTES="96256")
 LLAMA = dict(AISIM_MODEL="nvidia/Llama-3.1-70B-Instruct-FP8", KV_BYTES="163840")
+CUTOFF = 1797062820          # 2026-12-12 00:07:00 PST, EXP49's first run (date -j -f ... +%s)
 E45, E46, E47 = ROOT / "results/EXP45", ROOT / "results/EXP46", ROOT / "results/EXP47"
 
 
@@ -48,8 +49,15 @@ def module(env, wd, tp, allow_new):
     run0, pb = rp.run, rp.part_b
 
     def run(name, cfg):
-        j = rp.RUNS / f"{name}.json"
-        if not allow_new and not (j.exists() and j.stat().st_size > 0):
+        j, e = rp.RUNS / f"{name}.json", rp.RUNS / f"{name}.err"
+        if not allow_new:
+            # Cache-only pass. No JSON before EXP49 started but an error file = a chassis_table crash or a host-memory
+            # refusal in the original bracket (AISim's refusal depends on free memory, so a rerun can now succeed):
+            # replay it as that failure without running. No trace of the run at all = the bracket path changed.
+            if j.exists() and j.stat().st_size > 0 and j.stat().st_mtime < CUTOFF:
+                return run0(name, cfg)
+            if e.exists():
+                raise RuntimeError(f"{name}: chassis_table crash or resource_limited refusal in the original bracket")
             raise LookupError(f"uncached {name}")
         return run0(name, cfg)
     rp.run = run

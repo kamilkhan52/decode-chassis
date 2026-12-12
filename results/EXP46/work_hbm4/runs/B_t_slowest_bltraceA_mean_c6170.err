@@ -1,2 +1,1 @@
-aisim predict: resource_limited: candidate exceeds the host memory budget; allocation model=engine-session-metadata-v2, requests=61700, estimated peak=5.91 GB, lower bound=0.00 GB, host budget=6.21 GB. Choose an explicit smaller workload or an execution host with sufficient resources.
-aisim: execution process exited with status 3
+resolve_attention_lane_order: unknown backend 'trtllm' — no framework defaults available

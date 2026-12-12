@@ -51,6 +51,11 @@ HW = {
                        hopper=False),
     "gb300": dict(bw=8.0e12,  cap=278e9, fp4=15.0e15, fp8=5.0e15,  bf16=2.5e15,   link=900e9, scaleout=100e9, nvl_domain=72, hopper=False,
                   ultra=True),
+    # EXP48 (2026-12-11, sensitivity only): NVIDIA Rubin GPU in an HGX Rubin NVL8, mid values of a band
+    # (experiments/EXP48_rubin_baseline.md): HBM4 19.2 TB/s (16.25-22), 250 GB usable, NVFP4 50 PF sparse = 25 dense,
+    # FP8 12.5 PF [estimate: half FP4], NVLink 6 3.6 TB/s bidirectional = 1.8 TB/s per direction [vendor spec, estimate].
+    "rubin": dict(bw=19.2e12, cap=250e9, fp4=25.0e15, fp8=12.5e15, bf16=6.25e15, link=1800e9, scaleout=100e9, hopper=False,
+                  ultra=True),
 }
 
 MODEL_KEY = {"dsr1": "deepseek_v3", "llama70b": "llama31_70b", "gptoss": "gpt_oss_120b",

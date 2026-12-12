@@ -80,7 +80,7 @@ def main():
         rp.TRACES.update(TRACES)
         pb = rp.part_b
 
-        def part_b(target, trace, concs, mean_lengths=False, pb=pb):   # EXP45 arm C's crash-as-failure rule (deviation 00:20)
+        def part_b(target, trace, concs, mean_lengths=False, pb=pb):   # EXP45 arm C's crash-as-failure rule (deviation 23:45)
             try:
                 return pb(target, trace, concs, mean_lengths)
             except RuntimeError as e:

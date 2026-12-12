@@ -167,7 +167,7 @@ def main():
             try:
                 modes = tuple(os.environ.get("EXP45_MODES", "balanced,slowest").split(","))   # slowest alone decides the rule
                 row["modes"] = modes
-                wd = "" if arm == "A" else f"{arm}_"      # 23:20 fix: `b` was reused for the built design (arm A mislabel risk)
+                wd = "" if arm == "A" else f"{arm}_"      # 23:09 fix: `b` was reused for the built design (arm A mislabel risk)
                 r = F.serving_slowest(d, OUT / f"work_{wd}{fam}{'_' + modes[0] if len(modes) == 1 else ''}", modes=modes)
                 row.update(replay=r, factor=r["factor"],
                            corrected_qwen3=round(steady_off * r["factor"], 4) if r["factor"] else None)

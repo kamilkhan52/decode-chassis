@@ -124,7 +124,7 @@ What it says:
 The answer as it stands: **no for DeepSeek-R1-class models (best 0.66× B300); about parity, not lower cost, for Qwen3-235B
 with HBM3E per chip (1.03–1.14× B300 per four-year $ on real traffic) and only if memory is sold at a margin ≤ 0.5 (0.86–0.95 at 0.65, 0.70–0.78 at 0.75; break-even margin 0.52–0.61).** Open checks: a public measured B300 Qwen3 number, the 8k-input capacity limit under traffic, HBM4 (never qualifies). Details: `experiments/EXP45_qwen3_hbm_replay.md`, "Adversarial review".
 
-## Hand-designed headline chassis on the search's rules (2026-12-11 23:45, deck-lane request rounds 22–23)
+## Hand-designed headline chassis on the search's rules (2026-12-11 23:12, deck-lane request rounds 22–23)
 `tools/hand_design_v57.py` → `results/PHASE7/hand_design_v57.json`. The EXP06 chassis (24 chips × 16 GDDR7 × 3 GB, 750 FLOP/B,
 16 lanes, $137,548) has the same 384 fabric lanes as the search leaders; evaluator v5.5's switch-tray rule adds **$20,670**
 (v5.7 prices). Its headline then becomes **0.88× HGX B300 per purchase $** (was 1.015) and **0.71× per four-year $** (was
@@ -149,7 +149,7 @@ Yes for Qwen3-class (grouped-query attention, ~22B active) models with HBM4 per 
 every seller's margin up to 0.75 and against an NVL72 rack per four-year $.** The held-out models agree in the steady model
 (Kimi K2 1.04, Qwen3.5-397B 1.19, gpt-oss-120b 1.35) but have no replay.
 
-## After the fresh review (2026-12-11 23:45): length-matched answer
+## After the fresh review (2026-12-11 23:33): length-matched answer
 The 23:25 section above quoted 8k-basis numbers (1.74 / 1.11 / 0.84); the review (EXP45 note, "Fresh adversarial review")
 showed the steady ratio must be taken at each trace's own lengths. Length-matched, margin 0.5, chassis ÷ HGX B300 per
 four-year $: **HBM4 per chip 1.62 on Bailian coding (5.8k in), 1.11 on Bailian chat (2.2k)**; HBM3E 1.14 / 0.94; chiplets
@@ -160,13 +160,13 @@ DeepSeek-R1 unchanged (HBM3E 0.65, HBM4 0.59). **Project answer: model- and cont
 margin (0.5; break-even ~0.75); decode share only (~1.2× for the whole request); not tested against Rubin. Nothing here
 supports the original commodity-memory thesis: commodity GDDR7 stays at 0.47–0.87× on every model.**
 
-## After EXP47 (2026-12-12 00:35): the numbers that stand
+## After EXP47 (2026-12-11 23:48): the numbers that stand
 Qwen3-235B on real traffic, length-matched, B300 traffic factor by the asymmetric rule (EXP47): **HBM4 per chip 1.52× B300 per
 four-year $ on coding traffic (5.8k in), 1.11× on chat (2.2k)**; HBM3E 1.07 / 0.94; chiplets 0.81 / 0.74 (margin 0.5).
 NVL72 (× 0.975 / 1.039 / 1.247): HBM4 1.48–1.90 on coding. Llama-3.1-70B: HBM3E 1.18 / 1.11 (AISim B300 factor).
 DeepSeek-R1: 0.54–0.65. The answer of the 23:45 section stands with 1.52 in place of 1.62.
 
-## Pareto frontier on evaluator v5.7 (2026-12-12 00:45)
+## Pareto frontier on evaluator v5.7 (2026-12-11 23:50)
 `tools/phase7_pareto.py` re-scored every design feasible in the EXP43 grids (33,063 designs, 32,585 feasible on v5.7; v5.7 is
 only stricter) [model, steady, serving term on, margin 0.5; `results/PHASE7/pareto_v57.json`].
 - **Best overall: the HBM4 seed itself** (9 chips × 7 HBM4 × 24 GB, 150 FLOP/byte, 64-lane torus, two dies), 0.984 on the

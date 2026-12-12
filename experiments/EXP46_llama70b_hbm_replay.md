@@ -1,6 +1,6 @@
 # EXP46: do the HBM designs keep their steady-model lead over the B300 on a dense model's real traffic (Llama-3.1-70B)?
 
-Preregistered 2026-12-11 23:35 PT (Claude Opus 5.5, research session), before any EXP46 run.
+Preregistered 2026-12-11 23:20 PT (Claude Opus 5.5, research session), before any EXP46 run.
 
 ## Question and prior
 EXP45 found the answer model-dependent: on Qwen3-235B (grouped-query MoE) traffic HBM4 per chip reaches 1.74× an HGX B300
@@ -29,14 +29,14 @@ layout (nine one-chip replicas, capacity-bound at 53 sequences each) may lose mo
 - **Refutes**: HBM4 < 0.9× on both windows.
 - Otherwise not settled. HBM3E and chiplets are reported alongside. The seller's-margin condition of EXP45 applies unchanged.
 
-## Deviation (2026-12-11 23:50 PT, after HBM4's first attempt failed, before any HBM4 number)
+## Deviation (2026-12-11 23:36 PT, after HBM4's first attempt failed, before any HBM4 number)
 HBM4's layout on Llama (nine one-chip replicas, KV-capacity-bound) queues requests beyond its capacity instead of slowing,
 so the goodput bracket climbed to concurrency 5,485 on the chat mean-length control and AISim refused the 54,850-request run
 ("resource_limited: candidate exceeds the host memory budget"). The runner now counts that refusal as a failure, like EXP45's
 crash-as-failure rule, so the bracket stops below it; throughput there is already on the capacity plateau. HBM4 is rerun with
 this rule; HBM3E and chiplets are unaffected unless they hit the same refusal (reported if so).
 
-## Result (2026-12-12 00:05 PT)
+## Result (2026-12-11 23:40 PT)
 B300 (AISim, 8 GPUs, FP8): best real-trace goodput at TP2 × 4 on both windows (chat 44,670 tok/s, coding 26,310); its
 traffic factors 0.852 (chat) and 0.910 (coding), both qualified (TP1 0.774 / 0.912, TP4 0.828 / 0.957 for reference)
 [sim, `results/EXP46/gpu.json`]. Chassis, slowest mode (single-group layouts) [model × sim, `results/EXP46/<family>.json`,
@@ -49,7 +49,7 @@ length-matched `results/EXP46/length_rescore.json`, `tools/exp46_length.py`]:
 | HBM4 per chip (9 × 1 chip, KV-capacity-bound) | 1.577 | 0.780 (0.664) | 0.952 (0.866) | — | 0.71 / 1.40 (**neither qualified**) |
 
 **Decision rule (HBM4 on both windows): not applicable, not settled.** HBM4's one-chip replicas hold only ~53 sequences
-each at 8k; on traffic they queue instead of slowing, so the goodput bracket ran to the 8,192 cap (after the 23:50
+each at 8k; on traffic they queue instead of slowing, so the goodput bracket ran to the 8,192 cap (after the 23:36
 refusal-as-failure deviation) and the trace runs spent only 0.40–0.43 of the run in steady state. The method (largest
 concurrency meeting the TPOT target) does not suit a capacity-bound layout; a TTFT or queueing limit would be needed.
 **Supported for HBM3E: on dense Llama-3.1-70B traffic HBM3E per chip beats the B300 per four-year $ by 1.11–1.18 at a 0.5

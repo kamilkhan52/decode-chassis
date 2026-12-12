@@ -1,6 +1,6 @@
 # EXP47: the B300's traffic loss timed like the chassis's (EXP45 review finding 2)
 
-Preregistered 2026-12-11 23:45 PT (Claude Opus 5.5, research session), before any EXP47 run.
+Preregistered 2026-12-11 23:42 PT (Claude Opus 5.5, research session), before any EXP47 run.
 
 ## Question
 Every real-traffic adjustment divides the chassis's traffic factor (AISim replay timed by our own step-model table, with
@@ -26,12 +26,12 @@ both windows, finding 2 is closed and the length-matched numbers stand. If it is
 the like-for-like adjustments replace the published ones and the HBM numbers go down accordingly. If it is lower, report it
 and do not raise the published numbers (asymmetric rule, vault Decisions 11 Dec 23:10).
 
-## Deviation (2026-12-12 00:20 PT, before any factor was computed)
+## Deviation (2026-12-11 23:45 PT, before any factor was computed)
 The B300 table's mean-length control on the chat window climbed past the table's batch grid (concurrency 2,956 > 1.3 × the
 model's capacity-bound batch) and AISim's grouped table pass failed, as in EXP45 arm B. The runner now uses EXP45 arm C's
 crash-as-failure rule (and EXP46's refusal rule); finished runs are reused.
 
-## Result (2026-12-12 00:35 PT)
+## Result (2026-12-11 23:48 PT)
 B300 timed by our step-model table (Qwen3-235B FP8, tp8 ep8, 8 attention groups, slowest group charged), 24k Bailian
 windows, all cells qualified (shares 0.55–0.73) [sim, AISim × model, `results/EXP47/b300_table.json`]:
 

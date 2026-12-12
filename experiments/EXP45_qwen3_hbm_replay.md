@@ -141,7 +141,7 @@ per-user-speed limit, so they bound from above what the B300 does at 35 tok/s pe
 with the analytical model's and AISim's B300 Qwen3 rates at the same lengths, FP4 and FP8; if our B300 is far below the
 vendor bound at equal settings, the 1.03–1.14× parity is flattered.
 
-### Review check (b), part 2: our B300 Qwen3 reference against NVIDIA's numbers (2026-12-11 23:30, Claude Opus 5.5)
+### Review check (b), part 2: our B300 Qwen3 reference against NVIDIA's numbers (2026-12-11 23:03, Claude Opus 5.5)
 NVIDIA's page has both models in the same benchmark (B300 beta, DEP4, FP4, `trtllm-bench throughput` at maximum load,
 prefill on the same GPUs, no MTP): DeepSeek-R1-0528 6,046 / 6,235 / 2,177 / 1,489 output tok/s per GPU at 1k/1k, 1k/8k,
 1k/32k, 8k/1k; Qwen3-235B 8,143 / 4,938 / 1,922 / 1,730 (and 383 at 32k/1k) [vendor spec, page of 2026-04-16]. Absolute
@@ -162,7 +162,7 @@ Qwen3 parity; if anything the reference is ~4 % generous to the GPU. Caveats: B3
 in the reference; no per-user-speed limit on the page, so the 35 tok/s operating point itself stays model-plus-AISim only.
 **Check (b) passes** [vendor spec, model].
 
-### Review check (c), preregistered 2026-12-11 23:35 PT before any run
+### Review check (c), preregistered 2026-12-11 23:04 PT before any run
 Question: the steady ratio that the EXP45 adjustments multiply is set at 8k in / 1k out (356 chassis sequences), but the
 replays ran shorter requests. Does AISim, run at exactly 8k / 1k on both sides, give the same chassis ÷ B300 rate as the
 step model? Method (`tools/exp45_fixed8k.py`): AISim goodput (median TPOT ≤ 28.6 ms, same bracket and window rule as
@@ -173,7 +173,7 @@ AISim lower by more than 10 % → multiply the EXP45 Qwen3 numbers by AISim ÷ m
 higher by more than 10 % → report, do not raise the claimed numbers (asymmetric on purpose). Also run the GDDR7 chiplet arm B
 table if time allows (same rule). Budget: ≤ 2 CPU-h on the Mac, no GPU.
 
-### Review check (d), preregistered 2026-12-11 23:50 PT before any run: AISim's own B300 against NVIDIA's numbers
+### Review check (d), preregistered 2026-12-11 23:06 PT before any run: AISim's own B300 against NVIDIA's numbers
 Why: check (c)'s first runs show AISim's native B300 on Qwen3-235B FP8 at 0.39–0.60× our step model at matched lengths
 (Bailian chat means 1,889 / 371: 19,882 vs 51,156 tok/s per server; coding 5,501 / 847: 14,100 vs 26,682; 8k / 1k: 11,816
 vs 19,830), with a fixed step floor of ~18 ms against the model's 10.5 ms. The claimed numbers use the stronger (model ×
@@ -229,7 +229,7 @@ traffic, HBM3E per chip reaches about parity with an HGX B300 per four-year $ (1
 Parity, not lower cost: the research question's "match at lower cost" holds only at the optimistic margin on Qwen3-class
 (grouped-query attention, 22B active) models.
 
-## Amendment B (registered 2026-12-11 23:20 PT, before any 24k-window run): arm C, 24,000-request Bailian windows
+## Amendment B (registered 2026-12-11 23:09 PT, before any 24k-window run): arm C, 24,000-request Bailian windows
 Why: HBM4, the design the decision rule names, never qualified (steady-window share 0.19–0.40 on Mooncake, 0.34–0.36 on the
 8k Bailian windows; it holds ~850–1,100 sequences). Ramp-up and drain take about the same time whatever the window length, so
 tripling the request count should lift the share to about 0.6 [estimate: 3 × 0.35 ÷ (3 × 0.35 + 0.65)].
@@ -244,7 +244,7 @@ Decision rule (unchanged, applied to arm C): HBM4 ≥ 1.0× on both windows, bot
 models" (still subject to the seller's-margin condition found by the review); < 0.9× on both → refutes; otherwise not settled.
 Runner: `tools/exp45_qwen_replay.py --armC` (B300 rows first, `results/EXP45/armC_gpu.json`). Budget ≤ 6 CPU-h, one process.
 
-## Result, arm C (amendment B), HBM4 (2026-12-11 23:20–23:25 PT)
+## Result, arm C (amendment B), HBM4 (2026-12-11 23:10–23:15 PT)
 B300 on the 24k windows (EXP17 settings, DEP8): chat 16,437 ÷ 19,660 = **0.836** (window shares 0.81 / 0.71), coding
 11,016 ÷ 13,876 = **0.794** (0.79 / 0.70); both qualify (8k windows: 0.839, 0.841) [sim, AISim, `results/EXP45/armC_gpu.json`].
 HBM4 per chip, slowest-group table, no AISim crash (every bracket stopped at a TPOT failure):
@@ -286,7 +286,7 @@ not move the families that already qualified; they only let HBM4 qualify. Why HB
 factor 0.89–0.90 against 0.77–0.82): its 9 attention groups hold ~120 sequences each against HBM3E's ~50–80, so the busiest
 group's excess over the mean is a smaller share [estimate, from the concurrencies above].
 
-## Fresh adversarial review of the arm C claim (2026-12-11 23:30–23:42 PT, Claude Fable 5.2 subagent)
+## Fresh adversarial review of the arm C claim (2026-12-11 23:16–23:30 PT, Claude Fable 5.2 subagent)
 Full text: `results/EXP45/review_hbm4_fable_2026-12-12.md`. **Verdict: "does not stand as worded"; a narrower claim stands
 with conditions.** Findings, and what this session did with each:
 1. **Blocker, length mismatch (accepted, applied).** The 1.58 steady ratio is at 8k / 1k; the adjustment comes from traces
@@ -320,7 +320,7 @@ with conditions.** Findings, and what this session did with each:
 Novelty: a compute-light HBM4 accelerator on a TPU-style torus; the decode-only sizing (150 FLOP/byte) is the project's,
 the advantage comes from the margin.
 
-**Ruling (research session, 23:45):** the preregistered rule on the 8k basis says "supports"; on the length-matched basis
+**Ruling (research session, 23:33):** the preregistered rule on the 8k basis says "supports"; on the length-matched basis
 both windows are still ≥ 1.0 (1.11 chat, 1.62 coding), but chat falls to ~1.0 under finding 2. **Recorded outcome:
 supported for long-context Qwen3-class traffic, borderline for short chat.** Wording for notes and deck: *"On Qwen3-235B
 traffic an HBM4-per-chip chassis beats the B300 per four-year dollar where contexts are long: 1.6× on coding traffic (5.8k

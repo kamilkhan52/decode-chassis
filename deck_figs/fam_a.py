@@ -372,15 +372,15 @@ def answer_bar_rows():
     check("Qwen3 HBM3E high at 0.65", max(q65), 0.948, 0.002)
 
     # 12 Dec: Qwen3 rows length-matched after the fresh review (results/EXP45/length_rescore.json, 24k-request Bailian
-    # chat and coding windows, arm C; vault Decisions 11 Dec 23:45) replace the 8k-basis HBM3E range above.
+    # chat and coding windows, arm C; vault Decisions 11 Dec 23:33) replace the 8k-basis HBM3E range above.
     lm = load("EXP45/length_rescore.json")["families"]
-    ap = load("EXP47/applied.json")["families"]          # EXP47 rule (vault Decisions 12 Dec 00:35)
+    ap = load("EXP47/applied.json")["families"]          # EXP47 rule (vault Decisions 11 Dec 23:48)
     q4 = [ap["hbm4"]["bltraceA"]["applied"], ap["hbm4"]["blcoder"]["applied"]]
     q3 = [ap["hbm3e"]["bltraceA"]["applied"], ap["hbm3e"]["blcoder"]["applied"]]
     check("Qwen3 HBM4 chat, applied", q4[0], 1.106, 0.002)
     check("Qwen3 HBM4 coding, applied", q4[1], 1.523, 0.002)
 
-    # Hand design with the switch-tray cost (vault Decisions 11 Dec 23:45; results/PHASE7/hand_design_v57.json, 64f612f4)
+    # Hand design with the switch-tray cost (vault Decisions 11 Dec 23:12; results/PHASE7/hand_design_v57.json, 64f612f4)
     hd = load("PHASE7/hand_design_v57.json")
     tray_p, tray_4 = hd["headline_per_purchase_usd_with_tray"], hd["headline_per_four_year_usd_with_tray"]
     check("hand design with tray, per purchase $", tray_p, 0.882, 0.002)

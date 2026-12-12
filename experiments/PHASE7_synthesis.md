@@ -226,3 +226,12 @@ moves with R1's measured ÷ model factor at each speed (1.48 at 20 → 1.73 at 7
 0.82–0.94; on Llama HBM4 0.93 at 2k, 1.58–1.64 from 8k [model]. Reading: the HBM4 advantage is a long-context,
 high-per-user-speed advantage; at short chat contexts and low speeds it is near parity. Traffic adjustments at speeds other
 than 35 tok/s are not measured.
+
+## Traffic replayed at each speed (2026-12-12 01:07, EXP50)
+The table above held the 35 tok/s traffic adjustment. Measured at each speed (Qwen3, coding / chat, × B300 per four-year $):
+HBM4 per chip 1.22 (not steady) / 1.13 at 20, 1.52 / 1.11 at 35, **1.73 / 1.61 at 50, 1.76 / 1.52 at 75**; HBM3E 1.32 (not
+steady) / 1.06, 1.07 / 0.94, 1.13 / 1.03, 0.90 / 0.76; GDDR7 via chiplets 1.09 / 0.90, 0.81 / 0.74, 0.90 / 0.83, 0.65 / 0.50
+[model × sim, `results/EXP50/`]. The B300 loses more of its goodput to real traffic at 50–75 tok/s (0.69–0.80) than at 35;
+at 75 tok/s AISim's own B300 cannot run (step floor ~18 ms) and the B300 factor is our table's alone. The HBM4 answer on
+Qwen3 is therefore "ahead at every speed from 20 to 75 tok/s per user, most at 50–75"; HBM3E is near parity up to 50 and
+behind at 75. Under fresh review (Fable 5.2, `results/EXP50/review_fable_2026-12-12.md` when written).

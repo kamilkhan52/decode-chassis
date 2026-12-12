@@ -45,7 +45,7 @@ compute (one draft only) on coding. **Ruling:** no known design reaches the B300
 reference; part B (a search) is not triggered by this result. EXP55 (preregistered 02:45) changes the reference itself; part A
 under EXP55's reference is in that note.
 
-## Part B start (2026-12-12 03:22 PT, before any part B computation)
+## Part B start (2026-12-12 03:19 PT, before any part B computation)
 Triggered by EXP57 (vault Decisions 12 Dec 03:13): against the primary Qwen3 reference (same-layout Qwen factor 1.33) four
 designs qualify, all HBM4 (≥ 1.0 on both windows at α 0.6; ≥ 0.9 at α 0.7 holds for every top-30 design). As preregistered
 above, part B replays the best qualifier in AISim, not a search. Method (EXP53's construction): AISim has no speculative

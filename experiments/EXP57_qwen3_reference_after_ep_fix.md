@@ -57,7 +57,7 @@ Budget < 0.1 CPU-h. Runner `tools/exp57_qwen3_reference.py` → `results/EXP57/`
   beside it; a win claim needs the bound ≥ 1.0 as well; no further Qwen reference change without new public runs.
 - **EXP54 part A re-qualified** (proxies × 1.546 / 1.3256): **4 of 10,516 designs reach 1.0 on both windows** (best HBM4,
   9 chips × 6 stacks, 175 FLOP/byte: 1.06 / 1.09); none at the bound. The reference moved 14 % (> 10 %), so EXP54 part B
-  (a search with drafts) is triggered by its own preregistration.
+  is triggered by its own preregistration (an AISim replay of the best qualifier, not a search; corrected 03:20).
 - Public draft acceptance (`docs/lit/public_draft_acceptance_2026-12-12.md`): Qwen3-235B EAGLE-3 heads α 0.62–0.72 on chat-like
   benchmarks, 0.74–0.84 on code; on coding traffic a higher α favours the B300 (HBM4 coding at α 0.8 with the factor held:
   0.95 primary). Not applied: card α and our calibrated α are different bases.

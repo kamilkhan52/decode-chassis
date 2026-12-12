@@ -4,22 +4,22 @@
   "stack": "engine",
   "host": {
     "total_memory_bytes": 51539607552,
-    "available_memory_bytes": 6722584576,
+    "available_memory_bytes": 6379405312,
     "cpu_count": 12.0,
-    "process_memory_bytes": 137248768
+    "process_memory_bytes": 137510912
   },
   "budget": {
-    "memory_limit_bytes": 5744981504,
+    "memory_limit_bytes": 5382960640,
     "cpu_limit": 11,
     "reserved_host_memory_bytes": 1000000000,
-    "coordinator_memory_bytes": 457195520
+    "coordinator_memory_bytes": 457555968
   },
   "estimate": {
     "allocation_model": "engine-session-metadata-v2",
-    "request_count": 54850,
-    "input_token_bytes": 47192940,
-    "lower_bound_bytes": 1664,
-    "estimated_peak_bytes": 5314327852,
+    "request_count": 22330,
+    "input_token_bytes": 52127152,
+    "lower_bound_bytes": 3184,
+    "estimated_peak_bytes": 5419423664,
     "reason": "",
     "api_version": 1
   },

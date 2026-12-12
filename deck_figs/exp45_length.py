@@ -1,0 +1,52 @@
+"""Slide 65 figure (12 Dec): the HBM designs on real traffic with the steady ratio taken at each trace's own mean lengths
+(review finding 1), tokens per four-year $ with the HGX B300 = 1, seller's margin 0.5. Groups: DeepSeek-R1 (Mooncake traces,
+9-14k tokens in; results/EXP45/length_rescore.json r1.length_matched), Qwen3-235B Bailian chat (2.2k in) and coding (5.8k in)
+(24k-request windows, arm C rows of the same file), and Llama-3.1-70B chat and coding if results/EXP46/length_rescore.json
+exists (qualified windows only; others labelled 'not steady'). [model x sim]  Run: python3 -B deck_figs/exp45_length.py
+"""
+import json
+
+from style import BLUE, HBM, HBM_L, INK, LIGHT, ORANGE, RES, apply, plt, save
+
+FAMS = [("hbm4", "HBM4 per chip", HBM_L), ("hbm3e", "HBM3E per chip", HBM), ("gddr7_fanout", "GDDR7 via chiplets", BLUE)]
+
+
+def main(name="exp45_length"):
+    apply()
+    q = json.loads((RES / "EXP45" / "length_rescore.json").read_text())["families"]
+    groups = [("DeepSeek-R1\n(9–14k in)", {k: q[k]["r1"]["length_matched"] for k, *_ in FAMS}),
+              ("Qwen3 chat\n(2.2k in)", {k: q[k]["qwen3"]["C|bltraceA"]["length_matched"] for k, *_ in FAMS}),
+              ("Qwen3 coding\n(5.8k in)", {k: q[k]["qwen3"]["C|blcoder"]["length_matched"] for k, *_ in FAMS})]
+    lp = RES / "EXP46" / "length_rescore.json"
+    if lp.exists():
+        ll = json.loads(lp.read_text())["families"]
+        for tr, lab in (("bltraceA", "Llama-70B chat\n(2.2k in)"), ("blcoder", "Llama-70B coding\n(5.8k in)")):
+            groups.append((lab, {k: ((ll.get(k, {}).get(tr) or {}).get("length_matched")
+                                     if (ll.get(k, {}).get(tr) or {}).get("qualified") else None) for k, *_ in FAMS}))
+    fig, ax = plt.subplots(figsize=(17.0, 5.6))
+    w = 0.26
+    for gi, (lab, vals) in enumerate(groups):
+        for j, (k, _, col) in enumerate(FAMS):
+            v = vals.get(k)
+            x = gi + (j - 1) * w
+            if v:
+                ax.bar(x, v, w * 0.92, color=col, edgecolor=HBM if "hbm" in k else BLUE, linewidth=2)
+                ax.text(x, v + 0.03, f"{v:.2f}", ha="center", va="bottom", fontsize=18, color=INK)
+            else:
+                ax.text(x, 0.05, "not\nsteady", ha="center", va="bottom", fontsize=18, color=INK, rotation=90)
+    n = len(groups)
+    ax.bar(n - 0.1, 1.0, w * 1.1, color=ORANGE, edgecolor=ORANGE)
+    ax.text(n - 0.1, 1.03, "1.00", ha="center", va="bottom", fontsize=18, color=INK)
+    ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
+    ax.set_xticks(list(range(n)) + [n - 0.1], [g[0] for g in groups] + ["HGX\nB300"], fontsize=19)
+    ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
+    ax.set_ylim(0, 2.15)
+    ax.set_yticks([0, 0.5, 1.0, 1.5])
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(facecolor=c, edgecolor=HBM if "hbm" in k else BLUE, linewidth=2, label=l) for k, l, c in FAMS],
+              loc="upper left", fontsize=19, ncol=3, frameon=False)
+    save(fig, name)
+
+
+if __name__ == "__main__":
+    main()

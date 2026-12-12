@@ -371,6 +371,14 @@ def answer_bar_rows():
     check("Qwen3 HBM3E high at 0.5", max(qw), 1.136, 0.002)
     check("Qwen3 HBM3E high at 0.65", max(q65), 0.948, 0.002)
 
+    # 12 Dec: Qwen3 rows length-matched after the fresh review (results/EXP45/length_rescore.json, 24k-request Bailian
+    # chat and coding windows, arm C; vault Decisions 11 Dec 23:45) replace the 8k-basis HBM3E range above.
+    lm = load("EXP45/length_rescore.json")["families"]
+    q4 = [lm["hbm4"]["qwen3"]["C|bltraceA"]["length_matched"], lm["hbm4"]["qwen3"]["C|blcoder"]["length_matched"]]
+    q3 = [lm["hbm3e"]["qwen3"]["C|bltraceA"]["length_matched"], lm["hbm3e"]["qwen3"]["C|blcoder"]["length_matched"]]
+    check("Qwen3 HBM4 chat, length-matched", q4[0], 1.106, 0.002)
+    check("Qwen3 HBM4 coding, length-matched", q4[1], 1.623, 0.002)
+
     # Hand design with the switch-tray cost (vault Decisions 11 Dec 23:45; results/PHASE7/hand_design_v57.json, 64f612f4)
     hd = load("PHASE7/hand_design_v57.json")
     tray_p, tray_4 = hd["headline_per_purchase_usd_with_tray"], hd["headline_per_four_year_usd_with_tray"]
@@ -379,7 +387,7 @@ def answer_bar_rows():
     P = [("HGX B300", "b300", [1.0], ORANGE, "1.00× (reference)"),
          ("DeepSeek-R1, model", "tray", [tray_p, r1["per_usd"]], BLUE,
           f"{tray_p:.2f}× with tray ({r1['per_usd']:.2f}× without)"),
-         ("R1, real traffic", "range", [rt_lo, rt_hi], BLUE, f"{rt_lo:.2f}–{rt_hi:.1f}×, not settled"),
+         ("R1, real traffic", "range", [rt_lo, rt_hi], BLUE, f"{rt_lo:.2f}–{rt_hi:.1f}×, no tray, not settled"),
          ("R1, launch-day attention", "range", [launch_lo, launch_hi], BLUE, f"{launch_lo:.2f}–{launch_hi:.2f}×"),
          ("V3.2, 128k context", "bar", [v32_p], BLUE, f"{v32_p:.2f}×")]
     F = [("HGX B300", "b300", [1.0], ORANGE, "1.00× (reference)"),
@@ -392,8 +400,10 @@ def answer_bar_rows():
          ("HBM3E per chip, R1", "bar", [hbm3e_r1], HBM, f"{hbm3e_r1:.2f}×"),
          ("GDDR7 via chiplets, R1", "bar", [fan_r1], BLUE, f"{fan_r1:.2f}×"),
          ("GDDR7 on the chip, R1", "bar", [g7_r1], BLUE, f"{g7_r1:.2f}×"),
-         ("HBM3E per chip, Qwen3", "range", [min(qw), max(qw)], HBM,
-          f"{min(qw):.2f}–{max(qw):.2f}×, margin 0.5")]
+         ("HBM4 per chip, Qwen3", "range", [q4[0], q4[1]], HBM,
+          f"{q4[0]:.2f}–{q4[1]:.2f}×"),
+         ("HBM3E per chip, Qwen3", "range", [q3[0], q3[1]], HBM,
+          f"{q3[0]:.2f}–{q3[1]:.2f}×")]
     return P, F
 
 
@@ -409,7 +419,7 @@ def fig_answer_bars():
                             (axf, F, "Per four-year dollar (purchase + energy and facility)")):
         ys = np.arange(len(rows))[::-1].astype(float)
         if rows is F:   # extra air above the two search rows (search score basis, see aside)
-            ys[-4:] -= 0.55
+            ys[-5:] -= 0.55
         for y, (label, kind, v, col, txt) in zip(ys, rows):
             if kind in ("b300", "bar"):
                 ax.barh(y, v[0], height=H, color=col, zorder=3)
@@ -432,12 +442,12 @@ def fig_answer_bars():
             ax.text(xr + 0.025, y, txt, va="center", ha="left", fontsize=25, color=INK, zorder=6,
                     bbox=dict(boxstyle="square,pad=0.12", fc=SURFACE, ec="none"))
         if rows is F:
-            yd = (ys[-5] + ys[-4]) / 2
+            yd = (ys[-6] + ys[-5]) / 2
             ax.axhline(yd, color=MUTED, lw=1.3, zorder=1)
-            ax.text(1.27, (ys[-5] + ys[-6]) / 2, "hand designs (kinder\nbasis; no tray unless shown)", ha="left", va="center",
+            ax.text(1.27, (ys[-6] + ys[-7]) / 2, "hand designs (kinder\nbasis; no tray unless shown)", ha="left", va="center",
                     fontsize=24, color=INK2, style="italic", linespacing=1.0, zorder=6,
                     bbox=dict(boxstyle="square,pad=0.1", fc=SURFACE, ec="none"))
-            ax.text(1.06, (ys[-3] + ys[-4]) / 2, "search's best designs,\nreal traffic (replayed)", ha="left",
+            ax.text(1.06, (ys[-4] + ys[-5]) / 2, "search's best designs,\nreal traffic (replayed)", ha="left",
                     va="center", fontsize=24, color=INK2, style="italic", linespacing=1.0, zorder=6,
                     bbox=dict(boxstyle="square,pad=0.1", fc=SURFACE, ec="none"))
         ax.set_yticks(ys, [r[0] for r in rows], fontsize=25)

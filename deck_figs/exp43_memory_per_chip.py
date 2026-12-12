@@ -41,18 +41,18 @@ def fig_per_chip(name="exp43_per_chip"):
         ax.plot([xs[i] - 0.5, xs[i] + 0.5], [a, a], color=INK, lw=4, zorder=5, solid_capstyle="butt")
         ax.text(xs[i] - 0.55, a, f"{a:.2f}", ha="right", va="center", fontsize=19, color=INK, zorder=6,
                 bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none", alpha=0.85))
-        ax.text((xs[0] + xs[-1]) / 2, 1.13, lab, ha="center", va="bottom", fontsize=21, color=INK2)
+        ax.text((xs[0] + xs[-1]) / 2, 1.27, lab, ha="center", va="bottom", fontsize=21, color=INK2)
         x = xs[-1] + 1.9
     ax.bar([x], [1.0], 0.78, color=ORANGE, edgecolor=ORANGE, linewidth=2)
     ax.text(x, 1.025, "1.00", ha="center", va="bottom", fontsize=20, color=INK)
-    ax.text(x, 1.13, "HGX\nB300", ha="center", va="bottom", fontsize=21, color=INK2)
+    ax.text(x, 1.27, "HGX\nB300", ha="center", va="bottom", fontsize=21, color=INK2)
     ticks.append(x)
     labels.append("8.0")
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
     ax.set_xticks(ticks, labels, fontsize=18)
     ax.set_xlabel("memory bandwidth per compute chip, TB/s", fontsize=21)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=21)
-    ax.set_ylim(0, 1.62)
+    ax.set_ylim(0, 1.75)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.set_xlim(-0.8, x + 1.0)
     save(fig, name)
@@ -79,7 +79,9 @@ def fig_routes(name="exp43_routes"):
     ax.set_xticks(list(range(n)) + [n], [lab for _, lab, _ in rows] + ["HGX\nB300"], fontsize=24)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=26)
     top = max(A["routes"][k]["sensitivities"]["evaluated_as_b300_measured"] for k, _, _ in rows)
-    ax.set_ylim(0, max(1.3, top * 1.58))
+    ax.set_ylim(0, max(1.3, top * 1.78))
+    ax.set_title("first scoring (v5.6); after review HBM3E 0.91×, HBM4 0.98×", fontsize=21, color=INK2,
+                 loc="right")
     ax.set_yticks([0, 0.5, 1.0, 1.5, 2.0])
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(facecolor=INK2, alpha=1.0, label="as scored"),
@@ -105,6 +107,7 @@ def fig_attach(name="exp43_attach"):
     panels = [("gddr7", "gddr7", "GDDR7 on the chip"), ("gddr7_fanout", "gddr7_fanout", "GDDR7 via chiplets"),
               ("hbm3e", "hbm3e", "HBM3E stacks on an interposer")]
     fig, axes = plt.subplots(1, 3, figsize=(15.0, 5.63))
+    panel_info = []
     for ax, (rk, mk, title) in zip(axes, panels):
         r = R[rk]
         d = r["design"]
@@ -114,8 +117,6 @@ def fig_attach(name="exp43_attach"):
         ax.add_patch(Rectangle((-w / 2, -h / 2), w, h, facecolor=BLUE_L, edgecolor=BLUE, lw=2.5))
         if two:
             ax.plot([0, 0], [-h / 2, h / 2], color=BLUE, lw=2)
-        if not (mk == "gddr7_fanout"):
-            ax.text(0, 0, "compute\ndie" + ("s" if two else ""), ha="center", va="center", fontsize=18, color=INK)
         if mk == "hbm3e":
             fp = math.sqrt(I[mk]["package"]["footprint_mm2_per_unit"])
             per = (u + 1) // 2
@@ -160,8 +161,6 @@ def fig_attach(name="exp43_attach"):
                 placed += n_ring
                 ring += 1
             lim = inner + ring * (dev_h + 3) + 4
-        ax.set_xlim(-lim, lim)
-        ax.set_ylim(-lim, lim)
         ax.set_aspect("equal")
         ax.axis("off")
         # 4 and 6 GB per GDDR7 unit are clamshell channels (two devices share an x32 channel; chassis_inputs_v3 note)
@@ -173,13 +172,18 @@ def fig_attach(name="exp43_attach"):
             count = f"{u} devices"
         ax.set_title(f"{title}\n{count}\n{r['bw_per_chip_tbs']:.1f} TB/s · {u * d['capacity_gb_per_unit']:.0f} GB",
                      fontsize=22, color=INK, pad=12)
-        if mk == "gddr7_fanout":
-            ax.annotate("two compute dies", xy=(0, -h / 4), xytext=(-lim + 1, -lim - 9), ha="left", va="bottom",
-                        fontsize=22, color=INK, arrowprops=dict(arrowstyle="-", color=INK, lw=1.5),
-                        bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none"))
-        ax.set_ylim(-lim - 10, lim)
-        ax.plot([lim - 22, lim - 2], [-lim - 8, -lim - 8], color=INK2, lw=3)
-        ax.text(lim - 12, -lim - 6.5, "20 mm", ha="center", va="bottom", fontsize=22, color=INK2)
+        panel_info.append((ax, lim, h, two))
+    # One scale for all three panels (r25 visual M1): the widest package sets the limits
+    L = max(lim for _, lim, _, _ in panel_info)
+    for ax, lim, h, two in panel_info:
+        ax.set_xlim(-L, L)
+        ax.set_ylim(-L - 11, L)
+        ax.annotate("two compute dies" if two else "compute die", xy=(0, -h / 4), xytext=(-L + 1, -L - 10),
+                    ha="left", va="bottom", fontsize=22, color=INK,
+                    arrowprops=dict(arrowstyle="-", color=INK, lw=1.5),
+                    bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none"))
+        ax.plot([L - 22, L - 2], [-L - 9, -L - 9], color=INK2, lw=3)
+        ax.text(L - 12, -L - 7.5, "20 mm", ha="center", va="bottom", fontsize=22, color=INK2)
     save(fig, name)
 
 
@@ -193,7 +197,7 @@ def fig_replay(name="exp43_replay"):
     rows = [("hbm3e", "HBM3E\nbest", R["hbm3e"], HBM), ("hbm3e_robust", "HBM3E\nrobust", RR["hbm3e"], HBM),
             ("hbm4", "HBM4\nbest", R["hbm4"], HBM), ("hbm4_robust", "HBM4\nrobust", RR["hbm4"], HBM),
             ("gddr7_fanout", "chiplets\n64 dev.", R["gddr7_fanout"], BLUE),
-            ("gddr7_fanout_robust", "chiplets\n40 dev.", RR["gddr7_fanout"], BLUE),
+            ("gddr7_fanout_robust", "40 dev.\n(inflated)", RR["gddr7_fanout"], BLUE),
             ("gddr7_fanout_edge_as_navi31", "chiplets\nAMD edge", R["gddr7_fanout"]["best_with_chiplet_edge_as_navi31"], BLUE)]
     apply()
     fig, ax = plt.subplots(figsize=(14.0, 5.0))

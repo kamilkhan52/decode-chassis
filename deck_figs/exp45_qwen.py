@@ -34,7 +34,7 @@ def main(name="exp45_qwen"):
     ax.bar(n, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE)
     ax.text(n, 1.025, "1.00", ha="center", va="bottom", fontsize=20, color=INK)
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
-    ax.set_xticks(list(range(n)) + [n], [r[1] for r in ROWS] + ["HGX B300\n(Qwen3: sim.)"], fontsize=20)
+    ax.set_xticks(list(range(n)) + [n], [r[1] for r in ROWS] + ["HGX\nB300"], fontsize=20)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
     ax.set_ylim(0, 1.5)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])

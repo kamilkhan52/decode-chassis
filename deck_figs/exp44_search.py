@@ -8,7 +8,7 @@ import json
 from style import HBM, BLUE, INK, INK2, LIGHT, ORANGE, RES, apply, plt, save
 
 A = json.loads((RES / "EXP44" / "analysis.json").read_text())
-ROWS = [("hbm3e", "HBM3E", HBM), ("hbm4", "HBM4", HBM), ("gddr7_fanout:>32", "chiplets\n> 32 dev.", BLUE),
+ROWS = [("hbm3e", "HBM3E\n(niche to\nHBM4)", HBM), ("hbm4", "HBM4", HBM), ("gddr7_fanout:>32", "chiplets\n> 32 dev.", BLUE),
         ("gddr7_fanout:<=32", "chiplets\n≤ 32 dev.\n(no replay)", BLUE), ("gddr7", "GDDR7\non chip", BLUE)]
 HOOK_FAMILY = {"hbm3e": "hbm3e", "hbm4": "hbm4", "gddr7_fanout:>32": "gddr7_fanout", "gddr7_fanout:<=32": None,
                "gddr7": "gddr7"}

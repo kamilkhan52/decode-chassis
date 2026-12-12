@@ -371,13 +371,20 @@ def answer_bar_rows():
     check("Qwen3 HBM3E high at 0.5", max(qw), 1.136, 0.002)
     check("Qwen3 HBM3E high at 0.65", max(q65), 0.948, 0.002)
 
+    # Hand design with the switch-tray cost (vault Decisions 11 Dec 23:45; results/PHASE7/hand_design_v57.json, 64f612f4)
+    hd = load("PHASE7/hand_design_v57.json")
+    tray_p, tray_4 = hd["headline_per_purchase_usd_with_tray"], hd["headline_per_four_year_usd_with_tray"]
+    check("hand design with tray, per purchase $", tray_p, 0.882, 0.002)
+    check("hand design with tray, per four-year $", tray_4, 0.708, 0.002)
     P = [("HGX B300", "b300", [1.0], ORANGE, "1.00× (reference)"),
-         ("DeepSeek-R1, model", "bar", [r1["per_usd"]], BLUE, f"{r1['per_usd']:.2f}×"),
+         ("DeepSeek-R1, model", "tray", [tray_p, r1["per_usd"]], BLUE,
+          f"{tray_p:.2f}× with tray ({r1['per_usd']:.2f}× without)"),
          ("R1, real traffic", "range", [rt_lo, rt_hi], BLUE, f"{rt_lo:.2f}–{rt_hi:.1f}×, not settled"),
          ("R1, launch-day attention", "range", [launch_lo, launch_hi], BLUE, f"{launch_lo:.2f}–{launch_hi:.2f}×"),
          ("V3.2, 128k context", "bar", [v32_p], BLUE, f"{v32_p:.2f}×")]
     F = [("HGX B300", "b300", [1.0], ORANGE, "1.00× (reference)"),
-         ("DeepSeek-R1, model", "bar", [r1["four_year"]], BLUE, f"{r1['four_year']:.2f}×"),
+         ("DeepSeek-R1, model", "tray", [tray_4, r1["four_year"]], BLUE,
+          f"{tray_4:.2f}× with tray ({r1['four_year']:.2f}× without)"),
          ("R1, stress (ref. setting)", "stress", list(stress), BLUE,
           f"{stress[0]:.2f}–{stress[1]:.2f}× ({stress[2]:.2f}× unstressed)"),
          ("V3.2, 128k context", "bar", [v32_4y], BLUE, f"{v32_4y:.2f}×"),
@@ -398,7 +405,7 @@ def fig_answer_bars():
                                    gridspec_kw=dict(height_ratios=[n_p + 0.6, n_f + 1.3], hspace=0.38))
     H = 0.66
     XMAX = 1.95
-    for ax, rows, title in ((axp, P, "Per purchase dollar"),
+    for ax, rows, title in ((axp, P, "Per purchase dollar · hand designs, GPU-equal setting"),
                             (axf, F, "Per four-year dollar (purchase + energy and facility)")):
         ys = np.arange(len(rows))[::-1].astype(float)
         if rows is F:   # extra air above the two search rows (search score basis, see aside)
@@ -412,6 +419,10 @@ def fig_answer_bars():
                 ax.barh(y, v[1] - v[0], left=v[0], height=H, color=col, alpha=0.35, zorder=3, hatch="//",
                         edgecolor=col, lw=0)
                 xr = v[1]
+            elif kind == "tray":        # without the tray as a dashed outline, with the tray filled
+                ax.barh(y, v[1], height=H, facecolor="none", edgecolor=MUTED, lw=2.2, ls=(0, (3, 2)), zorder=2)
+                ax.barh(y, v[0], height=H, color=col, zorder=3)
+                xr = v[1]
             elif kind == "stress":      # unstressed value as an outline, stress range filled
                 lo, hi, before = v
                 ax.barh(y, before, height=H, facecolor="none", edgecolor=MUTED, lw=2.2, ls=(0, (3, 2)), zorder=2)
@@ -423,6 +434,9 @@ def fig_answer_bars():
         if rows is F:
             yd = (ys[-5] + ys[-4]) / 2
             ax.axhline(yd, color=MUTED, lw=1.3, zorder=1)
+            ax.text(1.27, (ys[-5] + ys[-6]) / 2, "hand designs (kinder\nbasis; no tray unless shown)", ha="left", va="center",
+                    fontsize=24, color=INK2, style="italic", linespacing=1.0, zorder=6,
+                    bbox=dict(boxstyle="square,pad=0.1", fc=SURFACE, ec="none"))
             ax.text(1.06, (ys[-3] + ys[-4]) / 2, "search's best designs,\nreal traffic (replayed)", ha="left",
                     va="center", fontsize=24, color=INK2, style="italic", linespacing=1.0, zorder=6,
                     bbox=dict(boxstyle="square,pad=0.1", fc=SURFACE, ec="none"))

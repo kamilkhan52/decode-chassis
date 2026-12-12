@@ -1,0 +1,142 @@
+{
+ "deepseek_v3|fp4|35|mid": {
+  "tok_s": 45281.05394691881,
+  "price_usd": 425000.0,
+  "measured": true
+ },
+ "qwen3_235b|fp8|35|mid": {
+  "tok_s": 30653.351354440336,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "llama31_70b|fp8|35|mid": {
+  "tok_s": 25529.311969451275,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "kimi_k2|int4|35|mid": {
+  "tok_s": 27761.681226773555,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "qwen35_397b|fp4|35|mid": {
+  "tok_s": 79965.13957935794,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "gpt_oss_120b|mxfp4|35|mid": {
+  "tok_s": 300625.2053270829,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "deepseek_v3|fp4|20|mid": {
+  "tok_s": 49652.178053215765,
+  "price_usd": 425000.0,
+  "measured": true
+ },
+ "deepseek_v3|fp4|75|mid": {
+  "tok_s": 23303.60662966695,
+  "price_usd": 425000.0,
+  "measured": true
+ },
+ "deepseek_v3|fp4|35|low": {
+  "tok_s": 45281.05394691881,
+  "price_usd": 400000.0,
+  "measured": true
+ },
+ "qwen3_235b|fp8|35|low": {
+  "tok_s": 30653.351354440336,
+  "price_usd": 400000.0,
+  "measured": false
+ },
+ "llama31_70b|fp8|35|low": {
+  "tok_s": 25529.311969451275,
+  "price_usd": 400000.0,
+  "measured": false
+ },
+ "deepseek_v3|fp4|35|high": {
+  "tok_s": 45281.05394691881,
+  "price_usd": 500000.0,
+  "measured": true
+ },
+ "qwen3_235b|fp8|35|high": {
+  "tok_s": 30653.351354440336,
+  "price_usd": 500000.0,
+  "measured": false
+ },
+ "llama31_70b|fp8|35|high": {
+  "tok_s": 25529.311969451275,
+  "price_usd": 500000.0,
+  "measured": false
+ },
+ "deepseek_v32|fp4|35|mid|131072": {
+  "tok_s": 24770.440406325506,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "deepseek_v32|fp4|35|low|131072": {
+  "tok_s": 24770.440406325506,
+  "price_usd": 400000.0,
+  "measured": false
+ },
+ "deepseek_v32|fp4|35|mid|65536": {
+  "tok_s": 42465.25636294781,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "deepseek_v3|fp4|35|mid|131072": {
+  "tok_s": 3883.7258813624358,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "deepseek_v32|fp4|35|high|131072": {
+  "tok_s": 24770.440406325506,
+  "price_usd": 500000.0,
+  "measured": false
+ },
+ "qwen3_235b|fp4|35|mid": {
+  "tok_s": 38749.114994724194,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "qwen3_235b|fp8|35|mid|14006": {
+  "tok_s": 20431.19332611801,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "qwen3_235b|fp8|35|mid|9437": {
+  "tok_s": 28483.5645829496,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "qwen3_235b|fp8|35|mid|2043": {
+  "tok_s": 76104.20910085282,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "qwen3_235b|fp8|35|mid|5718": {
+  "tok_s": 40229.96192070355,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "qwen3_235b|fp8|35|mid|2151": {
+  "tok_s": 74082.01644411264,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "qwen3_235b|fp8|35|mid|5836": {
+  "tok_s": 39717.06455590423,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "deepseek_v3|fp4|35|mid|14006": {
+  "tok_s": 31046.196507344404,
+  "price_usd": 425000.0,
+  "measured": false
+ },
+ "deepseek_v3|fp4|35|mid|9437": {
+  "tok_s": 42506.66474116725,
+  "price_usd": 425000.0,
+  "measured": false
+ }
+}

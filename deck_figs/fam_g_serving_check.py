@@ -91,8 +91,8 @@ for k, (_, _, col) in enumerate(fams):   # steady-state swatch in the family col
     ax.add_patch(Rectangle((lx + k * 0.11, 1.0), 0.1, 0.1, facecolor=col, edgecolor="none", clip_on=False))
 ax.text(lx + 0.45, 1.05, "steady state, search evaluator [model]", ha="left", va="center", fontsize=23, color=INK2)
 ax.add_patch(Rectangle((lx, 0.83), 0.32, 0.1, facecolor="white", edgecolor=INK2, hatch="//", lw=2, clip_on=False))
-ax.text(lx + 0.45, 0.93, "real DeepSeek-R1 traffic, busiest attention group charged,\n"
-        "best layout [sim]; ×factor = real ÷ steady", ha="left", va="top", fontsize=23, color=INK2, linespacing=1.0)
+ax.text(lx + 0.45, 0.93, "four-model score × R1 traffic factor (busiest group\n"
+        "charged, best layout) [sim]; ×factor = R1 replay ÷ steady", ha="left", va="top", fontsize=23, color=INK2, linespacing=1.0)
 fig.subplots_adjust(left=0.09, right=0.995, top=0.97, bottom=0.2)
 save(fig, "fig_serving_check", tight=False)
 print("EXP33 prereg factors", {k: round(H[k]["prereg_factor"], 3) for k, _, _ in fams}, "EXP31 prereg",

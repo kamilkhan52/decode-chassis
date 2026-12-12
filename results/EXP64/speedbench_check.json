@@ -1,0 +1,210 @@
+{
+ "source": "SPEED-Bench arXiv 2604.09557v2 Table 10, verified on arxiv.org/html 2026-12-12",
+ "assumptions": "EXP64: check the GPU step model against SPEED-Bench (arXiv 2604.09557v2, Table 10): Llama-3.3-70B on 1x B200, TP1,\nbatch 16, EAGLE-3 draft length 3, plain step t_ar and speculative step t_sd measured, AL per split.  BF16 assumed (not stated;\nthe measured 19.6 ms plain step fits BF16 weights, FP8 would be ~10 ms).  ctx = ISL + 300 (OSL not stated).  alpha solved\nfrom AL = (1 - a^4) / (1 - a).  The model's draft path is the MTP path (one extra layer + LM head per draft token).\nOutput results/EXP64/speedbench_check.json.  Run: python3 -B tools/exp64_speedbench_check.py\n",
+ "results": {
+  "r1_current": [
+   {
+    "split": "high",
+    "isl": 1024,
+    "alpha": 0.583,
+    "t_ar_model_ms": 16.71,
+    "t_ar_meas_ms": 19.6,
+    "plain_pred_over_meas": 0.852,
+    "speedup_model": 1.923,
+    "speedup_meas": 1.63,
+    "speedup_model_over_meas": 1.18
+   },
+   {
+    "split": "low",
+    "isl": 1024,
+    "alpha": 0.795,
+    "t_ar_model_ms": 16.71,
+    "t_ar_meas_ms": 19.6,
+    "plain_pred_over_meas": 0.852,
+    "speedup_model": 2.657,
+    "speedup_meas": 2.23,
+    "speedup_model_over_meas": 1.192
+   },
+   {
+    "split": "high",
+    "isl": 2048,
+    "alpha": 0.495,
+    "t_ar_model_ms": 17.15,
+    "t_ar_meas_ms": 20.4,
+    "plain_pred_over_meas": 0.841,
+    "speedup_model": 1.69,
+    "speedup_meas": 1.39,
+    "speedup_model_over_meas": 1.215
+   },
+   {
+    "split": "low",
+    "isl": 2048,
+    "alpha": 0.715,
+    "t_ar_model_ms": 17.15,
+    "t_ar_meas_ms": 20.4,
+    "plain_pred_over_meas": 0.841,
+    "speedup_model": 2.353,
+    "speedup_meas": 1.91,
+    "speedup_model_over_meas": 1.232
+   },
+   {
+    "split": "high",
+    "isl": 8192,
+    "alpha": 0.146,
+    "t_ar_model_ms": 19.79,
+    "t_ar_meas_ms": 25.2,
+    "plain_pred_over_meas": 0.785,
+    "speedup_model": 1.071,
+    "speedup_meas": 0.85,
+    "speedup_model_over_meas": 1.26
+   },
+   {
+    "split": "low",
+    "isl": 8192,
+    "alpha": 0.16,
+    "t_ar_model_ms": 19.79,
+    "t_ar_meas_ms": 25.2,
+    "plain_pred_over_meas": 0.785,
+    "speedup_model": 1.089,
+    "speedup_meas": 0.87,
+    "speedup_model_over_meas": 1.252
+   }
+  ],
+  "llama_refit": [
+   {
+    "split": "high",
+    "isl": 1024,
+    "alpha": 0.583,
+    "t_ar_model_ms": 15.88,
+    "t_ar_meas_ms": 19.6,
+    "plain_pred_over_meas": 0.81,
+    "speedup_model": 1.917,
+    "speedup_meas": 1.63,
+    "speedup_model_over_meas": 1.176
+   },
+   {
+    "split": "low",
+    "isl": 1024,
+    "alpha": 0.795,
+    "t_ar_model_ms": 15.88,
+    "t_ar_meas_ms": 19.6,
+    "plain_pred_over_meas": 0.81,
+    "speedup_model": 2.649,
+    "speedup_meas": 2.23,
+    "speedup_model_over_meas": 1.188
+   },
+   {
+    "split": "high",
+    "isl": 2048,
+    "alpha": 0.495,
+    "t_ar_model_ms": 16.32,
+    "t_ar_meas_ms": 20.4,
+    "plain_pred_over_meas": 0.8,
+    "speedup_model": 1.685,
+    "speedup_meas": 1.39,
+    "speedup_model_over_meas": 1.212
+   },
+   {
+    "split": "low",
+    "isl": 2048,
+    "alpha": 0.715,
+    "t_ar_model_ms": 16.32,
+    "t_ar_meas_ms": 20.4,
+    "plain_pred_over_meas": 0.8,
+    "speedup_model": 2.346,
+    "speedup_meas": 1.91,
+    "speedup_model_over_meas": 1.228
+   },
+   {
+    "split": "high",
+    "isl": 8192,
+    "alpha": 0.146,
+    "t_ar_model_ms": 18.96,
+    "t_ar_meas_ms": 25.2,
+    "plain_pred_over_meas": 0.752,
+    "speedup_model": 1.069,
+    "speedup_meas": 0.85,
+    "speedup_model_over_meas": 1.257
+   },
+   {
+    "split": "low",
+    "isl": 8192,
+    "alpha": 0.16,
+    "t_ar_model_ms": 18.96,
+    "t_ar_meas_ms": 25.2,
+    "plain_pred_over_meas": 0.752,
+    "speedup_model": 1.087,
+    "speedup_meas": 0.87,
+    "speedup_model_over_meas": 1.249
+   }
+  ],
+  "llama_refit_trt": [
+   {
+    "split": "high",
+    "isl": 1024,
+    "alpha": 0.583,
+    "t_ar_model_ms": 15.21,
+    "t_ar_meas_ms": 19.6,
+    "plain_pred_over_meas": 0.776,
+    "speedup_model": 1.912,
+    "speedup_meas": 1.63,
+    "speedup_model_over_meas": 1.173
+   },
+   {
+    "split": "low",
+    "isl": 1024,
+    "alpha": 0.795,
+    "t_ar_model_ms": 15.21,
+    "t_ar_meas_ms": 19.6,
+    "plain_pred_over_meas": 0.776,
+    "speedup_model": 2.642,
+    "speedup_meas": 2.23,
+    "speedup_model_over_meas": 1.185
+   },
+   {
+    "split": "high",
+    "isl": 2048,
+    "alpha": 0.495,
+    "t_ar_model_ms": 15.65,
+    "t_ar_meas_ms": 20.4,
+    "plain_pred_over_meas": 0.767,
+    "speedup_model": 1.68,
+    "speedup_meas": 1.39,
+    "speedup_model_over_meas": 1.209
+   },
+   {
+    "split": "low",
+    "isl": 2048,
+    "alpha": 0.715,
+    "t_ar_model_ms": 15.65,
+    "t_ar_meas_ms": 20.4,
+    "plain_pred_over_meas": 0.767,
+    "speedup_model": 2.34,
+    "speedup_meas": 1.91,
+    "speedup_model_over_meas": 1.225
+   },
+   {
+    "split": "high",
+    "isl": 8192,
+    "alpha": 0.146,
+    "t_ar_model_ms": 18.3,
+    "t_ar_meas_ms": 25.2,
+    "plain_pred_over_meas": 0.726,
+    "speedup_model": 1.067,
+    "speedup_meas": 0.85,
+    "speedup_model_over_meas": 1.255
+   },
+   {
+    "split": "low",
+    "isl": 8192,
+    "alpha": 0.16,
+    "t_ar_model_ms": 18.3,
+    "t_ar_meas_ms": 25.2,
+    "plain_pred_over_meas": 0.726,
+    "speedup_model": 1.085,
+    "speedup_meas": 0.87,
+    "speedup_model_over_meas": 1.247
+   }
+  ]
+ }
+}

@@ -48,3 +48,10 @@ A → B) is confirmed on both windows, but the timing model matters as much as t
 chat at a smaller batch. **Applied Qwen3 numbers (`tools/exp47_apply.py` → `results/EXP47/applied.json`), length-matched, margin
 0.5, chat / coding: HBM4 1.11 / 1.52, HBM3E 0.94 / 1.07, chiplets 0.74 / 0.81** (like-for-like chat values, not applied: 1.17,
 1.00, 0.79). Llama (EXP46) adjustments still use AISim's B300; not re-timed here.
+
+## Amendment A (registered 2026-12-11 23:57 PT, before any Llama run): Llama-3.1-70B
+Same method for EXP46's dense model: B300 table from `step_time("b300", "llama31_70b", "fp8", tp=2, ep=1, dp=False)` (EXP46's
+best AISim layout, TP2 × 4 replicas; also our model's best layout at 35 tok/s per user), variant B scaled so throughput at the
+TPOT target equals the evaluator's Llama reference (25,529 tok/s per server); plain (non-grouped) table, 4 replicas; EXP46's
+24k windows. Same asymmetric rule applied to EXP46's length-matched HBM3E and chiplet numbers. Runner
+`tools/exp47_llama.py` → `results/EXP47/llama_table.json`.

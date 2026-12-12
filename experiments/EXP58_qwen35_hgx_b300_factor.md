@@ -33,3 +33,21 @@ the right hardware, in HGX layouts and in range at 35 tok/s per user.
    model's prefill term is unbiased; the review is asked to judge this.
 
 Budget < 0.2 CPU-h, 0 GPU. Runner `tools/exp58_b300_factor.py` → `results/EXP58/`. Next session.
+
+## Result (2026-12-12 03:37 PT; provisional, fresh review running: `results/EXP58/review_2026-12-12.md`)
+[model against measured; `results/EXP58/factor.json`, `tools/exp58_b300_factor.py`] 29 plain and 29 MTP aggregated 8k/1k runs
+on B300 (measured lengths).
+- **Gate passes as written:** median |TPOT error| 23 % (signed −23 %: the model is too fast) ≤ 25 %.
+- Run-by-run acceptance (SGLang groups): BF16 0.66, FP4 0.74, FP8 0.66.
+- **Factor at 35 tok/s per user (FP8 only in range; bracketing runs TP4, MTP): 0.29 at the fitted α, 0.33 at α 0.6; at 50:
+  FP4 0.31 / 0.37, FP8 0.32 / 0.38.** Read literally, the HGX B300 runs at a third of our model's aggregated throughput, against
+  1.2–1.6 in every disaggregated check (R1 B300 1.55, Qwen3.5 GB300 1.33 in layout).
+- **Diagnostic (after the result):** predicted ÷ measured TPOT at each frontier run's own batch and layout falls with concurrency:
+  FP8 TP4 0.45 (conc 256) → 0.57 (128) → 0.75 (64) → 0.99 (32) → 1.11–1.16 (8–16); FP4 TP2 0.59 (128) → 0.81 (64) → 1.05 (32) →
+  1.19–1.25 (4–16). The runs that bracket 35 tok/s sit at concurrency 128–256, where the model misses about half the time per
+  token; at low concurrency it is slower than measured, as in the disaggregated checks. The likely cause is prefill interference
+  (8k-token prompts) that the aggregated model's fitted prefill term underestimates at high concurrency. The 25 % median gate did
+  not catch an error that changes sign across the sweep.
+- **Proposed (deviation, pending review): not applied.** The factor measures the model's aggregated prefill error, not the B300's
+  decode uplift; applying it would put Qwen3 HBM4 near 4× the B300, which no other evidence supports. Qwen3 reference unchanged
+  (1.33 primary, R1's 1.546 bound).

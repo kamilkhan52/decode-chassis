@@ -195,3 +195,34 @@ Qwen3 coding (x 0.6–1.5): HBM4 1.52 → **1.16–1.27**; chat (x 0.7–1.7): 1
 changes the whole serving bill by at most ~20–25 % either way; the R1 traffic is prefill-dominated, so its decode loss costs
 little in total. (The research question is decode-only; this is the buyer's view.)
 Update 00:00: Llama coding after EXP47 amendment A: HBM3E 1.06 (was 1.11), chiplets 0.79; chat unchanged (1.18, 0.86).
+
+## Llama after EXP49 (2026-12-12 00:21): capacity-bound goodput and extended tables
+TTFT-limited goodput (p90 ≤ 2 s; reproduces all 46 earlier TPOT-bound cells) and replay tables whose batch rows reach the
+KV capacity (AISim clamped step time at the old 1.3× edge). Llama-3.1-70B per four-year $ ÷ B300, margin 0.5:
+**HBM4 per chip 0.94 chat / 1.25 coding** (was "not steady"; EXP46 rule not settled), **HBM3E 1.14 / 1.06** (chat cut from 1.18
+by the like-for-like B300 table, 0.881 vs AISim 0.852), chiplets 0.84 / 0.79. Whole request with GPU prefill: HBM3E 1.02–1.04 /
+1.01–1.02; HBM4 0.98–0.99 / 1.05–1.09 [model × sim, `results/EXP49/applied_p90_2000.json`, `results/PHASE7/whole_request.json`].
+R1 numbers unaffected (audit in the EXP49 note).
+
+## Per-user speed and context on the length-matched basis (2026-12-12 00:24)
+`tools/phase7_speed_context.py` → `results/PHASE7/speed_context.json`. Steady ratio at each Bailian window's own lengths and
+u = 20 / 35 / 50 / 75 tok/s per user, times the window's traffic adjustment **measured at 35 only** (held) [model × sim;
+an approximation]. Per four-year $ ÷ B300, margin 0.5:
+
+| design, window | 20 | 35 | 50 | 75 tok/s per user |
+|---|---|---|---|---|
+| HBM4, Qwen3 chat / coding | 1.16 / 1.32 | 1.11 / 1.52 | 1.63 / 1.77 | 1.40 / 1.55 |
+| HBM4, Llama chat / coding | 1.04 / 1.04 | 0.94 / 1.25 | 1.43 / 1.66 | 1.14 / 0.96 |
+| HBM3E, Qwen3 chat / coding | 1.00 / 1.28 | 0.94 / 1.07 | 0.84 / 0.91 | 0.60 / 0.71 |
+| HBM3E, Llama chat / coding | 1.29 / 1.27 | 1.14 / 1.06 | 0.78 / 0.94 | 0.77 / 0.87 |
+| GDDR7 via chiplets, Qwen3 chat / coding | 0.83 / 1.03 | 0.74 / 0.81 | 0.66 / 0.70 | 0.39 / 0.50 |
+
+Why the designs split: the B300 is a large-batch machine; from 20 to 75 tok/s per user its Qwen3 coding throughput falls
+55k → 8.7k tok/s per server, while the HBM4 chassis (one nine-chip replica, ~7 TB/s per chip) falls 37.8k → 7.3k, so its
+ratio rises with speed up to ~50 tok/s, where its layout changes (expert parallel 9 → 1 at 75). HBM3E and the chiplet design
+have less bandwidth per chip and need more batch for the same speed, so they lose ground as speed rises. The B300 side also
+moves with R1's measured ÷ model factor at each speed (1.48 at 20 → 1.73 at 75; the evaluator rule). Context (steady only,
+35 tok/s, 1k out): HBM4 Qwen3 1.06 at 2k → 1.58 at 8k → 1.85 at 32–64k → 1.72 at 128k; HBM3E 1.02–1.17 flat; chiplets
+0.82–0.94; on Llama HBM4 0.93 at 2k, 1.58–1.64 from 8k [model]. Reading: the HBM4 advantage is a long-context,
+high-per-user-speed advantage; at short chat contexts and low speeds it is near parity. Traffic adjustments at speeds other
+than 35 tok/s are not measured.

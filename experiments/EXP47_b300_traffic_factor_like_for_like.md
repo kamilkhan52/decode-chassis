@@ -25,3 +25,8 @@ Variant B is primary (it matches the reference B300's batch). If its factor is w
 both windows, finding 2 is closed and the length-matched numbers stand. If it is higher (the B300 loses less to traffic),
 the like-for-like adjustments replace the published ones and the HBM numbers go down accordingly. If it is lower, report it
 and do not raise the published numbers (asymmetric rule, vault Decisions 11 Dec 23:10).
+
+## Deviation (2026-12-12 00:20 PT, before any factor was computed)
+The B300 table's mean-length control on the chat window climbed past the table's batch grid (concurrency 2,956 > 1.3 × the
+model's capacity-bound batch) and AISim's grouped table pass failed, as in EXP45 arm B. The runner now uses EXP45 arm C's
+crash-as-failure rule (and EXP46's refusal rule); finished runs are reused.

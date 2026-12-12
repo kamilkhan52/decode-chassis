@@ -1,30 +1,5 @@
-{"run": "B_b300_slowest_bltraceA_c875", "concurrency": 875, "median_tpot_ms": 21.558753439394, "p90_tpot_ms": 22.009478692308033, "output_tok_s": 40234.929456293125, "window_share": 0.720207612161903, "wholerun_tok_s": 33176.3505250216, "wholerun_median_tpot_ms": 21.51145445038178}
-{"run": "B_b300_slowest_bltraceA_c1313", "concurrency": 1313, "median_tpot_ms": 25.501070687163377, "p90_tpot_ms": 25.937787816708113, "output_tok_s": 51401.13149724995, "window_share": 0.6593931633374324, "wholerun_tok_s": 39597.870229834836, "wholerun_median_tpot_ms": 25.344858601010102}
-{"run": "B_b300_slowest_bltraceA_c1970", "concurrency": 1970, "median_tpot_ms": 31.871428593076736, "p90_tpot_ms": 32.45553283165477, "output_tok_s": 62062.43117899919, "window_share": 0.5899348803366862, "wholerun_tok_s": 44123.60474689983, "wholerun_median_tpot_ms": 31.718971135964846}
-{"run": "B_b300_slowest_bltraceA_c1641", "concurrency": 1641, "median_tpot_ms": 28.684839948770776, "p90_tpot_ms": 29.27000927011517, "output_tok_s": 57207.71781690955, "window_share": 0.6233851990831775, "wholerun_tok_s": 42273.08250157225, "wholerun_median_tpot_ms": 28.578165699999953}
-{"run": "B_b300_slowest_bltraceA_c1477", "concurrency": 1477, "median_tpot_ms": 27.061877968749986, "p90_tpot_ms": 27.89714772727265, "output_tok_s": 54216.51000602779, "window_share": 0.6418070462353305, "wholerun_tok_s": 40965.32470185834, "wholerun_median_tpot_ms": 26.974467906493917}
-{"run": "B_b300_slowest_bltraceA_c1559", "concurrency": 1559, "median_tpot_ms": 27.770812898037484, "p90_tpot_ms": 28.582138816874377, "output_tok_s": 55885.580657148435, "window_share": 0.6295184526087828, "wholerun_tok_s": 41602.2600143518, "wholerun_median_tpot_ms": 27.57843564181343}
-{"run": "B_b300_slowest_bltraceA_c1600", "concurrency": 1600, "median_tpot_ms": 28.260585518927595, "p90_tpot_ms": 28.677461364444785, "output_tok_s": 56554.480653946724, "window_share": 0.6265767333970474, "wholerun_tok_s": 41937.880563156425, "wholerun_median_tpot_ms": 28.12915606785721}
-B bltraceA|trace {'concurrency': 1600, 'output_tok_s': 56554.480653946724, 'median_tpot_ms': 28.260585518927595, 'window_share': 0.6265767333970474}
 {"run": "B_b300_slowest_bltraceA_mean_c875", "concurrency": 875, "median_tpot_ms": 19.61595214457832, "p90_tpot_ms": 19.61864746506026, "output_tok_s": 44144.68207002182, "window_share": 0.711095677406452, "wholerun_tok_s": 43537.899890608955, "wholerun_median_tpot_ms": 19.61513620963857}
 {"run": "B_b300_slowest_bltraceA_mean_c1313", "concurrency": 1313, "median_tpot_ms": 22.769733983132546, "p90_tpot_ms": 22.77377314457834, "output_tok_s": 57077.50255946084, "window_share": 0.7171796555866353, "wholerun_tok_s": 56134.84524559814, "wholerun_median_tpot_ms": 22.768880043373546}
 {"run": "B_b300_slowest_bltraceA_mean_c1970", "concurrency": 1970, "median_tpot_ms": 27.804872424096285, "p90_tpot_ms": 27.809271749397524, "output_tok_s": 70331.92747659578, "window_share": 0.726263829636078, "wholerun_tok_s": 69023.83920322917, "wholerun_median_tpot_ms": 27.803687245783035}
-Traceback (most recent call last):
-  File "/Users/kamil/decode-chassis/tools/exp47_b300_table.py", line 106, in <module>
-    main()
-  File "/Users/kamil/decode-chassis/tools/exp47_b300_table.py", line 91, in main
-    r = rp.goodput(str(p), tr, mean, c0, include_runs=True)
-  File "/Users/kamil/decode-chassis/tools/exp13_replay.py", line 187, in goodput
-    lo, hi = (n, None) if ok(n) else (lo, n)
-  File "/Users/kamil/decode-chassis/tools/exp13_replay.py", line 178, in <lambda>
-    ok = lambda c: at(c)["median_tpot_ms"] <= TPOT_MS
-  File "/Users/kamil/decode-chassis/tools/exp13_replay.py", line 176, in at
-    seen[c] = part_b(target, trace, [c], mean)[0]
-  File "/Users/kamil/decode-chassis/tools/exp13_replay.py", line 158, in part_b
-    r = run(name, config(dec, src, conc, n_req))
-  File "/Users/kamil/decode-chassis/tools/exp13_replay.py", line 91, in run
-    raise RuntimeError(f"{name}: exit {p.returncode}: {p.stderr[-1500:]}")
-RuntimeError: B_b300_slowest_bltraceA_mean_c2956: exit 1: resolve_attention_lane_order: unknown backend 'trtllm' — no framework defaults available
-aisim predict failed: RuntimeError: AISim replay failed: engine error: generalized engine worker 0 is now poisoned because a rank may have been partially mutated: pricing the attention-DP group pass: external iteration prediction failed: chassis_table: grouped pass outside the upper table bounds
-aisim: execution process exited with status 1
-
+{"run": "B_b300_slowest_bltraceA_mean_c2216", "concurrency": 2216, "median_tpot_ms": 29.713892310843256, "p90_tpot_ms": 29.718983703614327, "output_tok_s": 74038.30362637942, "window_share": 0.7296096326359157, "wholerun_tok_s": 72636.2477196784, "wholerun_median_tpot_ms": 29.712937371084386}
+{"run": "B_b300_slowest_bltraceA_mean_c2093", "concurrency": 2093, "median_tpot_ms": 28.75928814698797, "p90_tpot_ms": 28.764197426506055, "output_tok_s": 72246.37939113347, "window_share": 0.7280174512894475, "wholerun_tok_s": 70887.25912356668, "wholerun_median_tpot_ms": 28.75830697831326}

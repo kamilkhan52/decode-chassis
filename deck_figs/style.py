@@ -30,6 +30,8 @@ RED = "#e34948"       # loss, risk, thresholds
 VIOLET = "#6250d6"    # search track
 TEAL = "#1f8a84"      # NAND
 AMBER = "#e9a23b"     # highlight / interim
+HBM = "#a23b8c"       # chassis designs with HBM stacks per chip (r24: amber read as the GPU orange)
+HBM_L = "#e8cfe1"
 BLUE_L = "#cfe0f5"
 ORANGE_L = "#fadccd"
 

@@ -228,3 +228,18 @@ traffic, HBM3E per chip reaches about parity with an HGX B300 per four-year $ (1
 0.86–0.95× at 0.65; 0.78–0.96× if the B300's simulated traffic loss is set to zero. Against 0.66× on DeepSeek-R1.**
 Parity, not lower cost: the research question's "match at lower cost" holds only at the optimistic margin on Qwen3-class
 (grouped-query attention, 22B active) models.
+
+## Amendment B (registered 2026-12-11 23:20 PT, before any 24k-window run): arm C, 24,000-request Bailian windows
+Why: HBM4, the design the decision rule names, never qualified (steady-window share 0.19–0.40 on Mooncake, 0.34–0.36 on the
+8k Bailian windows; it holds ~850–1,100 sequences). Ramp-up and drain take about the same time whatever the window length, so
+tripling the request count should lift the share to about 0.6 [estimate: 3 × 0.35 ÷ (3 × 0.35 + 0.65)].
+Method: the first 24,000 rows of the same cleaned Bailian CSVs (`~/vidur-rl-explain/vidur-rl/data/cleantrace/`), converted
+with the same converter at scale 1 (`~/vidur-rl-aisim/tools/window_to_mooncake.py`), checked to match the 8k windows' first
+8,000 rows byte for byte. The B300 (EXP17 settings, DEP8, FP8) is replayed on the same windows, real and mean-length, starting
+at concurrency 256 (EXP20's start); its traffic factor = real ÷ mean goodput, and it must itself spend ≥ 0.5 of the run in the
+steady window. Chassis: the three EXP45 seeds, slowest-group mode only (the mode the rule uses), with the crash-as-failure
+deviation for all three families (stated before the run; it changes nothing where AISim does not crash). Same score
+(steady Qwen3 ratio, serving term off × slowest adjustment) and the same qualification rule (both cells ≥ 0.5 window share).
+Decision rule (unchanged, applied to arm C): HBM4 ≥ 1.0× on both windows, both qualifying → supports "yes for Qwen3-class
+models" (still subject to the seller's-margin condition found by the review); < 0.9× on both → refutes; otherwise not settled.
+Runner: `tools/exp45_qwen_replay.py --armC` (B300 rows first, `results/EXP45/armC_gpu.json`). Budget ≤ 6 CPU-h, one process.

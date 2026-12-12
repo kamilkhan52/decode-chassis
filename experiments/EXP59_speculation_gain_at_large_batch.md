@@ -35,3 +35,40 @@ contains the shortfall; the chassis side does not. Whether the chassis should sh
 4. A fresh adversarial review reads the note and results before any headline changes; the deck gets the diagnostic figure.
 
 Budget < 0.1 CPU-h, 0 GPU. Runner `tools/exp59_spec_gain.py` → `results/EXP59/`.
+
+## Result (2026-12-12 03:45 PT; fresh review pending)
+[model against measured; `results/EXP59/spec_gain.json`, `applied_bound.json`; runner `tools/exp59_spec_gain.py`; figure
+`deck_figs/exp59_spec_shortfall.py`.]
+- **Step 1, where the shortfall is (Blackwell parts, 8k/1k, model gain ÷ measured gain by batch per GPU < 2 / 2–20 / 20–80 / ≥ 80;
+  median over groups):** DeepSeek on Dynamo + TensorRT-LLM 1.07 / 1.02 / 0.98 / 0.89 (5–8 groups): **no shortfall; at the largest
+  batch the measured gain is larger than modelled**. DeepSeek on Dynamo + SGLang 1.12 / 1.14 / 1.14 / 1.06 (2 groups).
+  **Qwen3.5 on TensorRT-LLM 0.99 / 1.03 / 1.24 / 1.26 (1 group, GB300 FP4: the group behind the 1.33 factor); Qwen3.5 on SGLang
+  1.07 / 1.22 / 1.58 / 1.47 (2 groups).** The shortfall is a Qwen3.5 effect (larger in SGLang), not a general property of
+  speculation at large batch.
+- **Step 2, mechanism test on the Qwen3.5 GB300 TensorRT-LLM FP4 group (batch per GPU ≥ 20):** plain runs are predicted 36 % slow,
+  speculative runs 9 % slow. Refit on the plain runs: (M) memory efficiency × 1.91 → speculative runs predicted ÷ measured **0.846**;
+  (F) fixed times need ÷ 20 (implausible) → 0.835; (C) compute and (A) attention efficiency cannot bring the plain error to
+  zero. **No variant closes it within ±10 %: residual r = 1.18** (1.25 with no refit). With the draft depth forced to 1 the (M)
+  refit predicts the speculative runs within 2 % (0.985; depth 2: 0.865, depth 3: 0.846), and the acceptance that would explain
+  the large-batch runs is 0.52 against 0.73 at small batch. SGLang's Qwen3.5 groups keep 0.72 / 0.67 after the refit (0.84 /
+  0.83 at depth 1). DeepSeek TensorRT-LLM groups after an (M) or (F) refit: 1.01–1.21 (the model is, if anything, slow).
+- **Step 3, by the rule fixed above:** r > 1.10 → a new bound, "the chassis shares the shortfall" = primary ÷ 1.18, beside the
+  primary (which does not move here):
+
+  | Qwen3-235B, chat / coding | Primary (EXP57) | Chassis shares the shortfall (÷ 1.18) | B300 with R1's uplift (existing bound) |
+  |---|---|---|---|
+  | HBM4 per chip | 0.97 / 1.08 | **0.82 / 0.91** | 0.83 / 0.92 |
+  | HBM3E per chip | 0.89 / 1.11 | **0.76 / 0.94** | 0.77 / 0.95 |
+  | GDDR7 via chiplets | 0.70 / 0.86 | **0.59 / 0.73** | 0.60 / 0.74 |
+
+- **Reading [estimate, reasoning].** The 1.33 factor = the Qwen family's plain uplift (1.60, like R1's 1.55) × this shortfall.
+  Three candidate causes remain and the data cannot separate them: (a) the public Qwen3.5 runs used a shallow draft depth at
+  high concurrency (the depth-1 fit); (b) Qwen3.5's recurrent linear-attention layers (three of every four) make each extra
+  verified token costly, which Qwen3-235B (ordinary attention) would not share; (c) a serving-software cost per verified token,
+  which a chassis would share. Under (a) and (b) a tuned B300 on Qwen3-235B gains in full, as DeepSeek's does on the same
+  software, so the fair reference is the R1-uplift bound; under (c) the chassis pays r too. **Each of the three puts the Qwen3
+  comparison at 0.82–0.92 for HBM4, not 0.97–1.08.** The primary would be the right number only if the shortfall were a property
+  of the GPU hardware that the chassis lacks (uplift sitting in the memory reads), and that variant (M) failed its test.
+- DeepSeek-R1: the draft path is right to within about 10 % on the best public software; R1's result (refuted) is unchanged.
+  Llama-70B with speculation (EXP53) uses the same path on both sides with a plain-calibrated B300, so it corresponds to the
+  "gains in full" reading already.

@@ -1,0 +1,47 @@
+{
+ "rule": "median TPOT <= 1000/u and steady-window p99 TTFT <= 2 s (EXP51)",
+ "families": {
+  "hbm4": {
+   "bltraceA": {
+    "applied": 0.9310707972337527,
+    "qualified": true,
+    "chassis_factor": 0.902200280116958,
+    "steady": 0.9087
+   },
+   "blcoder": {
+    "applied": 1.0618961944606287,
+    "qualified": true,
+    "chassis_factor": 0.6882796311277476,
+    "steady": 1.4674
+   }
+  },
+  "hbm3e": {
+   "bltraceA": {
+    "applied": 1.1427528404943221,
+    "qualified": true,
+    "chassis_factor": 0.9244100457696633,
+    "steady": 1.0885
+   },
+   "blcoder": {
+    "applied": 1.063176606604681,
+    "qualified": true,
+    "chassis_factor": 0.9501074370468472,
+    "steady": 1.0643
+   }
+  },
+  "gddr7_fanout": {
+   "bltraceA": {
+    "applied": 0.8359671264276951,
+    "qualified": true,
+    "chassis_factor": 0.922069911576617,
+    "steady": 0.7983
+   },
+   "blcoder": {
+    "applied": 0.7903523838391053,
+    "qualified": true,
+    "chassis_factor": 0.95443515548235,
+    "steady": 0.7876
+   }
+  }
+ }
+}

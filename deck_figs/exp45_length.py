@@ -21,7 +21,9 @@ def main(name="exp45_length"):
     lp = RES / "EXP46" / "length_rescore.json"
     if lp.exists():
         la = json.loads((RES / "EXP47" / "llama_table.json").read_text())["applied"]   # EXP47 amendment A rule
-        e49 = RES / "EXP49" / "applied_p90_2000.json"       # EXP49 (12 Dec): TTFT-limited goodput, all Llama cells
+        e49 = RES / "EXP51" / "applied_llama.json"          # EXP51 (12 Dec): steady-window p99 TTFT rule (replaces EXP49's)
+        if not e49.exists():
+            e49 = RES / "EXP49" / "applied_p90_2000.json"   # EXP49 (12 Dec): TTFT-limited goodput, all Llama cells
         if e49.exists():
             la = {k: {tr: (v if v["qualified"] else None) for tr, v in row.items()}
                   for k, row in json.loads(e49.read_text())["families"].items()}

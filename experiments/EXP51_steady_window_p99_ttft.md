@@ -25,3 +25,21 @@ cell or any applied number, in particular the queue-limited Llama HBM4 coding va
 - If every TPOT-bound cell keeps its concurrency within the bisection tolerance (3 %) and no applied number moves by more than
   5 %, the EXP49 rule stands and the new one is recorded as a check.
 - Otherwise the steady-window p99 rule replaces it (closer to MLPerf), and the changed numbers go to the deck.
+
+## Result (2026-12-12 01:48 PT)
+All 40 cells rerun in fresh folders [sim, `results/EXP51/cells.json`, comparison and applied numbers `results/EXP51/applied.json`].
+Every TPOT-bound cell keeps its concurrency exactly (B300 in AISim and as our tables, HBM3E, chiplets, all Qwen3 cells;
+steady-window p99 TTFT 0.11–0.34 s at the selected points). Only HBM4's queue-limited Llama cells move: chat trace 1,059 → 946,
+coding trace 440 → 340, coding control 705 → 660. Applied numbers (÷ HGX B300 per four-year $, margin 0.5, length-matched,
+asymmetric rule):
+
+| | before (EXP49 rule) | steady-window p99 rule |
+|---|---|---|
+| Llama HBM4 per chip, chat / coding | 0.94 / 1.25 | **0.93 / 1.06** |
+| Llama HBM3E, chiplets | 1.14 / 1.06, 0.84 / 0.79 | unchanged |
+| Qwen3 (35 tok/s), all three designs | 1.11 / 1.52 (HBM4) etc. | unchanged |
+
+**Decision rule: an applied number moved by more than 5 % (Llama HBM4 coding −15 %), so the steady-window p99 rule replaces
+EXP49's** (it is also the MLPerf form). EXP46's rule on HBM4 (≥ 1.0 on both windows) stays not settled (0.93 / 1.06). HBM4 on
+dense Llama is at about parity: its nine one-chip replicas run out of KV capacity, and with a strict first-token limit the
+queueing costs it most on long coding requests. No other number on the deck changes. Compute ~0.4 CPU-h, 0 GPU.

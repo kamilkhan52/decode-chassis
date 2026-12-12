@@ -247,3 +247,10 @@ Qwen3 coding / chat, HBM4 per chip **1.52 / 1.11 at 35, 1.40 / 1.20 at 50, 1.49 
 per-layer time); at 50–75 tok/s the lead depends on that fixed time (HBM4 coding 1.00–1.49 at 50, chat 0.85–1.20; sensitivity
 D, `results/EXP50/fixed_time.json`). Context length is what moves its lead most (1.06× at 2k → 1.6–1.9× from 8k, steady model).
 HBM3E per chip is at parity only at 35 tok/s and loses above it. Open: a measured B300 Qwen3 point above 35 tok/s.
+
+## Llama after EXP51 (2026-12-12 01:48): steady-window p99 first-token rule
+The MLPerf-form limit (p99 TTFT ≤ 2 s over the steady window) replaces EXP49's whole-run p90. It changes nothing on Qwen3 or
+R1-derived numbers and no TPOT-bound cell; **Llama HBM4 per chip becomes 0.93 chat / 1.06 coding** (was 0.94 / 1.25), HBM3E
+1.14 / 1.06 and chiplets 0.84 / 0.79 unchanged. Whole request with GPU prefill: HBM4 Llama 0.98–0.99 / 1.01–1.02
+[sim × model, `results/EXP51/`, `results/PHASE7/whole_request.json`]. On dense Llama-70B no design is clearly ahead of the B300:
+HBM3E per chip leads on chat (1.14), HBM4 and HBM3E are at about parity on coding (1.06).

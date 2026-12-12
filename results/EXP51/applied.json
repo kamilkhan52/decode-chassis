@@ -1,0 +1,380 @@
+{
+ "compare": {
+  "L_gpu_tp2|bltraceA|trace": {
+   "old": 1275,
+   "new": 1275,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 314.808272999966
+  },
+  "L_gpu_tp2|bltraceA|synthetic": {
+   "old": 1506,
+   "new": 1506,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 139.96295300003112
+  },
+  "L_gpu_tp2|blcoder|trace": {
+   "old": 741,
+   "new": 741,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 340.22346799913794
+  },
+  "L_gpu_tp2|blcoder|synthetic": {
+   "old": 831,
+   "new": 831,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 196.41613899978984
+  },
+  "L_hbm4|bltraceA|trace": {
+   "old": 1059,
+   "new": 946,
+   "rel": -0.10670443814919739,
+   "win_p99_ttft_ms": 1907.223973399843
+  },
+  "L_hbm4|bltraceA|synthetic": {
+   "old": 1149,
+   "new": 1149,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 129.7590166000009
+  },
+  "L_hbm4|blcoder|trace": {
+   "old": 440,
+   "new": 340,
+   "rel": -0.2272727272727273,
+   "win_p99_ttft_ms": 1161.064719005255
+  },
+  "L_hbm4|blcoder|synthetic": {
+   "old": 705,
+   "new": 660,
+   "rel": -0.06382978723404253,
+   "win_p99_ttft_ms": 183.55759179990855
+  },
+  "L_hbm3e|bltraceA|trace": {
+   "old": 501,
+   "new": 501,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 312.7263720029732
+  },
+  "L_hbm3e|bltraceA|synthetic": {
+   "old": 544,
+   "new": 544,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 136.5349589999969
+  },
+  "L_hbm3e|blcoder|trace": {
+   "old": 372,
+   "new": 372,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 340.1016029927414
+  },
+  "L_hbm3e|blcoder|synthetic": {
+   "old": 393,
+   "new": 393,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 203.5469038002193
+  },
+  "L_gddr7_fanout|bltraceA|trace": {
+   "old": 442,
+   "new": 442,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 312.9282289998373
+  },
+  "L_gddr7_fanout|bltraceA|synthetic": {
+   "old": 480,
+   "new": 480,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 135.0010919999986
+  },
+  "L_gddr7_fanout|blcoder|trace": {
+   "old": 333,
+   "new": 333,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 339.9655339946039
+  },
+  "L_gddr7_fanout|blcoder|synthetic": {
+   "old": 347,
+   "new": 347,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 193.92303400000674
+  },
+  "L_b300_table|bltraceA|trace": {
+   "old": 1299,
+   "new": 1299,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 315.26855500038073
+  },
+  "L_b300_table|bltraceA|synthetic": {
+   "old": 1470,
+   "new": 1470,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 138.36493900000642
+  },
+  "L_b300_table|blcoder|trace": {
+   "old": 842,
+   "new": 842,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 339.11182079633
+  },
+  "L_b300_table|blcoder|synthetic": {
+   "old": 911,
+   "new": 911,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 196.00281299994094
+  },
+  "Q_gpu|bltraceA|trace": {
+   "old": 469,
+   "new": 469,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 314.0183580000303
+  },
+  "Q_gpu|bltraceA|synthetic": {
+   "old": 565,
+   "new": 565,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 112.81276400000206
+  },
+  "Q_gpu|blcoder|trace": {
+   "old": 312,
+   "new": 312,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 341.6899039999116
+  },
+  "Q_gpu|blcoder|synthetic": {
+   "old": 397,
+   "new": 397,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 221.91380499998922
+  },
+  "Q_hbm4|bltraceA|trace": {
+   "old": 1099,
+   "new": 1099,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 313.95339400001103
+  },
+  "Q_hbm4|bltraceA|synthetic": {
+   "old": 1215,
+   "new": 1215,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 112.8939160000009
+  },
+  "Q_hbm4|blcoder|trace": {
+   "old": 809,
+   "new": 809,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 343.46392600017134
+  },
+  "Q_hbm4|blcoder|synthetic": {
+   "old": 919,
+   "new": 919,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 194.29043100003037
+  },
+  "Q_hbm3e|bltraceA|trace": {
+   "old": 719,
+   "new": 719,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 314.4149679999973
+  },
+  "Q_hbm3e|bltraceA|synthetic": {
+   "old": 928,
+   "new": 928,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 114.02423300000373
+  },
+  "Q_hbm3e|blcoder|trace": {
+   "old": 445,
+   "new": 445,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 341.6513070000801
+  },
+  "Q_hbm3e|blcoder|synthetic": {
+   "old": 551,
+   "new": 551,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 194.51190100001986
+  },
+  "Q_gddr7_fanout|bltraceA|trace": {
+   "old": 602,
+   "new": 602,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 314.48282800000743
+  },
+  "Q_gddr7_fanout|bltraceA|synthetic": {
+   "old": 804,
+   "new": 804,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 114.36839299999701
+  },
+  "Q_gddr7_fanout|blcoder|trace": {
+   "old": 356,
+   "new": 356,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 342.5262300000759
+  },
+  "Q_gddr7_fanout|blcoder|synthetic": {
+   "old": 454,
+   "new": 454,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 194.76457099999243
+  },
+  "Q_b300_table|bltraceA|trace": {
+   "old": 1600,
+   "new": 1600,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 314.0188299999936
+  },
+  "Q_b300_table|bltraceA|synthetic": {
+   "old": 2062,
+   "new": 2062,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 115.26248000000487
+  },
+  "Q_b300_table|blcoder|trace": {
+   "old": 929,
+   "new": 929,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 342.1398619999818
+  },
+  "Q_b300_table|blcoder|synthetic": {
+   "old": 1121,
+   "new": 1121,
+   "rel": 0.0,
+   "win_p99_ttft_ms": 194.1878699999943
+  }
+ },
+ "llama": {
+  "hbm4": {
+   "bltraceA": {
+    "chassis_factor": 0.902200280116958,
+    "gpu_factor": 0.851597706146732,
+    "table_factor": 0.8805231535324965,
+    "steady": 0.9087,
+    "qualified": true,
+    "applied": 0.9310707972337527,
+    "before": 0.9440482278508422,
+    "change": -0.01374657589965822
+   },
+   "blcoder": {
+    "chassis_factor": 0.6882796311277476,
+    "gpu_factor": 0.9097557839261431,
+    "table_factor": 0.9511113571980161,
+    "steady": 1.4674,
+    "qualified": true,
+    "applied": 1.0618961944606287,
+    "before": 1.2472112329787919,
+    "change": -0.14858352267687958
+   }
+  },
+  "hbm3e": {
+   "bltraceA": {
+    "chassis_factor": 0.9244100457696633,
+    "gpu_factor": 0.851597706146732,
+    "table_factor": 0.8805231535324965,
+    "steady": 1.0885,
+    "qualified": true,
+    "applied": 1.1427528404943221,
+    "before": 1.1427528404943221,
+    "change": 0.0
+   },
+   "blcoder": {
+    "chassis_factor": 0.9501074370468472,
+    "gpu_factor": 0.9097557839261431,
+    "table_factor": 0.9511113571980161,
+    "steady": 1.0643,
+    "qualified": true,
+    "applied": 1.063176606604681,
+    "before": 1.063176606604681,
+    "change": 0.0
+   }
+  },
+  "gddr7_fanout": {
+   "bltraceA": {
+    "chassis_factor": 0.922069911576617,
+    "gpu_factor": 0.851597706146732,
+    "table_factor": 0.8805231535324965,
+    "steady": 0.7983,
+    "qualified": true,
+    "applied": 0.8359671264276951,
+    "before": 0.8359671264276951,
+    "change": 0.0
+   },
+   "blcoder": {
+    "chassis_factor": 0.95443515548235,
+    "gpu_factor": 0.9097557839261431,
+    "table_factor": 0.9511113571980161,
+    "steady": 0.7876,
+    "qualified": true,
+    "applied": 0.7903523838391053,
+    "before": 0.7903523838391053,
+    "change": 0.0
+   }
+  }
+ },
+ "qwen": {
+  "hbm4": {
+   "bltraceA": {
+    "chassis_factor": 0.8992320856351458,
+    "gpu_factor": 0.8360794081785594,
+    "table_factor": 0.7877492485051827,
+    "steady": 1.0285,
+    "qualified": true,
+    "applied": 1.106187033227623,
+    "before": 1.106187033227623,
+    "change": 0.0
+   },
+   "blcoder": {
+    "chassis_factor": 0.8888300385469872,
+    "gpu_factor": 0.7938690287881317,
+    "table_factor": 0.8456294348889694,
+    "steady": 1.4493,
+    "qualified": true,
+    "applied": 1.5233402737870472,
+    "before": 1.5233402737870472,
+    "change": 0.0
+   }
+  },
+  "hbm3e": {
+   "bltraceA": {
+    "chassis_factor": 0.7731541676216089,
+    "gpu_factor": 0.8360794081785594,
+    "table_factor": 0.7877492485051827,
+    "steady": 1.0157,
+    "qualified": true,
+    "applied": 0.9392561045894761,
+    "before": 0.9392561045894761,
+    "change": 0.0
+   },
+   "blcoder": {
+    "chassis_factor": 0.8153285845582534,
+    "gpu_factor": 0.7938690287881317,
+    "table_factor": 0.8456294348889694,
+    "steady": 1.1136,
+    "qualified": true,
+    "applied": 1.0736971471236503,
+    "before": 1.0736971471236503,
+    "change": 0.0
+   }
+  },
+  "gddr7_fanout": {
+   "bltraceA": {
+    "chassis_factor": 0.7539726380945393,
+    "gpu_factor": 0.8360794081785594,
+    "table_factor": 0.7877492485051827,
+    "steady": 0.8197,
+    "qualified": true,
+    "applied": 0.7392017616992935,
+    "before": 0.7392017616992935,
+    "change": 0.0
+   },
+   "blcoder": {
+    "chassis_factor": 0.7890626062944479,
+    "gpu_factor": 0.7938690287881317,
+    "table_factor": 0.8456294348889694,
+    "steady": 0.871,
+    "qualified": true,
+    "applied": 0.8127360540290355,
+    "before": 0.8127360540290355,
+    "change": 0.0
+   }
+  }
+ }
+}

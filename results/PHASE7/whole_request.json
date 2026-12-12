@@ -56,9 +56,9 @@
   "prefill_flops_per_out_tok": 733319269454.7693,
   "designs": {
    "hbm4": {
-    "decode_only": 0.9440482278508422,
-    "whole_low_eff": 0.9910720431697606,
-    "whole_high_eff": 0.9829538996769916
+    "decode_only": 0.9310707972337527,
+    "whole_low_eff": 0.9888727422720675,
+    "whole_high_eff": 0.9787975690630929
    },
    "hbm3e": {
     "decode_only": 1.1427528404943221,
@@ -81,9 +81,9 @@
   "prefill_flops_per_out_tok": 1075208149516.8644,
   "designs": {
    "hbm4": {
-    "decode_only": 1.2472112329787919,
-    "whole_low_eff": 1.045934800187865,
-    "whole_high_eff": 1.0852813168859892
+    "decode_only": 1.0618961944606287,
+    "whole_low_eff": 1.0130838729223588,
+    "whole_high_eff": 1.0236547729514707
    },
    "hbm3e": {
     "decode_only": 1.063176606604681,

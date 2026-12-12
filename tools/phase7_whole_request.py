@@ -30,7 +30,9 @@ def main():
     ll = json.loads((ROOT / "results/EXP46/length_rescore.json").read_text())["families"]
     lr = json.loads((ROOT / "results/EXP45/length_rescore.json").read_text())["families"]
     la = json.loads((ROOT / "results/EXP47/llama_table.json").read_text())["applied"]
-    e49 = ROOT / "results/EXP49/applied_p90_2000.json"          # EXP49 (12 Dec): TTFT-limited goodput + extended tables
+    e49 = ROOT / "results/EXP51/applied_llama.json"             # EXP51 (12 Dec): steady-window p99 TTFT rule
+    if not e49.exists():
+        e49 = ROOT / "results/EXP49/applied_p90_2000.json"      # EXP49 (12 Dec): TTFT-limited goodput + extended tables
     if e49.exists():
         la = {f: {tr: v for tr, v in row.items() if v["qualified"]}
               for f, row in json.loads(e49.read_text())["families"].items()}

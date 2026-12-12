@@ -1,0 +1,43 @@
+traffic:
+  source:
+    type: "trace"
+    format: "mooncake"
+    paths: ["/Users/kamil/decode-chassis/results/EXP45/armC_traces/coder_0_24000.jsonl"]
+    block_size: 64
+  load:
+    type: "concurrency"
+    concurrency: 362
+  stop:
+    max_virtual_time_seconds: 1000000.0
+engine:
+  model: "nvidia/Llama-3.1-70B-Instruct-FP8"
+  hardware: "b300_sxm"
+  backend: "trtllm"
+  backend_version: "1.4.0rc2"
+  mode: "disaggregated"
+  kv_transfer:
+    bytes_per_token: 163840
+    bandwidth_gb_per_second: 400
+  workers:
+    prefill:
+      parallelism:
+        tensor: 8
+        moe_expert: 8
+        replicas: 32
+    decode:
+      parallelism:
+        tensor: 1
+        replicas: 3
+      scheduler:
+        max_sequences: 362
+        max_batched_tokens: 8192
+      kv_cache:
+        block_size: 64
+        prefix_caching: false
+        bytes_per_token: 163840
+        capacity:
+          type: "fixed"
+          bytes: 447847464960
+      timing:
+        type: "chassis_table"
+        chassis_table_path: "/Users/kamil/decode-chassis/results/EXP51/L_hbm3e/t_slowest.provider.json"

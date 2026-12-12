@@ -3,8 +3,8 @@ Left: time per output token on an 8-GPU B200 server running Llama-3.3-70B FP8 wi
 by tensor-parallel width: InferenceX measured [measured, public benchmark] against our step model with overheads fitted on
 DeepSeek-R1 and with overheads refitted on the Llama runs [model] (results/EXP52/points.json).
 Right: Llama-3.1-70B FP8 decode tokens/s per GPU at 35 tok/s per user, coding-window lengths (5,836 in / 796 out):
-the Llama-calibrated model alone, the old reference (R1-fitted model × R1's measured ÷ model factor), and the reference
-now used (Llama-calibrated model × R1's factor) (results/EXP52/refs.json). Run: python3 -B deck_figs/exp52_llama_check.py
+the Llama-calibrated model alone (the central reference after the review), the old reference (R1-fitted model × R1's
+measured ÷ model factor), and the GPU-favourable bound (Llama-calibrated model × R1's factor) (results/EXP52/refs.json). Run: python3 -B deck_figs/exp52_llama_check.py
 """
 import json
 
@@ -34,9 +34,9 @@ def main(name="exp52_llama_check"):
     from matplotlib.patches import Patch
     a.legend(handles=[Patch(facecolor=c, edgecolor=ORANGE, hatch=h, linewidth=2, label=l) for _, l, c, h in series],
              loc="upper right", fontsize=18, frameon=False)
-    labs = ["Llama-fitted\nmodel alone", "old reference", "reference\nnow used"]
+    labs = ["Llama-fitted\nmodel (used)", "old: R1-fitted\n× R1 uplift", "bound: Llama-\nfitted × R1 uplift"]
     vals = [rf["C_trt"] / 8, rf["A"] / 8, rf["reference"] / 8]
-    for i, (val, col, hatch) in enumerate(zip(vals, [ORANGE_L, "white", ORANGE], [None, "//", None])):
+    for i, (val, col, hatch) in enumerate(zip(vals, [ORANGE, "white", ORANGE_L], [None, "//", "xx"])):
         b.bar(i, val, 0.62, color=col, edgecolor=ORANGE, linewidth=2, hatch=hatch)
         b.text(i, val + 60, f"{val:,.0f}", ha="center", va="bottom", fontsize=22, color=INK)
     b.set_xticks(range(3), labs, fontsize=20)

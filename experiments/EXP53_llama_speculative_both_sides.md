@@ -29,7 +29,7 @@ and in which direction?
 
 Budget: < 0.2 CPU-h (evaluator calls). Runner `tools/exp53_llama_spec.py` → `results/EXP53/`.
 
-## Result (preliminary, 2026-12-12 02:32 PT; Fable review running)
+## Result (preliminary, 2026-12-12 02:31 PT; Fable review running)
 **Llama, as preregistered** (EXP52's 02:25 reference rule, chassis 53 µs) [model × sim, `results/EXP53/spec.json`]: the B300
 reference rises ×1.16 (chat) / ×1.74 (coding) at 35 tok/s and ×1.60 / ×2.15 at 50 (α 0.708; the B300 moves to TP1 with
 d = 1–2). Applied at α 0.6 / 0.708 / 0.8: HBM4 −8 to −13 % (chat) and −29 to −36 % (coding) at 35, −33 to −47 % at 50; HBM3E

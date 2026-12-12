@@ -3,7 +3,8 @@
 9-14k tokens in; results/EXP45/length_rescore.json r1.length_matched), Qwen3-235B Bailian chat (2.2k in) and coding (5.8k in)
 (24k-request windows, arm C rows of the same file), and Llama-3.1-70B chat and coding if results/EXP46/length_rescore.json
 exists (qualified windows only; others labelled 'not steady'); Llama from results/EXP52/applied.json (B300
-reference calibrated on public Llama runs, 12 Dec) when present. [model x sim]  Run: python3 -B deck_figs/exp45_length.py
+reference calibrated on public Llama runs, 12 Dec): bars = results/EXP52/central.json applied_central,
+dark ticks = applied_gpu_favourable (B300 with DeepSeek-R1's measured / model factor borrowed). [model x sim]  Run: python3 -B deck_figs/exp45_length.py
 """
 import json
 
@@ -20,6 +21,8 @@ def main(name="exp45_length"):
               ("Qwen3 chat\n(2.2k in)", {k: ap[k]["bltraceA"]["applied"] for k, *_ in FAMS}),
               ("Qwen3 coding\n(5.8k in)", {k: ap[k]["blcoder"]["applied"] for k, *_ in FAMS})]
     lp = RES / "EXP46" / "length_rescore.json"
+    LL = (("bltraceA", "Llama-70B chat\n(2.2k in)"), ("blcoder", "Llama-70B coding\n(5.8k in)"))
+    bounds = {}
     if lp.exists():
         la = json.loads((RES / "EXP47" / "llama_table.json").read_text())["applied"]   # EXP47 amendment A rule
         e49 = RES / "EXP51" / "applied_llama.json"          # EXP51 (12 Dec): steady-window p99 TTFT rule (replaces EXP49's)
@@ -28,11 +31,13 @@ def main(name="exp45_length"):
         if e49.exists():
             la = {k: {tr: (v if v["qualified"] else None) for tr, v in row.items()}
                   for k, row in json.loads(e49.read_text())["families"].items()}
-        e52 = RES / "EXP52" / "applied.json"                # EXP52 (12 Dec): B300 reference calibrated on Llama runs
+        e52 = RES / "EXP52" / "central.json"                # EXP52 after review (12 Dec): Llama-calibrated B300, parity
         if e52.exists():
-            la = {k: {tr: dict(applied=row[f"{tr}|u35"]["applied_new"]) for tr in ("bltraceA", "blcoder")}
+            la = {k: {tr: dict(applied=row[f"{tr}|u35"]["applied_central"],
+                               bound=row[f"{tr}|u35"]["applied_gpu_favourable"]) for tr in ("bltraceA", "blcoder")}
                   for k, row in json.loads(e52.read_text())["families"].items()}
-        for tr, lab in (("bltraceA", "Llama-70B chat\n(2.2k in)"), ("blcoder", "Llama-70B coding\n(5.8k in)")):
+            bounds.update({(lab, k): la[k][tr]["bound"] for tr, lab in LL for k in la})
+        for tr, lab in LL:
             groups.append((lab, {k: (la.get(k, {}).get(tr) or {}).get("applied") for k, *_ in FAMS}))
     fig, ax = plt.subplots(figsize=(17.0, 5.6))
     w = 0.26
@@ -43,6 +48,9 @@ def main(name="exp45_length"):
             if v:
                 ax.bar(x, v, w * 0.92, color=col, edgecolor=HBM if "hbm" in k else BLUE, linewidth=2)
                 ax.text(x, v + 0.03, f"{v:.2f}", ha="center", va="bottom", fontsize=18, color=INK)
+                bd = bounds.get((lab, k))
+                if bd:
+                    ax.plot([x - w * 0.42, x + w * 0.42], [bd, bd], color=INK, lw=4, solid_capstyle="butt")
             else:
                 ax.text(x, 0.05, "not\nsteady", ha="center", va="bottom", fontsize=18, color=INK, rotation=90)
     n = len(groups)
@@ -51,11 +59,14 @@ def main(name="exp45_length"):
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
     ax.set_xticks(list(range(n)) + [n - 0.1], [g[0] for g in groups] + ["HGX\nB300"], fontsize=19)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
-    ax.set_ylim(0, 2.15)
+    ax.set_ylim(0, 2.4)
     ax.set_yticks([0, 0.5, 1.0, 1.5])
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(facecolor=c, edgecolor=HBM if "hbm" in k else BLUE, linewidth=2, label=l) for k, l, c in FAMS],
-              loc="upper left", fontsize=19, ncol=3, frameon=False)
+    from matplotlib.lines import Line2D
+    hs = [Patch(facecolor=c, edgecolor=HBM if "hbm" in k else BLUE, linewidth=2, label=l) for k, l, c in FAMS]
+    if bounds:
+        hs.append(Line2D([0], [0], color=INK, lw=4, label="Llama, B300 with R1's uplift"))
+    ax.legend(handles=hs, loc="upper left", fontsize=19, ncol=4, frameon=False)
     save(fig, name)
 
 

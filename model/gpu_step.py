@@ -96,6 +96,10 @@ class Params:
     # Defaults ("", 0) leave every earlier result unchanged.
     skew_form: str = ""
     group_floor: float = 0.0
+    # EXP59 (12 Dec 2026, exploratory): with speculative drafts a recurrent (linear-attention) layer must advance its state
+    # token by token, so the state is read and written once per verified token instead of once per step. False = every
+    # result before EXP59. Only models with a recurrent state (Qwen3.5) are affected.
+    state_per_token: bool = False
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -358,7 +362,8 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
                 t_nand_lat = NT.exposed_latency(hw["kv_tier"], m["layers"])
     else:
         kv_bytes = seqs_per_group * ctx * kv_tok / min(a, m["kv_heads"])
-        kv_bytes += seqs_per_group * 2 * state_bytes_per_seq(m) / a   # recurrent state read and written each step
+        # recurrent state read and written each step (per verified token with P.state_per_token, EXP59)
+        kv_bytes += seqs_per_group * 2 * state_bytes_per_seq(m) / a * (_tok if P.state_per_token else 1)
     a_flops = T * attn_decode_flops(m, ctx) / n
     # FP8 KV on Blackwell runs FP8 attention math (TRT-LLM / FlashInfer MLA generation kernels); else BF16.
     a_rate = hw["fp8"] if (pr.kv_b == 1.0 and not hw["hopper"]) else hw["bf16"]

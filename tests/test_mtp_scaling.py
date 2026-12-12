@@ -66,3 +66,12 @@ def test_aggregated_prefill_scales_with_acceptance():
     assert abs(spec.t_prefill_share - plain.t_prefill_share * spec.accept) < 1e-12
     dis = step_time("b300", "deepseek_v3", "fp4", 8, 8, True, 64, 8704, P, draft=2)
     assert dis.t_prefill_share == 0.0
+
+
+def test_state_per_token_only_touches_recurrent_models_with_drafts():
+    """EXP59: the per-token recurrent-state charge changes nothing without drafts or for models without a state."""
+    Pon = replace(P, state_per_token=True)
+    q = ("gb300", "qwen35_397b", "fp4", 16, 16, True, 2000, 8704)
+    assert step_time(*q, Pon).t_step == pytest.approx(step_time(*q, P).t_step)
+    assert step_time(*ARGS, Pon, draft=2).t_step == pytest.approx(step_time(*ARGS, P, draft=2).t_step)
+    assert step_time(*q, Pon, draft=2).t_attn > step_time(*q, P, draft=2).t_attn

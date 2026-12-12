@@ -87,3 +87,36 @@ eight runs and 2.34 at the slowest run (concurrency 4,301, the run behind the 1.
   token; the conclusion (0.82–0.92 for HBM4 under either) is unchanged.
 - Caveat: a chunk is not always a step (one SGLang DeepSeek FP4 group reads 3.9–4.3 tokens per chunk, above any depth-3
   acceptance), so this reading is used for the TensorRT-LLM groups only.
+
+## Review and step 2c (2026-12-12 03:49 PT; `results/EXP59/review_2026-12-12.md`, fresh Opus 5.5 agent: "stands with changes")
+The review reproduced steps 1 and 2 byte for byte and raised four majors; step 2b above was not yet written when it ran.
+- **Major 1, accepted: the memory-efficiency refit is not physical** (× 1.91 is 145 % of GB300's peak bandwidth). Step 2's
+  variants therefore show a structural model error on Qwen3.5, not where a real uplift sits. The reading rule's "(M) failed"
+  stands as a failed test but proves less than the result section says.
+- **Major 2, accepted and tested (step 2c): Qwen3.5's recurrent state explains the shortfall.** Qwen3.5 has three
+  linear-attention (recurrent) layers for each full-attention layer; our model holds 189 MB of state per sequence and reads
+  and writes it once per step, also when a step verifies d + 1 tokens. A recurrent layer must advance its state token by token.
+  `Params.state_per_token` (new, off by default, unit-tested; 250 tests pass) charges the state once per verified token. At
+  the fitted parameters, no refit, batch per GPU ≥ 20, α 0.708 (α 0.6 in brackets), model gain ÷ measured gain:
+  GB300 SGLang 1.42 → **1.05** (1.22 → 0.96); GB200 SGLang 1.48 → **1.10** (1.26 → 0.98); GB300 TensorRT-LLM 1.25 → **0.86**
+  (1.09 → 0.79), i.e. TensorRT-LLM pays less than the full per-token charge and more than none
+  [model against measured, `results/EXP59/state_per_token.json`, `recurrent_state_test.json`]. Post hoc (the hypothesis was
+  named before this test, in the result section, but after the data were seen); one switch, no fitted parameter.
+- **Major 3 (draft depth unknown), answered by step 2b:** the TensorRT-LLM Qwen3.5 runs deliver 2.3–2.7 tokens per chunk at
+  every concurrency, so they did not run depth 1. The acceptance figures (0.52 / 0.73) were the α at which the speculative
+  runs' error equals the plain runs' error in the same batch range; they describe time, not acceptance, and are withdrawn.
+- **Major 4 and the "fourth cause", accepted: the "chassis shares the shortfall" bound is withdrawn as a reading.** With the
+  cause located in Qwen3.5's recurrent state, a chassis serving Qwen3-235B (ordinary attention, no state) does not pay it, and
+  neither does a B300. The ÷ 1.18 table above is kept for the record only. The review's point that claim 3 omitted a cause is
+  right: the plain-run error on Qwen3.5 (model 36 % slow on TensorRT-LLM) may itself come from how we charge that state.
+- **What this means for the Qwen3 reference.** The Qwen-family factor exists to carry a kernel uplift from Qwen3.5 to
+  Qwen3-235B. Its same-layout value at 50 tok/s per user moves from 1.33 to **2.04 with the per-token state charge** (1.87–2.25
+  over α 0.5–0.7), and the plain error on the same group is 1.36: **the factor measures how we model Qwen3.5's state, a feature
+  Qwen3-235B does not have, so it does not transfer in either direction.** The evidence that does transfer: (i) on models
+  without a state the draft path is right within about 10 % on the best public software (DeepSeek, 5–8 groups); (ii) R1's
+  factor 1.546 is measured on the B300 itself; (iii) NVIDIA's published Qwen3 ÷ R1 throughput is 0.96 of our model's (EXP45
+  check). All three support the R1-factor reading, which the frozen rules already show beside every primary:
+  **Qwen3 HBM4 0.83 chat / 0.92 coding, HBM3E 0.77 / 0.95, chiplets 0.60 / 0.74; rack HBM4 ÷ NVL72 0.86 / 0.96.**
+- **Decision (Decisions 12 Dec, this session):** the numbers do not change in this experiment and frozen rule 3 (no reference
+  change without new public runs) is kept; the deck and Status now say that the R1-uplift numbers are the better supported
+  ones and why. EXP60 (preregistered next) decides the formal switch with a rule fixed before computing.

@@ -51,3 +51,18 @@ def test_mtp_option_never_hurts_gpu_baseline():
         a = best_at_target("b300", "deepseek_v3", "fp4", 8704, 9216, 1 / u, Pf)
         b = best_at_target("b300", "deepseek_v3", "fp4", 8704, 9216, 1 / u, Pf, mtp=True)
         assert b["tok_s_gpu"] >= a["tok_s_gpu"] * 0.999
+
+
+def test_aggregated_prefill_scales_with_acceptance():
+    """EXP58 review B1: with drafts, prefill per step = plain prefill share x accepted tokens per step."""
+    from dataclasses import replace
+    from model.gpu_baseline import fitted_params
+    from model.gpu_step import step_time
+    P = replace(fitted_params(), mtp_alpha=0.6)
+    kw = dict(agg=True, isl=8192, osl=1024)
+    plain = step_time("b300", "deepseek_v3", "fp4", 8, 8, True, 64, 8704, P, **kw)
+    spec = step_time("b300", "deepseek_v3", "fp4", 8, 8, True, 64, 8704, P, draft=2, **kw)
+    assert spec.accept > 1.5
+    assert abs(spec.t_prefill_share - plain.t_prefill_share * spec.accept) < 1e-12
+    dis = step_time("b300", "deepseek_v3", "fp4", 8, 8, True, 64, 8704, P, draft=2)
+    assert dis.t_prefill_share == 0.0

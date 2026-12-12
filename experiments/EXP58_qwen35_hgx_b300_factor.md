@@ -34,7 +34,7 @@ the right hardware, in HGX layouts and in range at 35 tok/s per user.
 
 Budget < 0.2 CPU-h, 0 GPU. Runner `tools/exp58_b300_factor.py` → `results/EXP58/`. Next session.
 
-## Result (2026-12-12 03:37 PT; provisional, fresh review running: `results/EXP58/review_2026-12-12.md`)
+## Result (2026-12-12 03:32 PT; reviewed 03:40, `results/EXP58/review_2026-12-12.md`: "not applying stands, with changes")
 [model against measured; `results/EXP58/factor.json`, `tools/exp58_b300_factor.py`] 29 plain and 29 MTP aggregated 8k/1k runs
 on B300 (measured lengths).
 - **Gate passes as written:** median |TPOT error| 23 % (signed −23 %: the model is too fast) ≤ 25 %.
@@ -51,3 +51,25 @@ on B300 (measured lengths).
 - **Proposed (deviation, pending review): not applied.** The factor measures the model's aggregated prefill error, not the B300's
   decode uplift; applying it would put Qwen3 HBM4 near 4× the B300, which no other evidence supports. Qwen3 reference unchanged
   (1.33 primary, R1's 1.546 bound).
+
+## After the review (2026-12-12 03:41 PT)
+- **Bug fixed (review B1):** in `model/gpu_step.py`'s draft path the aggregated prefill share was charged once per step although
+  each step emits `accept` tokens per sequence (≈ 2.2×), so prefill was undercharged in every aggregated run with drafts. Now
+  scaled by acceptance; unit test `tests/test_mtp_scaling.py::test_aggregated_prefill_scales_with_acceptance`; 249 tests pass.
+  Nothing else combines aggregated mode with drafts (EXP01's fit has no drafts; `fit_mtp.py` uses disaggregated runs), so no
+  reference moves. Rerun: **f_B300 0.39 (fitted α 0.71) / 0.45 (α 0.6) at 35 tok/s; 0.37–0.52 at 50** (was 0.29–0.38; the
+  first numbers stay above for the record).
+- **The reason, corrected (review B2):** not prefill alone. Four parts, roughly multiplicative: the bug (~1.4×, now fixed); the
+  speculation shortfall at large batch (measured MTP speed-up falls from 1.7–1.9× to 1.2–1.45× as concurrency rises while the
+  model's rises to 1.7–2.0×, ~1.3–1.4×; EXP57's one-run finding, now in 29 HGX B300 pairs); a high-load error growing with prompt
+  length (~1.2×; prefill or long-context attention, not separable here; 1k/1k runs collapse too, 0.88 → 0.58); and the FP8
+  bracket's sliced-expert layout (TP4 / EP1; plain 1k/1k factor 0.79 there against 1.41 for expert-parallel FP4 TP2 / EP2).
+- **Decision: not applied (stated deviation from the preregistered rule).** The gate tested plain runs (−23 %) while the factor
+  came from speculative runs at concurrency 128–256 (−52 to −62 %), and the measurement had a defect (B1). Holding the result back
+  does not favour the chassis (applying it would have tripled the chassis ratios). The Qwen3 reference stays 1.33 primary,
+  R1's 1.546 bound.
+- **What the data still say (review M2):** no usable factor at 35 tok/s, but the speculation shortfall is confirmed on HGX B300
+  in HGX layouts, which supports 1.33 over 1.546 as primary; the cleanest subset (plain, 1k/1k, expert-parallel FP4 TP2 / EP2, at
+  50 tok/s) gives 1.41, inside 1.33–1.55. The run-by-run α of 0.66–0.76 here is biased by these errors and is not cited.
+- Minor (M3): EXP01's parameters were fitted on nominal lengths; with measured lengths the error on these runs is 23 % (10 %
+  nominal), so the gate was met narrowly.

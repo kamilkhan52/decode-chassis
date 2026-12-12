@@ -296,6 +296,9 @@ def step_time(hw_key, model_key: str, prec: str, tp: int, ep: int, dpattn: bool,
         alpha = P.mtp_alpha
         acc = (1 - alpha ** (draft + 1)) / (1 - alpha) if alpha < 1 else draft + 1.0
         main.t_draft, main.accept, main.draft = draft * per_pass, acc, draft
+        # Aggregated serving: each step emits acc tokens per sequence, so acc times as many requests finish (and must be
+        # prefilled) per step as without drafts (EXP58 review B1, 12 Dec 2026; zero when not aggregated).
+        main.t_prefill_share *= acc
         return main
     hw, m = device(hw_key), W["models"][model_key]
     if hw.get("pool2") and hw.get("kv_tier"):

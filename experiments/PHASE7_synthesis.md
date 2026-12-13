@@ -399,7 +399,7 @@ Answer unchanged in kind: no on R1-class models; on Qwen3-class models about eve
 margin, ahead at long contexts or with cheaper memory; on dense Llama-70B open (it turns on the B300's uplift, EXP63–65), with
 upper ends of 1.65–2.09 against a Llama-calibrated B300.
 
-## After EXP66 (2026-12-12 23:45 PT): long-context conversation traffic; recommendations amended
+## After EXP66 (2026-12-12 23:40 PT): long-context conversation traffic; recommendations amended
 EXP66 replayed Qwen3-235B on the full public Mooncake conversation trace (12,020 requests, mean 12.4k in / 342 out, 6.9 % ≥ 32k)
 with speculative decoding on both sides and EXP47's like-for-like B300 rule; fresh review "stands with changes", applied
 (`experiments/EXP66_qwen3_long_conversation_replay.md`, `results/EXP66/applied.json`). Chassis ÷ HGX B300 per four-year $,

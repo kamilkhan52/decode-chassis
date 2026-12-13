@@ -1,0 +1,3 @@
+At rack scale it is clearer still.
+NVIDIA's GB300 NVL72 rack matches the B300 per four-year dollar.
+Our chassis reaches only about half of it, and uses nearly three times the energy per token.

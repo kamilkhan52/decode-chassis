@@ -1,0 +1,5 @@
+So where does the advantage come from? Mostly from price.
+NVIDIA's company-wide gross margin is about seventy-five percent, so a GPU sells for several times what it costs to make.
+We priced our accelerators at twice their build cost, about ten to thirteen thousand dollars each, close to what analysts estimate hyperscalers pay for their own chips.
+That puts the whole box at about a hundred and fifty to a hundred and eighty thousand dollars, against four hundred and twenty-five thousand.
+But the box also makes fewer tokens. The match is bought with price, not performance.

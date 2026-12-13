@@ -1,0 +1,5 @@
+Four things decide whether that is a real win.
+The seller's margin: we priced the chips at twice their build cost, like a hyperscaler building for itself. At a merchant's margin, the HBM3E ratios fall by ten to thirty-two percent.
+Space: in the same ten rack units, the chassis makes only about a third to three quarters of the B300's tokens. It wins per dollar, never per rack.
+The next GPU: against Rubin, before speculative decoding, a seven-stack HBM4 chassis loses more than a third.
+And software: if chassis software matched the GPU's measured advantage, even DeepSeek-R1 would reach parity.

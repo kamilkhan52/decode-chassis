@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  .rail { position:absolute; left:110px; top:250px; width:470px; }
+  .rc { position:absolute; left:0; width:470px; height:158px; background:#fff; border-radius:14px;
+        box-shadow:0 2px 10px rgba(20,33,61,.08); border-left:10px solid var(--light); padding:16px 22px 0 26px; }
+  .rc .n { position:absolute; right:20px; top:14px; font-family:'IBM Plex Mono', monospace; font-size:30px; color:var(--light); font-weight:600; }
+  .rc h3 { margin:0; font-size:34px; font-weight:600; color:var(--ink); }
+  .rc .res { margin-top:8px; font-size:30px; font-weight:600; color:var(--red); }
+  .rc.on { border-left-color:var(--kicker); }
+  #marker { position:absolute; left:-34px; width:0; height:0; border-top:18px solid transparent; border-bottom:18px solid transparent;
+            border-left:22px solid var(--kicker); }
+  .lever { position:absolute; left:640px; top:250px; width:1170px; height:720px; }
+  .dial { position:absolute; left:0; top:0; }
+  .dname { position:absolute; left:0; top:262px; width:420px; text-align:center; font-size:32px; font-weight:600; color:var(--ink); }
+  .cap { position:absolute; left:0; width:420px; font-size:30px; line-height:1.28; color:var(--body); }
+  .rl { position:absolute; font-size:30px; color:var(--ink); white-space:nowrap; height:38px; line-height:38px; background:var(--bg); padding-right:8px; z-index:2; }
+  .rl.gpu { color:var(--orange); font-weight:600; }
+  .sg { position:absolute; height:40px; }
+  .sg.o { background:var(--orange); } .sg.r { background:#B4441A; }
+  .sg.p { background:var(--hbm); } .sg.pl { background:var(--hbm-l); }
+  .sg.est { background:rgba(162,59,140,.30); border:3px dashed var(--hbm); }
+  .sg.gh { background:transparent; border:3px dashed rgba(82,81,78,.45); }
+  .vl { position:absolute; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:32px; color:var(--ink);
+        height:40px; line-height:40px; white-space:nowrap; background:var(--bg); padding:0 6px; z-index:2; }
+  .par { position:absolute; width:0; border-left:4px dashed #52514e; }
+  .parl { position:absolute; font-size:30px; font-weight:700; color:var(--orange); transform:translateX(-50%); white-space:nowrap; }
+  .delta { position:absolute; font-size:34px; font-weight:700; color:#fff; background:var(--red); padding:2px 18px; border-radius:10px; white-space:nowrap; }
+  .pill { position:absolute; font-size:30px; font-weight:700; padding:0 16px; border-radius:10px; height:42px; line-height:42px; white-space:nowrap; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">What decides it</div>
+  <div class="headline" id="h1">Four assumptions decide whether it is a real win</div>
+
+  <div class="rail">
+    <div id="marker" style="top:61px"></div>
+    <div class="rc" id="rc1" style="top:0"><span class="n">1</span><h3>Seller’s margin</h3><div class="res" id="rr1">merchant: −10 to −32 %</div></div>
+    <div class="rc" id="rc2" style="top:178px"><span class="n">2</span><h3>Same space (10U)</h3><div class="res" id="rr2">0.29–0.72× B300 tokens</div></div>
+    <div class="rc" id="rc3" style="top:356px"><span class="n">3</span><h3>Next GPU: Rubin</h3><div class="res" id="rr3">9 × 7 HBM4: −36 to −39 %</div></div>
+    <div class="rc" id="rc4" style="top:534px"><span class="n">4</span><h3>Chassis software</h3><div class="res" id="rr4" style="color:var(--green)">R1 0.66 → 1.02</div></div>
+  </div>
+
+  <div class="lever" id="L1">
+    <div class="dname">seller’s margin</div>
+    <div class="cap" style="top:320px">0.5 = price twice build cost:<br>HBM3E chip $5.1k → $10.2k <span class="tag model">model</span></div>
+    <div class="cap" id="L1h" style="top:440px;color:var(--teal);font-weight:600">≈ a hyperscaler’s own chip</div>
+    <div class="cap" id="L1m" style="top:500px;color:var(--red);font-weight:600">merchant 0.6–0.75, from public accelerator prices <span class="tag est">estimate</span></div>
+    <div class="delta" id="L1d" style="left:460px;top:520px">−10 to −32 %</div>
+  </div>
+  <div class="lever" id="L2">
+    <div class="dname">count per…</div>
+    <div class="cap" style="top:320px">same 10 rack units<br>four-year cost:<br>chassis $225k–291k<br>B300 $513k <span class="tag model">model</span></div>
+    <div class="pill" id="L2s" style="left:460px;top:612px;color:#fff;background:var(--red)">wins per dollar, never per rack</div>
+  </div>
+  <div class="lever" id="L3">
+    <div class="dname">opponent</div>
+    <div class="cap" style="top:320px">Rubin: 2.4× the B300’s bandwidth, 2.9–3.1× its tokens <span class="tag est">estimate</span><br>before speculative decoding</div>
+    <div class="delta" id="L3d" style="left:460px;top:620px">9 × 7 HBM4: −36 to −39 %</div>
+  </div>
+  <div class="lever" id="L4">
+    <div class="dname">chassis software</div>
+    <div class="cap" style="top:320px">GPU’s measured advantage over our model: ×1.546 on R1 <span class="tag measured">measured ÷ model</span></div>
+    <div class="cap" style="top:450px;color:var(--muted)">as modelled: SGLang-class software, none of it</div>
+    <div class="pill" id="L4p" style="left:955px;top:159px;color:#fff;background:var(--green)">parity</div>
+  </div>
+
+  <div class="src">[model] results/EXP67/merchant_price.json · [model, estimate] results/EXP48/rubin.json · [model × sim] EXP44 hook, EXP57, EXP66 applied.json · docs/final_report.md (draft 9) · deck slides “merchant_price”, “final_readings”, “rubin”</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const T = tl.T, BX = 460, U = 340;
+  const E = (p) => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const C = (x) => Math.min(1, Math.max(0, x));
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, cls, parent, css, txt) => { const e = document.createElement(tag); if (cls) e.className = cls;
+    if (css) e.style.cssText = css; if (txt !== undefined) e.innerHTML = txt; parent.appendChild(e); return e; };
+
+  // ---- levers: dial stops, bar rows (value a before the turn, b after), timing of the turn ----
+  const L = [
+    { id:'L1', tin:'c1', turn:'c1+6.9', td:1.6, stops:[[0.5,'0.5'],[0.6,'0.6'],[0.75,'0.75']], range:[0.45,0.8], band:[0.6,0.75],
+      from:0.5, to:0.675, par:['B300 = 1','B300 = 1'],
+      rows:[ {lab:'HGX B300', k:'o', a:[1,1], ta:'1.00'},
+             {lab:'DeepSeek-R1 · HBM3E', k:'p', a:[0.66,0.66], b:[0.45,0.59], ta:'0.66×', tb:'0.45–0.59×'},
+             {lab:'Qwen3 coding · HBM3E', k:'p', a:[0.95,1.11], b:[0.65,1.00], ta:'0.95–1.11×', tb:'0.65–1.00×'} ] },
+    { id:'L2', tin:'c2', turn:'c2+3.4', td:1.5, stops:[[0,'per $'],[1,'per 10U']], range:[-0.25,1.25], from:0, to:1,
+      par:['B300 = 1','B300 = 1'],
+      rows:[ {lab:'HGX B300', k:'o', a:[1,1], ta:'1.00'},
+             {lab:'DeepSeek-R1 · HBM3E', k:'p', a:[0.66,0.66], b:[0.29,0.29], ta:'0.66×', tb:'0.29×'},
+             {lab:'Qwen3 coding · HBM4', k:'p', a:[0.92,1.08], b:[0.52,0.61], ta:'0.92–1.08×', tb:'0.52–0.61×'},
+             {lab:'Qwen3 long conv. · HBM4', k:'p', a:[0.99,1.16], b:[0.56,0.66], ta:'0.99–1.16×', tb:'0.56–0.66×'},
+             {lab:'Llama-70B · HBM3E [estimate]', k:'est', a:[1.65,1.65], b:[0.72,0.72], ta:'1.65×', tb:'0.72×'} ] },
+    { id:'L3', tin:'c3', turn:'c3+2.3', td:1.2, stops:[[0,'B300'],[1,'Rubin']], range:[-0.25,1.25], from:0, to:1,
+      par:['B300 = 1','Rubin = 1'],
+      rows:[ {lab:'HGX B300', k:'o', a:[1,1], b:[0.61,0.64], ta:'1.00', tb:'0.61–0.64'},
+             {lab:'HGX Rubin (modelled)', k:'r', a:[0,0], b:[1,1], ta:'', tb:'1.00', gpu:true},
+             {lab:'Qwen3 coding · 9 × 7 HBM4', k:'p', a:[1.52,1.52], b:[0.97,0.97], ta:'1.52×', tb:'0.97×'},
+             {lab:'Qwen3 chat · 9 × 7 HBM4', k:'p', a:[1.11,1.11], b:[0.69,0.69], ta:'1.11×', tb:'0.69×'},
+             {lab:'DeepSeek-R1 · 9 × 7 HBM4', k:'p', a:[0.59,0.59], b:[0.36,0.36], ta:'0.59×', tb:'0.36×'} ] },
+    { id:'L4', tin:'c4', turn:'c4+2.9', td:1.8, stops:[[0,'as modelled'],[1,'matched']], range:[-0.25,1.25], from:0, to:1,
+      par:['B300 = 1','B300 = 1'],
+      rows:[ {lab:'HGX B300', k:'o', a:[1,1], ta:'1.00'},
+             {lab:'DeepSeek-R1 · HBM3E', k:'p', a:[0.66,0.66], b:[1.02,1.02], ta:'0.66×', tb:'1.02×'},
+             {lab:'Qwen3 coding · HBM4', k:'p', a:[0.92,1.08], b:[1.43,1.43], ta:'0.92–1.08×', tb:'1.43×'},
+             {lab:'Qwen3 long conv. · HBM4', k:'p', a:[0.99,1.16], b:[1.53,1.53], ta:'0.99–1.16×', tb:'1.53×'} ] },
+  ];
+
+  const upd = [];
+  L.forEach((lv) => {
+    const g = document.getElementById(lv.id);
+    const tin = T(lv.tin), ts = T(lv.turn), td = lv.td;
+    const pitch = lv.rows.length > 3 ? 108 : 140;
+    // ---- dial ----
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'dial'); svg.setAttribute('width', 420); svg.setAttribute('height', 260);
+    g.appendChild(svg);
+    const cx = 210, cy = 200, R = 140;
+    const ang = (v) => (170 - 160 * (v - lv.range[0]) / (lv.range[1] - lv.range[0])) * Math.PI / 180;
+    const pt = (a, r) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+    const arc = (v0, v1, r) => { const [x0, y0] = pt(ang(v0), r), [x1, y1] = pt(ang(v1), r); return `M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}`; };
+    let html = `<path d="${arc(lv.range[0], lv.range[1], R)}" fill="none" stroke="#e1e0d9" stroke-width="26" stroke-linecap="round"/>`;
+    if (lv.band) html += `<path d="${arc(lv.band[0], lv.band[1], R)}" fill="none" stroke="#f8d3d2" stroke-width="26"/>`;
+    lv.stops.forEach(([v, s], i) => {
+      const a = ang(v), [x0, y0] = pt(a, R - 20), [x1, y1] = pt(a, R + 16);
+      html += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#6b6a64" stroke-width="4"/>`;
+      if (lv.stops.length === 2) {
+        const [tx, ty] = pt(a, R + 26);
+        html += `<text x="${i ? 418 : 2}" y="40" font-size="30" font-weight="600" fill="#2E3746" text-anchor="${i ? 'end' : 'start'}">${s}</text>`;
+      } else {
+        const [tx, ty] = pt(a, R + 52);
+        html += `<text class="mono" x="${tx}" y="${ty + 10}" font-size="30" font-weight="600" fill="#2E3746" text-anchor="middle">${s}</text>`;
+      }
+    });
+    html += `<g class="nd"><line x1="${cx}" y1="${cy}" x2="${cx + R - 12}" y2="${cy}" stroke="#14213D" stroke-width="9" stroke-linecap="round"/>` +
+            `<circle cx="${cx}" cy="${cy}" r="18" fill="#14213D"/></g>`;
+    svg.innerHTML = html;
+    const nd = svg.querySelector('.nd');
+    // ---- bars ----
+    const rows = lv.rows.map((r, i) => {
+      const y = 10 + i * pitch;
+      const o = { r, i };
+      o.lab = mk('div', 'rl' + (r.k === 'o' || r.k === 'r' ? ' gpu' : ''), g, `left:${BX}px;top:${y}px`, r.lab);
+      if (r.k === 'r') o.lab.style.color = '#B4441A';
+      o.gh = mk('div', 'sg gh', g, `left:${BX}px;top:${y + 42}px;width:${r.a[1] * U}px;opacity:0`);
+      o.s1 = mk('div', 'sg ' + r.k, g, `left:${BX}px;top:${y + 42}px;width:0`);
+      o.s2 = mk('div', 'sg ' + (r.k === 'o' ? 'o' : 'pl'), g, `top:${y + 42}px;width:0;opacity:${r.k === 'o' ? 0.45 : 1}`);
+      o.v = mk('div', 'vl', g, `top:${y + 42}px`, r.ta);
+      return o;
+    });
+    const yEnd = 10 + lv.rows.length * pitch;
+    const par = mk('div', 'par', g, `left:${BX + U - 2}px;top:0;height:${yEnd}px`);
+    const parl = mk('div', 'parl', g, `left:${BX + U}px;top:${yEnd + 6}px`, lv.par[0]);
+    upd.push((t) => {
+      const q = E(C((t - ts) / td));                    // progress of the turn
+      nd.setAttribute('transform', `rotate(${-ang(lv.from + (lv.to - lv.from) * q) * 180 / Math.PI} ${cx} ${cy})`);
+      parl.textContent = q < 0.5 ? lv.par[0] : lv.par[1];
+      rows.forEach((o) => {
+        const r = o.r, gr = E(C((t - tin - 0.5 - o.i * 0.25) / 0.9));   // bars grow in, one by one
+        const b = r.b || r.a;
+        const lo = (r.a[0] + (b[0] - r.a[0]) * q) * gr, hi = (r.a[1] + (b[1] - r.a[1]) * q) * gr;
+        o.s1.style.width = lo * U + 'px';
+        o.s2.style.left = BX + lo * U + 'px'; o.s2.style.width = Math.max(0, hi - lo) * U + 'px';
+        o.s1.style.opacity = hi > 0.003 ? 1 : 0;
+        o.v.style.left = BX + Math.max(hi, 0) * U + 16 + 'px';
+        o.v.textContent = q < 0.5 ? r.ta : (r.tb || r.ta);
+        o.v.style.opacity = C((t - tin - 1.0 - o.i * 0.25) / 0.4);
+        o.lab.style.opacity = C((t - tin - 0.3 - o.i * 0.25) / 0.4);
+        o.gh.style.opacity = (r.b && r.b[1] < r.a[1] && t > ts) ? 1 : 0;
+      });
+    });
+    tl.add(par, {preset:'wipeDown', at:tin + 0.4, dur:0.8});
+    tl.add(parl, {preset:'fadeIn', at:tin + 0.8, dur:0.4});
+    tl.add(svg, {preset:'pop', at:tin, dur:0.6, ease:'back'});
+    tl.add(g.querySelectorAll('.dname, .cap:not(#L1m):not(#L1h)'), {preset:'fadeUp', at:tin + 0.3, dur:0.5, stagger:0.4});
+  });
+  tl.fn(0, window.DUR, (p, t) => upd.forEach((f) => f(t)));
+
+  // ---- levers in and out ----
+  tl.add('#L1', {preset:'fadeIn', at:'c1-0.3', dur:0.4})
+    .add('#L1', {preset:'fadeOut', at:'c2-0.5', dur:0.4, fill:'forwards'})
+    .add('#L2', {preset:'fadeIn', at:'c2-0.1', dur:0.4})
+    .add('#L2', {preset:'fadeOut', at:'c3-0.5', dur:0.4, fill:'forwards'})
+    .add('#L3', {preset:'fadeIn', at:'c3-0.1', dur:0.4})
+    .add('#L3', {preset:'fadeOut', at:'c4-0.5', dur:0.4, fill:'forwards'})
+    .add('#L4', {preset:'fadeIn', at:'c4-0.1', dur:0.4});
+
+  // ---- per-lever beats ----
+  // QA 13 Dec: beats for "twice their build cost" (~6.8 s) and "like a hyperscaler building for itself" (~8.3 s)
+  tl.add(document.querySelector('#L1 .cap'), {preset:'pulse', at:'c1+2.7', dur:0.7, fill:'none'})
+    .add('#L1h', {preset:'fadeUp', at:'c1+4.2', dur:0.6})
+    .add('#L1m', {preset:'fadeUp', at:'c1+6.9', dur:0.6})
+    .add('#L1d', {preset:'pop', at:'c1+8.7', dur:0.5, ease:'back'})
+    .add('#L2s', {kf:[{opacity:0, transform:'scale(1.7) rotate(-6deg)'}, {opacity:1, transform:'scale(1) rotate(-3deg)'}], at:'c2+7.0', dur:0.45, ease:'back'})
+    .add('#L3d', {preset:'pop', at:'c3+5.0', dur:0.5, ease:'back'})   // "loses more than a third" ~33.3 s
+    .add('#L4p', {preset:'pop', at:'c4+4.6', dur:0.5, ease:'back'});
+
+  // ---- rail: cards appear dim, light up in turn, results fill in ----
+  tl.add('.rc', {kf:[{opacity:0, transform:'translateX(-40px)'}, {opacity:0.45, transform:'translateX(0)'}], at:'c0+0.5', dur:0.5, stagger:0.45});
+  [['#rc1', 'c1', '#rr1', 'c1+9.0'], ['#rc2', 'c2', '#rr2', 'c2+5.0'], ['#rc3', 'c3', '#rr3', 'c3+5.4'], ['#rc4', 'c4', '#rr4', 'c4+5.0']]
+    .forEach(([c, at, r, rt]) => {
+      tl.add(c, {kf:[{opacity:0.45, borderLeftColor:'#c9c8bf'}, {opacity:1, borderLeftColor:'#1F5FAD'}], at:at, dur:0.4, fill:'forwards'});
+      tl.add(r, {preset:'fadeRight', at:rt, dur:0.5});
+    });
+  tl.add('.rc', {preset:'pulse', at:'c4+6.6', dur:0.6, stagger:0.3, fill:'none'});
+  tl.add('#marker', {preset:'fadeIn', at:'c1-0.2', dur:0.3});
+  const mk1 = document.getElementById('marker');
+  const stops = [['c1', 61], ['c2', 239], ['c3', 417], ['c4', 595]].map(([c, y]) => [T(c) - 0.4, y]);
+  tl.fn(0, window.DUR, (p, t) => {
+    let y = stops[0][1];
+    for (let i = 1; i < stops.length; i++) y += (stops[i][1] - stops[i - 1][1]) * E(C((t - stops[i][0]) / 0.6));
+    mk1.style.top = y + 'px';
+  });
+};
+if (!window.CUES.length) { window.CUES = [0.6, 4.075, 15.575, 25.875, 32.1]; window.DUR = 41.05; }
+</script>
+</body></html>

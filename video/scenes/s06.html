@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  #chassis { position:absolute; left:110px; top:240px; }
+  .lbl { position:absolute; font-size:30px; color:var(--ink); white-space:nowrap; }
+  .lbl.b { color:var(--blue); font-weight:600; } .lbl.o { color:var(--orange); font-weight:600; }
+  .rtitle { position:absolute; left:960px; font-size:30px; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .bar { position:absolute; height:42px; border-radius:0 6px 6px 0; }
+  .bar.b { background:var(--blue); } .bar.o { background:var(--orange); }
+  .val { position:absolute; font-size:30px; white-space:nowrap; color:var(--ink); }
+  .val .num { font-size:32px; }
+  #inset { position:absolute; left:960px; top:240px; width:820px; height:540px; }
+  #parity { position:absolute; left:1560px; top:650px; width:0; height:116px; border-left:3px dashed #14213D; }
+  #parityLbl { position:absolute; left:1500px; top:768px; width:120px; text-align:center; font-size:30px; color:var(--ink); }
+  #pw { position:absolute; left:110px; top:842px; height:44px; width:0; background:var(--blue); border-radius:0 6px 6px 0; }
+  #pwRed { position:absolute; left:654px; top:842px; height:44px; width:0; background:var(--red); border-radius:0 6px 6px 0; }
+  #cap { position:absolute; left:652px; top:826px; height:76px; border-left:4px dashed var(--red); }
+  #capLbl { position:absolute; left:560px; top:786px; font-size:30px; color:var(--red); font-weight:600; }
+  #stamp { position:absolute; left:250px; top:420px; padding:14px 30px; border:6px solid var(--red); border-radius:12px;
+           color:var(--red); font-size:46px; font-weight:700; letter-spacing:1px; background:rgba(251,251,248,.9);
+           transform-origin:50% 50%; white-space:nowrap; }
+  .note { position:absolute; left:960px; font-size:30px; color:var(--body); white-space:nowrap; }
+  #chassis .chip, #inset .idev { transform-box: fill-box; transform-origin: center; }
+  .atfirst { color:var(--amber); font-weight:600; font-style:italic; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">The first answer · the best hand design (experiment 6)</div>
+  <div class="headline" id="h1">Parity per purchase dollar became 0.77× per four-year dollar</div>
+
+  <!-- chassis drawing: 24 chips x 16 GDDR7 on a switched fabric -->
+  <svg id="chassis" width="780" height="520" viewBox="0 0 780 520">
+    <rect id="frame" x="4" y="4" width="772" height="512" rx="14" fill="#fff" stroke="#52514e" stroke-width="3"/>
+    <text id="ctitle" x="30" y="52" font-size="30" fill="#14213D" font-weight="600">Chassis · 10U · 24 chips</text>
+    <g id="links"></g>
+    <g id="chips"></g>
+    <rect id="sw" x="30" y="448" width="720" height="54" rx="8" fill="#e6e5df" stroke="#52514e" stroke-width="2"/>
+    <text id="swt" x="390" y="486" text-anchor="middle" font-size="30" fill="#14213D">Scale-up fabric: Ethernet switches</text>
+  </svg>
+
+  <!-- zoom lines from one chip to the inset -->
+  <svg id="zoom" style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <line class="zl" x1="818" y1="330" x2="1120" y2="300" stroke="#2A78D6" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <line class="zl" x1="818" y1="382" x2="1120" y2="660" stroke="#2A78D6" stroke-width="2.5" stroke-dasharray="8 6"/>
+  </svg>
+
+  <!-- inset: one chip and its memory -->
+  <svg id="inset" width="820" height="540" viewBox="0 0 820 540">
+    <text x="160" y="34" font-size="30" fill="#14213D" font-weight="600">One chip and its memory</text>
+    <g id="devTop"></g>
+    <rect id="bigchip" x="160" y="170" width="300" height="200" rx="10" fill="#2A78D6"/>
+    <text class="ct" x="310" y="230" text-anchor="middle" font-size="30" fill="#fff" font-weight="600">Compute chip</text>
+    <text class="ct" x="310" y="278" text-anchor="middle" font-size="30" fill="#fff">551 mm² · 467 W</text>
+    <text class="ct" x="310" y="324" text-anchor="middle" font-size="30" fill="#fff">1.44 PFLOP/s FP8</text>
+    <g id="devBot"></g>
+    <text id="memLbl" x="310" y="500" text-anchor="middle" font-size="30" fill="#2A78D6" font-weight="600">16 × 3 GB = 48 GB · 1.92 TB/s</text>
+    <g id="arrows">
+      <path class="ar" d="M480,200 L540,200" stroke="#52514e" stroke-width="4" marker-end="url(#ah)"/>
+      <path class="ar" d="M480,250 L540,250" stroke="#52514e" stroke-width="4" marker-end="url(#ah)"/>
+      <path class="ar" d="M480,300 L540,300" stroke="#52514e" stroke-width="4" marker-end="url(#ah)"/>
+      <path class="ar" d="M480,350 L540,350" stroke="#52514e" stroke-width="4" marker-end="url(#ah)"/>
+    </g>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/></marker></defs>
+    <g id="linkTxt">
+      <text x="555" y="240" font-size="30" fill="#14213D">16 fabric links</text>
+      <text x="555" y="284" font-size="30" fill="#14213D">200 GB/s each way</text>
+    </g>
+  </svg>
+
+  <!-- right panel: price, tokens, value -->
+  <div class="rtitle" id="tA" style="top:250px">Price <span class="tag est">estimate</span></div>
+  <div class="lbl b rA" style="left:960px;top:298px">chassis</div>
+  <div class="lbl o rA" style="left:960px;top:350px">HGX B300</div>
+  <div class="bar b origin-left" id="bA1" style="left:1160px;top:298px;width:136px"></div>
+  <div class="bar o origin-left" id="bA2" style="left:1160px;top:350px;width:420px"></div>
+  <div class="val" id="vA1" style="left:1312px;top:296px"><span class="num" id="nA1" data-to="138" data-pre="$" data-post="k">$0k</span></div>
+  <div class="val" id="vA2" style="left:1596px;top:348px"><span class="num" id="nA2" data-to="425" data-pre="$" data-post="k">$0k</span></div>
+
+  <div class="rtitle" id="tB" style="top:430px">Tokens/s · DeepSeek-R1, 35 tok/s per user</div>
+  <div class="lbl b rB" style="left:960px;top:478px">chassis</div>
+  <div class="lbl o rB" style="left:960px;top:530px">HGX B300</div>
+  <div class="bar b origin-left" id="bB1" style="left:1160px;top:478px;width:138px"></div>
+  <div class="bar o origin-left" id="bB2" style="left:1160px;top:530px;width:420px"></div>
+  <div class="val" id="vB1" style="left:1314px;top:476px"><span class="num" id="nB1" data-to="14868">0</span> <span id="third" style="color:var(--blue);font-weight:600">= 0.33×</span> <span class="tag model">model</span></div>
+  <div class="val" id="vB2" style="left:1596px;top:528px"><span class="num" id="nB2" data-to="45281">0</span><span class="tag measured">measured</span></div>
+
+  <div class="rtitle" id="tC1" style="top:610px">Tokens/s per purchase $ · B300 = 1</div>
+  <div class="rtitle" id="tC2" style="top:610px">Tokens/s per four-year $ · B300 = 1</div>
+  <div class="lbl b rC" style="left:960px;top:658px">chassis</div>
+  <div class="lbl o rC" style="left:960px;top:710px">HGX B300</div>
+  <div class="bar b" id="bC1" style="left:1160px;top:658px;width:0"></div>
+  <div class="bar o origin-left" id="bC2" style="left:1160px;top:710px;width:400px"></div>
+  <div class="val" id="vC1" style="left:1160px;top:658px;height:42px;line-height:42px;text-align:right;color:#fff;padding-right:12px"><span class="num" id="nC1">1.01×</span></div>
+  <div class="val atfirst" id="atfirst" style="left:1580px;top:656px">at first</div>
+  <div class="val" id="vC2" style="left:1576px;top:708px"><span class="num">1.00</span></div>
+  <div id="parity"></div><div id="parityLbl">parity</div>
+
+  <div class="note" id="formula" style="top:830px">four-year $ = price + kW × $6,297 (energy, facility) <span class="tag model">model</span></div>
+  <div class="note" id="tray" style="top:884px;color:var(--muted)">With the later switch-tray rule: 0.88× and 0.71×</div>
+
+  <!-- power -->
+  <div class="lbl" id="pwTitle" style="left:110px;top:786px;font-weight:600">Provisioned power</div>
+  <div id="pw"></div><div id="pwRed"></div>
+  <div id="cap"></div><div id="capLbl">14 kW cap</div>
+  <div class="val" id="pwVal" style="left:110px;top:920px"><span class="num" id="pwNum">13.0 kW</span> <span id="pwNote">at central inputs</span> <span class="tag model">model</span></div>
+  <div id="stamp">17.1 kW · over the cap</div>
+
+  <div class="lbl" id="whole" style="left:110px;top:790px">Whole chassis: 1.15 TB · 46 TB/s · 34.6 PFLOP/s FP8 <span class="tag model">model</span></div>
+  <div class="src">[model] results/EXP06 (d13af15) · [measured] InferenceX B300 · [estimate] data/chassis_inputs_v3.yaml · deck: chassis, headline, cost</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  // 24 chips in 6 columns x 4 rows, each with 8 GDDR7 devices above and 8 below; a fabric bus per column
+  const chips = document.getElementById('chips'), links = document.getElementById('links');
+  const colX = [40, 158, 276, 394, 512, 630], rowY = [78, 170, 262, 354];
+  colX.forEach((x, c) => {
+    mk('line', {class: 'bus', x1: x + 92, y1: 100, x2: x + 92, y2: 448, stroke: '#8a8a84', 'stroke-width': 3}, links);
+    rowY.forEach((y, r) => {
+      mk('line', {class: 'stub', x1: x + 78, y1: y + 38, x2: x + 92, y2: y + 38, stroke: '#8a8a84', 'stroke-width': 3}, links);
+      const g = mk('g', {class: 'chipg', style: `transform-origin:${x + 39}px ${y + 38}px; transform-box:view-box`}, chips);
+      mk('rect', {class: 'chip' + (c === 5 && r === 0 ? ' hi' : ''), x, y: y + 16, width: 78, height: 44, rx: 4,
+                  fill: c === 5 && r === 0 ? '#1F5FAD' : '#2A78D6'}, g);
+      for (let i = 0; i < 8; i++) {
+        mk('rect', {class: 'dev', x: x + i * 10, y, width: 8, height: 12, rx: 1.5, fill: '#9ec2ec'}, g);
+        mk('rect', {class: 'dev', x: x + i * 10, y: y + 64, width: 8, height: 12, rx: 1.5, fill: '#9ec2ec'}, g);
+      }
+    });
+  });
+  // inset devices
+  const dt = document.getElementById('devTop'), db = document.getElementById('devBot');
+  for (let i = 0; i < 8; i++) {
+    mk('rect', {class: 'idev', x: 160 + i * 38.3, y: 90, width: 32, height: 58, rx: 4, fill: '#cfe0f5', stroke: '#2A78D6', 'stroke-width': 2}, dt);
+    mk('rect', {class: 'idev', x: 160 + i * 38.3, y: 392, width: 32, height: 58, rx: 4, fill: '#cfe0f5', stroke: '#2A78D6', 'stroke-width': 2}, db);
+  }
+  mk('text', {x: 470, y: 130, 'font-size': 30, fill: '#2A78D6'}, dt).textContent = '8 GDDR7 above';
+  mk('text', {x: 470, y: 432, 'font-size': 30, fill: '#2A78D6'}, db).textContent = '8 below';
+
+  // c0: header
+  tl.add('.kicker', {preset: 'fadeRight', at: 0.1, dur: 0.6})
+    .add('#h1', {preset: 'fadeUp', at: 'c0', dur: 0.8});
+  // c1: the chassis builds: frame, 24 chips, 16 devices each, the switch and links
+  tl.draw('#frame', {at: 'c1-0.4', dur: 1.0, ease: 'inout'})
+    .add('#frame', {preset: 'fadeIn', at: 'c1-0.4', dur: 0.4})
+    .add('#ctitle', {preset: 'fadeIn', at: 'c1+0.2', dur: 0.5})
+    .add('.chip', {preset: 'pop', at: 'c1+1.0', dur: 0.4, stagger: 0.06, ease: 'back'})
+    .add('.dev', {preset: 'fadeIn', at: 'c1+3.0', dur: 0.25, stagger: 0.0045})
+    .add('#zoom', {preset: 'fadeIn', at: 'c1+3.4', dur: 0.1})
+    .draw('.zl', {at: 'c1+3.4', dur: 0.6})
+    .add('#inset', {preset: 'fadeIn', at: 'c1+3.8', dur: 0.5})
+    .add('#bigchip', {preset: 'fadeIn', at: 'c1+3.8', dur: 0.4})
+    .add('.idev', {preset: 'pop', at: 'c1+4.2', dur: 0.35, stagger: 0.05, ease: 'back'})
+    .add('#memLbl', {preset: 'fadeUp', at: 'c1+5.0', dur: 0.5})
+    .add('#sw', {preset: 'wipeRight', at: 'c1+5.9', dur: 0.6})
+    .add('#swt', {preset: 'fadeIn', at: 'c1+6.2', dur: 0.4})
+    .draw('.stub', {at: 'c1+6.2', dur: 0.3, stagger: 0.02})
+    .draw('.bus', {at: 'c1+6.4', dur: 0.6, stagger: 0.08})
+    .draw('.ar', {at: 'c1+6.5', dur: 0.4, stagger: 0.1})
+    .add('#linkTxt', {preset: 'fadeLeft', at: 'c1+6.8', dur: 0.5})
+    .add('#whole', {preset: 'fadeUp', at: 'c1+7.0', dur: 0.6})
+    .add('#whole', {preset: 'fadeOut', at: 'c4+0.2', dur: 0.4, fill: 'forwards'})
+    .add('#inset', {preset: 'fadeOut', at: 'c2-0.5', dur: 0.4, fill: 'forwards'})
+    .add('#zoom', {preset: 'fadeOut', at: 'c2-0.5', dur: 0.4, fill: 'forwards'});
+  // c2: price bars
+  tl.add('#tA', {preset: 'fadeUp', at: 'c2', dur: 0.5})
+    .add('.rA', {preset: 'fadeRight', at: 'c2+0.2', dur: 0.5, stagger: 0.15})
+    .add('#bA1', {preset: 'growX', at: 'c2+0.8', dur: 1.0})
+    .add('#vA1', {preset: 'fadeIn', at: 'c2+1.4', dur: 0.3})
+    .count('#nA1', {at: 'c2+1.3', dur: 0.8})
+    .add('#bA2', {preset: 'growX', at: 'c2+3.2', dur: 1.4})
+    .add('#vA2', {preset: 'fadeIn', at: 'c2+4.1', dur: 0.3})
+    .count('#nA2', {at: 'c2+4.0', dur: 0.9});
+  // c3: a third of the tokens; per purchase $ parity
+  tl.add('#tB', {preset: 'fadeUp', at: 'c3-0.3', dur: 0.5})
+    .add('.rB', {preset: 'fadeRight', at: 'c3-0.1', dur: 0.5, stagger: 0.15})
+    .add('#bB2', {preset: 'growX', at: 'c3+0.2', dur: 1.0})
+    .add('#vB2', {preset: 'fadeIn', at: 'c3+0.8', dur: 0.3})
+    .count('#nB2', {at: 'c3+0.7', dur: 0.8})
+    .add('#bB1', {preset: 'growX', at: 'c3+0.8', dur: 1.0})
+    .add('#vB1', {preset: 'fadeIn', at: 'c3+1.4', dur: 0.3})
+    .count('#nB1', {at: 'c3+1.3', dur: 0.8})
+    .add('#third', {preset: 'pop', at: 'c3+2.1', dur: 0.4, ease: 'back'})
+    .add('#tC1', {preset: 'fadeUp', at: 'c3+2.6', dur: 0.5})
+    .add('.rC', {preset: 'fadeRight', at: 'c3+2.7', dur: 0.5, stagger: 0.15})
+    .add('#bC2', {preset: 'growX', at: 'c3+3.0', dur: 0.8})
+    .add('#vC2', {preset: 'fadeIn', at: 'c3+3.4', dur: 0.4})
+    .add('#parity', {preset: 'fadeIn', at: 'c3+3.4', dur: 0.4})
+    .add('#parityLbl', {preset: 'fadeIn', at: 'c3+3.4', dur: 0.4})
+    .add('#vC1', {preset: 'fadeIn', at: 'c3+3.6', dur: 0.4})
+    .add('#parity', {kf: [{opacity: 1, borderLeftColor: '#14213D'}, {opacity: 1, borderLeftColor: '#E9A23B'}, {opacity: 1, borderLeftColor: '#14213D'}],
+                     at: 'c3+4.7', dur: 0.9, fill: 'forwards'})
+    .add('#atfirst', {preset: 'fadeLeft', at: 'c3+5.9', dur: 0.5});
+  // the value bar: grows to 1.01 (per purchase $), then shrinks to 0.77 (per four-year $)
+  const bC1 = document.getElementById('bC1'), nC1 = document.getElementById('nC1'), vC1 = document.getElementById('vC1');
+  const S = 400, e3 = (p) => 1 - Math.pow(1 - p, 3);
+  const tg = tl.T('c3+3.4'), ts = tl.T('c5+0.4');
+  tl.fn(0, window.DUR, (p, t) => {
+    let v;
+    if (t < tg) v = 0; else if (t < ts) v = 1.01 * e3(Math.min(1, (t - tg) / 1.2));
+    else v = 1.01 - 0.24 * e3(Math.min(1, (t - ts) / 1.6));
+    bC1.style.width = (v * S) + 'px';
+    vC1.style.width = Math.max(v * S, 120) + 'px';
+    nC1.textContent = v.toFixed(2) + '×';
+  });
+  // c4: the full accounting: energy over four years, the chassis's power
+  tl.add('#formula', {preset: 'fadeUp', at: 'c4+0.1', dur: 0.6})
+    .add('#pwTitle', {preset: 'fadeRight', at: 'c4+0.6', dur: 0.5})
+    .add('#cap', {preset: 'fadeIn', at: 'c4+0.9', dur: 0.4})
+    .add('#capLbl', {preset: 'fadeDown', at: 'c4+0.9', dur: 0.5})
+    .add('#pwVal', {preset: 'fadeIn', at: 'c4+1.2', dur: 0.4});
+  // c5: per four-year $
+  tl.add('#tC1', {preset: 'fadeOut', at: 'c5', dur: 0.4, fill: 'forwards'})
+    .add('#tC2', {preset: 'fadeIn', at: 'c5+0.2', dur: 0.5})
+    .add('#atfirst', {preset: 'fadeOut', at: 'c5', dur: 0.3, fill: 'forwards'})
+    .add('#tray', {preset: 'fadeUp', at: 'c5+2.6', dur: 0.6});
+  // power bar: 13.0 kW at c4, then 17.1 kW at unfavourable inputs (c6), the part over the cap in red
+  const pw = document.getElementById('pw'), pr = document.getElementById('pwRed'), pn = document.getElementById('pwNum'),
+        pv = document.getElementById('pwVal'), note = document.getElementById('pwNote');
+  const K = 38.9, t13 = tl.T('c4+1.2'), t17 = tl.T('c6+0.6');
+  tl.fn(0, window.DUR, (p, t) => {
+    let kw = 0;
+    if (t >= t13) kw = 13.0 * e3(Math.min(1, (t - t13) / 1.2));
+    if (t >= t17) kw = 13.0 + 4.1 * e3(Math.min(1, (t - t17) / 1.8));
+    pw.style.width = Math.min(kw, 14) * K + 'px';
+    pr.style.width = Math.max(0, kw - 14) * K + 'px';
+    pn.textContent = kw.toFixed(1) + ' kW';
+    pn.style.color = kw > 14 ? '#E34948' : '#14213D';
+    note.textContent = t >= t17 ? 'at unfavourable inputs' : 'at central inputs';
+  });
+  tl.add('#stamp', {kf: [{opacity: 0, transform: 'scale(2.2) rotate(-8deg)'}, {opacity: 1, transform: 'scale(1) rotate(-8deg)'}],
+                    at: 'c6+2.5', dur: 0.35, ease: 'out'})
+    .add('#chassis', {preset: 'dim', at: 'c6+2.4', dur: 0.5, fill: 'forwards'})
+    .add('#cap', {preset: 'pulse', at: 'c6+2.6', dur: 0.6, fill: 'none'});
+};
+if (!window.CUES.length) { window.CUES = [0.6, 3.275, 11.175, 17.875, 24.85, 27.475, 32.475]; window.DUR = 38.6; }
+</script>
+</body></html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  #sv { position:absolute; left:0; top:0; }
+  .cap2 { position:absolute; left:110px; right:110px; top:900px; font-size:30px; color:var(--muted); line-height:1.3; }
+  .cap2 b { color:var(--ink); font-weight:600; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">The turn · memory per compute chip</div>
+  <div class="headline" id="h1">More memory per chip lifts every design; HBM comes within 2–9 % of the B300, modelled</div>
+
+  <svg id="sv" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <pattern id="hatchP" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="10" height="10" fill="#fff"/><line x1="0" y1="0" x2="0" y2="10" stroke="#A23B8C" stroke-width="4"/></pattern>
+    </defs>
+    <!-- diagram (local coordinates, x 0..622) -->
+    <g id="dg">
+      <text id="tA" x="311" y="330" text-anchor="middle" font-size="30" fill="#14213D" font-weight="600">GDDR7 chassis: 32 chips × 1.9 TB/s, 64 GB</text>
+      <text id="tB" x="311" y="330" text-anchor="middle" font-size="30" fill="#A23B8C" font-weight="600">HBM design: 9 chips, stacks beside each</text>
+      <g id="small"></g>
+      <g id="pkgs"></g>
+      <g id="bub"></g>
+      <g id="pk"></g>
+      <rect id="boxOut" x="-22" y="350" width="666" height="342" rx="22" fill="none" stroke="#A23B8C" stroke-width="5"/>
+      <text id="lRed" x="311" y="722" text-anchor="middle" font-size="30" fill="#E34948" font-weight="600">1 attention group = 4 chips</text>
+      <text id="lGrn" x="311" y="722" text-anchor="middle" font-size="30" fill="#2E8B57" font-weight="600">1 attention group = 1 chip</text>
+      <text x="311" y="776" text-anchor="middle" font-size="34" fill="#14213D"><tspan id="cBW" class="mono" font-weight="600">1.9</tspan><tspan class="mono" font-weight="600"> TB/s</tspan><tspan fill="#6b6a64"> · </tspan><tspan id="cGB" class="mono" font-weight="600">64</tspan><tspan class="mono" font-weight="600"> GB</tspan><tspan fill="#6b6a64"> per chip</tspan></text>
+      <text id="rng" x="311" y="826" text-anchor="middle" font-size="30" fill="#A23B8C" font-weight="600">searched designs: 7–14 TB/s, 144–192 GB</text>
+      <g id="recall">
+        <rect x="41" y="796" width="540" height="56" rx="28" fill="#cfe0f5"/>
+        <text x="311" y="834" text-anchor="middle" font-size="30" fill="#1d4f8f" font-weight="600">from the gap: 32 small chips cost ×1.53</text>
+      </g>
+      <text id="boxLbl" x="311" y="882" text-anchor="middle" font-size="32" fill="#A23B8C" font-weight="700">→ a different kind of box</text>
+    </g>
+
+    <!-- chart -->
+    <g id="chart">
+      <line x1="985" y1="790" x2="1790" y2="790" stroke="#c3c2b7" stroke-width="2"/>
+      <g id="yt" font-size="30" fill="#6b6a64" text-anchor="end"></g>
+      <text x="905" y="565" transform="rotate(-90 905 565)" text-anchor="middle" font-size="30" fill="#52514e">tokens per 4-year $ (B300 = 1)</text>
+      <line id="oneLn" x1="985" y1="390" x2="1790" y2="390" stroke="#EB6834" stroke-width="2" stroke-dasharray="8 8"/>
+      <text id="sweepTx" x="1000" y="330" font-size="30" fill="#6b6a64">bandwidth per chip →</text>
+    </g>
+    <g id="bars"></g>
+    <g id="fl" font-size="30" fill="#2E3746" text-anchor="middle"></g>
+    <g id="vl" font-size="30" text-anchor="middle" font-weight="600"></g>
+    <line id="cursor" x1="0" y1="345" x2="0" y2="790" stroke="#A23B8C" stroke-width="3" stroke-dasharray="4 6"/>
+    <text id="within" x="1530" y="330" text-anchor="middle" font-size="32" fill="#A23B8C" font-weight="700">HBM: within 2–9 %</text>
+  </svg>
+
+  <div class="cap2" id="cap1"><b>Bars:</b> best design per step of bandwidth per chip, first scoring (v5.6); <b>dark ticks and numbers:</b> after review (v5.7) <span class="tag model">model</span></div>
+  <div class="cap2" id="cap2" style="top:944px">On real DeepSeek-R1 traffic the four families reach 0.47 / 0.55 / 0.66 / 0.59 <span class="tag sim">sim</span></div>
+
+  <div class="src">[model] results/EXP43/analysis.json, v57_refine.json (26229783) · [sim, AISim] results/EXP44/hook · steady, 4 models · deck “mem_per_chip”, “s4_winners”</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const NS = 'http://www.w3.org/2000/svg', $ = (id) => document.getElementById(id);
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const E3 = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  const EIO = (x) => { x = Math.min(1, Math.max(0, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const T = tl.T;
+  function vis(el, a, b, f) {
+    f = f || 0.5;
+    tl.fn(0, 0, (p, t) => { const A = T(a), B = b === undefined ? 1e9 : T(b);
+      let o = E3((t - A) / f); if (t > B) o = 1 - E3((t - B) / f); el.style.opacity = o; });
+  }
+  const fb = (el) => { el.style.transformBox = 'fill-box'; el.style.transformOrigin = 'center'; return el; };
+
+  // ---------------- diagram geometry ----------------
+  const GY = 370;
+  const small = [], bubs = [], pk = [], pkgs = [], stacks = [];
+  for (let k = 0; k < 32; k++) small.push(fb(mk('rect', { x: (k % 8) * 80, y: GY + Math.floor(k / 8) * 80, width: 62, height: 62, rx: 7, fill: '#2A78D6' }, $('small'))));
+  const P = (i) => ({ x: (i % 3) * 216, y: GY + Math.floor(i / 3) * 106, w: 190, h: 90 });
+  for (let i = 0; i < 9; i++) {
+    const g = mk('g', {}, $('pkgs')), p = P(i);
+    mk('rect', { x: p.x, y: p.y, width: p.w, height: p.h, rx: 8, fill: '#fff', stroke: '#c9c8bf', 'stroke-width': 2 }, g);
+    mk('rect', { x: p.x + 44, y: p.y + 14, width: 102, height: 62, rx: 6, fill: '#A23B8C' }, g);
+    for (let s = 0; s < 4; s++) {
+      stacks.push(mk('rect', { x: p.x + 8, y: p.y + 9 + s * 18.5, width: 30, height: 15, rx: 3, fill: '#e8cfe1', stroke: '#A23B8C', 'stroke-width': 1.5, style: 'transform-box:fill-box;transform-origin:100% 50%' }, g));
+      stacks.push(mk('rect', { x: p.x + 152, y: p.y + 9 + s * 18.5, width: 30, height: 15, rx: 3, fill: '#e8cfe1', stroke: '#A23B8C', 'stroke-width': 1.5, style: 'transform-box:fill-box;transform-origin:0% 50%' }, g));
+    }
+    pkgs.push(fb(g));
+  }
+  // attention-group bubbles: 8 spanning 4 small chips each, then one per big chip
+  const B0 = (j) => ({ x: (j % 2) * 320 - 6, y: GY + Math.floor(j / 2) * 80 - 7, w: 314, h: 76, r: 18 });
+  const B1 = (j) => { const p = P(j); return { x: p.x - 7, y: p.y - 7, w: p.w + 14, h: p.h + 14, r: 14 }; };
+  for (let j = 0; j < 9; j++) bubs.push(mk('rect', { fill: 'rgba(233,162,59,.16)', stroke: '#E9A23B', 'stroke-width': 4, 'stroke-dasharray': '10 7' }, $('bub')));
+  const red = [], grn = [];
+  for (let j = 0; j < 8; j++) red.push(mk('circle', { r: 8, fill: '#E34948' }, $('pk')));
+  for (let j = 0; j < 9; j++) grn.push(mk('circle', { r: 7, fill: '#2E8B57' }, $('pk')));
+
+  // diagram slides from centre to the left when the chart arrives
+  const SH0 = 649, SH1 = 110;
+  tl.fn('c3-0.7', 1.1, (p) => $('dg').setAttribute('transform', `translate(${SH0 + (SH1 - SH0) * EIO(p)},0)`));
+
+  // ---------------- header + c0 ----------------
+  tl.add('.kicker', { preset: 'fadeRight', at: 0.1, dur: 0.6 })
+    .add('#h1', { preset: 'fadeUp', at: 'c0', dur: 0.8 })
+    .add('#tA', { preset: 'fadeIn', at: 'c0+0.2', dur: 0.5 })
+    .add(small, { preset: 'pop', at: 'c0+0.2', dur: 0.4, stagger: 0.025, ease: 'back' })
+    .add('#lRed', { preset: 'fadeIn', at: 'c0+1.6', dur: 0.5 });
+  vis($('recall'), 'c0+1.9', 'c2-0.3');
+  // tA out / tB in at c1
+  tl.add('#tA', { kf: [{ opacity: 1 }, { opacity: 0 }], at: 'c1+0.2', dur: 0.4, fill: 'forwards' })
+    .add('#tB', { preset: 'fadeIn', at: 'c1+0.6', dur: 0.5 });
+
+  // bubbles: geometry + opacity through one callback each
+  bubs.forEach((b, j) => {
+    tl.fn(0, 0, (p, t) => {
+      let o, g;
+      const tIn = T('c0+1.0'), tDim = T('c1'), tMove = T('c2+3.2') + j * 0.08, tPulse = T('c2+6.4');
+      if (j < 8) {
+        const m = EIO((t - tMove) / 1.4), a = B0(j), c = B1(j);
+        g = { x: a.x + (c.x - a.x) * m, y: a.y + (c.y - a.y) * m, w: a.w + (c.w - a.w) * m, h: a.h + (c.h - a.h) * m, r: a.r + (c.r - a.r) * m };
+        o = E3((t - tIn) / 0.6) * (1 - E3((t - tDim) / 0.5));
+        if (t > tMove) o = E3((t - tMove) / 0.3);
+      } else {
+        g = B1(8); const q = E3((t - (T('c2+4.4'))) / 0.5); o = q;
+        const s = 0.6 + 0.4 * q; g = { x: g.x + g.w * (1 - s) / 2, y: g.y + g.h * (1 - s) / 2, w: g.w * s, h: g.h * s, r: 14 };
+      }
+      const pl = t > tPulse && t < tPulse + 0.8 ? Math.sin((t - tPulse) / 0.8 * Math.PI) : 0;
+      b.setAttribute('x', g.x - pl * 4); b.setAttribute('y', g.y - pl * 4); b.setAttribute('width', g.w + pl * 8); b.setAttribute('height', g.h + pl * 8);
+      b.setAttribute('rx', g.r); b.style.opacity = o; b.setAttribute('stroke-width', 4 + pl * 2);
+    });
+  });
+  // red packets cross chips inside each 4-chip group (c0+1.5 .. c1)
+  red.forEach((c, j) => tl.fn(0, 0, (p, t) => {
+    const a = T('c0+1.5'), b = T('c1+0.3');
+    const ph = ((t - a) * 0.8 + j * 0.37) % 1, tri = ph < .5 ? ph * 2 : 2 - ph * 2;
+    c.setAttribute('cx', (j % 2) * 320 + 31 + tri * 240); c.setAttribute('cy', GY + Math.floor(j / 2) * 80 + 31);
+    c.style.opacity = t < a ? 0 : Math.min(1, (t - a) * 3) * (t > b ? Math.max(0, 1 - (t - b) * 3) : 1);
+  }));
+  // green packets orbit inside each big chip (attention stays on the chip)
+  grn.forEach((c, j) => tl.fn(0, 0, (p, t) => {
+    const a = T('c2+5.4'), q = P(j), ang = (t - a) * 2.4 + j * 0.7;
+    c.setAttribute('cx', q.x + 95 + Math.cos(ang) * 40); c.setAttribute('cy', q.y + 45 + Math.sin(ang) * 22);
+    c.style.opacity = t < a ? 0 : Math.min(1, (t - a) * 2);
+  }));
+
+  // ---------------- c1: memory behind each chip ----------------
+  tl.add(small, { kf: [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.3)' }], at: 'c1+0.2', dur: 0.5, stagger: 0.012, fill: 'forwards' })
+    .add(pkgs, { preset: 'pop', at: 'c1+0.5', dur: 0.5, stagger: 0.08, ease: 'back' })
+    .add(stacks, { kf: [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], at: 'c1+1.2', dur: 0.35, stagger: 0.02 })
+    .count('#cBW', { from: 1.9, to: 14.3, at: 'c1+1.2', dur: 2.2, dec: 1 })
+    .count('#cGB', { from: 64, to: 168, at: 'c1+1.2', dur: 2.2 });
+  tl.fn('c1+1.2', 0.5, (p) => { const c = p > 0.3 ? '#A23B8C' : '#14213D'; $('cBW').setAttribute('fill', c); $('cGB').setAttribute('fill', c); });
+  // ---------------- c2: one attention group per chip ----------------
+  tl.add('#lRed', { kf: [{ opacity: 1 }, { opacity: 0 }], at: 'c1+0.2', dur: 0.4, fill: 'forwards' })
+    .add('#lGrn', { preset: 'fadeIn', at: 'c2+4.4', dur: 0.5 })
+    .add('#rng', { preset: 'fadeIn', at: 'c2+0.4', dur: 0.6 });
+
+  // ---------------- c3: chart ----------------
+  const BASE = 790, K = 400, Y = (v) => BASE - v * K;
+  [0, 0.5, 1].forEach((g) => { const t = mk('text', { x: 972, y: Y(g) + 10 }, $('yt')); t.textContent = g.toFixed(1);
+    if (g) mk('line', { x1: 985, y1: Y(g), x2: 1790, y2: Y(g), stroke: '#e1e0d9', 'stroke-width': 2 }, $('chart')).parentNode.insertBefore($('chart').lastChild, $('chart').firstChild); });
+  const fams = [
+    { lbl: ['GDDR7', 'on chip'], v: [0.12, 0.32, 0.43, 0.54], rev: 0.42, fill: '#2A78D6', stroke: '#2A78D6', ink: '#1d4f8f' },
+    { lbl: ['GDDR7 via', 'chiplets'], v: [0.46, 0.60, 0.66, 0.67, 0.70, 0.74, 0.73, 0.78, 0.80, 0.80], rev: 0.72, fill: '#9cc2ee', stroke: '#2A78D6', ink: '#1d4f8f' },
+    { lbl: ['HBM3E', 'stacks'], v: [0.29, 0.58, 0.71, 0.82, 0.95, 1.00], rev: 0.91, fill: '#A23B8C', stroke: '#A23B8C', ink: '#A23B8C' },
+    { lbl: ['HBM4', 'stacks'], v: [0.42, 0.66, 0.81, 0.89, 1.02], rev: 0.98, fill: '#e8cfe1', stroke: '#A23B8C', ink: '#A23B8C' },
+  ];
+  const PITCH = 24, BW = 18, GAP = 34, SW0 = T('c3+0.5'), SWD = 3.4, X0 = 990, X1 = 1785;
+  const passT = (x) => SW0 + (x - X0) / (X1 - X0) * SWD;
+  const tRev = T('c3+4.7');
+  let x = 1000; const hbmBars = [];
+  fams.forEach((f, fi) => {
+    const x0 = x;
+    f.v.forEach((val, i) => {
+      const bx = x0 + i * PITCH, best = i === f.v.length - 1;
+      const lo = mk('rect', { x: bx, width: BW, y: BASE, height: 0, fill: f.fill, stroke: f.stroke, 'stroke-width': 1.5 }, $('bars'));
+      const ghost = best ? mk('rect', { x: bx, width: BW, y: BASE, height: 0, fill: 'none', stroke: f.stroke, 'stroke-width': 2, 'stroke-dasharray': '4 3' }, $('bars')) : null;
+      const tick = best ? mk('line', { x1: bx - 7, x2: bx + BW + 7, stroke: '#14213D', 'stroke-width': 5 }, $('bars')) : null;
+      if (fi >= 2) hbmBars.push(lo);
+      const t0 = passT(bx + BW / 2);
+      tl.fn(0, 0, (p, t) => {
+        let top = val * E3((t - t0) / 0.5);
+        if (best) {
+          const r = val + (f.rev - val) * EIO((t - tRev - fi * 0.15) / 1.0);
+          const cur = Math.min(top, r);
+          lo.setAttribute('y', Y(cur)); lo.setAttribute('height', cur * K);
+          ghost.setAttribute('y', Y(top)); ghost.setAttribute('height', Math.max(0, top - cur) * K);
+          tick.setAttribute('y1', Y(r)); tick.setAttribute('y2', Y(r));
+          tick.style.opacity = t < tRev ? 0 : Math.min(1, (t - tRev) * 4);
+        } else { lo.setAttribute('y', Y(top)); lo.setAttribute('height', top * K); }
+      });
+      if (best) {
+        const lab = mk('text', { x: bx + BW / 2, y: Y(val) - 14, fill: f.ink, class: 'mono' }, $('vl'));
+        lab.textContent = val.toFixed(2);
+        tl.add(lab, { preset: 'fadeIn', at: t0 + 0.4, dur: 0.4 });
+        tl.count(lab, { from: val, to: f.rev, at: tRev + fi * 0.15, dur: 1.0, dec: 2 });
+        tl.fn(tRev, 0, (p) => lab.setAttribute('fill', p ? '#14213D' : f.ink));
+      }
+    });
+    const w = f.v.length * PITCH - (PITCH - BW);
+    const g = mk('g', {}, $('fl'));
+    mk('text', { x: x0 + w / 2, y: 830 }, g).textContent = f.lbl[0];
+    mk('text', { x: x0 + w / 2, y: 864 }, g).textContent = f.lbl[1];
+    tl.add(g, { preset: 'fadeUp', at: passT(x0) , dur: 0.5 });
+    x += f.v.length * PITCH + GAP;
+  });
+  // B300 bar = 1
+  const bB = mk('rect', { x: x, width: 30, y: BASE, height: 0, fill: '#EB6834' }, $('bars'));
+  const t0B = passT(x + 15);
+  tl.fn(t0B, 0.5, (p) => { const h = K * E3(p); bB.setAttribute('y', BASE - h); bB.setAttribute('height', h); });
+  const gB = mk('g', {}, $('fl')); mk('text', { x: x + 15, y: 830 }, gB).textContent = 'B300';
+  mk('text', { x: x + 15, y: 864 }, gB).textContent = '= 1';
+  tl.add(gB, { preset: 'fadeUp', at: t0B, dur: 0.5 });
+
+  tl.add('#chart, #bars', { preset: 'fadeIn', at: 'c3+0.1', dur: 0.5 })
+    .draw('#oneLn', { at: 'c3+0.4', dur: 0.8 });
+  tl.fn(SW0, SWD, (p, t) => { const cx = X0 + (X1 - X0) * p; $('cursor').setAttribute('x1', cx); $('cursor').setAttribute('x2', cx); });
+  tl.fn(0, 0, (p, t) => { $('cursor').style.opacity = t < SW0 ? 0 : t < SW0 + SWD ? 1 : Math.max(0, 1 - (t - SW0 - SWD) * 3); });
+  tl.add('#within', { preset: 'pop', at: tRev + 1.4, dur: 0.6, ease: 'back' })
+    .add('#cap1', { preset: 'fadeUp', at: 'c3+1.0', dur: 0.6 })
+    .add('#cap2', { preset: 'fadeUp', at: tRev + 2.4, dur: 0.6 });
+
+  // ---------------- c4: a different kind of box ----------------
+  tl.draw('#boxOut', { at: 'c4+0.2', dur: 1.2, ease: 'inout' })
+    .add('#boxLbl', { preset: 'fadeUp', at: 'c4+0.9', dur: 0.6 });
+  hbmBars.forEach(fb);
+  tl.add(hbmBars, { preset: 'pulse', at: 'c4+0.6', dur: 0.8, stagger: 0.03, fill: 'none' })
+    .add(pkgs, { preset: 'pulse', at: 'c4+1.6', dur: 0.7, stagger: 0.05, fill: 'none' });
+};
+if (!window.CUES.length) { window.CUES = [0.6, 3.65, 7.225, 15.775, 23.85]; window.DUR = 28.0; }
+</script>
+</body></html>

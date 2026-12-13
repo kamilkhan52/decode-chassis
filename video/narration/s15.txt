@@ -1,0 +1,5 @@
+Put them side by side, and a pattern appears.
+A few large chips, each with several HBM stacks, at three to twelve terabytes per second per chip.
+Small groups are wired directly, and switches appear only at larger scale. Amazon's next chip, Trainium3, even moved to a switch.
+Matching one B300 server's memory bandwidth takes about nine Ironwood or Maia chips: the same count our search arrived at.
+So our best design is not a new kind of machine. It is the hyperscaler accelerator shape, sized for decode.

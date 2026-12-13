@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  #fig { position:absolute; left:0; top:0; }
+  .hl { position:absolute; left:110px; right:110px; top:112px; font-family:'Source Serif 4', serif; font-weight:600;
+        font-size:58px; line-height:1.12; color:var(--ink); }
+  .pills { position:absolute; right:110px; top:58px; display:flex; gap:12px; }
+  .pill { font-size:26px; font-weight:600; padding:4px 18px; border-radius:999px; border:2px solid #c9c8bf; color:#8a8a84; background:#fff; }
+  .pill.on { background:var(--teal); border-color:var(--teal); color:#fff; }
+  .spec { position:absolute; left:110px; top:640px; width:545px; }
+  .spec .l { font-size:30px; line-height:46px; color:var(--body); white-space:nowrap; }
+  .spec .b { font-size:38px; line-height:54px; font-weight:600; color:var(--teal); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .spec .tag { font-size:22px; padding:2px 10px; margin-left:6px; }
+  .credit { position:absolute; left:110px; right:110px; bottom:56px; font-size:22px; color:#9a9992; }
+  .cmp { position:absolute; left:740px; top:360px; width:1070px; }
+  .cmp .t { font-size:30px; color:var(--ink); font-weight:500; margin-bottom:22px; }
+  .cmp .r { display:flex; align-items:center; height:76px; }
+  .cmp .n { width:190px; font-size:32px; font-weight:600; }
+  .cmp .bar { height:50px; border-radius:4px; }
+  .cmp .v { font-size:32px; font-weight:600; margin-left:16px; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .cmp .note { font-size:30px; color:var(--body); margin-top:26px; }
+  .mv { position:absolute; inset:0; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">Paradigm · the hyperscalers' own chips</div>
+  <div class="pills" id="pills"><span class="pill" id="p0">Trainium2</span><span class="pill" id="p1">Ironwood</span><span class="pill" id="p2">Maia 200</span></div>
+  <div class="hl" id="h0">Amazon, Google and Microsoft each build their own AI chips</div>
+  <div class="hl" id="h1">Trainium2 wires 16 chips directly as a 4×4 torus, no switch</div>
+  <div class="hl" id="h2">Ironwood: 64-chip cubes, joined by optical circuit switches</div>
+  <div class="hl" id="h3">Maia 200: four chips wired directly, Ethernet switches beyond</div>
+
+  <svg id="fig" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <line id="divider" x1="680" y1="230" x2="680" y2="900" stroke="#d8d7cf" stroke-width="2"/>
+    <g id="g0"></g><g id="g1"></g><g id="g2"></g><g id="g3"></g>
+  </svg>
+
+  <!-- movement 1: Trainium2 -->
+  <div class="mv" id="m1">
+    <div class="spec">
+      <div class="l" id="a1">2 dies · 4 HBM stacks <span class="tag est">analyst estimate</span></div>
+      <div class="b" id="a2"><span id="a2v">0</span> GiB <span id="a2b">(103 GB)</span> · <span id="a2w">0.0</span> TB/s</div>
+      <div class="l" id="a3">1.3 PF FP8 · 224 MiB SRAM <span class="tag vendor">vendor spec</span></div>
+      <div class="l" id="a4">links 1.28 TB/s per chip, both ways</div>
+      <div class="l" id="a5">~500 W <span class="tag est">analyst estimate</span></div>
+    </div>
+    <div class="cmp" id="cmp1">
+      <div class="t">Memory bandwidth per chip</div>
+      <div class="r"><span class="n" style="color:#c4521f">B300 GPU</span><div class="bar origin-left" id="cb1" style="width:700px;background:var(--orange)"></div><span class="v">8.0 TB/s</span></div>
+      <div class="r"><span class="n" style="color:var(--teal)">Trainium2</span><div class="bar origin-left" id="cb2" style="width:254px;background:var(--teal)"></div><span class="v">2.9 TB/s</span></div>
+      <div class="note" id="cn1">a third of a B300 GPU: 22 chips to match one HGX B300 <span class="tag est">derived</span></div>
+    </div>
+    <div class="credit" id="cr1">Pictures: AWS Trainium2 press photos, Neuron docs trn2 torus diagrams (official, linked in the deck notes) · drawing ours, schematic, not to scale</div>
+    <div class="src" id="sr1">[vendor spec] AWS Neuron docs · [analyst estimate] SemiAnalysis: dies, stacks, ~500 W · [derived] totals = chips × per chip · data/accelerators_public.yaml</div>
+  </div>
+  <!-- movement 2: Ironwood -->
+  <div class="mv" id="m2">
+    <div class="spec">
+      <div class="l" id="b1">2 chiplets · 8 HBM3E stacks <span class="tag vendor">vendor spec</span></div>
+      <div class="b" id="b2"><span id="b2v">0</span> GB · <span id="b2w">0.00</span> TB/s</div>
+      <div class="l" id="b3">4.6 PF FP8</div>
+      <div class="l" id="b4">24 GB per stack <span class="tag est">derived</span></div>
+      <div class="l" id="b5">links 1.2 TB/s per chip, both ways <span class="tag est">derived</span></div>
+    </div>
+    <div class="credit" id="cr2">Pictures: Google Hot Chips 2025 slides 14, 20, 22–23 and Cloud blog board photo (official, linked in the deck notes) · drawing ours, schematic, not to scale</div>
+    <div class="src" id="sr2">[vendor spec] Ironwood blog, TPU7x docs, Hot Chips 2025; OCS wrap-around: TPU v4 paper (ISCA 2023) · [derived] 24 GB/stack, 144 cubes, ~1.1 kW</div>
+  </div>
+  <!-- movement 3: Maia 200 -->
+  <div class="mv" id="m3">
+    <div class="spec">
+      <div class="l" id="c1">1 die · 6 HBM3E stacks <span class="tag vendor">vendor spec</span></div>
+      <div class="b" id="c2"><span id="c2v">0</span> GB · <span id="c2w">0</span> TB/s</div>
+      <div class="l" id="c3">10.1 PF FP4 · 750 W</div>
+      <div class="l" id="c4">36 GB per stack <span class="tag est">derived</span></div>
+      <div class="l" id="c5">dark strip: on-die Ethernet NIC</div>
+    </div>
+    <div class="credit" id="cr3">Pictures: Microsoft Maia 200 blog (chip, blade, rack photos), Azure deep-dive post (official, linked in the deck notes) · drawing ours, schematic, not to scale</div>
+    <div class="src" id="sr3">[vendor spec] Maia 200 blog, Azure deep dive, Hot Chips 2026 (STH) · [derived] 36 GB/stack, ~48 chips/rack = 6,144 ÷ 128 · data/accelerators_public.yaml</div>
+  </div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const S = (tag, a, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; };
+  const T = (tag, a, parent, txt) => { const e = S(tag, a, parent); e.textContent = txt; return e; };
+  const $ = (id) => document.getElementById(id);
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const eo = (p) => 1 - Math.pow(1 - p, 3);
+  const eio = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  const eb = (p) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+  const TT = (at) => tl.T(at);
+  const pr = (t, at, dur) => cl((t - (typeof at === 'number' ? at : TT(at))) / dur);
+  const pop = (el, cx, cy, q) => { const s = q <= 0 ? 0.01 : eb(q); el.setAttribute('transform', `translate(${cx},${cy}) scale(${s}) translate(${-cx},${-cy})`); el.style.opacity = cl(q * 3); };
+  const seg = (el, x1, y1, x2, y2, q) => { el.setAttribute('x1', x1); el.setAttribute('y1', y1); el.setAttribute('x2', x1 + (x2 - x1) * q); el.setAttribute('y2', y1 + (y2 - y1) * q); el.style.opacity = q > 0 ? 1 : 0; };
+  const TEAL = '#1F8A84', TEALL = '#cde8e6', TEALD = '#0f5753', GREY = '#8a8a84', INK = '#14213D', OPT = '#6250D6';
+  const fns = [];   // per-frame renderers, all called from one tl.fn
+  const txt = (parent, x, y, s, o = {}) => T('text', Object.assign({ x, y, 'font-size': 30, fill: INK, 'text-anchor': 'middle' }, o), parent, s);
+
+  // ---------------------------------------------------------------- header: headline per movement, pills
+  const C1 = TT('c1'), C3 = TT('c3'), C5 = TT('c5');
+  tl.add('.kicker', { preset: 'fadeRight', at: 0.1, dur: 0.6 })
+    .add('#pills', { preset: 'fadeIn', at: 'c0+0.4', dur: 0.6 })
+    .add('#h0', { preset: 'fadeUp', at: 'c0', dur: 0.8 }).add('#h0', { preset: 'fadeOut', at: C1 - 0.6, dur: 0.4, fill: 'forwards' })
+    .add('#h1', { preset: 'fadeUp', at: C1 - 0.1, dur: 0.7 }).add('#h1', { preset: 'fadeOut', at: C3 - 0.5, dur: 0.4, fill: 'forwards' })
+    .add('#h2', { preset: 'fadeUp', at: C3 - 0.2, dur: 0.7 }).add('#h2', { preset: 'fadeOut', at: C5 - 0.8, dur: 0.4, fill: 'forwards' })
+    .add('#h3', { preset: 'fadeUp', at: C5 - 0.2, dur: 0.7 })
+    .add('#divider', { preset: 'fadeIn', at: C1, dur: 0.6 });
+  fns.push((t) => {
+    const a = t < C1 - 0.5 ? -1 : t < C3 - 0.6 ? 0 : t < C5 - 0.6 ? 1 : 2;
+    [0, 1, 2].forEach((i) => $('p' + i).classList.toggle('on', i === a));
+  });
+
+  // ---------------------------------------------------------------- intro: three chips
+  const g0 = $('g0');
+  const intro = [['AWS', 'Trainium2', 480], ['Google', 'Ironwood', 960], ['Microsoft', 'Maia 200', 1440]].map(([co, nm, x], i) => {
+    const g = S('g', {}, g0);
+    S('rect', { x: x - 110, y: 380, width: 220, height: 220, rx: 18, fill: '#fff', stroke: TEAL, 'stroke-width': 4 }, g);
+    S('rect', { x: x - 70, y: 420, width: 140, height: 140, rx: 8, fill: TEAL }, g);
+    txt(g, x, 660, co, { 'font-size': 32, fill: '#6b6a64' });
+    txt(g, x, 708, nm, { 'font-size': 40, 'font-weight': 600, fill: TEALD });
+    return g;
+  });
+  fns.push((t) => {
+    intro.forEach((g, i) => pop(g, [480, 960, 1440][i], 540, pr(t, TT('c0+0.3') + i * 0.3, 0.6)));
+    g0.style.opacity = 1 - pr(t, C1 - 0.6, 0.5);
+  });
+
+  // ================================================================= MOVEMENT 1: Trainium2
+  const g1 = $('g1');
+  txt(g1, 377, 250, 'Trainium2 chip', { id: 't1L' });
+  const pk1 = S('rect', { x: 171, y: 290, width: 412, height: 250, rx: 10, fill: '#f3f6f5', stroke: TEAL, 'stroke-width': 3 }, g1);
+  const hb1 = [[185, 302], [185, 418], [493, 302], [493, 418]].map(([x, y]) => S('rect', { x, y, width: 76, height: 110, rx: 4, fill: TEALL, stroke: TEAL, 'stroke-width': 2 }, g1));
+  const die1 = [273, 381].map((x) => { const g = S('g', {}, g1); S('rect', { x, y: 302, width: 100, height: 226, rx: 4, fill: TEAL }, g); txt(g, x + 50, 425, 'die', { fill: '#fff' }); return g; });
+  S('line', { id: 't1hbmL', x1: 223, y1: 518, x2: 290, y2: 572, stroke: '#52514e', 'stroke-width': 2 }, g1);
+  txt(g1, 300, 584, 'HBM stack', { id: 't1hbm', 'font-size': 30, fill: '#52514e', 'text-anchor': 'start' });
+  // right panel: 4x4 torus server, then the 4x4x4 UltraServer
+  const t1R = txt(g1, 1265, 250, 'Server: 16 chips, a 4×4 torus', { id: 't1R' });
+  const t1R2 = txt(g1, 1265, 250, 'UltraServer: 4 servers, 64 chips', { id: 't1R2' });
+  const FX = (i) => 1085 + 120 * i, FY = (j) => 365 + 120 * j;
+  const ISO = (i, jp, k) => [1030 + 92 * i + 44 * jp, 762 - 24 * jp - 128 * k];
+  const plates = [0, 1, 2, 3].map(() => S('polygon', { fill: '#e3efed', stroke: '#b9d6d3', 'stroke-width': 1.5 }, g1));
+  const vlinks = [];
+  const linkG = S('g', {}, g1);
+  const vG = S('g', {}, g1);
+  const chipsG = S('g', {}, g1);
+  // layer chips (k = 0 is the server we build first; others drop in)
+  const L = [];   // L[k][j][i] = {r, x, y}
+  for (let k = 0; k < 4; k++) { L.push([]); for (let j = 0; j < 4; j++) { L[k].push([]); for (let i = 0; i < 4; i++) L[k][j].push({ r: null }); } }
+  // in-layer links: per layer, 24
+  const lnk = [];
+  for (let k = 0; k < 4; k++) for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
+    if (i < 3) lnk.push({ k, a: [i, j], b: [i + 1, j], el: S('line', { stroke: '#4f5d68', 'stroke-width': 4 }, linkG) });
+    if (j < 3) lnk.push({ k, a: [i, j], b: [i, j + 1], el: S('line', { stroke: '#4f5d68', 'stroke-width': 4 }, linkG) });
+  }
+  for (let k = 0; k < 3; k++) for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
+    const hi = i === 0 && j === 3;    // front-left column is the highlighted ring
+    vlinks.push({ k, i, j, hi, el: S('line', { stroke: hi ? TEALD : '#9fb3b1', 'stroke-width': hi ? 5 : 2 }, vG) });
+  }
+  for (let k = 3; k >= 0; k--) for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) L[k][j][i].r = S('rect', { rx: 4, fill: TEAL, stroke: TEALD, 'stroke-width': 2 }, chipsG);
+  // wrap stubs on the flat server: short stub + small circle (deck convention)
+  const stubs = [];
+  for (let n = 0; n < 4; n++) {
+    stubs.push({ x: FX(0) - 33, y: FY(n), dx: -30, dy: 0 }, { x: FX(3) + 33, y: FY(n), dx: 30, dy: 0 },
+               { x: FX(n), y: FY(0) - 33, dx: 0, dy: -30 }, { x: FX(n), y: FY(3) + 33, dx: 0, dy: 30 });
+  }
+  stubs.forEach((s) => { s.l = S('line', { stroke: '#4f5d68', 'stroke-width': 4 }, g1); s.c = S('circle', { r: 8, fill: '#fff', stroke: '#4f5d68', 'stroke-width': 3 }, g1); });
+  // ring stubs for the highlighted UltraServer column
+  const ringTop = { l: S('line', { stroke: TEALD, 'stroke-width': 5 }, g1), c: S('circle', { r: 8, fill: '#fff', stroke: TEALD, 'stroke-width': 3 }, g1) };
+  const ringBot = { l: S('line', { stroke: TEALD, 'stroke-width': 5 }, g1), c: S('circle', { r: 8, fill: '#fff', stroke: TEALD, 'stroke-width': 3 }, g1) };
+  const srvLbl = [0, 1, 2, 3].map((k) => txt(g1, 1590, 762 - 30 - 128 * k + 10, 'server ' + (k + 1), { 'text-anchor': 'start', fill: '#52514e' }));
+  const pkt1 = S('circle', { r: 11, fill: '#E9A23B', stroke: '#fff', 'stroke-width': 3 }, g1);
+  // "no switch" badge
+  const nosw = S('g', {}, g1);
+  S('rect', { x: 1585, y: 430, width: 170, height: 76, rx: 10, fill: '#e6e5df', stroke: GREY, 'stroke-width': 2.5 }, nosw);
+  txt(nosw, 1670, 479, 'switch', { fill: '#6b6a64' });
+  S('line', { x1: 1580, y1: 516, x2: 1760, y2: 420, stroke: '#E34948', 'stroke-width': 6 }, nosw);
+  txt(nosw, 1670, 556, 'no switch', { fill: '#a52b2a', 'font-weight': 600 });
+  const f1a = txt(g1, 1265, 845, '○ = link wraps to the opposite edge · 4 neighbours each');
+  const f1b = txt(g1, 1265, 890, 'per server: 16 × 103 GB = 1.65 TB · 46 TB/s  [derived]', { fill: '#52514e' });
+  const u1a = txt(g1, 1265, 845, '4×4×4 torus: same-position chips form a ring');
+  const u1b = txt(g1, 1265, 890, 'per UltraServer: 64 × 103 GB = 6.6 TB · 186 TB/s  [derived]', { fill: '#52514e' });
+  tl.add('#t1L', { preset: 'fadeIn', at: 'c1', dur: 0.5 })
+    .add('#t1hbm, #t1hbmL', { preset: 'fadeIn', at: 'c1+5.4', dur: 0.5 })
+    .add('#t1R', { preset: 'fadeIn', at: 'c2-0.2', dur: 0.5 }).add('#t1R', { preset: 'fadeOut', at: 'c2+5.2', dur: 0.4, fill: 'forwards' })
+    .add('#t1R2', { preset: 'fadeIn', at: 'c2+5.8', dur: 0.5 })
+    .add(f1a, { preset: 'fadeUp', at: 'c2+3.0', dur: 0.6 }).add(f1a, { preset: 'fadeOut', at: 'c2+5.1', dur: 0.4, fill: 'forwards' })
+    .add(f1b, { preset: 'fadeUp', at: 'c2+4.4', dur: 0.6 }).add(f1b, { preset: 'fadeOut', at: 'c2+5.1', dur: 0.4, fill: 'forwards' })
+    .add(nosw, { preset: 'fadeIn', at: 'c2+3.8', dur: 0.5 }).add(nosw, { preset: 'fadeOut', at: 'c2+5.1', dur: 0.4, fill: 'forwards' })
+    .add(u1a, { preset: 'fadeUp', at: 'c2+7.3', dur: 0.6 })
+    .add(u1b, { preset: 'fadeUp', at: 'c2+7.8', dur: 0.6 });
+  srvLbl.forEach((e, k) => tl.add(e, { preset: 'fadeIn', at: TT('c2+6.0') + 0.3 * k, dur: 0.4 }));
+  // spec text
+  // QA 13 Dec: retimed to the spoken phrases (dies ~6.8 s, stacks ~8.3 s, 96 GiB ~10 s, 2.9 TB/s ~11.6 s);
+  // the right panel opens early with the B300 reference bar, Trainium2's bar grows when its bandwidth is said
+  tl.add('#a1', { preset: 'fadeUp', at: 'c1+3.4', dur: 0.6 })
+    .add('#a2', { preset: 'fadeUp', at: 'c1+6.2', dur: 0.6 })
+    .count('#a2v', { to: 96, at: 'c1+6.4', dur: 1.4 }).add('#a2b', { preset: 'fadeIn', at: 'c1+7.3', dur: 0.5 })
+    .count('#a2w', { to: 2.9, dec: 1, at: 'c1+8.0', dur: 1.2 })
+    .add('#a3', { preset: 'fadeUp', at: 'c1+9.0', dur: 0.6 })
+    .add('#a4', { preset: 'fadeUp', at: 'c1+9.4', dur: 0.6 })
+    .add('#a5', { preset: 'fadeUp', at: 'c1+9.8', dur: 0.6 })
+    .add('#cr1, #sr1', { preset: 'fadeIn', at: 'c1+0.5', dur: 0.8 })
+    .add('#cmp1 .t', { preset: 'fadeIn', at: 'c1+1.0', dur: 0.5 })
+    .add(document.querySelectorAll('#cmp1 .r')[0], { preset: 'fadeIn', at: 'c1+1.2', dur: 0.4 })
+    .add(document.querySelectorAll('#cmp1 .r')[1], { preset: 'fadeIn', at: 'c1+7.8', dur: 0.4 })
+    .add('#cb1', { preset: 'growX', at: 'c1+1.3', dur: 0.9 }).add('#cb2', { preset: 'growX', at: 'c1+8.0', dur: 0.9 })
+    .add('#cn1', { preset: 'fadeUp', at: 'c1+8.8', dur: 0.6 })
+    .add('#cmp1', { preset: 'fadeOut', at: 'c2-0.5', dur: 0.4, fill: 'forwards' })
+    .add('#m1', { preset: 'fadeOut', at: C3 - 0.5, dur: 0.5, fill: 'forwards' });
+
+  fns.push((t) => {
+    g1.style.opacity = (t < C1 - 0.3 ? 0 : 1) * (1 - pr(t, C3 - 0.5, 0.5));
+    if (t < C1 - 0.3 || t > C3) return;
+    pop(pk1, 377, 415, pr(t, 'c1+0.2', 0.6));
+    die1.forEach((g, i) => { const q = pr(t, TT('c1+3.2') + i * 0.3, 0.6); g.setAttribute('transform', `translate(0,${-80 * (1 - eo(q))})`); g.style.opacity = cl(q * 2.5); });
+    hb1.forEach((r, i) => pop(r, +r.getAttribute('x') + 38, +r.getAttribute('y') + 55, pr(t, TT('c1+4.6') + i * 0.22, 0.45)));
+    // flat -> iso morph of layer 0, other layers drop
+    const m = eio(pr(t, 'c2+5.2', 0.9));
+    const pos = (k, i, j) => {
+      const [ix, iy] = ISO(i, 3 - j, k);
+      if (k > 0) return [ix, iy];
+      return [FX(i) + (ix - FX(i)) * m, FY(j) + (iy - FY(j)) * m];
+    };
+    const layerQ = (k) => (k === 0 ? 1 : pr(t, TT('c2+6.0') + 0.3 * (k - 1), 0.5));
+    for (let k = 0; k < 4; k++) {
+      const q = layerQ(k), dy = k === 0 ? 0 : -70 * (1 - eo(q));
+      for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
+        const c = L[k][j][i], [x, y] = pos(k, i, j);
+        const sz = k === 0 ? 66 + (28 - 66) * m : 28;
+        c.r.setAttribute('x', x - sz / 2); c.r.setAttribute('y', y - sz / 2 + dy); c.r.setAttribute('width', sz); c.r.setAttribute('height', sz);
+        c.r.setAttribute('stroke-width', k === 0 ? 2 + (1 - m) : 1.5);
+        let o;
+        if (k === 0) { const qq = pr(t, TT('c2') + 0.06 * (i + 4 * j), 0.45); o = cl(qq * 3); c.r.setAttribute('transform', `translate(0,${-40 * (1 - eo(qq))})`); }
+        else o = cl(q * 2);
+        c.r.style.opacity = o;
+        c.x = x; c.y = y + dy;
+      }
+      // plate
+      const cs = [[-0.5, -0.5], [3.5, -0.5], [3.5, 3.5], [-0.5, 3.5]].map(([a, b]) => ISO(a, b, k));
+      plates[k].setAttribute('points', cs.map(([x, y]) => `${x},${y + dy}`).join(' '));
+      plates[k].style.opacity = k === 0 ? m : cl(q * 2);
+    }
+    // in-layer links: layer 0 draws on c2+1.4, others with their layer
+    let n0 = 0;
+    lnk.forEach((e) => {
+      const A = L[e.k][e.a[1]][e.a[0]], B = L[e.k][e.b[1]][e.b[0]];
+      let q;
+      if (e.k === 0) { q = eo(pr(t, TT('c2+1.4') + 0.045 * n0++, 0.4)); }
+      else q = cl(layerQ(e.k) * 2);
+      seg(e.el, A.x, A.y, B.x, B.y, e.k === 0 ? q : 1);
+      e.el.style.opacity = e.k === 0 ? (q > 0 ? 1 : 0) : q;
+      e.el.setAttribute('stroke-width', e.k === 0 ? 4 - 2.5 * m : 1.5);
+    });
+    // stubs (flat phase only)
+    const so = 1 - pr(t, 'c2+5.0', 0.3);
+    stubs.forEach((s, n) => {
+      const q = eo(pr(t, TT('c2+2.8') + 0.04 * n, 0.35));
+      seg(s.l, s.x, s.y, s.x + s.dx, s.y + s.dy, q); s.l.style.opacity = q > 0 ? so : 0;
+      s.c.setAttribute('cx', s.x + s.dx * (q > 0 ? 1 : 0)); s.c.setAttribute('cy', s.y + s.dy * (q > 0 ? 1 : 0));
+      s.c.style.opacity = cl(q * 3 - 2) * so;
+    });
+    // wrap demo: a packet runs off the right edge of row 1 and re-enters on the left
+    const w0 = TT('c2+3.2'), wu = (t - w0) / 1.8;
+    if (wu > 0 && wu < 1) {
+      let x; const y = FY(1);
+      if (wu < 0.5) x = FX(1) + (FX(3) + 63 - FX(1)) * (wu / 0.5); else x = FX(0) - 63 + (FX(1) - FX(0) + 63) * ((wu - 0.5) / 0.5);
+      pkt1.setAttribute('cx', x); pkt1.setAttribute('cy', y);
+      pkt1.style.opacity = Math.min(1, wu * 10, (1 - wu) * 10, Math.abs(wu - 0.5) * 12 + 0.15);
+      [stubs[1], stubs[0]].forEach((s, k) => s.c.setAttribute('fill', Math.abs(wu - 0.5) < 0.08 ? '#E9A23B' : '#fff'));
+    } else { pkt1.style.opacity = 0; stubs[0].c.setAttribute('fill', '#fff'); stubs[1].c.setAttribute('fill', '#fff'); }
+    // vertical ring links
+    const vq = eo(pr(t, 'c2+6.9', 0.6));
+    vlinks.forEach((v) => {
+      const A = L[v.k][v.j][v.i], B = L[v.k + 1][v.j][v.i];
+      seg(v.el, A.x, A.y, B.x, B.y, vq); v.el.style.opacity = vq > 0 ? (v.hi ? 1 : 0.8) : 0;
+    });
+    const rq = eo(pr(t, 'c2+7.5', 0.4));
+    const top = L[3][3][0], bot = L[0][3][0];
+    seg(ringTop.l, top.x, top.y - 14, top.x, top.y - 44, rq); ringTop.c.setAttribute('cx', top.x); ringTop.c.setAttribute('cy', top.y - 44); ringTop.c.style.opacity = rq;
+    seg(ringBot.l, bot.x, bot.y + 14, bot.x, bot.y + 44, rq); ringBot.c.setAttribute('cx', bot.x); ringBot.c.setAttribute('cy', bot.y + 44); ringBot.c.style.opacity = rq;
+    if (vq > 0) [top, bot, L[1][3][0], L[2][3][0]].forEach((c) => c.r.setAttribute('fill', rq > 0 ? TEALD : TEAL));
+    else L.forEach((lay) => lay.forEach((row) => row.forEach((c) => c.r.setAttribute('fill', TEAL))));
+  });
+
+  // ================================================================= MOVEMENT 2: Ironwood
+  const g2 = $('g2');
+  txt(g2, 377, 250, 'Ironwood chip (TPU7x)', { id: 't2L' });
+  const pk2 = S('rect', { x: 185, y: 285, width: 384, height: 324, rx: 10, fill: '#f3f6f5', stroke: TEAL, 'stroke-width': 3 }, g2);
+  const hb2 = [];
+  [297, 535].forEach((y) => [197, 291, 385, 479].forEach((x) => hb2.push(S('rect', { x, y, width: 78, height: 62, rx: 4, fill: TEALL, stroke: TEAL, 'stroke-width': 2 }, g2))));
+  const die2 = [197, 381].map((x) => { const g = S('g', {}, g2); S('rect', { x, y: 371, width: 176, height: 152, rx: 4, fill: TEAL }, g); txt(g, x + 88, 457, 'chiplet', { fill: '#fff' }); return g; });
+  // right-panel titles
+  const t2a = txt(g2, 870, 250, 'Tray: 4 chips', { id: 't2a' });
+  const t2b = txt(g2, 1265, 250, 'Rack: 64 chips as a 4×4×4 cube', { id: 't2b' });
+  const t2c = txt(g2, 1265, 250, 'Pod: 9,216 chips', { id: 't2c' });
+  // tray
+  const tray = S('rect', { x: 740, y: 300, width: 260, height: 260, rx: 12, fill: '#efeee8', stroke: '#c9c8bf', 'stroke-width': 2 }, g2);
+  const TP = [[805, 365], [935, 365], [805, 495], [935, 495]];
+  const trayLinks = [[0, 1], [2, 3], [0, 2], [1, 3]].map(() => S('line', { stroke: '#4f5d68', 'stroke-width': 4 }, g2));
+  const loop = S('polyline', { points: '752,350 870,350 870,510 752,510', fill: 'none', stroke: '#2A78D6', 'stroke-width': 6, 'stroke-linejoin': 'round' }, g2);
+  const trayLbl1 = txt(g2, 870, 600, 'liquid-cooled', { fill: '#2A78D6' });
+  const trayLbl2 = txt(g2, 870, 645, '1 host CPU per 4 chips', { fill: '#52514e' });
+  // cube: 64 chips, 3-D projection
+  const cubeLinkG = S('g', {}, g2), cubeStubG = S('g', {}, g2), cubeChipG = S('g', {}, g2);
+  const CH = [];
+  for (let k = 0; k < 4; k++) for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) CH.push({ i, j, k, grp: j * 4 + (i >> 1) * 2 + (k >> 1) });
+  const idx = (i, j, k) => k * 16 + j * 4 + i;
+  const view = { cx: 1330, cy: 560, S: 92, th: 0.62 };
+  const PHI = 0.42;
+  const proj = (X, Y, Z) => {
+    const c = Math.cos(view.th), s = Math.sin(view.th);
+    const x1 = X * c + Z * s, z1 = -X * s + Z * c;
+    const y2 = Y * Math.cos(PHI) + z1 * Math.sin(PHI), z2 = -Y * Math.sin(PHI) + z1 * Math.cos(PHI);
+    return [view.cx + view.S * x1, view.cy - view.S * y2, z2];
+  };
+  const P3 = (c) => proj(c.i - 1.5, c.k - 1.5, c.j - 1.5);
+  // draw order: far to near at the start angle
+  const order = CH.map((c, n) => [P3(c)[2], n]).sort((a, b) => b[0] - a[0]).map((x) => x[1]);
+  order.forEach((n) => { CH[n].r = S('rect', { rx: 3, fill: TEAL, stroke: TEALD, 'stroke-width': 1.5 }, cubeChipG); });
+  const cubeLinks = [];
+  CH.forEach((c) => {
+    if (c.i < 3) cubeLinks.push([c, CH[idx(c.i + 1, c.j, c.k)]]);
+    if (c.j < 3) cubeLinks.push([c, CH[idx(c.i, c.j + 1, c.k)]]);
+    if (c.k < 3) cubeLinks.push([c, CH[idx(c.i, c.j, c.k + 1)]]);
+  });
+  cubeLinks.forEach((L2) => { L2.el = S('line', { stroke: '#7d8f8d', 'stroke-width': 1.6 }, cubeLinkG); });
+  // stubs on the right face (+X) and the top face (+Y): wrap-around links that leave the cube for the optical switches
+  const cStubs = [];
+  CH.forEach((c) => {
+    if (c.i === 3) cStubs.push({ c, d: [0.42, 0, 0] });
+    if (c.k === 3) cStubs.push({ c, d: [0, 0.42, 0] });
+  });
+  cStubs.forEach((s) => { s.l = S('line', { stroke: OPT, 'stroke-width': 2.5 }, cubeStubG); s.o = S('circle', { r: 5, fill: '#fff', stroke: OPT, 'stroke-width': 2.5 }, cubeStubG); });
+  const hiC = CH[idx(2, 1, 2)];
+  const hiN = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].map(([a, b, c]) => ({ c: CH[idx(2 + a, 1 + b, 2 + c)], el: S('line', { stroke: '#E9A23B', 'stroke-width': 5 }, cubeChipG) }));
+  const cubeLbl1 = txt(g2, 1700, 470, '6 neighbours', { fill: '#a86a12', 'font-weight': 600 });
+  const cubeLbl1b = txt(g2, 1700, 510, 'per chip', { fill: '#a86a12', 'font-weight': 600 });
+  const cubeLbl2 = txt(g2, 1265, 845, 'electrical links inside the cube (copper)', {});
+  const cubeLbl3 = txt(g2, 1265, 890, '○ wrap-around links leave the cube for optical switches', { fill: OPT });
+  // pod
+  const podG = S('g', {}, g2);
+  const XS = [830, 975, 1120, 1265, 1410, 1555];
+  const cubeIcon = (cx, cy, s, parent) => {
+    const g = S('g', {}, parent), h = s / 2, d = s * 0.32;
+    S('polygon', { points: `${cx - h},${cy - h} ${cx - h + d},${cy - h - d} ${cx + h + d},${cy - h - d} ${cx + h},${cy - h}`, fill: '#9fd0cb', stroke: TEALD, 'stroke-width': 1.5 }, g);
+    S('polygon', { points: `${cx + h},${cy - h} ${cx + h + d},${cy - h - d} ${cx + h + d},${cy + h - d} ${cx + h},${cy + h}`, fill: TEALD, stroke: TEALD, 'stroke-width': 1.5 }, g);
+    S('rect', { x: cx - h, y: cy - h, width: s, height: s, fill: TEAL, stroke: TEALD, 'stroke-width': 1.5 }, g);
+    return g;
+  };
+  const fibres = [], icons = [];
+  XS.forEach((x, n) => {
+    fibres.push({ el: S('line', { x1: x + 6, y1: 418, x2: x + 6, y2: 486, stroke: OPT, 'stroke-width': 3, 'stroke-dasharray': '7 6' }, podG) });
+    fibres.push({ el: S('line', { x1: x + 6, y1: 548, x2: x + 6, y2: 610, stroke: OPT, 'stroke-width': 3, 'stroke-dasharray': '7 6' }, podG) });
+  });
+  const ocs = S('g', {}, podG);
+  S('rect', { x: 770, y: 486, width: 900, height: 62, rx: 10, fill: '#e2ddf8', stroke: OPT, 'stroke-width': 2.5 }, ocs);
+  txt(ocs, 1220, 528, 'optical circuit switches: wrap-around + cube to cube', { fill: '#4a3cae', 'font-weight': 600 });
+  XS.forEach((x, n) => { icons.push(cubeIcon(x, 385, 56, podG)); icons.push(cubeIcon(x, 645, 56, podG)); });
+  const dots = txt(podG, 1720, 530, '…', { 'font-size': 48, fill: '#52514e' });
+  const podCnt = txt(g2, 1265, 735, '', { 'font-size': 40, 'font-weight': 600, fill: TEALD });
+  const podL1 = txt(g2, 1265, 790, '144 cubes × 64 chips  [144 derived]', {});
+  const podL2 = txt(g2, 1265, 840, '1.77 PB of HBM in one pod', {});
+  const podL3 = txt(g2, 1265, 885, '~1.1 kW per chip, all-in  [derived]', { fill: '#52514e' });
+
+  tl.add('#t2L', { preset: 'fadeIn', at: 'c3', dur: 0.5 })
+    .add(t2a, { preset: 'fadeIn', at: 'c3+7.9', dur: 0.5 }).add(t2a, { preset: 'fadeOut', at: 'c4+0.2', dur: 0.4, fill: 'forwards' })
+    .add(t2b, { preset: 'fadeIn', at: 'c4+0.4', dur: 0.5 }).add(t2b, { preset: 'fadeOut', at: 'c4+5.8', dur: 0.4, fill: 'forwards' })
+    .add(t2c, { preset: 'fadeIn', at: 'c4+6.4', dur: 0.5 })
+    .add(trayLbl1, { preset: 'fadeIn', at: 'c3+8.8', dur: 0.5 }).add(trayLbl2, { preset: 'fadeIn', at: 'c3+9.1', dur: 0.5 })
+    .add([trayLbl1, trayLbl2, tray], { preset: 'fadeOut', at: 'c4', dur: 0.5, fill: 'forwards' })
+    .add(cubeLbl1, { preset: 'fadeIn', at: 'c4+2.8', dur: 0.5 }).add(cubeLbl1b, { preset: 'fadeIn', at: 'c4+2.8', dur: 0.5 })
+    .add(cubeLbl2, { preset: 'fadeUp', at: 'c4+2.2', dur: 0.6 })
+    .add(cubeLbl3, { preset: 'fadeUp', at: 'c4+4.0', dur: 0.6 })
+    .add([cubeLbl1, cubeLbl1b, cubeLbl2, cubeLbl3], { preset: 'fadeOut', at: 'c4+5.8', dur: 0.4, fill: 'forwards' })
+    .add(ocs, { preset: 'wipeRight', at: 'c4+6.6', dur: 0.8, ease: 'inout' })
+    .add(dots, { preset: 'fadeIn', at: 'c4+7.6', dur: 0.5 })
+    .add(podCnt, { preset: 'fadeUp', at: 'c4+7.4', dur: 0.5 })
+    .count(podCnt, { from: 64, to: 9216, at: 'c4+7.6', dur: 1.8, post: ' chips' })
+    .add(podL1, { preset: 'fadeUp', at: 'c4+8.2', dur: 0.6 })
+    .add(podL2, { preset: 'fadeUp', at: 'c4+8.6', dur: 0.6 })
+    .add(podL3, { preset: 'fadeUp', at: 'c4+9.0', dur: 0.6 });
+  tl.add('#b1', { preset: 'fadeUp', at: 'c3+1.6', dur: 0.6 })
+    .add('#b2', { preset: 'fadeUp', at: 'c3+4.8', dur: 0.6 })
+    .count('#b2v', { to: 192, at: 'c3+5.0', dur: 1.4 }).count('#b2w', { to: 7.37, dec: 2, at: 'c3+7.0', dur: 1.2 })
+    .add('#b3', { preset: 'fadeUp', at: 'c3+8.0', dur: 0.6 })
+    .add('#b4', { preset: 'fadeUp', at: 'c3+8.6', dur: 0.6 })
+    .add('#b5', { preset: 'fadeUp', at: 'c4+3.0', dur: 0.6 })
+    .add('#cr2, #sr2', { preset: 'fadeIn', at: 'c3+0.5', dur: 0.8 })
+    .add('#m2', { preset: 'fadeOut', at: C5 - 0.8, dur: 0.6, fill: 'forwards' });
+
+  fns.push((t) => {
+    g2.style.opacity = (t < C3 - 0.3 ? 0 : pr(t, C3 - 0.3, 0.4)) * (1 - pr(t, C5 - 0.8, 0.6));
+    if (t < C3 - 0.3 || t > C5) return;
+    pop(pk2, 377, 447, pr(t, 'c3+0.2', 0.6));
+    die2.forEach((g, i) => { const q = pr(t, TT('c3+1.2') + i * 0.3, 0.6); g.setAttribute('transform', `translate(0,${-80 * (1 - eo(q))})`); g.style.opacity = cl(q * 2.5); });
+    [0, 4, 1, 5, 2, 6, 3, 7].forEach((k, n) => { const r = hb2[k]; pop(r, +r.getAttribute('x') + 39, +r.getAttribute('y') + 31, pr(t, TT('c3+3.0') + n * 0.13, 0.45)); });
+    pop(tray, 870, 430, pr(t, 'c3+7.9', 0.5)); if (t >= TT('c4')) tray.style.opacity = '';
+    loop.style.strokeDasharray = '600'; loop.style.strokeDashoffset = 600 * (1 - eo(pr(t, 'c3+8.8', 0.8)));
+    loop.style.opacity = (t < TT('c3+8.8') ? 0 : 1) * (1 - pr(t, 'c4', 0.4));
+    trayLinks.forEach((e, n) => { const [a, b] = [[0, 1], [2, 3], [0, 2], [1, 3]][n]; seg(e, TP[a][0], TP[a][1], TP[b][0], TP[b][1], eo(pr(t, TT('c3+8.6') + n * 0.1, 0.4))); e.style.opacity = (e.style.opacity) * (1 - pr(t, 'c4', 0.4)); });
+    // cube view: slow rotation, then zoom out into the pod
+    const zq = eio(pr(t, 'c4+5.8', 1.1));
+    view.th = 0.50 + 0.30 * pr(t, 'c4', 6.0);
+    view.S = 92 + (15 - 92) * zq; view.cx = 1330 + (830 - 1330) * zq; view.cy = 560 + (385 - 560) * zq;
+    const pts = CH.map(P3);
+    CH.forEach((c, n) => {
+      const [x, y, z] = pts[n];
+      // trays: group 0 flies from the tray, others pop in by tray
+      let X = x, Y = y, o, sz = 0.28 * view.S + 2;
+      if (c.grp === 0) {
+        const tpi = c.k === 1 ? (c.i === 0 ? 0 : 1) : (c.i === 0 ? 2 : 3);
+        const q0 = pr(t, TT('c3+8.2') + tpi * 0.15, 0.45), fq = eio(pr(t, 'c4', 0.8));
+        X = TP[tpi][0] + (x - TP[tpi][0]) * fq; Y = TP[tpi][1] + (y - TP[tpi][1]) * fq; sz = 84 + (sz - 84) * fq; o = cl(q0 * 3);
+      } else o = cl(pr(t, TT('c4+0.6') + c.grp * 0.09, 0.4) * 3);
+      o *= 1 - pr(t, 'c4+6.7', 0.3);
+      c.r.setAttribute('x', X - sz / 2); c.r.setAttribute('y', Y - sz / 2); c.r.setAttribute('width', sz); c.r.setAttribute('height', sz);
+      c.r.setAttribute('fill', c === hiC && pr(t, 'c4+2.6', 0.3) > 0 && zq < 0.5 ? '#E9A23B' : TEAL);
+      c.r.style.opacity = o * (0.55 + 0.45 * cl((1.6 - z) / 3.2) * (c.grp === 0 && t < TT('c4+0.8') ? 0 : 1) + (c.grp === 0 && t < TT('c4+0.8') ? 0.45 : 0));
+      c.X = X; c.Y = Y;
+    });
+    const lq = pr(t, 'c4+1.6', 1.2), lo = 1 - pr(t, 'c4+6.7', 0.3);
+    cubeLinks.forEach((L2, n) => {
+      const [a, b] = L2, q = eo(cl(lq * 1.6 - (n / cubeLinks.length) * 0.6));
+      seg(L2.el, a.X, a.Y, b.X, b.Y, q); L2.el.style.opacity = q > 0 ? lo : 0;
+      L2.el.setAttribute('stroke-width', 0.6 + 1.0 * (view.S / 92));
+    });
+    const hq = pr(t, 'c4+2.6', 0.5), ho = 1 - pr(t, 'c4+5.6', 0.4);
+    hiN.forEach((h) => { seg(h.el, hiC.X, hiC.Y, h.c.X, h.c.Y, eo(hq)); h.el.style.opacity = hq > 0 ? ho : 0; });
+    const sq = pr(t, 'c4+3.8', 0.8), so = 1 - pr(t, 'c4+5.8', 0.4);
+    cStubs.forEach((s, n) => {
+      const c = s.c, a = P3(c), b = proj(c.i - 1.5 + s.d[0], c.k - 1.5 + s.d[1], c.j - 1.5 + s.d[2]);
+      const q = eo(cl(sq * 2 - n / cStubs.length));
+      seg(s.l, a[0], a[1], b[0], b[1], q); s.l.style.opacity = q > 0 ? so : 0;
+      s.o.setAttribute('cx', b[0]); s.o.setAttribute('cy', b[1]); s.o.style.opacity = q >= 1 ? so : 0;
+    });
+    // pod: the cube becomes the first icon, others pop in
+    icons.forEach((g, n) => {
+      const q = n === 0 ? pr(t, 'c4+6.6', 0.3) : pr(t, TT('c4+6.8') + n * 0.09, 0.4);
+      const x = XS[n >> 1], y = n % 2 ? 645 : 385;
+      if (n === 0) g.style.opacity = q; else pop(g, x, y, q);
+    });
+    fibres.forEach((f, n) => { const q = pr(t, TT('c4+7.4') + n * 0.04, 0.4); f.el.style.opacity = q; });
+  });
+
+  // ================================================================= MOVEMENT 3: Maia 200
+  const g3 = $('g3');
+  txt(g3, 377, 250, 'Maia 200 chip', { id: 't3L' });
+  const pk3 = S('rect', { x: 175, y: 290, width: 404, height: 300, rx: 10, fill: '#f3f6f5', stroke: TEAL, 'stroke-width': 3 }, g3);
+  const hb3 = [];
+  [187, 487].forEach((x) => [302, 398, 494].forEach((y) => hb3.push(S('rect', { x, y, width: 80, height: 88, rx: 4, fill: TEALL, stroke: TEAL, 'stroke-width': 2 }, g3))));
+  const die3 = S('g', {}, g3);
+  S('rect', { x: 279, y: 302, width: 196, height: 280, rx: 4, fill: TEAL }, die3);
+  const dt = [['one die', 352], ['~820 mm²', 392], ['3 nm', 432], ['272 MB', 484], ['SRAM', 522]].map(([s, y]) => txt(g3, 377, y, s, { fill: '#fff' }));
+  const nic = S('rect', { x: 291, y: 548, width: 172, height: 22, rx: 3, fill: '#0b3b38' }, g3);
+  // tray (fully connected quad)
+  const t3a = txt(g3, 890, 250, 'Tray: 4 chips', { id: 't3a' });
+  const t3b = txt(g3, 1430, 250, 'Beyond the tray', { id: 't3b' });
+  const tray3 = S('rect', { x: 740, y: 300, width: 300, height: 290, rx: 12, fill: '#efeee8', stroke: '#c9c8bf', 'stroke-width': 2 }, g3);
+  const QP = [[818, 375], [962, 375], [818, 515], [962, 515]];
+  const qPairs = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]];
+  const qLinks = qPairs.map(() => S('line', { stroke: '#4f5d68', 'stroke-width': 5 }, g3));
+  const eth = [[0, -1], [2, -1], [1, 1], [3, 1]].map(() => S('line', { stroke: '#52514e', 'stroke-width': 3, 'stroke-dasharray': '8 7' }, g3));
+  const qChips = QP.map(([x, y]) => { const g = S('g', {}, g3); S('rect', { x: x - 42, y: y - 42, width: 84, height: 84, rx: 6, fill: TEAL, stroke: TEALD, 'stroke-width': 2 }, g); return g; });
+  const q3a = txt(g3, 890, 640, 'direct links, no switch', {});
+  const q3b = txt(g3, 890, 690, '2.8 TB/s Ethernet per chip', { fill: TEALD, 'font-weight': 600 });
+  const q3c = txt(g3, 890, 735, '(1.4 TB/s each way)', { fill: '#52514e' });
+  // switch tiers
+  const tierG = S('g', {}, g3);
+  const RX = [1110, 1330, 1550];
+  const t1bar = S('g', {}, g3);
+  S('rect', { x: 1110, y: 290, width: 620, height: 56, rx: 8, fill: '#d4d3cb', stroke: '#52514e', 'stroke-width': 2.5 }, t1bar);
+  txt(t1bar, 1420, 329, 'tier-1 Ethernet switches', {});
+  const upl = RX.map((x) => S('line', { stroke: '#52514e', 'stroke-width': 3 }, g3));
+  const racks = RX.map((x) => {
+    const g = S('g', {}, tierG);
+    S('rect', { x, y: 400, width: 180, height: 300, rx: 8, fill: '#fff', stroke: '#c9c8bf', 'stroke-width': 2 }, g);
+    S('rect', { x: x + 14, y: 412, width: 152, height: 46, rx: 6, fill: '#d4d3cb', stroke: '#52514e', 'stroke-width': 2 }, g);
+    txt(g, x + 90, 445, 'tier-0', {});
+    [478, 552, 626].forEach((y) => {
+      S('rect', { x: x + 14, y, width: 130, height: 56, rx: 5, fill: '#efeee8', stroke: '#c9c8bf', 'stroke-width': 1.5 }, g);
+      for (let c = 0; c < 4; c++) S('rect', { x: x + 22 + c * 30, y: y + 14, width: 24, height: 28, rx: 2, fill: TEAL }, g);
+      S('line', { x1: x + 144, y1: y + 28, x2: x + 158, y2: y + 28, stroke: '#52514e', 'stroke-width': 2 }, g);
+    });
+    S('line', { x1: x + 158, y1: 458, x2: x + 158, y2: 654, stroke: '#52514e', 'stroke-width': 2 }, g);
+    return g;
+  });
+  const zoomA = S('line', { x1: 1124, y1: 478, x2: 1040, y2: 300, stroke: '#E9A23B', 'stroke-width': 2.5, 'stroke-dasharray': '6 6' }, g3);
+  const zoomB = S('line', { x1: 1124, y1: 534, x2: 1040, y2: 590, stroke: '#E9A23B', 'stroke-width': 2.5, 'stroke-dasharray': '6 6' }, g3);
+  const zoomR = S('rect', { x: 1121, y: 475, width: 136, height: 62, rx: 6, fill: 'none', stroke: '#E9A23B', 'stroke-width': 4 }, g3);
+  const dots3 = txt(g3, 1770, 560, '…', { 'font-size': 48, fill: '#52514e' });
+  const tc = txt(g3, 1430, 775, '', { 'font-size': 40, 'font-weight': 600, fill: TEALD });
+  const tl1 = txt(g3, 1430, 825, '128 racks of ~48 chips  [derived]', {});
+  const tl2 = txt(g3, 1430, 870, '2 tiers of Ethernet switches', { fill: '#52514e', 'font-size': 30 });
+  tl.add('#t3L', { preset: 'fadeIn', at: 'c5', dur: 0.5 })
+    .add(dt, { preset: 'fadeIn', at: 'c5+2.0', dur: 0.4, stagger: 0.3 })
+    .add(nic, { preset: 'wipeRight', at: 'c5+9.2', dur: 0.6 })
+    .add(t3a, { preset: 'fadeIn', at: 'c6-1.3', dur: 0.5 })
+    .add(q3a, { preset: 'fadeUp', at: 'c6+1.0', dur: 0.5 })
+    .add(q3b, { preset: 'fadeUp', at: 'c6+1.6', dur: 0.5 }).add(q3c, { preset: 'fadeUp', at: 'c6+1.9', dur: 0.5 })
+    .add(t3b, { preset: 'fadeIn', at: 'c6+2.5', dur: 0.5 })
+    .add(t1bar, { preset: 'wipeRight', at: 'c6+3.0', dur: 0.7, ease: 'inout' })
+    .add([zoomA, zoomB, zoomR], { preset: 'fadeIn', at: 'c6+3.4', dur: 0.5 })
+    .add(dots3, { preset: 'fadeIn', at: 'c6+3.6', dur: 0.5 })
+    .add(tc, { preset: 'fadeUp', at: 'c6+4.0', dur: 0.5 })
+    .count(tc, { from: 4, to: 6144, at: 'c6+4.1', dur: 1.8, pre: 'up to ', post: ' chips' })
+    .add(tl1, { preset: 'fadeUp', at: 'c6+5.0', dur: 0.6 })
+    .add(tl2, { preset: 'fadeUp', at: 'c6+5.6', dur: 0.6 });
+  tl.add('#c1', { preset: 'fadeUp', at: 'c5+1.6', dur: 0.6 })
+    .add('#c5', { preset: 'fadeUp', at: 'c5+9.4', dur: 0.6 })
+    .add('#c2', { preset: 'fadeUp', at: 'c5+4.1', dur: 0.6 })
+    .count('#c2v', { to: 216, at: 'c5+4.2', dur: 1.4 }).count('#c2w', { to: 7, dec: 0, at: 'c5+6.6', dur: 1.0 })
+    .add('#c3', { preset: 'fadeUp', at: 'c5+8.0', dur: 0.6 })
+    .add('#c4', { preset: 'fadeUp', at: 'c5+8.6', dur: 0.6 })
+    .add('#cr3, #sr3', { preset: 'fadeIn', at: 'c5+0.5', dur: 0.8 });
+  // spec order on screen: chip line, numbers, compute, stack, NIC
+  $('c5').parentNode.appendChild($('c5'));
+
+  fns.push((t) => {
+    g3.style.opacity = t < C5 - 0.3 ? 0 : pr(t, C5 - 0.3, 0.4);
+    if (t < C5 - 0.3) return;
+    pop(pk3, 377, 440, pr(t, 'c5+0.2', 0.6));
+    { const q = pr(t, 'c5+1.2', 0.6); die3.setAttribute('transform', `translate(0,${-80 * (1 - eo(q))})`); die3.style.opacity = cl(q * 2.5); }
+    [0, 3, 1, 4, 2, 5].forEach((k, n) => { const r = hb3[k]; pop(r, +r.getAttribute('x') + 40, +r.getAttribute('y') + 44, pr(t, TT('c5+3.0') + n * 0.15, 0.45)); });
+    pop(tray3, 890, 445, pr(t, 'c6-1.3', 0.5));
+    qChips.forEach((g, n) => pop(g, QP[n][0], QP[n][1], pr(t, TT('c6-1.0') + n * 0.12, 0.45)));
+    qLinks.forEach((e, n) => { const [a, b] = qPairs[n]; seg(e, QP[a][0], QP[a][1], QP[b][0], QP[b][1], eo(pr(t, TT('c6+0.4') + n * 0.15, 0.4))); });
+    eth.forEach((e, n) => { const c = QP[[0, 2, 1, 3][n]], dir = n < 2 ? -1 : 1, x0 = c[0] + dir * 42; seg(e, x0, c[1], x0 + dir * 70, c[1], eo(pr(t, TT('c6+1.4') + n * 0.1, 0.4))); });
+    racks.forEach((g, n) => pop(g, RX[n] + 90, 550, pr(t, TT('c6+2.5') + n * 0.2, 0.5)));
+    upl.forEach((e, n) => seg(e, RX[n] + 90, 400, RX[n] + 90, 346, eo(pr(t, TT('c6+3.5') + n * 0.12, 0.35))));
+  });
+
+  // ================================================================= QA 13 Dec: early beats for the right panels
+  // A small copy of a chip drawing (clone of the left-panel package, labels dropped).
+  const mini = (parent, nodes, ocx, ocy, cx, cy, sc) => {
+    const outer = S('g', {}, parent); outer.style.transformBox = 'fill-box'; outer.style.transformOrigin = '50% 50%';
+    const inner = S('g', { transform: `translate(${cx},${cy}) scale(${sc}) translate(${-ocx},${-ocy})` }, outer);
+    const cl2 = nodes.map((n) => { const c = n.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('text').forEach((x) => x.remove()); inner.appendChild(c); return c; });
+    return { outer, nodes: cl2 };
+  };
+  const flash = (els, at) => tl.add(els, { kf: [{ fill: TEAL }, { fill: '#E9A23B' }, { fill: TEAL }], at, dur: 1.1, ease: 'inout' });
+  const flashL = (els, at) => tl.add(els, { kf: [{ fill: TEALL }, { fill: '#f6d39a' }, { fill: TEALL }], at, dur: 1.1, ease: 'inout' });
+  const barRow = (parent, lx, bx, y, name, v, scale, col, ncol) => {
+    const n = txt(parent, lx, y + 10, name, { 'text-anchor': 'end', fill: ncol, 'font-weight': 600 });
+    const r = S('rect', { x: bx, y: y - 20, width: v * scale, height: 40, rx: 4, fill: col }, parent);
+    r.style.transformBox = 'fill-box'; r.style.transformOrigin = '0% 50%';
+    const val = txt(parent, bx + v * scale + 14, y + 10, (v % 1 ? v.toFixed(v * 100 % 10 ? 2 : 1) : v.toFixed(1)) + ' TB/s', { 'text-anchor': 'start', 'font-weight': 600 });
+    return { n, r, val };
+  };
+  const showRow = (row, at) => tl.add([row.n], { preset: 'fadeIn', at, dur: 0.4 }).add(row.r, { preset: 'growX', at: tl.T(at) + 0.1, dur: 0.9 })
+    .add(row.val, { preset: 'fadeIn', at: tl.T(at) + 0.7, dur: 0.4 });
+
+  // Ironwood (line 3): "also has two chiplets, but eight HBM stacks" -> compare with the Trainium2 package
+  const iwB = S('g', {}, g2);
+  const iwT = txt(iwB, 1440, 250, 'Compared with Trainium2', {});
+  const iwM = mini(iwB, [pk1, ...hb1, ...die1], 377, 415, 1440, 400, 0.6);
+  const iwC = txt(iwB, 1440, 530, 'Trainium2: 2 dies · 4 HBM stacks', { fill: '#52514e' });
+  const iwBT = txt(iwB, 1440, 610, 'memory bandwidth per chip', {});
+  const iwR = [barRow(iwB, 1330, 1350, 665, 'B300 GPU', 8.0, 37.5, '#EB6834', '#c4521f'),
+               barRow(iwB, 1330, 1350, 725, 'Trainium2', 2.9, 37.5, '#8fc4bf', TEALD),
+               barRow(iwB, 1330, 1350, 785, 'Ironwood', 7.37, 37.5, TEAL, TEALD)];
+  tl.add(iwT, { preset: 'fadeIn', at: 'c3+0.4', dur: 0.5 })
+    .add(iwM.outer, { preset: 'pop', at: 'c3+0.5', dur: 0.6, ease: 'back' })
+    .add(iwC, { preset: 'fadeUp', at: 'c3+1.0', dur: 0.5 });
+  flash(iwM.nodes.slice(5).map((g) => g.querySelector('rect')), 'c3+1.5');      // "also has two chiplets"
+  flashL(iwM.nodes.slice(1, 5), 'c3+3.0');                                      // "but eight HBM stacks": Trainium2 has four
+  tl.add(iwBT, { preset: 'fadeIn', at: 'c3+5.0', dur: 0.5 });
+  showRow(iwR[0], 'c3+5.1'); showRow(iwR[1], 'c3+5.5'); showRow(iwR[2], 'c3+7.0');   // Ironwood's bar with its 7.37 TB/s count
+  tl.add(iwB, { preset: 'fadeOut', at: 'c4-0.5', dur: 0.4, fill: 'forwards' });
+
+  // Maia 200 (line 5): "one large die with six HBM stacks" -> the three packages side by side
+  const mB = S('g', {}, g3);
+  const mT = txt(mB, 1265, 250, 'The three chips side by side', {});
+  const mM = [mini(mB, [pk1, ...hb1, ...die1], 377, 415, 900, 400, 0.5),
+              mini(mB, [pk2, ...hb2, ...die2], 377, 447, 1265, 400, 0.5),
+              mini(mB, [pk3, ...hb3, die3], 377, 440, 1630, 400, 0.5)];
+  const mN = [['Trainium2', 900], ['Ironwood', 1265], ['Maia 200', 1630]].map(([s2, x]) => txt(mB, x, 545, s2, { fill: TEALD, 'font-weight': 600 }));
+  const mD = [['2 dies · 4 stacks', 900], ['2 chiplets · 8 stacks', 1265], ['1 die · 6 stacks', 1630]].map(([s2, x]) => txt(mB, x, 588, s2, { fill: '#52514e' }));
+  const mBT = txt(mB, 1265, 670, 'memory bandwidth per chip', {});
+  const mR = [barRow(mB, 1080, 1100, 725, 'B300 GPU', 8.0, 50, '#EB6834', '#c4521f'),
+              barRow(mB, 1080, 1100, 785, 'Maia 200', 7.0, 50, TEAL, TEALD)];
+  tl.add(mT, { preset: 'fadeIn', at: 'c5+0.3', dur: 0.5 })
+    .add([mM[0].outer, mM[1].outer], { preset: 'pop', at: 'c5+0.4', dur: 0.6, ease: 'back', stagger: 0.2 })
+    .add([mN[0], mN[1]], { preset: 'fadeIn', at: 'c5+0.6', dur: 0.5, stagger: 0.2 })
+    .add(mM[2].outer, { preset: 'pop', at: 'c5+1.2', dur: 0.6, ease: 'back' })
+    .add(mN[2], { preset: 'fadeIn', at: 'c5+1.4', dur: 0.5 })
+    .add(mD, { preset: 'fadeUp', at: 'c5+2.4', dur: 0.5, stagger: 0.2 });
+  flash(mM[2].nodes[7].querySelector('rect'), 'c5+1.7');                        // "one large three nanometre die"
+  flashL(mM[2].nodes.slice(1, 7), 'c5+3.0');                                     // "six HBM stacks"
+  tl.add(mBT, { preset: 'fadeIn', at: 'c5+4.8', dur: 0.5 });
+  showRow(mR[0], 'c5+5.0'); showRow(mR[1], 'c5+6.6');                            // with the 7 TB/s count
+  tl.add(mB, { preset: 'fadeOut', at: 'c6-1.9', dur: 0.4, fill: 'forwards' });
+
+  tl.fn(0, window.DUR, (p, t) => fns.forEach((f) => f(t)));
+};
+// fallback cues for preview without narration
+if (!window.CUES.length) { window.CUES = [0.6, 3.375, 12.975, 22.525, 32.95, 44.125, 55.225]; window.DUR = 62.775; }
+</script>
+</body></html>

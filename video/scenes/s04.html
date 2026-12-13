@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  .art { position:absolute; left:0; top:0; }
+  .sv { transform-box: fill-box; transform-origin: 50% 50%; }
+  .plbl { position:absolute; top:256px; font-size:34px; font-weight:600; }
+  .gnote { position:absolute; left:110px; top:604px; width:470px; font-size:30px; color:var(--body); line-height:1.3; }
+  .badge { position:absolute; top:318px; height:62px; border-radius:999px; font-size:32px; font-weight:600; line-height:58px;
+           text-align:center; color:#fff; }
+  .mtitle { position:absolute; left:640px; top:404px; width:580px; font-size:30px; color:var(--muted); }
+  .mrow { position:absolute; left:640px; width:240px; font-size:32px; font-weight:600; color:var(--ink); }
+  .mval { position:absolute; font-size:30px; font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--ink); }
+  .nand { position:absolute; left:880px; top:768px; width:360px; font-size:30px; color:var(--muted); font-style:italic; line-height:1.2; }
+  .callout { position:absolute; left:900px; top:530px; white-space:nowrap; font-size:30px; font-weight:600; color:var(--blue); line-height:1.2; }
+  .eachlbl { position:absolute; left:1270px; top:690px; font-size:30px; color:var(--muted); }
+  .barlbl { position:absolute; font-size:30px; font-weight:600; line-height:44px; padding-left:16px; white-space:nowrap; }
+  .knee { position:absolute; left:1270px; top:864px; width:560px; font-size:30px; color:var(--blue); font-weight:600; }
+  .stamp { position:absolute; left:110px; top:860px; width:1060px; height:96px; border:4px dashed var(--ink); border-radius:16px;
+           font-family:'Source Serif 4', serif; font-size:46px; font-weight:600; color:var(--ink); display:flex;
+           align-items:center; justify-content:center; gap:18px; background:#fff; }
+  .stamp .tag { font-family:'IBM Plex Sans', sans-serif; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">The hypothesis</div>
+  <div class="headline" id="h1">Buy cheap bandwidth, give each chip just enough compute</div>
+
+  <div class="plbl" id="lg" style="left:110px;color:var(--orange)">One B300 GPU</div>
+  <div class="plbl" id="lm" style="left:640px;color:var(--ink)">Cheap memory instead</div>
+  <div class="plbl" id="lc" style="left:1270px;color:var(--blue)">Many small chips</div>
+
+  <svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <pattern id="hatch" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="22" height="22" fill="rgba(255,255,255,0)"/><rect width="10" height="22" fill="rgba(20,33,61,.30)"/>
+      </pattern>
+      <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#2A78D6"/></marker>
+    </defs>
+    <!-- B300 GPU package: compute die with 8 HBM stacks -->
+    <g id="gpu">
+      <g id="hbm"></g>
+      <rect id="die" x="200" y="330" width="250" height="250" rx="10" fill="#EB6834"/>
+      <rect id="idle" x="200" y="330" width="250" height="195" rx="10" fill="url(#hatch)"/>
+      <text id="idleT" x="325" y="440" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">idle compute</text>
+      <text id="usedT" x="325" y="562" text-anchor="middle" font-size="30" font-weight="600" fill="#fff">used</text>
+      <line id="strike" x1="150" y1="320" x2="500" y2="590" stroke="#E34948" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <!-- memory menu: $ per GB/s bars (chip level) -->
+    <line id="maxis" x1="880" y1="468" x2="880" y2="840" stroke="#c3c2b7" stroke-width="3"/>
+    <rect id="b1" class="origin-left" x="880" y="482" width="8.8" height="46" fill="#2A78D6"/>
+    <rect id="b2" class="origin-left" x="880" y="572" width="54.7" height="46" fill="#7b8794"/>
+    <rect id="b3" class="origin-left" x="880" y="662" width="229.5" height="46" fill="#7b8794"/>
+    <!-- arrow from the memory menu into the chips -->
+    <path id="toChips" d="M1180,440 C1215,440 1230,440 1262,440" fill="none" stroke="#2A78D6" stroke-width="5" marker-end="url(#ar)"/>
+    <!-- chip grid -->
+    <g id="grid"></g>
+    <!-- one chip: memory bandwidth vs compute -->
+    <rect id="bwBar" x="1270" y="736" width="0" height="44" rx="6" fill="#cfe0f5"/>
+    <rect id="cpBar" x="1270" y="792" width="0" height="44" rx="6" fill="#2A78D6"/>
+  </svg>
+
+  <div class="gnote" id="gnote">Decode uses 122 of its 562 FLOP per byte <span class="tag model">model</span></div>
+  <div class="badge" id="bd1" style="left:640px;width:300px;background:var(--blue)">cheap bandwidth</div>
+  <div class="badge" id="bd2" style="left:960px;width:250px;background:var(--teal)">+ capacity</div>
+  <div class="mtitle" id="mt">$ per GB/s at chip level <span class="tag model">model</span></div>
+  <div class="mrow" id="r1" style="top:486px">GDDR7</div>
+  <div class="mrow" id="r2" style="top:576px">LPDDR5X</div>
+  <div class="mrow" id="r3" style="top:666px">DDR5</div>
+  <div class="mrow" id="r4" style="top:772px">NAND</div>
+  <div class="mval" id="v1" style="left:900px;top:488px">$0.61</div>
+  <div class="mval" id="v2" style="left:948px;top:578px">$3.77</div>
+  <div class="mval" id="v3" style="left:1122px;top:668px;color:var(--muted)">$15.83</div>
+  <div class="nand" id="nand">KV-cache capacity tier</div>
+  <div class="callout" id="call">↑ 26× less than DDR5</div>
+
+  <div class="eachlbl" id="each">each chip:</div>
+  <div class="barlbl" id="bwL" style="left:1270px;top:736px;color:#1d4f8f">its memory bandwidth</div>
+  <div class="barlbl" id="cpL" style="left:1270px;top:792px;color:#fff">compute to match</div>
+  <div class="knee" id="knee">sized near its knee, not the GPU’s</div>
+
+  <div class="stamp" id="stamp">On paper: far cheaper per token <span class="tag est">hypothesis</span></div>
+
+  <div class="src">[model] results/S1/cost_per_bw_chip_level.json: GDDR7 2 GB, LPDDR5X 4 GB, DDR5 RDIMM-6400 32 GB · 122 vs 562 FLOP/B: deck “question” · deck “gddr7”</div>
+  <div id="progress"></div>
+</div>
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  const h = document.getElementById('hbm');
+  for (let k = 0; k < 4; k++) {
+    mk('rect', { class: 'stk sv', x: 136, y: 334 + k * 62, width: 52, height: 54, rx: 5, fill: '#f3a27f' }, h);
+    mk('rect', { class: 'stk sv', x: 462, y: 334 + k * 62, width: 52, height: 54, rx: 5, fill: '#f3a27f' }, h);
+  }
+  // 4 x 3 small chips, each ringed by GDDR7 devices; cores start tiny and grow to match
+  const g = document.getElementById('grid');
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+    const cx = 1335 + c * 135, cy = 380 + r * 102;
+    const u = mk('g', { class: 'unit sv' }, g);
+    mk('rect', { x: cx - 52, y: cy - 44, width: 104, height: 88, rx: 8, fill: '#f2f6fc', stroke: '#b9cfee', 'stroke-width': 2 }, u);
+    const m = mk('g', { class: 'mem' }, u);
+    for (let j = 0; j < 4; j++) {
+      mk('rect', { x: cx - 34 + j * 18, y: cy - 38, width: 14, height: 12, rx: 2, fill: '#8fb8e8' }, m);
+      mk('rect', { x: cx - 34 + j * 18, y: cy + 26, width: 14, height: 12, rx: 2, fill: '#8fb8e8' }, m);
+    }
+    mk('rect', { class: 'core', 'data-cx': cx, 'data-cy': cy, x: cx - 6, y: cy - 6, width: 12, height: 12, rx: 3, fill: '#2A78D6' }, u);
+  }
+})();
+</script>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const ease = (p) => 1 - Math.pow(1 - p, 3);
+  tl.add('.kicker', { preset: 'fadeRight', at: 0.1, dur: 0.6 })
+    .add('#h1', { preset: 'fadeUp', at: 'c0', dur: 0.8 })
+    // the GPU, with the compute decode leaves idle
+    .add('#lg', { preset: 'fadeUp', at: 'c0+0.4', dur: 0.5 })
+    .add('#die', { preset: 'pop', at: 'c0+0.6', dur: 0.6, ease: 'back' })
+    .add('.stk', { preset: 'pop', at: 'c0+1.0', dur: 0.35, stagger: 0.07, ease: 'back' })
+    .add('#gnote', { preset: 'fadeUp', at: 'c0+1.8', dur: 0.6 })
+    .add('#idle', { preset: 'wipeDown', at: 'c0+2.2', dur: 0.8 })
+    .add('#idleT', { preset: 'fadeIn', at: 'c1+0.2', dur: 0.4 })
+    .add('#usedT', { preset: 'fadeIn', at: 'c0+2.6', dur: 0.4 })
+    // "instead of paying for idle compute"
+    .draw('#strike', { at: 'c1+1.2', dur: 0.5 })
+    .add('#gpu, #gnote, #lg', { kf: [{ opacity: 1 }, { opacity: 0.3 }], at: 'c1+2.6', dur: 0.8, fill: 'forwards' })
+    // "buy cheap memory bandwidth and capacity"
+    .add('#lm', { preset: 'fadeUp', at: 'c1+2.4', dur: 0.5 })
+    .add('#bd1', { preset: 'pop', at: 'c1+2.4', dur: 0.5, ease: 'back' })
+    .add('#bd2', { preset: 'pop', at: 'c1+4.0', dur: 0.5, ease: 'back' })
+    .add('#mt', { preset: 'fadeIn', at: 'c1+4.5', dur: 0.5 })
+    .draw('#maxis', { at: 'c1+4.5', dur: 0.5 })
+    // "GDDR7, LPDDR, DDR5, even NAND for the cache"
+    .add('#r1', { preset: 'fadeRight', at: 'c1+5.1', dur: 0.4 })
+    .add('#b1', { preset: 'growX', at: 'c1+5.3', dur: 0.6 })
+    .add('#v1', { preset: 'fadeIn', at: 'c1+5.7', dur: 0.4 })
+    .add('#r2', { preset: 'fadeRight', at: 'c1+6.8', dur: 0.4 })
+    .add('#b2', { preset: 'growX', at: 'c1+7.0', dur: 0.6 })
+    .add('#v2', { preset: 'fadeIn', at: 'c1+7.5', dur: 0.4 })
+    .add('#r3', { preset: 'fadeRight', at: 'c1+8.1', dur: 0.4 })
+    .add('#b3', { preset: 'growX', at: 'c1+8.3', dur: 0.9 })
+    .add('#v3', { preset: 'fadeIn', at: 'c1+9.1', dur: 0.4 })
+    .add('#r4', { preset: 'fadeRight', at: 'c1+9.5', dur: 0.4 })
+    .add('#nand', { preset: 'fadeIn', at: 'c1+9.8', dur: 0.5 })
+    // "spread it over many small chips"
+    .draw('#toChips', { at: 'c2', dur: 0.5 })
+    .add('#toChips', { preset: 'fadeIn', at: 'c2', dur: 0.15 })
+    .add('#lc', { preset: 'fadeUp', at: 'c2+0.1', dur: 0.5 })
+    .add('.unit', { preset: 'pop', at: 'c2+0.3', dur: 0.4, stagger: 0.08, ease: 'back' })
+    // "each with just enough compute to match its memory"
+    .add('#each', { preset: 'fadeIn', at: 'c2+2.2', dur: 0.4 })
+    .add('#bwL', { preset: 'fadeIn', at: 'c2+2.7', dur: 0.4 })
+    .add('#cpL', { preset: 'fadeIn', at: 'c2+4.1', dur: 0.4 })
+    .add('#knee', { preset: 'fadeUp', at: 'c2+4.6', dur: 0.5 })
+    // "on paper, that should be far cheaper per token"
+    .add('#stamp', { kf: [{ opacity: 0, transform: 'scale(1.25) rotate(-2deg)' }, { opacity: 1, transform: 'scale(1) rotate(0)' }], at: 'c3+0.3', dur: 0.5, ease: 'back' })
+    .add('#b3', { kf: [{ opacity: 1 }, { opacity: 0.45 }], at: 'c3+1.6', dur: 0.5, fill: 'forwards' })
+    .add('#call', { preset: 'fadeUp', at: 'c3+2.0', dur: 0.5 })
+    .add('#b1', { kf: [{ fill: '#2A78D6' }, { fill: '#5ea0f0' }, { fill: '#2A78D6' }], at: 'c3+2.6', dur: 0.8, fill: 'forwards' })
+    .add('.unit', { preset: 'pulse', at: 'c3+3.0', dur: 0.6, stagger: 0.04, fill: 'forwards' });
+  // the bandwidth bar fills, then compute grows to match it; every core in the grid grows with it
+  tl.fn('c2+2.6', 0.8, (p) => document.getElementById('bwBar').setAttribute('width', 380 * ease(p)));
+  const cores = Array.from(document.querySelectorAll('.core'));
+  tl.fn('c2+3.6', 1.4, (p) => {
+    const e = ease(p);
+    document.getElementById('cpBar').setAttribute('width', 380 * e);
+    cores.forEach((r) => {
+      const s = 12 + 26 * e, cx = +r.dataset.cx, cy = +r.dataset.cy;
+      r.setAttribute('x', cx - s / 2); r.setAttribute('y', cy - s / 2); r.setAttribute('width', s); r.setAttribute('height', s);
+    });
+  });
+};
+if (!window.CUES.length) { window.CUES = [0.6, 3.425, 14.925, 20.575]; window.DUR = 25.1; }
+</script>
+</body></html>

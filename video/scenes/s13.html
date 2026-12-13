@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  #fig { position:absolute; left:0; top:0; }
+  svg .tb { transform-box: fill-box; transform-origin: 50% 50%; }
+  .ncard { left:1320px; top:236px; width:490px; padding:20px 30px 16px; border-top-color:var(--orange); }
+  .ncard .hd { font-size:32px; font-weight:600; color:#c4521f; line-height:46px; display:flex; align-items:center; }
+  .ncard .hd .tag { margin-left:14px; }
+  .row { display:flex; justify-content:space-between; align-items:center; font-size:30px; line-height:45px; }
+  .row .k { color:var(--body); }
+  .row .v { font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .row .tag { font-size:22px; padding:2px 10px; margin-left:8px; }
+  .sep { height:2px; background:var(--grid); margin:10px 0 6px; }
+  .credit { position:absolute; left:110px; right:110px; bottom:56px; font-size:22px; color:#9a9992; }
+  .cap { position:absolute; left:100px; top:846px; width:1180px; font-size:31px; font-weight:500; }
+  #nvcap { color:#c4521f; }
+  #onecap { color:var(--ink); font-weight:600; }
+  #pricehl { position:absolute; left:1336px; width:458px; height:50px; z-index:2; border-radius:10px; background:rgba(233,162,59,.22); }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">Paradigm · the HGX B300 server we compare against</div>
+  <div class="headline" id="h1">The B300 server: eight dual-die GPUs, all wired through NVSwitch</div>
+
+  <svg id="fig" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/></marker>
+    </defs>
+    <text id="boardLbl" x="100" y="234" font-size="30" fill="#14213D" font-weight="500">HGX baseboard: 8 GPUs, 2 NVSwitch chips (schematic)</text>
+    <rect id="board" x="100" y="256" width="900" height="570" rx="14" fill="#efeee8" stroke="#c9c8bf" stroke-width="2"/>
+    <rect id="oneBig" class="tb" x="88" y="246" width="924" height="590" rx="20" fill="none" stroke="#EB6834"
+          stroke-width="5" stroke-dasharray="18 12"/>
+    <g id="links"></g>
+    <g id="switches"></g>
+    <g id="pkgs"></g>
+    <g id="packets"></g>
+    <g id="heroLbls" font-size="30" fill="#14213D">
+      <line id="ldHbm" x1="606" y1="384" x2="574" y2="384" stroke="#52514e" stroke-width="2"/>
+      <text id="tHbm1" x="614" y="394" fill="#c4521f" font-weight="600">HBM3E stack, 36 GB</text>
+      <text id="tHbm2" x="614" y="434">8 stacks ring the dies</text>
+      <line id="ldDie" x1="606" y1="540" x2="574" y2="540" stroke="#52514e" stroke-width="2"/>
+      <text id="tDie1" x="614" y="550" fill="#c4521f" font-weight="600">GPU die × 2</text>
+      <text id="tDie2" x="614" y="590">one package</text>
+      <text id="tEq" x="614" y="690" font-size="36" class="mono" font-weight="600">8 × 36 GB = <tspan id="eqGB">0</tspan> GB</text>
+      <text id="tBw" x="614" y="746" font-size="36" class="mono" font-weight="600" fill="#c4521f"><tspan id="eqBW">0.0</tspan> TB/s</text>
+    </g>
+    <g id="dollar">
+      <rect x="452" y="517" width="196" height="48" rx="10" fill="#fff" stroke="#E9A23B" stroke-width="3"/>
+      <text x="550" y="551" text-anchor="middle" font-size="30" font-weight="600" fill="#a86a12">in the price</text>
+    </g>
+
+    <!-- host side -->
+    <text id="hostLbl" x="1030" y="234" font-size="30" fill="#14213D" font-weight="500">Host side</text>
+    <line id="pcie1" x1="1000" y1="350" x2="1030" y2="350" stroke="#52514e" stroke-width="3"/>
+    <line id="pcie2" x1="1000" y1="540" x2="1030" y2="540" stroke="#52514e" stroke-width="3"/>
+    <g id="cpu">
+      <rect x="1030" y="282" width="262" height="140" rx="10" fill="#fff" stroke="#52514e" stroke-width="2.5"/>
+      <text x="1161" y="334" text-anchor="middle" font-size="30" fill="#14213D">2 × Xeon</text>
+      <text x="1161" y="372" text-anchor="middle" font-size="30" fill="#14213D">host CPUs</text>
+      <text x="1161" y="408" text-anchor="middle" font-size="26" fill="#6b6a64">PCIe to the board</text>
+    </g>
+    <g id="nic">
+      <rect x="1030" y="452" width="262" height="196" rx="10" fill="#fff" stroke="#52514e" stroke-width="2.5"/>
+      <text x="1161" y="500" text-anchor="middle" font-size="30" fill="#14213D">8 × ConnectX-8</text>
+      <text x="1161" y="540" text-anchor="middle" font-size="30" fill="#14213D">800 Gb/s each</text>
+      <g id="ports"></g>
+    </g>
+    <line id="outArrow" x1="1161" y1="652" x2="1161" y2="722" stroke="#52514e" stroke-width="3" marker-end="url(#ar)"/>
+    <text id="outLbl1" x="1161" y="764" text-anchor="middle" font-size="30" fill="#52514e">to other</text>
+    <text id="outLbl2" x="1161" y="800" text-anchor="middle" font-size="30" fill="#52514e">servers</text>
+  </svg>
+
+  <div class="cap" id="nvcap">Every GPU to both switches: 18 NVLinks, 900 GB/s each way (1.8 TB/s both ways)</div>
+  <div class="cap" id="onecap">Through the switch, the 8 GPUs act as one big GPU</div>
+
+  <div class="card ncard" id="card">
+    <div class="hd" id="hdG">Per GPU <span class="tag vendor">vendor spec</span></div>
+    <div class="row" id="rMem"><span class="k">Memory</span><span class="v"><span id="vMem">0</span> GB</span></div>
+    <div class="row" id="rBw"><span class="k">Memory bandwidth</span><span class="v"><span id="vBw">0.0</span> TB/s</span></div>
+    <div class="row" id="rNv"><span class="k">NVLink, each way</span><span class="v"><span id="vNv">0</span> GB/s</span></div>
+    <div class="row" id="rFp"><span class="k">Dense FP8 · FP4</span><span class="v"><span id="vF8">0.0</span> · <span id="vF4">0.0</span> PF</span></div>
+    <div class="row" id="rPw"><span class="k">Power</span><span class="v"><span id="vPw">0</span> W</span></div>
+    <div class="sep" id="sep"></div>
+    <div class="hd" id="hdS">Per server</div>
+    <div class="row" id="rG"><span class="k">GPUs</span><span class="v" id="vG">1</span></div>
+    <div class="row" id="rSm"><span class="k">Memory <span class="tag est">derived</span></span><span class="v"><span id="vSm">0.0</span> TB</span></div>
+    <div class="row" id="rSb"><span class="k">Bandwidth <span class="tag est">derived</span></span><span class="v"><span id="vSb">0</span> TB/s</span></div>
+    <div class="row" id="rSp"><span class="k">Power · height</span><span class="v"><span id="vSp">0</span> kW · <span id="vSu">0</span>U</span></div>
+    <div class="row" id="rPr"><span class="k">Price <span class="tag est">project estimate</span></span><span class="v" id="vPr">$0k</span></div>
+  </div>
+
+  <div id="pricehl" style="top:799px"></div>
+  <div class="credit">Pictures: NVIDIA Blackwell Ultra blog, Supermicro 8U HGX B300 photos (official, linked in the deck notes) · drawing ours, schematic, not to scale</div>
+  <div class="src">[vendor spec] NVIDIA HGX/DGX B300, Supermicro datasheet · data/accelerators_public.yaml · [derived] 8 × per GPU · [estimate] $425k · deck para_b300</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const S = (tag, a, parent) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; };
+  const $ = (id) => document.getElementById(id);
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const eo = (p) => 1 - Math.pow(1 - p, 3);
+  const eio = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  const eb = (p) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+  const pr = (t, at, dur) => cl((t - tl.T(at)) / dur);
+  const ORANGE = '#EB6834', ORL = '#fadccd';
+
+  // ---- one GPU package in local coordinates 0..196 ------------------------------------------------------------
+  const HX = [10, 56, 102, 148];
+  function pkg(parent) {
+    const g = S('g', {}, parent);
+    const outer = S('rect', { x: 0, y: 0, width: 196, height: 196, rx: 6, fill: '#fff', stroke: ORANGE, 'stroke-width': 2.5 }, g);
+    const hbm = [];
+    [10, 142].forEach((y) => HX.forEach((x) => hbm.push(S('rect', { x, y, width: 38, height: 44, rx: 3, fill: ORL, stroke: ORANGE, 'stroke-width': 1.6 }, g))));
+    const dies = [S('rect', { x: 10, y: 64, width: 85, height: 68, rx: 3, fill: ORANGE }, g),
+                  S('rect', { x: 101, y: 64, width: 85, height: 68, rx: 3, fill: ORANGE }, g)];
+    return { g, outer, hbm, dies };
+  }
+  const COLX = [130, 348, 566, 784], ROWY = [276, 610];
+  const slot = (n) => ({ x: COLX[n % 4], y: ROWY[n < 4 ? 0 : 1] });
+  const pkgsG = $('pkgs');
+  const P = [];
+  for (let n = 0; n < 8; n++) P.push(pkg(pkgsG));
+  const hero = P[0];
+
+  // ---- switches + links ---------------------------------------------------------------------------------------
+  const SWX = [330, 770], SWY0 = 512, SWY1 = 574;
+  const sw = SWX.map((cx) => {
+    const g = S('g', {}, $('switches'));
+    const r = S('rect', { x: cx - 98, y: SWY0, width: 196, height: SWY1 - SWY0, rx: 8, fill: '#d4d3cb', stroke: '#52514e', 'stroke-width': 2.5 }, g);
+    S('text', { x: cx, y: SWY0 + 42, 'text-anchor': 'middle', 'font-size': 30, fill: '#14213D' }, g).textContent = 'NVSwitch';
+    return { g, r };
+  });
+  const links = [];   // {x1,y1,x2,y2,el,gpu,sw}
+  for (let n = 0; n < 8; n++) {
+    const s0 = slot(n), top = n < 4, c = n % 4;
+    for (let s = 0; s < 2; s++) {
+      const x1 = s0.x + 98 + (s ? 30 : -30), y1 = top ? s0.y + 196 : s0.y;
+      const x2 = SWX[s] - 66 + c * 44, y2 = top ? SWY0 : SWY1;
+      const el = S('line', { x1, y1, x2: x1, y2: y1, stroke: '#d9875f', 'stroke-width': 3 }, $('links'));
+      links.push({ x1, y1, x2, y2, el, gpu: n, sw: s });
+    }
+  }
+  // NIC ports
+  const ports = [];
+  for (let i = 0; i < 8; i++) ports.push(S('rect', { x: 1048 + i * 29.5, y: 574, width: 22, height: 44, rx: 3, fill: '#7b8794' }, $('ports')));
+
+  // ---- header + board ------------------------------------------------------------------------------------------
+  tl.add('.kicker', { preset: 'fadeRight', at: 0.1, dur: 0.6 })
+    .add('#h1', { preset: 'fadeUp', at: 'c0', dur: 0.8 })
+    .add('#boardLbl', { preset: 'fadeIn', at: 'c0+0.8', dur: 0.6 })
+    .add('#board', { preset: 'wipeRight', at: 'c0+0.6', dur: 1.0, ease: 'inout' })
+    .add('.credit', { preset: 'fadeIn', at: 'c0+1.2', dur: 0.8 })
+    .add('.src', { preset: 'fadeIn', at: 'c0+1.2', dur: 0.8 });
+
+  // ---- c1: the hero package assembles, then shrinks into slot 0 ----------------------------------------------
+  const H0 = { x: 140, y: 317, s: 2.3 }, H1 = Object.assign({ s: 1 }, slot(0));
+  const tDieIn = 'c1+1.0', tHbmIn = 'c1+3.4', tShrink = 'c2-1.3';
+  const hbmOrder = [0, 4, 1, 5, 2, 6, 3, 7];
+  // labels
+  tl.add('#ldDie', { preset: 'fadeIn', at: 'c1+1.8', dur: 0.4 })
+    .add('#tDie1, #tDie2', { preset: 'fadeLeft', at: 'c1+1.8', dur: 0.6, stagger: 0.25 })
+    .add('#ldHbm', { preset: 'fadeIn', at: 'c1+4.4', dur: 0.4 })
+    .add('#tHbm1, #tHbm2', { preset: 'fadeLeft', at: 'c1+4.4', dur: 0.6, stagger: 0.25 })
+    .add('#tEq', { preset: 'fadeUp', at: 'c1+5.8', dur: 0.6 })
+    .count('#eqGB', { to: 288, at: 'c1+6.0', dur: 1.6 })
+    .add('#tBw', { preset: 'fadeUp', at: 'c1+8.4', dur: 0.6 })
+    .count('#eqBW', { to: 8.0, dec: 1, at: 'c1+8.6', dur: 1.4 })
+    .add('#heroLbls', { preset: 'fadeOut', at: 'c2-1.6', dur: 0.5, fill: 'forwards' });
+
+  // packets that show HBM bandwidth into the dies (hero local coordinates)
+  const flowG = S('g', {}, pkgsG);
+  const flows = [];
+  for (let k = 0; k < 16; k++) flows.push(S('rect', { width: 10, height: 10, rx: 2, fill: '#9c3a10' }, flowG));
+
+  // other packages: drop schedule
+  const dropAt = (n) => tl.T('c2') + 0.16 * (n - 1);
+  tl.fn(0, window.DUR, (p, t) => {
+    // hero
+    const sp = eio(pr(t, tShrink, 1.0));
+    const hx = H0.x + (H1.x - H0.x) * sp, hy = H0.y + (H1.y - H0.y) * sp, hs = H0.s + (H1.s - H0.s) * sp;
+    const ho = pr(t, 'c1', 0.5);
+    hero.g.setAttribute('transform', `translate(${hx},${hy}) scale(${hs})`);
+    hero.g.style.opacity = ho;
+    hero.outer.setAttribute('transform', `translate(98,98) scale(${0.7 + 0.3 * eb(pr(t, 'c1', 0.6))}) translate(-98,-98)`);
+    hero.dies.forEach((d, i) => {
+      const q = pr(t, tl.T(tDieIn) + i * 0.35, 0.6);
+      d.setAttribute('transform', `translate(0,${-90 * (1 - eo(q))})`); d.style.opacity = cl(q * 2.5);
+    });
+    hbmOrder.forEach((k, i) => {
+      const q = pr(t, tl.T(tHbmIn) + i * 0.18, 0.45);
+      const r = hero.hbm[k], x = +r.getAttribute('x') + 19, y = +r.getAttribute('y') + 22;
+      const s = q <= 0 ? 0.01 : eb(q);
+      r.setAttribute('transform', `translate(${x},${y}) scale(${s}) translate(${-x},${-y})`); r.style.opacity = cl(q * 3);
+    });
+    // bandwidth flow inside the hero (c1+8.6 until the shrink)
+    const f0 = tl.T('c1+8.6'), f1 = tl.T(tShrink);
+    flows.forEach((r, k) => {
+      const st = k % 8, row = st < 4 ? 0 : 1, col = st % 4;
+      const ph = ((t - f0) * 1.1 + (k >= 8 ? 0.5 : 0) + col * 0.13) % 1;
+      const on = t >= f0 && t < f1 + 0.2 ? Math.min(1, (t - f0) * 2, (f1 + 0.2 - t) * 4) : 0;
+      const x = HX[col] + 14, y0 = row ? 142 : 54, y1 = row ? 132 : 64;
+      const lx = hx + hs * x, ly = hy + hs * (y0 + (y1 - y0) * ph - 5 + (row ? 0 : -0)) ;
+      r.setAttribute('x', lx); r.setAttribute('y', ly);
+      r.setAttribute('width', 10 * hs / 2.3 + 2); r.setAttribute('height', 10 * hs / 2.3 + 2);
+      r.style.opacity = on * Math.min(1, ph * 5, (1 - ph) * 5);
+    });
+    // the other seven drop onto the board
+    for (let n = 1; n < 8; n++) {
+      const q = cl((t - dropAt(n)) / 0.6), s0 = slot(n);
+      P[n].g.setAttribute('transform', `translate(${s0.x},${s0.y - 130 * (1 - eb(q))})`);
+      P[n].g.style.opacity = cl(q * 3);
+    }
+    let landed = 1;
+    for (let n = 1; n < 8; n++) if (t >= dropAt(n) + 0.45) landed++;
+    $('vG').textContent = landed;
+    // switches pop
+    sw.forEach((w, i) => {
+      const q = pr(t, tl.T('c2+3.6') + i * 0.3, 0.55);
+      const cx = SWX[i], cy = (SWY0 + SWY1) / 2, s = q <= 0 ? 0.01 : eb(q);
+      w.g.setAttribute('transform', `translate(${cx},${cy}) scale(${s}) translate(${-cx},${-cy})`); w.g.style.opacity = cl(q * 3);
+      // c4: switches glow amber ("part of what you pay for")
+      const gl = pr(t, 'c4+3.2', 0.6);
+      w.r.setAttribute('stroke', gl > 0 ? '#E9A23B' : '#52514e'); w.r.setAttribute('stroke-width', 2.5 + 3 * gl);
+    });
+    // links draw, GPU by GPU
+    links.forEach((L, i) => {
+      const q = eo(pr(t, tl.T('c2+4.5') + i * 0.075, 0.5));
+      L.el.setAttribute('x2', L.x1 + (L.x2 - L.x1) * q); L.el.setAttribute('y2', L.y1 + (L.y2 - L.y1) * q);
+      L.el.style.opacity = q > 0 ? 1 : 0;
+    });
+    // c4: the whole board pulses as one
+    const pul = pr(t, 'c4+0.6', 1.2), amp = Math.sin(Math.PI * pul) * 0.5;
+    P.forEach((pk) => pk.dies.forEach((d) => d.setAttribute('fill', amp > 0 ? mix(ORANGE, '#ffd2a8', amp) : ORANGE)));
+    // NIC ports pop
+    ports.forEach((r, i) => {
+      const q = pr(t, tl.T('c3+1.6') + i * 0.12, 0.35);
+      r.style.opacity = cl(q * 3); r.setAttribute('transform', `translate(0,${18 * (1 - eo(q))})`);
+    });
+  });
+  function mix(a, b, u) {
+    const pa = [1, 3, 5].map((i) => parseInt(a.substr(i, 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.substr(i, 2), 16));
+    return 'rgb(' + pa.map((v, i) => Math.round(v + (pb[i] - v) * u)).join(',') + ')';
+  }
+
+  // ---- packets: any GPU to any GPU through one switch hop (from c2+6.6) ------------------------------------
+  const pairs = [[0, 6], [5, 2], [3, 4], [7, 1], [1, 3], [6, 0], [2, 7], [4, 5], [0, 3], [6, 1], [2, 5], [7, 4]];
+  const PK = 6, pkts = [];
+  for (let i = 0; i < PK; i++) pkts.push(S('circle', { r: 8, fill: '#9c3a10', stroke: '#fff', 'stroke-width': 2 }, $('packets')));
+  const linkOf = (g, s) => links.find((L) => L.gpu === g && L.sw === s);
+  tl.fn('c2+6.6', window.DUR, (p, t) => {
+    const t0 = tl.T('c2+6.6'), period = 0.55, trip = 1.5;
+    pkts.forEach((c) => { c.style.opacity = 0; });
+    if (t < t0) return;
+    const kNow = Math.floor((t - t0) / period);
+    for (let k = Math.max(0, kNow - 3), slotI = 0; k <= kNow; k++) {
+      const ts = t0 + k * period, u = (t - ts) / trip;
+      if (u < 0 || u > 1) continue;
+      const [a, b] = pairs[k % pairs.length], s = k % 2;
+      const La = linkOf(a, s), Lb = linkOf(b, s);
+      let x, y;
+      if (u < 0.45) { const v = u / 0.45; x = La.x1 + (La.x2 - La.x1) * v; y = La.y1 + (La.y2 - La.y1) * v; }
+      else if (u < 0.55) { const v = (u - 0.45) / 0.1; x = La.x2 + (Lb.x2 - La.x2) * v; y = (La.y2 + Lb.y2) / 2 + (La.y2 - Lb.y2) / 2 * (1 - v) - (La.y2 - Lb.y2) / 2 * v; }
+      else { const v = (u - 0.55) / 0.45; x = Lb.x2 + (Lb.x1 - Lb.x2) * v; y = Lb.y2 + (Lb.y1 - Lb.y2) * v; }
+      const c = pkts[slotI++ % PK];
+      c.setAttribute('cx', x); c.setAttribute('cy', y); c.style.opacity = Math.min(1, u * 8, (1 - u) * 8);
+    }
+  });
+
+  // ---- caption, host side ------------------------------------------------------------------------------------
+  tl.add('#nvcap', { preset: 'wipeRight', at: 'c2+6.4', dur: 1.2, ease: 'inout' })
+    .add('#nvcap', { preset: 'fadeOut', at: 'c4-0.2', dur: 0.4, fill: 'forwards' })
+    .add('#hostLbl', { preset: 'fadeIn', at: 'c3', dur: 0.5 })
+    .add('#cpu', { preset: 'fadeLeft', at: 'c3+0.2', dur: 0.6 })
+    .draw('#pcie1', { at: 'c3+0.6', dur: 0.4 })
+    .add('#nic', { preset: 'fadeLeft', at: 'c3+1.1', dur: 0.6 })
+    .draw('#pcie2', { at: 'c3+1.5', dur: 0.4 })
+    .draw('#outArrow', { at: 'c3+2.8', dur: 0.6 }).add('#outArrow', { preset: 'fadeIn', at: 'c3+2.8', dur: 0.2 })
+    .add('#outLbl1, #outLbl2', { preset: 'fadeIn', at: 'c3+3.1', dur: 0.5 })
+    .add('#oneBig', { preset: 'scaleIn', at: 'c4', dur: 0.8 })
+    .add('#onecap', { preset: 'fadeUp', at: 'c4+0.2', dur: 0.7 })
+    .add('#dollar', { preset: 'pop', at: 'c4+3.4', dur: 0.6, ease: 'back' });
+  $('dollar').classList.add('tb');
+
+  // ---- numbers card -------------------------------------------------------------------------------------------
+  tl.add('#card', { preset: 'fadeLeft', at: 'c1+5.4', dur: 0.7 })
+    .add('#hdG', { preset: 'fadeIn', at: 'c1+5.4', dur: 0.5 })
+    .add('#rMem', { preset: 'fadeIn', at: 'c1+5.8', dur: 0.4 }).count('#vMem', { to: 288, at: 'c1+6.0', dur: 1.6 })
+    .add('#rBw', { preset: 'fadeIn', at: 'c1+8.4', dur: 0.4 }).count('#vBw', { to: 8.0, dec: 1, at: 'c1+8.6', dur: 1.4 })
+    .add('#sep, #hdS, #rG', { preset: 'fadeIn', at: 'c2-0.1', dur: 0.4 })
+    .add('#rSm', { preset: 'fadeIn', at: 'c2+1.6', dur: 0.4 }).count('#vSm', { to: 2.3, dec: 1, at: 'c2+1.8', dur: 1.2 })
+    .add('#rSb', { preset: 'fadeIn', at: 'c2+2.4', dur: 0.4 }).count('#vSb', { to: 64, at: 'c2+2.6', dur: 1.2 })
+    .add('#rNv', { preset: 'fadeIn', at: 'c2+6.6', dur: 0.4 }).count('#vNv', { to: 900, at: 'c2+6.8', dur: 1.2 })
+    .add('#rFp', { preset: 'fadeIn', at: 'c2+8.2', dur: 0.4 })
+    .count('#vF8', { to: 4.5, dec: 1, at: 'c2+8.4', dur: 1.0 }).count('#vF4', { to: 13.5, dec: 1, at: 'c2+8.4', dur: 1.2 })
+    .add('#rPw', { preset: 'fadeIn', at: 'c3+3.4', dur: 0.4 }).count('#vPw', { to: 1100, at: 'c3+3.6', dur: 1.2 })
+    .add('#rSp', { preset: 'fadeIn', at: 'c3+4.2', dur: 0.4 })
+    .count('#vSp', { to: 14, at: 'c3+4.4', dur: 1.2 }).count('#vSu', { to: 10, at: 'c3+5.2', dur: 1.0 })
+    .add('#rPr', { preset: 'fadeIn', at: 'c4+3.4', dur: 0.4 }).count('#vPr', { to: 425, pre: '$', post: 'k', at: 'c4+3.6', dur: 1.4 })
+    .add('#pricehl', { preset: 'fadeIn', at: 'c4+3.4', dur: 0.5 });
+};
+// fallback cues for preview without narration
+if (!window.CUES.length) { window.CUES = [0.6, 3.55, 15.025, 25.475, 32.95]; window.DUR = 40.2; }
+</script>
+</body></html>

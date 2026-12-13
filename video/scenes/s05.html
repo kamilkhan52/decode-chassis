@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  .art { position:absolute; left:0; top:0; }
+  .sv { transform-box: fill-box; transform-origin: 50% 50%; }
+  .layer { position:absolute; inset:0; }
+  /* part A: four pillars */
+  .pbg { position:absolute; top:262px; width:410px; height:700px; background:#fff; border-radius:14px;
+         box-shadow:0 2px 10px rgba(20,33,61,.08); border-top:8px solid var(--blue); transform-origin:50% 100%; }
+  .ptitle { position:absolute; top:282px; font-size:34px; font-weight:600; color:var(--ink); }
+  .pbig { position:absolute; top:686px; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:56px; color:var(--ink); }
+  .psub { position:absolute; top:764px; font-size:30px; color:var(--muted); }
+  .pcap { position:absolute; width:362px; font-size:30px; line-height:1.25; color:var(--body); }
+  .lbl30 { position:absolute; font-size:30px; color:var(--body); white-space:nowrap; }
+  .seeT { position:absolute; left:0; width:1920px; top:470px; text-align:center; font-size:40px; font-weight:600; color:var(--ink); }
+  /* part B: scoreboard */
+  .hdr { position:absolute; top:262px; font-size:30px; color:var(--muted); font-weight:600; }
+  .nm { position:absolute; left:130px; font-size:32px; font-weight:700; color:var(--ink); }
+  .nm span { display:block; font-size:30px; font-weight:400; color:var(--muted); }
+  .ag { position:absolute; left:470px; font-size:30px; color:var(--body); line-height:1.25; }
+  .stamp { position:absolute; left:1570px; width:240px; text-align:center; font-size:32px; font-weight:700; letter-spacing:1px;
+           border:4px solid; border-radius:10px; padding:4px 0; background:rgba(255,255,255,.85); line-height:1.15; }
+  .stamp small { display:block; font-size:30px; font-weight:600; letter-spacing:0; }
+  .stamp.ok { color:#1f6a40; border-color:#2E8B57; } .stamp.bad { color:#a52b2a; border-color:#E34948; }
+  .stamp.fix { color:#8a5a12; border-color:#E9A23B; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">How we measure · a fair test</div>
+  <div class="headline" id="hA">Every rule leans toward the GPU</div>
+  <div class="headline" id="hB">Each simulator was checked against hardware first</div>
+
+  <!-- ===================== PART A ===================== -->
+  <div class="layer" id="partA">
+    <!-- intro see-saw -->
+    <div class="seeT" id="seeT">The rules tip the scale toward the B300</div>
+    <svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080" id="seeSvg">
+      <polygon points="960,700 915,780 1005,780" fill="#14213D"/>
+      <g id="beam">
+        <rect x="560" y="690" width="800" height="18" rx="6" fill="#52514e"/>
+        <rect x="575" y="602" width="180" height="88" rx="10" fill="#EB6834"/>
+        <text x="665" y="658" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">B300</text>
+        <rect x="1165" y="602" width="180" height="88" rx="10" fill="#2A78D6"/>
+        <text x="1255" y="658" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">chassis</text>
+      </g>
+    </svg>
+
+    <div class="pbg" id="pb1" style="left:110px;border-top-color:var(--orange)"></div>
+    <div class="pbg" id="pb2" style="left:540px;border-top-color:var(--amber)"></div>
+    <div class="pbg" id="pb3" style="left:970px;border-top-color:var(--ink)"></div>
+    <div class="pbg" id="pb4" style="left:1400px;border-top-color:var(--violet)"></div>
+
+    <svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080">
+      <defs>
+        <clipPath id="lane1"><rect x="1426" y="396" width="330" height="40"/></clipPath>
+        <clipPath id="lane2"><rect x="1426" y="496" width="330" height="40"/></clipPath>
+        <marker id="arV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M0,0 L10,5 L0,10 z" fill="#6250D6"/></marker>
+      </defs>
+      <!-- pillar 1: our model vs measured B300 -->
+      <g id="p1art">
+        <line id="base1" x1="146" y1="640" x2="440" y2="640" stroke="#c3c2b7" stroke-width="3"/>
+        <rect id="mBar" class="origin-bottom sv" x="150" y="470" width="100" height="170" rx="4" fill="#7b8794" style="transform-origin:50% 100%"/>
+        <rect id="xBar" class="sv" x="330" y="377" width="100" height="263" rx="4" fill="#EB6834" style="transform-origin:50% 100%"/>
+        <text id="mLbl" x="200" y="680" text-anchor="middle" font-size="30" fill="#2E3746">our model</text>
+        <text id="xLbl" x="380" y="680" text-anchor="middle" font-size="30" fill="#2E3746">measured</text>
+        <text id="xRat" x="266" y="446" text-anchor="middle" font-size="36" font-weight="700" fill="#EB6834">×1.55</text>
+      </g>
+      <!-- pillar 2: price + four years of energy -->
+      <g id="p2art">
+        <line id="base2" x1="566" y1="640" x2="860" y2="640" stroke="#c3c2b7" stroke-width="3"/>
+        <rect id="prBar" class="sv" x="586" y="416" width="100" height="224" fill="#EB6834" style="transform-origin:50% 100%"/>
+        <rect id="enBar" class="sv" x="586" y="370" width="100" height="46" fill="#E9A23B" style="transform-origin:50% 100%"/>
+        <text id="prLbl" x="704" y="538" font-size="30" font-weight="600" fill="#2E3746">$425k price</text>
+        <text id="enLbl" x="704" y="392" font-size="30" font-weight="600" fill="#a06a12"><tspan x="704">+ $88k power</tspan><tspan x="704" dy="34">and facility</tspan></text>
+      </g>
+      <!-- pillar 3: 10U, 14 kW -->
+      <g id="p3art">
+        <rect id="limBox" x="1000" y="380" width="200" height="250" rx="12" fill="#eef4fc" stroke="#2A78D6" stroke-width="4"/>
+        <g id="limChips"></g>
+        <path id="limBr" d="M1212,380 L1226,380 L1226,630 L1212,630" fill="none" stroke="#14213D" stroke-width="4"/>
+        <text id="limBrT" x="1236" y="516" font-size="30" font-weight="600" fill="#14213D">10U</text>
+        <rect id="pwBg" x="1306" y="380" width="44" height="250" rx="6" fill="#ecebe5"/>
+        <rect id="pwFill" x="1306" y="630" width="44" height="0" rx="6" fill="#2A78D6"/>
+        <line id="pwCap" x1="1296" y1="400" x2="1360" y2="400" stroke="#E34948" stroke-width="5" stroke-dasharray="8 5"/>
+        <text id="pwCapT" x="1328" y="368" text-anchor="middle" font-size="30" font-weight="700" fill="#E34948">14 kW</text>
+      </g>
+      <!-- pillar 4: traces into AISim -->
+      <g id="p4art">
+        <rect id="lb1" x="1426" y="396" width="330" height="40" rx="6" fill="#f3f2ee"/>
+        <rect id="lb2" x="1426" y="496" width="330" height="40" rx="6" fill="#f3f2ee"/>
+        <g clip-path="url(#lane1)" id="sticks1"></g>
+        <g clip-path="url(#lane2)" id="sticks2"></g>
+        <path id="toSim" d="M1760,416 C1790,416 1790,516 1760,516 M1775,466 L1775,580" fill="none" stroke="#6250D6" stroke-width="4" marker-end="url(#arV)"/>
+        <g id="simBox">
+          <rect x="1426" y="590" width="350" height="86" rx="12" fill="#6250D6"/>
+          <text x="1601" y="644" text-anchor="middle" font-size="31" font-weight="700" fill="#fff">NVIDIA AI Simulate</text>
+        </g>
+      </g>
+    </svg>
+
+    <div class="ptitle" id="t1" style="left:136px">Measured B300</div>
+    <div class="ptitle" id="t2" style="left:566px">Four-year dollars</div>
+    <div class="ptitle" id="t3" style="left:996px">Hard limits</div>
+    <div class="ptitle" id="t4" style="left:1426px">Real traffic</div>
+
+    <div class="pbig" id="big1" style="left:136px"><span id="c45" data-to="45281">0</span></div>
+    <div class="psub" id="sub1" style="left:136px">tok/s per server</div>
+    <div class="pcap" id="cap1" style="left:136px;top:816px">DeepSeek-R1 at 35 tok/s per user <span class="tag measured">benchmark</span></div>
+
+    <div class="pbig" id="big2" style="left:566px"><span id="c513" data-to="513" data-pre="$" data-post="k">$0k</span></div>
+    <div class="psub" id="sub2" style="left:566px">B300 over four years</div>
+    <div class="pcap" id="cap2" style="left:566px;top:816px">energy and facility at 14 kW provisioned <span class="tag est">est</span></div>
+
+    <div class="pbig" id="big3" style="left:996px;font-size:50px;top:692px">10U · 14 kW</div>
+    <div class="pcap" id="cap3" style="left:996px;top:770px">for every design, with energy inputs at their unfavourable values</div>
+
+    <div class="lbl30" id="ln1" style="left:1426px;top:350px;font-weight:600">Mooncake</div>
+    <div class="lbl30" id="ln2" style="left:1426px;top:450px;font-weight:600">Alibaba Bailian</div>
+    <div class="pcap" id="cap4" style="left:1426px;top:700px">public request traces, replayed; goodput kept at 35 tok/s per user <span class="tag sim">sim</span></div>
+
+    <div class="src" id="srcA">[benchmark] InferenceX B300 frontier (exp. 6) · measured ÷ model 1.546 · [estimate] four-year cost = price + $6,297 per kW · [sim] AISim · deck “baseline”, “terms”</div>
+  </div>
+
+  <!-- ===================== PART B ===================== -->
+  <div class="layer" id="partB">
+    <svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080">
+      <g id="rowbg"></g>
+      <g id="grid"></g>
+      <g id="gauges"></g>
+    </svg>
+    <div class="hdr" id="hd1" style="left:130px">Simulator</div>
+    <div class="hdr" id="hd2" style="left:470px">Checked against</div>
+    <div class="hdr" id="hd4" style="left:1570px">Verdict</div>
+
+    <div class="nm r0" style="top:328px">AI Simulate<span>NVIDIA, serving</span></div>
+    <div class="nm r1" style="top:434px">Ramulator<span>DDR5 memory</span></div>
+    <div class="nm r2" style="top:540px">CACTI<span>DRAM die area</span></div>
+    <div class="nm r3" style="top:646px">LLMCompass<span>compute die area</span></div>
+    <div class="nm r4" style="top:752px">Chiplet Actuary<span>chiplet cost</span></div>
+    <div class="nm r5" style="top:858px">Link checker<span>COM, PyChOpMarg</span></div>
+
+    <div class="ag r0" style="top:330px">13 public B300 runs<br>ours: 12 %</div>
+    <div class="ag r1" style="top:436px">EPYC DDR5 bandwidth<br>rule: within 15 %</div>
+    <div class="ag r2" style="top:542px">2 teardown DDR5 dies<br>rule: within 20 %</div>
+    <div class="ag r3" style="top:648px">H100 and B300 dies<br>rule: within ±20 %</div>
+    <div class="ag r4" style="top:754px">AMD Rome cost chart<br>16–48 cores</div>
+    <div class="ag r5" style="top:860px">published COM results<br>gate: within 1 dB</div>
+
+    <div class="stamp ok" id="s0" style="top:334px">PASS<small>small batch</small></div>
+    <div class="stamp bad" id="s1" style="top:440px">MISS<small>mixed traffic</small></div>
+    <div class="stamp bad" id="s2" style="top:560px">FAIL</div>
+    <div class="stamp bad" id="s3" style="top:666px;left:1550px;width:270px;font-size:30px;letter-spacing:0;white-space:nowrap">NOT ADMITTED</div>
+    <div class="stamp ok" id="s4" style="top:758px">PASS<small>relative cost</small></div>
+    <div class="stamp fix" id="s5" style="top:878px">CORRECTED</div>
+
+    <div class="src" id="srcB">[sim] AISim 0.15, Ramulator, CACTI 7, LLMCompass, Chiplet Actuary, PyChOpMarg 3.4.0 · [benchmark] InferenceX, Boston Ltd, TechInsights · results/EXP12, 24–27, 40</div>
+  </div>
+  <div id="progress"></div>
+</div>
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, a, p, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) if (a[k] !== undefined) e.setAttribute(k, a[k]); p.appendChild(e); if (txt !== undefined) e.textContent = txt; return e; };
+  // pillar 3: a few chips inside the 10U box
+  const lc = document.getElementById('limChips');
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) mk('rect', { x: 1022 + c * 60, y: 398 + r * 56, width: 36, height: 36, rx: 4, fill: '#2A78D6' }, lc);
+  // pillar 4: request sticks (fixed lengths, so the frames are deterministic)
+  const L1 = [60, 24, 110, 40, 70, 30, 90, 46], L2 = [36, 84, 28, 120, 52, 30, 66, 44];
+  [[L1, 'sticks1', 403, '#1F8A84'], [L2, 'sticks2', 503, '#E9A23B']].forEach(([L, id, y, col]) => {
+    const g = document.getElementById(id); let off = 0;
+    L.forEach((w) => { mk('rect', { class: 'stk_' + id, 'data-off': off, x: 0, y: y, width: w, height: 26, rx: 4, fill: col }, g); off += w + 26; });
+    g.dataset.period = off;
+  });
+
+  // ---------- scoreboard ----------
+  const X0 = 900, PX = 600 / 70;                 // shared error axis, 0..70 %
+  const px = (e) => X0 + e * PX;
+  const rowY = (i) => 320 + i * 106;
+  const bg = document.getElementById('rowbg'), grid = document.getElementById('grid'), gg = document.getElementById('gauges');
+  for (let i = 0; i < 6; i++) mk('rect', { class: 'rbg', id: 'rbg' + i, x: 110, y: rowY(i) + 2, width: 1710, height: 100, rx: 10, fill: '#ffffff' }, bg);
+  // header axis for % rows
+  [0, 20, 40, 60].forEach((v) => {
+    mk('line', { class: 'gl', x1: px(v), y1: 306, x2: px(v), y2: rowY(5) - 6, stroke: '#e1e0d9', 'stroke-width': 2 }, grid);
+    mk('text', { class: 'glT', x: px(v), y: 292, 'text-anchor': 'middle', 'font-size': 30, fill: '#6b6a64', 'font-weight': 600 }, grid, v === 60 ? '60 %' : String(v));
+  });
+  mk('text', { class: 'glT', x: px(30), y: 252, 'text-anchor': 'middle', 'font-size': 30, fill: '#6b6a64', 'font-weight': 600 }, grid, 'error against measured');
+  const G = (i) => mk('g', { id: 'gauge' + i }, gg);
+  const track = (g, i) => mk('line', { x1: X0, y1: rowY(i) + 66, x2: X0 + 600, y2: rowY(i) + 66, stroke: '#c9c8bf', 'stroke-width': 3 }, g);
+  const band = (g, i, lim, id) => mk('rect', { id: id, x: X0, y: rowY(i) + 48, width: lim * PX, height: 36, fill: '#d3ecdd' }, g);
+  const dot = (g, i, e, col, id) => mk('circle', { id: id, class: 'sv', cx: px(e), cy: rowY(i) + 66, r: 13, fill: col }, g);
+  const txt = (g, x, y, s, col, anchor, id) => mk('text', { id: id, x: x, y: y, 'text-anchor': anchor || 'start', 'font-size': 30, 'font-weight': 600, fill: col }, g, s);
+  const range = (g, i, a, b, col, id) => mk('rect', { id: id, class: 'sv', x: px(a), y: rowY(i) + 52, width: (b - a) * PX, height: 28, rx: 6, fill: col }, g);
+  // 0 AISim: small batch 5.6 % (pass mark 20 %); large batch 27-30 % slow
+  let g = G(0); band(g, 0, 20, 'bd0'); track(g, 0);
+  dot(g, 0, 5.6, '#6250D6', 'd0'); txt(g, px(5.6), rowY(0) + 34, '5.6 %', '#4a3cae', 'middle', 'gt0');
+  range(g, 0, 27, 30, '#EB6834', 'r0b'); txt(g, px(27), rowY(0) + 34, 'large batch: 27–30 % slow', '#b04a1f', 'start', 'gt0b');
+  // 1 Ramulator: read-only 1.6 %, mixed 15.3 % (rule 15 %)
+  g = G(1); band(g, 1, 15, 'bd1'); track(g, 1);
+  dot(g, 1, 1.6, '#2E8B57', 'd1a'); txt(g, X0, rowY(1) + 34, 'read only 1.6 %', '#1f6a40', 'start', 'gt1a');
+  dot(g, 1, 15.3, '#E34948', 'd1b'); txt(g, px(15.3) + 22, rowY(1) + 76, 'mixed 15.3 % low', '#a52b2a', 'start', 'gt1b');
+  // 2 CACTI: +46 to +64 % (limit 20 %)
+  g = G(2); band(g, 2, 20, 'bd2'); track(g, 2);
+  range(g, 2, 45.9, 63.8, '#E34948', 'r2'); txt(g, px(54.85), rowY(2) + 34, '+46 to +64 %', '#a52b2a', 'middle', 'gt2');
+  // 3 LLMCompass: H100 -5.6 %, B300 -32.7 % (+-20 %)
+  g = G(3); band(g, 3, 20, 'bd3'); track(g, 3);
+  dot(g, 3, 5.6, '#2E8B57', 'd3a'); txt(g, X0, rowY(3) + 34, 'H100 −5.6 %', '#1f6a40', 'start', 'gt3a');
+  dot(g, 3, 32.7, '#E34948', 'd3b'); txt(g, px(32.7) + 22, rowY(3) + 76, 'B300 −32.7 %', '#a52b2a', 'start', 'gt3b');
+  // 4 Chiplet Actuary: within about 8 %
+  g = G(4); track(g, 4);
+  range(g, 4, 0, 8, '#2E8B57', 'r4'); txt(g, px(8) + 18, rowY(4) + 76, 'within about 8 %', '#1f6a40', 'start', 'gt4');
+  // 5 link checker, its own dB scale: 0..2.5 dB over the same 600 px; gate 1 dB
+  const DB = 600 / 2.5, pxd = (d) => X0 + d * DB;
+  g = G(5);
+  mk('rect', { id: 'bd5', x: X0, y: rowY(5) + 48, width: 1 * DB, height: 36, fill: '#d3ecdd' }, g); track(g, 5);
+  [0, 1, 2].forEach((d) => {
+    mk('line', { x1: pxd(d), y1: rowY(5) + 66, x2: pxd(d), y2: rowY(5) + 80, stroke: '#9a9992', 'stroke-width': 3 }, g);
+    txt(g, pxd(d), rowY(5) + 110, d === 2 ? '2 dB' : String(d), '#6b6a64', 'middle');
+  });
+  mk('rect', { id: 'r5', x: pxd(1.6), y: rowY(5) + 52, width: 0.5 * DB, height: 28, rx: 6, fill: '#E34948' }, g);
+  txt(g, pxd(1.85), rowY(5) + 34, 'as installed: 1.6–2.1 dB low', '#a52b2a', 'middle', 'gt5a');
+  txt(g, pxd(0.17), rowY(5) + 34, 'corrected: 0.17 dB mean', '#1f6a40', 'start', 'gt5b');
+})();
+</script>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const ease = (p) => 1 - Math.pow(1 - p, 3);
+  const growUp = [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }];
+  const stampKf = [{ opacity: 0, transform: 'scale(1.7) rotate(-14deg)' }, { opacity: 1, transform: 'scale(1) rotate(-4deg)' }];
+  // ---------------- part A ----------------
+  tl.add('.kicker', { preset: 'fadeRight', at: 0.1, dur: 0.6 })
+    .add('#hA', { preset: 'fadeUp', at: 'c0', dur: 0.8 })
+    .add('#seeSvg', { preset: 'fadeIn', at: 'c0+0.3', dur: 0.5 })
+    .add('#seeT', { preset: 'fadeUp', at: 'c0+1.4', dur: 0.6 })
+    .add('#seeSvg, #seeT', { preset: 'fadeOut', at: 'c1-0.2', dur: 0.5, fill: 'forwards' });
+  tl.fn('c0+1.5', 1.6, (p) => document.getElementById('beam').setAttribute('transform', `rotate(${-8 * (1 - Math.pow(1 - p, 2)) + Math.sin(p * Math.PI * 3) * (1 - p) * 2} 960 700)`));
+
+  // pillar 1: measured B300 baseline
+  tl.add('#pb1', { kf: growUp, at: 'c1+0.1', dur: 0.8, ease: 'inout' })
+    .add('#t1, #base1', { preset: 'fadeIn', at: 'c1+0.7', dur: 0.4 })
+    .add('#mBar', { kf: growUp, at: 'c1+1.2', dur: 0.8 })
+    .add('#mLbl', { preset: 'fadeIn', at: 'c1+1.4', dur: 0.4 })
+    .add('#xBar', { kf: growUp, at: 'c1+2.2', dur: 1.0 })
+    .add('#xLbl', { preset: 'fadeIn', at: 'c1+2.4', dur: 0.4 })
+    .add('#xRat', { preset: 'pop', at: 'c1+4.4', dur: 0.5, ease: 'back' })
+    .add('#big1, #sub1', { preset: 'fadeUp', at: 'c1+6.0', dur: 0.5 })
+    .count('#c45', { at: 'c1+6.0', dur: 2.2 })
+    .add('#cap1', { preset: 'fadeUp', at: 'c1+7.2', dur: 0.5 })
+    // pillar 2: four-year dollars
+    .add('#pb2', { kf: growUp, at: 'c2', dur: 0.8, ease: 'inout' })
+    .add('#t2, #base2', { preset: 'fadeIn', at: 'c2+0.5', dur: 0.4 })
+    .add('#prBar', { kf: growUp, at: 'c2+0.6', dur: 0.8 })
+    .add('#prLbl', { preset: 'fadeIn', at: 'c2+0.9', dur: 0.4 })
+    .add('#enBar', { kf: [{ opacity: 0, transform: 'translateY(-60px)' }, { opacity: 1, transform: 'translateY(0)' }], at: 'c2+1.4', dur: 0.6, ease: 'back' })
+    .add('#enLbl', { preset: 'fadeIn', at: 'c2+1.6', dur: 0.4 })
+    .add('#big2, #sub2', { preset: 'fadeUp', at: 'c2+2.2', dur: 0.5 })
+    .count('#c513', { at: 'c2+2.2', dur: 1.2 })
+    .add('#cap2', { preset: 'fadeUp', at: 'c2+2.6', dur: 0.5 })
+    // pillar 3: hard limits
+    .add('#pb3', { kf: growUp, at: 'c3', dur: 0.8, ease: 'inout' })
+    .add('#t3, #pwBg', { preset: 'fadeIn', at: 'c3+0.5', dur: 0.4 })
+    .add('#limBox, #limChips', { preset: 'fadeIn', at: 'c3+0.7', dur: 0.5 })
+    .draw('#limBr', { at: 'c3+1.4', dur: 0.6 })
+    .add('#limBrT', { preset: 'fadeIn', at: 'c3+1.6', dur: 0.4 })
+    .add('#pwCap, #pwCapT', { preset: 'fadeIn', at: 'c3+2.7', dur: 0.4 })
+    .add('#big3', { preset: 'fadeUp', at: 'c3+3.0', dur: 0.5 })
+    .add('#cap3', { preset: 'fadeUp', at: 'c3+3.4', dur: 0.5 })
+    // pillar 4: real traffic replayed in AISim
+    .add('#pb4', { kf: growUp, at: 'c4', dur: 0.8, ease: 'inout' })
+    .add('#t4', { preset: 'fadeIn', at: 'c4+0.5', dur: 0.4 })
+    .add('#ln1, #lb1', { preset: 'fadeRight', at: 'c4+2.1', dur: 0.4 })
+    .add('#ln2, #lb2', { preset: 'fadeRight', at: 'c4+3.3', dur: 0.4 })
+    .add('#simBox', { preset: 'pop', at: 'c4+5.4', dur: 0.5, ease: 'back' })
+    .draw('#toSim', { at: 'c4+4.9', dur: 0.6 })
+    .add('#toSim', { preset: 'fadeIn', at: 'c4+4.9', dur: 0.1 })
+    .add('#cap4', { preset: 'fadeUp', at: 'c4+6.0', dur: 0.5 })
+    // hand over to part B
+    .add('#partA, #hA', { preset: 'fadeOut', at: 'c5-0.1', dur: 0.6, fill: 'forwards' });
+  // the 14 kW power column fills up to its cap
+  tl.fn('c3+2.9', 1.0, (p) => { const h = 230 * ease(p); const r = document.getElementById('pwFill'); r.setAttribute('y', 630 - h); r.setAttribute('height', h); });
+  // request sticks stream along both lanes once each trace is named
+  const lanes = [['sticks1', tl.T('c4+2.1')], ['sticks2', tl.T('c4+3.3')]];
+  tl.fn(0, window.DUR, (p, t) => lanes.forEach(([id, t0]) => {
+    const g = document.getElementById(id), P = +g.dataset.period;
+    g.querySelectorAll('rect').forEach((r) => {
+      if (t < t0) { r.style.opacity = 0; return; }
+      const x = 1426 - 130 + (((t - t0) * 120 + +r.dataset.off) % P);
+      r.setAttribute('x', x); r.style.opacity = Math.min(1, (t - t0) / 0.4);
+    });
+  }));
+
+  // ---------------- part B ----------------
+  tl.add('#hB', { preset: 'fadeUp', at: 'c5+0.3', dur: 0.8 })
+    .add('#partB', { preset: 'fadeIn', at: 'c5+0.2', dur: 0.4 })
+    .add('#hd1, #hd2, #hd4', { preset: 'fadeIn', at: 'c5+0.6', dur: 0.4 })
+    .add('.glT, .gl', { preset: 'fadeIn', at: 'c5+0.9', dur: 0.4 })
+    .add('.rbg', { kf: [{ opacity: 0 }, { opacity: 0.55 }], at: 'c5+1.0', dur: 0.4, stagger: 0.12 })
+    .add('.nm', { preset: 'fadeRight', at: 'c5+1.2', dur: 0.4, stagger: 0.25 })
+    .add('.ag', { preset: 'fadeIn', at: 'c5+2.4', dur: 0.4, stagger: 0.25 })
+    .add('#gauge0 line, #gauge1 line, #gauge2 line, #gauge3 line, #gauge4 line, #gauge5 > line', { preset: 'fadeIn', at: 'c5+3.6', dur: 0.4 })
+    .add('#gauge5 text:not([id])', { preset: 'fadeIn', at: 'c5+3.6', dur: 0.4 });
+  // row focus: each row's card brightens while it is discussed
+  const focus = (i, at, dur) => tl.add('#rbg' + i, { kf: [{ fill: '#ffffff', opacity: 0.55 }, { fill: '#fff6dd', opacity: 1 }, { fill: '#fff6dd', opacity: 1 }, { fill: '#ffffff', opacity: 0.8 }], at, dur, fill: 'forwards' });
+  // AISim (c6): small batch within 5.6 %
+  focus(0, 'c6', 4.3);
+  tl.add('#bd0', { preset: 'growX', at: 'c6+0.4', dur: 0.6 })
+    .add('#d0', { preset: 'pop', at: 'c6+2.4', dur: 0.4, ease: 'back' })
+    .add('#gt0', { preset: 'fadeUp', at: 'c6+2.5', dur: 0.4 })
+    .add('#s0', { kf: stampKf, at: 'c6+1.6', dur: 0.35, ease: 'out' })
+    .add('#r0b', { preset: 'pop', at: 'c6+3.3', dur: 0.4 })
+    .add('#gt0b', { preset: 'fadeIn', at: 'c6+3.4', dur: 0.5 });
+  // Ramulator (c7): read only close, mixed 15.3 % low
+  focus(1, 'c7', 6.0);
+  tl.add('#bd1', { preset: 'growX', at: 'c7+0.3', dur: 0.6 })
+    .add('#d1a', { preset: 'pop', at: 'c7+1.4', dur: 0.4, ease: 'back' })
+    .add('#gt1a', { preset: 'fadeUp', at: 'c7+1.5', dur: 0.4 })
+    .add('#d1b', { preset: 'pop', at: 'c7+3.6', dur: 0.4, ease: 'back' })
+    .add('#gt1b', { preset: 'fadeRight', at: 'c7+3.8', dur: 0.4 })
+    .add('#s1', { kf: stampKf, at: 'c7+4.8', dur: 0.35 });
+  // CACTI and LLMCompass (c8): both fail, so neither is relied on
+  focus(2, 'c8', 3.0);
+  focus(3, 'c8+1.4', 3.0);
+  tl.add('#bd2', { preset: 'growX', at: 'c8+0.2', dur: 0.5 })
+    .add('#r2', { preset: 'growX', at: 'c8+0.6', dur: 0.8 })
+    .add('#gt2', { preset: 'fadeUp', at: 'c8+1.0', dur: 0.4 })
+    .add('#s2', { kf: stampKf, at: 'c8+1.8', dur: 0.35 })
+    .add('#bd3', { preset: 'growX', at: 'c8+1.6', dur: 0.5 })
+    .add('#d3a', { preset: 'pop', at: 'c8+2.0', dur: 0.4, ease: 'back' })
+    .add('#gt3a', { preset: 'fadeUp', at: 'c8+2.1', dur: 0.4 })
+    .add('#d3b', { preset: 'pop', at: 'c8+2.8', dur: 0.4, ease: 'back' })
+    .add('#gt3b', { preset: 'fadeRight', at: 'c8+2.9', dur: 0.4 })
+    .add('#s3', { kf: stampKf, at: 'c8+3.4', dur: 0.35 })
+    .add('.r2, .r3, #gauge2, #gauge3', { kf: [{ opacity: 1 }, { opacity: 0.4 }], at: 'c8+4.8', dur: 0.6, fill: 'forwards' });
+  tl.add('#rbg2, #rbg3', { kf: [{ fill: '#ffffff' }, { fill: '#f8d3d2' }], at: 'c8+4.8', dur: 0.6, fill: 'forwards' });
+  // Chiplet Actuary and the link checker (c9)
+  focus(4, 'c9', 2.6);
+  focus(5, 'c9+2.6', 3.6);
+  tl.add('#r4', { preset: 'growX', at: 'c9+0.5', dur: 0.7 })
+    .add('#gt4', { preset: 'fadeRight', at: 'c9+0.9', dur: 0.4 })
+    .add('#s4', { kf: stampKf, at: 'c9+1.6', dur: 0.35 })
+    .add('#bd5', { preset: 'growX', at: 'c9+2.6', dur: 0.5 })
+    .add('#r5', { preset: 'fadeIn', at: 'c9+2.8', dur: 0.3 })
+    .add('#gt5a', { preset: 'fadeIn', at: 'c9+2.9', dur: 0.4 })
+    .add('#gt5a', { preset: 'fadeOut', at: 'c9+4.1', dur: 0.4, fill: 'forwards' })
+    .add('#gt5b', { preset: 'fadeIn', at: 'c9+4.7', dur: 0.4 })
+    .add('#s5', { kf: stampKf, at: 'c9+5.0', dur: 0.35 });
+  // the raw 1.6-2.1 dB error slides to the corrected 0.17 dB mean and turns green
+  tl.fn('c9+3.9', 0.9, (p) => {
+    const e = 1 - Math.pow(1 - p, 3), r = document.getElementById('r5'), DB = 240;
+    const a = 1.6 + (0.13 - 1.6) * e, w = 0.5 + (0.08 - 0.5) * e;   // 0.13-0.21 dB band around 0.17
+    r.setAttribute('x', 900 + a * DB); r.setAttribute('width', w * DB);
+    r.setAttribute('fill', p < 0.6 ? '#E34948' : '#2E8B57');
+  });
+  // growX origin for the SVG bands and bars
+  document.querySelectorAll('#bd0,#bd1,#bd2,#bd3,#bd5,#r2,#r4').forEach((el) => { el.style.transformBox = 'fill-box'; el.style.transformOrigin = '0% 50%'; });
+};
+if (!window.CUES.length) { window.CUES = [0.6, 4.825, 15.1, 20.175, 24.825, 32.9, 38.375, 42.775, 48.9, 55.825]; window.DUR = 62.6; }
+</script>
+</body></html>

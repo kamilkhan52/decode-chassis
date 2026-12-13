@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  #dia { position:absolute; left:0; top:0; }
+  #dia * { transform-box: fill-box; transform-origin: 50% 50%; }
+  .ptitle { position:absolute; top:236px; width:400px; text-align:center; font-size:34px; font-weight:600; color:var(--ink); }
+  .spec { position:absolute; width:420px; text-align:center; font-size:30px; color:var(--body); white-space:nowrap; }
+  .lab { position:absolute; font-size:30px; color:var(--muted); line-height:1.15; white-space:nowrap; }
+  #boxLbl { position:absolute; left:1060px; top:226px; width:690px; text-align:center; font-size:32px; font-weight:600; color:var(--ink); }
+  /* numbers card */
+  #card { position:absolute; left:990px; top:238px; width:830px; height:690px; border-top-color:var(--hbm); }
+  .ch { position:absolute; top:254px; width:170px; text-align:center; font-size:34px; font-weight:600; }
+  .ctag { position:absolute; top:300px; width:170px; text-align:center; }
+  .sec { position:absolute; left:1016px; font-size:32px; font-weight:600; color:var(--ink); }
+  .row { position:absolute; left:990px; width:830px; height:44px; }
+  .row .k { position:absolute; left:46px; top:2px; font-size:30px; color:var(--muted); white-space:nowrap; }
+  .row .v { position:absolute; top:2px; width:170px; text-align:center; font-size:30px; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .row .v1 { left:325px; } .row .v2 { left:495px; } .row .v3 { left:665px; }
+  .hl { position:absolute; left:990px; width:830px; height:46px; background:var(--green-l); border-radius:6px; }
+  .cell { position:absolute; width:164px; height:44px; background:var(--hbm-l); border-radius:6px; }
+  .plum { color:var(--hbm); } .orng { color:#c9541f; } .red { color:var(--red); }
+  #tok { position:absolute; left:110px; top:860px; width:860px; height:140px; }
+  .lg { position:absolute; left:1230px; width:590px; font-size:30px; line-height:1.3; color:var(--body); }
+  .lg b { font-weight:600; color:var(--hbm); }
+  #lgT { position:absolute; left:1000px; top:226px; width:820px; font-size:32px; font-weight:600; color:var(--ink); }
+  #prNote { position:absolute; left:1000px; top:940px; width:820px; font-size:26px; color:var(--muted); }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">Paradigm · our design in detail</div>
+  <div class="headline" id="h1">More memory bandwidth than a B300 server at under half the price</div>
+
+  <svg id="dia" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="12" height="12" fill="#fff"/><line x1="0" y1="0" x2="0" y2="12" stroke="#A23B8C" stroke-width="5"/>
+      </pattern>
+    </defs>
+    <g id="pA"></g>
+    <g id="pB"></g>
+    <g id="arrows"></g>
+    <line id="lnSer" x1="866" y1="438" x2="812" y2="460" stroke="#6b6a64" stroke-width="2"/>
+    <line id="lnD2d" x1="508" y1="600" x2="300" y2="520" stroke="#6b6a64" stroke-width="2"/>
+    <g id="gScale"><line x1="112" y1="300" x2="172" y2="300" stroke="#14213D" stroke-width="5"/>
+      <text x="182" y="311" font-size="30" fill="#14213D">10 mm</text></g>
+    <!-- QA 13 Dec: what is in a package (right half, while line 1 builds the packages) -->
+    <g id="gLeg">
+      <rect id="lgDie" x="1040" y="292" width="120" height="76" rx="4" fill="#A23B8C" stroke="#7a2a68" stroke-width="2"/>
+      <rect id="lgBase" x="1040" y="520" width="120" height="14" fill="#c9a6c1" stroke="#7a2a68" stroke-width="2"/>
+      <g id="lgLayers"></g>
+      <rect id="lgSlab" x="1022" y="664" width="176" height="20" rx="2" fill="#d9d8d0" stroke="#8f8e86" stroke-width="2"/>
+      <rect class="lgPart" x="1030" y="610" width="34" height="54" fill="#e8cfe1" stroke="#7a2a68" stroke-width="2"/>
+      <rect class="lgPart" x="1074" y="626" width="72" height="38" fill="#A23B8C" stroke="#7a2a68" stroke-width="2"/>
+      <rect class="lgPart" x="1156" y="610" width="34" height="54" fill="#e8cfe1" stroke="#7a2a68" stroke-width="2"/>
+      <path class="lgWire" d="M1050,668 L1050,676 L1086,676 L1086,668" fill="none" stroke="#14213D" stroke-width="2"/>
+      <path class="lgWire" d="M1172,668 L1172,676 L1134,676 L1134,668" fill="none" stroke="#14213D" stroke-width="2"/>
+      <rect id="lgPkg" x="1040" y="740" width="110" height="84" rx="4" fill="#f1f0ea" stroke="#8f8e86" stroke-width="2"/>
+      <rect id="lgSer" x="1138" y="752" width="8" height="60" fill="#1d1d1b"/>
+      <line class="lgArr" x1="1152" y1="764" x2="1196" y2="764" stroke="#1d1d1b" stroke-width="3"/>
+      <line class="lgArr" x1="1152" y1="782" x2="1196" y2="782" stroke="#1d1d1b" stroke-width="3"/>
+      <line class="lgArr" x1="1152" y1="800" x2="1196" y2="800" stroke="#1d1d1b" stroke-width="3"/>
+    </g>
+    <!-- the box: nine packages on a 3x3 torus -->
+    <g id="gBox">
+      <rect id="boxR" x="1060" y="282" width="690" height="630" rx="18" fill="#fff" stroke="#52514e" stroke-width="3"/>
+      <g id="boxLinks"></g>
+      <g id="minis"></g>
+    </g>
+  </svg>
+
+  <div class="ptitle plum" id="tA" style="left:100px">HBM3E chip</div>
+  <div class="ptitle plum" id="tB" style="left:520px">HBM4 chip</div>
+  <div class="lab" id="labSer" style="left:872px;top:372px">SerDes<br>lanes</div>
+  <div class="lab" id="labD2d" style="left:470px;top:604px">die-to-<br>die link</div>
+
+  <div class="spec" id="sA1" style="left:90px;top:676px">8 HBM3E stacks × 24 GB</div>
+  <div class="spec" id="sA2" style="left:90px;top:716px">1.02 TB/s per stack</div>
+  <div class="spec" id="sA3" style="left:90px;top:756px">2 logic dies, 884 mm²</div>
+  <div class="spec" id="sA4" style="left:90px;top:796px">interposer 2,223 mm²</div>
+  <div class="spec" id="sB1" style="left:510px;top:676px">6 HBM4 stacks × 24 GB</div>
+  <div class="spec" id="sB2" style="left:510px;top:716px">2.05 TB/s per stack</div>
+  <div class="spec" id="sB3" style="left:510px;top:756px">1 logic die, 726 mm²</div>
+  <div class="spec" id="sB4" style="left:510px;top:796px">interposer 1,886 mm²</div>
+
+  <div id="boxLbl">One 10U box: nine packages on a 3×3 torus</div>
+  <div id="lgT">What one package holds</div>
+  <div class="lg" id="lg1" style="top:290px"><b>Logic die:</b> the compute; one die (HBM4 design) or two (HBM3E)</div>
+  <div class="lg" id="lg2" style="top:446px"><b>HBM stack:</b> DRAM dies piled on a base die; 24 GB, about 1 TB/s (HBM3E) or 2 TB/s (HBM4)</div>
+  <div class="lg" id="lg3" style="top:606px"><b>Silicon interposer:</b> a slab with very fine wiring that carries dies and stacks side by side</div>
+  <div class="lg" id="lg4" style="top:742px"><b>SerDes edge:</b> serial links to the four torus neighbours, 200 GB/s each way per link</div>
+  <div id="prNote">B300 price: $425k, project estimate</div>
+
+  <!-- numbers card -->
+  <div class="card" id="card"></div>
+  <div class="hl" id="hlBw" style="top:719px"></div>
+  <div class="hl" id="hlPr" style="top:851px"></div>
+  <div class="cell" id="cMem" style="left:1488px;top:765px"></div>
+  <div class="cell" id="cBw" style="left:1488px;top:721px"></div>
+  <div class="cell" id="cKw" style="left:1488px;top:809px"></div>
+  <div class="cell" id="cPr" style="left:1488px;top:853px"></div>
+  <div class="ch plum" id="h3e" style="left:1315px">HBM3E</div>
+  <div class="ch plum" id="h4" style="left:1485px">HBM4</div>
+  <div class="ch orng" id="hb" style="left:1655px">B300</div>
+  <div class="ctag" id="tg1" style="left:1400px"><span class="tag model" style="margin:0">model</span></div>
+  <div class="ctag" id="tg2" style="left:1655px"><span class="tag vendor" style="margin:0">vendor spec</span></div>
+  <div class="sec" id="secC" style="top:346px">per chip</div>
+  <div class="row rc" style="top:392px"><span class="k">memory bandwidth</span><span class="v v1 num-s">8.2 TB/s</span><span class="v v2">12.3 TB/s</span><span class="v v3">8.0 TB/s</span></div>
+  <div class="row rc" style="top:436px"><span class="k">memory</span><span class="v v1">192 GB</span><span class="v v2">144 GB</span><span class="v v3">288 GB</span></div>
+  <div class="row rc" style="top:480px"><span class="k">FP8 compute</span><span class="v v1">2.46 PF/s</span><span class="v v2">2.15 PF/s</span><span class="v v3">4.5 PF/s</span></div>
+  <div class="row rc" style="top:524px"><span class="k">FLOP per byte</span><span class="v v1">300</span><span class="v v2">175</span><span class="v v3">562</span></div>
+  <div class="row rc" style="top:568px"><span class="k">price (2× build cost)</span><span class="v v1">$10.2k</span><span class="v v2">$13.4k</span><span class="v v3">not public</span></div>
+  <div class="sec" id="secB" style="top:630px">per 10U box</div>
+  <div class="row" id="rW" style="top:677px"><span class="k">chips, wiring</span><span class="v v1">9, torus</span><span class="v v2">9, torus</span><span class="v v3">8, switch</span></div>
+  <div class="row" id="rBw" style="top:721px"><span class="k">memory bandwidth</span><span class="v v1"><span id="bw1">0</span> TB/s</span><span class="v v2"><span id="bw2">0</span> TB/s</span><span class="v v3"><span id="bw3">0</span> TB/s</span></div>
+  <div class="row" id="rMem" style="top:765px"><span class="k">memory</span><span class="v v1"><span id="m1">0.00</span> TB</span><span class="v v2"><span id="m2">0.00</span> TB</span><span class="v v3"><span id="m3">0.0</span> TB</span></div>
+  <div class="row" id="rKw" style="top:809px"><span class="k">kW, typical / max</span><span class="v v1">9.4 / 12.2</span><span class="v v2">9.2 / 12.3</span><span class="v v3">14 (rating)</span></div>
+  <div class="row" id="rPr" style="top:853px"><span class="k">purchase price</span><span class="v v1">$<span id="p1">0</span>k</span><span class="v v2">$<span id="p2">0</span>k</span><span class="v v3">$<span id="p3">0</span>k<span class="tag est" style="margin-left:6px;font-size:20px;padding:2px 8px">est.</span></span></div>
+
+  <!-- fewer tokens per box -->
+  <svg id="tok" width="860" height="140" viewBox="0 0 860 140">
+    <text id="tokT" x="0" y="30" font-size="32" font-weight="600" fill="#E34948">Yet fewer tokens per 10U box (B300 = 1)</text>
+    <text class="tk" x="0" y="80" font-size="30" fill="#2E3746">B300</text>
+    <rect id="tbB" class="tk origin-left" x="130" y="54" width="480" height="34" fill="#EB6834"/>
+    <text class="tk" x="622" y="80" font-size="30" fill="#14213D">1</text>
+    <text class="tk" x="0" y="128" font-size="30" fill="#2E3746">ours</text>
+    <rect id="tbO" class="tk origin-left" x="130" y="102" width="144" height="34" fill="#A23B8C"/>
+    <rect id="tbR" class="tk origin-left" x="274" y="102" width="192" height="34" fill="url(#hatch)" stroke="#A23B8C" stroke-width="2"/>
+    <text id="tbL" class="tk" x="478" y="128" font-size="30" fill="#14213D">0.3–0.7, across models</text>
+  </svg>
+  <div class="tag sim" id="tokTag" style="position:absolute;left:740px;top:866px;margin:0">model × sim</div>
+
+  <div class="src">[model] results/EXP43/v57_refine.json, EXP54/partB.json, EXP67/merchant_price.json · [vendor spec] data/*.yaml · deck slide “para_design”</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const A = {dies:2, dieW:22, dieH:884 / 2 / 22, n:4, stW:11, stH:11};          // HBM3E chip, mm
+const B = {dies:1, dieW:33, dieH:726 / 33, n:3, stW:11, stH:12.8};           // HBM4 chip, mm
+const SER = 32 * 0.33;                                                       // SerDes strip per free edge, mm
+
+// draw a package centred at (cx, cy) with k px/mm; pre = class prefix (null for the minis)
+function pkg(g, d, cx, cy, k, pre) {
+  const W = d.dies * d.dieW, H = d.dieH + 2 * d.stH, f = Math.sqrt(1.2);
+  const c = (s) => pre ? pre + s : '';
+  S('rect', {class:c('ip'), x:cx - W * f * k / 2, y:cy - H * f * k / 2, width:W * f * k, height:H * f * k, rx:pre ? 5 : 3,
+             fill:'#f1f0ea', 'fill-opacity':pre ? 0 : 1, stroke:'#8f8e86', 'stroke-width':pre ? 3 : 2}, g);
+  const x0 = cx - W * k / 2, y0 = cy - H * k / 2;
+  for (let i = 0; i < d.dies; i++)
+    S('rect', {class:c('die'), x:x0 + i * d.dieW * k, y:y0 + d.stH * k, width:d.dieW * k, height:d.dieH * k, fill:'#A23B8C', stroke:'#7a2a68', 'stroke-width':2}, g);
+  if (d.dies === 2)
+    S('line', {class:c('d2d'), x1:cx, y1:y0 + d.stH * k + 4, x2:cx, y2:y0 + (d.stH + d.dieH) * k - 4, stroke:'#fff', 'stroke-width':pre ? 4 : 2, 'stroke-dasharray':pre ? '8 6' : '4 3'}, g);
+  for (let r = 0; r < 2; r++) for (let i = 0; i < d.n; i++)
+    S('rect', {class:c(r === 0 ? 'stT' : 'stB'), x:x0 + i * d.stW * k, y:r === 0 ? y0 : y0 + (d.stH + d.dieH) * k,
+               width:d.stW * k, height:d.stH * k, fill:'#e8cfe1', stroke:'#7a2a68', 'stroke-width':2}, g);
+  const sh = SER * k, sw = Math.max(3, 1.3 * k);
+  [x0, x0 + W * k - sw].forEach((x) => S('rect', {class:c('ser'), x:x, y:cy - sh / 2, width:sw, height:sh, fill:'#1d1d1b'}, g));
+  return { left: cx - W * f * k / 2, right: cx + W * f * k / 2 };
+}
+
+const MX = [1195, 1405, 1615], MY = [400, 597, 794], MK = 2.4;   // minis in the box
+function geometry() {
+  const a = pkg(document.getElementById('pA'), A, 300, 470, 6, 'A');
+  const b = pkg(document.getElementById('pB'), B, 720, 470, 6, 'B');
+  // serial links leave the free edges towards the neighbours
+  const ar = document.getElementById('arrows');
+  [[a.left, -1], [a.right, 1], [b.left, -1], [b.right, 1]].forEach(([x, s]) => {
+    for (let j = -1; j <= 1; j++)
+      S('line', {class:'arr', x1:x + s * 4, y1:470 + j * 18, x2:x + s * 30, y2:470 + j * 18, stroke:'#1d1d1b', 'stroke-width':3}, ar);
+  });
+  // minis and the box torus
+  const bl = document.getElementById('boxLinks'), mg = document.getElementById('minis');
+  const hw = B.dies * B.dieW * Math.sqrt(1.2) * MK / 2, hh = (B.dieH + 2 * B.stH) * Math.sqrt(1.2) * MK / 2;
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 2; c++) S('line', {class:'bl', x1:MX[c] + hw, y1:MY[r], x2:MX[c + 1] - hw, y2:MY[r], stroke:'#52514e', 'stroke-width':4}, bl);
+    S('line', {class:'bl', x1:MX[0] - hw - 34, y1:MY[r], x2:MX[0] - hw, y2:MY[r], stroke:'#52514e', 'stroke-width':4}, bl);
+    S('line', {class:'bl', x1:MX[2] + hw, y1:MY[r], x2:MX[2] + hw + 34, y2:MY[r], stroke:'#52514e', 'stroke-width':4}, bl);
+  }
+  for (let c = 0; c < 3; c++) {
+    for (let r = 0; r < 2; r++) S('line', {class:'bl', x1:MX[c], y1:MY[r] + hh, x2:MX[c], y2:MY[r + 1] - hh, stroke:'#52514e', 'stroke-width':4}, bl);
+    S('line', {class:'bl', x1:MX[c], y1:MY[0] - hh - 26, x2:MX[c], y2:MY[0] - hh, stroke:'#52514e', 'stroke-width':4}, bl);
+    S('line', {class:'bl', x1:MX[c], y1:MY[2] + hh, x2:MX[c], y2:MY[2] + hh + 26, stroke:'#52514e', 'stroke-width':4}, bl);
+  }
+  const minis = [];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const g = S('g', {opacity:0}, mg);
+    pkg(g, B, 0, 0, MK, null);
+    minis.push({ g, x1:MX[c], y1:MY[r], i:r * 3 + c });
+  }
+  return { minis };
+}
+
+window.build = function (tl) {
+  const { minis } = geometry();
+  tl.add('.kicker', {preset:'fadeRight', at:0.1, dur:0.6})
+    .add('#h1', {preset:'fadeUp', at:'c0', dur:0.8})
+    .add('#tA', {preset:'fadeDown', at:'c0+1.0', dur:0.6})
+    .add('#tB', {preset:'fadeDown', at:'c0+1.3', dur:0.6})
+    .add('#gScale', {preset:'fadeIn', at:'c0+1.6', dur:0.6});
+
+  // --- c1: the packages assemble: logic dies, HBM stacks, interposer, SerDes edges
+  tl.add('.Adie', {preset:'fadeDown', at:'c1+0.2', dur:0.6, stagger:0.25})
+    .add('.Bdie', {preset:'fadeDown', at:'c1+0.8', dur:0.6})
+    .draw('.Ad2d', {at:'c1+1.3', dur:0.5})
+    .add('#sA3', {preset:'fadeUp', at:'c1+1.4', dur:0.5})
+    .add('#sB3', {preset:'fadeUp', at:'c1+1.7', dur:0.5})
+    .add('#labD2d', {preset:'fadeIn', at:'c1+2.0', dur:0.5})
+    .draw('#lnD2d', {at:'c1+2.0', dur:0.5})
+    .add('.AstT', {preset:'fadeDown', at:'c1+3.0', dur:0.45, stagger:0.1})
+    .add('.AstB', {preset:'fadeUp', at:'c1+3.2', dur:0.45, stagger:0.1})
+    .add('.BstT', {preset:'fadeDown', at:'c1+3.7', dur:0.45, stagger:0.1})
+    .add('.BstB', {preset:'fadeUp', at:'c1+3.9', dur:0.45, stagger:0.1})
+    .add('#sA1', {preset:'fadeUp', at:'c1+4.4', dur:0.5})
+    .add('#sB1', {preset:'fadeUp', at:'c1+4.6', dur:0.5})
+    .add('#sA2', {preset:'fadeUp', at:'c1+4.9', dur:0.5})
+    .add('#sB2', {preset:'fadeUp', at:'c1+5.1', dur:0.5})
+    .draw('.Aip', {at:'c1+5.6', dur:0.8, ease:'inout'})
+    .draw('.Bip', {at:'c1+5.8', dur:0.8, ease:'inout'})
+    .add('.Aip', {kf:[{fillOpacity:0}, {fillOpacity:1}], at:'c1+6.3', dur:0.5})
+    .add('.Bip', {kf:[{fillOpacity:0}, {fillOpacity:1}], at:'c1+6.5', dur:0.5})
+    .add('#sA4', {preset:'fadeUp', at:'c1+6.6', dur:0.5})
+    .add('#sB4', {preset:'fadeUp', at:'c1+6.8', dur:0.5})
+    .add('.Aser', {preset:'wipeDown', at:'c1+7.6', dur:0.5})
+    .add('.Bser', {preset:'wipeDown', at:'c1+7.8', dur:0.5})
+    .add('#labSer', {preset:'fadeIn', at:'c1+8.2', dur:0.5})
+    .draw('#lnSer', {at:'c1+8.2', dur:0.4})
+    .draw('.arr', {at:'c1+8.8', dur:0.35, stagger:0.06})
+    .add('.AstT', {preset:'pulse', at:'c1+10.2', dur:0.6, stagger:0.05, fill:'forwards'})
+    .add('.BstT', {preset:'pulse', at:'c1+10.4', dur:0.6, stagger:0.05, fill:'forwards'});
+
+  // --- QA 13 Dec: legend beat on the right half, keyed to line 1's phrases (dies ~4.3 s, stacks ~6.6 s,
+  // interposer ~9 s, serial links ~11.8 s); it leaves before the box arrives
+  { const lay = document.getElementById('lgLayers');
+    for (let i = 0; i < 8; i++) S('rect', {class:'lgL', x:1040, y:507 - i * 11, width:120, height:8, fill:'#e8cfe1', stroke:'#7a2a68', 'stroke-width':1.5}, lay); }
+  tl.add('#lgT', {preset:'fadeIn', at:'c1+0.2', dur:0.5})
+    .add('#lgDie', {preset:'pop', at:'c1+0.4', dur:0.5, ease:'back'})
+    .add('#lg1', {preset:'fadeLeft', at:'c1+0.6', dur:0.6})
+    .add('#lgBase', {preset:'fadeIn', at:'c1+3.2', dur:0.3})
+    .add('.lgL', {preset:'fadeDown', at:'c1+3.3', dur:0.3, stagger:0.1})
+    .add('#lg2', {preset:'fadeLeft', at:'c1+3.6', dur:0.6})
+    .add('#lgSlab', {preset:'wipeRight', at:'c1+5.6', dur:0.5})
+    .add('.lgPart', {preset:'fadeDown', at:'c1+5.9', dur:0.4, stagger:0.12})
+    .draw('.lgWire', {at:'c1+6.4', dur:0.5, stagger:0.15})
+    .add('#lg3', {preset:'fadeLeft', at:'c1+5.9', dur:0.6})
+    .add('#lgPkg', {preset:'fadeIn', at:'c1+7.6', dur:0.4})
+    .add('#lgSer', {preset:'wipeDown', at:'c1+7.8', dur:0.4})
+    .draw('.lgArr', {at:'c1+8.6', dur:0.35, stagger:0.08})
+    .add('#lg4', {preset:'fadeLeft', at:'c1+8.4', dur:0.6})
+    .add(['#gLeg', '#lgT', '#lg1', '#lg2', '#lg3', '#lg4'].map((q) => document.querySelector(q)), {preset:'fadeOut', at:'c2-0.6', dur:0.5, fill:'forwards'});
+
+  // --- c2: nine packages fly into one box and the torus links draw
+  tl.add('#gBox', {preset:'fadeIn', at:'c2', dur:0.5})
+    .add('#boxLbl', {preset:'fadeDown', at:'c2+0.2', dur:0.5})
+    .add('#boxR', {preset:'scaleIn', at:'c2', dur:0.6});
+  const tf = tl.T('c2+0.4');
+  tl.fn('c2', 4.0, (p, t) => minis.forEach((m) => {
+    const s0 = tf + m.i * 0.13, q = Math.min(1, Math.max(0, (t - s0) / 0.9));
+    if (t < s0) { m.g.setAttribute('opacity', 0); return; }
+    const e = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+    const x = 720 + (m.x1 - 720) * e, y = 470 + (m.y1 - 470) * e - Math.sin(Math.PI * e) * 60, sc = 2.5 + (1 - 2.5) * e;
+    m.g.setAttribute('transform', `translate(${x},${y}) scale(${sc})`);
+    m.g.setAttribute('opacity', Math.min(1, q * 5));
+  }));
+  tl.draw('.bl', {at:'c2+2.2', dur:0.3, stagger:0.04})
+    .add('#gBox', {preset:'fadeOut', at:'c3-0.3', dur:0.5, fill:'forwards'})
+    .add('#boxLbl', {preset:'fadeOut', at:'c3-0.3', dur:0.5, fill:'forwards'});
+
+  // --- c3: the numbers card; the HBM4 box values count in time with the narration
+  tl.add('#card', {preset:'fadeIn', at:'c3', dur:0.5})
+    .add(['#h3e', '#h4', '#hb'].map((s) => document.querySelector(s)), {preset:'fadeDown', at:'c3+0.2', dur:0.5, stagger:0.15})
+    .add('.ctag', {preset:'fadeIn', at:'c3+0.6', dur:0.4})
+    .add('#secC', {preset:'fadeRight', at:'c3+0.5', dur:0.4})
+    .add('.rc', {preset:'fadeRight', at:'c3+0.7', dur:0.4, stagger:0.15})
+    .add('#secB', {preset:'fadeRight', at:'c3+1.4', dur:0.4})
+    .add('#rW', {preset:'fadeRight', at:'c3+1.5', dur:0.4})
+    .add('#rMem', {preset:'fadeRight', at:'c3+1.8', dur:0.4})
+    .count('#m1', {to:1.73, dec:2, at:'c3+1.9', dur:1.0})
+    .count('#m2', {to:1.30, dec:2, at:'c3+1.9', dur:1.0})
+    .count('#m3', {to:2.3, dec:1, at:'c3+1.9', dur:1.0})
+    .add('#cMem', {preset:'fadeIn', at:'c3+2.0', dur:0.4})
+    .add('#rBw', {preset:'fadeRight', at:'c3+3.6', dur:0.4})
+    .count('#bw1', {to:74, at:'c3+3.7', dur:1.2})
+    .count('#bw2', {to:111, at:'c3+3.7', dur:1.2})
+    .count('#bw3', {to:64, at:'c3+3.7', dur:1.2})
+    .add('#cBw', {preset:'fadeIn', at:'c3+3.8', dur:0.4})
+    .add('#rKw', {preset:'fadeRight', at:'c3+6.4', dur:0.4})
+    .add('#cKw', {preset:'fadeIn', at:'c3+6.5', dur:0.4})
+    .add('#rPr', {preset:'fadeRight', at:'c3+8.8', dur:0.4})
+    .count('#p1', {to:148, at:'c3+8.9', dur:1.2})
+    .count('#p2', {to:180, at:'c3+8.9', dur:1.2})
+    .count('#p3', {to:425, at:'c3+8.9', dur:1.2})
+    .add('#cPr', {preset:'fadeIn', at:'c3+9.0', dur:0.4})
+    .add('#prNote', {preset:'fadeIn', at:'c3+9.4', dur:0.5});
+
+  // --- c4: more bandwidth, under half the price; yet fewer tokens per box
+  tl.add(['#cMem', '#cBw', '#cKw', '#cPr'].map((s) => document.querySelector(s)), {preset:'fadeOut', at:'c4', dur:0.4, fill:'forwards'})
+    .add('#hlBw', {preset:'wipeRight', at:'c4+0.2', dur:0.6})
+    .add('#rBw', {preset:'pulse', at:'c4+0.6', dur:0.6, fill:'forwards'})
+    .add('#hlPr', {preset:'wipeRight', at:'c4+3.6', dur:0.6})
+    .add('#rPr', {preset:'pulse', at:'c4+4.0', dur:0.6, fill:'forwards'})
+    .add('#tokT', {preset:'fadeRight', at:'c4+5.6', dur:0.5})
+    .add('.tk', {preset:'fadeIn', at:'c4+5.8', dur:0.3})
+    .add('#tbB', {preset:'growX', at:'c4+5.9', dur:0.8})
+    .add('#tbO', {preset:'growX', at:'c4+6.6', dur:0.6})
+    .add('#tbR', {preset:'growX', at:'c4+7.1', dur:0.6})
+    .add('#tokTag', {preset:'fadeIn', at:'c4+7.6', dur:0.5});
+};
+if (!window.CUES.length) { window.CUES = [0.6, 3.1, 14.625, 18.95, 31.85]; window.DUR = 41.45; }
+</script>
+</body></html>

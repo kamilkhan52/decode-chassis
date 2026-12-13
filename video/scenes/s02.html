@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  .art { position:absolute; left:0; top:0; }
+  .sv { transform-box: fill-box; transform-origin: 50% 50%; }
+  .blabel { position:absolute; top:228px; width:640px; text-align:center; font-size:34px; font-weight:600; }
+  .blabel.g { left:90px; color:var(--orange); } .blabel.c { left:1190px; color:var(--blue); }
+  .under { position:absolute; top:544px; width:640px; text-align:center; font-size:30px; color:var(--muted); }
+  .under.g { left:90px; } .under.c { left:1190px; }
+  .under .num { font-size:42px; color:var(--ink); vertical-align:middle; }
+  .pill { position:absolute; left:750px; width:420px; height:76px; border-radius:999px; background:#fff;
+          border:3px solid var(--ink); color:var(--ink); font-size:38px; font-weight:600; text-align:center; line-height:70px;
+          box-shadow:0 2px 10px rgba(20,33,61,.10); }
+  .pillsub { position:absolute; left:700px; width:520px; top:566px; text-align:center; font-size:30px; color:var(--muted); }
+  .eq { position:absolute; left:0; width:1920px; top:650px; display:flex; justify-content:center; align-items:center; gap:18px;
+        font-size:44px; font-weight:600; color:var(--ink); }
+  .eq .t { padding:10px 26px; border-radius:12px; background:#fff; box-shadow:0 2px 10px rgba(20,33,61,.10); }
+  .eq .t.tok { border-bottom:6px solid var(--green); } .eq .t.pr { border-bottom:6px solid var(--ink); }
+  .eq .t.en { border-bottom:6px solid var(--amber); }
+  .eq .op { font-family:'Source Serif 4', serif; font-size:60px; color:var(--muted); }
+  .eqlbl { position:absolute; left:0; width:1920px; top:782px; text-align:center; font-size:36px; font-weight:600; color:var(--kicker); }
+  .rlbl { position:absolute; left:110px; top:896px; width:600px; font-size:34px; color:var(--ink); line-height:1.25; }
+  .rlbl b { color:var(--blue); } .rlbl i { font-style:normal; color:var(--orange); font-weight:600; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">The question · the rules of the comparison</div>
+  <div class="headline" id="h1">Equal space, power and speed; scored per four-year dollar</div>
+
+  <div class="blabel g" id="lg">HGX B300 · 8 Blackwell Ultra GPUs</div>
+  <div class="blabel c" id="lc">Our chassis · many small chips</div>
+
+  <svg class="art" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <!-- B300 box -->
+    <g id="gbox">
+      <rect x="190" y="290" width="440" height="240" rx="16" fill="#fdf1eb" stroke="#EB6834" stroke-width="5"/>
+      <g id="gpus"></g>
+      <rect x="210" y="482" width="400" height="36" rx="6" fill="#f4e4dc"/>
+      <rect id="gpow" x="210" y="482" width="0" height="36" rx="6" fill="#EB6834"/>
+      <text id="gpowT" x="600" y="510" text-anchor="end" font-size="30" font-weight="600" fill="#fff">14 kW</text>
+    </g>
+    <!-- chassis box -->
+    <g id="cbox">
+      <rect x="1290" y="290" width="440" height="240" rx="16" fill="#eef4fc" stroke="#2A78D6" stroke-width="5"/>
+      <g id="chips"></g>
+      <rect x="1310" y="482" width="400" height="36" rx="6" fill="#dde8f6"/>
+      <rect id="cpow" x="1310" y="482" width="0" height="36" rx="6" fill="#2A78D6"/>
+      <line id="ccap" x1="1700" y1="474" x2="1700" y2="526" stroke="#E34948" stroke-width="5"/>
+      <text id="cpowT" x="1684" y="510" text-anchor="end" font-size="30" font-weight="600" fill="#fff">≤ 14 kW</text>
+    </g>
+    <!-- 10U brackets -->
+    <path id="brL" d="M178,290 L160,290 L160,530 L178,530" fill="none" stroke="#14213D" stroke-width="4"/>
+    <text id="brLT" x="148" y="421" text-anchor="end" font-size="30" font-weight="600" fill="#14213D">10U</text>
+    <path id="brR" d="M1742,290 L1760,290 L1760,530 L1742,530" fill="none" stroke="#14213D" stroke-width="4"/>
+    <text id="brRT" x="1772" y="421" font-size="30" font-weight="600" fill="#14213D">10U</text>
+    <!-- token lanes toward the per-user speed rule -->
+    <g id="lanes"></g>
+    <!-- brace under the equation -->
+    <path id="brace" d="M420,746 Q420,762 450,762 L930,762 Q960,762 960,778 Q960,762 990,762 L1470,762 Q1500,762 1500,746"
+          fill="none" stroke="#1F5FAD" stroke-width="4"/>
+    <!-- ratio axis: chassis / B300, 0 to 2, parity at 1 -->
+    <g id="axis">
+      <rect id="shL" x="760" y="880" width="0" height="64" fill="#fadccd"/>
+      <rect id="shR" x="1260" y="880" width="0" height="64" fill="#cfe0f5"/>
+      <text id="shLT" x="1010" y="924" text-anchor="middle" font-size="30" font-weight="600" fill="#b04a1f">B300 better</text>
+      <text id="shRT" x="1510" y="924" text-anchor="middle" font-size="30" font-weight="600" fill="#1d4f8f">chassis better</text>
+      <line id="axl" x1="760" y1="944" x2="1760" y2="944" stroke="#52514e" stroke-width="3"/>
+      <g id="ticks"></g>
+      <line id="par" x1="1260" y1="872" x2="1260" y2="958" stroke="#14213D" stroke-width="5"/>
+    </g>
+  </svg>
+
+  <div class="under g" id="ug"><span class="num" id="price" data-to="425" data-pre="$" data-post="k">$0k</span> <span class="tag est" id="ptag">est · mid of $400–500k</span></div>
+  <div class="under c" id="uc">price built up from its parts</div>
+
+  <div class="pill" id="p1" style="top:290px">same 10U</div>
+  <div class="pill" id="p2" style="top:386px">same 14 kW</div>
+  <div class="pill" id="p3" style="top:482px">35 tok/s per user</div>
+  <div class="pillsub" id="p3s">one token every 28.6 ms</div>
+
+  <div class="eq">
+    <span class="t tok" id="e1">tokens / s</span>
+    <span class="op" id="e2">÷</span>
+    <span class="op" id="e3">(</span>
+    <span class="t pr" id="e4">purchase price</span>
+    <span class="op" id="e5">+</span>
+    <span class="t en" id="e6">4 years of power + facility</span>
+    <span class="op" id="e7">)</span>
+  </div>
+  <div class="eqlbl" id="eql">= tokens per four-year dollar</div>
+
+  <div class="rlbl" id="rl">Always quoted as<br><b>chassis</b> ÷ <i>B300</i></div>
+
+  <div class="src">[vendor spec] HGX B300: 8 GPUs, 10U, 14 kW · [estimate] price $400k / $425k / $500k (street $420–650k) · energy term includes facility, at provisioned kW · deck “terms”</div>
+  <div id="progress"></div>
+</div>
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  const g = document.getElementById('gpus');
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) {
+    const x = 212 + c * 101, y = 300 + r * 90;
+    const m = mk('g', { class: 'gpu sv' }, g);
+    mk('rect', { x: x + 22, y: y + 6, width: 52, height: 72, rx: 5, fill: '#EB6834' }, m);
+    for (let k = 0; k < 4; k++) {
+      mk('rect', { x: x + 4, y: y + 6 + k * 19, width: 14, height: 15, rx: 2, fill: '#f3a27f' }, m);
+      mk('rect', { x: x + 78, y: y + 6 + k * 19, width: 14, height: 15, rx: 2, fill: '#f3a27f' }, m);
+    }
+  }
+  const ch = document.getElementById('chips');
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) {
+    const x = 1306 + c * 51, y = 300 + r * 59;
+    const m = mk('g', { class: 'chip sv' }, ch);
+    mk('rect', { x: x + 13, y: y + 14, width: 24, height: 24, rx: 3, fill: '#2A78D6' }, m);
+    for (let j = 0; j < 3; j++) {
+      mk('rect', { x: x + 14 + j * 8, y: y + 4, width: 6, height: 7, fill: '#8fb8e8' }, m);
+      mk('rect', { x: x + 14 + j * 8, y: y + 41, width: 6, height: 7, fill: '#8fb8e8' }, m);
+    }
+    mk('rect', { x: x + 3, y: y + 22, width: 7, height: 8, fill: '#8fb8e8' }, m);
+    mk('rect', { x: x + 40, y: y + 22, width: 7, height: 8, fill: '#8fb8e8' }, m);
+  }
+  const ln = document.getElementById('lanes');
+  for (let i = 0; i < 3; i++) {
+    mk('rect', { class: 'tkG', x: 0, y: 509, width: 18, height: 18, rx: 3, fill: '#EB6834' }, ln);
+    mk('rect', { class: 'tkC', x: 0, y: 509, width: 18, height: 18, rx: 3, fill: '#2A78D6' }, ln);
+  }
+  const tk = document.getElementById('ticks');
+  [0, 0.5, 1, 1.5, 2].forEach((v) => {
+    const x = 760 + v * 500;
+    mk('line', { class: 'tk', x1: x, y1: 944, x2: x, y2: 956, stroke: '#52514e', 'stroke-width': 3 }, tk);
+    const t = mk('text', { class: 'tkT', x: x, y: 990, 'text-anchor': 'middle', 'font-size': 30, fill: '#52514e' }, tk);
+    t.textContent = v === 1 ? '1× = parity' : (v === 0 ? '0' : v.toString()) + '×';
+    if (v === 1) { t.setAttribute('font-weight', 700); t.setAttribute('fill', '#14213D'); t.setAttribute('id', 'parT'); }
+  });
+})();
+</script>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  // brace spans the equation terms (computed from the laid-out equation, so it follows label changes)
+  { const a = document.getElementById('e1').getBoundingClientRect(), b = document.getElementById('e6').getBoundingClientRect();
+    const x0 = Math.round(a.left + 10), x1 = Math.round(b.right - 10), m = Math.round((x0 + x1) / 2);
+    document.getElementById('brace').setAttribute('d', `M${x0},746 Q${x0},762 ${x0 + 30},762 L${m - 30},762 Q${m},762 ${m},778 Q${m},762 ${m + 30},762 L${x1 - 30},762 Q${x1},762 ${x1},746`); }
+  const slideL = [{ opacity: 0, transform: 'translateX(-300px)' }, { opacity: 1, transform: 'translateX(0)' }];
+  const slideR = [{ opacity: 0, transform: 'translateX(300px)' }, { opacity: 1, transform: 'translateX(0)' }];
+  const drop = [{ opacity: 0, transform: 'translateY(-90px)' }, { opacity: 1, transform: 'translateY(0)' }];
+  tl.add('.kicker', { preset: 'fadeRight', at: 0.1, dur: 0.6 })
+    .add('#h1', { preset: 'fadeUp', at: 'c0', dur: 0.8 })
+    // B300: box, then "eight Blackwell Ultra GPUs", then "about $425k"
+    .add('#gbox', { kf: slideL, at: 'c0+0.6', dur: 1.0 })
+    .add('#lg', { preset: 'fadeUp', at: 'c0+1.2', dur: 0.6 })
+    .add('.gpu', { preset: 'pop', at: 'c0+3.6', dur: 0.4, stagger: 0.14, ease: 'back' })
+    .add('#ug', { preset: 'fadeUp', at: 'c0+5.8', dur: 0.5 })
+    .count('#price', { at: 'c0+5.8', dur: 1.8 })
+    .add('#ptag', { preset: 'fadeIn', at: 'c0+7.4', dur: 0.5 })
+    // chassis: same space (10U), same power (14 kW)
+    .add('#cbox', { kf: slideR, at: 'c1', dur: 1.0 })
+    .add('#lc', { preset: 'fadeUp', at: 'c1+0.5', dur: 0.6 })
+    .add('.chip', { preset: 'pop', at: 'c1+0.9', dur: 0.3, stagger: 0.04, ease: 'back' })
+    .add('#uc', { preset: 'fadeUp', at: 'c1+2.0', dur: 0.6 })
+    .draw('#brL, #brR', { at: 'c1+3.3', dur: 0.7 })
+    .add('#brLT, #brRT', { preset: 'fadeIn', at: 'c1+3.7', dur: 0.5 })
+    .add('#p1', { kf: drop, at: 'c1+3.5', dur: 0.6, ease: 'back' })
+    .add('#p2', { kf: drop, at: 'c1+5.6', dur: 0.6, ease: 'back' })
+    .add('#gpowT', { preset: 'fadeIn', at: 'c1+6.6', dur: 0.4 })
+    .add('#ccap', { preset: 'fadeIn', at: 'c1+5.9', dur: 0.3 })
+    .add('#cpowT', { preset: 'fadeIn', at: 'c1+7.0', dur: 0.4 })
+    // per-user speed
+    .add('#p3', { kf: drop, at: 'c2+1.5', dur: 0.6, ease: 'back' })
+    .add('#p3s', { preset: 'fadeUp', at: 'c2+2.6', dur: 0.6 })
+    // the score assembles: tokens/s ÷ (price + four years of energy)
+    .add('#e1', { preset: 'fadeUp', at: 'c3+1.0', dur: 0.5 })
+    .add('#e2', { preset: 'pop', at: 'c3+2.5', dur: 0.4 })
+    .add('#e3, #e7', { preset: 'fadeIn', at: 'c3+2.8', dur: 0.4 })
+    .add('#e4', { preset: 'fadeUp', at: 'c3+3.1', dur: 0.5 })
+    .add('#e5', { preset: 'pop', at: 'c3+3.9', dur: 0.4 })
+    .add('#e6', { preset: 'fadeUp', at: 'c3+4.3', dur: 0.5 })
+    // "tokens per four-year dollar", quoted as chassis ÷ B300
+    .draw('#brace', { at: 'c4+0.5', dur: 0.8 })
+    .add('#eql', { preset: 'fadeUp', at: 'c4+1.0', dur: 0.6 })
+    .add('#rl', { preset: 'fadeRight', at: 'c4+2.8', dur: 0.6 })
+    .draw('#axl', { at: 'c4+3.2', dur: 0.8 })
+    .add('.tk, .tkT', { preset: 'fadeIn', at: 'c4+3.5', dur: 0.3, stagger: 0.08 })
+    .add('#par', { preset: 'fadeIn', at: 'c4+4.4', dur: 0.4 })
+    .add('#shLT, #shRT', { preset: 'fadeIn', at: 'c4+5.0', dur: 0.5, stagger: 0.3 })
+    .add('#par', { kf: [{ strokeWidth: 5 }, { strokeWidth: 12 }, { strokeWidth: 5 }], at: 'c4+5.9', dur: 0.8, fill: 'forwards' });
+  const ease = (p) => 1 - Math.pow(1 - p, 3);
+  // power strips: the B300 is rated at 14 kW; the chassis must fill up to, not past, the same cap
+  tl.fn('c1+5.9', 1.0, (p) => {
+    document.getElementById('gpow').setAttribute('width', 400 * ease(p));
+    document.getElementById('cpow').setAttribute('width', 386 * ease(p));
+  });
+  // shaded halves of the ratio axis
+  tl.fn('c4+4.6', 0.8, (p) => {
+    document.getElementById('shL').setAttribute('width', 500 * ease(p));
+    document.getElementById('shR').setAttribute('width', 500 * ease(p));
+  });
+  // tokens flow from both boxes into the shared per-user speed rule
+  const G = Array.from(document.querySelectorAll('.tkG')), C = Array.from(document.querySelectorAll('.tkC'));
+  const t0 = tl.T('c2+1.9');
+  tl.fn(0, window.DUR, (p, t) => {
+    [[G, 636, 730], [C, 1266, 1172]].forEach(([list, x0, x1]) => list.forEach((r, i) => {
+      if (t < t0) { r.style.opacity = 0; return; }
+      const ph = ((t - t0) * 0.8 + i / 3) % 1;
+      r.setAttribute('x', x0 + (x1 - x0) * ph - 9);
+      r.style.opacity = Math.min(1, (t - t0) / 0.5) * Math.min(1, ph * 6, (1 - ph) * 6);
+    }));
+  });
+};
+if (!window.CUES.length) { window.CUES = [0.6, 9.75, 17.775, 22.25, 29.675]; window.DUR = 37.575; }
+</script>
+</body></html>

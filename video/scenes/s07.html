@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  .cardw { position:absolute; top:240px; width:318px; height:300px; }
+  .face { position:absolute; inset:0; background:#fff; border-radius:14px; box-shadow:0 2px 10px rgba(20,33,61,.10);
+          border-top:8px solid var(--grey); padding:20px 22px; backface-visibility:hidden; overflow:hidden; }
+  .face .n { font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:30px; color:var(--muted); }
+  .face h3 { margin:6px 0 10px 0; font-size:34px; line-height:1.12; color:var(--ink); font-weight:600; }
+  .face p { margin:0; font-size:30px; line-height:1.22; color:var(--body); }
+  .face.back h4 { margin:0; font-size:30px; font-weight:600; color:var(--ink); }
+  .face.back .bn { font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:42px; color:var(--red); margin:16px 0 6px 0; white-space:nowrap; }
+  .face.back p { font-size:30px; line-height:1.2; }
+  .stampx { position:absolute; left:52px; bottom:22px; padding:4px 18px; border:5px solid var(--red); border-radius:10px; color:var(--red);
+            font-size:34px; font-weight:700; letter-spacing:3px; transform:rotate(-8deg); background:rgba(255,255,255,.85); }
+  .t-teal { border-top-color:var(--teal); } .t-grey { border-top-color:var(--grey); } .t-violet { border-top-color:var(--violet); }
+  .t-blue { border-top-color:var(--blue); } .t-orange { border-top-color:var(--orange); }
+  #ptr { position:absolute; top:552px; left:0; width:0; height:0; border-left:22px solid transparent; border-right:22px solid transparent;
+         border-top:22px solid var(--ink); }
+  .panel { position:absolute; left:110px; top:600px; width:1700px; height:370px; }
+  .ctitle { position:absolute; left:800px; top:0; font-size:30px; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .bname { position:absolute; left:800px; font-size:30px; white-space:nowrap; }
+  .bbar { position:absolute; height:44px; border-radius:0 6px 6px 0; transform-origin:0 50%; }
+  .bval { position:absolute; font-size:30px; white-space:nowrap; color:var(--ink); background:var(--bg); padding:0 6px; margin-left:-6px; z-index:2; }
+  .bval .num { font-size:32px; }
+  .par { position:absolute; width:0; border-left:3px dashed #14213D; z-index:1; }
+  .ptxt { position:absolute; font-size:30px; color:var(--body); white-space:nowrap; }
+  .ptxt b { color:var(--ink); }
+  .note { position:absolute; left:800px; font-size:30px; color:var(--muted); white-space:nowrap; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">What failed · five obvious alternatives</div>
+  <div class="headline" id="h1">Every obvious alternative lost to the plain chassis or the B300</div>
+
+  <!-- five cards: front = the idea, back = the number and a stamp -->
+  <div class="cardw" id="cw0" style="left:110px">
+    <div class="face front t-teal"><div class="n">1</div><h3>NAND tier for KV</h3><p>flash holds the KV cache</p></div>
+    <div class="face back t-teal"><h4>NAND tier for KV</h4><div class="bn">0.44–0.64×</div><p>B300, four-year $</p><div class="stampx">REFUTED</div></div>
+  </div>
+  <div class="cardw" id="cw1" style="left:455px">
+    <div class="face front t-grey"><div class="n">2</div><h3>Serial memory</h3><p>DDR5 behind CXL-style links</p></div>
+    <div class="face back t-grey"><h4>Serial memory</h4><div class="bn">0.77–0.78×</div><p>of direct DDR5</p><div class="stampx">REFUTED</div></div>
+  </div>
+  <div class="cardw" id="cw2" style="left:800px">
+    <div class="face front t-violet"><div class="n">3</div><h3>Custom DRAM</h3><p>a wider datapath per die</p></div>
+    <div class="face back t-violet"><h4>Custom DRAM</h4><div class="bn">15.8 kW</div><p>over the 14 kW cap</p><div class="stampx">REFUTED</div></div>
+  </div>
+  <div class="cardw" id="cw3" style="left:1145px">
+    <div class="face front t-orange"><div class="n">4</div><h3>Split decode</h3><p>part of decode beside a B300</p></div>
+    <div class="face back t-orange"><h4>Split decode</h4><div class="bn">0.29–0.84×</div><p>with fair network</p><div class="stampx">REFUTED</div></div>
+  </div>
+  <div class="cardw" id="cw4" style="left:1490px">
+    <div class="face front t-blue"><div class="n">5</div><h3>Switchless fabric</h3><p>chips wired in a torus</p></div>
+    <div class="face back t-blue"><h4>Switchless fabric</h4><div class="bn">0.45×</div><p>vs 0.58× switched</p><div class="stampx">REFUTED</div></div>
+  </div>
+  <div id="ptr"></div>
+
+  <!-- 1 NAND -->
+  <div class="panel" id="p0">
+    <div class="ptxt" style="left:0;top:0"><b>Random reads, not wear, bind</b> <span class="tag model">model</span></div>
+    <div class="ptxt" style="left:0;top:60px">scattered 576-byte reads per second</div>
+    <div class="bname" style="left:0;top:118px;color:var(--ink)">needed</div>
+    <div class="bbar g0" style="left:150px;top:118px;width:350px;background:var(--grey)"></div>
+    <div class="bval g0v" style="left:514px;top:116px"><span class="num">~2 M</span></div>
+    <div class="bname" style="left:0;top:182px;color:var(--teal)">1 channel</div>
+    <div class="bbar g0" style="left:150px;top:182px;width:420px;background:var(--teal)"></div>
+    <div class="bval g0v" style="left:584px;top:180px"><span class="num">~2.4 M</span></div>
+    <div class="ptxt" style="left:0;top:250px;color:var(--muted)">per sequence (needed) vs one NAND channel</div>
+    <div class="ctitle">Tokens per four-year $ · V3.2 at 128k · B300 = 1</div>
+  </div>
+  <!-- 2 serial -->
+  <div class="panel" id="p1">
+    <svg style="position:absolute;left:0;top:0" width="760" height="330" viewBox="0 0 760 330">
+      <text x="0" y="30" font-size="30" fill="#14213D" font-weight="600">direct DDR5</text>
+      <rect class="s1" x="0" y="50" width="120" height="80" rx="8" fill="#2A78D6"/>
+      <text class="s1" x="60" y="100" text-anchor="middle" font-size="30" fill="#fff">chip</text>
+      <g class="s1w"><line x1="120" y1="60" x2="300" y2="60" stroke="#52514e" stroke-width="3"/><line x1="120" y1="75" x2="300" y2="75" stroke="#52514e" stroke-width="3"/>
+        <line x1="120" y1="90" x2="300" y2="90" stroke="#52514e" stroke-width="3"/><line x1="120" y1="105" x2="300" y2="105" stroke="#52514e" stroke-width="3"/>
+        <line x1="120" y1="120" x2="300" y2="120" stroke="#52514e" stroke-width="3"/></g>
+      <rect class="s1" x="300" y="50" width="150" height="80" rx="8" fill="#e6e5df" stroke="#52514e" stroke-width="2"/>
+      <text class="s1" x="375" y="100" text-anchor="middle" font-size="30" fill="#14213D">DDR5</text>
+      <text class="s1" x="470" y="100" font-size="30" fill="#52514e">60 mm edge</text>
+      <text x="0" y="200" font-size="30" fill="#14213D" font-weight="600">Gen6 CXL</text>
+      <rect class="s2" x="0" y="220" width="120" height="80" rx="8" fill="#2A78D6"/>
+      <text class="s2" x="60" y="270" text-anchor="middle" font-size="30" fill="#fff">chip</text>
+      <line class="s2w" x1="120" y1="260" x2="200" y2="260" stroke="#6250D6" stroke-width="6"/>
+      <circle class="flit" cx="130" cy="260" r="7" fill="#6250D6"/><circle class="flit" cx="130" cy="260" r="7" fill="#6250D6"/>
+      <rect class="s2" x="200" y="225" width="90" height="70" rx="8" fill="#e2ddf8" stroke="#6250D6" stroke-width="2"/>
+      <text class="s2" x="245" y="270" text-anchor="middle" font-size="30" fill="#4a3cae">ctl</text>
+      <line class="s2w" x1="290" y1="260" x2="320" y2="260" stroke="#52514e" stroke-width="6"/>
+      <rect class="s2" x="320" y="220" width="130" height="80" rx="8" fill="#e6e5df" stroke="#52514e" stroke-width="2"/>
+      <text class="s2" x="385" y="270" text-anchor="middle" font-size="30" fill="#14213D">DDR5</text>
+      <text class="s2" x="470" y="270" font-size="30" fill="#52514e">14 mm edge</text>
+    </svg>
+    <div class="ctitle">Memory bandwidth per box, attained <span class="tag model">model</span></div>
+  </div>
+  <!-- 3 custom DRAM -->
+  <div class="panel" id="p2">
+    <div class="ptxt" style="left:0;top:0"><b>One die from 120 to 150 GB/s</b> <span class="tag est">estimate</span></div>
+    <div id="die" style="position:absolute;left:30px;top:70px;width:191px;height:191px;background:var(--violet);border-radius:6px;opacity:.85"></div>
+    <div class="ptxt" id="dieLbl" style="left:0;top:286px"><span class="num" id="dieA">91</span> mm² per 18 Gb die</div>
+    <div class="ptxt" id="dieFit" style="left:300px;top:110px;color:var(--red)"><b style="color:var(--red)">+21 % area:</b></div>
+    <div class="ptxt" id="dieFit2" style="left:300px;top:156px;color:var(--red)">40 dies no longer</div>
+    <div class="ptxt" id="dieFit3" style="left:300px;top:200px;color:var(--red)">fit the package</div>
+    <div class="ctitle">Provisioned chassis power <span class="tag model">model</span></div>
+  </div>
+  <!-- 4 split decode -->
+  <div class="panel" id="p3">
+    <svg style="position:absolute;left:0;top:0" width="760" height="340" viewBox="0 0 760 340">
+      <rect class="q1" x="0" y="40" width="230" height="140" rx="12" fill="#EB6834"/>
+      <text class="q1" x="115" y="102" text-anchor="middle" font-size="32" fill="#fff" font-weight="600">HGX B300</text>
+      <text class="q1" x="115" y="145" text-anchor="middle" font-size="30" fill="#fff" id="gpuRole">the rest</text>
+      <rect class="q1" x="470" y="40" width="250" height="140" rx="12" fill="#2A78D6"/>
+      <text class="q1" x="595" y="102" text-anchor="middle" font-size="32" fill="#fff" font-weight="600">chassis</text>
+      <text class="q1" x="595" y="145" text-anchor="middle" font-size="30" fill="#fff" id="chRole">attention</text>
+      <line class="q2" x1="230" y1="90" x2="470" y2="90" stroke="#52514e" stroke-width="5"/>
+      <line class="q2" x1="230" y1="130" x2="470" y2="130" stroke="#52514e" stroke-width="5"/>
+      <rect class="pkt" x="240" y="80" width="26" height="20" rx="4" fill="#14213D"/><rect class="pkt" x="240" y="80" width="26" height="20" rx="4" fill="#14213D"/>
+      <rect class="pkt2" x="240" y="120" width="26" height="20" rx="4" fill="#14213D"/><rect class="pkt2" x="240" y="120" width="26" height="20" rx="4" fill="#14213D"/>
+      <text class="q3" x="350" y="230" text-anchor="middle" font-size="30" fill="#14213D">network: two crossings per layer</text>
+      <text class="q4" x="350" y="285" text-anchor="middle" font-size="30" fill="#E34948" font-weight="600">priced like the B300's own collectives</text>
+    </svg>
+    <div class="ctitle">B300 + chassis, per four-year $ · B300 alone = 1 <span class="tag model">model</span></div>
+  </div>
+  <!-- 5 switchless -->
+  <div class="panel" id="p4">
+    <svg style="position:absolute;left:0;top:0" width="760" height="340" viewBox="0 0 760 340">
+      <g id="star"></g><g id="torus"></g><g id="nodes"></g>
+      <rect id="swbox" x="150" y="140" width="100" height="60" rx="8" fill="#e6e5df" stroke="#52514e" stroke-width="2"/>
+      <text id="swtxt" x="200" y="181" text-anchor="middle" font-size="30" fill="#14213D">switch</text>
+    </svg>
+    <div class="ptxt" style="left:440px;top:40px">expert shuffle per chip</div>
+    <div class="ptxt" style="left:440px;top:90px"><span class="num" id="shuf" style="font-size:44px;color:var(--ink)">150</span> <span style="font-size:30px">GB/s</span> <span class="tag model">model</span></div>
+    <div class="ptxt" style="left:440px;top:170px">R1 tok/s per chassis</div>
+    <div class="ptxt" style="left:440px;top:216px"><span class="num" id="tps" style="font-size:44px;color:var(--ink)">8,196</span> <span class="tag model">model</span></div>
+    <div class="ctitle">Real R1 traffic, GDDR7 chassis · B300 = 1 <span class="tag sim">sim</span></div>
+  </div>
+
+  <div class="src">[model] results/EXP09, 23, 38, 21–22, 37 · [sim] AISim, EXP35/37 hooks · deck: nand_tier, serial_attach, wide_dram, split_decode, split_experts, fabric</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+// bar rows inside a panel: right-hand chart, B300 = 1 at 400 px
+function bars(panel, rows, o) { o = o || {};
+  const P = document.getElementById(panel), S = o.scale || 400, x0 = o.x0 || 1080, y0 = o.y0 || 56, step = o.step || 64;
+  const out = [];
+  rows.forEach((r, i) => {
+    const y = y0 + i * step;
+    const n = document.createElement('div'); n.className = 'bname'; n.style.top = y + 'px'; n.style.color = r.nc || r.c;
+    n.textContent = r.name; P.appendChild(n);
+    const b = document.createElement('div'); b.className = 'bbar'; b.style.left = x0 + 'px'; b.style.top = y + 'px';
+    b.style.width = (r.v * S) + 'px'; b.style.background = r.c; P.appendChild(b);
+    let ext = null;
+    if (r.v2) { ext = document.createElement('div'); ext.className = 'bbar'; ext.style.left = (x0 + r.v * S) + 'px'; ext.style.top = y + 'px';
+      ext.style.width = ((r.v2 - r.v) * S) + 'px'; ext.style.background = r.c; ext.style.opacity = .4; P.appendChild(ext); }
+    const v = document.createElement('div'); v.className = 'bval'; v.style.top = (y - 2) + 'px';
+    v.style.left = (x0 + (r.v2 || r.v) * S + 14) + 'px'; v.innerHTML = r.label; P.appendChild(v);
+    out.push({n, b, ext, v});
+  });
+  if (o.parity !== false) {
+    const pl = document.createElement('div'); pl.className = 'par'; pl.style.left = (x0 + S) + 'px'; pl.style.top = (y0 - 8) + 'px';
+    pl.style.height = (rows.length * step + 4) + 'px'; P.appendChild(pl); out.par = pl;
+  }
+  return out;
+}
+window.build = function (tl) {
+  const C = {o: '#EB6834', b: '#2A78D6', t: '#1F8A84', v: '#6250D6', g: '#8a8a84', r: '#E34948'};
+  const num = (s) => `<span class="num">${s}</span>`;
+  const B0 = bars('p0', [
+    {name: 'HGX B300', c: C.o, v: 1.00, label: num('1.00')},
+    {name: 'DRAM-only chassis', c: C.b, v: 1.03, label: num('1.03×')},
+    {name: 'NAND-tier chassis', c: C.t, v: 0.44, v2: 0.64, label: num('0.44–0.64×')}]);
+  const B1 = bars('p1', [
+    {name: 'direct DDR5', c: C.b, v: 3.05, label: num('3.05 TB/s')},
+    {name: 'Gen6 CXL', c: C.v, v: 2.61, label: num('2.61 TB/s')}], {scale: 120, parity: false});
+  const n1 = document.createElement('div'); n1.className = 'note'; n1.style.top = '200px'; n1.style.color = '#14213D';
+  n1.innerHTML = 'tokens per four-year $: <span class="num" style="color:#E34948">0.77–0.78×</span> direct DDR5'; document.getElementById('p1').appendChild(n1);
+  const n1b = document.createElement('div'); n1b.className = 'note'; n1b.style.top = '254px';
+  n1b.textContent = 'same 1,536 GB, 960 TFLOP/s, 128 lanes'; document.getElementById('p1').appendChild(n1b);
+  const B2 = bars('p2', [
+    {name: '120 GB/s die', c: C.v, v: 13.96, label: num('13.96 kW')},
+    {name: '150 GB/s die', c: C.r, v: 15.77, label: num('15.8 kW')}], {scale: 26, x0: 1040, parity: false});
+  // 14 kW cap line for panel 3
+  const cap = document.createElement('div'); cap.className = 'par'; cap.style.left = (1040 + 14 * 26) + 'px'; cap.style.top = '44px';
+  cap.style.height = '140px'; cap.style.borderLeft = '4px dashed #E34948'; document.getElementById('p2').appendChild(cap);
+  const capL = document.createElement('div'); capL.className = 'note'; capL.style.left = '1300px'; capL.style.top = '196px';
+  capL.style.color = '#E34948'; capL.textContent = '14 kW cap'; document.getElementById('p2').appendChild(capL);
+  const B3 = bars('p3', [
+    {name: 'B300 alone', c: C.o, v: 1.00, label: num('1.00')},
+    {name: 'attention on chassis', c: C.b, v: 0.29, v2: 0.84, label: num('0.29–0.84×')},
+    {name: 'experts on chassis', c: C.b, v: 0.69, v2: 0.94, label: num('0.69–0.94×')}], {x0: 1120});
+  const n3 = document.createElement('div'); n3.className = 'note'; n3.style.top = '260px';
+  n3.innerHTML = 'experts: vs a stronger B300 reference; attention<br>with central pricing 1.29× only for V3.2 at 128k';
+  n3.style.lineHeight = '1.3'; document.getElementById('p3').appendChild(n3);
+  const B4 = bars('p4', [
+    {name: 'HGX B300', c: C.o, v: 1.00, label: num('1.00')},
+    {name: 'switched', c: C.b, v: 0.58, label: num('0.58×')},
+    {name: 'torus', c: C.b, v: 0.45, label: num('0.45×')}]);
+
+  // header and cards dealt
+  tl.add('.kicker', {preset: 'fadeRight', at: 0.1, dur: 0.6})
+    .add('#h1', {preset: 'fadeUp', at: 'c0', dur: 0.8})
+    .add('.cardw', {preset: 'fadeUp', at: 'c0+0.4', dur: 0.6, stagger: 0.18});
+
+  const cues = ['c1', 'c2', 'c3', 'c4', 'c5'];
+  const flipAt = ['c1+2.6', 'c2+3.6', 'c3+3.0', 'c4+5.0', 'c5+2.8'];
+  const panels = ['#p0', '#p1', '#p2', '#p3', '#p4'];
+  cues.forEach((c, i) => {
+    const cw = document.getElementById('cw' + i);
+    const fr = cw.querySelector('.front'), bk = cw.querySelector('.back'), st = cw.querySelector('.stampx');
+    tl.add(fr, {kf: [{transform: 'perspective(1200px) rotateY(0deg)'}, {transform: 'perspective(1200px) rotateY(90deg)'}], at: flipAt[i], dur: 0.3, ease: 'lin'})
+      .add(bk, {kf: [{transform: 'perspective(1200px) rotateY(-90deg)'}, {transform: 'perspective(1200px) rotateY(0deg)'}], at: tl.T(flipAt[i]) + 0.3, dur: 0.35})
+      .add(st, {kf: [{opacity: 0, transform: 'scale(2.4) rotate(-8deg)'}, {opacity: 1, transform: 'scale(1) rotate(-8deg)'}], at: tl.T(flipAt[i]) + 1.0, dur: 0.3})
+      .add(cw, {kf: [{transform: 'translateY(0)'}, {transform: 'translateY(-14px)'}, {transform: 'translateY(0)'}], at: tl.T(flipAt[i]) + 1.05, dur: 0.35, fill: 'none'});
+    tl.add(panels[i], {preset: 'fadeIn', at: tl.T(c) - 0.2, dur: 0.4});
+    if (i < 4) tl.add(panels[i], {preset: 'fadeOut', at: tl.T(cues[i + 1]) - 0.45, dur: 0.3, fill: 'forwards'});
+  });
+  // pointer slides under the active card
+  const ptr = document.getElementById('ptr');
+  const cx = (i) => 110 + i * 345 + 159 - 22;
+  tl.fn(0, window.DUR, (p, t) => {
+    let x = cx(0), op = 0;
+    for (let i = 0; i < 5; i++) {
+      const t0 = tl.T(cues[i]) - 0.3;
+      if (t >= t0) { op = 1; const pp = Math.min(1, (t - t0) / 0.5), e = 1 - Math.pow(1 - pp, 3);
+        x = i === 0 ? cx(0) : cx(i - 1) + (cx(i) - cx(i - 1)) * e; }
+    }
+    ptr.style.left = x + 'px'; ptr.style.opacity = op;
+  });
+  const growRows = (B, at, gap) => {
+    B.forEach((r, i) => {
+      const a = tl.T(at) + i * gap;
+      tl.add(r.n, {preset: 'fadeRight', at: a, dur: 0.4})
+        .add(r.b, {preset: 'growX', at: a + 0.1, dur: 0.8});
+      if (r.ext) tl.add(r.ext, {preset: 'wipeRight', at: a + 0.8, dur: 0.6});
+      tl.add(r.v, {preset: 'fadeIn', at: a + (r.ext ? 1.2 : 0.7), dur: 0.4});
+    });
+    if (B.par) tl.add(B.par, {preset: 'fadeIn', at: tl.T(at) + 0.6, dur: 0.4});
+  };
+  // 1 NAND (c1)
+  tl.add('#p0 .ctitle', {preset: 'fadeUp', at: 'c1', dur: 0.4})
+    .add('.g0', {preset: 'growX', at: 'c1+0.3', dur: 0.8, stagger: 0.4})
+    .add('.g0v', {preset: 'fadeIn', at: 'c1+0.9', dur: 0.3, stagger: 0.4});
+  growRows(B0, 'c1+0.5', 0.5);
+  // 2 serial (c2)
+  tl.add('#p1 .ctitle', {preset: 'fadeUp', at: 'c2', dur: 0.4})
+    .add('#p1 .s1', {preset: 'fadeIn', at: 'c2+0.2', dur: 0.4})
+    .draw('#p1 .s1w line', {at: 'c2+0.4', dur: 0.5, stagger: 0.06})
+    .add('#p1 .s2', {preset: 'fadeIn', at: 'c2+0.9', dur: 0.4})
+    .draw('#p1 .s2w', {at: 'c2+1.1', dur: 0.4, stagger: 0.2})
+    .add(n1, {preset: 'fadeUp', at: 'c2+3.0', dur: 0.5})
+    .add(n1b, {preset: 'fadeIn', at: 'c2+4.2', dur: 0.5});
+  growRows(B1, 'c2+1.4', 0.7);
+  // flits crossing the serial link
+  const flits = document.querySelectorAll('#p1 .flit');
+  tl.fn('c2+1.5', 6, (p, t) => { const t0 = tl.T('c2+1.5');
+    flits.forEach((f, i) => { const ph = ((t - t0) * 0.8 + i * 0.5) % 1; f.setAttribute('cx', 125 + ph * 190);
+      f.style.opacity = t < t0 ? 0 : Math.min(1, ph * 8, (1 - ph) * 8); }); });
+  // 3 custom DRAM (c3): the die grows 91 -> 110 mm2
+  tl.add('#p2 .ctitle', {preset: 'fadeUp', at: 'c3', dur: 0.4})
+    .add('#die', {preset: 'pop', at: 'c3+0.1', dur: 0.4})
+    .add('#dieLbl', {preset: 'fadeIn', at: 'c3+0.2', dur: 0.4})
+    .add('#dieFit', {preset: 'fadeLeft', at: 'c3+1.8', dur: 0.4})
+    .add('#dieFit2', {preset: 'fadeLeft', at: 'c3+2.0', dur: 0.4})
+    .add('#dieFit3', {preset: 'fadeLeft', at: 'c3+2.2', dur: 0.4})
+    .add(cap, {preset: 'fadeIn', at: 'c3+0.8', dur: 0.4}).add(capL, {preset: 'fadeIn', at: 'c3+0.8', dur: 0.4});
+  const die = document.getElementById('die'), dieA = document.getElementById('dieA');
+  tl.fn('c3+0.7', 1.0, (p) => { const e = 1 - Math.pow(1 - p, 3), a = 91.36 + (110.27 - 91.36) * e, side = 20 * Math.sqrt(a);
+    die.style.width = side + 'px'; die.style.height = side + 'px'; dieA.textContent = a.toFixed(0);
+    die.style.background = p > 0.5 ? '#E34948' : '#6250D6'; });
+  growRows(B2, 'c3+1.0', 0.7);
+  // 4 split decode (c4)
+  tl.add('#p3 .ctitle', {preset: 'fadeUp', at: 'c4', dur: 0.4})
+    .add('#p3 .q1', {preset: 'fadeIn', at: 'c4+0.2', dur: 0.5})
+    .draw('#p3 .q2', {at: 'c4+0.6', dur: 0.5, stagger: 0.15})
+    .add('#p3 .q3', {preset: 'fadeIn', at: 'c4+1.0', dur: 0.4})
+    .add('#p3 .q4', {preset: 'fadeUp', at: 'c4+4.5', dur: 0.5})
+    .add(n3, {preset: 'fadeIn', at: 'c4+7.6', dur: 0.5});
+  const B3a = B3.slice(0, 2); B3a.par = B3.par;
+  growRows(B3a, 'c4+1.0', 1.4);
+  growRows([B3[2]], 'c4+6.0', 0);
+  const roleA = document.getElementById('chRole'), roleG = document.getElementById('gpuRole');
+  tl.fn('c4', 8, (p, t) => { const ex = t >= tl.T('c4+5.9');
+    roleA.textContent = ex ? 'experts' : 'attention'; roleG.textContent = ex ? 'attention + rest' : 'the rest'; });
+  const pk = document.querySelectorAll('#p3 .pkt'), pk2 = document.querySelectorAll('#p3 .pkt2');
+  tl.fn('c4+1.0', 8.5, (p, t) => { const t0 = tl.T('c4+1.0');
+    pk.forEach((r, i) => { const ph = ((t - t0) * 0.7 + i * 0.5) % 1; r.setAttribute('x', 236 + ph * 200); r.style.opacity = t < t0 ? 0 : Math.min(1, ph * 8, (1 - ph) * 8); });
+    pk2.forEach((r, i) => { const ph = ((t - t0) * 0.7 + i * 0.5 + 0.25) % 1; r.setAttribute('x', 436 - ph * 200); r.style.opacity = t < t0 ? 0 : Math.min(1, ph * 8, (1 - ph) * 8); }); });
+  // 5 switchless (c5): eight chips around a switch, then wired as a ring torus without it
+  const NS = 'http://www.w3.org/2000/svg', mk = (tag, a, par) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); par.appendChild(e); return e; };
+  const star = [], grid = [];
+  for (let i = 0; i < 8; i++) { const a = -Math.PI / 2 + i * Math.PI / 4; star.push([200 + 150 * Math.cos(a), 170 + 125 * Math.sin(a)]); }
+  for (let r = 0; r < 2; r++) for (let j = 0; j < 4; j++) grid.push([60 + j * 100, 110 + r * 130]);
+  const gS = document.getElementById('star'), gT = document.getElementById('torus'), gN = document.getElementById('nodes');
+  const spokes = star.map(([x, y]) => mk('line', {class: 'sl', x1: 200, y1: 170, x2: x, y2: y, stroke: '#8a8a84', 'stroke-width': 4}, gS));
+  const L = (a, b) => mk('line', {class: 'tl', x1: grid[a][0], y1: grid[a][1], x2: grid[b][0], y2: grid[b][1], stroke: '#2A78D6', 'stroke-width': 4}, gT);
+  for (let r = 0; r < 2; r++) for (let j = 0; j < 3; j++) L(r * 4 + j, r * 4 + j + 1);
+  for (let j = 0; j < 4; j++) L(j, 4 + j);
+  // wrap-around links of the torus (row ends joined)
+  mk('path', {class: 'tl', d: 'M60,90 C60,30 360,30 360,90', fill: 'none', stroke: '#2A78D6', 'stroke-width': 4}, gT);
+  mk('path', {class: 'tl', d: 'M60,260 C60,320 360,320 360,260', fill: 'none', stroke: '#2A78D6', 'stroke-width': 4}, gT);
+  const nodes = star.map(([x, y]) => mk('rect', {class: 'nd', x: x - 26, y: y - 20, width: 52, height: 40, rx: 6, fill: '#2A78D6'}, gN));
+  tl.add('#p4 .ctitle', {preset: 'fadeUp', at: 'c5', dur: 0.4})
+    .add('#p4 .nd', {preset: 'fadeIn', at: 'c5+0.1', dur: 0.3, stagger: 0.04})
+    .add('#swbox', {preset: 'fadeIn', at: 'c5+0.1', dur: 0.3}).add('#swtxt', {preset: 'fadeIn', at: 'c5+0.1', dur: 0.3})
+    .draw('#p4 .sl', {at: 'c5+0.2', dur: 0.4, stagger: 0.03})
+    .add('#star', {preset: 'fadeOut', at: 'c5+1.2', dur: 0.3, fill: 'forwards'})
+    .add('#swbox', {preset: 'fadeOut', at: 'c5+1.2', dur: 0.3, fill: 'forwards'}).add('#swtxt', {preset: 'fadeOut', at: 'c5+1.2', dur: 0.3, fill: 'forwards'})
+    .draw('#p4 .tl', {at: 'c5+2.1', dur: 0.4, stagger: 0.04});
+  // chips glide from the star into the wrapped grid
+  tl.fn('c5+1.4', 0.7, (p) => { const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    nodes.forEach((n, i) => { n.setAttribute('x', star[i][0] + (grid[i][0] - star[i][0]) * e - 26); n.setAttribute('y', star[i][1] + (grid[i][1] - star[i][1]) * e - 20); }); });
+  const tlab = mk('text', {x: 210, y: 335, 'text-anchor': 'middle', 'font-size': 30, fill: '#14213D'}, gN); tlab.textContent = 'torus, no switch';
+  tl.add(tlab, {preset: 'fadeIn', at: 'c5+2.4', dur: 0.4});
+  tl.count('#shuf', {from: 150, to: 36.3, dec: 0, at: 'c5+2.1', dur: 1.4})
+    .count('#tps', {from: 8196, to: 3571, at: 'c5+2.1', dur: 1.4});
+  growRows(B4, 'c5+0.4', 0.5);
+};
+if (!window.CUES.length) { window.CUES = [0.6, 3.425, 8.825, 15.65, 21.1, 32.175]; window.DUR = 37.9; }
+</script>
+</body></html>

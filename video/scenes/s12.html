@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  #dia { position:absolute; left:0; top:0; }
+  #dia * { transform-box: fill-box; transform-origin: 50% 50%; }
+  .ctitle { position:absolute; top:222px; width:565px; text-align:center; font-size:32px; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .lrow { position:absolute; top:570px; width:565px; text-align:center; font-size:30px; color:var(--body); white-space:nowrap; }
+  .pc { position:absolute; top:822px; width:565px; text-align:center; font-size:34px; font-weight:600; white-space:nowrap; }
+  .pb { position:absolute; top:874px; width:565px; text-align:center; font-size:30px; color:var(--muted); white-space:nowrap; }
+  .diff { position:absolute; top:938px; width:565px; text-align:center; font-size:32px; font-weight:600; white-space:nowrap; }
+  .c0 { left:110px; } .c1 { left:678px; } .c2 { left:1246px; }
+  .blue { color:var(--blue); } .plum { color:var(--hbm); } .orng { color:#c9541f; }
+  #approx { position:absolute; left:1205px; top:388px; width:80px; height:80px; border-radius:50%; background:#fff;
+            border:4px solid var(--ink); font-size:50px; font-weight:700; color:var(--ink); text-align:center; line-height:68px; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">Paradigm · how the design changed shape</div>
+  <div class="headline" id="h1">We swapped 32 small GDDR7 chips for nine big HBM chips</div>
+
+  <svg id="dia" width="1920" height="1080" viewBox="0 0 1920 1080"><g transform="translate(0,-40)">
+    <defs>
+      <pattern id="none" width="1" height="1"></pattern>
+    </defs>
+    <line class="divl" x1="676" y1="300" x2="676" y2="1020" stroke="#dcdad2" stroke-width="2"/>
+    <line class="divl" x1="1244" y1="300" x2="1244" y2="1020" stroke="#dcdad2" stroke-width="2"/>
+    <!-- left close-up: compute die ringed by 16 GDDR7 devices (built in JS) -->
+    <g id="gBoard"></g>
+    <g id="gScale">
+      <line x1="120" y1="455" x2="188" y2="455" stroke="#14213D" stroke-width="5"/>
+      <text x="154" y="500" text-anchor="middle" font-size="30" fill="#14213D">20 mm</text>
+    </g>
+    <!-- middle close-up: HBM3E chip -->
+    <g id="gMid"></g>
+    <!-- right close-up: B300 GPU -->
+    <g id="gB3"></g>
+    <!-- arrangements -->
+    <g id="gArrL"></g>
+    <g id="gArrM"></g>
+    <g id="gArrR"></g>
+    <g id="ghosts"></g>
+    <!-- side labels on the close-ups -->
+    <text class="lblM" x="866" y="452" text-anchor="end" font-size="30" fill="#2E3746">24 GB</text>
+    <text class="lblM" x="866" y="490" text-anchor="end" font-size="30" fill="#2E3746">stacks</text>
+    <text class="lblM" x="1054" y="452" font-size="30" fill="#2E3746">2 logic</text>
+    <text class="lblM" x="1054" y="490" font-size="30" fill="#2E3746">dies</text>
+    <text class="lblR" x="1410" y="452" text-anchor="end" font-size="30" fill="#2E3746">36 GB</text>
+    <text class="lblR" x="1410" y="490" text-anchor="end" font-size="30" fill="#2E3746">stacks</text>
+    <text class="lblR" x="1650" y="452" font-size="30" fill="#2E3746">2 GPU</text>
+    <text class="lblR" x="1650" y="490" font-size="30" fill="#2E3746">dies</text>
+    <text class="lblT" x="1082" y="744" font-size="30" fill="#2E3746">3×3 torus:</text>
+    <text class="lblT" x="1082" y="784" font-size="30" fill="#2E3746">no switch</text>
+  </g></svg>
+
+  <div class="ctitle c0" id="t0">GDDR7 search leader: 32 chips</div>
+  <div class="lrow c0" id="t0b" style="top:262px;color:var(--muted)">(the first hand design had 24)</div>
+  <div class="ctitle c1" id="t1">Our best design: 9 big chips</div>
+  <div class="ctitle c2" id="t2">HGX B300: 8 GPUs</div>
+
+  <div class="lrow c0" id="l0">16 channels · 32 GDDR7 devices × 2 GB</div>
+  <div class="lrow c1 plum" id="l1">HBM4 version: 6 stacks, 12.3 TB/s</div>
+  <div class="lrow c2" id="l2">~1,600 mm² of GPU die</div>
+
+  <div class="pc c0 blue" id="pc0"><span class="num" id="n0a">0.00</span> TB/s · <span class="num" id="n0b">0</span> GB per chip</div>
+  <div class="pc c1 plum" id="pc1"><span class="num" id="n1a">0.0</span> TB/s · <span class="num" id="n1b">0</span> GB per chip</div>
+  <div class="pc c2 orng" id="pc2"><span class="num" id="n2a">0.0</span> TB/s · <span class="num" id="n2b">0</span> GB per GPU</div>
+
+  <div class="pb c0" id="pb0">32 chips: 61 TB/s · 2.0 TB <span class="tag model">model</span></div>
+  <div class="pb c1" id="pb1">9 chips: 74 TB/s · 1.7 TB <span class="tag model">model</span></div>
+  <div class="pb c2" id="pb2">8 GPUs: 64 TB/s · 2.3 TB <span class="tag vendor">vendor spec</span></div>
+
+  <div class="diff c0" id="d0" style="color:var(--ink)">What still differs →</div>
+  <div class="diff c1 plum" id="d1">wired directly · we set the price</div>
+  <div class="diff c2 orng" id="d2">switch · NVIDIA sets the price</div>
+
+  <div id="approx">≈</div>
+
+  <div class="src">[model] results/EXP37/analysis.json, EXP43/v57_refine.json, EXP54/partB.json · [vendor spec] data/specs.yaml, accelerators_public.yaml · deck slide “para_shapes”</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const C = { blue:'#2A78D6', blueL:'#cfe0f5', hbm:'#A23B8C', hbmL:'#e8cfe1', orange:'#EB6834', orangeL:'#fadccd',
+            edgeH:'#7a2a68', edgeB:'#1d4f8f', edgeO:'#b04a1f', grey:'#c9c8bf', board:'#efeee8' };
+const K = 3.4;   // px per mm, all three close-ups
+
+function geometry() {
+  // ---- left: GDDR7 board, 108 x 72 mm, centred at (390, 470)
+  const gB = document.getElementById('gBoard');
+  const bx = 390 - 54 * K, by = 470 - 36 * K;          // board top-left
+  S('rect', {id:'board', x:bx, y:by, width:108 * K, height:72 * K, rx:6, fill:C.board, stroke:'#b9b8ae', 'stroke-width':2}, gB);
+  const ox = bx + 4 * K, oy = by + 4 * K;               // inner origin
+  const dev = [];
+  for (let i = 0; i < 6; i++) { dev.push([i * 17.2, 0]); }
+  dev.push([8, 17.5], [8, 34.5], [78, 17.5], [78, 34.5]);
+  for (let i = 0; i < 6; i++) { dev.push([i * 17.2, 52]); }
+  const dc = [ox + 50 * K, oy + 32 * K];
+  const tr = S('g', {id:'traces'}, gB);
+  dev.forEach(([x, y]) => S('line', {class:'trace', x1:dc[0], y1:dc[1], x2:ox + (x + 7) * K, y2:oy + (y + 6) * K, stroke:'#9db8de', 'stroke-width':2}, tr));
+  dev.forEach(([x, y]) => S('rect', {class:'gdev', x:ox + x * K, y:oy + y * K, width:14 * K, height:12 * K, rx:2, fill:C.blueL, stroke:C.blue, 'stroke-width':2}, gB));
+  const d = 22.3 * K;
+  S('rect', {id:'gdie', x:dc[0] - d / 2, y:dc[1] - d / 2, width:d, height:d, rx:3, fill:C.blue}, gB);
+
+  // ---- middle: HBM3E chip; 2 dies 22 x 20.09 mm, 8 stacks 11 x 11, interposer 1.2 x area
+  hbmPackage(document.getElementById('gMid'), 960, 470, {dies:2, dieW:22, dieH:884 / 2 / 22, n:4, stW:11, stH:11,
+             fill:C.hbm, light:C.hbmL, edge:C.edgeH, id:'M'});
+  // ---- right: B300 GPU (schematic): 2 dies of ~800 mm2, 8 stacks 11 x 11, two per die edge
+  hbmPackage(document.getElementById('gB3'), 1530, 470, {dies:2, dieW:28.28, dieH:28.28, n:4, stW:11, stH:11, spread:true,
+             fill:C.orange, light:C.orangeL, edge:C.edgeO, id:'R'});
+
+  // ---- arrangements
+  const aL = document.getElementById('gArrL');
+  S('rect', {id:'swL', x:140, y:728, width:500, height:40, rx:8, fill:'#cfcec6', stroke:'#6b6a64', 'stroke-width':2}, aL);
+  S('text', {id:'swLt', x:390, y:759, 'text-anchor':'middle', 'font-size':30, fill:'#14213D'}, aL).textContent = 'switch';
+  const small = [];
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 16; i++) {
+    const x = 390 + (i - 7.5) * 31, y = r === 0 ? 690 : 794;
+    S('line', {class:'conL', x1:x, y1:r === 0 ? y + 11 : y - 11, x2:x, y2:r === 0 ? 728 : 768, stroke:'#6b6a64', 'stroke-width':2}, aL);
+    small.push([x, y]);
+  }
+  small.forEach(([x, y]) => S('rect', {class:'smc', x:x - 11, y:y - 11, width:22, height:22, rx:2, fill:C.blue}, aL));
+
+  const aM = document.getElementById('gArrM');
+  const gx = [904, 960, 1016], gy = [696, 752, 808], big = [];
+  const lk = S('g', {id:'tlinks'}, aM);
+  for (let r = 0; r < 3; r++) {      // horizontal links incl. wrap stubs
+    S('line', {class:'tl', x1:gx[0], y1:gy[r], x2:gx[2], y2:gy[r], stroke:'#52514e', 'stroke-width':3}, lk);
+    S('line', {class:'tl', x1:gx[0] - 38, y1:gy[r], x2:gx[0], y2:gy[r], stroke:'#52514e', 'stroke-width':3}, lk);
+    S('line', {class:'tl', x1:gx[2], y1:gy[r], x2:gx[2] + 38, y2:gy[r], stroke:'#52514e', 'stroke-width':3}, lk);
+  }
+  for (let c = 0; c < 3; c++) {
+    S('line', {class:'tl', x1:gx[c], y1:gy[0], x2:gx[c], y2:gy[2], stroke:'#52514e', 'stroke-width':3}, lk);
+    S('line', {class:'tl', x1:gx[c], y1:gy[0] - 34, x2:gx[c], y2:gy[0], stroke:'#52514e', 'stroke-width':3}, lk);
+    S('line', {class:'tl', x1:gx[c], y1:gy[2], x2:gx[c], y2:gy[2] + 34, stroke:'#52514e', 'stroke-width':3}, lk);
+  }
+  for (let r = 0; r < 3; r++) {
+    S('circle', {class:'wrap', cx:gx[0] - 43, cy:gy[r], r:5, fill:'#fff', stroke:'#52514e', 'stroke-width':2.5}, aM);
+    S('circle', {class:'wrap', cx:gx[2] + 43, cy:gy[r], r:5, fill:'#fff', stroke:'#52514e', 'stroke-width':2.5}, aM);
+  }
+  for (let c = 0; c < 3; c++) {
+    S('circle', {class:'wrap', cx:gx[c], cy:gy[0] - 39, r:5, fill:'#fff', stroke:'#52514e', 'stroke-width':2.5}, aM);
+    S('circle', {class:'wrap', cx:gx[c], cy:gy[2] + 39, r:5, fill:'#fff', stroke:'#52514e', 'stroke-width':2.5}, aM);
+  }
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const g = S('g', {class:'bigc'}, aM);
+    S('rect', {x:gx[c] - 18, y:gy[r] - 18, width:36, height:36, rx:3, fill:C.hbmL, stroke:C.edgeH, 'stroke-width':2}, g);
+    S('rect', {x:gx[c] - 10, y:gy[r] - 10, width:20, height:20, rx:2, fill:C.hbm}, g);
+    big.push([gx[c], gy[r]]);
+  }
+
+  const aR = document.getElementById('gArrR');
+  S('rect', {id:'swR', x:1342, y:730, width:376, height:42, rx:8, fill:'#cfcec6', stroke:'#6b6a64', 'stroke-width':2}, aR);
+  S('text', {id:'swRt', x:1530, y:762, 'text-anchor':'middle', 'font-size':30, fill:'#14213D'}, aR).textContent = '2 NVLink switch chips';
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) {
+    const x = 1530 + (i - 1.5) * 110, y = r === 0 ? 690 : 812;
+    S('line', {class:'conR', x1:x, y1:r === 0 ? y + 20 : y - 20, x2:x, y2:r === 0 ? 730 : 772, stroke:'#6b6a64', 'stroke-width':2.5}, aR);
+  }
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) {
+    const x = 1530 + (i - 1.5) * 110, y = r === 0 ? 690 : 812;
+    S('rect', {class:'gpu', x:x - 20, y:y - 20, width:40, height:40, rx:3, fill:C.orange, stroke:C.edgeO, 'stroke-width':2}, aR);
+  }
+
+  // ghosts: 32 small chips that fly into the nine big ones
+  const gh = document.getElementById('ghosts');
+  const ghosts = small.map(([x, y], i) => ({ el: S('rect', {x:x - 11, y:y - 11, width:22, height:22, rx:2, fill:C.blue, opacity:0}, gh),
+                                              x0:x, y0:y, x1:big[i % 9][0], y1:big[i % 9][1], i }));
+  return { ghosts };
+}
+
+function hbmPackage(g, cx, cy, o) {
+  const W = o.dies * o.dieW, gap = o.spread ? 1 : 0;
+  const H = o.dieH + 2 * o.stH + 2 * gap;
+  const m = o.spread ? 3.2 : (Math.sqrt(1.2) - 1) / 2;       // interposer margin (model rule 1.2 x area for ours)
+  const iw = o.spread ? W + 2 * m : W * Math.sqrt(1.2), ih = o.spread ? H + 2 * m : H * Math.sqrt(1.2);
+  S('rect', {class:'ip' + o.id, x:cx - iw * K / 2, y:cy - ih * K / 2, width:iw * K, height:ih * K, rx:4, fill:'#f1f0ea', 'fill-opacity':0, stroke:'#8f8e86', 'stroke-width':3}, g);
+  const x0 = cx - W * K / 2, y0 = cy - H * K / 2;
+  for (let d = 0; d < o.dies; d++)
+    S('rect', {class:'die' + o.id, x:x0 + d * o.dieW * K, y:y0 + (o.stH + gap) * K, width:o.dieW * K, height:o.dieH * K, fill:o.fill, stroke:o.edge, 'stroke-width':2}, g);
+  S('line', {class:'d2d' + o.id, x1:cx, y1:y0 + (o.stH + gap) * K + 4, x2:cx, y2:y0 + (o.stH + gap + o.dieH) * K - 4, stroke:'#fff', 'stroke-width':3, 'stroke-dasharray':'6 5'}, g);
+  const pitch = o.spread ? W / o.n : o.stW, off = o.spread ? (pitch - o.stW) / 2 : 0;
+  for (let row = 0; row < 2; row++) for (let i = 0; i < o.n; i++) {
+    const y = row === 0 ? y0 : y0 + (o.stH + 2 * gap + o.dieH) * K;
+    S('rect', {class:'st' + o.id, x:x0 + (i * pitch + off) * K, y:y, width:o.stW * K, height:o.stH * K, fill:o.light, stroke:o.edge, 'stroke-width':2}, g);
+  }
+}
+
+window.build = function (tl) {
+  const { ghosts } = geometry();
+  tl.add('.kicker', {preset:'fadeRight', at:0.1, dur:0.6})
+    .add('#h1', {preset:'fadeUp', at:'c0', dur:0.8})
+    .draw('.divl', {at:'c0+0.6', dur:1.0, stagger:0.2})
+    .add('.ctitle', {preset:'fadeDown', at:'c0+0.9', dur:0.6, stagger:0.25});
+
+  // --- c1: the GDDR7 starting point builds
+  tl.add('#board', {preset:'fadeIn', at:'c1', dur:0.5})
+    .add('#gdie', {preset:'pop', at:'c1+0.2', dur:0.6, ease:'back'})
+    .add('.gdev', {preset:'pop', at:'c1+0.6', dur:0.4, ease:'back', stagger:0.06})
+    .draw('.trace', {at:'c1+1.2', dur:0.5, stagger:0.04})
+    .add('#gScale', {preset:'fadeIn', at:'c1+1.6', dur:0.5})
+    .add('#l0', {preset:'fadeUp', at:'c1+1.8', dur:0.6})
+    .add('#t0b', {preset:'fadeDown', at:'c1+3.6', dur:0.6})
+    .add('#swL', {preset:'wipeRight', at:'c1+2.6', dur:0.6})
+    .add('#swLt', {preset:'fadeIn', at:'c1+3.0', dur:0.4})
+    .add('.smc', {preset:'pop', at:'c1+2.8', dur:0.35, ease:'back', stagger:0.035})
+    .draw('.conL', {at:'c1+3.4', dur:0.3, stagger:0.02})
+    .add('#pc0', {preset:'fadeUp', at:'c1+4.6', dur:0.5})
+    .count('#n0a', {to:1.92, dec:2, at:'c1+4.6', dur:1.0})
+    .count('#n0b', {to:64, at:'c1+4.8', dur:1.0})
+    .add('#pb0', {preset:'fadeUp', at:'c1+5.6', dur:0.6});
+
+  // --- c2: 32 small chips merge into nine big ones; the HBM3E chip assembles
+  const tm = tl.T('c2+0.2');
+  tl.fn('c2', 4.0, (p, t) => {
+    ghosts.forEach((g) => {
+      const s = tm + g.i * 0.03, q = Math.min(1, Math.max(0, (t - s) / 1.4));
+      if (t < s) { g.el.setAttribute('opacity', 0); return; }
+      const e = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+      const x = g.x0 + (g.x1 - g.x0) * e, y = g.y0 + (g.y1 - g.y0) * e - Math.sin(Math.PI * e) * 120;
+      const sz = 22 + 8 * e;
+      g.el.setAttribute('x', x - sz / 2); g.el.setAttribute('y', y - sz / 2);
+      g.el.setAttribute('width', sz); g.el.setAttribute('height', sz);
+      // blue -> plum
+      const r = Math.round(0x2A + (0xA2 - 0x2A) * e), gg = Math.round(0x78 + (0x3B - 0x78) * e), b = Math.round(0xD6 + (0x8C - 0xD6) * e);
+      g.el.setAttribute('fill', `rgb(${r},${gg},${b})`);
+      g.el.setAttribute('opacity', q >= 1 ? 0 : Math.min(0.9, (1 - q) * 6, 0.9));
+    });
+  });
+  tl.add('.smc', {kf:[{opacity:1}, {opacity:0.25}], at:'c2+0.2', dur:1.0, stagger:0.03, fill:'forwards'})
+    .add('.bigc', {preset:'pop', at:'c2+1.35', dur:0.5, ease:'back', stagger:0.08})
+    .draw('.tl', {at:'c2+2.3', dur:0.5, stagger:0.05})
+    .add('.wrap', {preset:'fadeIn', at:'c2+3.0', dur:0.4, stagger:0.03})
+    .add('.lblT', {preset:'fadeLeft', at:'c2+3.2', dur:0.6, stagger:0.15})
+    .draw('.ipM', {at:'c2+3.0', dur:0.8, ease:'inout'})
+    .add('.ipM', {kf:[{fillOpacity:0}, {fillOpacity:1}], at:'c2+3.6', dur:0.5})
+    .add('.dieM', {preset:'fadeDown', at:'c2+3.6', dur:0.6, stagger:0.15})
+    .draw('.d2dM', {at:'c2+4.2', dur:0.4})
+    .add('.stM', {preset:'pop', at:'c2+4.3', dur:0.4, ease:'back', stagger:0.1})
+    .add('.lblM', {preset:'fadeIn', at:'c2+5.0', dur:0.5})
+    .add('#pc1', {preset:'fadeUp', at:'c2+5.6', dur:0.5})
+    .count('#n1a', {to:8.2, dec:1, at:'c2+5.6', dur:1.0})
+    .count('#n1b', {to:192, at:'c2+5.8', dur:1.0})
+    .add('#pb1', {preset:'fadeUp', at:'c2+6.6', dur:0.6})
+    .add('#l1', {preset:'fadeUp', at:'c2+7.6', dur:0.6})
+    .add('.stM', {preset:'pulse', at:'c2+7.8', dur:0.6, stagger:0.05, fill:'forwards'});
+
+  // --- c3: the B300 GPU looks much the same
+  tl.draw('.ipR', {at:'c3', dur:0.8, ease:'inout'})
+    .add('.ipR', {kf:[{fillOpacity:0}, {fillOpacity:1}], at:'c3+0.6', dur:0.5})
+    .add('.dieR', {preset:'fadeDown', at:'c3+0.6', dur:0.6, stagger:0.15})
+    .draw('.d2dR', {at:'c3+1.2', dur:0.4})
+    .add('.stR', {preset:'pop', at:'c3+1.3', dur:0.4, ease:'back', stagger:0.1})
+    .add('.lblR', {preset:'fadeIn', at:'c3+2.0', dur:0.5})
+    .add('#l2', {preset:'fadeUp', at:'c3+2.2', dur:0.6})
+    .add('.gpu', {preset:'pop', at:'c3+2.8', dur:0.4, ease:'back', stagger:0.08})
+    .add('#swR', {preset:'wipeRight', at:'c3+3.2', dur:0.6})
+    .add('#swRt', {preset:'fadeIn', at:'c3+3.6', dur:0.4})
+    .draw('.conR', {at:'c3+3.7', dur:0.4, stagger:0.05})
+    .add('#pc2', {preset:'fadeUp', at:'c3+4.6', dur:0.5})
+    .count('#n2a', {to:8.0, dec:1, at:'c3+4.6', dur:1.0})
+    .count('#n2b', {to:288, at:'c3+4.8', dur:1.0})
+    .add('#pb2', {preset:'fadeUp', at:'c3+5.6', dur:0.6})
+    .add('#approx', {preset:'pop', at:'c3+6.6', dur:0.6, ease:'back'})
+    .add('#gMid', {preset:'pulse', at:'c3+7.0', dur:0.8})
+    .add('#gB3', {preset:'pulse', at:'c3+7.0', dur:0.8});
+
+  // --- c4: what still differs: the wiring and the price
+  tl.add('#gArrM', {preset:'pulse', at:'c4', dur:0.8})
+    .add('#swR', {kf:[{fill:'#cfcec6'}, {fill:'#f6c9b3'}, {fill:'#cfcec6'}, {fill:'#f6c9b3'}], at:'c4+0.2', dur:1.4})
+    .add('#d0', {preset:'fadeRight', at:'c4+0.4', dur:0.6})
+    .add('#d1', {preset:'fadeUp', at:'c4+1.4', dur:0.6})
+    .add('#d2', {preset:'fadeUp', at:'c4+2.4', dur:0.6})
+    .add('#gArrL', {preset:'dim', at:'c4+0.4', dur:0.8})
+    .add('#gBoard', {preset:'dim', at:'c4+0.4', dur:0.8});
+  document.querySelectorAll('.tl').forEach((l) => l.style.strokeWidth = 3);
+  tl.fn('c4', 1.0, (p) => document.querySelectorAll('.tl').forEach((l) => {
+    l.setAttribute('stroke', p > 0 ? '#A23B8C' : '#52514e'); l.style.strokeWidth = 3 + 2 * p; }));
+};
+if (!window.CUES.length) { window.CUES = [0.6, 3.425, 12.825, 23.1, 32.1]; window.DUR = 37.725; }
+</script>
+</body></html>

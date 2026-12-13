@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  .item { position:absolute; left:110px; width:1700px; background:#fff; border-radius:14px; box-shadow:0 2px 10px rgba(20,33,61,.08);
+          border-left:10px solid var(--amber); }
+  .ttl { position:absolute; left:110px; font-size:36px; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .st { position:absolute; font-size:30px; font-weight:700; padding:0 16px; border-radius:10px; height:44px; line-height:44px; white-space:nowrap; }
+  .st.amber { background:var(--amber); color:#fff; } .st.grey { background:var(--grey-l); color:#4a4a45; } .st.blue { background:var(--blue-l); color:#1d4f8f; }
+  .ck { position:absolute; left:40px; width:46px; height:46px; }
+  .sb { position:absolute; left:160px; font-size:30px; color:var(--body); white-space:nowrap; height:40px; line-height:40px; }
+  .sb svg { position:absolute; left:-48px; top:4px; }
+  .lab { position:absolute; font-size:30px; color:var(--ink); text-align:right; width:220px; white-space:nowrap; height:40px; line-height:40px; }
+  .bar { position:absolute; height:40px; }
+  .bv { position:absolute; right:10px; top:0; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:30px; color:#fff; line-height:40px; }
+  .dot { position:absolute; width:11px; height:11px; border-radius:50%; background:var(--orange); }
+  .page { position:absolute; width:46px; height:58px; background:#fff; border:3px solid var(--kicker); border-radius:4px;
+          font-family:'IBM Plex Mono', monospace; font-size:30px; font-weight:600; color:var(--kicker); text-align:center; line-height:52px; }
+  .rev { position:absolute; width:44px; height:44px; border-radius:50%; background:var(--green); }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">Open and next</div>
+  <div class="headline" id="h1">Three things are still open</div>
+
+  <!-- 1. HBM3E traffic loss -->
+  <div class="item" id="i1" style="top:230px;height:330px">
+    <svg class="ck" style="top:28px" viewBox="0 0 46 46"><rect x="3" y="3" width="40" height="40" rx="6" fill="none" stroke="#E9A23B" stroke-width="4"/>
+      <g class="spin"><path d="M23,11 A12,12 0 1 1 11,23" fill="none" stroke="#E9A23B" stroke-width="5" stroke-linecap="round"/></g></svg>
+    <div class="ttl" style="top:26px" id="t1">Best HBM3E design loses more to real traffic</div>
+    <div class="st amber" id="p1" style="left:110px;top:84px">diagnosing now</div>
+    <div class="sb" id="s11" style="top:150px"><svg width="34" height="34"><path class="tk" d="M4,18 L13,27 L30,6" fill="none" stroke="#2E8B57" stroke-width="5"/></svg>replayed on real Qwen3 chat and coding traffic <span class="tag sim">sim</span></div>
+    <div class="sb" id="s12" style="top:200px"><svg width="34" height="34"><path class="tk" d="M4,18 L13,27 L30,6" fill="none" stroke="#2E8B57" stroke-width="5"/></svg>keeps <b class="num" id="k1" data-to="0.77" data-dec="2">0.77</b> / <b class="num" id="k2" data-to="0.82" data-dec="2">0.82</b> of its throughput; HBM4 0.90 / 0.89</div>
+    <div class="sb" id="s13" style="top:250px"><svg width="34" height="34"><rect x="3" y="3" width="28" height="28" rx="4" fill="none" stroke="#E9A23B" stroke-width="4"/></svg>next: check the method, then find the cause</div>
+    <!-- chart: bars from x=1200 (in card), 380 px per 1.0 -->
+    <div class="lab" style="left:960px;top:40px;color:var(--orange);font-weight:600" id="lb0">HGX B300</div>
+    <div class="lab" style="left:960px;top:100px" id="lb1">modelled</div>
+    <div class="lab" style="left:960px;top:160px" id="lb2">replay, chat</div>
+    <div class="lab" style="left:960px;top:220px" id="lb3">replay, coding</div>
+    <div class="bar origin-left" id="b0" style="left:1200px;top:40px;width:380px;background:var(--orange)"><span class="bv">1.00</span></div>
+    <div class="bar origin-left" id="b1" style="left:1200px;top:100px;width:361px;background:var(--hbm)">
+      <div style="position:absolute;left:353px;top:0;width:8px;height:40px;background:var(--hbm-l)"></div><span class="bv" style="right:16px">0.93–0.95</span></div>
+    <div class="bar" id="b2" style="left:1200px;top:160px;width:308px;background:rgba(162,59,140,.30);border:3px dashed var(--hbm)"><span class="bv" style="color:var(--ink)" id="v2">0.81</span></div>
+    <div class="bar" id="b3" style="left:1200px;top:220px;width:331px;background:rgba(162,59,140,.30);border:3px dashed var(--hbm)"><span class="bv" style="color:var(--ink)" id="v3">0.87</span></div>
+    <div style="position:absolute;left:1578px;top:28px;width:0;height:244px;border-left:4px dashed #52514e" id="par"></div>
+    <div style="position:absolute;left:1580px;top:276px;transform:translateX(-50%);font-size:30px;font-weight:700;color:var(--orange);white-space:nowrap" id="parl">B300 = 1</div>
+    <div style="position:absolute;left:1000px;top:276px;font-size:30px;color:var(--muted);white-space:nowrap" id="up">replay: upper reading</div>
+  </div>
+
+  <!-- 2. Llama on the B300 -->
+  <div class="item" id="i2" style="top:580px;height:170px;border-left-color:var(--grey)">
+    <svg class="ck" style="top:26px" viewBox="0 0 46 46"><rect x="3" y="3" width="40" height="40" rx="6" fill="none" stroke="#8a8a84" stroke-width="4"/></svg>
+    <div class="ttl" style="top:22px" id="t2">Llama-70B on the B300: no public runs</div>
+    <div class="st grey" id="p2" style="left:780px;top:24px">waiting for data</div>
+    <div class="sb" id="s21" style="top:100px"><svg width="34" height="34"><path class="tk" d="M4,18 L13,27 L30,6" fill="none" stroke="#2E8B57" stroke-width="5"/></svg>B300 model calibrated on public B200 runs <span class="tag measured">measured</span></div>
+    <div style="position:absolute;left:1070px;top:22px;font-size:30px;color:var(--ink)" id="l200">B200</div>
+    <div id="dots" style="position:absolute;left:1160px;top:24px;width:440px;height:60px"></div>
+    <div class="num" style="position:absolute;left:1612px;top:20px;font-size:34px;color:var(--ink)" id="n200">132</div>
+    <div style="position:absolute;left:1070px;top:100px;font-size:30px;color:var(--orange);font-weight:600" id="l300">B300</div>
+    <div style="position:absolute;left:1160px;top:100px;width:430px;height:44px;border:3px dashed var(--orange);border-radius:6px" id="box300"></div>
+    <div class="num" style="position:absolute;left:1612px;top:98px;font-size:34px;color:var(--red)" id="n300">0</div>
+  </div>
+
+  <!-- 3. Final report -->
+  <div class="item" id="i3" style="top:770px;height:170px;border-left-color:var(--kicker)">
+    <svg class="ck" style="top:26px" viewBox="0 0 46 46"><rect x="3" y="3" width="40" height="40" rx="6" fill="none" stroke="#1F5FAD" stroke-width="4"/>
+      <rect id="half" x="9" y="9" width="28" height="28" rx="3" fill="#1F5FAD" opacity=".35"/></svg>
+    <div class="ttl" style="top:22px" id="t3">Final report: in its last drafts</div>
+    <div class="st blue" id="p3" style="left:660px;top:24px">draft 9</div>
+    <div class="sb" id="s31" style="top:100px"><svg width="34" height="34"><path class="tk" d="M4,18 L13,27 L30,6" fill="none" stroke="#2E8B57" stroke-width="5"/></svg>five fresh-review rounds; last two “accept with minor revisions”</div>
+    <div id="pages" style="position:absolute;left:1180px;top:14px;width:520px;height:64px"></div>
+    <div id="revs" style="position:absolute;left:1320px;top:100px;width:300px;height:50px"></div>
+  </div>
+
+  <div class="src">[sim × model] results/EXP69 replay (13 Dec 04:53; absolute 0.81 / 0.87 to be re-based) · [measured] InferenceX B200 Llama-3.3-70B runs, results/EXP52 · docs/final_report.md (draft 9), review ledger · vault Status 13 Dec · deck slides “status”, “plan”</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const T = tl.T, U = 380;
+  const E = (p) => 1 - Math.pow(1 - p, 3);
+  const C = (x) => Math.min(1, Math.max(0, x));
+  // build the 132 B200 dots, 9 draft pages and 5 review marks
+  const dots = document.getElementById('dots');
+  for (let i = 0; i < 132; i++) { const d = document.createElement('div'); d.className = 'dot';
+    d.style.left = (i % 33) * 13.3 + 'px'; d.style.top = Math.floor(i / 33) * 14 + 'px'; dots.appendChild(d); }
+  const pages = document.getElementById('pages');
+  for (let i = 0; i < 9; i++) { const d = document.createElement('div'); d.className = 'page'; d.textContent = i + 1;
+    d.style.left = i * 57 + 'px'; d.style.top = '0'; if (i < 8) { d.style.opacity = 1; d.style.borderColor = '#9ab7dc'; d.style.color = '#9ab7dc'; } pages.appendChild(d); }
+  const revs = document.getElementById('revs');
+  for (let i = 0; i < 5; i++) { const d = document.createElement('div'); d.className = 'rev'; d.style.left = i * 56 + 'px';
+    d.innerHTML = '<svg width="44" height="44"><path class="tk" d="M11,23 L19,31 L33,14" fill="none" stroke="#fff" stroke-width="5"/></svg>'; revs.appendChild(d); }
+
+  tl.add('.kicker', {preset:'fadeRight', at:0.1, dur:0.6})
+    .add('#h1', {preset:'fadeUp', at:'c0', dur:0.8})
+    .add('#i1', {preset:'fadeLeft', at:'c0+0.5', dur:0.6})
+    .add('#i1 .ck', {preset:'pop', at:'c0+0.9', dur:0.5, ease:'back'})
+    .add('#i2', {preset:'fadeUp', at:'c2-0.4', dur:0.5})
+    .add('#i2 .ck', {preset:'pop', at:'c2-0.1', dur:0.5, ease:'back'})
+    .add('#i3', {preset:'fadeUp', at:'c3-0.4', dur:0.5})
+    .add('#i3 .ck', {preset:'pop', at:'c3-0.1', dur:0.5, ease:'back'})
+    // 1. HBM3E design loses more to real traffic
+    .add('#t1', {preset:'fadeRight', at:'c1', dur:0.6})
+    .add('#p1', {preset:'pop', at:'c1+6.9', dur:0.5, ease:'back'})   // QA: with "being diagnosed now" (~9.5 s)
+    .add('#lb0, #lb1', {preset:'fadeIn', at:'c1+1.0', dur:0.4, stagger:0.6})
+    .add('#b0', {preset:'growX', at:'c1+1.1', dur:0.8})
+    .add('#par', {preset:'wipeDown', at:'c1+1.6', dur:0.6})
+    .add('#parl', {preset:'fadeIn', at:'c1+1.8', dur:0.4})
+    .add('#b1', {preset:'growX', at:'c1+1.7', dur:0.9})
+    .add('#s11', {preset:'fadeRight', at:'c1+2.6', dur:0.5})
+    .draw('#s11 .tk', {at:'c1+2.9', dur:0.4})
+    .add('#lb2, #lb3', {preset:'fadeIn', at:'c1+3.4', dur:0.4, stagger:0.2})
+    .add('#b2, #b3', {preset:'fadeIn', at:'c1+3.4', dur:0.4, stagger:0.2})
+    .add('#s12', {preset:'fadeRight', at:'c1+4.8', dur:0.5})
+    .draw('#s12 .tk', {at:'c1+5.1', dur:0.4})
+    .count('#k1', {from:0.90, at:'c1+5.0', dur:1.2})
+    .count('#k2', {from:0.89, at:'c1+5.0', dur:1.2})
+    .add('#up', {preset:'fadeUp', at:'c1+6.0', dur:0.5})
+    .add('#s13', {preset:'fadeRight', at:'c1+7.5', dur:0.5})
+    .add('#p1', {preset:'pulse', at:'c1+8.4', dur:0.7, fill:'none'})
+    // 2. Llama on the B300
+    .add('#t2', {preset:'fadeRight', at:'c2', dur:0.6})
+    .add('#l200', {preset:'fadeIn', at:'c2+0.6', dur:0.4})
+    .add('#n200', {preset:'fadeIn', at:'c2+0.7', dur:0.3})
+    .count('#n200', {from:0, to:132, at:'c2+0.7', dur:1.6})
+    .add('#s21', {preset:'fadeRight', at:'c2+1.6', dur:0.5})
+    .draw('#s21 .tk', {at:'c2+1.9', dur:0.4})
+    .add('#l300', {preset:'fadeIn', at:'c2+2.4', dur:0.4})
+    .add('#box300', {preset:'wipeRight', at:'c2+2.5', dur:0.6})
+    .add('#n300', {preset:'pop', at:'c2+3.0', dur:0.5, ease:'back'})
+    .add('#p2', {preset:'pop', at:'c2+3.6', dur:0.5, ease:'back'})
+    // 3. Final report
+    .add('#t3', {preset:'fadeRight', at:'c3', dur:0.6})
+    .add('#pages .page', {preset:'pop', at:'c3+0.3', dur:0.35, ease:'back', stagger:0.13})
+    .add('#p3', {preset:'pop', at:'c3+1.5', dur:0.5, ease:'back'})
+    .add('#revs .rev', {preset:'pop', at:'c3+1.7', dur:0.35, ease:'back', stagger:0.22})
+    .draw('#revs .tk', {at:'c3+1.9', dur:0.3, stagger:0.22})
+    .add('#s31', {preset:'fadeRight', at:'c3+2.4', dur:0.5})
+    .draw('#s31 .tk', {at:'c3+2.7', dur:0.4})
+    .add('#half', {kf:[{opacity:0}, {opacity:0.4}], at:'c3+3.0', dur:0.5});
+
+  // replay bars fall from the modelled value to what the replay keeps
+  const b2 = document.getElementById('b2'), b3 = document.getElementById('b3');
+  const allDots = Array.from(document.querySelectorAll('.dot'));
+  const spins = Array.from(document.querySelectorAll('.spin'));
+  tl.fn(0, window.DUR, (p, t) => {
+    const q = E(C((t - T('c1+3.9')) / 1.3));
+    b2.style.width = (0.94 + (0.81 - 0.94) * q) * U + 'px';
+    b3.style.width = (0.94 + (0.87 - 0.94) * q) * U + 'px';
+    const t0 = T('c2+0.7');
+    allDots.forEach((d, i) => { d.style.opacity = C((t - t0 - i * 0.012) / 0.15); });
+    spins.forEach((s) => s.setAttribute('transform', `rotate(${(t * 220) % 360} 23 23)`));
+  });
+};
+if (!window.CUES.length) { window.CUES = [0.6, 2.65, 12.0, 17.025]; window.DUR = 21.325; }
+</script>
+</body></html>

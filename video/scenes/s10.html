@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  #racks { position:absolute; left:110px; top:250px; }
+  .rlbl { position:absolute; font-size:30px; font-weight:600; color:var(--ink); white-space:nowrap; text-align:center; width:280px; }
+  .rnum { position:absolute; font-size:30px; white-space:nowrap; text-align:center; width:280px; color:var(--ink); }
+  .rnum .num { font-size:40px; }
+  .ctitle { position:absolute; left:800px; font-size:30px; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .bname { position:absolute; left:800px; font-size:30px; white-space:nowrap; }
+  .bbar { position:absolute; height:44px; border-radius:0 6px 6px 0; transform-origin:0 50%; }
+  .bval { position:absolute; font-size:30px; white-space:nowrap; color:var(--ink); }
+  .bval .num { font-size:32px; }
+  .meas { position:absolute; left:800px; top:552px; font-size:30px; color:var(--body); white-space:nowrap; }
+  .eq { position:absolute; font-size:30px; font-weight:600; color:var(--ink); white-space:nowrap; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">Rack scale · against GB300 NVL72 (experiment 41)</div>
+  <div class="headline" id="h1">Per four-year dollar, the chassis gets half an NVL72 rack</div>
+
+  <svg id="racks" width="640" height="660" viewBox="0 0 640 660">
+    <rect class="frame" x="20" y="40" width="240" height="600" rx="10" fill="#fff" stroke="#52514e" stroke-width="4"/>
+    <rect class="frame" x="360" y="40" width="240" height="600" rx="10" fill="#fff" stroke="#52514e" stroke-width="4"/>
+    <g id="nv"></g><g id="ch"></g>
+  </svg>
+  <div class="rlbl" id="l1" style="left:110px;top:242px">NVL72 · 72 GPUs</div>
+  <div class="rlbl" id="l2" style="left:450px;top:242px">4 chassis · 48U</div>
+  <div class="rnum" id="n1" style="left:110px;top:900px"><span class="num" id="c1n" data-to="291" data-post="k">0k</span> tok/s</div>
+  <div class="rnum" id="n2" style="left:450px;top:900px"><span class="num" id="c2n" data-to="31" data-post="k">0k</span> tok/s</div>
+  <div class="rnum" id="n3" style="left:110px;top:956px;width:620px;color:var(--muted)">per rack, mean of four workloads <span class="tag measured">measured</span><span class="tag model">model</span></div>
+
+  <div class="ctitle" id="tA" style="top:246px">Tokens/s per $1M of four-year cost <span class="tag measured">measured</span><span class="tag model">model</span><span class="tag est">est</span></div>
+  <div class="meas" id="meas">tok/s per GPU: NVL72 <span class="num">5,932</span>, B300 <span class="num">5,660</span> <span class="tag measured">measured</span></div>
+  <div class="ctitle" id="tB" style="top:626px">Energy per token, joules <span class="tag model">model</span></div>
+
+  <div class="src">[measured] InferenceX GB300 NVL72 and B300 runs, Feb and Jan 2026 · [model] results/EXP41/analysis.json (06fdabfc) · [estimate] analyst rack prices · deck: nvl72_rack</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const NS = 'http://www.w3.org/2000/svg', mk = (tag, a, par) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); par.appendChild(e); return e; };
+  // NVL72 rack: 10 compute trays, 9 NVLink switch trays, 8 compute trays; 4 GPUs per compute tray = 72 GPUs
+  const nv = document.getElementById('nv');
+  const rows = []; for (let i = 0; i < 10; i++) rows.push('c'); for (let i = 0; i < 9; i++) rows.push('s'); for (let i = 0; i < 8; i++) rows.push('c');
+  rows.forEach((k, r) => {
+    const y = 58 + r * 21;
+    if (k === 'c') for (let j = 0; j < 4; j++) mk('rect', {class: 'gpu', x: 36 + j * 54, y, width: 46, height: 16, rx: 3, fill: '#EB6834'}, nv);
+    else mk('rect', {class: 'nvs', x: 36, y, width: 208, height: 16, rx: 3, fill: '#c9c8bf'}, nv);
+  });
+  // chassis rack: 8U for a top-of-rack switch and power, then four 10U chassis
+  const ch = document.getElementById('ch'), U = 11.6;
+  mk('rect', {class: 'tor', x: 376, y: 56, width: 208, height: 8 * U - 4, rx: 4, fill: '#e6e5df', stroke: '#8a8a84', 'stroke-width': 2}, ch);
+  const torT = mk('text', {class: 'tor', x: 480, y: 56 + 4 * U + 10, 'text-anchor': 'middle', 'font-size': 30, fill: '#52514e'}, ch); torT.textContent = 'switch, power';
+  for (let i = 0; i < 4; i++) {
+    const y = 56 + 8 * U + i * 10 * U + 4;
+    const g = mk('g', {class: 'chs'}, ch);
+    mk('rect', {x: 376, y, width: 208, height: 10 * U - 8, rx: 6, fill: '#2A78D6'}, g);
+    const t = mk('text', {x: 480, y: y + 5 * U + 6, 'text-anchor': 'middle', 'font-size': 30, fill: '#fff', 'font-weight': 600}, g); t.textContent = '10U chassis';
+  }
+
+  // bars
+  const st = document.querySelector('.stage');
+  const mkDiv = (cls, css, html) => { const d = document.createElement('div'); d.className = cls; Object.assign(d.style, css);
+    if (html !== undefined) d.innerHTML = html; st.appendChild(d); return d; };
+  const X0 = 1100;
+  const row = (y, name, color, w, label, light) => ({
+    n: mkDiv('bname', {top: y + 'px', color}, name),
+    b: mkDiv('bbar', {left: X0 + 'px', top: y + 'px', width: w + 'px', background: light ? '#fadccd' : color, border: light ? '3px solid ' + color : 'none'}),
+    l: mkDiv('bval', {left: (X0 + w + 14) + 'px', top: (y - 2) + 'px'}, label)});
+  const K = 400 / 60;   // px per thousand tok/s per $1M
+  const A = [row(300, 'GB300 NVL72', '#EB6834', 60 * K, '<span class="num">60k</span>'),
+             row(364, 'HGX B300', '#EB6834', 60 * K, '<span class="num">60k</span>', true),
+             row(428, 'GDDR7 chassis', '#2A78D6', 32 * K, '<span class="num">32k</span> = <span class="num" style="color:#E34948">0.53×</span> NVL72'),
+             row(492, 'custom chassis', '#6250D6', 29 * K, '<span class="num">29k</span> = <span class="num" style="color:#E34948">0.49×</span> NVL72')];
+  const J = 350;        // px per joule
+  const B = [row(680, 'GB300 NVL72', '#EB6834', 0.46 * J, '<span class="num">0.46 J</span>'),
+             row(744, 'HGX B300', '#EB6834', 0.46 * J, '<span class="num">0.46 J</span>', true),
+             row(808, 'GDDR7 chassis', '#2A78D6', 1.37 * J, '<span class="num">1.37 J</span>'),
+             row(872, 'custom chassis', '#6250D6', 1.23 * J, '<span class="num">1.23 J</span>')];
+  const eq = mkDiv('eq', {left: (X0 + 60 * K + 120) + 'px', top: '330px'}, '≈ same');
+  const brace = mkDiv('', {position: 'absolute', left: (X0 + 60 * K + 100) + 'px', top: '306px', width: '12px', height: '96px',
+                            borderTop: '3px solid #14213D', borderRight: '3px solid #14213D', borderBottom: '3px solid #14213D'});
+
+  const grow = (r, at) => { tl.add(r.n, {preset: 'fadeRight', at, dur: 0.4}).add(r.b, {preset: 'growX', at: tl.T(at) + 0.1, dur: 0.8})
+    .add(r.l, {preset: 'fadeIn', at: tl.T(at) + 0.7, dur: 0.4}); };
+
+  tl.add('.kicker', {preset: 'fadeRight', at: 0.1, dur: 0.6})
+    .add('#h1', {preset: 'fadeUp', at: 'c0', dur: 0.8})
+    .draw('.frame', {at: 'c0+0.6', dur: 1.0, stagger: 0.3, ease: 'inout'})
+    .add('.frame', {preset: 'fadeIn', at: 'c0+0.6', dur: 0.3, stagger: 0.3})
+    .add('#l1', {preset: 'fadeDown', at: 'c0+1.0', dur: 0.5});
+  // c1: the NVL72 rack fills with 72 GPUs; it matches the B300 per four-year $
+  tl.add('#nv .gpu', {preset: 'pop', at: 'c1', dur: 0.25, stagger: 0.014, ease: 'back'})
+    .add('#nv .nvs', {preset: 'wipeRight', at: 'c1+0.5', dur: 0.3, stagger: 0.04})
+    .add('#n1', {preset: 'fadeUp', at: 'c1+1.1', dur: 0.4})
+    .count('#c1n', {at: 'c1+1.1', dur: 1.4})
+    .add('#n3', {preset: 'fadeIn', at: 'c1+1.6', dur: 0.5})
+    .add('#tA', {preset: 'fadeUp', at: 'c1+1.6', dur: 0.5});
+  grow(A[0], 'c1+2.0'); grow(A[1], 'c1+3.4');
+  tl.add(brace, {preset: 'wipeDown', at: 'c1+4.4', dur: 0.4}).add(eq, {preset: 'fadeLeft', at: 'c1+4.6', dur: 0.4})
+    .add('#meas', {preset: 'fadeUp', at: 'c1+5.4', dur: 0.5});
+  // c2: the chassis rack fills; half the NVL72 per four-year $; nearly three times the energy per token
+  tl.add('#l2', {preset: 'fadeDown', at: 'c2-0.3', dur: 0.5})
+    .add('#ch .tor', {preset: 'fadeIn', at: 'c2-0.2', dur: 0.3})
+    .add('#ch .chs', {preset: 'fadeDown', at: 'c2', dur: 0.4, stagger: 0.25})
+    .add('#n2', {preset: 'fadeUp', at: 'c2+1.0', dur: 0.4})
+    .count('#c2n', {at: 'c2+1.0', dur: 1.0});
+  grow(A[2], 'c2+0.6'); grow(A[3], 'c2+1.3');
+  tl.add('#tB', {preset: 'fadeUp', at: 'c2+2.6', dur: 0.5});
+  grow(B[0], 'c2+3.0'); grow(B[1], 'c2+3.2');
+  tl.add(B[2].n, {preset: 'fadeRight', at: 'c2+3.9', dur: 0.4}).add(B[3].n, {preset: 'fadeRight', at: 'c2+4.0', dur: 0.4})
+    .add(B[2].b, {preset: 'growX', at: 'c2+4.0', dur: 1.3}).add(B[3].b, {preset: 'growX', at: 'c2+4.1', dur: 1.3})
+    .add(B[2].l, {preset: 'fadeIn', at: 'c2+5.1', dur: 0.4}).add(B[3].l, {preset: 'fadeIn', at: 'c2+5.2', dur: 0.4})
+    .add([A[2].l, A[3].l], {kf: [{transform: 'scale(1)'}, {transform: 'scale(1.08)'}, {transform: 'scale(1)'}], at: 'c2+6.0', dur: 0.6, fill: 'none'});
+};
+if (!window.CUES.length) { window.CUES = [0.6, 3.375, 11.075]; window.DUR = 18.3; }
+</script>
+</body></html>

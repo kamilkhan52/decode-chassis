@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  .ln { position:absolute; left:190px; width:860px; font-size:38px; line-height:50px; color:#e9edf5; }
+  .no { position:absolute; left:110px; width:52px; height:52px; border-radius:50%; background:var(--amber); color:#14213D;
+        font-size:32px; font-weight:700; text-align:center; line-height:52px; }
+  .box { position:absolute; top:290px; width:330px; height:300px; border-radius:16px; border:5px solid; }
+  .gpu { position:absolute; width:62px; height:96px; border-radius:8px; background:var(--orange); }
+  .sm { position:absolute; width:46px; height:46px; border-radius:5px; background:var(--blue); }
+  .sm::after { content:''; position:absolute; left:13px; top:13px; width:20px; height:20px; border-radius:3px; background:#8fb8ea; }
+  .pkg { position:absolute; width:86px; height:78px; }
+  .pkg .die { position:absolute; left:24px; top:14px; width:38px; height:50px; border-radius:4px; background:#cfd6e4; }
+  .pkg .hb { position:absolute; width:16px; height:16px; border-radius:3px; background:var(--hbm); }
+  .blab { position:absolute; top:602px; width:330px; text-align:center; font-size:30px; font-weight:600; white-space:nowrap; }
+  .fill { position:absolute; left:0; bottom:0; width:100%; border-radius:0 0 11px 11px; }
+  .vlab { position:absolute; left:1090px; width:200px; text-align:right; font-size:30px; color:#e9edf5; height:40px; line-height:40px; white-space:nowrap; }
+  .vb { position:absolute; height:40px; }
+  .vv { position:absolute; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:30px; color:#fff; height:40px; line-height:40px; white-space:nowrap; }
+  .red { color:#ff7b7a; }
+  .note { position:absolute; left:110px; top:820px; width:960px; font-size:30px; color:#a9b3c6; }
+  .stage.dark .src { color:#7d879a; }
+  .stage.dark .tag { background:#2a3a5c; color:#cfe0f5; }
+</style></head>
+<body><div class="stage dark">
+  <div class="kicker">Takeaway</div>
+  <div class="headline" id="h1">An HBM accelerator comes closest, and wins only per dollar</div>
+
+  <div class="no" id="n1" style="top:289px">1</div>
+  <div class="ln" id="l1" style="top:290px">Commodity memory on many small chips does not beat the GPU at decode.</div>
+  <div class="no" id="n2" style="top:419px">2</div>
+  <div class="ln" id="l2" style="top:420px">The closest design is a cheaper HBM custom accelerator, the shape hyperscalers already build.</div>
+  <div class="no" id="n3" style="top:549px">3</div>
+  <div class="ln" id="l3" style="top:550px">About even with the B300 on Qwen3, possibly ahead on dense Llama, behind on DeepSeek-R1.</div>
+  <div class="no" id="n4" style="top:679px">4</div>
+  <div class="ln" id="l4" style="top:680px">It wins only per dollar, at a builder’s margin, never per rack.</div>
+  <div class="note" id="note">Per four-year $, real traffic, drafts on both sides, margin 0.5 <span class="tag">model × sim</span></div>
+
+  <!-- the two boxes return -->
+  <div class="box" id="boxG" style="left:1090px;border-color:var(--orange)">
+    <div class="fill" id="fG" style="height:100%;background:rgba(235,104,52,.22)"></div>
+  </div>
+  <div class="box" id="boxC" style="left:1480px;border-color:var(--blue)">
+    <div class="fill" id="fC" style="height:0;background:rgba(162,59,140,.45)"></div>
+    <div class="fill" id="fC2" style="height:0;background:repeating-linear-gradient(135deg, rgba(162,59,140,.55) 0 5px, rgba(162,59,140,.10) 5px 13px)"></div>
+  </div>
+  <svg id="cross" style="position:absolute;left:1480px;top:290px" width="340" height="310">
+    <line x1="30" y1="30" x2="310" y2="280" stroke="#E34948" stroke-width="10" stroke-linecap="round"/>
+    <line x1="310" y1="30" x2="30" y2="280" stroke="#E34948" stroke-width="10" stroke-linecap="round"/></svg>
+  <div class="blab" id="labG" style="left:1090px;color:var(--orange)">HGX B300 · 8 GPUs</div>
+  <div class="blab" id="labC1" style="left:1480px;color:#8fb8ea">32 small chips, GDDR7</div>
+  <div class="blab" id="labC2" style="left:1480px;color:#e7a6d8">9 HBM chips</div>
+  <div class="blab red" id="ver1" style="left:1480px;top:646px">0.47–0.55× on R1</div>
+  <div class="blab" id="ver2" style="left:1300px;top:646px;width:560px;text-align:left;left:1300px;color:#a9b3c6;font-weight:500">like Trainium2, Ironwood, Maia 200</div>
+  <div class="blab" id="rackL" style="left:1090px;top:240px;width:720px;color:#e9edf5;font-weight:500">tokens per 10U box: <span class="num red">0.29–0.72×</span></div>
+
+  <!-- verdict bars: x0 = 1310, 250 px per 1.0 (B300 = 1 at 1560) -->
+  <div id="par" style="position:absolute;left:1558px;top:706px;width:0;height:186px;border-left:4px dashed #e9edf5"></div>
+  <div class="vlab" id="q0" style="top:720px">Qwen3</div>
+  <div class="vlab" id="q1" style="top:780px">Llama-70B</div>
+  <div class="vlab" id="q2" style="top:840px">DeepSeek-R1</div>
+  <div class="vb origin-left" id="vbQ" style="left:1310px;top:720px;width:270px;background:linear-gradient(90deg, var(--hbm) 0 77%, rgba(162,59,140,.45) 77% 100%)"></div>
+  <div class="vb origin-left" id="vbL" style="left:1310px;top:780px;width:412px;background:#4b2d5a;border:3px dashed #e7a6d8"></div>
+  <div class="vb origin-left" id="vbR" style="left:1310px;top:840px;width:165px;background:var(--hbm)"></div>
+  <div class="vv" id="vvQ" style="left:1330px;top:720px">0.83–1.08×</div>
+  <div class="vv" id="vvL" style="left:1330px;top:780px">1.65× open</div>
+  <!-- QA 13 Dec: the Llama reading is an open estimate; ticks mark its bound with R1's speed-up, 0.93-1.01 -->
+  <div class="lt" id="lt1" style="position:absolute;left:1541px;top:770px;width:0;height:60px;border-left:4px solid var(--orange)"></div>
+  <div class="lt" id="lt2" style="position:absolute;left:1561px;top:770px;width:0;height:60px;border-left:4px solid var(--orange)"></div>
+  <div class="vv" id="vvR" style="left:1322px;top:840px">0.66×</div>
+  <div id="parl" style="position:absolute;left:1560px;top:894px;transform:translateX(-50%);font-size:30px;font-weight:700;color:var(--orange);white-space:nowrap">B300 = 1</div>
+
+  <div class="src">[sim] GDDR7 designs: results/EXP44 hook · [model × sim] HBM designs: EXP44, EXP57, EXP66 applied.json · [estimate] Llama: EXP63 · tokens per box: docs/final_report.md (draft 9) · deck slides “answer”, “final_readings”</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const T = tl.T;
+  const E = (p) => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const C = (x) => Math.min(1, Math.max(0, x));
+  const boxG = document.getElementById('boxG'), boxC = document.getElementById('boxC');
+  // B300: 8 GPUs in two rows
+  for (let i = 0; i < 8; i++) { const d = document.createElement('div'); d.className = 'gpu';
+    d.style.left = 28 + (i % 4) * 70 + 'px'; d.style.top = 34 + Math.floor(i / 4) * 116 + 'px'; boxG.appendChild(d); }
+  // first chassis: 32 small GDDR7 chips
+  for (let i = 0; i < 32; i++) { const d = document.createElement('div'); d.className = 'sm';
+    d.style.left = 17 + (i % 8) * 37 + 'px'; d.style.width = '30px'; d.style.height = '58px';
+    d.style.top = 14 + Math.floor(i / 8) * 68 + 'px'; boxC.appendChild(d); }
+  // final chassis: 9 HBM packages (logic die with HBM stacks on two sides)
+  for (let i = 0; i < 9; i++) {
+    const p = document.createElement('div'); p.className = 'pkg';
+    p.style.left = 18 + (i % 3) * 100 + 'px'; p.style.top = 22 + Math.floor(i / 3) * 88 + 'px';
+    let h = '<div class="die"></div>';
+    for (let k = 0; k < 8; k++) h += `<div class="hb" style="left:${k < 4 ? 4 : 66}px;top:${(k % 4) * 19 + 2}px"></div>`;
+    p.innerHTML = h; boxC.appendChild(p);
+  }
+
+  tl.add('.kicker', {preset:'fadeRight', at:0.1, dur:0.6})
+    .add('#h1', {preset:'fadeUp', at:'c0', dur:0.8})
+    .add('#boxG', {preset:'fadeRight', at:'c0+0.4', dur:0.7})
+    .add('#boxC', {preset:'fadeLeft', at:'c0+0.6', dur:0.7})
+    .add('#boxG .gpu', {preset:'pop', at:'c0+0.9', dur:0.35, ease:'back', stagger:0.06})
+    .add('#boxC .sm', {preset:'pop', at:'c0+1.1', dur:0.3, ease:'back', stagger:0.025})
+    .add('#labG', {preset:'fadeUp', at:'c0+1.4', dur:0.5})
+    .add('#labC1', {preset:'fadeUp', at:'c0+1.6', dur:0.5})
+    // 1. commodity memory does not beat the GPU
+    .add('#n1', {preset:'pop', at:'c1', dur:0.4, ease:'back'})
+    .type('#l1', {at:'c1+0.2', dur:3.0})
+    .draw('#cross line', {at:'c1+3.6', dur:0.4, stagger:0.25})
+    .add('#ver1', {preset:'fadeUp', at:'c1+4.2', dur:0.5})
+    // 2. the closest design: an HBM accelerator
+    .add('#cross', {preset:'fadeOut', at:'c2-0.2', dur:0.4, fill:'forwards'})
+    .add('#ver1', {preset:'fadeOut', at:'c2-0.2', dur:0.4, fill:'forwards'})
+    .add('#n2', {preset:'pop', at:'c2', dur:0.4, ease:'back'})
+    .type('#l2', {at:'c2+0.2', dur:4.4})
+    .add('#boxC .sm', {kf:[{opacity:1, transform:'scale(1)'}, {opacity:0, transform:'scale(0.2)'}], at:'c2+0.6', dur:0.3, stagger:0.02, fill:'forwards'})
+    .add('#labC1', {preset:'fadeOut', at:'c2+0.8', dur:0.4, fill:'forwards'})
+    .add('#boxC', {kf:[{borderColor:'#2A78D6'}, {borderColor:'#A23B8C'}], at:'c2+1.2', dur:0.6, fill:'forwards'})
+    .add('#boxC .pkg', {preset:'pop', at:'c2+1.5', dur:0.4, ease:'back', stagger:0.12})
+    .add('#labC2', {preset:'fadeUp', at:'c2+2.4', dur:0.5})
+    .add('#ver2', {preset:'fadeUp', at:'c2+4.4', dur:0.5})
+    // 3. by model
+    .add('#ver2', {preset:'fadeOut', at:'c3-0.3', dur:0.4, fill:'forwards'})
+    .add('#n3', {preset:'pop', at:'c3', dur:0.4, ease:'back'})
+    .type('#l3', {at:'c3+0.2', dur:4.4})
+    .add('#par', {preset:'wipeDown', at:'c3+0.3', dur:0.6})
+    .add('#parl', {preset:'fadeIn', at:'c3+0.5', dur:0.4})
+    .add('#q0', {preset:'fadeIn', at:'c3+0.8', dur:0.4})
+    .add('#vbQ', {preset:'growX', at:'c3+0.9', dur:0.9})
+    .add('#vvQ', {preset:'fadeIn', at:'c3+1.6', dur:0.4})
+    .add('#q1', {preset:'fadeIn', at:'c3+2.6', dur:0.4})
+    .add('#vbL', {preset:'growX', at:'c3+2.7', dur:1.1})
+    .add('#vvL', {preset:'fadeIn', at:'c3+3.6', dur:0.4})
+    .add('.lt', {preset:'fadeIn', at:'c3+3.9', dur:0.4, stagger:0.15})
+    .add('#q2', {preset:'fadeIn', at:'c3+4.6', dur:0.4})
+    .add('#vbR', {preset:'growX', at:'c3+4.7', dur:0.8})
+    .add('#vvR', {preset:'fadeIn', at:'c3+5.3', dur:0.4})
+    // 4. per dollar only: same 10U box makes 0.29–0.72× the tokens
+    .add('#n4', {preset:'pop', at:'c4', dur:0.4, ease:'back'})
+    .type('#l4', {at:'c4+0.2', dur:3.4})
+    .add('#rackL', {preset:'fadeDown', at:'c4+2.6', dur:0.5})      // QA: with "never per rack" (~27.8 s)
+    .add('#fG', {preset:'wipeUp', at:'c4+2.6', dur:1.0})
+    .add('#note', {preset:'fadeUp', at:'c4+4.4', dur:0.6});
+  // chassis box fills to 0.29 solid, then 0.29–0.72 hatched
+  const fC = document.getElementById('fC'), fC2 = document.getElementById('fC2');
+  tl.fn(0, window.DUR, (p, t) => {
+    const a = E(C((t - T('c4+3.2')) / 1.0)), b = E(C((t - T('c4+4.0')) / 1.0));
+    const H = 290;   // inner height in px
+    fC.style.height = 0.29 * H * a + 'px';
+    fC2.style.bottom = 0.29 * H * a + 'px';
+    fC2.style.height = (0.72 - 0.29) * H * b + 'px';
+    fC2.style.borderRadius = '0';
+  });
+};
+if (!window.CUES.length) { window.CUES = [0.6, 2.625, 8.95, 16.575, 24.575]; window.DUR = 30.35; }
+</script>
+</body></html>

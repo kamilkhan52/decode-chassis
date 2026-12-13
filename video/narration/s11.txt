@@ -1,0 +1,5 @@
+The decomposition pointed to the fix.
+Put far more memory behind each compute chip.
+With seven to fourteen terabytes per second per chip, every chip can hold a whole attention group, so attention never crosses chips.
+In the model, every memory family improves, and HBM comes within two to nine percent of the B300.
+That led us to a very different kind of box.

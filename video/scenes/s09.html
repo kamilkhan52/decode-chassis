@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  #wf { position:absolute; left:0; top:0; }
+  .rowlbl { position:absolute; left:250px; font-size:30px; color:var(--ink); font-weight:600; }
+  .bwtag { position:absolute; left:1630px; }
+  .call { position:absolute; left:300px; top:418px; width:1120px; padding:16px 26px 18px 26px; border-top-width:6px; }
+  .call p { font-size:30px; line-height:1.28; color:var(--body); }
+  .call p b { color:var(--ink); }
+  .lesson { position:absolute; left:300px; top:440px; width:1120px; padding:20px 28px; border-radius:14px;
+            background:var(--ink); color:#fff; font-size:34px; line-height:1.25; font-weight:600; }
+  .lesson span { color:#ffd9a8; border-radius:6px; padding:0 4px; }
+  .close { position:absolute; left:110px; top:948px; transform-origin:0 50%; font-size:30px; color:#1f6a40; font-weight:600; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">Why the chassis loses · DeepSeek-R1</div>
+  <div class="headline" id="h1">Nearly the B300’s bandwidth, 5× fewer tokens: chip size, compute and GPU software explain it</div>
+
+  <svg id="wf" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="12" height="12" fill="#fff"/><line x1="0" y1="0" x2="0" y2="12" stroke="#c9c8bf" stroke-width="5"/></pattern>
+      <marker id="arR" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#E34948"/></marker>
+    </defs>
+
+    <!-- bandwidth strip -->
+    <g id="iconC"></g>
+    <g id="iconG"></g>
+    <rect id="bwC" x="560" y="290" width="0" height="44" rx="5" fill="#2A78D6"/>
+    <rect id="bwG" x="560" y="352" width="0" height="44" rx="5" fill="#EB6834"/>
+    <text id="bwCin" x="576" y="322" font-size="30" fill="#fff" font-weight="600">memory bandwidth</text>
+    <text id="bwCn" class="mono" x="0" y="323" font-size="32" fill="#2A78D6" font-weight="600">0 TB/s</text>
+    <text id="bwGn" class="mono" x="0" y="385" font-size="32" fill="#EB6834" font-weight="600">0 TB/s</text>
+
+    <!-- waterfall axes -->
+    <g id="axes">
+      <line x1="270" y1="850" x2="1815" y2="850" stroke="#c3c2b7" stroke-width="2"/>
+      <g id="grid" font-size="30" fill="#6b6a64" text-anchor="end"></g>
+      <text x="150" y="660" transform="rotate(-90 150 660)" text-anchor="middle" font-size="30" fill="#52514e">tokens/s per TB/s</text>
+    </g>
+    <g id="slots"></g>
+    <g id="xl" font-size="30" fill="#2E3746" text-anchor="middle"></g>
+    <g id="conn" stroke="#b9b8ae" stroke-width="3"></g>
+    <g id="steps"></g>
+    <g id="slbl" font-size="32" text-anchor="middle" font-weight="600"></g>
+
+    <!-- end bars -->
+    <rect id="barC" x="0" y="850" width="120" height="0" fill="#2A78D6"/>
+    <rect id="barMlo" x="0" y="850" width="120" height="0" fill="#EB6834" stroke="#EB6834" stroke-width="0"/>
+    <rect id="barMhi" x="0" y="850" width="120" height="0" fill="#EB6834"/>
+    <text id="nC" class="mono" text-anchor="middle" font-size="34" fill="#14213D" font-weight="600">0</text>
+    <text id="nM" class="mono" text-anchor="middle" font-size="34" fill="#14213D" font-weight="600">0</text>
+    <text id="nF1" class="mono" text-anchor="middle" font-size="32" fill="#EB6834" font-weight="600">×1.55</text>
+    <text id="nF2" class="mono" text-anchor="middle" font-size="32" fill="#14213D" font-weight="600">= 708</text>
+    <text id="nMod" class="mono" text-anchor="middle" font-size="34" fill="#14213D" font-weight="600">458</text>
+
+    <!-- 5.3x bracket -->
+    <g id="brk">
+      <line id="brkTop" x1="430" y1="0" x2="1640" y2="0" stroke="#E34948" stroke-width="2" stroke-dasharray="8 8"/>
+      <line id="brkBot" x1="430" y1="0" x2="1640" y2="0" stroke="#E34948" stroke-width="2" stroke-dasharray="8 8"/>
+      <line id="brkArr" x1="1000" y1="0" x2="1000" y2="0" stroke="#E34948" stroke-width="4" marker-start="url(#arR)" marker-end="url(#arR)"/>
+      <text id="brkTx" x="1030" y="0" font-size="38" fill="#E34948" font-weight="700">5.3× fewer tokens per TB/s</text>
+    </g>
+    <line id="closeLn" x1="0" y1="0" x2="0" y2="0" stroke="#2E8B57" stroke-width="5"/>
+  </svg>
+
+  <div class="rowlbl" id="lblC" style="top:292px">Chassis · 32 chips</div>
+  <div class="rowlbl" id="lblG" style="top:354px">HGX B300 · 8 GPUs</div>
+  <div class="bwtag" id="tagC" style="top:293px"><span class="tag model" style="margin:0">model</span></div>
+  <div class="bwtag" id="tagG" style="top:355px"><span class="tag vendor" style="margin:0">vendor spec</span></div>
+
+  <div class="card grey call" id="cM"><p><b>Method:</b> swap one chassis property at a time to the B300’s value, in all 32 combinations; each swap’s factor multiplies into the gap. <span class="tag model">model</span></p></div>
+  <div class="card orange call" id="cF"><p><b>Real B300 runs 1.55× faster than our model of it:</b> 45,281 tokens/s measured (InferenceX) ÷ 1.546. <span class="tag measured" style="margin-left:0">benchmark</span> <span id="cF1">Credited to the GPU;</span> <span id="cF2">only about half is explained (TensorRT-LLM at large batch).</span></p></div>
+  <div class="card call" id="cE"><p><b>64 GB per chip spreads R1 over 32 chips:</b> collectives take 14.9 ms of the 28.6 ms step (6.3 ms on 8 big chips); the batch falls from 361 to 234. <span class="tag model">model</span></p></div>
+  <div class="card call" id="cA"><p><b>Latent attention is compute-bound</b> at 323 FLOP per byte (B300: 562.5). Buying it back needs 15.4–18.4 kW against the 14 kW cap. <span class="tag model">model</span></p></div>
+  <div class="card call" id="cR"><p><b>Small terms:</b> busiest-group wait ×1.22, fabric 150 → 216 GB/s per chip ×1.12, memory efficiency 0.62 → 0.76 ×1.09 <span class="tag model">model</span></p></div>
+  <div class="lesson" id="lesson">Decode is memory-bound on average, but <span>chip size</span> and <span>compute per byte</span> decide the winner.</div>
+  <div class="close" id="close">✓ Swaps reproduce the B300’s own model within 2.4 % (closure 0.976–0.989 on four workloads)</div>
+
+  <div class="src">[model] results/EXP42/analysis.json (repo 5c9be177) · [benchmark] B300 InferenceX frontier · [vendor spec] data/specs.yaml · R1, 8k in, 35 tok/s/user · deck “bw_gap”</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const NS = 'http://www.w3.org/2000/svg', $ = (id) => document.getElementById(id);
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || $('wf')).appendChild(e); return e; };
+  const E3 = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  // visibility window driven by tl (fade in at a, out at b)
+  function vis(el, a, b, f, dy) {
+    f = f || 0.5; dy = dy === undefined ? 24 : dy;
+    tl.fn(0, 0, (p, t) => {
+      const A = tl.T(a), B = b === undefined ? 1e9 : tl.T(b);
+      let o = E3((t - A) / f), y = (1 - o) * dy;
+      if (t > B) { const q = E3((t - B) / f); o = 1 - q; y = -q * dy; }
+      el.style.opacity = o; el.style.transform = `translateY(${y}px)`;
+    });
+  }
+
+  // ---------- geometry ----------
+  const BASE = 850, K = 0.494, Y = (v) => BASE - v * K;
+  const SW = 192.5, CX = (i) => 270 + SW * (i + 0.5), BW = 120;
+  const fac = [1.53, 1.50, 1.22, 1.12, 1.09];
+  const v = [133]; fac.forEach((f) => v.push(v[v.length - 1] * f));     // 133, 203.5, 305.2, 372.4, 417.1, 454.6
+  const VMOD = 458, VMEAS = 708;
+
+  // grid lines
+  [0, 200, 400, 600].forEach((g) => {
+    if (g) mk('line', { x1: 270, y1: Y(g), x2: 1815, y2: Y(g), stroke: '#e1e0d9', 'stroke-width': 2 }, $('grid'));
+    const t = mk('text', { x: 255, y: Y(g) + 10 }, $('grid')); t.textContent = g;
+  });
+  // x labels
+  const XL = [['GDDR7', 'chassis'], ['chip size', '32 → 8'], ['compute', 'per byte'], ['serving', 'overhead'],
+              ['fabric', 'bandwidth'], ['memory', 'efficiency'], ['B300', 'model'], ['B300', 'measured']];
+  const xlg = XL.map((l, i) => {
+    const g = mk('g', { class: 'xlab' }, $('xl'));
+    mk('text', { x: CX(i), y: 890 }, g).textContent = l[0];
+    mk('text', { x: CX(i), y: 926 }, g).textContent = l[1];
+    return g;
+  });
+  // empty slot outlines for the six factors
+  const slots = [1, 2, 3, 4, 5, 6].map((i) => mk('rect', { x: CX(i) - BW / 2, y: 590, width: BW, height: 260, rx: 6,
+    fill: 'none', stroke: '#c9c8bf', 'stroke-width': 2, 'stroke-dasharray': '8 8' }, $('slots')));
+  // factor steps (floating)
+  const steps = fac.map((f, k) => mk('rect', { x: CX(k + 1) - BW / 2, y: Y(v[k]), width: BW, height: 0,
+    fill: '#cfe0f5', stroke: '#2A78D6', 'stroke-width': 3 }, $('steps')));
+  const slbl = fac.map((f, k) => { const t = mk('text', { x: CX(k + 1), y: Y(v[k + 1]) - 14, fill: '#14213D' }, $('slbl')); t.textContent = '×' + f.toFixed(2); return t; });
+  const conns = v.map((val, k) => mk('line', { x1: CX(k) + BW / 2, y1: Y(val), x2: CX(k + 1) - BW / 2, y2: Y(val) }, $('conn')));
+  const connModel = mk('line', { x1: CX(6) + BW / 2, y1: Y(VMOD), x2: CX(7) - BW / 2, y2: Y(VMOD) }, $('conn'));
+
+  // bandwidth icons: chassis 32 small chips (4x8), B300 8 GPUs (2x4)
+  const icC = [], X0 = 110, YC = 286, YG = 348;
+  for (let k = 0; k < 32; k++) {
+    const c = k % 8, r = Math.floor(k / 8);
+    icC.push({ el: mk('rect', { width: 10, height: 10, rx: 2, fill: '#2A78D6' }, $('iconC')),
+      x0: X0 + c * 13, y0: YC + r * 13, x1: X0 + Math.floor(c / 2) * 26 + (c % 2) * 11, y1: YC + Math.floor(r / 2) * 26 + (r % 2) * 11 });
+  }
+  for (let k = 0; k < 8; k++) mk('rect', { x: X0 + (k % 4) * 26, y: YG + Math.floor(k / 4) * 26, width: 22, height: 22, rx: 3, fill: '#EB6834' }, $('iconG'));
+
+  // ---------- header ----------
+  tl.add('.kicker', { preset: 'fadeRight', at: 0.1, dur: 0.6 })
+    .add('#h1', { preset: 'fadeUp', at: 'c0', dur: 0.8 });
+
+  // ---------- c1: bandwidth strip ----------
+  tl.add('#iconC, #lblC', { preset: 'fadeRight', at: 'c1', dur: 0.6 })
+    .add('#iconG, #lblG', { preset: 'fadeRight', at: 'c1+0.4', dur: 0.6 })
+    .add('#bwCin', { preset: 'fadeIn', at: 'c1+1.6', dur: 0.6 })
+    .add('#bwCn', { preset: 'fadeIn', at: 'c1+1.0', dur: 0.3 })
+    .add('#bwGn', { preset: 'fadeIn', at: 'c1+1.4', dur: 0.3 });
+  const PXTB = 900 / 64;
+  tl.fn('c1+1.0', 3.2, (p) => { const w = 61 * PXTB * E3(p); $('bwC').setAttribute('width', w); $('bwCn').setAttribute('x', 560 + w + 16); });
+  tl.fn('c1+1.4', 3.2, (p) => { const w = 64 * PXTB * E3(p); $('bwG').setAttribute('width', w); $('bwGn').setAttribute('x', 560 + w + 16); });
+  tl.count('#bwCn', { from: 0, to: 61, at: 'c1+1.0', dur: 3.2, post: ' TB/s' })
+    .count('#bwGn', { from: 0, to: 64, at: 'c1+1.4', dur: 3.2, post: ' TB/s' })
+    .add('#tagC', { preset: 'fadeIn', at: 'c1+4.3', dur: 0.5 })
+    .add('#tagG', { preset: 'fadeIn', at: 'c1+4.7', dur: 0.5 })
+    .add('#bwCn', { preset: 'pulse', at: 'c1+4.6', dur: 0.7, fill: 'none' })
+    .add('#bwGn', { preset: 'pulse', at: 'c1+6.4', dur: 0.7, fill: 'none' });
+  ['#bwCn', '#bwGn'].forEach((s) => { const e = document.querySelector(s); e.style.transformBox = 'fill-box'; e.style.transformOrigin = 'center'; });
+
+  // ---------- c2: tokens per TB/s, chassis vs measured B300 ----------
+  tl.add('#axes', { preset: 'fadeIn', at: 'c2-0.6', dur: 0.6 })
+    .add([xlg[0], xlg[7]], { preset: 'fadeUp', at: 'c2-0.3', dur: 0.6, stagger: 0.2 });
+  $('barC').setAttribute('x', CX(0) - BW / 2);
+  ['barMlo', 'barMhi'].forEach((id) => $(id).setAttribute('x', CX(7) - BW / 2));
+  $('nC').setAttribute('x', CX(0)); $('nM').setAttribute('x', CX(7));
+  tl.fn('c2', 1.4, (p) => { const h = 133 * K * E3(p); $('barC').setAttribute('y', BASE - h); $('barC').setAttribute('height', h); $('nC').setAttribute('y', BASE - h - 14); });
+  // measured bar: lower part (0-458) and upper part (458-708) grow together; at c4 the lower part slides left to become "B300 model"
+  tl.fn('c2+0.4', 1.8, (p, t) => {
+    const top = VMEAS * E3(p), lo = Math.min(top, VMOD);
+    $('barMlo').setAttribute('y', Y(lo)); $('barMlo').setAttribute('height', lo * K);
+    $('barMhi').setAttribute('y', Y(top)); $('barMhi').setAttribute('height', Math.max(0, top - VMOD) * K + (top > VMOD ? 1.5 : 0));
+    $('nM').setAttribute('y', Y(top) - 14);
+  });
+  tl.add('#nC', { preset: 'fadeIn', at: 'c2', dur: 0.3 }).add('#nM', { preset: 'fadeIn', at: 'c2+0.4', dur: 0.3 });
+  tl.count('#nC', { from: 0, to: 133, at: 'c2', dur: 1.4 })
+    .count('#nM', { from: 0, to: 708, at: 'c2+0.4', dur: 1.8 });
+  // bracket
+  $('brkTop').setAttribute('y1', Y(VMEAS)); $('brkTop').setAttribute('y2', Y(VMEAS)); $('brkTop').setAttribute('x1', 1000);
+  $('brkBot').setAttribute('y1', Y(133)); $('brkBot').setAttribute('y2', Y(133));
+  $('brkArr').setAttribute('y1', Y(VMEAS) + 8); $('brkArr').setAttribute('y2', Y(133) - 8);
+  $('brkTx').setAttribute('y', (Y(VMEAS) + Y(133)) / 2 + 12);
+  vis($('brk'), 'c2+2.0', 'c3+2.4', 0.6, 0);
+
+  // ---------- c3: the six empty factor slots ----------
+  tl.add(slots, { preset: 'fadeIn', at: 'c3+0.6', dur: 0.5, stagger: 0.25 })
+    .add(xlg.slice(1, 7), { preset: 'fadeUp', at: 'c3+0.6', dur: 0.5, stagger: 0.25 });
+  // slots disappear as their factor arrives
+  const slotOut = ['c5+0.8', 'c6', 'c7', 'c7+1.3', 'c7+2.6', 'c4+0.4'];
+  slots.forEach((s, i) => tl.add(s, { kf: [{ opacity: 1 }, { opacity: 0 }], at: slotOut[i], dur: 0.4, fill: 'forwards' }));
+
+  // ---------- c4: B300 measured splits: model 458 slides left, ×1.55 stays ----------
+  tl.fn('c4+0.4', 1.3, (p) => {
+    const e = E3(p);
+    $('barMlo').setAttribute('x', CX(7) - BW / 2 - SW * e);
+    $('barMlo').setAttribute('fill', e > 0.5 ? '#fadccd' : '#EB6834'); $('barMlo').setAttribute('stroke-width', e > 0.5 ? 3 : 0);
+  });
+  tl.add('#nM', { kf: [{ opacity: 1 }, { opacity: 0 }], at: 'c4+0.2', dur: 0.3, fill: 'forwards' })
+    .add('#nMod', { preset: 'fadeUp', at: 'c4+1.6', dur: 0.6 })
+    .add('#nF1, #nF2', { preset: 'fadeUp', at: 'c4+1.9', dur: 0.6, stagger: 0.2 })
+    .draw(connModel, { at: 'c4+1.7', dur: 0.5 });
+  $('nMod').setAttribute('x', CX(6)); $('nMod').setAttribute('y', Y(VMOD) - 14);
+  $('nF1').setAttribute('x', CX(7)); $('nF1').setAttribute('y', Y(VMEAS) - 50);
+  $('nF2').setAttribute('x', CX(7)); $('nF2').setAttribute('y', Y(VMEAS) - 14);
+  tl.add('#barMhi', { kf: [{ opacity: 1 }, { opacity: .55 }, { opacity: 1 }, { opacity: .55 }, { opacity: 1 }], at: 'c4+2.4', dur: 1.6 });
+  vis($('cM'), 'c3+2.6', 'c4+1.6');
+  vis($('cF'), 'c4+2.2', 'c5-0.2');
+  tl.add('#cF1', { preset: 'fadeIn', at: 'c4+6.6', dur: 0.5 })
+    .add('#cF2', { preset: 'fadeIn', at: 'c4+8.7', dur: 0.5 })
+    .add('#barMhi', { kf: [{ opacity: 1 }, { opacity: .5 }, { opacity: 1 }], at: 'c4+6.6', dur: 0.9, fill: 'none' })
+    .add('#barMlo', { kf: [{ strokeWidth: 3 }, { strokeWidth: 8 }, { strokeWidth: 3 }], at: 'c4+8.7', dur: 0.9, fill: 'none' });
+  const qs = slots.map((r, i) => { const t = mk('text', { x: CX(i + 1), y: 730, 'text-anchor': 'middle', 'font-size': 44, fill: '#b9b8ae', 'font-weight': 600 }, $('slots')); t.textContent = '?'; return t; });
+  tl.add(qs, { preset: 'fadeIn', at: 'c3+1.4', dur: 0.4, stagger: 0.25 });
+  qs.forEach((q, i) => tl.add(q, { kf: [{ opacity: 1 }, { opacity: 0 }], at: slotOut[i], dur: 0.3, fill: 'forwards' }));
+
+  // ---------- c5..c7: factor steps grow one by one from the chassis bar ----------
+  const at = ['c5+1.0', 'c6+0.2', 'c7+0.2', 'c7+1.5', 'c7+2.8'];
+  fac.forEach((f, k) => {
+    tl.draw(conns[k], { at: tl.T(at[k]) - 0.4, dur: 0.4 });
+    tl.fn(at[k], 1.2, (p) => {
+      const top = v[k] + (v[k + 1] - v[k]) * E3(p);
+      steps[k].setAttribute('y', Y(top)); steps[k].setAttribute('height', (top - v[k]) * K);
+    });
+    tl.add(slbl[k], { preset: 'fadeUp', at: tl.T(at[k]) + 0.8, dur: 0.5 });
+  });
+  tl.draw(conns[5], { at: 'c7+4.0', dur: 0.4 });
+  vis($('cE'), 'c5+0.8', 'c6-0.2');
+  vis($('cA'), 'c6+0.8', 'c7-0.2');
+  vis($('cR'), 'c7+0.6', 'c8-0.2');
+
+  // c5: the 32-chip icon regroups into 8 big chips (the swap), then returns
+  tl.fn('c5+0.4', 0, (p, t) => {
+    const a = tl.T('c5+0.4'), b = tl.T('c6-0.6');
+    const e = t < b ? E3((t - a) / 1.0) : 1 - E3((t - b) / 0.6);
+    icC.forEach((q) => { q.el.setAttribute('x', q.x0 + (q.x1 - q.x0) * e); q.el.setAttribute('y', q.y0 + (q.y1 - q.y0) * e);
+      q.el.setAttribute('width', 10 + e); q.el.setAttribute('height', 10 + e); });
+  });
+  // c6: compute-per-byte step pulses (latent attention)
+  steps[1].style.transformBox = 'fill-box'; steps[1].style.transformOrigin = 'center';
+  tl.add(steps[1], { preset: 'pulse', at: 'c6+2.0', dur: 0.8, fill: 'none' });
+
+  // c7 end: closure line between the last step and the B300 model
+  $('closeLn').setAttribute('x1', CX(5) - BW / 2); $('closeLn').setAttribute('x2', CX(6) + BW / 2);
+  $('closeLn').setAttribute('y1', Y(VMOD) - 2); $('closeLn').setAttribute('y2', Y(VMOD) - 2);
+  tl.draw('#closeLn', { at: 'c7+4.2', dur: 0.6 })
+    .add('#close', { preset: 'fadeUp', at: 'c3+3.7', dur: 0.6 })
+    .add('#close', { kf: [{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], at: 'c7+4.4', dur: 0.7, fill: 'none' });
+
+  // ---------- c8: lesson; the two big chassis-side factors stay lit ----------
+  vis($('lesson'), 'c8+0.3');
+  tl.add([steps[2], steps[3], steps[4], slbl[2], slbl[3], slbl[4]], { kf: [{ opacity: 1 }, { opacity: 0.3 }], at: 'c8+0.6', dur: 0.6, fill: 'forwards' });
+  steps[0].style.transformBox = 'fill-box'; steps[0].style.transformOrigin = 'center';
+  [slbl[0], slbl[1]].forEach((e) => { e.style.transformBox = 'fill-box'; e.style.transformOrigin = 'center'; });
+  tl.add([steps[0], steps[1], slbl[0], slbl[1]], { preset: 'pulse', at: 'c8+1.6', dur: 0.8, fill: 'none' });
+  tl.add('#lesson span', { kf: [{ backgroundColor: 'rgba(235,104,52,0)' }, { backgroundColor: 'rgba(235,104,52,.55)' }], at: 'c8+3.7', dur: 0.5, stagger: 0.5 });
+  tl.add([steps[0], steps[1], slbl[0], slbl[1]], { preset: 'pulse', at: 'c8+4.3', dur: 0.8, fill: 'none' });
+  tl.fn('c8+0.6', 0.6, (p) => { const c = p > 0.5; steps[0].setAttribute('fill', c ? '#2A78D6' : '#cfe0f5'); steps[1].setAttribute('fill', c ? '#2A78D6' : '#cfe0f5'); });
+};
+if (!window.CUES.length) { window.CUES = [0.6, 2.7, 11.225, 14.55, 20.45, 31.45, 36.95, 43.1, 48.3]; window.DUR = 55.575; }
+</script>
+</body></html>

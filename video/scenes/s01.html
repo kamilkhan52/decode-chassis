@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  .title { position:absolute; left:110px; top:118px; font-family:'Source Serif 4', serif; font-weight:700; font-size:86px;
+           color:#fff; line-height:1.05; white-space:nowrap; }
+  .q { position:absolute; left:110px; right:110px; top:236px; font-family:'Source Serif 4', serif; font-weight:600;
+       font-size:50px; line-height:1.2; color:#dfe6f2; min-height:130px; }
+  .boxes { position:absolute; left:0; top:420px; }
+  .lbl { position:absolute; top:800px; width:640px; text-align:center; font-size:38px; font-weight:600; }
+  .lbl.gpu { left:130px; color:var(--orange); } .lbl.ch { left:1150px; color:#6fa8ef; }
+  .sublbl { position:absolute; top:852px; width:640px; text-align:center; font-size:30px; color:#b9c3d6; }
+  .sublbl.gpu { left:130px; } .sublbl.ch { left:1150px; }
+  .price { position:absolute; top:910px; width:640px; text-align:center; font-size:46px; font-weight:600; color:#fff; }
+  .price.gpu { left:130px; } .price.ch { left:1150px; color:#8fc0ff; }
+  .stage.dark .tag { background:rgba(255,255,255,.14); color:#e9edf5; }
+  .vs { position:absolute; left:860px; top:560px; width:200px; text-align:center; font-family:'Source Serif 4', serif;
+        font-weight:700; font-size:110px; color:var(--amber); }
+  .badge { position:absolute; left:1300px; top:392px; width:340px; text-align:center; font-size:30px; font-weight:600;
+           color:#14213D; background:#8fc0ff; border-radius:999px; padding:6px 0; }
+</style></head>
+<body><div class="stage dark">
+  <div class="kicker">Decode chassis · the story so far · December 2026</div>
+  <div class="title" id="title">The decode chassis project</div>
+  <div class="q" id="q">Can a box built only for LLM decode, from parts you could buy or build today, match NVIDIA’s HGX B300 server, for less money?</div>
+
+  <svg class="boxes" width="1920" height="380" viewBox="0 0 1920 380">
+    <!-- B300 server (orange), left -->
+    <g id="gpuBox">
+      <rect x="170" y="20" width="560" height="340" rx="18" fill="rgba(235,104,52,.10)" stroke="#EB6834" stroke-width="5"/>
+      <g id="gpus"></g>
+    </g>
+    <!-- chassis (blue), right -->
+    <g id="chBox">
+      <rect x="1190" y="20" width="560" height="340" rx="18" fill="rgba(42,120,214,.12)" stroke="#2A78D6" stroke-width="5"/>
+      <text id="chQ" x="1470" y="222" text-anchor="middle" font-size="120" font-weight="700" fill="#2A78D6">?</text>
+      <g id="chips"></g><g id="mems"></g>
+    </g>
+    <g id="tokL"></g><g id="tokR"></g>
+  </svg>
+  <div class="badge" id="badge">decode only</div>
+  <div class="vs" id="vs">=&thinsp;?</div>
+
+  <div class="lbl gpu" id="lg">NVIDIA HGX B300</div>
+  <div class="sublbl gpu" id="sg">8 GPUs · 10U · 14 kW</div>
+  <div class="price gpu" id="pg"><span class="num" id="pgn" data-to="425" data-pre="$" data-post="k">$0k</span> <span class="tag est">est, mid</span></div>
+  <div class="lbl ch" id="lc">Decode chassis</div>
+  <div class="sublbl ch" id="sc">memory you can buy · chips you could build</div>
+  <div class="price ch" id="pc">for less money?</div>
+  <div id="progress"></div>
+</div>
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  // 8 B300 GPUs, 4 x 2, each a die with four HBM stacks on each side
+  const g = document.getElementById('gpus');
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) {
+    const x = 200 + c * 130, y = 48 + r * 160;
+    const m = mk('g', { class: 'gpum' }, g);
+    m.style.transformOrigin = (x + 55) + 'px ' + (y + 65) + 'px'; m.style.transformBox = 'view-box';
+    mk('rect', { x: x + 25, y: y + 15, width: 60, height: 100, rx: 6, fill: '#EB6834' }, m);
+    for (let k = 0; k < 4; k++) {
+      mk('rect', { x: x + 4, y: y + 15 + k * 26, width: 16, height: 21, rx: 2, fill: '#f3a27f' }, m);
+      mk('rect', { x: x + 90, y: y + 15 + k * 26, width: 16, height: 21, rx: 2, fill: '#f3a27f' }, m);
+    }
+  }
+  // 24 small chips, 6 x 4, each ringed by GDDR7-style memory devices
+  const ch = document.getElementById('chips'), me = document.getElementById('mems');
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) {
+    const x = 1218 + c * 86, y = 42 + r * 78;
+    const k = mk('rect', { class: 'chip', x: x + 18, y: y + 14, width: 42, height: 38, rx: 4, fill: '#2A78D6' }, ch);
+    k.style.transformOrigin = (x + 39) + 'px ' + (y + 33) + 'px'; k.style.transformBox = 'view-box';
+    const mg = mk('g', { class: 'mem' }, me);
+    for (let j = 0; j < 4; j++) {
+      mk('rect', { x: x + 21 + j * 10, y: y + 2, width: 7, height: 9, fill: '#8fc0ff' }, mg);
+      mk('rect', { x: x + 21 + j * 10, y: y + 55, width: 7, height: 9, fill: '#8fc0ff' }, mg);
+    }
+    mk('rect', { x: x + 6, y: y + 20, width: 9, height: 7, fill: '#8fc0ff' }, mg);
+    mk('rect', { x: x + 6, y: y + 38, width: 9, height: 7, fill: '#8fc0ff' }, mg);
+    mk('rect', { x: x + 63, y: y + 20, width: 9, height: 7, fill: '#8fc0ff' }, mg);
+    mk('rect', { x: x + 63, y: y + 38, width: 9, height: 7, fill: '#8fc0ff' }, mg);
+  }
+  // token streams: small squares leaving each box outward
+  const tl_ = document.getElementById('tokL'), tr_ = document.getElementById('tokR');
+  for (let i = 0; i < 6; i++) {
+    mk('rect', { class: 'tkL', x: 0, y: 0, width: 16, height: 16, rx: 3, fill: '#EB6834' }, tl_);
+    mk('rect', { class: 'tkR', x: 0, y: 0, width: 16, height: 16, rx: 3, fill: '#5ea0f0' }, tr_);
+  }
+})();
+</script>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const slideL = [{ opacity: 0, transform: 'translateX(-520px)' }, { opacity: 1, transform: 'translateX(0)' }];
+  const slideR = [{ opacity: 0, transform: 'translateX(520px)' }, { opacity: 1, transform: 'translateX(0)' }];
+  tl.add('.kicker', { preset: 'fadeRight', at: 0.1, dur: 0.7 })
+    .type('#title', { at: 'c0', dur: 1.5 })
+    .add('#gpuBox', { kf: slideL, at: 'c0+1.0', dur: 1.1 })
+    .add('#chBox', { kf: slideR, at: 'c0+1.5', dur: 1.1 })
+    .add('.gpum', { preset: 'pop', at: 'c0+2.2', dur: 0.45, stagger: 0.09, ease: 'back' })
+    .add('#lg', { preset: 'fadeUp', at: 'c0+2.4', dur: 0.6 })
+    .add('#lc', { preset: 'fadeUp', at: 'c0+2.8', dur: 0.6 })
+    .add('#sg', { preset: 'fadeUp', at: 'c0+3.2', dur: 0.6 })
+    // "The question is simple to state."
+    .add('#vs', { preset: 'pop', at: 'c1+0.2', dur: 0.6, ease: 'back' })
+    .add('#title', { kf: [{ opacity: 1 }, { opacity: 0.55 }], at: 'c1+0.4', dur: 0.8 })
+    .add('#vs', { preset: 'pulse', at: 'c1+1.4', dur: 0.7, fill: 'forwards' })
+    // the question types in with the narration
+    .type('#q', { at: 'c2+0.25', dur: 9.4 })
+    // "a box built only for LLM decode"
+    .add('#badge', { preset: 'fadeDown', at: 'c2+2.0', dur: 0.6, ease: 'back' })
+    // "from parts you could buy or build today"
+    .add('#chQ', { preset: 'fadeOut', at: 'c2+3.3', dur: 0.4 })
+    .add('.chip', { preset: 'pop', at: 'c2+3.4', dur: 0.35, stagger: 0.035, ease: 'back' })
+    .add('.mem', { preset: 'fadeIn', at: 'c2+4.3', dur: 0.3, stagger: 0.03 })
+    .add('#sc', { preset: 'fadeUp', at: 'c2+4.6', dur: 0.6 })
+    // "match NVIDIA's HGX B300 server"
+    .add('#gpuBox', { kf: [{ transform: 'scale(1)' }, { transform: 'scale(1.03)' }, { transform: 'scale(1)' }], at: 'c2+6.6', dur: 0.8, fill: 'forwards' })
+    .add('#lg', { preset: 'pulse', at: 'c2+6.6', dur: 0.8, fill: 'forwards' })
+    .add('#vs', { preset: 'pulse', at: 'c2+7.2', dur: 0.7, fill: 'forwards' })
+    // "for less money"
+    .add('#pg', { preset: 'fadeUp', at: 'c2+9.0', dur: 0.6 })
+    .count('#pgn', { at: 'c2+9.0', dur: 1.0 })
+    .add('#pc', { preset: 'pop', at: 'c2+9.6', dur: 0.6, ease: 'back' });
+  document.getElementById('gpuBox').style.transformOrigin = '450px 190px';
+  // tokens stream out of both boxes once both are complete: chassis first (decode), then the B300 joins
+  const L = Array.from(document.querySelectorAll('.tkL')), R = Array.from(document.querySelectorAll('.tkR'));
+  const stream = (list, t0, x0, x1, y) => (p, t) => list.forEach((r, i) => {
+    if (t < t0) { r.style.opacity = 0; return; }
+    const ph = ((t - t0) * 0.55 + i / list.length) % 1;
+    const age = Math.min(1, (t - t0) / 0.6);
+    r.setAttribute('x', x0 + (x1 - x0) * ph); r.setAttribute('y', y + (i % 2) * 22);
+    r.style.opacity = age * Math.min(1, ph * 5, (1 - ph) * 5);
+  });
+  tl.fn(0, window.DUR, stream(R, tl.T('c2+4.6'), 1760, 1905, 170));
+  tl.fn(0, window.DUR, stream(L, tl.T('c2+6.8'), 150, 0, 170));
+};
+if (!window.CUES.length) { window.CUES = [0.6, 4.925, 7.65]; window.DUR = 19.1; }
+</script>
+</body></html>

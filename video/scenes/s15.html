@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  .hdr { position:absolute; top:236px; font-size:30px; line-height:34px; color:#52514e; }
+  .rule { position:absolute; left:110px; width:1700px; height:2px; background:#c9c8bf; top:314px; }
+  .band { position:absolute; left:100px; width:1720px; height:84px; border-radius:10px; }
+  .nm { position:absolute; left:110px; font-size:34px; font-weight:600; line-height:40px; white-space:nowrap; }
+  .nm .tag { font-size:22px; padding:2px 10px; margin-left:8px; }
+  .pips { position:absolute; left:112px; display:flex; gap:5px; }
+  .pip { width:16px; height:16px; border-radius:3px; }
+  .bar { position:absolute; height:44px; border-radius:3px; }
+  .val { position:absolute; font-size:32px; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .axis { position:absolute; top:322px; width:2px; height:530px; background:#c9c8bf; }
+  .fab { position:absolute; left:1150px; width:420px; font-size:30px; line-height:36px; display:flex; align-items:center; }
+  .fab svg { flex:none; margin-right:12px; }
+  .fab2 { position:absolute; left:1202px; font-size:30px; line-height:36px; font-weight:600; white-space:nowrap; }
+  .mt { position:absolute; left:1590px; width:150px; text-align:center; font-size:44px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .hlbox { position:absolute; left:1596px; width:138px; height:70px; border-radius:12px; border:4px solid var(--amber); background:rgba(233,162,59,.12); }
+  .sep { position:absolute; left:110px; width:1700px; top:676px; border-top:2px dashed #c9c8bf; }
+  .note { position:absolute; left:110px; right:110px; top:878px; font-size:32px; color:var(--ink); font-weight:500; }
+  .note .tag { font-size:22px; }
+  .g9 { position:absolute; left:1748px; display:grid; grid-template-columns:repeat(3,16px); gap:4px; }
+  .g9 i { width:16px; height:16px; background:var(--hbm); border-radius:2px; display:block; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">Paradigm · the shared pattern</div>
+  <div class="headline" id="h1">Hyperscaler pattern: big HBM chips, wired directly in small groups</div>
+
+  <div class="hdr" id="hd0" style="left:110px">Chip</div>
+  <div class="hdr" id="hd1" style="left:410px">Memory bandwidth<br>per chip (TB/s)</div>
+  <div class="hdr" id="hd2" style="left:790px">Memory capacity<br>per chip (GB)</div>
+  <div class="hdr" id="hd3" style="left:1150px">Chip-to-chip fabric<br>&nbsp;</div>
+  <div class="hdr" id="hd4" style="left:1580px">Chips to match<br>one HGX B300</div>
+  <div class="rule" id="rule"></div>
+  <div class="axis" style="left:406px" id="ax1"></div>
+  <div class="axis" style="left:786px" id="ax2"></div>
+  <div class="sep" id="sep"></div>
+  <div id="rows"></div>
+
+  <div class="note" id="n1">Few, big chips: 2.9 to 12.3 TB/s and 103 to 288 GB of HBM each <span class="tag vendor">vendor spec</span> <span class="tag model">model</span></div>
+  <div class="note" id="n2">“Direct” covers groups of 4 to 64 chips; above that, every vendor adds switches <span class="tag vendor">vendor spec</span></div>
+  <div class="note" id="n3">64 TB/s ÷ TB/s per chip: about 9 Ironwood or Maia chips; our boxes hold 9 <span class="tag est">derived</span></div>
+  <div class="note" id="n4">Not a new kind of machine: <span id="n4b">the hyperscaler accelerator shape</span><span id="n4c">, sized for decode <span class="tag model">model</span></span></div>
+
+  <div class="src">[vendor spec] data/accelerators_public.yaml · [model] ours: results/EXP43/v57_refine.json, EXP54/partB.json · [derived] 64 TB/s ÷ TB/s per chip · deck para_pattern</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const $ = (id) => document.getElementById(id);
+  const rowsEl = $('rows');
+  const R = [
+    { nm: 'B300 GPU', c: '#EB6834', cl: '#fadccd', tc: '#c4521f', tbs: 8, dec: 1, gb: 288, st: 8, fab: 'switched (NVSwitch)', sw: true, m: 8, mdec: 0 },
+    { nm: 'Trainium2', c: '#1F8A84', cl: '#cde8e6', tc: '#1F8A84', tbs: 2.9, dec: 1, gb: 103, st: 4, fab: 'direct 4×4 torus', f2: '→ Trainium3: a switch', f2c: '#c23b3a', m: 22.1, mdec: 1 },
+    { nm: 'Ironwood', c: '#1F8A84', cl: '#cde8e6', tc: '#1F8A84', tbs: 7.37, dec: 2, gb: 192, st: 8, fab: 'direct 3-D torus', f2: '+ optical switches', f2c: '#a86a12', m: 8.7, mdec: 1 },
+    { nm: 'Maia 200', c: '#1F8A84', cl: '#cde8e6', tc: '#1F8A84', tbs: 7, dec: 0, gb: 216, st: 6, fab: 'direct quad', f2: '+ Ethernet switches', f2c: '#a86a12', m: 9.1, mdec: 1 },
+    { nm: 'Ours, HBM3E', c: '#A23B8C', cl: '#e8cfe1', tc: '#A23B8C', tbs: 8.19, dec: 2, gb: 192, st: 8, fab: 'direct 3×3 torus, no switch', m: 7.8, mdec: 1, ours: true },
+    { nm: 'Ours, HBM4', c: '#A23B8C', cl: '#e8cfe1', tc: '#A23B8C', tbs: 12.29, dec: 2, gb: 144, st: 6, fab: 'direct 3×3 torus, no switch', m: 5.2, mdec: 1, ours: true },
+  ];
+  const Y0 = 328, RH = 88, KT = 22, KG = 0.9;
+  const icon = (sw, col) => sw
+    ? `<svg width="40" height="40" viewBox="0 0 40 40"><g stroke="#52514e" stroke-width="2.5"><line x1="6" y1="6" x2="34" y2="34"/><line x1="34" y1="6" x2="6" y2="34"/></g>
+       <rect x="12" y="12" width="16" height="16" rx="3" fill="#d4d3cb" stroke="#52514e" stroke-width="2.5"/>${[[6, 6], [34, 6], [6, 34], [34, 34]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="${col}"/>`).join('')}</svg>`
+    : `<svg width="40" height="40" viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" fill="none" stroke="#52514e" stroke-width="2.5"/>${[[7, 7], [33, 7], [7, 33], [33, 33]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="${col}"/>`).join('')}</svg>`;
+  R.forEach((r, i) => {
+    const y = Y0 + i * RH, mid = y + RH / 2;
+    const h = (cls, style, inner, id) => { const d = document.createElement('div'); d.className = cls; d.setAttribute('style', style); if (id) d.id = id; d.innerHTML = inner || ''; rowsEl.appendChild(d); return d; };
+    r.band = h('band', `top:${mid - 42}px;background:${r.cl};opacity:0`);
+    r.nmEl = h('nm', `top:${y + 8}px;color:${r.tc}`, r.nm);
+    r.pips = h('pips', `top:${y + 56}px`, Array.from({ length: r.st }, () => `<span class="pip" style="background:${r.cl};border:2px solid ${r.c}"></span>`).join(''));
+    r.b1 = h('bar origin-left', `left:408px;top:${mid - 22}px;width:${r.tbs * KT}px;background:${r.c}`);
+    r.v1 = h('val', `left:${420 + r.tbs * KT}px;top:${mid - 20}px`, '0');
+    r.b2 = h('bar origin-left', `left:788px;top:${mid - 22}px;width:${r.gb * KG}px;background:${r.c}`);
+    r.v2 = h('val', `left:${800 + r.gb * KG}px;top:${mid - 20}px`, '0');
+    const two = !!r.f2;
+    r.fab = h('fab', `top:${two ? y + 6 : mid - 20}px`, icon(r.sw, r.c) + `<span style="color:${r.sw ? '#52514e' : 'var(--ink)'}">${r.fab}</span>`);
+    if (two) r.fab2El = h('fab2', `top:${y + 44}px;color:${r.f2c}`, r.f2);
+    r.mt = h('mt', `top:${mid - 28}px;color:${r.tc}`, '0');
+    if (r.ours) r.g9 = h('g9', `top:${mid - 28}px`, '<i></i>'.repeat(9));
+  });
+  const hl = [2, 3].map((i) => { const d = document.createElement('div'); d.className = 'hlbox'; d.style.top = (Y0 + i * RH + RH / 2 - 35) + 'px'; rowsEl.appendChild(d); return d; });
+
+  // ---- c0: frame ----------------------------------------------------------------------------------------
+  tl.add('.kicker', { preset: 'fadeRight', at: 0.1, dur: 0.6 })
+    .add('#h1', { preset: 'fadeUp', at: 'c0', dur: 0.8 })
+    .add('#hd0, #hd1, #hd2', { preset: 'fadeIn', at: 'c0+0.8', dur: 0.5, stagger: 0.2 })
+    .add('#rule', { preset: 'growX', at: 'c0+0.8', dur: 0.8 })
+    .add('#ax1, #ax2', { preset: 'fadeIn', at: 'c0+1.2', dur: 0.5 })
+    .add('.src', { preset: 'fadeIn', at: 'c0+1.4', dur: 0.8 })
+    .add('#sep', { preset: 'wipeRight', at: 'c0+2.6', dur: 0.6 });
+  $('rule').classList.add('origin-left');
+  R.forEach((r, i) => {
+    tl.add(r.nmEl, { preset: 'fadeRight', at: tl.T('c0+1.0') + i * 0.3, dur: 0.5 });
+    tl.add(r.pips.children, { preset: 'pop', at: tl.T('c1+0.9') + i * 0.25, dur: 0.3, stagger: 0.04, ease: 'back' });
+    // ---- c1: bandwidth then capacity bars --------------------------------------------------------------
+    // QA 13 Dec: capacity grows with the stacks ("several HBM stacks", ~6 s), bandwidth when "three to twelve
+    // terabytes per second" is said (~8.4 s)
+    tl.add(r.b1, { preset: 'growX', at: tl.T('c1+3.9') + i * 0.25, dur: 0.8 })
+      .add(r.v1, { preset: 'fadeIn', at: tl.T('c1+4.0') + i * 0.25, dur: 0.3 })
+      .count(r.v1, { to: r.tbs, dec: r.dec, at: tl.T('c1+4.0') + i * 0.25, dur: 0.9 })
+      .add(r.b2, { preset: 'growX', at: tl.T('c1+1.4') + i * 0.25, dur: 0.8 })
+      .add(r.v2, { preset: 'fadeIn', at: tl.T('c1+1.5') + i * 0.25, dur: 0.3 })
+      .count(r.v2, { to: r.gb, at: tl.T('c1+1.5') + i * 0.25, dur: 0.9 });
+    // ---- c2: fabric ------------------------------------------------------------------------------------
+    tl.add(r.fab, { preset: 'fadeLeft', at: tl.T('c2+0.4') + i * 0.45, dur: 0.5 });
+    // ---- c3: chips to match ----------------------------------------------------------------------------
+    tl.add(r.mt, { preset: 'fadeIn', at: tl.T('c3+0.5') + i * 0.35, dur: 0.3 })
+      .count(r.mt, { to: r.m, dec: r.mdec, at: tl.T('c3+0.5') + i * 0.35, dur: 1.0 });
+    if (r.g9) tl.add(r.g9.children, { preset: 'pop', at: tl.T('c3+6.0') + (i - 4) * 0.3, dur: 0.3, stagger: 0.05, ease: 'back' });
+    // ---- c4: the shape; B300 steps back, hyperscalers and ours light up ------------------------------------
+    if (i === 0) tl.add([r.nmEl, r.pips, r.b1, r.v1, r.b2, r.v2, r.fab, r.mt], { preset: 'dim', at: 'c4+0.3', dur: 0.8, fill: 'forwards' });
+    else tl.add(r.band, { kf: [{ opacity: 0 }, { opacity: r.ours ? 0.75 : 0.45 }], at: tl.T('c4+0.5') + (r.ours ? 0.9 : 0), dur: 0.7 });
+  });
+  tl.add('#hd3', { preset: 'fadeIn', at: 'c2', dur: 0.5 })
+    .add(R[2].fab2El, { preset: 'fadeLeft', at: 'c2+2.4', dur: 0.5 })
+    .add(R[3].fab2El, { preset: 'fadeLeft', at: 'c2+2.8', dur: 0.5 })
+    .add(R[1].fab2El, { preset: 'fadeLeft', at: 'c2+6.7', dur: 0.6 })
+    .add(R[1].fab2El, { preset: 'pulse', at: 'c2+7.5', dur: 0.6, fill: 'forwards' })
+    .add('#hd4', { preset: 'fadeIn', at: 'c3', dur: 0.5 })
+    .add(hl, { preset: 'scaleIn', at: 'c3+3.6', dur: 0.6, stagger: 0.25 });
+  // rotating note line under the table
+  const notes = [['#n1', 'c1+5.6', 'c2+2.8'], ['#n2', 'c2+3.4', 'c3+2.8'], ['#n3', 'c3+3.2', 'c4+0.2'], ['#n4', 'c4+0.6', null]];
+  notes.forEach(([id, a, b]) => { tl.add(id, { preset: 'fadeUp', at: a, dur: 0.6 }); if (b) tl.add(id, { preset: 'fadeOut', at: b, dur: 0.4, fill: 'forwards' }); });
+  // the B300 match value stays readable after the dim; ours pulse at the end
+  // QA 13 Dec: line 4 builds in three beats instead of one ("not a new kind of machine" / "the hyperscaler
+  // accelerator shape" / "sized for decode"), so the last 6 s are not still
+  tl.add('#n4b', { preset: 'fadeIn', at: 'c4+3.2', dur: 0.5 })
+    .add('#n4c', { preset: 'fadeIn', at: 'c4+5.6', dur: 0.5 })
+    .add([R[2].band, R[3].band, R[1].band], { kf: [{ opacity: 0.45 }, { opacity: 0.9 }, { opacity: 0.45 }], at: 'c4+3.3', dur: 1.0, fill: 'forwards' })
+    .add('.g9', { preset: 'pulse', at: 'c4+5.7', dur: 0.8, fill: 'forwards' })
+    .add([R[4].mt, R[5].mt], { preset: 'pulse', at: 'c4+5.7', dur: 0.8, fill: 'forwards' });
+};
+// fallback cues for preview without narration
+if (!window.CUES.length) { window.CUES = [0.6, 4.2, 11.575, 20.95, 30.0]; window.DUR = 38.475; }
+</script>
+</body></html>

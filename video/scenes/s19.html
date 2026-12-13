@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  .box { position:absolute; top:300px; height:80px; border-radius:12px; color:#fff; font-size:30px; font-weight:600;
+         display:flex; align-items:center; justify-content:center; }
+  #draft { left:110px; width:262px; background:#7b8794; text-align:center; }
+  #big { left:400px; width:500px; background:var(--ink); }
+  .tok { position:absolute; top:460px; height:58px; line-height:52px; padding:0 14px; border-radius:9px; font-family:'IBM Plex Mono', monospace;
+         font-weight:600; font-size:30px; border:3px solid #c9c8bf; background:#ecebe5; color:var(--ink); white-space:nowrap; }
+  .tok.d { background:#fff; border:3px dashed #7b8794; color:#52514e; }
+  #scan { position:absolute; left:362px; top:450px; width:286px; height:78px; border:3px solid var(--ink); border-radius:14px; background:rgba(20,33,61,.07); }
+  .mark { position:absolute; top:528px; width:60px; text-align:center; font-size:38px; font-weight:700; }
+  .stat { position:absolute; left:110px; font-size:30px; color:var(--ink); }
+  .ptitle { position:absolute; font-size:30px; font-weight:600; color:var(--ink); }
+  .rlbl { position:absolute; font-size:30px; font-weight:600; }
+  .bar { position:absolute; height:50px; border-radius:4px; }
+  .hatchO { background:repeating-linear-gradient(135deg, #fadccd 0 8px, #fff 8px 16px); border:2px solid var(--orange); }
+  .hatchP { background:repeating-linear-gradient(135deg, #e8cfe1 0 8px, #fff 8px 16px); border:2px solid var(--hbm); }
+  .val { position:absolute; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:30px; white-space:nowrap; }
+  .inbar { position:absolute; font-size:30px; font-weight:700; color:#fff; white-space:nowrap; }
+  .boost { background:repeating-linear-gradient(90deg, #EB6834 0 22px, #f08a5e 22px 30px); }
+  .stamp { position:absolute; border:4px solid var(--violet); color:var(--violet); font-size:30px; font-weight:700; padding:2px 16px;
+           border-radius:8px; transform:rotate(-4deg); background:rgba(255,255,255,.85); }
+  .concl { position:absolute; left:980px; top:820px; width:830px; padding:18px 26px; }
+  .concl p { font-size:30px; }
+  .note { position:absolute; font-size:30px; color:var(--muted); }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">Two more things in the final numbers</div>
+  <div class="headline" id="h1">Drafts on both sides; the B300 keeps its edge over our model: 1.55× on R1, 1.33–1.55× on Qwen</div>
+
+  <div id="L" style="position:absolute;left:0;top:0;width:1920px;height:1080px">
+  <!-- left: speculative decoding -->
+  <div class="box" id="draft">small draft model</div>
+  <div class="box" id="big">full model · one step</div>
+  <svg style="position:absolute;left:0;top:0" width="1000" height="700" viewBox="0 0 1000 700">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#14213D"/></marker></defs>
+    <line class="vline" x1="431" y1="382" x2="431" y2="446" stroke="#14213D" stroke-width="4" marker-end="url(#ah)"/>
+    <line class="vline" x1="523" y1="382" x2="523" y2="446" stroke="#14213D" stroke-width="4" marker-end="url(#ah)"/>
+    <line class="vline" x1="597" y1="382" x2="597" y2="446" stroke="#14213D" stroke-width="4" marker-end="url(#ah)"/>
+  </svg>
+  <div id="scan"></div>
+  <div class="tok ctx" style="left:150px">for</div>
+  <div class="tok ctx" style="left:242px">i</div>
+  <div class="tok ctx" style="left:298px">in</div>
+  <div class="tok d" id="d1" style="left:372px">range</div>
+  <div class="tok d" id="d2" style="left:500px">(</div>
+  <div class="tok d" id="d3" style="left:556px">len</div>
+  <div class="tok" id="own" style="left:556px; background:#fff; border-color:var(--ink)">n</div>
+  <div class="mark" id="m1" style="left:401px; color:var(--green)">✓</div>
+  <div class="mark" id="m2" style="left:493px; color:var(--green)">✓</div>
+  <div class="mark" id="m3" style="left:567px; color:var(--red)">✗</div>
+  <div class="stat" id="st1" style="top:585px">One step → <b>3 tokens</b> (2 drafts kept + 1 of its own)</div>
+  <div class="stat" id="st2" style="top:628px; color:var(--muted)">Measured runs: 2.3–2.7 tokens per step <span class="tag measured">benchmark</span></div>
+
+  <div class="ptitle" id="pt" style="left:110px; top:690px">Qwen3 coding · tokens/s per server <span class="tag model">model</span></div>
+  <div class="rlbl" id="lb1" style="left:110px; top:744px; color:var(--orange)">HGX B300</div>
+  <div class="rlbl" id="lb2" style="left:110px; top:824px; color:var(--hbm)">HBM4 per chip</div>
+  <div class="bar" id="bWith" style="left:330px; top:740px; background:var(--orange)"></div>
+  <div class="bar hatchO" id="bRange" style="top:740px"></div>
+  <div class="bar" id="bWo" style="left:330px; top:740px; border:3px dashed #14213D; background:rgba(255,255,255,.0)"></div>
+  <div class="bar" id="hWith" style="left:330px; top:820px; background:var(--hbm-l); border:2px solid var(--hbm)"></div>
+  <div class="bar" id="hWo" style="left:330px; top:820px; border:3px dashed #14213D"></div>
+  <div class="val" id="v1" style="top:748px; color:var(--orange)">39.7k</div>
+  <div class="val" id="v2" style="top:828px; color:var(--hbm)">32.6k</div>
+  <div class="inbar" id="g1" style="top:747px">×1.8–2.1</div>
+  <div class="inbar" id="g2" style="top:827px; color:var(--hbm)"></div>
+  <div class="note" id="leg" style="left:110px; top:885px">dashed: no drafts · solid: drafts, acceptance 0.6</div>
+  </div>
+
+  <!-- right: B300 measured vs our model -->
+  <div class="ptitle" id="rt" style="left:980px; top:300px; font-size:34px">The B300’s measured edge over our model</div>
+  <div class="rlbl" id="rl1" style="left:980px; top:372px; color:var(--ink)">DeepSeek-R1 · tokens/s per server <span class="tag measured">benchmark</span></div>
+  <div class="bar" id="rMod" style="left:1000px; top:424px; background:var(--orange-l); border:2px solid var(--orange)"></div>
+  <div class="bar boost" id="rBoost" style="top:424px"></div>
+  <div class="inbar" id="rModLbl" style="left:1016px; top:431px; color:#a8461f">our model 29.3k</div>
+  <div class="inbar" id="rBoostLbl" style="top:431px">×1.55</div>
+  <div class="val" id="rVal" style="top:432px; color:var(--orange)">45,281</div>
+  <div class="note" id="rNote" style="left:980px; top:488px">measured ÷ model = 1.546, credited to the B300 only</div>
+
+  <div class="rlbl" id="rl2" style="left:980px; top:572px; color:var(--ink)">Qwen3-235B · tokens/s per server, no drafts <span class="tag model">model</span></div>
+  <div class="bar" id="qMod" style="left:1000px; top:624px; background:var(--orange-l); border:2px solid var(--orange)"></div>
+  <div class="bar boost" id="qBoost" style="top:624px"></div>
+  <div class="bar hatchO" id="qRange" style="top:624px"></div>
+  <div class="inbar" id="qModLbl" style="left:1016px; top:631px; color:#a8461f">model 19.8k</div>
+  <div class="val" id="qVal" style="top:632px; color:var(--orange)">26.4k–30.7k</div>
+  <div class="val" id="q133" style="top:682px; color:var(--orange); font-size:30px">×1.33</div>
+  <div class="val" id="q155" style="top:682px; color:var(--orange); font-size:30px">×1.55</div>
+  <div class="stamp" id="stamp" style="left:1420px; top:735px">neither end preferred</div>
+
+  <div class="card hbm concl" id="concl"><p><b>Qwen3, HBM4 per chip vs B300 = 1:</b> 0.83–0.97 chat, 0.92–1.08 coding <span class="tag sim">model × sim</span></p></div>
+
+  <div class="src">[model] EXP53, S1/gpu_ref_v2 · [benchmark] InferenceX, EXP59 · 29.3k = 45,281 ÷ 1.546; 19.8k = 8 × 2,479/GPU · deck “speculation”, “b300_check”</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const $ = (id) => document.getElementById(id), T = tl.T;
+  const E3 = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  function vis(el, a, b, f) { f = f || 0.4;
+    tl.fn(0, 0, (p, t) => { const A = T(a), B = b === undefined ? 1e9 : T(b); let o = E3((t - A) / f); if (t > B) o = 1 - E3((t - B) / f); el.style.opacity = o; }); }
+
+  // the left block starts centred and slides left when the B300 panel arrives
+  tl.fn('c3-0.9', 1.1, (p) => { const x = Math.min(1, p), e = x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; $('L').style.transform = `translateX(${445 * (1 - e)}px)`; });
+  tl.add('.kicker', { preset: 'fadeRight', at: 0.1, dur: 0.6 })
+    .add('#h1', { preset: 'fadeUp', at: 'c0', dur: 0.8 })
+    .add('#draft', { preset: 'pop', at: 'c0+0.8', dur: 0.5, ease: 'back' })
+    .add('#big', { preset: 'pop', at: 'c0+1.2', dur: 0.5, ease: 'back' })
+    .add('.ctx', { preset: 'fadeUp', at: 'c0+1.8', dur: 0.4, stagger: 0.15 });
+
+  // ---- c1 (QA 13 Dec: +1.2 s / +1.0 s to the spoken phrases): draft guesses three tokens, the full model checks them in one step ----
+  ['d1', 'd2', 'd3'].forEach((id, i) => {
+    const el = $(id), cx = el.offsetLeft + el.offsetWidth / 2;  // fly from the draft box centre (x 241)
+    tl.add(el, { kf: [{ opacity: 0, transform: `translate(${241 - cx}px,-110px) scale(.5)` }, { opacity: 1, transform: 'translate(0,0) scale(1)' }],
+      at: T('c1+2.6') + i * 0.6, dur: 0.55 });
+  });
+  tl.add('#draft', { preset: 'pulse', at: 'c1+2.5', dur: 0.5, fill: 'none' })
+    .add('#draft', { preset: 'pulse', at: 'c1+3.1', dur: 0.5, fill: 'none' })
+    .add('#draft', { preset: 'pulse', at: 'c1+3.7', dur: 0.5, fill: 'none' });
+  vis($('scan'), 'c1+5.6', 'c1+7.6');
+  tl.draw('.vline', { at: 'c1+5.7', dur: 0.5 });
+  document.querySelectorAll('.vline').forEach((l) => vis(l, 'c1+5.7', 'c1+7.6', 0.15));
+  tl.add('#big', { preset: 'pulse', at: 'c1+5.6', dur: 0.6, fill: 'none' })
+    .add('#m1', { preset: 'pop', at: 'c1+6.6', dur: 0.4, ease: 'back' })
+    .add('#m2', { preset: 'pop', at: 'c1+6.9', dur: 0.4, ease: 'back' })
+    .add('#m3', { preset: 'pop', at: 'c1+7.2', dur: 0.4, ease: 'back' });
+  // accepted drafts turn solid green; rejected one drops away; the model's own token arrives
+  tl.fn(0, 0, (p, t) => {
+    const ok = t >= T('c1+6.7');
+    ['d1', 'd2'].forEach((id, i) => { const e = $(id), on = t >= T('c1+6.7') + i * 0.3;
+      e.style.borderStyle = on ? 'solid' : 'dashed'; e.style.borderColor = on ? '#2E8B57' : '#7b8794';
+      e.style.background = on ? '#d3ecdd' : '#fff'; e.style.color = on ? '#14213D' : '#52514e'; });
+  });
+  tl.add('#d3', { kf: [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(50px)' }], at: 'c1+7.7', dur: 0.5, fill: 'forwards' })
+    .add('#m3', { kf: [{ opacity: 1 }, { opacity: 0 }], at: 'c1+7.7', dur: 0.4, fill: 'forwards' })
+    .add('#own', { kf: [{ opacity: 0, transform: 'translateY(-130px)' }, { opacity: 1, transform: 'translateY(0)' }], at: 'c1+7.8', dur: 0.6, ease: 'back' })
+    .add('#st1', { preset: 'fadeUp', at: 'c1+8.4', dur: 0.5 });
+
+  // ---- c2: both sides use it; measured tokens per step; Qwen3 coding bars ----
+  const PX = 420 / 84.184;   // px per thousand tokens/s
+  const W = (k) => k * PX;
+  tl.add('#st2', { preset: 'fadeUp', at: 'c2+0.1', dur: 0.5 })
+    .add('#pt', { preset: 'fadeUp', at: 'c2+0.3', dur: 0.5 })
+    .add('#lb1, #lb2', { preset: 'fadeRight', at: 'c2+0.4', dur: 0.5, stagger: 0.2 })
+    .add('#leg', { preset: 'fadeIn', at: 'c2+1.2', dur: 0.5 });
+  tl.fn('c2+0.6', 0.9, (p) => { const w = W(39.717) * E3(p); $('bWo').style.width = w + 'px'; $('bWo').style.opacity = p > 0 ? 1 : 0; $('v1').style.left = (340 + w) + 'px'; });
+  tl.fn('c2+0.9', 0.9, (p) => { const w = W(32.609) * E3(p); $('hWo').style.width = w + 'px'; $('hWo').style.opacity = p > 0 ? 1 : 0; $('v2').style.left = (340 + w) + 'px'; });
+  tl.add('#v1', { preset: 'fadeIn', at: 'c2+0.7', dur: 0.3 }).add('#v2', { preset: 'fadeIn', at: 'c2+1.0', dur: 0.3 });
+  tl.count('#v1', { from: 0, to: 39.7, at: 'c2+0.6', dur: 0.9, dec: 1, post: 'k' })
+    .count('#v2', { from: 0, to: 32.6, at: 'c2+0.9', dur: 0.9, dec: 1, post: 'k' });
+  // with drafts: B300 to 72k solid and 84.2k hatched; HBM4 to 41.9k
+  tl.fn('c2+1.8', 1.3, (p, t) => {
+    const e = E3(p), wB = W(39.717) + (W(72.0) - W(39.717)) * e, wR = (W(84.184) - W(72.0)) * e, wH = W(32.609) + (W(41.924) - W(32.609)) * e;
+    $('bWith').style.width = wB + 'px'; $('bRange').style.left = (330 + wB) + 'px'; $('bRange').style.width = wR + 'px';
+    $('hWith').style.width = wH + 'px';
+    if (t >= T('c2+1.8')) { $('v1').style.left = (340 + wB + wR) + 'px'; $('v2').style.left = (340 + wH) + 'px'; }
+    $('bRange').style.opacity = t < T('c2+1.8') ? 0 : 1; $('bWith').style.opacity = $('hWith').style.opacity = t < T('c2+1.8') ? 0 : 1;
+  });
+  tl.fn('c2+1.8', 1.3, (p, t) => {
+    if (t < T('c2+1.8')) return;
+    $('v1').textContent = p < 1 ? (39.7 + (84.2 - 39.7) * E3(p)).toFixed(1) + 'k' : '72k–84.2k';
+    $('v2').textContent = (32.6 + (41.9 - 32.6) * E3(p)).toFixed(1) + 'k';
+  });
+  $('g1').style.left = (330 + W(39.717) + 12) + 'px';
+  $('g2').style.left = (340 + W(41.924) + 104) + 'px'; $('g2').textContent = '×1.29';
+  tl.add('#g1, #g2', { preset: 'fadeIn', at: 'c2+3.1', dur: 0.5, stagger: 0.3 });
+
+  // ---- c3/c4: DeepSeek-R1, our model of the B300 vs measured ----
+  const RPX = 640 / 45.281, RW = (k) => k * RPX, RM = 45.281 / 1.546;
+  tl.add('#rt', { preset: 'fadeUp', at: 'c3', dur: 0.6 })
+    .add('#rl1', { preset: 'fadeUp', at: 'c3+0.4', dur: 0.5 });
+  tl.fn('c3+0.8', 1.0, (p) => { $('rMod').style.width = RW(RM) * E3(p) + 'px'; $('rMod').style.opacity = p > 0 ? 1 : 0; });
+  tl.add('#rModLbl', { preset: 'fadeIn', at: 'c3+1.4', dur: 0.4 });
+  tl.fn('c3+2.2', 1.4, (p, t) => {
+    const w = (RW(45.281) - RW(RM)) * E3(p);
+    $('rBoost').style.left = (1000 + RW(RM)) + 'px'; $('rBoost').style.width = w + 'px';
+    $('rVal').style.left = (1012 + RW(RM) + w) + 'px';
+    $('rVal').textContent = Math.round((RM + (45.281 - RM) * E3(p)) * 1000).toLocaleString('en-US');
+    $('rVal').style.opacity = t < T('c3+2.2') ? 0 : 1;
+  });
+  // the booster stripes run once it is on
+  tl.fn(0, 0, (p, t) => { const s = Math.max(0, t - T('c3+2.2')) * 70; $('rBoost').style.backgroundPosition = s + 'px 0'; $('qBoost').style.backgroundPosition = s + 'px 0'; });
+  $('rBoostLbl').style.left = (1000 + RW(RM) + (RW(45.281) - RW(RM)) / 2 - 42) + 'px';
+  tl.add('#rBoostLbl', { preset: 'pop', at: 'c4+0.2', dur: 0.5, ease: 'back' })
+    .add('#rBoost', { kf: [{ filter: 'brightness(1)' }, { filter: 'brightness(1.25)' }, { filter: 'brightness(1)' }], at: 'c4+0.2', dur: 0.8, fill: 'none' })
+    .add('#rNote', { preset: 'fadeUp', at: 'c4+1.4', dur: 0.5 });
+
+  // ---- c5: Qwen models, a range 1.33-1.55 ----
+  const QM = 8 * 2.479;
+  tl.add('#rl2', { preset: 'fadeUp', at: 'c5', dur: 0.5 });
+  tl.fn('c5+0.4', 0.9, (p) => { $('qMod').style.width = RW(QM) * E3(p) + 'px'; $('qMod').style.opacity = p > 0 ? 1 : 0; });
+  tl.add('#qModLbl', { preset: 'fadeIn', at: 'c5+0.9', dur: 0.4 });
+  tl.fn('c5+1.6', 1.0, (p, t) => {
+    const w = (RW(QM * 1.33) - RW(QM)) * E3(p);
+    $('qBoost').style.left = (1000 + RW(QM)) + 'px'; $('qBoost').style.width = w + 'px';
+  });
+  tl.fn('c5+2.7', 1.0, (p, t) => {
+    const x0 = 1000 + RW(QM * 1.33), w = (RW(3.832 * 8) - RW(QM * 1.33)) * E3(p);
+    $('qRange').style.left = x0 + 'px'; $('qRange').style.width = w + 'px'; $('qRange').style.opacity = t < T('c5+2.7') ? 0 : 1;
+  });
+  $('q133').style.left = (1000 + RW(QM * 1.33) - 96) + 'px';
+  $('q155').style.left = (1000 + RW(3.832 * 8) + 4) + 'px';
+  $('qVal').style.left = (1016 + RW(3.832 * 8)) + 'px';
+  tl.add('#q133', { preset: 'fadeDown', at: 'c5+2.5', dur: 0.4 })
+    .add('#q155', { preset: 'fadeDown', at: 'c5+3.6', dur: 0.4 })
+    .add('#qVal', { preset: 'fadeIn', at: 'c5+3.6', dur: 0.5 })
+    .add('#stamp', { kf: [{ opacity: 0, transform: 'rotate(-4deg) scale(1.6)' }, { opacity: 1, transform: 'rotate(-4deg) scale(1)' }], at: 'c5+4.6', dur: 0.4, ease: 'back' })
+    .add('#qRange, #bRange', { kf: [{ filter: 'brightness(1)' }, { filter: 'brightness(.85)' }, { filter: 'brightness(1)' }], at: 'c5+4.8', dur: 0.9, fill: 'none' })
+    .add('#concl', { preset: 'fadeUp', at: 'c5+5.6', dur: 0.6 });
+};
+if (!window.CUES.length) { window.CUES = [0.6, 3.725, 12.2, 16.2, 20.725, 24.8]; window.DUR = 33.45; }
+</script>
+</body></html>

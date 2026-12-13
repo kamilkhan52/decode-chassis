@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  .basis { position:absolute; top:206px; left:110px; display:flex; gap:16px; }
+  .chip { font-size:30px; font-weight:600; padding:4px 20px; border-radius:999px; background:#eceae2; color:#3d3c37; }
+  .lbl { position:absolute; left:110px; width:530px; text-align:right; font-size:32px; font-weight:500; color:var(--ink);
+         height:44px; line-height:44px; }
+  .lbl.gpu { color:var(--orange); font-weight:600; }
+  .seg { position:absolute; height:44px; }
+  .o { background:var(--orange); }
+  .p { background:var(--hbm); }
+  .ph { background:repeating-linear-gradient(135deg, rgba(162,59,140,.75) 0 5px, rgba(162,59,140,.18) 5px 13px); }
+  .est { background:rgba(162,59,140,.30); border:3px dashed var(--hbm); }
+  .ghost { border:3px dashed rgba(162,59,140,.55); background:transparent; }
+  .gap { background:rgba(227,73,72,.14); border:2px dashed rgba(227,73,72,.6); }
+  .val { position:absolute; font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:32px; color:var(--ink);
+         height:44px; line-height:44px; white-space:nowrap; }
+  .sub { position:absolute; left:670px; font-size:30px; color:var(--muted); white-space:nowrap; background:var(--bg); padding-right:10px; }
+  .pill { position:absolute; font-size:30px; font-weight:700; padding:0 18px; border-radius:10px; height:44px; line-height:44px; }
+  .loss { color:#fff; background:var(--red); }
+  .even { color:var(--ink); background:#fff; border:3px solid var(--ink); line-height:38px; }
+  .open { color:#fff; background:var(--amber); }
+  .tick { position:absolute; width:0; border-left:5px dashed var(--orange); }
+  .axis { position:absolute; left:670px; top:870px; width:1100px; height:2px; background:#c3c2b7; }
+  .tl { position:absolute; top:880px; font-size:30px; color:var(--muted); transform:translateX(-50%); }
+  .tl.b { color:var(--orange); font-weight:700; }
+  #parity { position:absolute; left:1188px; top:252px; width:0; height:618px; border-left:4px dashed #52514e; }
+  .note { position:absolute; left:110px; top:944px; font-size:30px; color:var(--body); white-space:nowrap; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">The answer by model · vs the HGX B300</div>
+  <div class="headline" id="h1">Behind on DeepSeek-R1, about even on Qwen3, Llama still open</div>
+
+  <div class="basis">
+    <span class="chip">per four-year $</span><span class="chip">real traffic</span>
+    <span class="chip">drafts on both sides</span><span class="chip">seller’s margin 0.5</span>
+  </div>
+
+  <!-- axis: x0 = 670 px, 520 px per 1.0 (B300 = 1 at 1190) -->
+  <div class="axis" id="axis"></div>
+  <div class="tl" style="left:670px">0</div><div class="tl" style="left:930px">0.5</div>
+  <div class="tl b" style="left:1190px">B300 = 1</div><div class="tl" style="left:1450px">1.5</div>
+  <div id="parity"></div>
+
+  <!-- B300 -->
+  <div class="lbl gpu" id="lB" style="top:270px">HGX B300</div>
+  <div class="seg o origin-left" id="bB" style="top:270px;left:670px;width:520px"></div>
+  <div class="val" id="vB" style="top:270px;left:1210px">1.00 <span style="font-family:'IBM Plex Sans',sans-serif;font-weight:500;color:var(--muted)">· reference</span></div>
+  <div class="seg origin-left" id="bBx" style="top:270px;left:1190px;width:286px;background:repeating-linear-gradient(135deg, rgba(235,104,52,.9) 0 5px, rgba(235,104,52,.2) 5px 13px)"></div>
+  <div class="val" id="vBx" style="top:270px;left:1496px;color:var(--orange)">× 1.55 speed-up</div>
+
+  <!-- DeepSeek-R1 HBM3E 0.66 -->
+  <div class="lbl" id="lR" style="top:360px">DeepSeek-R1 · HBM3E</div>
+  <div class="seg gap" id="gR" style="top:360px;left:1013px;width:177px"></div>
+  <div class="seg p origin-left" id="bR" style="top:360px;left:670px;width:343px"></div>
+  <div class="val" id="vR" style="top:360px;left:1030px">0.66×</div>
+  <div class="pill loss" id="sR" style="top:360px;left:1215px">loses</div>
+
+  <!-- Qwen3 HBM4 0.83–1.08 -->
+  <div class="lbl" id="lQ4" style="top:450px">Qwen3 · HBM4</div>
+  <div class="seg p origin-left" id="bQ4" style="top:450px;left:670px;width:432px"></div>
+  <div class="seg ph" id="hQ4" style="top:450px;left:1102px;width:130px"></div>
+  <div class="val" id="vQ4" style="top:450px;left:1252px">0.83–1.08×</div>
+  <div class="pill even" id="sQ4" style="top:450px;left:1470px">about even</div>
+  <div class="sub" id="uQ4" style="top:500px">chat 0.83–0.97 · coding 0.92–1.08</div>
+
+  <!-- Qwen3 HBM3E 0.77–1.11 -->
+  <div class="lbl" id="lQ3" style="top:560px">Qwen3 · HBM3E</div>
+  <div class="seg p origin-left" id="bQ3" style="top:560px;left:670px;width:400px"></div>
+  <div class="seg ph" id="hQ3" style="top:560px;left:1070px;width:177px"></div>
+  <div class="val" id="vQ3" style="top:560px;left:1267px">0.77–1.11×</div>
+  <div class="sub" id="uQ3" style="top:610px">chat 0.77–0.89 · coding 0.95–1.11</div>
+
+  <!-- Qwen3 long conversations HBM4 0.99–1.16 -->
+  <div class="lbl" id="lC" style="top:670px">Qwen3 long conv. · HBM4</div>
+  <div class="seg p origin-left" id="bC" style="top:670px;left:670px;width:515px"></div>
+  <div class="seg ph" id="hC" style="top:670px;left:1185px;width:88px"></div>
+  <div class="val" id="vC" style="top:670px;left:1293px">0.99–1.16×</div>
+
+  <!-- Llama-70B HBM3E 1.65 [estimate]; 0.93–1.01 with R1's uplift -->
+  <div class="lbl" id="lL" style="top:760px">Llama-70B · HBM3E</div>
+  <div class="seg ghost" id="gL" style="top:760px;left:670px;width:858px"></div>
+  <div class="seg est" id="bL" style="top:760px;left:670px;width:0px"></div>
+  <div class="tick" id="t1" style="top:748px;height:68px"></div>
+  <div class="tick" id="t2" style="top:748px;height:68px"></div>
+  <div class="val" id="vL" style="top:760px;left:1548px">1.65×</div>
+  <div class="pill open" id="sL" style="top:816px;left:1400px">open estimate</div>
+  <div class="sub" id="uL" style="top:810px">[estimate] against a Llama-calibrated B300</div>
+  <div class="sub" id="uL2" style="top:810px;color:var(--orange);font-weight:600">0.93–1.01× if the B300 has R1’s ×1.55 speed-up</div>
+
+  <div class="note" id="legend">Qwen3 bars: solid end = B300 with R1’s ×1.55 speed-up, hatched end = Qwen family’s ×1.33; neither preferred</div>
+  <div class="note" id="evid"><span id="ev1" style="border-radius:6px;padding:0 4px">Public Llama-70B runs: <b class="num" id="n132">132</b> on B200, no R1-like speed-up</span> <span class="tag measured">measured</span> · <span id="ev2" style="border-radius:6px;padding:0 4px">on the B300 itself: <b class="num" id="n0" style="color:var(--red)">0</b></span></div>
+
+  <div class="src">[sim × model] results/EXP44 hook, EXP57/applied.json, EXP66/applied.json · [estimate] EXP63/llama50_spec.json · [measured] InferenceX B200 Llama runs (EXP52, EXP64–65) · deck slides “answer”, “final_readings”, “b300_llama”</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const X0 = 670, U = 520;
+  const T = tl.T;
+  tl.add('.kicker', {preset:'fadeRight', at:0.1, dur:0.6})
+    .add('#h1', {preset:'fadeUp', at:'c0', dur:0.8})
+    .add('.basis .chip', {preset:'pop', at:'c0+1.7', dur:0.5, ease:'back', stagger:0.95})
+    .add('#axis', {preset:'wipeRight', at:'c0+1.0', dur:1.0})
+    .add('.tl', {preset:'fadeUp', at:'c0+1.3', dur:0.5, stagger:0.15})
+    // B300 reference
+    .add('#lB', {preset:'fadeRight', at:'c0+2.4', dur:0.5})
+    .add('#bB', {preset:'growX', at:'c0+2.6', dur:1.0})
+    .add('#vB', {preset:'fadeLeft', at:'c0+3.4', dur:0.5})
+    .add('#parity', {preset:'wipeDown', at:'c0+4.0', dur:0.9, ease:'inout'})
+    // DeepSeek-R1
+    .add('#lR', {preset:'fadeRight', at:'c1', dur:0.5})
+    .add('#bR', {preset:'growX', at:'c1+2.0', dur:1.3})          // QA: "reaches about two thirds" ~10.7 s
+    .add('#vR', {preset:'fadeIn', at:'c1+2.2', dur:0.4})
+    .count('#vR', {from:0, to:0.66, dec:2, post:'×', at:'c1+2.0', dur:1.3})
+    .add('#gR', {preset:'wipeRight', at:'c1+3.6', dur:0.9})
+    .add('#sR', {kf:[{opacity:0, transform:'scale(1.8) rotate(-8deg)'}, {opacity:1, transform:'scale(1) rotate(-4deg)'}], at:'c1+5.4', dur:0.45, ease:'back'})
+    // Qwen3 HBM4 then HBM3E
+    .add('#lQ4', {preset:'fadeRight', at:'c2', dur:0.5})
+    .add('#bQ4', {preset:'growX', at:'c2+0.3', dur:1.0})
+    .add('#hQ4', {preset:'wipeRight', at:'c2+1.3', dur:0.8})
+    .add('#vQ4', {preset:'fadeLeft', at:'c2+2.0', dur:0.5})
+    .add('#uQ4', {preset:'fadeDown', at:'c2+2.5', dur:0.5})
+    .add('#legend', {preset:'fadeUp', at:'c2+2.8', dur:0.6})
+    .add('#lQ3', {preset:'fadeRight', at:'c2+3.1', dur:0.5})
+    .add('#bQ3', {preset:'growX', at:'c2+3.3', dur:0.9})
+    .add('#hQ3', {preset:'wipeRight', at:'c2+4.2', dur:0.7})
+    .add('#vQ3', {preset:'fadeLeft', at:'c2+4.7', dur:0.5})
+    .add('#uQ3', {preset:'fadeDown', at:'c2+5.0', dur:0.5})
+    .add('#sQ4', {preset:'pop', at:'c2+5.5', dur:0.5, ease:'back'})
+    .add('#parity', {kf:[{borderLeftColor:'#52514e'}, {borderLeftColor:'#EB6834'}, {borderLeftColor:'#52514e'}], at:'c2+5.5', dur:1.2, fill:'none'})
+    // long conversations
+    .add('#lC', {preset:'fadeRight', at:'c3', dur:0.5})
+    .add('#bC', {preset:'growX', at:'c3+0.3', dur:1.1})
+    .add('#hC', {preset:'wipeRight', at:'c3+1.4', dur:0.6})
+    .add('#vC', {preset:'fadeLeft', at:'c3+2.0', dur:0.5})
+    .add('#hC', {preset:'pulse', at:'c3+3.4', dur:0.8, fill:'none'})
+    .add('#parity', {kf:[{borderLeftColor:'#52514e'}, {borderLeftColor:'#EB6834'}, {borderLeftColor:'#52514e'}], at:'c3+3.4', dur:1.2, fill:'none'})
+    // Llama
+    .add('#lL', {preset:'fadeRight', at:'c4', dur:0.5})
+    .add('#gL', {preset:'fadeIn', at:'c4+3.4', dur:0.4})
+    .add('#vL', {preset:'fadeIn', at:'c4+1.8', dur:0.4})          // QA: "about one point six five" ~29.8 s
+    .count('#vL', {from:0, to:1.65, dec:2, post:'×', at:'c4+1.6', dur:1.8})
+    .add('#uL', {preset:'fadeDown', at:'c4+3.8', dur:0.5})
+    // the B300 gets R1's ×1.55 speed-up; renormalised to B300 = 1, the Llama bar falls
+        // QA: speed-up shown when "the speed-up it shows on DeepSeek" is said (~35.6 s); Llama falls with "with it" (~38 s)
+    .add('#vB', {preset:'fadeOut', at:'c5+2.1', dur:0.3, fill:'forwards'})
+    .add('#bBx', {preset:'growX', at:'c5+2.4', dur:1.0})
+    .add('#vBx', {preset:'fadeLeft', at:'c5+3.0', dur:0.5})
+    .add('#vBx', {preset:'fadeOut', at:'c5+4.9', dur:0.4, fill:'forwards'})
+    .add('#bBx', {kf:[{transform:'scaleX(1)'}, {transform:'scaleX(0)'}], at:'c5+5.0', dur:1.5, ease:'inout', fill:'forwards'})
+    .add('#vB', {preset:'fadeIn', at:'c5+6.7', dur:0.5, fill:'forwards'})
+    .add('#t1, #t2', {preset:'fadeIn', at:'c5+4.9', dur:0.3})
+    .add('#uL', {preset:'fadeOut', at:'c5+5.4', dur:0.3, fill:'forwards'})
+    .add('#uL2', {preset:'fadeRight', at:'c5+5.7', dur:0.6})
+    .add('#parity', {kf:[{borderLeftColor:'#52514e'}, {borderLeftColor:'#EB6834'}, {borderLeftColor:'#52514e'}], at:'c5+7.0', dur:1.2, fill:'none'})
+    // the Llama question stays open
+    .add('#legend', {preset:'fadeOut', at:'c6', dur:0.4, fill:'forwards'})
+    .add('#evid', {preset:'fadeUp', at:'c6+0.3', dur:0.6})
+    .count('#n132', {from:0, to:132, at:'c6+0.5', dur:1.6})
+    .add('#vL', {preset:'pulse', at:'c6+2.3', dur:0.8, fill:'none'})     // QA: "no such speed-up" -> the 1.65 end stands
+    .add('#t1, #t2', {preset:'pulse', at:'c6+4.6', dur:0.8, fill:'none'})
+    .add('#n0', {preset:'pulse', at:'c6+4.0', dur:0.8, fill:'none'})
+    .add('#n0', {kf:[{opacity:0}, {opacity:1}], at:'c6+3.8', dur:0.3})
+    .add('#sL', {kf:[{opacity:0, transform:'scale(1.8) rotate(6deg)'}, {opacity:1, transform:'scale(1) rotate(3deg)'}], at:'c6+6.6', dur:0.45, ease:'back'})
+  // QA 13 Dec: lines 5-6 are about Llama only: the other rows step back, then return for the closing frame;
+  // the two evidence phrases light up as they are said
+  const others = ['#lR', '#bR', '#gR', '#vR', '#sR', '#lQ4', '#bQ4', '#hQ4', '#vQ4', '#sQ4', '#uQ4', '#lQ3', '#bQ3', '#hQ3', '#vQ3', '#uQ3', '#lC', '#bC', '#hC', '#vC'].map((q) => document.querySelector(q));
+  tl.add(others, {kf:[{opacity:1}, {opacity:0.3}], at:'c5+0.2', dur:0.6, fill:'forwards'})
+    .add(others, {kf:[{opacity:0.3}, {opacity:1}], at:'c6+7.0', dur:0.6, fill:'forwards'})
+    .add('#ev1', {kf:[{backgroundColor:'rgba(233,162,59,0)'}, {backgroundColor:'rgba(233,162,59,.28)'}], at:'c6+2.0', dur:0.5, fill:'forwards'})
+    .add('#ev2', {kf:[{backgroundColor:'rgba(227,73,72,0)'}, {backgroundColor:'rgba(227,73,72,.2)'}], at:'c6+3.8', dur:0.5, fill:'forwards'});
+
+  // Llama bar: grows to 1.65 (estimate), the ×1.55 speed-up pushes it to 0.93–1.01, then it becomes an open band 0.93–1.65.
+  const E = (p) => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const track = (keys, t) => {
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++) {
+      if (t < keys[i][0]) { const [a, va] = keys[i - 1], [b, vb] = keys[i]; return va + (vb - va) * E((t - a) / (b - a)); }
+    }
+    return keys[keys.length - 1][1];
+  };
+  const kHi = [[T('c4+1.6'), 0], [T('c4+3.4'), 1.65], [T('c5+5.0'), 1.65], [T('c5+6.5'), 1.01], [T('c6+6.0'), 1.01], [T('c6+7.4'), 1.65]];
+  // open estimate drawn as the deck does (r35): hatched 1.01-1.65, ticks at the 0.93-1.01 bound
+  const kLo = [[0, 0], [T('c6+6.0'), 0], [T('c6+7.4'), 1.01]];
+  const kT1 = [[T('c5+4.9'), 1.65], [T('c5+6.5'), 0.93]];
+  const kT2 = [[T('c5+4.9'), 1.65], [T('c5+6.5'), 1.01]];
+  const bL = document.getElementById('bL'), t1 = document.getElementById('t1'), t2 = document.getElementById('t2');
+  tl.fn(0, window.DUR, (p, t) => {
+    const hi = track(kHi, t), lo = track(kLo, t);
+    bL.style.left = (X0 + lo * U) + 'px';
+    bL.style.width = Math.max(0, (hi - lo) * U) + 'px';
+    bL.style.opacity = hi > 0.005 ? 1 : 0;
+    // after the speed-up the band is hatched: an open range, not a reading
+    bL.style.background = t > T('c6+6.0') ? 'repeating-linear-gradient(135deg, rgba(162,59,140,.55) 0 5px, rgba(162,59,140,.12) 5px 13px)' : '';
+    t1.style.left = (X0 + track(kT1, t) * U - 2) + 'px';
+    t2.style.left = (X0 + track(kT2, t) * U - 2) + 'px';
+  });
+};
+if (!window.CUES.length) { window.CUES = [0.6, 7.1, 14.025, 20.625, 26.125, 32.9, 41.3]; window.DUR = 50.45; }
+</script>
+</body></html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  .memcol { position:absolute; left:110px; top:300px; width:520px; height:600px; }
+  .blk { position:absolute; left:0; width:520px; border-radius:8px; color:#fff; font-size:30px; font-weight:600;
+         display:flex; align-items:center; padding-left:24px; }
+  .blk .num { margin-left:12px; }
+  .w { background:#7b8794; } .kv { background:var(--teal); }
+  .flow { position:absolute; left:640px; top:430px; width:300px; height:300px; }
+  .gpu { position:absolute; left:960px; top:420px; width:240px; height:300px; border-radius:14px; background:var(--orange);
+         color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:30px; font-weight:600; }
+  .gpu .num { font-size:44px; margin-top:8px; }
+  .idle { position:absolute; left:960px; top:420px; width:240px; height:300px; border-radius:14px;
+          background:repeating-linear-gradient(135deg, rgba(255,255,255,.0) 0 14px, rgba(20,33,61,.28) 14px 28px); }
+  .idleLbl { position:absolute; left:930px; top:740px; width:300px; text-align:center; font-size:30px; color:var(--red); font-weight:600; }
+  .roof { position:absolute; left:1250px; top:270px; }
+  .stat { position:absolute; left:110px; top:930px; font-size:34px; color:var(--ink); }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">Why a memory box might win</div>
+  <div class="headline" id="h1">One decode step reads ~450 GB for ~120 FLOP per byte</div>
+
+  <div class="memcol">
+    <div class="blk w" style="top:0;height:430px" id="wts">Weights · <span class="num" id="wgb" data-to="377" data-post=" GB">0 GB</span></div>
+    <div class="blk kv" style="top:450px;height:86px" id="kv">KV cache · <span class="num" id="kvgb" data-to="75" data-post=" GB">0 GB</span></div>
+  </div>
+
+  <svg class="flow" width="300" height="300" viewBox="0 0 300 300">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52514e"/></marker></defs>
+    <g id="packets">
+      <rect class="pk" x="0" y="60" width="44" height="22" rx="4" fill="#7b8794"/>
+      <rect class="pk" x="0" y="110" width="44" height="22" rx="4" fill="#7b8794"/>
+      <rect class="pk" x="0" y="160" width="44" height="22" rx="4" fill="#7b8794"/>
+      <rect class="pk" x="0" y="210" width="44" height="22" rx="4" fill="#1F8A84"/>
+    </g>
+  </svg>
+
+  <div class="gpu" id="gpu">B300 GPUs<span class="num" id="tf" data-to="55" data-post=" TFLOP">0 TFLOP</span></div>
+  <div class="idle" id="idle"></div>
+  <div class="idleLbl" id="idleLbl">compute mostly idle</div>
+
+  <svg class="roof" width="560" height="640" viewBox="0 0 560 640" id="roofsvg">
+    <g transform="translate(70,30)">
+      <line x1="0" y1="520" x2="460" y2="520" stroke="#c3c2b7" stroke-width="2"/>
+      <line x1="0" y1="0" x2="0" y2="520" stroke="#c3c2b7" stroke-width="2"/>
+      <text x="230" y="575" text-anchor="middle" font-size="26" fill="#52514e">FLOP per byte read (log)</text>
+      <text x="-260" y="-36" transform="rotate(-90)" text-anchor="middle" font-size="26" fill="#52514e">work per second (log)</text>
+      <!-- roofline: bandwidth slope then flat compute roof; knee at x=380 (562 FLOP/B) -->
+      <path id="roofline" d="M0,500 L380,90 L460,90" fill="none" stroke="#EB6834" stroke-width="6"/>
+      <line id="kneeLine" x1="380" y1="90" x2="380" y2="520" stroke="#EB6834" stroke-dasharray="8 8" stroke-width="2"/>
+      <text id="kneeLbl" x="380" y="70" text-anchor="middle" font-size="26" fill="#EB6834" font-weight="600">B300 knee · 562</text>
+      <circle id="dot" cx="205" cy="279" r="16" fill="#2A78D6"/>
+      <text id="dotLbl" x="186" y="268" text-anchor="end" font-size="28" fill="#2A78D6" font-weight="700">decode · 122</text>
+      <rect id="gap" x="205" y="90" width="0" height="189" fill="rgba(227,73,72,.12)"/>
+      <text id="gapLbl" x="236" y="125" text-anchor="middle" font-size="26" fill="#E34948" font-weight="600">idle compute</text>
+    </g>
+  </svg>
+
+  <div class="stat" id="stat">DeepSeek-R1, FP4 weights, at the measured B300 point (259 users, ~47 tok/s each) <span class="tag model">model</span></div>
+  <div class="src">[model] model/decode_step.py at results/EXP01/points.csv · [vendor spec] data/specs.yaml · deck slide “question”</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  tl.add('.kicker', {preset:'fadeRight', at:0.1, dur:0.6})
+    .add('#h1', {preset:'fadeUp', at:'c0', dur:0.8})
+    // "Look at one decode step of DeepSeek-R1 on the B300."
+    .add('#gpu', {preset:'pop', at:'c1+0.3', dur:0.7, ease:'back'})
+    .add('#stat', {preset:'fadeUp', at:'c1+1.5', dur:0.6})
+    .add('#gpu', {preset:'pulse', at:'c1+3.1', dur:0.7, fill:'forwards'})
+    // "The GPUs read about 377 GB of weights, and 75 GB of KV cache."
+    .add('#wts', {preset:'wipeDown', at:'c2+0.3', dur:1.0})
+    .count('#wgb', {at:'c2+1.9', dur:1.6})
+    .add('#kv', {preset:'wipeDown', at:'c2+4.6', dur:0.6})
+    .count('#kvgb', {at:'c2+5.0', dur:1.2})
+    // "they do only about 55 teraflops of work"
+    .count('#tf', {at:'c3+2.3', dur:1.2})
+    // "roughly 120 flops per byte, while the B300 needs more than 560"
+    .add('#roofsvg', {preset:'fadeIn', at:'c4-0.3', dur:0.5})
+    .draw('#roofline', {at:'c4', dur:1.2, ease:'inout'})
+    .add('#dot', {preset:'pop', at:'c4+1.1', dur:0.6, ease:'back'})
+    .add('#dotLbl', {preset:'fadeUp', at:'c4+1.2', dur:0.6})
+    .add('#kneeLine', {preset:'fadeIn', at:'c4+5.0', dur:0.5})
+    .add('#kneeLbl', {preset:'fadeDown', at:'c4+5.0', dur:0.6})
+    // "most of the GPU's expensive compute sits idle, waiting on memory"
+    .add('#idle', {preset:'fadeIn', at:'c5+1.7', dur:0.8})
+    .add('#idleLbl', {preset:'fadeUp', at:'c5+3.9', dur:0.6})
+    .add('#gapLbl', {preset:'fadeIn', at:'c5+4.2', dur:0.6});
+  // the idle-compute gap opens between the decode point and the knee
+  tl.fn('c5+3.9', 1.0, (p) => { document.getElementById('gap').setAttribute('width', 175 * (1 - Math.pow(1 - p, 3))); });
+  // packets stream from memory to the GPUs once the reads are named (the teal KV packet once the KV block is there)
+  const pk = Array.from(document.querySelectorAll('.pk'));
+  const t0 = tl.T('c2+1.0'), tKV = tl.T('c2+5.0');
+  tl.fn(0, window.DUR, (p, t) => {
+    pk.forEach((r, i) => {
+      const s0 = i === 3 ? tKV : t0;
+      if (t < s0) { r.style.opacity = 0; return; }
+      const ph = ((t - t0) * 0.9 + i * 0.27) % 1;     // 0..1 across the gap
+      r.setAttribute('x', 10 + ph * 250); r.style.opacity = Math.min(1, (t - s0) / 0.4, ph * 6, (1 - ph) * 6);
+    });
+  });
+};
+// fallback cues for preview without narration
+if (!window.CUES.length) { window.CUES = [0.6, 3.175, 8.125, 16.4, 21.35, 30.575]; window.DUR = 38.125; }
+</script>
+</body></html>

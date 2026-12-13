@@ -1,0 +1,6 @@
+Why might a memory box win?
+Look at one decode step of DeepSeek-R1 on the B300.
+The GPUs read about three hundred and seventy-seven gigabytes of weights, and seventy-five gigabytes of KV cache.
+For all that reading, they do only about fifty-five teraflops of work.
+That is roughly one hundred and twenty flops per byte, while the B300 needs more than five hundred and sixty to keep its compute busy.
+So during decode, most of the GPU's expensive compute sits idle, waiting on memory.

@@ -1,0 +1,6 @@
+Every obvious alternative failed.
+A NAND tier for the KV cache did not pay: about half the B300.
+Memory over serial, CXL-style links gave less bandwidth per box than a direct interface.
+Custom DRAM with a wider datapath broke signal reach or the power limit.
+Running only attention beside a B300 lost once the network was priced fairly; running only the experts there failed the tougher timing and baseline checks.
+And wiring the chips without a switch slowed the expert shuffle too much.

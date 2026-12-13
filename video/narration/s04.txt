@@ -1,0 +1,4 @@
+The hypothesis followed directly.
+Instead of paying for idle compute, buy cheap memory bandwidth and capacity: GDDR7, LPDDR, DDR5, even NAND for the cache.
+Spread it over many small chips, each with just enough compute to match its memory.
+On paper, that should be far cheaper per token.

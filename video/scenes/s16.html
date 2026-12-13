@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  #dia { position:absolute; left:0; top:0; }
+  #dia * { transform-box: fill-box; transform-origin: 50% 50%; }
+  .ptitle { position:absolute; top:218px; font-size:32px; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .lbl { position:absolute; font-size:32px; white-space:nowrap; text-align:center; }
+  .col { position:absolute; left:1410px; width:410px; font-size:30px; line-height:1.3; color:var(--body); }
+  .col b { font-weight:600; }
+  .plum { color:var(--hbm); } .red { color:var(--red); } .orng { color:#c9541f; }
+  .ccard { position:absolute; left:1400px; width:420px; }
+  .ccard .big { font-size:72px; line-height:1; color:var(--red); margin:4px 0 10px 0; display:block; }
+  .ccard p { font-size:30px; }
+  .xr { display:flex; justify-content:space-between; font-size:32px; color:var(--ink); margin:4px 0; }
+  .xr .num { color:var(--red); font-size:36px; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">Paradigm · why nine chips can skip the switch</div>
+  <div class="headline" id="h1">Nine chips skip the switch because only expert shuffles cross</div>
+
+  <div class="ptitle" id="pt0" style="left:110px">HGX B300: a switch joins 8 GPUs <span class="tag vendor">vendor spec</span></div>
+  <div class="ptitle" id="pt1" style="left:850px">Our 9 chips: a 3×3 torus, no switch <span class="tag model">model</span></div>
+
+  <svg id="dia" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <line id="divl" x1="782" y1="230" x2="782" y2="890" stroke="#dcdad2" stroke-width="2"/>
+    <!-- left: B300 star -->
+    <g id="gL">
+      <g id="swLinks"></g>
+      <rect id="sw" x="150" y="470" width="590" height="80" rx="10" fill="#cfcec6" stroke="#52514e" stroke-width="2.5"/>
+      <text id="swt" x="445" y="521" text-anchor="middle" font-size="32" fill="#14213D">2 NVLink switch chips</text>
+      <polyline id="hp" points="0,0" fill="none" stroke="#b04a1f" stroke-width="10" stroke-linejoin="round" opacity="0"/>
+      <g id="gpus"></g>
+      <circle id="hpk" r="12" fill="#fff" stroke="#b04a1f" stroke-width="5" opacity="0"/>
+    </g>
+    <!-- right: torus -->
+    <g id="gT">
+      <g id="tlinks"></g>
+      <g id="twraps"></g>
+      <rect id="copy" x="828" y="292" width="504" height="156" rx="18" fill="none" stroke="#E34948" stroke-width="4" stroke-dasharray="14 10"/>
+      <g id="tchips"></g>
+      <g id="att"></g>
+      <g id="pk"></g>
+    </g>
+    <line id="linkPtr" x1="995" y1="712" x2="1050" y2="818" stroke="#6b6a64" stroke-width="2"/>
+  </svg>
+
+  <div class="lbl" id="l0" style="left:110px;width:670px;top:748px;color:var(--ink)">any GPU to any GPU in one hop</div>
+  <div class="lbl orng" id="l1" style="left:110px;width:670px;top:796px;font-weight:600">NVLink: <span class="num" id="nv">0</span> GB/s per GPU each way</div>
+  <div class="lbl" id="l1b" style="left:110px;width:670px;top:842px;font-size:30px;color:var(--muted)">(1.8 TB/s both ways)</div>
+  <div class="lbl" id="l2" style="left:780px;width:600px;top:818px;font-size:30px;color:var(--muted)">one link: 16 lanes = 200 GB/s each way</div>
+  <div class="lbl" id="l3" style="left:780px;width:600px;top:856px;font-size:30px;color:var(--muted)">800 GB/s per chip each way (64 lanes)</div>
+
+  <div class="col plum" id="tx1" style="top:282px"><b>Each chip holds a whole attention group and its KV cache:</b> for DeepSeek-R1 and Qwen3, attention never leaves the chip.</div>
+  <div class="col" id="tx1b" style="top:482px;color:var(--muted)">(Llama-70B splits attention over 3 chips)</div>
+  <div class="col red" id="tx2" style="top:572px"><b>Only expert shuffles cross:</b></div>
+  <div class="col" id="tx3" style="top:616px">Qwen3: 3 copies of 3 chips (a row), 1 hop: <span class="num">400</span> GB/s of shuffle per chip</div>
+  <div class="col" id="tx4" style="top:744px">DeepSeek-R1: 1 copy on all 9 chips, up to 2 hops: <span class="num">533</span> GB/s of shuffle per chip</div>
+
+  <div class="card red ccard" id="cd1" style="top:262px">
+    <h3>Not free <span class="tag model">model</span></h3>
+    <p>eight chips on a switch make more tokens per TB/s than nine on a torus:</p>
+    <div class="xr" id="xr1"><span>DeepSeek-R1</span><span class="num" id="xa">×1.00</span></div>
+    <div class="xr" id="xr2"><span>Qwen3 coding</span><span class="num" id="xb">×1.00</span></div>
+    <div class="xr" id="xr3"><span>Qwen3 chat</span><span class="num" id="xc">×1.00</span></div>
+    <p id="x102" style="margin-top:8px;color:var(--muted)">links as fast per byte as the B300’s: only ×1.02</p>
+  </div>
+  <div class="card hbm ccard" id="cd2" style="top:716px">
+    <h3 style="color:var(--hbm)">But no switch chips</h3>
+    <p>their price and their power are gone</p>
+  </div>
+
+  <div class="src">[model] model/fabric.py, results/EXP43/v57_refine.json, EXP68/analysis.json · [vendor spec] data/specs.yaml, accelerators_public.yaml · deck slide “para_fabric”</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const GX = [220, 370, 520, 670];               // B300 GPU centres (x); top row y 355, bottom row y 665
+const TX = [910, 1080, 1250], TY = [370, 540, 710];   // torus chip centres
+const HALF = 58, STUB = 34;
+
+function geometry() {
+  const sl = document.getElementById('swLinks'), gp = document.getElementById('gpus');
+  GX.forEach((x) => {
+    S('line', {class:'swl', x1:x, y1:410, x2:x, y2:470, stroke:'#52514e', 'stroke-width':3}, sl);
+    S('line', {class:'swl', x1:x, y1:610, x2:x, y2:550, stroke:'#52514e', 'stroke-width':3}, sl);
+  });
+  [300, 610].forEach((y) => GX.forEach((x) =>
+    S('rect', {class:'gpu', x:x - 55, y:y, width:110, height:110, rx:6, fill:'#EB6834', stroke:'#b04a1f', 'stroke-width':2.5}, gp)));
+
+  const tl_ = document.getElementById('tlinks'), tw = document.getElementById('twraps'), tc = document.getElementById('tchips');
+  const L = (cls, x1, y1, x2, y2) => S('line', {class:cls, x1, y1, x2, y2, stroke:'#52514e', 'stroke-width':4}, tl_);
+  for (let r = 0; r < 3; r++) {
+    L('lk h r' + r, TX[0], TY[r], TX[1], TY[r]); L('lk h r' + r, TX[1], TY[r], TX[2], TY[r]);
+    L('lk h r' + r, TX[0] - HALF - STUB, TY[r], TX[0], TY[r]); L('lk h r' + r, TX[2], TY[r], TX[2] + HALF + STUB, TY[r]);
+    S('circle', {class:'wr', cx:TX[0] - HALF - STUB - 8, cy:TY[r], r:8, fill:'#fff', stroke:'#52514e', 'stroke-width':3}, tw);
+    S('circle', {class:'wr', cx:TX[2] + HALF + STUB + 8, cy:TY[r], r:8, fill:'#fff', stroke:'#52514e', 'stroke-width':3}, tw);
+  }
+  for (let c = 0; c < 3; c++) {
+    L('lk v', TX[c], TY[0], TX[c], TY[1]); L('lk v', TX[c], TY[1], TX[c], TY[2]);
+    L('lk v', TX[c], TY[0] - HALF - STUB, TX[c], TY[0]); L('lk v', TX[c], TY[2], TX[c], TY[2] + HALF + STUB);
+    S('circle', {class:'wr', cx:TX[c], cy:TY[0] - HALF - STUB - 8, r:8, fill:'#fff', stroke:'#52514e', 'stroke-width':3}, tw);
+    S('circle', {class:'wr', cx:TX[c], cy:TY[2] + HALF + STUB + 8, r:8, fill:'#fff', stroke:'#52514e', 'stroke-width':3}, tw);
+  }
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const g = S('g', {class:'tc'}, tc);
+    S('rect', {x:TX[c] - HALF, y:TY[r] - HALF, width:2 * HALF, height:2 * HALF, rx:6, fill:'#e8cfe1', stroke:'#7a2a68', 'stroke-width':2.5}, g);
+    S('rect', {x:TX[c] - 30, y:TY[r] - 30, width:60, height:60, rx:4, fill:'#A23B8C', stroke:'#7a2a68', 'stroke-width':2}, g);
+  }
+  // attention: three dots orbit inside each chip's HBM ring
+  const att = document.getElementById('att'), dots = [];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) for (let k = 0; k < 3; k++)
+    dots.push({ el: S('circle', {r:6.5, fill:'#5c1f50', opacity:0}, att), cx:TX[c], cy:TY[r], ph:k / 3 + (r * 3 + c) * 0.11 });
+  // expert-shuffle packets: two per row ring and two per column ring
+  const pk = document.getElementById('pk'), rowP = [], colP = [];
+  for (let r = 0; r < 3; r++) for (let k = 0; k < 2; k++)
+    rowP.push({ el: S('rect', {width:26, height:16, rx:4, fill:'#E34948', stroke:'#fff', 'stroke-width':2, opacity:0}, pk), line:r, off:k * 1.5 + r * 0.4 });
+  for (let c = 0; c < 3; c++) for (let k = 0; k < 2; k++)
+    colP.push({ el: S('rect', {width:16, height:26, rx:4, fill:'#E34948', stroke:'#fff', 'stroke-width':2, opacity:0}, pk), line:c, off:k * 1.5 + c * 0.5 + 0.7 });
+  return { dots, rowP, colP };
+}
+
+// position along a 3-chip ring with wrap-around: u in [0,3); hop k goes from chip k to chip k+1 (k = 2 wraps)
+function ringPos(u, P) {
+  const k = Math.floor(u) % 3, f = u - Math.floor(u);
+  const q = Math.min(1, f / 0.7), e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;   // move, then dwell
+  if (k < 2) return { p: P[k] + (P[k + 1] - P[k]) * e, vis: 1 };
+  // wrap: out past the last chip to the stub, then in from the first stub
+  const out = P[2] + HALF + STUB + 8, inn = P[0] - HALF - STUB - 8;
+  if (e < 0.5) return { p: P[2] + (out - P[2]) * (e / 0.5), vis: 1 - Math.max(0, (e - 0.4) / 0.1) };
+  return { p: inn + (P[0] - inn) * ((e - 0.5) / 0.5), vis: Math.min(1, (e - 0.5) / 0.1) };
+}
+
+window.build = function (tl) {
+  const { dots, rowP, colP } = geometry();
+  { const swt = document.getElementById('swt'); swt.parentNode.insertBefore(swt, document.getElementById('hpk')); }   // label above the hop path
+  tl.add('.kicker', {preset:'fadeRight', at:0.1, dur:0.6})
+    .add('#h1', {preset:'fadeUp', at:'c0', dur:0.8})
+    .add('#pt0', {preset:'fadeDown', at:'c0+1.0', dur:0.6})
+    .add('#pt1', {preset:'fadeDown', at:'c0+1.3', dur:0.6})
+    .draw('#divl', {at:'c0+1.0', dur:1.0});
+
+  // --- c1: the switch: any GPU to any GPU in one hop
+  tl.add('.gpu', {preset:'pop', at:'c1', dur:0.45, ease:'back', stagger:0.1})
+    .add('#sw', {preset:'wipeRight', at:'c1+0.9', dur:0.6})
+    .add('#swt', {preset:'fadeIn', at:'c1+1.3', dur:0.4})
+    .draw('.swl', {at:'c1+1.5', dur:0.35, stagger:0.08})
+    .add('#l0', {preset:'fadeUp', at:'c1+3.4', dur:0.6})
+    .add('#l1', {preset:'fadeUp', at:'c1+5.2', dur:0.6})
+    .add('#l1b', {preset:'fadeUp', at:'c1+6.4', dur:0.6})
+    .count('#nv', {to:900, at:'c1+5.2', dur:1.2})
+    .add('#gL', {preset:'dim', at:'c2+0.3', dur:0.8});
+  const pairs = [[0, 7], [6, 1], [2, 4], [5, 3], [1, 2], [4, 7]];     // 0-3 top row, 4-7 bottom row
+  const hp = document.getElementById('hp'), hpk = document.getElementById('hpk');
+  const t0 = tl.T('c1+2.6'), t1 = tl.T('c2+0.2'), CYC = 1.5;
+  tl.fn(0, window.DUR, (p, t) => {
+    if (t < t0 || t > t1) { hp.setAttribute('opacity', 0); hpk.setAttribute('opacity', 0); return; }
+    const n = Math.floor((t - t0) / CYC), q = ((t - t0) % CYC) / CYC;
+    const [a, b] = pairs[n % pairs.length];
+    const xa = GX[a % 4], ya = a < 4 ? 410 : 610, xb = GX[b % 4], yb = b < 4 ? 410 : 610;
+    const HY = 486;   // QA 13 Dec: the hop runs along the top of the switch box, clear of its label
+    const pts = [[xa, ya], [xa, HY], [xb, HY], [xb, yb]];
+    const seg = [Math.abs(HY - ya), Math.abs(xb - xa), Math.abs(yb - HY)], Ltot = seg[0] + seg[1] + seg[2];
+    hp.setAttribute('points', pts.map((v) => v.join(',')).join(' '));
+    hp.style.strokeDasharray = Ltot + ' ' + Ltot;
+    const d = Math.min(1, q / 0.6), e = 1 - Math.pow(1 - d, 2);
+    hp.style.strokeDashoffset = Ltot * (1 - e);
+    const fade = q > 0.8 ? (1 - q) / 0.2 : 1;
+    hp.setAttribute('opacity', 0.9 * fade); hpk.setAttribute('opacity', fade);
+    let s = e * Ltot, x = xa, y = ya;
+    if (s <= seg[0]) { y = ya + Math.sign(HY - ya) * s; }
+    else if (s <= seg[0] + seg[1]) { y = HY; x = xa + Math.sign(xb - xa) * (s - seg[0]); }
+    else { x = xb; y = HY + Math.sign(yb - HY) * (s - seg[0] - seg[1]); }
+    hpk.setAttribute('cx', x); hpk.setAttribute('cy', y);
+  });
+
+  // --- c2: nine chips on a torus; attention circles inside each chip
+  tl.add('.tc', {preset:'pop', at:'c2', dur:0.5, ease:'back', stagger:0.08})
+    .draw('.lk', {at:'c2+0.8', dur:0.35, stagger:0.04})
+    .add('.wr', {preset:'fadeIn', at:'c2+1.6', dur:0.4, stagger:0.02})
+    .add('#l2', {preset:'fadeUp', at:'c2+2.0', dur:0.6})
+    .add('#l3', {preset:'fadeUp', at:'c2+2.4', dur:0.6})
+    .draw('#linkPtr', {at:'c2+2.0', dur:0.4})
+    .add('#tx1', {preset:'fadeLeft', at:'c2+3.0', dur:0.7})
+    .add('#tx1b', {preset:'fadeIn', at:'c2+5.5', dur:0.6});
+  const ta = tl.T('c2+3.0');
+  tl.fn(0, window.DUR, (p, t) => {
+    const a = Math.min(1, Math.max(0, (t - ta) / 0.6));
+    dots.forEach((d) => {
+      const th = 2 * Math.PI * (d.ph + (t - ta) * 0.45);
+      d.el.setAttribute('cx', d.cx + 44 * Math.cos(th)); d.el.setAttribute('cy', d.cy + 44 * Math.sin(th));
+      d.el.setAttribute('opacity', a);
+    });
+  });
+
+  // --- c3: only the expert shuffle crosses: red packets hop along the links
+  const lkH = Array.from(document.querySelectorAll('.lk.h')), lkV = Array.from(document.querySelectorAll('.lk.v'));
+  const tr = tl.T('c3+0.4'), tv = tl.T('c3+3.6');
+  tl.fn(0, window.DUR, (p, t) => {
+    lkH.forEach((l) => { const on = t >= tr; l.setAttribute('stroke', on ? '#E34948' : '#52514e'); l.setAttribute('stroke-width', on ? 6 : 4); });
+    lkV.forEach((l) => { const on = t >= tv; l.setAttribute('stroke', on ? '#E34948' : '#52514e'); l.setAttribute('stroke-width', on ? 6 : 4); });
+    const sp = 0.9;      // hops per second
+    rowP.forEach((k) => {
+      if (t < tr) { k.el.setAttribute('opacity', 0); return; }
+      const u = ((t - tr) * sp + k.off) % 3, r = ringPos(u, TX);
+      k.el.setAttribute('x', r.p - 13); k.el.setAttribute('y', TY[k.line] - 8);
+      k.el.setAttribute('opacity', r.vis * Math.min(1, (t - tr) / 0.4));
+    });
+    colP.forEach((k) => {
+      if (t < tv) { k.el.setAttribute('opacity', 0); return; }
+      const u = ((t - tv) * sp + k.off) % 3, r = ringPos(u, TY);
+      k.el.setAttribute('x', TX[k.line] - 8); k.el.setAttribute('y', r.p - 13);
+      k.el.setAttribute('opacity', r.vis * Math.min(1, (t - tv) / 0.4));
+    });
+  });
+  // the dashed outline: one Qwen3 copy (a row), then DeepSeek-R1's single copy (all nine)
+  const cp = document.getElementById('copy');
+  tl.add('#copy', {preset:'fadeIn', at:'c3+0.2', dur:0.6});
+  tl.fn('c3+3.4', 0.8, (p) => {
+    const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    cp.setAttribute('height', 156 + (496 - 156) * e);
+  });
+  tl.add('#tx2', {preset:'fadeLeft', at:'c3', dur:0.6})
+    .add('#tx3', {preset:'fadeLeft', at:'c3+0.9', dur:0.6})
+    .add('#tx4', {preset:'fadeLeft', at:'c3+3.6', dur:0.6});
+
+  // --- c4: the price of nine chips on a torus, and what it saves
+  tl.add(['#tx1', '#tx1b', '#tx2', '#tx3', '#tx4'].map((s) => document.querySelector(s)), {preset:'fadeOut', at:'c4', dur:0.5, fill:'forwards'})
+    .add('#cd1', {preset:'pop', at:'c4+0.5', dur:0.6, ease:'back'})
+    .add('#xr1', {preset:'fadeRight', at:'c4+2.4', dur:0.5})
+    .count('#xa', {from:1.00, to:1.16, dec:2, pre:'×', at:'c4+2.5', dur:1.0})
+    .add('#xr2', {preset:'fadeRight', at:'c4+3.0', dur:0.5})
+    .count('#xb', {from:1.00, to:1.33, dec:2, pre:'×', at:'c4+3.1', dur:1.0})
+    .add('#xr3', {preset:'fadeRight', at:'c4+3.6', dur:0.5})
+    .count('#xc', {from:1.00, to:1.49, dec:2, pre:'×', at:'c4+3.7', dur:1.0})
+    .add('#x102', {preset:'fadeUp', at:'c4+5.2', dur:0.6})
+    .add('#gL', {kf:[{opacity:0.25}, {opacity:1}], at:'c4+7.0', dur:0.6, fill:'forwards'})
+    .add('#sw', {kf:[{fill:'#cfcec6'}, {fill:'#f8d3d2'}, {fill:'#cfcec6'}, {fill:'#f8d3d2'}], at:'c4+7.4', dur:1.4, fill:'forwards'})
+    .add('#cd2', {preset:'pop', at:'c4+7.6', dur:0.6, ease:'back'});
+};
+if (!window.CUES.length) { window.CUES = [0.6, 3.25, 12.35, 21.05, 27.525]; window.DUR = 39.425; }
+</script>
+</body></html>

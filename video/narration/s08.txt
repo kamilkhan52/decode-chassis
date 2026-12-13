@@ -1,0 +1,5 @@
+Next, we let a search loop look for designs we had missed.
+Claude proposed designs, an evaluator scored them, and simulators checked the winners.
+Several runs found apparent wins, one as high as one point four times the B300.
+Each time, the win turned out to exploit a physical rule the evaluator did not yet enforce.
+Once those rules were added, the best designs on real traffic sat near half a B300.

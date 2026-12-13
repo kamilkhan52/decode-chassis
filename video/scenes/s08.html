@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  #loop { position:absolute; left:100px; top:250px; }
+  .ctitle { position:absolute; left:960px; font-size:30px; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .bname { position:absolute; left:960px; font-size:30px; white-space:nowrap; }
+  .bbar { position:absolute; height:44px; border-radius:0 6px 6px 0; transform-origin:0 50%; }
+  .bval { position:absolute; font-size:30px; white-space:nowrap; color:var(--ink); background:var(--bg); padding:0 6px; margin-left:-6px; z-index:2; }
+  .bval .num { font-size:32px; }
+  .par { position:absolute; width:0; border-left:3px dashed #14213D; z-index:1; }
+  .why { position:absolute; font-size:30px; color:var(--red); white-space:nowrap; z-index:2; background:var(--bg); padding:0 6px; }
+  .knife { position:absolute; width:8px; height:60px; background:var(--red); border-radius:3px; z-index:3; }
+  .note { position:absolute; font-size:30px; color:var(--muted); white-space:nowrap; z-index:2; background:var(--bg); padding:0 6px; }
+  #half { position:absolute; left:1200px; top:884px; font-size:30px; font-weight:600; color:var(--ink); white-space:nowrap; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">The search · OpenEvolve, Claude proposing</div>
+  <div class="headline" id="h1">Search wins broke later rules; the best sit near half a B300</div>
+
+  <svg id="loop" width="820" height="720" viewBox="0 0 820 720">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6250D6"/></marker></defs>
+    <!-- ring arcs between the four stations (ellipse cx 410 cy 360 rx 260 ry 240) -->
+    <path class="arc" d="M 553 160 A 260 240 0 0 1 640 250" fill="none" stroke="#6250D6" stroke-width="4" marker-end="url(#ah)"/>
+    <path class="arc" d="M 640 470 A 260 240 0 0 1 553 560" fill="none" stroke="#6250D6" stroke-width="4" marker-end="url(#ah)"/>
+    <path class="arc" d="M 267 560 A 260 240 0 0 1 180 470" fill="none" stroke="#6250D6" stroke-width="4" marker-end="url(#ah)"/>
+    <path class="arc" d="M 180 250 A 260 240 0 0 1 267 160" fill="none" stroke="#6250D6" stroke-width="4" marker-end="url(#ah)"/>
+    <g id="pk"></g>
+    <!-- stations -->
+    <g class="st" id="stP"><rect x="245" y="60" width="330" height="116" rx="12" fill="#fff" stroke="#6250D6" stroke-width="4"/>
+      <text x="410" y="108" text-anchor="middle" font-size="32" font-weight="600" fill="#4a3cae">Claude proposes</text>
+      <text x="410" y="152" text-anchor="middle" font-size="30" fill="#2E3746">a design program</text></g>
+    <g class="st" id="stE"><rect x="520" y="300" width="290" height="120" rx="12" fill="#fff" stroke="#14213D" stroke-width="4" id="evRect"/>
+      <text x="665" y="348" text-anchor="middle" font-size="32" font-weight="600" fill="#14213D">Evaluator</text>
+      <text x="665" y="394" text-anchor="middle" font-size="30" fill="#2E3746" id="evVer">scores · rules v1</text></g>
+    <g class="st" id="stS"><rect x="260" y="545" width="300" height="116" rx="12" fill="#fff" stroke="#6250D6" stroke-width="4"/>
+      <text x="410" y="593" text-anchor="middle" font-size="32" font-weight="600" fill="#4a3cae">AISim checks</text>
+      <text x="410" y="637" text-anchor="middle" font-size="30" fill="#2E3746">winners, real traffic</text></g>
+    <g class="st" id="stA"><rect x="10" y="300" width="250" height="120" rx="12" fill="#fff" stroke="#6250D6" stroke-width="4"/>
+      <text x="135" y="348" text-anchor="middle" font-size="32" font-weight="600" fill="#4a3cae">Archive</text>
+      <text x="135" y="394" text-anchor="middle" font-size="30" fill="#2E3746">MAP-Elites</text></g>
+    <text id="ctr1" x="410" y="352" text-anchor="middle" font-size="32" font-weight="600" fill="#14213D">OpenEvolve</text>
+    <text id="ctr2" x="410" y="394" text-anchor="middle" font-size="30" fill="#6b6a64">4 islands</text>
+  </svg>
+
+  <div class="ctitle" id="t1" style="top:246px">Search score as first run · B300 = 1 <span class="tag model">model</span></div>
+  <div class="ctitle" id="t2" style="top:628px">Best on real traffic, all rules · B300 = 1 <span class="tag sim">model × sim</span></div>
+  <div id="half">≈ half a B300</div>
+  <div class="card violet" id="evc" style="left:960px;top:270px;width:850px">
+    <h3>What the evaluator scores <span class="tag model">model</span></h3>
+    <p class="el">tokens per four-year $, B300 = 1</p>
+    <p class="el">mean of four workloads at 35 tok/s per user</p>
+    <p class="el">guards: 139 sourced bounds; die ≤ 800 mm²,</p>
+    <p class="el">reach ≤ 25 mm, ≤ 14 kW, 10U; held-out tests</p>
+  </div>
+
+  <div class="src">[model] search/evaluator.py · results/EXP05, 10, 14, EXP40/v55_rescore.json · [sim] AISim, EXP35, EXP40 · deck: search_loop, search_history, switch_tray, fabric</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+window.build = function (tl) {
+  const st = document.querySelector('.stage');
+  const S = 300, X0 = 1200;
+  const mkDiv = (cls, css, html) => { const d = document.createElement('div'); d.className = cls; Object.assign(d.style, css);
+    if (html !== undefined) d.innerHTML = html; st.appendChild(d); return d; };
+  const num = (s) => `<span class="num">${s}</span>`;
+  function row(y, name, color, v, label) {
+    const n = mkDiv('bname', {top: y + 'px', color}, name);
+    const b = mkDiv('bbar', {left: X0 + 'px', top: y + 'px', width: (v * S) + 'px', background: color});
+    const l = mkDiv('bval', {top: (y - 2) + 'px', left: (X0 + v * S + 14) + 'px'}, num(label));
+    return {n, b, l, v};
+  }
+  const C = {o: '#EB6834', b: '#2A78D6', v: '#6250D6'};
+  // chart 1: the early search wins (older rules)
+  const r1 = [row(300, 'HGX B300', C.o, 1.00, '1.00'), row(366, 'pilot', C.v, 1.01, '1.01×'),
+              row(432, 'first full run', C.v, 1.40, '1.40×'), row(498, 'third run', C.v, 0.90, '0.90×')];
+  const p1 = mkDiv('par', {left: (X0 + S) + 'px', top: '292px', height: '262px'});
+  // chart 2: the best families on real traffic once every rule is charged
+  const r2 = [row(682, 'HGX B300', C.o, 1.00, '1.00'), row(748, 'GDDR7', C.b, 0.58, '0.58×'), row(814, 'custom memory', C.v, 0.48, '0.48×')];
+  const p2 = mkDiv('par', {left: (X0 + S) + 'px', top: '674px', height: '196px'});
+
+  tl.add('.kicker', {preset: 'fadeRight', at: 0.1, dur: 0.6})
+    .add('#h1', {preset: 'fadeUp', at: 'c0', dur: 0.8})
+    .add('#stA', {preset: 'fadeIn', at: 'c0+1.4', dur: 0.5})
+    .add('#ctr1', {preset: 'fadeIn', at: 'c0+1.6', dur: 0.5}).add('#ctr2', {preset: 'fadeIn', at: 'c0+1.8', dur: 0.5})
+    .draw('.arc', {at: 'c0+2.0', dur: 0.5, stagger: 0.35})
+    .add('.arc', {preset: 'fadeIn', at: 'c0+2.0', dur: 0.15, stagger: 0.35})
+    .add('#stP', {preset: 'fadeIn', at: 'c1', dur: 0.5})
+    .add('#stE', {preset: 'fadeIn', at: 'c1+1.9', dur: 0.5})
+    .add('#stS', {preset: 'fadeIn', at: 'c1+3.6', dur: 0.5});
+  const pulse = (sel, at) => tl.add(sel, {kf: [{transform: 'scale(1)'}, {transform: 'scale(1.06)'}, {transform: 'scale(1)'}], at, dur: 0.5, fill: 'none'});
+  ['#stP', '#stE', '#stS'].forEach((s) => { document.querySelector(s).style.transformBox = 'fill-box'; document.querySelector(s).style.transformOrigin = 'center'; });
+  pulse('#stP', 'c1+0.5'); pulse('#stE', 'c1+2.4'); pulse('#stS', 'c1+4.1');
+
+  // design packets circling the loop; some are rejected by the evaluator (deterministic pattern)
+  const NS = 'http://www.w3.org/2000/svg', g = document.getElementById('pk');
+  const pk = []; for (let i = 0; i < 6; i++) { const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('width', 22); r.setAttribute('height', 22); r.setAttribute('rx', 4); g.appendChild(r); pk.push(r); }
+  const tP = tl.T('c1+0.4');
+  tl.fn(0, window.DUR, (p, t) => {
+    pk.forEach((r, i) => {
+      if (t < tP) { r.style.opacity = 0; return; }
+      const ph = (t - tP) * 0.13 + i / 6, lap = Math.floor(ph), th = (ph - lap) * 2 * Math.PI;
+      const x = 410 + 260 * Math.sin(th), y = 360 - 240 * Math.cos(th);
+      r.setAttribute('x', x - 11); r.setAttribute('y', y - 11);
+      const rej = (i + lap) % 3 === 0, past = th > Math.PI / 2 + 0.25;
+      r.setAttribute('fill', rej && past ? '#E34948' : '#6250D6');
+      let op = Math.min(1, (t - tP) * 2);
+      if (rej && past) op *= Math.max(0, 1 - (th - Math.PI / 2 - 0.25) / 0.6);
+      r.style.opacity = op;
+    });
+  });
+
+  tl.add('#evc', {preset: 'fadeUp', at: 'c1+2.3', dur: 0.5}).add('#evc .el', {preset: 'fadeRight', at: 'c1+2.7', dur: 0.4, stagger: 0.45})
+    .add('#evc', {preset: 'fadeOut', at: 'c2-0.6', dur: 0.4, fill: 'forwards'});
+  // c2: the early wins appear, 1.40 the highest
+  tl.add('#t1', {preset: 'fadeUp', at: 'c2-0.1', dur: 0.5}).add(p1, {preset: 'fadeIn', at: 'c2+0.6', dur: 0.4});
+  [0.1, 0.9, 1.9, 3.3].forEach((d, i) => { const r = r1[i], a = tl.T('c2') + d;
+    tl.add(r.n, {preset: 'fadeRight', at: a, dur: 0.4}).add(r.b, {preset: 'growX', at: a + 0.1, dur: i === 2 ? 1.2 : 0.8})
+      .add(r.l, {preset: 'fadeIn', at: a + 0.7, dur: 0.4}); });
+  tl.add(r1[2].l, {kf: [{transform: 'scale(1)'}, {transform: 'scale(1.25)'}, {transform: 'scale(1)'}], at: 'c2+3.0', dur: 0.6, fill: 'none'});
+
+  // c3: each win broke a rule the evaluator added later; a knife cuts each bar
+  const evVer = document.getElementById('evVer'), evRect = document.getElementById('evRect');
+  const cuts = [
+    {r: r1[1], at: 'c3+0.6', to: 0, why: 'over 14 kW at unfavourable inputs', ver: 'rules v2'},
+    {r: r1[2], at: 'c3+2.2', to: 0, why: '281–323 GB/s from one DDR5-density die', ver: 'rules v4'},
+    {r: r1[3], at: 'c3+3.8', to: 0.74, why: '', ver: 'rules v4.2'},
+    {r: r1[3], at: 'c3+5.2', to: 0, why: '0.74 re-scored, then package rules fail it', ver: 'rules v5'},
+    {r: r2[1], at: 'c4+2.6', to: 0.53, why: '', ver: 'rules v5.5'},
+  ];
+  const verAt = [];
+  cuts.forEach((c) => {
+    const y = parseFloat(c.r.b.style.top), t0 = tl.T(c.at);
+    const k = mkDiv('knife', {top: (y - 8) + 'px', left: '0px'});
+    const from = c.from !== undefined ? c.from : null;
+    tl.fn(0, window.DUR, (p, t) => {   // knife drops in at the cut point, then fades
+      const xCut = X0 + c.to * S;
+      if (t < t0 - 0.3 || t > t0 + 0.9) { k.style.opacity = 0; return; }
+      k.style.left = (xCut - 4) + 'px';
+      const a = (t - (t0 - 0.3)) / 0.3; k.style.opacity = t < t0 ? a : Math.max(0, 1 - (t - t0) / 0.9);
+      k.style.transform = `translateY(${t < t0 ? (1 - a) * -40 : 0}px)`;
+    });
+    if (c.why) { const w = mkDiv('why', {top: (y - 2) + 'px', left: (X0 + c.to * S + 4) + 'px'}, c.why);
+      tl.add(w, {preset: 'fadeLeft', at: t0 + 0.5, dur: 0.5}); }
+    verAt.push([t0, c.ver]);
+    tl.add(evRect, {kf: [{stroke: '#14213D'}, {stroke: '#E34948'}, {stroke: '#E34948'}, {stroke: '#14213D'}], at: t0 - 0.2, dur: 1.2, fill: 'none'});
+  });
+  // bar widths and labels follow the cuts (each bar shrinks from its current value)
+  const rowsCut = new Map();
+  cuts.forEach((c) => { if (!rowsCut.has(c.r)) rowsCut.set(c.r, []); rowsCut.get(c.r).push(c); });
+  rowsCut.forEach((list, r) => {
+    tl.fn(0, window.DUR, (p, t) => {
+      if (t < tl.T(list[0].at)) return;            // before the first cut the grow animation owns the bar
+      let v = r.v;
+      list.forEach((c) => { const t0 = tl.T(c.at); if (t >= t0) { const q = Math.min(1, (t - t0) / 0.6), e = 1 - Math.pow(1 - q, 3); v = v + (c.to - v) * e; } });
+      r.b.style.width = (v * S) + 'px';
+      r.l.style.left = (X0 + v * S + 14) + 'px';
+      r.l.style.visibility = v < 0.02 ? 'hidden' : 'visible';
+      r.l.firstChild.textContent = v.toFixed(2) + '×';
+      r.b.style.visibility = v < 0.005 ? 'hidden' : 'visible';
+    });
+  });
+  const tray = mkDiv('note', {top: '746px', left: (X0 + 0.53 * S + 112) + 'px'}, '← switch-tray rule');
+  const torus = mkDiv('note', {top: '812px', left: (X0 + 0.49 * S + 112) + 'px'}, '← torus, no switch');
+  tl.fn(0, window.DUR, (p, t) => { let v = 'scores · rules v1'; verAt.forEach(([t0, s]) => { if (t >= t0) v = 'scores · ' + s; }); evVer.textContent = v; });
+
+  // c4: the best families on real traffic: GDDR7 0.58 -> 0.53 (switch tray), custom 0.48 -> 0.49 (torus)
+  tl.add('#t2', {preset: 'fadeUp', at: 'c4-0.2', dur: 0.5}).add(p2, {preset: 'fadeIn', at: 'c4+0.6', dur: 0.4});
+  [0.2, 0.7, 1.2].forEach((d, i) => { const r = r2[i], a = tl.T('c4') + d;
+    tl.add(r.n, {preset: 'fadeRight', at: a, dur: 0.4}).add(r.b, {preset: 'growX', at: a + 0.1, dur: 0.8})
+      .add(r.l, {preset: 'fadeIn', at: a + 0.7, dur: 0.4}); });
+  tl.add(tray, {preset: 'fadeLeft', at: 'c4+3.1', dur: 0.5});
+  const cu = r2[2], tT = tl.T('c4+3.8');
+  tl.fn(0, window.DUR, (p, t) => { if (t < tT) return; const q = Math.min(1, (t - tT) / 0.6), v = 0.48 + 0.01 * q;
+    cu.b.style.width = (v * S) + 'px'; cu.l.style.left = (X0 + v * S + 14) + 'px'; cu.l.firstChild.textContent = v.toFixed(2) + '×'; });
+  tl.add(cu.b, {kf: [{filter: 'brightness(1)'}, {filter: 'brightness(1.5)'}, {filter: 'brightness(1)'}], at: 'c4+3.8', dur: 0.6, fill: 'none'})
+    .add(torus, {preset: 'fadeLeft', at: 'c4+4.0', dur: 0.5})
+    .add('#half', {preset: 'pop', at: 'c4+5.0', dur: 0.5, ease: 'back'});
+};
+if (!window.CUES.length) { window.CUES = [0.6, 4.7, 10.675, 17.175, 23.65]; window.DUR = 30.875; }
+</script>
+</body></html>

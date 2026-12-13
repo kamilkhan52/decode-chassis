@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  #dia { position:absolute; left:0; top:0; }
+  #dia * { transform-box: fill-box; transform-origin: 50% 50%; }
+  .cap { position:absolute; top:226px; font-size:30px; color:var(--muted); white-space:nowrap; }
+  .lg { position:absolute; height:44px; font-size:30px; white-space:nowrap; color:var(--body); }
+  .lgv { position:absolute; width:90px; text-align:right; font-size:30px; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .lgh { position:absolute; top:226px; width:110px; text-align:right; font-size:30px; font-weight:600; color:var(--hbm); }
+  .xl { position:absolute; top:890px; width:150px; text-align:center; font-size:30px; line-height:1.2; color:var(--body); }
+  .cardR { position:absolute; left:1230px; width:590px; }
+  .cardR .bigv { font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:68px; line-height:1.05; color:#c9541f; display:block; margin:2px 0 8px 0; }
+  .cardR p { font-size:30px; }
+  .pr { display:flex; justify-content:space-between; font-size:32px; margin:6px 0; }
+  .pr .num { color:var(--hbm); }
+  #inside { position:absolute; left:330px; top:560px; width:880px; text-align:center; font-size:30px; font-weight:600; color:#c9541f; }
+  #stamp { position:absolute; left:640px; top:822px; padding:6px 20px; border:5px solid var(--red); border-radius:12px; color:var(--red);
+           font-size:32px; font-weight:700; background:rgba(251,251,248,.92); white-space:nowrap; }
+  #fewer { position:absolute; left:1310px; top:496px; font-size:30px; font-weight:600; color:var(--red); white-space:nowrap; }
+</style></head>
+<body><div class="stage">
+  <div class="kicker">Paradigm · where the money goes</div>
+  <div class="headline" id="h1">Per dollar the chassis keeps up on price, not on tokens</div>
+
+  <div class="cap" id="capL" style="left:110px">four-year cost, $k</div>
+  <div class="cap" id="capR" style="left:1236px">Qwen3 coding, B300 = 1 <span class="tag sim">model × sim</span></div>
+
+  <svg id="dia" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <pattern id="hMargin" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="14" height="14" fill="#fff"/><line x1="0" y1="0" x2="0" y2="14" stroke="#A23B8C" stroke-width="5"/></pattern>
+      <pattern id="hR1" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="14" height="14" fill="#fff"/><line x1="0" y1="0" x2="0" y2="14" stroke="#A23B8C" stroke-width="5"/></pattern>
+      <pattern id="hR2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="14" height="14" fill="#fff"/><line x1="0" y1="0" x2="0" y2="14" stroke="#cc8fbf" stroke-width="5"/></pattern>
+      <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+        <rect width="12" height="12" fill="#efeee8"/><circle cx="6" cy="6" r="2.2" fill="#8a8a84"/></pattern>
+      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#c9541f"/></marker>
+    </defs>
+    <g id="axL"></g>
+    <g id="barsL"></g>
+    <g id="axR"></g>
+    <g id="barsR"></g>
+    <line id="arrIn" x1="1222" y1="610" x2="312" y2="610" stroke="#c9541f" stroke-width="4" stroke-dasharray="12 8" marker-end="url(#ah)"/>
+  </svg>
+
+  <div id="legend"></div>
+  <div class="lgh" id="lgh1" style="left:980px">HBM3E</div>
+  <div class="lgh" id="lgh2" style="left:1080px">HBM4</div>
+
+  <div class="xl" id="xl0" style="left:175px">HGX<br>B300</div>
+  <div class="xl" id="xl1" style="left:315px">HBM3E<br>9 × 8</div>
+  <div class="xl" id="xl2" style="left:455px">HBM4<br>9 × 6</div>
+  <div class="xl xr" style="left:1185px">HGX<br>B300</div>
+  <div class="xl xr" style="left:1305px;width:150px">tokens/s<br>per box</div>
+  <div class="xl xr" style="left:1463px">four-year<br>cost</div>
+  <div class="xl xr" style="left:1611px;width:170px">tokens per<br>four-year $</div>
+
+  <div id="inside">NVIDIA’s margin sits inside the $425k, unsplit</div>
+  <div class="tag est" id="estB" style="position:absolute;left:304px;top:380px;margin:0">project estimate</div>
+
+  <div class="card orange cardR" id="cd1" style="top:236px">
+    <h3>NVIDIA’s gross margin</h3>
+    <span class="bigv"><span id="gm">0.0%</span> <span class="tag vendor" style="vertical-align:16px;font-family:'IBM Plex Sans',sans-serif">vendor filing</span></span>
+    <p>company-wide, quarter to 25 Oct 2026</p>
+    <p id="b200" style="margin-top:12px;color:var(--muted)">for scale: one B200 costs ≈ $6k to build and sells for $30–40k <span class="tag est">analyst estimate</span></p>
+  </div>
+  <div class="card hbm cardR" id="cd2" style="top:650px">
+    <h3>Our chips: 2× build cost <span class="tag model">model</span></h3>
+    <div class="pr"><span>HBM3E chip</span><span><span class="num" id="a1">$0.0k</span> → <span class="num" id="a2">$0.0k</span></span></div>
+    <div class="pr"><span>HBM4 chip</span><span><span class="num" id="b1">$0.0k</span> → <span class="num" id="b2">$0.0k</span></span></div>
+    <p style="color:var(--muted)">margin 0.5: price = 2 × build cost</p>
+    <p id="hyp" style="margin-top:8px">about what a hyperscaler pays for its own chip (Ironwood ≈ 2.2–2.6 × build) <span class="tag est">analyst estimate</span></p>
+  </div>
+
+  <div id="fewer">fewer tokens per box</div>
+  <div id="stamp">bought with price, not performance</div>
+
+  <div class="src">[model] search/evaluator.py v5.7, results/EXP54, EXP57, EXP67 · [vendor filing] accelerators_public.yaml · [estimate] B300 price, assets/prices.csv · “para_cost”</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function D(cls, style, html, parent) {
+  const e = document.createElement('div'); e.className = cls; e.setAttribute('style', style); e.innerHTML = html;
+  (parent || document.querySelector('.stage')).appendChild(e); return e;
+}
+const BASE = 880, KY = 1.08;                 // left chart: px per $k
+const y = (v) => BASE - v * KY;
+const XB = [200, 340, 480], BW = 100;        // bar left edges
+// segments bottom-up, $k: [key, label, fill, HBM3E, HBM4]
+const SEG = [
+  ['hbm', 'HBM stacks, at cost', '#A23B8C', 31, 47],
+  ['die', 'dies + package, at cost', '#cc8fbf', 15, 13],
+  ['mar', 'seller’s margin 0.5', 'url(#hMargin)', 46, 60],
+  ['host', 'host CPUs and NICs', '#8a8a84', 20, 20],
+  ['link', 'links, board, power, case', '#c9c8bf', 19, 19],
+  ['mk', 'integrator markup 13 %', '#e3e2dc', 17, 21],
+];
+const PWR = [88, 77, 78], PRICE = [425, 148, 180], TOTAL = [513, 225, 258];
+// right chart: B300 = 1
+const RB = 880, RK = 440, RW = 60;
+const ry = (v) => RB - v * RK;
+
+function geometry() {
+  const ax = document.getElementById('axL'), bl = document.getElementById('barsL');
+  for (let v = 0; v <= 500; v += 100) {
+    S('line', {class:'gridL', x1:170, y1:y(v), x2:600, y2:y(v), stroke:v ? '#e1e0d9' : '#9a9992', 'stroke-width':v ? 2 : 3}, ax);
+    S('text', {class:'tickL', x:158, y:y(v) + 10, 'text-anchor':'end', 'font-size':30, fill:'#6b6a64'}, ax).textContent = v;
+  }
+  // B300 bar: one unsplit price + power
+  S('rect', {id:'bB', class:'origin-bottom', x:XB[0], y:y(425), width:BW, height:425 * KY, fill:'#EB6834'}, bl);
+  S('text', {id:'bBv', x:XB[0] + BW / 2, y:y(425) + 50, 'text-anchor':'middle', 'font-size':32, 'font-weight':600, fill:'#fff'}, bl).textContent = '425';
+  ['no', 'public', 'split'].forEach((s, i) => S('text', {class:'bBs', x:XB[0] + BW / 2, y:y(250) + i * 38, 'text-anchor':'middle', 'font-size':30, fill:'#fff'}, bl).textContent = s);
+  // chassis segments
+  const cum = [0, 0];
+  SEG.forEach(([k, , fill, a, b]) => {
+    [a, b].forEach((v, j) => {
+      S('rect', {class:`seg s${j} k_${k} origin-bottom`, x:XB[j + 1], y:y(cum[j] + v), width:BW, height:v * KY, fill,
+                 stroke:k === 'mar' ? '#A23B8C' : '#fff', 'stroke-width':k === 'mar' ? 2 : 1.5}, bl);
+      cum[j] += v;
+    });
+  });
+  // power segments and labels
+  [0, 1, 2].forEach((j) => {
+    S('rect', {class:'pw origin-bottom', x:XB[j], y:y(PRICE[j] + PWR[j]), width:BW, height:PWR[j] * KY, fill:'url(#dots)', stroke:'#8a8a84', 'stroke-width':2}, bl);
+    S('text', {class:'pwv', x:XB[j] + BW / 2, y:y(PRICE[j] + PWR[j] / 2) + 11, 'text-anchor':'middle', 'font-size':30, 'font-weight':600, fill:'#14213D'}, bl).textContent = PWR[j];
+    S('text', {class:'plab', id:'pl' + j, x:XB[j] + BW / 2, y:y(PRICE[j]) - 12, 'text-anchor':'middle', 'font-size':30, 'font-weight':600, fill:j ? '#A23B8C' : '#c9541f'}, bl).textContent = '$' + PRICE[j] + 'k';
+    S('text', {class:'tlab', id:'tl' + j, x:XB[j] + BW / 2, y:y(TOTAL[j]) - 12, 'text-anchor':'middle', 'font-size':30, 'font-weight':700, fill:'#14213D'}, bl).textContent = '$' + TOTAL[j] + 'k';
+  });
+
+  // legend table
+  const rows = [['pw', '4 years of power + site', 'url(#dots)', 77, 78]].concat(SEG.slice().reverse().map((s) => s));
+  rows.forEach(([k, lab, fill, a, b], i) => {
+    const top = 282 + i * 56;
+    const sw = k === 'pw' ? 'background:#efeee8;border:2px solid #8a8a84;background-image:radial-gradient(#8a8a84 2px, transparent 2.4px);background-size:12px 12px'
+      : k === 'mar' ? 'background:repeating-linear-gradient(45deg,#A23B8C 0 4px,#fff 4px 10px);border:2px solid #A23B8C' : `background:${fill}`;
+    const r = D('lg lgrow lg_' + k, `left:640px;top:${top}px;width:440px`, `<span style="display:inline-block;width:28px;height:28px;vertical-align:-4px;margin-right:12px;${sw}"></span>${lab}`);
+    D('lgv lgv1 lv1_' + k, `left:1000px;top:${top}px`, a);
+    D('lgv lgv2 lv2_' + k, `left:1100px;top:${top}px`, b);
+  });
+  D('lg lgrule', 'left:640px;top:678px;width:560px;height:0;border-top:2px solid #c9c8bf', '');
+  D('lg lg_price', 'left:680px;top:692px', 'purchase price');
+  D('lgv lv1_price', 'left:1000px;top:692px', '148');
+  D('lgv lv2_price', 'left:1100px;top:692px', '180');
+  D('lg lg_tot', 'left:680px;top:748px;font-weight:600;color:var(--ink)', 'four-year cost');
+  D('lgv lv1_tot', 'left:1000px;top:748px;font-weight:600', '225');
+  D('lgv lv2_tot', 'left:1100px;top:748px;font-weight:600', '258');
+
+  // right panel: bars against B300 = 1
+  const ar = document.getElementById('axR'), br = document.getElementById('barsR');
+  S('line', {id:'baseR', x1:1226, y1:RB, x2:1790, y2:RB, stroke:'#9a9992', 'stroke-width':3}, ar);
+  S('line', {id:'oneR', x1:1226, y1:ry(1), x2:1790, y2:ry(1), stroke:'#52514e', 'stroke-width':2.5, 'stroke-dasharray':'10 7'}, ar);
+  const bar = (id, x, v0, v1, fill, hatch) => {
+    S('rect', {id:id, class:'origin-bottom', x, y:ry(v0), width:RW, height:v0 * RK, fill}, br);
+    if (v1 > v0) S('rect', {id:id + 'h', class:'origin-bottom', x, y:ry(v1), width:RW, height:(v1 - v0) * RK, fill:hatch, stroke:fill, 'stroke-width':2}, br);
+  };
+  const lab = (id, x, v, lines, col) => {
+    lines.forEach((s, i) => S('text', {class:'rl ' + id, x:x + RW / 2, y:ry(v) - 14 - (lines.length - 1 - i) * 34, 'text-anchor':'middle', 'font-size':30, fill:col || '#14213D'}, br).textContent = s);
+  };
+  bar('rB', 1230, 1, 1, '#EB6834'); lab('lB', 1230, 1, ['1']);
+  bar('rT1', 1312, 0.42, 0.49, '#A23B8C', 'url(#hR1)'); lab('lT1', 1312, 0.49, ['0.42–', '0.49']);
+  bar('rT2', 1388, 0.46, 0.54, '#cc8fbf', 'url(#hR2)'); lab('lT2', 1388, 0.54, ['0.46–', '0.54']);
+  bar('rC1', 1470, 0.44, 0.44, '#A23B8C'); lab('lC1', 1470, 0.44, ['0.44']);
+  bar('rC2', 1546, 0.50, 0.50, '#cc8fbf'); lab('lC2', 1546, 0.50, ['0.50']);
+  bar('rD1', 1628, 0.95, 1.11, '#A23B8C', 'url(#hR1)'); lab('lD1', 1628, 1.11, ['0.95–', '1.11']);
+  bar('rD2', 1704, 0.92, 1.07, '#cc8fbf', 'url(#hR2)'); lab('lD2', 1704, 1.07, ['0.92–', '1.07']);
+}
+
+window.build = function (tl) {
+  geometry();
+  const q = (s) => Array.from(document.querySelectorAll(s));
+  tl.add('.kicker', {preset:'fadeRight', at:0.1, dur:0.6})
+    .add('#h1', {preset:'fadeUp', at:'c0', dur:0.8})
+    .add('#capL', {preset:'fadeIn', at:'c0+0.8', dur:0.5})
+    .draw('.gridL', {at:'c0+0.8', dur:0.6, stagger:0.08})
+    .add('.tickL', {preset:'fadeIn', at:'c0+1.0', dur:0.4, stagger:0.06})
+    .add('#bB', {preset:'growY', at:'c0+1.6', dur:1.0})
+    .add('#xl0', {preset:'fadeUp', at:'c0+1.6', dur:0.5})
+    .add('#bBv', {preset:'fadeIn', at:'c0+2.4', dur:0.4})
+    .add('#pl0', {preset:'fadeUp', at:'c0+2.5', dur:0.5})
+    .add('#estB', {preset:'fadeRight', at:'c0+2.8', dur:0.5})
+    .add('.bBs', {preset:'fadeIn', at:'c0+3.0', dur:0.5});
+
+  // --- c1: NVIDIA's margin is inside the B300's price
+  tl.add('#cd1', {preset:'pop', at:'c1+0.2', dur:0.6, ease:'back'})
+    .count('#gm', {to:74.8, dec:1, post:'%', at:'c1+0.6', dur:1.6})
+    .draw('#arrIn', {at:'c1+2.4', dur:1.0, ease:'inout'})
+    .add('#arrIn', {preset:'fadeIn', at:'c1+2.4', dur:0.15})   // QA: hides the arrowhead marker until the arrow draws
+    .add('#inside', {preset:'fadeUp', at:'c1+2.8', dur:0.6})
+    .add('#bB', {preset:'pulse', at:'c1+3.4', dur:0.7, fill:'forwards'})
+    .add('#b200', {preset:'fadeUp', at:'c1+4.6', dur:0.6})
+    .add(['#arrIn', '#inside'].map((s) => document.querySelector(s)), {preset:'fadeOut', at:'c2-0.2', dur:0.4, fill:'forwards'});
+
+  // --- c2: our chips priced at twice build cost; the chassis bars build segment by segment
+  tl.add('#cd2', {preset:'pop', at:'c2+0.2', dur:0.6, ease:'back'})
+    .count('#a1', {to:5.1, dec:1, pre:'$', post:'k', at:'c2+0.7', dur:0.8})
+    .count('#a2', {to:10.2, dec:1, pre:'$', post:'k', at:'c2+1.4', dur:0.8})
+    .count('#b1', {to:6.7, dec:1, pre:'$', post:'k', at:'c2+1.0', dur:0.8})
+    .count('#b2', {to:13.4, dec:1, pre:'$', post:'k', at:'c2+1.7', dur:0.8})
+    .add('#lgh1', {preset:'fadeIn', at:'c2+0.6', dur:0.4})
+    .add('#lgh2', {preset:'fadeIn', at:'c2+6.4', dur:0.4})
+    .add('#xl1', {preset:'fadeUp', at:'c2+0.6', dur:0.5})
+    .add('#xl2', {preset:'fadeUp', at:'c2+6.4', dur:0.5});
+  const t3 = [0.9, 1.7, 2.6, 4.2, 4.9, 5.6], t4 = [6.7, 7.2, 7.7, 8.3, 8.8, 9.3];
+  SEG.forEach(([k], i) => {
+    tl.add(q('.s0.k_' + k), {preset:'growY', at:'c2+' + t3[i], dur:0.55})
+      .add(q('.lg_' + k), {preset:'fadeRight', at:'c2+' + t3[i], dur:0.45})
+      .add(q('.lv1_' + k), {preset:'fadeIn', at:'c2+' + (t3[i] + 0.2), dur:0.4})
+      .add(q('.s1.k_' + k), {preset:'growY', at:'c2+' + t4[i], dur:0.45})
+      .add(q('.lv2_' + k), {preset:'fadeIn', at:'c2+' + (t4[i] + 0.15), dur:0.4});
+  });
+  tl.add(q('.s0.k_mar'), {preset:'pulse', at:'c2+3.3', dur:0.6, fill:'forwards'})
+    .add('#pl1', {preset:'fadeUp', at:'c2+6.0', dur:0.5})
+    .add('#pl2', {preset:'fadeUp', at:'c2+9.7', dur:0.5})
+    .add('#hyp', {preset:'fadeUp', at:'c2+6.4', dur:0.6});   // "close to what analysts estimate hyperscalers pay"
+
+  // --- c3: price $148k / $180k against $425k; four years of power; four-year cost against B300 = 1
+  tl.add('.lgrule', {preset:'wipeRight', at:'c3+0.2', dur:0.5})
+    .add(q('.lg_price, .lv1_price, .lv2_price'), {preset:'fadeRight', at:'c3+0.4', dur:0.5})
+    .add(q('.plab'), {preset:'pulse', at:'c3+0.6', dur:0.7, stagger:0.25, fill:'forwards'})
+    .add(q('#cd1, #cd2'), {preset:'fadeOut', at:'c3+4.6', dur:0.5, fill:'forwards'})
+    .add('#capR', {preset:'fadeIn', at:'c3+5.0', dur:0.5})
+    .draw('#baseR', {at:'c3+5.0', dur:0.5})
+    .add('#rB', {preset:'growY', at:'c3+5.3', dur:0.7})
+    .draw('#oneR', {at:'c3+5.8', dur:0.6})
+    .add(q('.lB'), {preset:'fadeIn', at:'c3+5.9', dur:0.4})
+    .add(q('.xr')[0], {preset:'fadeUp', at:'c3+5.3', dur:0.5})
+    .add(q('#pl0, #bB'), {preset:'pulse', at:'c3+6.0', dur:0.7, fill:'forwards'})   // "against 425 thousand"
+    .add(q('.plab'), {preset:'fadeOut', at:'c3+7.4', dur:0.4, fill:'forwards'})
+    .add(q('.pw'), {preset:'growY', at:'c3+7.6', dur:0.7, stagger:0.15})
+    .add(q('.pwv'), {preset:'fadeIn', at:'c3+8.1', dur:0.4, stagger:0.15})
+    .add(q('.lg_pw, .lv1_pw, .lv2_pw'), {preset:'fadeRight', at:'c3+7.7', dur:0.5})
+    .add(q('.tlab'), {preset:'fadeUp', at:'c3+8.3', dur:0.5, stagger:0.15})
+    .add(q('.lg_tot, .lv1_tot, .lv2_tot'), {preset:'fadeRight', at:'c3+8.4', dur:0.5})
+    .add(q('#rC1, #rC2'), {preset:'growY', at:'c3+8.6', dur:0.6, stagger:0.2})
+    .add(q('.lC1, .lC2'), {preset:'fadeIn', at:'c3+9.1', dur:0.4, stagger:0.2})
+    .add(q('.xr')[2], {preset:'fadeUp', at:'c3+8.6', dur:0.5});
+
+  // --- c4: but fewer tokens per box; per four-year dollar about even
+  tl.add(q('#rT1, #rT2'), {preset:'growY', at:'c4+0.7', dur:0.6, stagger:0.2})
+    .add(q('#rT1h, #rT2h'), {preset:'growY', at:'c4+1.3', dur:0.4, stagger:0.2})
+    .add(q('.lT1, .lT2'), {preset:'fadeIn', at:'c4+1.6', dur:0.4, stagger:0.2})
+    .add(q('.xr')[1], {preset:'fadeUp', at:'c4+0.7', dur:0.5})
+    .add('#fewer', {preset:'fadeUp', at:'c4+1.6', dur:0.5})
+    .add(q('#rD1, #rD2'), {preset:'growY', at:'c4+2.7', dur:0.7, stagger:0.2})
+    .add(q('#rD1h, #rD2h'), {preset:'growY', at:'c4+3.4', dur:0.4, stagger:0.2})
+    .add(q('.lD1, .lD2'), {preset:'fadeIn', at:'c4+3.7', dur:0.4, stagger:0.2})
+    .add(q('.xr')[3], {preset:'fadeUp', at:'c4+2.7', dur:0.5})
+    .add('#oneR', {kf:[{strokeWidth:2.5}, {strokeWidth:6}, {strokeWidth:2.5}], at:'c4+3.6', dur:0.8, fill:'forwards'})
+    .add('#stamp', {kf:[{opacity:0, transform:'scale(1.6) rotate(-4deg)'}, {opacity:1, transform:'scale(1) rotate(-4deg)'}], at:'c4+4.2', dur:0.5, ease:'back'});
+};
+if (!window.CUES.length) { window.CUES = [0.6, 4.675, 12.6, 23.625, 32.575]; window.DUR = 39.375; }
+</script>
+</body></html>

@@ -1,0 +1,5 @@
+So, the takeaway.
+Cheap commodity memory spread over many small chips does not beat the GPU at decode.
+The closest design is a cheaper, HBM-based custom accelerator, the shape hyperscalers already build.
+It is about even with the B300 on Qwen, possibly ahead on dense Llama, and behind on DeepSeek-R1.
+And it wins only per dollar, at a builder's margin, never per rack.

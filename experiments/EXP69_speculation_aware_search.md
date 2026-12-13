@@ -223,3 +223,12 @@ HBM4 about 0.77). It holds at every lane count from 28 to 64. Both margins are t
 retimers, no path diversity), so the family stays reported as **"HBM3E, 8–9 chips on a direct fabric, 0.945–0.95"** (torus or
 robust-mesh), not as a full-mesh win, until a routed check. The free-capacity bound for a second memory is negative at every
 setting tested (−39 % to −84 %), consistent with the priced gate.
+
+## Close-out correction: the robust range (2026-12-13 04:44 PT, Opus 5.5) [model; `tools/exp69_torus330.py` → `results/EXP69/torus_330_check.json`]
+
+The quoted range "0.945–0.95" mixed the torus at the die bound (380 FLOP/byte, 0.945) with the mesh at the robust setting (330,
+0.949). At the robust 330 FLOP/byte the 9-chip torus scores **0.930** (300: 0.915; 380: 0.945) and the full mesh of 8 **0.949**, so
+the mesh leads by 2.0 % there. **Corrected reading: HBM3E, 8–9 chips on a direct fabric, 0.93–0.95 of the B300's tokens per
+four-year dollar (robust, 330 FLOP/byte; GPU-favourable references, margin 0.5)**; 0.97 only at the nominal die bound. The mesh
+reversal thresholds above were computed at 380 and are slightly looser at 330 (lead 2.0 % instead of 2.7 %). The AISim replay
+(next step) uses the 330 settings for both fabrics.

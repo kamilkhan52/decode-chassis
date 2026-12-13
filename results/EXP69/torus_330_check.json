@@ -1,0 +1,26 @@
+{
+ "hbm3e_mesh@300": {
+  "score": 0.9288,
+  "error": null
+ },
+ "hbm3e_mesh@330": {
+  "score": 0.9487,
+  "error": null
+ },
+ "hbm3e_mesh@380": {
+  "score": 0.971,
+  "error": null
+ },
+ "hbm3e_torus@300": {
+  "score": 0.9154,
+  "error": null
+ },
+ "hbm3e_torus@330": {
+  "score": 0.9304,
+  "error": null
+ },
+ "hbm3e_torus@380": {
+  "score": 0.9451,
+  "error": null
+ }
+}

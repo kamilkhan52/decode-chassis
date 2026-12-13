@@ -1,6 +1,6 @@
 # Can a decode-only chassis beat the GPU server? Final report
 
-Draft 1, 2026-12-13 (Claude Opus 5.5, research session; Plan Phase 8). Not yet reviewed. Every number carries a
+Draft 1, 2026-12-12 23:54 PT (Claude Opus 5.5, research session; Plan Phase 8). Not yet reviewed. Every number carries a
 provenance tag and the file it comes from. The tags are `[vendor spec]`, `[paper]`, `[measured]` (public benchmark runs or our own GPU runs),
 `[sim]` (NVIDIA AI Simulate, "AISim", driven by our timing tables), `[model]` (our analytical model, `model/`, `search/evaluator.py`
 v5.7) and `[estimate]` (reasoning given). `[model × sim]` marks a steady-model ratio multiplied by a replay adjustment. Paths

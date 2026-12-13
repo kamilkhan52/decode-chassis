@@ -19,7 +19,7 @@ def main(name="exp54_redesign"):
     # means "range" elsewhere in the deck). Labels: R1-uplift end inside the bar base, x 1.33 end above the bar; text >= 22 pt.
     M = json.loads((RES / "EXP57" / "applied.json").read_text())["multiplier"]
     fbs = sorted({float(k.split("|")[1]) for k in s if k.split("|")[0] in ("hbm4", "hbm3e")})
-    fig, ax = plt.subplots(figsize=(16.0, 5.9))
+    fig, ax = plt.subplots(figsize=(16.0, 5.6))
     w = 0.38
 
     def rng(x, lo, hi, col, bw, replayed=False):
@@ -29,7 +29,8 @@ def main(name="exp54_redesign"):
             ax.bar(x, hi, bw, fill=False, edgecolor=INK, linewidth=5, zorder=3)
         ax.text(x, 0.03, f"{lo:.2f}", ha="center", va="bottom", fontsize=22, color=INK if col == HBM_L else "white",
                 rotation=90, zorder=5)
-        ax.text(x, hi + 0.03, f"{hi:.2f}", ha="center", va="bottom", fontsize=22, color=INK, rotation=90, zorder=5)
+        ax.text(x, hi + 0.045, f"{hi:.2f}", ha="center", va="bottom", fontsize=22, color=INK, rotation=90, zorder=5,
+                bbox=dict(boxstyle="square,pad=0.04", fc=SURFACE, ec="none"))   # hides the 1.0 line behind the label
 
     for j, (fam, col) in enumerate((("hbm4", HBM_L), ("hbm3e", HBM))):
         for i, fb in enumerate(fbs):
@@ -50,7 +51,8 @@ def main(name="exp54_redesign"):
         hi = min(a[t]["applied_primary"] for t in a)
         lo = min(a[t]["applied_r1_bound"] for t in a)
         rng(n + 0.3 + i * 0.75, lo, hi, HBM_L, 0.55, replayed=True)
-    ax.text(n + 0.675, -0.36, "replayed", ha="center", va="top", fontsize=22, color=INK, weight="bold")
+    ax.annotate("replayed", xy=(n + 0.675, 0), xycoords=("data", "axes fraction"), xytext=(0, -66),
+                textcoords="offset points", ha="center", va="top", fontsize=22, color=INK, weight="bold")
     xb = n + 1.95
     ax.bar(xb, 1.0, 0.5, color=ORANGE)
     ax.text(xb, 1.03, "1.00", ha="center", va="bottom", fontsize=22, color=INK)
@@ -69,9 +71,13 @@ def main(name="exp54_redesign"):
     leg = ax.legend(h[:3], l[:3], loc="lower left", bbox_to_anchor=(-0.02, 1.13), fontsize=22, frameon=False, ncol=3,
                     labelcolor=INK, handlelength=1.5, handletextpad=0.5, columnspacing=1.5)
     ax.add_artist(leg)
-    ax.legend(h[3:], l[3:], loc="lower left", bbox_to_anchor=(-0.02, 1.0), fontsize=22, frameon=False,
+    leg.set_in_layout(False)
+    leg2 = ax.legend(h[3:], l[3:], loc="lower left", bbox_to_anchor=(-0.02, 1.0), fontsize=22, frameon=False,
               labelcolor=INK, handlelength=1.5, handletextpad=0.5)
-    save(fig, name)
+    leg2.set_in_layout(False)
+    fig.tight_layout()
+    fig.subplots_adjust(top=0.78)   # room for the two legend rows above the axes
+    save(fig, name, tight=False)
 
 
 if __name__ == "__main__":

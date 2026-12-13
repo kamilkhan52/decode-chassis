@@ -19,6 +19,7 @@ import json
 import re
 import sys
 
+import matplotlib.patheffects as pe
 import numpy as np
 import yaml
 from matplotlib.patches import FancyBboxPatch, Rectangle
@@ -394,6 +395,33 @@ def answer_bar_rows():
     q3 = [q57["hbm3e"]["bltraceA"]["primary"], q57["hbm3e"]["blcoder"]["primary"]]
     check("Qwen3 HBM4 primary, chat", q4[0], 0.966, 0.002)
     check("Qwen3 HBM4 primary, coding", q4[1], 1.078, 0.002)
+    # 12 Dec 03:58 (EXP60 ruling): the Qwen3 result is a RANGE with neither end preferred: the B300 gets R1's measured uplift
+    # (x 1.546, low chassis end, EXP57 gpu_favourable_r1) or the Qwen family's lower uplift (x 1.33, high end, EXP57 primary).
+    q4r = {w: (q57["hbm4"][w]["gpu_favourable_r1"], q57["hbm4"][w]["primary"]) for w in ("bltraceA", "blcoder")}
+    q3r = {w: (q57["hbm3e"][w]["gpu_favourable_r1"], q57["hbm3e"][w]["primary"]) for w in ("bltraceA", "blcoder")}
+    check("Qwen3 HBM4 R1-uplift chat = EXP53 value", q4r["bltraceA"][0], q4b[0], 0.002)
+    check("Qwen3 HBM3E R1-uplift coding", q3r["blcoder"][0], 0.952, 0.002)
+
+    def qrange(r):
+        allv = [v for pair in r.values() for v in pair]
+        return [min(allv), max(allv)]
+
+    def qlabel(r):
+        return (f"{r['bltraceA'][0]:.2f}–{r['bltraceA'][1]:.2f} chat, "
+                f"{r['blcoder'][0]:.2f}–{r['blcoder'][1]:.2f} coding")
+
+    # Llama-70B (EXP52 / EXP65 ruling): the Llama-calibrated B300 is the primary reading [estimate], 35 tok/s/user, speculation
+    # on both sides (results/EXP52/central.json applied_central_spec); R1's uplift on the B300 is the GPU-favourable bound
+    # (results/EXP63/llama50_spec.json bound_spec, acceptance 0.708 as EXP52).
+    l52 = load("EXP52/central.json")["families"]["hbm3e"]
+    lc = [l52["bltraceA|u35"]["applied_central_spec"], l52["blcoder|u35"]["applied_central_spec"]]
+    c63 = load("EXP63/llama50_spec.json")["cells"]
+    lb = [c63["hbm3e|bltraceA|u35|a0.708"]["bound_spec"], c63["hbm3e|blcoder|u35|a0.708"]["bound_spec"]]
+    check("Llama HBM3E central chat = EXP63 cell", c63["hbm3e|bltraceA|u35|a0.708"]["central_spec"], lc[0], 0.002)
+    check("Llama HBM3E central chat", lc[0], 1.65, 0.004)
+    check("Llama HBM3E central coding", lc[1], 1.65, 0.004)
+    check("Llama HBM3E R1-uplift bound chat", lb[0], 1.006, 0.002)
+    check("Llama HBM3E R1-uplift bound coding", lb[1], 0.929, 0.002)
 
     # Hand design with the switch-tray cost (vault Decisions 11 Dec 23:12; results/PHASE7/hand_design_v57.json, 64f612f4)
     hd = load("PHASE7/hand_design_v57.json")
@@ -416,10 +444,11 @@ def answer_bar_rows():
          ("HBM3E per chip, R1", "bar", [hbm3e_r1], HBM, f"{hbm3e_r1:.2f}×"),
          ("GDDR7 via chiplets, R1", "bar", [fan_r1], BLUE, f"{fan_r1:.2f}×"),
          ("GDDR7 on the chip, R1", "bar", [g7_r1], BLUE, f"{g7_r1:.2f}×"),
-         ("HBM4 per chip, Qwen3", "range", [q4[0], q4[1]], HBM,
-          f"{q4[0]:.2f}–{q4[1]:.2f}× ({q4b[0]:.2f}–{q4b[1]:.2f} bound)"),
-         ("HBM3E per chip, Qwen3", "range", [q3[0], q3[1]], HBM,
-          f"{q3[0]:.2f}–{q3[1]:.2f}× ({q3b[0]:.2f}–{q3b[1]:.2f} bound)")]
+         ("HBM4 per chip, Qwen3", "range", qrange(q4r), HBM, qlabel(q4r)),
+         ("HBM3E per chip, Qwen3", "range", qrange(q3r), HBM, qlabel(q3r)),
+         ("HBM3E per chip, Llama-70B", "llama", [min(lc), max(lc), min(lb), max(lb)], HBM,
+          (f"{min(lc):.2f}× [estimate]" if f"{min(lc):.2f}" == f"{max(lc):.2f}" else f"{min(lc):.2f}–{max(lc):.2f}× [estimate]",
+           f"({min(lb):.2f}–{max(lb):.2f} with R1's uplift)"))]
     return P, F
 
 
@@ -427,15 +456,16 @@ def fig_answer_bars():
     P, F = answer_bar_rows()
     apply()
     n_p, n_f = len(P), len(F)
-    fig, (axp, axf) = plt.subplots(2, 1, figsize=(17, 8.2), sharex=True,
-                                   gridspec_kw=dict(height_ratios=[n_p + 0.6, n_f + 1.3], hspace=0.38))
+    fig, (axp, axf) = plt.subplots(2, 1, figsize=(17, 8.75), sharex=True,
+                                   gridspec_kw=dict(height_ratios=[n_p + 0.6, n_f + 1.95], hspace=0.30))
     H = 0.66
-    XMAX = 1.95
+    XMAX = 2.1
     for ax, rows, title in ((axp, P, "Per purchase dollar · hand designs, GPU-equal setting"),
                             (axf, F, "Per four-year dollar (purchase + energy and facility)")):
         ys = np.arange(len(rows))[::-1].astype(float)
-        if rows is F:   # extra air above the two search rows (search score basis, see aside)
-            ys[-5:] -= 0.55
+        NS = 6          # search rows at the bottom of the four-year panel
+        if rows is F:   # extra air above the search rows (search score basis, see aside)
+            ys[-NS:] -= 0.55
         for y, (label, kind, v, col, txt) in zip(ys, rows):
             if kind in ("b300", "bar"):
                 ax.barh(y, v[0], height=H, color=col, zorder=3)
@@ -455,22 +485,37 @@ def fig_answer_bars():
                 ax.barh(y, lo, height=H, color=col, zorder=3)
                 ax.barh(y, hi - lo, left=lo, height=H, color=col, alpha=0.35, hatch="//", edgecolor=col, lw=0, zorder=3)
                 xr = before
+            elif kind == "llama":       # bar at the Llama-calibrated B300 reading, R1-uplift bound as orange dashed ticks
+                clo, chi, blo, bhi = v
+                ax.barh(y, clo, height=H, color=col, zorder=3)
+                if chi > clo:
+                    ax.barh(y, chi - clo, left=clo, height=H, color=col, alpha=0.35, hatch="//", edgecolor=col, lw=0,
+                            zorder=3)
+                for xb in sorted({blo, bhi}):
+                    ax.plot([xb, xb], [y - H * 0.62, y + H * 0.62], color=ORANGE, lw=5, ls=(0, (2, 1)), zorder=7,
+                            dash_capstyle="butt",
+                            path_effects=[pe.withStroke(linewidth=8, foreground="white")])
+                ax.text(chi + 0.025, y, txt[0], va="center", ha="left", fontsize=25, color=INK, zorder=6,
+                        bbox=dict(boxstyle="square,pad=0.12", fc=SURFACE, ec="none"))
+                ax.text(0.02, y - 0.8, f"orange dashed ticks: {txt[1].strip('()')}", va="center", ha="left",
+                        fontsize=23, color=INK, zorder=6, bbox=dict(boxstyle="square,pad=0.02", fc=SURFACE, ec="none"))
+                continue
             ax.text(xr + 0.025, y, txt, va="center", ha="left", fontsize=25, color=INK, zorder=6,
                     bbox=dict(boxstyle="square,pad=0.12", fc=SURFACE, ec="none"))
         if rows is F:
-            yd = (ys[-6] + ys[-5]) / 2
+            yd = (ys[-NS - 1] + ys[-NS]) / 2
             ax.axhline(yd, color=MUTED, lw=1.3, zorder=1)
-            ax.text(1.27, (ys[-6] + ys[-7]) / 2, "hand designs (kinder\nbasis; no tray unless shown)", ha="left", va="center",
+            ax.text(1.27, (ys[-NS - 1] + ys[-NS - 2]) / 2, "hand designs (kinder\nbasis; no tray unless shown)", ha="left", va="center",
                     fontsize=24, color=INK2, style="italic", linespacing=1.0, zorder=6,
                     bbox=dict(boxstyle="square,pad=0.1", fc=SURFACE, ec="none"))
-            ax.text(1.06, (ys[-4] + ys[-5]) / 2, "search's best designs,\nreal traffic (replayed)", ha="left",
+            ax.text(1.06, (ys[-NS + 1] + ys[-NS]) / 2, "search's best designs,\nreal traffic (replayed)", ha="left",
                     va="center", fontsize=24, color=INK2, style="italic", linespacing=1.0, zorder=6,
                     bbox=dict(boxstyle="square,pad=0.1", fc=SURFACE, ec="none"))
         ax.set_yticks(ys, [r[0] for r in rows], fontsize=25)
         for t, r in zip(ax.get_yticklabels(), rows):
             t.set_color(ORANGE if r[1] == "b300" else INK)
         ax.tick_params(axis="y", length=0, pad=10)
-        ax.set_ylim(ys[-1] - 0.6, ys[0] + 0.6)
+        ax.set_ylim(ys[-1] - (1.25 if rows is F else 0.6), ys[0] + 0.6)
         ax.axvline(1.0, color=INK2, lw=2.2, zorder=4)
         ax.grid(axis="x", color=GRID, lw=1, zorder=0)
         ax.spines["left"].set_visible(False)
@@ -478,14 +523,13 @@ def fig_answer_bars():
                 color=INK)
     # The preregistered support bar (experiment 2) applies to purchase dollars only
     axp.axvline(1.5, color=RED, lw=3, ls=(0, (3, 1.6)), zorder=5)
-    axp.text(1.53, 1.02, "support bar 1.5×", transform=axp.get_xaxis_transform(), ha="left", va="bottom", fontsize=24,
-             color=RED)
+    axp.text(1.53, 1.0, "support bar 1.5×", ha="left", va="center", fontsize=24, color=RED)   # y = launch-day row
     axf.set_xlim(0, XMAX)
     axf.xaxis.set_major_locator(FixedLocator([0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5]))
     axf.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     axp.tick_params(axis="x", length=0)
     axf.set_xlabel("Tokens/s per dollar, HGX B300 = 1 (same workload, same dollar basis)", fontsize=26, labelpad=6)
-    fig.subplots_adjust(left=0.262, right=0.985, top=0.925, bottom=0.12)
+    fig.subplots_adjust(left=0.282, right=0.985, top=0.93, bottom=0.11)
     return save(fig, "fig_answer_bars", tight=False)
 
 

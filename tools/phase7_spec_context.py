@@ -7,7 +7,9 @@ Qwen3-235B (EXP53 amendment A rule, extended to other contexts): B300 reference 
 ("R1-factor bound"); the primary Qwen-family reading = that x EXP57's multiplier (1.546 / f_Q same-layout) [model].
 Llama-3.1-70B (EXP52 central rule): B300 = Llama-calibrated model (TRT refit) with drafts, chassis at overhead parity;
 alpha 0.6 / 0.708 / 0.8. Bound with drafts by EXP63's rule: central_spec x bound_nospec / central_nospec, where bound_nospec
-is speed_context.json's value at that context (R1-fitted reference x R1 factor) [model].
+is the steady ratio against EXP52's GPU-favourable reference max(A, B_trt), i.e. max(R1-fitted model, Llama TRT-refit model)
+x R1's factor; taken as speed_context.json's value (reference A) x A / max(A, B_trt) (review 2026-12-12 finding 1; the first
+run used A alone, 6-17 % chassis-favourable; kept as bound_nospec_refA / bound_spec_refA) [model].
 DeepSeek-R1 already had MTP on both sides at every context (results/PHASE7/sensitivity.json, R1 128k).
 Run: python3 -B tools/phase7_spec_context.py      Output: results/PHASE7/spec_context.json (rerun skips finished cells)
 """
@@ -144,7 +146,23 @@ def main():
                 OUT.write_text(json.dumps(out, indent=1))
                 print("llama", ck, round(s0, 3), "->", round(s1, 3), "bound", bn, "->",
                       round(s1 * bn / s0, 3) if s0 and s1 else None, flush=True)
+    fix_bound(out, f_r1)
     OUT.write_text(json.dumps(out, indent=1))
+
+
+def fix_bound(out, f_r1):
+    """Review finding 1: EXP52/EXP63's GPU-favourable reference is max(A, B, B_trt) x f_r1 (B_trt at every cell there);
+    speed_context.json used A alone. Rescale bound_nospec by A / max(A, B_trt) (ratio is inverse in the reference)."""
+    for ck, v in out["llama"].items():
+        fam, al, ctx = ck.split("|")
+        c = int(ctx[3:-1]) * 1024
+        A = out["refs"][f"llama|central_nospec|{c}"]["old_bound_ref"]
+        Bt = out["refs"][f"llama|central_nospec|{c}"]["tok_s"] * f_r1
+        v.setdefault("bound_nospec_refA", v["bound_nospec"])
+        v.setdefault("bound_spec_refA", v["bound_spec"])
+        v["bound_ref_scale"] = A / max(A, Bt)
+        v["bound_nospec"] = v["bound_nospec_refA"] * v["bound_ref_scale"]
+        v["bound_spec"] = v["central_spec"] * v["bound_nospec"] / v["central_nospec"]
 
 
 if __name__ == "__main__":

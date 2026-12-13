@@ -309,36 +309,42 @@ reference; 0.86 (0.81–1.03) / 0.96 (0.90–1.15) at the R1-factor bound. HBM3E
 part B designs: 9 × 6 HBM4 1.06 / 1.12, 6 × 6 HBM4 1.13 / 1.12 (bound 0.91–0.97). Rack level on Qwen3: about even, as at
 server level; per rack unit the chassis still loses (about 0.35×).
 
-## Sensitivity with speculative decoding on both sides (2026-12-12 23:05–23:30 PT)
+## Sensitivity with speculative decoding on both sides (2026-12-12 23:01–23:25 PT; fresh review applied)
 The memory-price and context sensitivities above (and slides 66, 76) were computed without drafts on Qwen3 and Llama. Redone
 on the speculation basis from existing results, no new replays [model × sim; exploratory, not preregistered (a sensitivity
-grid on fixed designs), no review].
+grid on fixed designs)]. A fresh Opus 5.5 review (`results/PHASE7/review_spec_sensitivity_2026-12-12.md`, "stands with
+changes") found the Llama bound at other contexts on a superseded B300 reference (fixed: 6–17 % lower), two over-broad claims
+(narrowed below) and that the HBM4 price basis is already the 2027 forecast (reframed). All seven findings are applied here.
 
 **Memory price and seller's margin** (`tools/phase7_spec_price.py` → `results/PHASE7/spec_price.json`). Each standing ratio
 with drafts on both sides (Qwen3: EXP60 range, R1-uplift bound .. Qwen same-layout primary; Llama-70B at 35 tok/s: EXP63,
-R1-uplift bound .. Llama-calibrated, α 0.6–0.8; DeepSeek-R1: EXP44 hook) × the chassis's four-year cost at today's prices ÷
-its four-year cost with every memory $/GB × x (or at seller's margin m). Check: `price_shock` and the margin change cost
-only; every per-case steady ratio moves by the same factor within 0.013 %. B300 held at $425k; variant with the B300's
-2,304 GB of HBM3E following the same price change at cost ($15/GB mid) moves the break-evens by ≤ 0.05.
+R1-uplift bound .. Llama-calibrated, α 0.6–0.8; DeepSeek-R1: EXP44 hook) × the chassis's four-year cost at the evaluator's
+prices ÷ its four-year cost with every memory $/GB × x (or at seller's margin m). Check: `price_shock` and the margin change
+cost only; every per-case steady ratio moves by the same factor within 0.013 % (reproduced by the review). B300 held at
+$425k; a variant with the B300's 2,304 GB of HBM3E following the price change at cost ($15/GB mid) moves the Qwen3
+break-evens by 0.01–0.15 and the Llama ones by up to 0.19 or off the grid (`*_b300_hbm_follows` keys).
+Price basis (`data/chassis_inputs_v3.yaml`): HBM3E $15/GB mid is the current contract (LTA) level; **HBM4 $32/GB mid is the
+press-reported 2027 level (4 USD/Gb); its 2H26 level, $16/GB (2 USD/Gb), is × 0.5 on the HBM4 rows.**
 
-| design | workload | standing (margin 0.5, today's prices) | break-even memory $/GB × | break-even margin | at memory × 1.5 |
+| design | workload | standing (margin 0.5, evaluator prices) | break-even memory $/GB × | break-even margin | at memory × 0.5 / × 1.5 |
 |---|---|---|---|---|---|
-| HBM4 per chip | Qwen3 chat | 0.83–0.97 | 0.61–0.92 | 0.27–0.47 | 0.68–0.79 |
-| HBM4 per chip | Qwen3 coding | 0.92–1.08 | 0.83–1.17 | 0.42–0.56 | 0.76–0.88 |
-| HBM3E per chip | Qwen3 chat | 0.77–0.89 | 0.25–0.66 | < 0 – 0.35 | 0.66–0.77 |
-| HBM3E per chip | Qwen3 coding | 0.95–1.11 | 0.85–1.35 | 0.44–0.60 | 0.82–0.96 |
-| HBM4 per chip | Llama chat / coding, 35 tok/s | 0.74–1.33 / 0.57–1.06 | 0.42–1.74 / 0.04–1.14 | 0.05–0.69 / < 0 – 0.55 | 0.61–1.09 / 0.47–0.87 |
-| HBM3E per chip | Llama chat / coding, 35 tok/s | 0.99–1.65 / 0.91–1.73 | 0.96–3.1 / 0.71–3.3 | 0.49–0.79 / 0.38– > 0.8 | 0.85–1.43 / 0.79–1.49 |
-| GDDR7 via chiplets | Qwen3 coding | 0.74–0.86 | none in 0.02–4 | ≤ 0.15 (upper end only) | 0.69–0.81 |
-| all three | DeepSeek-R1 traffic | 0.55–0.66 | HBM4 0.07; others none | none ≥ 0 | 0.48–0.57 |
+| HBM4 per chip | Qwen3 chat | 0.83–0.97 | 0.61–0.92 | 0.27–0.47 | 1.07–1.24 / 0.68–0.79 |
+| HBM4 per chip | Qwen3 coding | 0.92–1.08 | 0.83–1.17 | 0.42–0.56 | 1.19–1.39 / 0.76–0.88 |
+| HBM3E per chip | Qwen3 chat | 0.77–0.89 | 0.25–0.66 | none at the lower end; 0.35 at the upper | 0.91–1.06 / 0.66–0.77 |
+| HBM3E per chip | Qwen3 coding | 0.95–1.11 | 0.85–1.35 | 0.44–0.60 | 1.13–1.32 / 0.82–0.96 |
+| HBM4 per chip | Llama chat / coding, 35 tok/s | 0.74–1.33 / 0.57–1.06 | 0.42–1.74 / 0.04–1.14 | 0.05–0.69 / none – 0.55 | — / 0.61–1.09, 0.47–0.87 |
+| HBM3E per chip | Llama chat / coding, 35 tok/s | 0.99–1.65 / 0.91–1.73 | 0.96–3.1 / 0.71–3.3 | 0.49–0.79 / 0.38– > 0.8 | — / 0.85–1.43, 0.79–1.49 |
+| GDDR7 via chiplets | Qwen3 coding | 0.74–0.86 | none in 0.02–4 | ≤ 0.15 (upper end only) | 0.79–0.92 / 0.69–0.81 |
+| all three | DeepSeek-R1 traffic | 0.55–0.66 | HBM4 0.07; others none | none ≥ 0 | 0.59–0.78 / 0.48–0.57 |
 
-Reading: without speculation HBM4 on Qwen3 broke even at about 0.97× today's memory price (four-workload steady score) and
-at a margin near 0.74 on coding traffic (slide 66). With drafts on both sides the Qwen3 cases need memory 8–39 % cheaper
-than today for chat (HBM4) and between 17 % cheaper and 17 % dearer for coding, or a seller's margin of 0.27–0.56: below
-the 0.5 the whole project assumes, at the GPU-favourable end. HBM prices are forecast to rise in 2027 (sourced in
-`data/tech_envelope.yaml`, dram price entry: "HBM4 prices to double next year"); at × 1.5 no Qwen3 case reaches 1.0.
-Memory price cannot rescue DeepSeek-R1 (HBM4 would need memory at 7 % of today's price). The commodity GDDR7 design barely
-moves with memory price (memory is a small share of its cost).
+Reading: without speculation HBM4 on Qwen3 broke even at about 0.97× the evaluator's memory price (four-workload steady score)
+and at a margin near 0.74 on coding traffic (slide 66). With drafts on both sides **HBM4 on Qwen3 needs memory 8–39 % below its
+2027 forecast price on chat and between 17 % below and 17 % above it on coding, or a seller's margin of 0.27–0.56** (below the
+project's 0.5 at the GPU-favourable end). At the 2H26 HBM4 contract price (× 0.5) every Qwen3 HBM4 case clears the B300
+(chat 1.07–1.24, coding 1.19–1.39): the answer for HBM4 turns on which year's HBM4 price the buyer pays. HBM3E's price is
+today's contract level; HBM prices are reported to rise in 2027 (`data/tech_envelope.yaml`, DRAM price entry), and HBM3E on
+Qwen3 coding needs memory at most 15 % cheaper (lower end) to 35 % dearer (upper end). Memory price cannot rescue DeepSeek-R1
+(HBM4 would need memory at 7 % of the evaluator's price). The commodity GDDR7 design barely moves with memory price.
 
 **Context** (`tools/phase7_spec_context.py` → `results/PHASE7/spec_context.json`; steady model, 35 tok/s per user, 1k out,
 serving term off: the basis of `speed_context.json`, whose no-draft values it reproduces exactly). Qwen3-235B, α 0.6 (fitted),
@@ -350,35 +356,45 @@ range = R1-uplift bound .. Qwen primary (× 1.166); chassis ÷ B300 per four-yea
 | HBM3E per chip | 0.84–0.98 | 1.01–1.18 | 1.19–1.39 | 1.22–1.42 | 1.24–1.44 | 1.02 → 1.17 |
 | GDDR7 via chiplets | 0.67–0.78 | 0.82–0.95 | 1.01–1.18 | 1.04–1.22 | 1.05–1.23 | 0.82 → 0.94 |
 
-α 0.5 / 0.7 move HBM4 by +0.17 / −0.10 at 2k and HBM3E and chiplets by ≤ 0.06. The B300 gains 1.9× from drafts at 2k and
-2.6–2.8× from 32k (its batch is capped by KV capacity; drafts multiply tokens per KV read); HBM3E (300 FLOP/byte) and the
-chiplet design gain about as much or more, HBM4 (150 FLOP/byte) gains less because verification needs compute it lacks.
-Llama-3.1-70B, α 0.708, range = EXP63's bound .. Llama-calibrated: HBM4 0.80–1.23 at 2k, 1.02–1.44 at 8k, 1.16–2.09 from 32k;
-HBM3E 1.03–1.59 at 2k, 1.11–1.91 from 8k; chiplets 0.72–1.24 at 2k, 0.90–1.61 from 8k (α moves these by ≤ 0.08).
+Acceptance: α 0.5 / 0.7 move HBM4 by +0.05 to +0.17 / −0.04 to −0.10 (largest at 2k; at α 0.5 and 2k HBM4 0.95 leads HBM3E
+0.89), HBM3E and chiplets by ≤ 0.09; at α 0.7 HBM4 at 32k is 0.99, at α 0.5 chiplets at 32k 0.995. The B300 gains 1.9× from
+drafts at 2k and 2.6–2.8× from 32k. HBM3E and the chiplet design gain less than the B300 at 2k (0.82× and 0.81× of its gain)
+and more from 32k (1.03–1.24×); HBM4 gains less at every context (0.56–0.74×). Mechanism (review finding 4): from 32k both
+sides are KV-capacity-limited with drafts and run above 35 tok/s per user (HBM4 on Qwen3 at 128k: 58), so capacity per dollar
+sets the result, not the speed target. HBM4 has the faster step; HBM3E wins by holding more KV per box (1.73 vs 1.51 TB)
+at a lower four-year cost ($225k vs $291k): at 32k 0.89 (throughput) × 1.29 (cost) ≈ 1.15.
+Llama-3.1-70B, α 0.708, range = EXP63's bound (EXP52's GPU-favourable reference, max of the R1-fitted and Llama-refit models ×
+R1's factor) .. Llama-calibrated: **HBM4 0.75–1.23 at 2k, 0.86–1.44 at 8k, 1.02–2.09 from 32k; HBM3E 0.97–1.59 at 2k, 0.97–1.91
+from 8k; chiplets 0.68–1.24 at 2k, 0.77–1.61 from 8k** (α moves these by ≤ 0.15, central HBM4 at 8k most; from 32k α cancels:
+both sides KV-limited at three drafts). From 32k HBM4 leads HBM3E on Llama at both ends (bound 1.02–1.20 vs 0.97–1.06).
 DeepSeek-R1 at 128k (MTP on both sides all along, `sensitivity.json`): HBM3E 0.86, HBM4 0.70, chiplets 0.67 steady.
 
-Reading: with speculation the context effect changes shape. HBM4's long-context lead over the B300 shrinks from 1.7–1.85× to
-1.03–1.25×, while HBM3E's grows (1.02–1.17 → 1.19–1.44 from 32k), so **HBM3E per chip is the better grouped-query design at
-every context once drafts run on both sides**. From 32k tokens in, every design including GDDR7 behind chiplets is at or above
-the B300 at both ends of the Qwen3 range (steady model). Caveats: steady model only; real-traffic adjustments were measured
-only on the 2.2k / 5.8k Bailian windows (0.90–1.08 at 35 tok/s, `speed_context.json` adjustment_at_35); the B300 reference
-off 8k has no measured run (step model × R1's 8k factor, the evaluator rule); per-box capacity limits long-context batches
-on both sides; nothing above 32k was replayed.
+Reading: with speculation the context effect changes shape. On Qwen3, HBM4's long-context lead over the B300 shrinks from
+1.7–1.85× to 1.03–1.25×, while HBM3E's grows (1.02–1.17 → 1.19–1.44 from 32k): **for Qwen3-class models in the steady model
+from 8k, HBM3E per chip is the better design; on real Qwen3 chat traffic (2.2k) HBM4 still leads (0.83–0.97 vs 0.77–0.89), and
+on dense Llama from 32k HBM4 leads.** From 32k every design including GDDR7 behind chiplets is at or above the B300 at both ends
+of the Qwen3 range at α 0.6, by margins (1–3 % at the lower end for HBM4 and chiplets) well inside the measured traffic
+adjustment. Caveats: steady model only; traffic adjustments were measured only on the 2.2k / 5.8k Bailian windows (0.90–1.08
+at 35 tok/s, `speed_context.json` adjustment_at_35); the B300 reference has no measured Qwen3 or Llama run at any of these
+contexts (step model × R1's 8k factor, the evaluator rule); the Qwen same-layout factor behind the × 1.166 upper end was
+measured only on the 2.2k / 5.8k windows and is assumed independent of context; nothing above 32k was replayed.
 
-## Recommended configurations, refreshed on the speculation basis (2026-12-12 23:30 PT)
+## Recommended configurations, refreshed on the speculation basis (2026-12-12 23:25 PT; review applied)
 Supersedes the list near the top of this note (written before EXP45–EXP65). Ratios are chassis ÷ HGX B300 per four-year $,
 seller's margin 0.5, speculative decoding on both sides; Qwen3 and Llama as ranges over the B300 uplift (neither end
 preferred, EXP60 / EXP63).
-1. **Grouped-query MoE (Qwen3-class) and dense (Llama-70B-class) models, long contexts: HBM3E per chip** (9 chips × 8 stacks ×
-   24 GB, two logic dies, 300 FLOP/byte, 64-lane torus; $148k purchase, 12.2 kW provisioned). Qwen3 coding traffic 0.95–1.11,
-   chat 0.77–0.89; steady from 32k 1.19–1.44; Llama 0.91–1.73. Conditions: margin ≤ 0.44–0.60 on coding, memory no dearer than
-   today. It is a variant of shipping accelerators (several HBM stacks per compute die), not a new kind of system.
-2. **HBM4 per chip at 150 FLOP/byte is no longer the recommendation**: sized without drafts, it gains least from them (Qwen3
-   chat 0.83–0.97, coding 0.92–1.08, from 32k 1.03–1.25). The Qwen3-matching redesign with more compute per byte (9 × 6 HBM4,
-   EXP54 part B / EXP62: Qwen3 1.02–1.08, Llama 0.92–1.13, R1 0.57) is the HBM4 option if one is wanted.
+1. **Grouped-query MoE (Qwen3-class), coding or long contexts: HBM3E per chip** (9 chips × 8 stacks × 24 GB, two logic dies,
+   300 FLOP/byte, 64-lane torus; $148k purchase, 12.2 kW provisioned). Qwen3 coding traffic 0.95–1.11, steady from 8k
+   1.01–1.18 and from 32k 1.19–1.39. Conditions: margin ≤ 0.44–0.60 on coding; memory at most 15 % cheaper (lower end) to 35 %
+   dearer (upper end) than today's HBM3E contract price. A variant of shipping accelerators, not a new kind of system.
+2. **Short chat contexts and dense models at long context: HBM4 per chip** (9 × 7 stacks, 150 FLOP/byte; $205k). Qwen3 chat
+   traffic 0.83–0.97 (HBM3E 0.77–0.89); Llama-70B 0.74–1.33 chat, from 32k 1.02–2.09. It gains least from drafts and its
+   evaluator price is the 2027 HBM4 forecast; at the 2H26 HBM4 price it reaches 1.07–1.39 on Qwen3. The re-sized 9 × 6 HBM4
+   design (EXP54 part B / EXP62: Qwen3 1.02–1.08, Llama 0.92–1.13, R1 0.57) is the general-purpose HBM4 option.
 3. **DeepSeek-R1-class (latent attention) models: none.** Best 0.66 on real traffic; no memory price or margin reaches 1.0.
 4. **Commodity memory: GDDR7 behind memory-interface chiplets** remains the only commodity design worth listing (Qwen3 coding
-   0.74–0.86, ≥ 1.0 only from 32k in the steady model; R1 0.55). Not recommended: NAND KV tier (EXP09), serial CXL attach
-   (EXP23), custom flat DRAM (EXP38), GDDR7 on the chip (≤ 0.47 on R1 traffic).
-Answer unchanged in kind: no on R1-class models; on grouped-query and dense models about even at today's prices and a merchant
-margin, ahead only at long contexts or with cheaper memory, and never by the 1.5× seen before speculation was modelled.
+   0.74–0.86, ≥ 1.0 only from 32k in the steady model at α 0.6; R1 0.55). Not recommended: NAND KV tier (EXP09), serial CXL
+   attach (EXP23), custom flat DRAM (EXP38), GDDR7 on the chip (≤ 0.47 on R1 traffic).
+Answer unchanged in kind: no on R1-class models; on Qwen3-class models about even at the evaluator's prices and a merchant
+margin, ahead at long contexts or with cheaper memory; on dense Llama-70B open (it turns on the B300's uplift, EXP63–65), with
+upper ends of 1.65–2.09 against a Llama-calibrated B300.

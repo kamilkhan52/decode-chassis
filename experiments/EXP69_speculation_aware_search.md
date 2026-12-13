@@ -278,3 +278,6 @@ line) and is in between on coding (−8 %).** The HBM4 designs of EXP54 part B l
 selects 719–928 on chat against a modelled operating point of 356 per replica) and longer queueing at bursts with the same
 28.6 ms per-token limit. The full-mesh replay is still running (tmux `exp69r`). Until it is diagnosed, the deck and report
 should quote the HBM3E family as **0.93–0.95 as modelled, about 0.81–0.87 on Qwen3 under replayed traffic (torus)**.
+Method caveat (04:50): EXP54's proxy included the HBM4 seed's traffic adjustment, which is why it multiplied by (design factor ÷
+seed factor). Here the proxy is the raw v5.8 Qwen3 ratio; if v5.8 already contains a different traffic adjustment (or none), the
+absolute applied numbers need re-basing. The relative loss against HBM4 (factor ratio 0.86 / 0.92) does not depend on this.

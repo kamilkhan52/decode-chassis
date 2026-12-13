@@ -262,3 +262,19 @@ Review: `results/EXP69/review_closeout_2026-12-13.md`. Tests 1–3, no parity an
 6. (minor) The mesh check was at 380; at 330 the mesh lead is 2.0 %, so the reversal points sit closer (≈1.5× cable price).
 Corrected family reading for the deck and report: **HBM3E, 8–9 chips on a direct fabric, 0.93–0.95 (330 FLOP/byte); parity only
 with nearly free extra capacity, driven by long-context V3.2.**
+
+## Replay result, part 1: 9-chip torus at 330 FLOP/byte (2026-12-13 04:49 PT, Opus 5.5) [sim, AISim × model; `tools/exp69_replay.py` → `results/EXP69/partB.json` (renamed `replay.json` when the mesh finishes)]
+Qwen3-235B, Bailian windows, EXP51 cells, table built as the HBM4 seed's (1.30 TB of KV room per replica, last batch row 1,416:
+no edge). Both windows qualify (window share 0.71–0.75).
+
+| Window | Trace / synthetic goodput (tok/s) | Own traffic factor (seed 0.900 / 0.889) | Factor ÷ seed | v5.8 Qwen3 ratio | Applied |
+|---|---|---|---|---|---|
+| chat (bltraceA) | 25,087 / 32,448 | 0.773 | 0.860 | 0.945 | **0.81** |
+| coding (blcoder) | 15,624 / 19,163 | 0.815 | 0.917 | 0.945 | **0.87** |
+
+**Against Amendment 4's rule this refutes "the HBM3E torus holds its model ratio under real traffic" on chat (−14 %, past the 10 %
+line) and is in between on coding (−8 %).** The HBM4 designs of EXP54 part B lost only 2–3 % against the same seed (factors
+0.869 / 0.873). Prior (±5 %) was wrong. Not yet known why HBM3E loses more: candidates are the larger table concurrency (AISim
+selects 719–928 on chat against a modelled operating point of 356 per replica) and longer queueing at bursts with the same
+28.6 ms per-token limit. The full-mesh replay is still running (tmux `exp69r`). Until it is diagnosed, the deck and report
+should quote the HBM3E family as **0.93–0.95 as modelled, about 0.81–0.87 on Qwen3 under replayed traffic (torus)**.

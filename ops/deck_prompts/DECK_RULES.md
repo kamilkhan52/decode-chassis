@@ -72,6 +72,10 @@ the Claude mobile app: main text ≥ 36 px, nothing under 24 px; split a dense s
 - **Explainer slides (Kamil, comment on slide 28, 6 Dec 2026):** whenever the project finds or relies on a clever idea or a
   mechanism (chiplets, serial versus parallel memory attach, per-die bandwidth limits …), give it an explainer slide with
   a drawn visual, in the "Explainers" section. Kamil also asked to see layouts, routing and distances at that level.
+- **Slide references (13 Dec 2026):** never type a slide number on a face. Write `[[slide_id]]` and run
+  `python3 -B ~/decode-chassis/tools/deck_refs.py`; it turns each into `<span data-ref="id">N</span>` and renumbers every
+  reference after any insert or reorder (`--check` lists bare numbers). Insert a new result slide where its section is
+  (deck.json "sections"), not at the end: the current answer by model sits right after cover, changes and answer.
 - A Status slide (what runs, blockers, next steps) and an Operations slide stay near the end, updated by research sessions.
 
 ## Images

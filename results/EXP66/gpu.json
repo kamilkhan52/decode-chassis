@@ -1,0 +1,21 @@
+{
+ "mcconv": {
+  "cells": {
+   "trace": {
+    "concurrency": 213,
+    "output_tok_s": 7241.468713052755,
+    "median_tpot_ms": 28.335121348837767,
+    "window_share": 0.8527656388294915
+   },
+   "synthetic": {
+    "concurrency": 280,
+    "output_tok_s": 9561.640056308348,
+    "median_tpot_ms": 28.399394956011506,
+    "window_share": 0.7142367400909889
+   }
+  },
+  "gpu_factor": 0.7573458810839835,
+  "gpu_trace_tok_s": 7241.468713052755,
+  "gpu_qualified": true
+ }
+}

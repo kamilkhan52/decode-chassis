@@ -43,7 +43,7 @@ times as many requests should qualify it. Not committed to git (81 MB; rebuilt b
 - Layouts at 8k: a layout chosen at 12k could differ; the steady ratio is length-matched, the traffic adjustment is not.
 - The B300 reference has no measured Qwen3 run at 12k (step model × R1's factor at 8k, the evaluator rule).
 
-## Amendment A (2026-12-12 23:30 PT, after the first ten B300 runs, before any chassis run)
+## Amendment A (2026-12-12 23:27 PT, after the first ten B300 runs, before any chassis run)
 The B300's p99 time to first token over the steady window is 2.14–2.48 s at every load from 6 to 256 concurrent requests
 (p90 0.56–0.66 s; `results/EXP66/replay.log`). On this window that tail is the prefill of prompts up to 122k tokens, flat with
 load, not queueing, so EXP51's p99 ≤ 2 s cap would reject the B300 at every load and leave the factor undefined. The cap's

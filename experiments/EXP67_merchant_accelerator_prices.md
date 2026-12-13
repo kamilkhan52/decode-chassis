@@ -48,7 +48,7 @@ Merchant prices include the seller's own R&D recovery and software; MI-series pr
 vary by volume; per-TB/s normalisation ignores compute and capacity differences (the chassis accelerators have 150–300 FP8 FLOP per
 byte against MI355X's roughly 600 [vendor spec, to be confirmed by the collection]). Exchange-rate and date effects are small next to the spread.
 
-## Result (2026-12-13 00:55 PT) [press report, analyst estimate, vendor list price; model arithmetic]
+## Result (2026-12-13 00:54 PT) [press report, analyst estimate, vendor list price; model arithmetic]
 
 Data: 32 public price rows and 8 vendor spec rows collected by a web-research subagent (`results/EXP67/collected_prices.csv`,
 `collected_specs.csv`); curated under the rule above into `results/EXP67/prices_used.json`; analysis
@@ -97,3 +97,44 @@ report) or for an entrant willing to price at cost plus 0.5. For a merchant prod
 
 Compute ≈ 0, 0 GPU. One web-research subagent (Opus 5.5, public pages only). No review yet (exploratory desk work; next session
 or the deck lane's review can check the curation).
+
+## After the fresh review (2026-12-13 00:58 PT; Opus 5.5, "stands with changes"; all findings applied here)
+
+The arithmetic reproduces. The verdict above is stated more firmly than the data allow; this section replaces it.
+
+**Verdict (replaces the one above): by the preregistered per-TB/s rule, refutes the 0.5-margin pricing for the HBM3E design at the
+mid (implied margin 0.75). Not robust: the low end (0.63), a 50/50 mix of per-TB/s and per-GB (0.69), Microsoft's reported
+~$10k MI300X price normalised per TB/s (0.67), and AMD's estimated margin on MI355X (0.60–0.72) all fall in the inconclusive
+0.6–0.7 band. HBM4 is not testable (no merchant HBM4 part has a public price; HBM3E-generation prices per TB/s overstate it, and
+per GB it is already priced above merchant parts).** For a merchant product, the HBM3E design's ratios should be read over
+margins 0.6–0.75, a cost factor of 0.90–0.68: DeepSeek-R1 0.45–0.59; Qwen3 chat 0.52–0.80, coding 0.65–1.00; Llama-70B chat
+1.13–1.48 against the calibrated B300 [model arithmetic on `results/PHASE7/spec_price.json` margin factors].
+
+Corrections to the result text:
+1. Deviation: the preregistered rule fed board, kit and server prices into the high; the curation dropped the broker's boards and
+   the server listings instead (kept only Intel's list kits). With them the high is effectively unbounded (server ÷ 8 for MI355X
+   about $5.4k per TB/s, MI325X configurator rows about $12k). The mid is unaffected.
+2. Independence: MI355X has about two independent points (the July 2025 analyst reports, of which UBS, HSBC and Epoch overlap, and
+   the Crusoe deal, scope unstated, high only), not four. The sufficiency condition is met only by counting listings that the
+   curation then excluded; on a strict reading the data are thin.
+3. The median ($2,500 per TB/s) is MI325X's mid, the midpoint of an unsourced $10–20k range. Using only products with named analyst
+   sources gives a higher mid (about $2,900).
+4. MI355X build cost: it has eight N3 compute dies and two N6 I/O dies, more logic than "two-die class". A public cost estimate in
+   the collected rows (Silicon Analysts) puts it at about $8.5k–10k, which against $25k–30.8k gives AMD a margin of about
+   0.60–0.72 [estimate]. AMD's company-wide gross margin is lower than NVIDIA's (about half against about three-quarters, from public
+   filings, not re-checked this session). "Merchant HBM accelerators sell at about 0.7" is replaced by "AMD's margin on MI355X is
+   about 0.6–0.7 [estimate]".
+5. Volume buyers: Microsoft's reported ~$10k MI300X against the evaluator's own HBM cost (192 GB × $15 ÷ 0.85 ≈ $3.4k) plus logic
+   implies a margin near 0.4–0.5 [estimate], about the report's assumption. A hyperscaler buying from a merchant has reportedly
+   paid near cost plus 0.5, not only one building for itself.
+6. What flips: at 0.5 the chassis already lost on DeepSeek-R1 and Qwen3 chat; at merchant pricing Qwen3 coding (HBM3E 0.95–1.11)
+   moves to 0.65–1.00. The Llama exception holds for HBM3E only.
+7. Context: HGX B300 is $425k for 64 TB/s, about $6.6k per TB/s for a whole server; merchant prices per TB/s differ by about 2×
+   between vendors and are set against NVIDIA's, not at cost plus a fixed margin. Even at the merchant mid the HBM3E chassis would
+   cost roughly $250k against the B300's $425k [estimate]. The chassis would be sold as a system with an integrator's markup on
+   top, which argues slightly for a lower implied margin than module prices suggest. Prices date from 2024–25 while the HBM cost is
+   2026's (higher), which understates AMD's margin at the time of sale.
+
+What the report should say: every per-dollar ratio assumes a seller's margin of 0.5; a merchant priced like AMD today would charge
+0.6–0.75, which lowers the HBM3E ratios by 10–32 % (Qwen3 coding to 0.65–1.00); volume buyers have reportedly obtained prices near
+0.5. The chassis case is therefore a pricing case that depends on who sells it to whom.

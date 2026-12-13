@@ -1,7 +1,7 @@
 # Can a decode-only chassis beat the GPU server? Final report
 
-Draft 7, 2026-12-13 00:41 PT (Claude Opus 5.5, research session; Plan Phase 8), after five review rounds and a change-only review; rounds 4 and 5
-both recommended acceptance with minor revisions, applied here (each two fresh reviewers
+Draft 8, 2026-12-13 00:59 PT (Claude Opus 5.5, research session; Plan Phase 8), after five review rounds and a change-only review; rounds 4 and 5
+both recommended acceptance with minor revisions, applied here; draft 8 adds the merchant-price check (E67, reviewed) (each two fresh reviewers
 and a number verifier; `docs/final_report_review/LEDGER.md`).
 
 Every number carries a provenance tag:
@@ -73,9 +73,12 @@ them (Section 3.2).
    chip that would ship in 2027–28. A seller's margin of at most 0.27 (chat) or 0.42 (coding) for the HBM4 design would also
    break even at the GPU-favourable end (Section 8).
 
-   In price terms, the chassis's compute package with its HBM must sell for at most about $9k–13k (HBM3E, 192 GB) or $14k–18k
-   (HBM4, 168 GB) for Qwen3 coding to break even, against about $10k and $16k assumed. These were not checked against public
-   prices of merchant HBM accelerators, and every per-dollar verdict depends on them (Section 2.3).
+   In price terms, the chassis's compute package with its HBM must sell for at most about $9k–13k (HBM3E, 192 GB, 8.2 TB/s) or
+   $14k–18k (HBM4, 168 GB, 14.3 TB/s) for Qwen3 coding to break even, against about $10k and $16k assumed. Merchant HBM accelerators
+   sell for more: AMD's MI355X, with the same 8 TB/s of HBM3E, sells for about $25k–31k (public analyst estimates), so a merchant
+   priced like AMD today would take a margin of about 0.6–0.75, which lowers the HBM3E ratios by 10–32 % (Qwen3 coding to
+   0.65–1.00). Volume buyers have reportedly paid near cost plus 0.5 (Microsoft's ~$10k MI300X). Who sells the chassis to whom
+   therefore decides the per-dollar answer (Section 2.3) [E67].
 
    Three things not in these numbers weigh against the chassis. First, any chassis designed now would ship against Rubin, not the
    B300: without speculation the HBM4 chassis scored 1.52 against the B300 but 0.97 (0.64–1.31) against Rubin at 2027 memory
@@ -208,8 +211,15 @@ doubling the boards, power and mechanical line about 5 % [model, arithmetic]. Co
 tools tried (Section 3.2) were not admitted. Over the low and high price inputs the purchase prices span $97k–234k (HBM3E) and
 $104k–317k (HBM4). The implied selling price is about $10k per accelerator with 192 GB of HBM3E (about $5.1k to build) and
 $16k with 168 GB of HBM4 (about $7.9k). The break-even prices follow from the margins in Section 8: for Qwen3 coding at most about
-$9k–13k (HBM3E) and $14k–18k (HBM4); for Qwen3 chat about $11k–15k (HBM4), and HBM3E only at the Qwen end. Whether merchant HBM
-accelerators sell this close to cost plus a 0.5 margin was not checked against public prices; a reader can compare directly.
+$9k–13k (HBM3E) and $14k–18k (HBM4); for Qwen3 chat about $11k–15k (HBM4), and HBM3E only at the Qwen end. Public prices of merchant HBM
+accelerators [E67; press reports of analyst estimates, Intel list prices]: AMD MI300X about $10k–15k (5.3 TB/s), MI325X $10k–20k
+(6 TB/s, unsourced range), MI355X $25k–31k (8 TB/s); Intel Gaudi 3 $15.6k per accelerator as a kit of eight on a baseboard
+(3.7 TB/s). Per TB/s of HBM bandwidth that is about $1,700–3,900 (median $2,500) against $1,100–1,250 assumed for the chassis. By
+the preregistered rule (price per TB/s) the HBM3E accelerator would sell at a margin of 0.75; every alternative reading (the low
+end, a per-TB/s and per-GB mix, Microsoft's reported MI300X price, AMD's estimated margin on MI355X) gives 0.6–0.7. Over 0.6–0.75
+the HBM3E ratios fall by 10–32 %: DeepSeek-R1 0.45–0.59, Qwen3 chat 0.52–0.80, coding 0.65–1.00, Llama chat 1.13–1.48 against the
+calibrated B300. The HBM4 case cannot be tested: no merchant HBM4 part has a public price, and per GB the HBM4 accelerator is
+already priced above merchant parts. The AMD figures are secondhand and only about two of them are independent.
 
 Memory prices are dated in `assets/prices.csv`. HBM3E $15/GB is the model's mid estimate from several 2026 reports (the press contract figure is
 $12.4/GB, so $15 slightly favours the GPU). GDDR7's $15/GB (range $10–23) comes from different sources, press reports of 2026 part
@@ -741,7 +751,9 @@ not computed.
    software stack, can close it.
 2. **Draft acceptance on real traffic, and draft cost.** At α 0.5–0.7 the HBM cells span 0.74–1.38. Our draft model over-credits
    the one measured pair by 17–26 %, in an unknown direction for the ratio, by up to the width of the Qwen3 range.
-3. **The chassis's selling price** (Section 2.3): about $10k–16k per accelerator is assumed and unchecked; break-even prices are about $8k–18k depending on design and trace.
+3. **The chassis's selling price** (Section 2.3): about $10k–16k per accelerator is assumed, break-even prices are about $8k–18k,
+   and merchant HBM accelerators sell for about $1,700–3,900 per TB/s against $1,100–1,250 assumed (E67): priced like a merchant
+   (margin 0.6–0.75) the HBM3E ratios fall by 10–32 %.
 4. **Design cost and volume** (Section 9). Covered by the margin above about 4,000–6,000 chassis; a $1B design at 5,000 chassis
    would cut every ratio by 30–40 %.
 5. **Memory price year and seller's margin.** At a margin of 0.5, HBM4 at its 2H26 price clears the B300 on Qwen3. At its 2027
@@ -780,6 +792,7 @@ architecture, and only a buyer that can recover the design cost over large volum
 - **Measured B300 runs** of Qwen3-235B and Llama-3.1-70B at 35–50 tokens/s per user, with and without speculative decoding, in
   FP8 and FP4. These would replace the borrowed factors, narrow Qwen3, and decide Llama.
 - **Draft acceptance** for Qwen3-235B measured on the replayed traces.
+- **A public price for a merchant HBM4 accelerator** (or a better-sourced MI355X price), to test the HBM4 design's pricing.
 - **Attention software maturity:** how close a non-NVIDIA accelerator's serving stack comes to TensorRT-LLM at large batch. This
   decides DeepSeek-R1.
 - **A replay engine with pipelined layouts**, to settle the hand design [E36] and the 6-chip × 6-stack HBM4 variant [E62].
@@ -863,6 +876,7 @@ architecture, and only a buyer that can recover the design cost over large volum
 | E62 | Qwen3-matching designs (9 chips × 6 stacks; 6 chips × 6 stacks) on other models |
 | E63–E65 | Llama at 50 tokens/s; Llama measured checks (SPEED-Bench pair, operating point) |
 | E66 | Qwen3 on the full long-conversation trace |
+| E67 | Public prices of merchant HBM accelerators against the chassis's assumed selling price |
 
 ## Appendix C. Files
 

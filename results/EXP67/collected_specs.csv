@@ -1,0 +1,9 @@
+product,hbm_gb,hbm_tbs,fp8_dense_tflops,source_url
+AMD Instinct MI300X,192,5.3,2614.9,https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/data-sheets/amd-instinct-mi300x-data-sheet.pdf
+AMD Instinct MI325X,256,6.0,2614.9,https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/instinct-mi325x-datasheet.pdf
+AMD Instinct MI350X,288,8.0,4614,https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-mi350x-gpu-brochure.pdf
+AMD Instinct MI355X,288,8.0,5033.2,https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/product-briefs/amd-instinct-mi355x-gpu-brochure.pdf
+Intel Gaudi 3 (OAM HL-325L),128,3.7,1678,https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf
+Intel Gaudi 3 PCIe (HL-338),128,3.7,not stated in brief,https://cdrdv2-public.intel.com/817488/Gaudi%203%20PCIe%20Product%20Brief_RB_1_V6.pdf
+Intel Gaudi 2,96,2.46,865,https://cdrdv2-public.intel.com/817486/gaudi-3-ai-accelerator-white-paper.pdf
+AMD Instinct MI455X,432,23.3,20000,https://www.amd.com/en/products/accelerators/instinct/mi400.html

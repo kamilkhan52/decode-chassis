@@ -47,3 +47,53 @@ Budget: under 0.1 CPU-hour, 0 GPU. One web-research subagent (public pages only)
 Merchant prices include the seller's own R&D recovery and software; MI-series prices are often reported for large customers and
 vary by volume; per-TB/s normalisation ignores compute and capacity differences (the chassis accelerators have 150–300 FP8 FLOP per
 byte against MI355X's roughly 600 [vendor spec, to be confirmed by the collection]). Exchange-rate and date effects are small next to the spread.
+
+## Result (2026-12-13 00:55 PT) [press report, analyst estimate, vendor list price; model arithmetic]
+
+Data: 32 public price rows and 8 vendor spec rows collected by a web-research subagent (`results/EXP67/collected_prices.csv`,
+`collected_specs.csv`); curated under the rule above into `results/EXP67/prices_used.json`; analysis
+`tools/exp67_merchant_price.py` → `results/EXP67/merchant_price.json`. Only Intel publishes list prices (Gaudi 3 kit of 8 on a
+baseboard $125,000, Gaudi 2 $65,000, June 2024). AMD prices are secondhand analyst estimates (Citi for MI300X; UBS and HSBC for
+MI355X; Epoch AI and Silicon Analysts ranges) plus one deal (Reuters: Crusoe, about $400M for about 13,000 MI355X, scope unstated).
+Point count: MI355X has four independent sources, MI300X one analyst source plus listings, MI325X only unsourced ranges; the
+"at least three points for two products" condition is met only with the listings counted, so the result leans on MI355X.
+
+Module price per TB/s of HBM bandwidth (low / mid / high): MI300X $1,887 / $2,358 / $2,830; MI325X $1,667 / $2,500 / $3,333;
+MI355X $3,125 / $3,438 / $3,850; Gaudi 3 kit/8 (baseboard included, high only) $4,223; Gaudi 2 kit/8 $3,303. Band used: low
+$1,667, **mid (median of module mids) $2,500**, high $4,223. The chassis accelerators as assumed: HBM3E design $10.2k for 8.2 TB/s
+($1,244 per TB/s), HBM4 design $15.7k for 14.3 TB/s ($1,098).
+
+| design | implied price (low / mid / high) | × assumed | implied seller's margin | cost factor on every ratio |
+|---|---|---|---|---|
+| HBM3E per chip | $13.7k / **$20.5k** / $34.6k | 1.34 / **2.01** / 3.39 | 0.63 / **0.75** / 0.85 | 0.87 / **0.68** / 0.48 |
+| HBM4 per chip | $23.9k / **$35.8k** / $60.5k | 1.52 / **2.28** / 3.84 | 0.67 / **0.78** / 0.87 | 0.78 / **0.59** / 0.39 |
+
+Ratios at the mid merchant price (chassis ÷ HGX B300 per four-year $, speculation on both sides, range over the borrowed GPU
+factor): DeepSeek-R1 HBM3E 0.45, HBM4 0.34; Qwen3 chat HBM3E 0.52–0.61, HBM4 0.49–0.57; Qwen3 coding HBM3E 0.65–0.76, HBM4
+0.54–0.63; Llama-70B chat HBM3E 0.67–1.13 (calibrated 1.13), HBM4 0.43–0.78.
+
+**Verdict by the preregistered rule: refutes the 0.5-margin pricing for a merchant product** (implied margin 0.75–0.78 at the mid,
+above 0.7; inconclusive at the low end, 0.63–0.67). Priced like today's merchant HBM accelerators per TB/s, the chassis would lose
+on every model except Llama against the calibrated B300.
+
+Cross-checks (post hoc, not in the rule):
+- The cleanest single comparison: MI355X has the same HBM3E bandwidth as the chassis's HBM3E accelerator (8.0 against 8.2 TB/s),
+  1.5× its memory (288 against 192 GB) and about twice its compute (about 625 against 300 FP8 FLOP per byte), and sells for about
+  $25k–31k against $10.2k assumed. Building MI355X at the evaluator's own prices would cost roughly $7k–9k [estimate: 288 GB ×
+  $15/GB ÷ assembly yield plus two-die-class compute], so AMD's own margin on it would be about 0.7, close to NVIDIA's company
+  gross margin (about 0.75). Merchant HBM accelerators sell at about 0.7, not 0.5.
+- Per GB of HBM instead of per TB/s (median module price $65 per GB: MI300X $65, MI325X $59, MI355X $95): the HBM3E accelerator
+  would sell for $12.5k (margin 0.59, cost factor about 0.90) and the HBM4 accelerator for $10.9k, below the $15.7k already
+  assumed. Per GB the assumption looks reasonable; per TB/s it does not. HBM4 carries about 1.8× the bandwidth per GB of HBM3E, so
+  per-TB/s prices from HBM3E-generation parts overstate an HBM4 part's price; no merchant HBM4 part has a public price (MI455X: not
+  found). For the HBM4 design the honest reading is "between the two normalisations".
+- Excluded rows (sensitivity only): used MI300X asks of $26k–32k (December 2026), a little-known broker's 8-way baseboards at
+  $22k–41k per GPU, whole servers.
+
+What it changes: the report's per-dollar ratios are the case of a seller at a 0.5 margin, which merchant accelerator vendors do
+not charge today (about 0.7). They hold for a hyperscaler building for itself (build cost plus design cost, Section 9 of the
+report) or for an entrant willing to price at cost plus 0.5. For a merchant product the HBM3E design's ratios fall by about a third
+(×0.68), to 0.45 on R1 and 0.52–0.76 on Qwen3.
+
+Compute ≈ 0, 0 GPU. One web-research subagent (Opus 5.5, public pages only). No review yet (exploratory desk work; next session
+or the deck lane's review can check the curation).

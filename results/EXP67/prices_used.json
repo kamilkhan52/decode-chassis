@@ -1,0 +1,15 @@
+{
+ "curation": "Preregistered rule (experiments/EXP67): module-only prices set low and mid; kit, baseboard or server prices that include more than the module are used only for the high. Secondhand used-unit asks (eBay) and a little-known broker's board listings are recorded in collected_prices.csv but not used (sensitivity only). The Citi MI300X range repeated by several outlets counts once. Gaudi 3 and Gaudi 2 have only kit prices (8 OAM on a baseboard, Intel list), so they enter the high only.",
+ "products": {
+  "AMD Instinct MI300X": {"hbm_gb": 192, "hbm_tbs": 5.3, "module_usd": {"low": 10000, "mid": 12500, "high": 15000},
+     "sources": ["Citi via TechRadar / Tom's Hardware 2024-02 ($10k Microsoft, $15k+ others); Epoch AI ASP range $10-15k"]},
+  "AMD Instinct MI325X": {"hbm_gb": 256, "hbm_tbs": 6.0, "module_usd": {"low": 10000, "mid": 15000, "high": 20000},
+     "sources": ["Epoch AI ASP range $10-20k (no named source); gpupoet aggregation $10-20k"]},
+  "AMD Instinct MI355X": {"hbm_gb": 288, "hbm_tbs": 8.0, "module_usd": {"low": 25000, "mid": 27500, "high": 30800},
+     "sources": ["UBS (Arcuri) 'could reach $25,000' 2025-07; HSBC $15k -> $25k (MI350 series) 2025-07; Epoch AI $25-30k; Silicon Analysts $25-30k 2026-11; Reuters Crusoe $400M / ~13,000 chips = ~$30.8k (scope unstated) 2025-06"]},
+  "Intel Gaudi 3 (kit/8, incl. baseboard; high only)": {"hbm_gb": 128, "hbm_tbs": 3.7, "module_usd": {"high": 15625},
+     "sources": ["Intel Computex 2024 newsroom: 8-accelerator kit $125,000; Intel/Signal65 Jan 2025 same"]},
+  "Intel Gaudi 2 (kit/8, incl. baseboard; high only)": {"hbm_gb": 96, "hbm_tbs": 2.46, "module_usd": {"high": 8125},
+     "sources": ["Intel Computex 2024 newsroom: 8-accelerator kit $65,000"]}
+ }
+}

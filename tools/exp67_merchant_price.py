@@ -44,9 +44,9 @@ def main():
         m = p["module_usd"]
         per_tbs[name] = {k: m[k] / p["hbm_tbs"] for k in ("low", "mid", "high") if m.get(k)}
     mids = [v["mid"] for v in per_tbs.values() if "mid" in v]
-    band = dict(low=min(v.get("low", v["mid"]) for v in per_tbs.values()),
+    band = dict(low=min(v["low"] for v in per_tbs.values() if "low" in v),
                 mid=statistics.median(mids),
-                high=max(v.get("high", v["mid"]) for v in per_tbs.values()))
+                high=max(v["high"] for v in per_tbs.values() if "high" in v))
     st = P.standing()
     res = dict(method=__doc__, per_tbs_by_product={k: {kk: round(vv) for kk, vv in v.items()} for k, v in per_tbs.items()},
                per_tbs_band=dict((k, round(v)) for k, v in band.items()), families={})

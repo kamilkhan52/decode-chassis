@@ -1,7 +1,7 @@
 # Can a decode-only chassis beat the GPU server? Final report
 
-Draft 8, 2026-12-13 00:59 PT (Claude Opus 5.5, research session; Plan Phase 8), after five review rounds and a change-only review; rounds 4 and 5
-both recommended acceptance with minor revisions, applied here; draft 8 adds the merchant-price check (E67, reviewed) (each two fresh reviewers
+Draft 9, 2026-12-13 01:08 PT (Claude Opus 5.5, research session; Plan Phase 8), after five review rounds and a change-only review; rounds 4 and 5
+both recommended acceptance with minor revisions, applied here; drafts 8–9 add the merchant-price check (E67) and the gap split (E68), both reviewed (each two fresh reviewers
 and a number verifier; `docs/final_report_review/LEDGER.md`).
 
 Every number carries a provenance tag:
@@ -537,12 +537,20 @@ multiplied at their extremes, which overstates a combined band). "About even" me
 chassis from the B300 on Qwen3 coding and long conversation; it does not mean a measured tie. On chat the chassis is behind.
 
 **Where the bandwidth goes.** The HBM designs have more memory bandwidth than the B300 (74–129 against 64 TB/s) but deliver
-0.42–0.61× its Qwen3 coding tokens, so about 0.26–0.42× its tokens per TB/s. No term-by-term split like E42's was run for them.
-The evident causes [estimate]:
-- less compute per byte (150–300 against about 560 FLOP per byte at FP8), which matters once drafts add verification work;
-- less memory per TB/s (12–23 GB against about 34 GB for the B300), which limits the batch;
-- the shared fixed per-layer time;
-- an expert exchange over the torus in every step.
+0.42–0.61× its Qwen3 coding tokens, about 0.26–0.42× its tokens per TB/s. A term-by-term split in the step model (swapping the
+B300's value into the chassis for each term, Shapley shares of the log gap, speculation on both sides) [model, E68, reviewed]:
+- **HBM3E** (the split reproduces the B300 model within 3–9 %): the GPU's measured software factor (×1.55, 43 % of the gap); nine
+  chips on a torus against eight on a switch (×1.33, 28 %: expert groups of 3 make each chip read a third more expert weights per
+  step, and the torus exchange is slower); the memory-efficiency assumption (×1.19, 17 %, an upper bound, below); compute per byte
+  (×1.14, 13 %). It is not short of memory capacity, and fabric bandwidth never binds.
+- **HBM4:** compute per byte (×1.44) and chip count / topology (×1.30) are the real hardware terms. Capacity helps only on coding
+  and only modestly within the HBM4 envelope (36 GB stacks, ×1.18); a larger swap pushes chips beyond 250 GB, which no HBM4 package
+  in the envelope holds.
+- Compute per byte matters because of speculation: without drafts the swap is worth ×1.00 (HBM3E) and ×1.04–1.17 (HBM4).
+- On DeepSeek-R1 compute per byte dominates (×1.68 HBM3E, ×2.90 HBM4).
+- Memory efficiency: the chassis's HBM is scored at the evaluator's reference 0.62, the B300's at its fitted 0.76; giving the chassis
+  the B300's value raises the HBM3E ratios by ×1.09–1.20 and HBM4 by ×1.03–1.08. Because 0.76 is a fitted value that absorbs other
+  model errors, this is an upper-bound sensitivity that leans toward the chassis, not a correction (as reported in E43).
 
 Expert load imbalance is modelled only through the expected number of distinct experts touched; hot-expert skew on real traffic
 is not.
@@ -796,8 +804,8 @@ architecture, and only a buyer that can recover the design cost over large volum
 - **Attention software maturity:** how close a non-NVIDIA accelerator's serving stack comes to TensorRT-LLM at large batch. This
   decides DeepSeek-R1.
 - **A replay engine with pipelined layouts**, to settle the hand design [E36] and the 6-chip × 6-stack HBM4 variant [E62].
-- **A design search with speculative decoding in its objective**, and a term-by-term split of where the final designs lose
-  tokens per TB/s.
+- **A design search with speculative decoding in its objective**, exploring what E68 found the final designs lack: more compute per
+  byte (HBM4), a chip count with expert groups of 2, 4 or 8 or a switched fabric, and 36 GB stacks for coding-like traffic.
 - **Per-user speed, the newer GPU and whole-request cost** redone on the speculation basis (Section 8).
 
 ## Appendix A. Terms
@@ -877,6 +885,7 @@ architecture, and only a buyer that can recover the design cost over large volum
 | E63–E65 | Llama at 50 tokens/s; Llama measured checks (SPEED-Bench pair, operating point) |
 | E66 | Qwen3 on the full long-conversation trace |
 | E67 | Public prices of merchant HBM accelerators against the chassis's assumed selling price |
+| E68 | Term-by-term split of where the final HBM designs lose tokens per TB/s against the B300 |
 
 ## Appendix C. Files
 

@@ -102,7 +102,7 @@ Reading against the preregistration:
 
 Compute < 0.01 CPU-h, 0 GPU. No review yet.
 
-## After the fresh review (2026-12-13 01:09 PT; Opus 5.5, "stands with changes"; applied — replaces the readings above)
+## After the fresh review (2026-12-13 01:08 PT; Opus 5.5, "stands with changes"; applied — replaces the readings above)
 
 Review findings: (1) term E was implementable: it returned zero because the 9-chip torus object stayed in the device; E is now
 "8 chips on a switch" (bundles chip count and topology, as EXP42's E), and all 64 combinations were rerun; (2) the full G swap gives

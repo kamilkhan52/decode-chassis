@@ -1,0 +1,44 @@
+{
+ "hbm3e|qwen3_coding": {
+  "all_swapped": 641.45,
+  "all_swapped_scaled_to_64TBs": 645.43,
+  "b300_model": 850.95,
+  "closure_scaled": 0.7585,
+  "closure_unscaled": 0.7538
+ },
+ "hbm3e|qwen3_chat": {
+  "all_swapped": 896.39,
+  "all_swapped_scaled_to_64TBs": 916.9,
+  "b300_model": 1423.17,
+  "closure_scaled": 0.6443,
+  "closure_unscaled": 0.6299
+ },
+ "hbm3e|r1": {
+  "all_swapped": 399.02,
+  "all_swapped_scaled_to_64TBs": 399.25,
+  "b300_model": 457.71,
+  "closure_scaled": 0.8723,
+  "closure_unscaled": 0.8718
+ },
+ "hbm4|qwen3_coding": {
+  "all_swapped": 974.91,
+  "all_swapped_scaled_to_64TBs": 645.43,
+  "b300_model": 850.95,
+  "closure_scaled": 0.7585,
+  "closure_unscaled": 1.1457
+ },
+ "hbm4|qwen3_chat": {
+  "all_swapped": 2091.68,
+  "all_swapped_scaled_to_64TBs": 916.9,
+  "b300_model": 1423.17,
+  "closure_scaled": 0.6443,
+  "closure_unscaled": 1.4697
+ },
+ "hbm4|r1": {
+  "all_swapped": 353.04,
+  "all_swapped_scaled_to_64TBs": 399.25,
+  "b300_model": 457.71,
+  "closure_scaled": 0.8723,
+  "closure_unscaled": 0.7713
+ }
+}

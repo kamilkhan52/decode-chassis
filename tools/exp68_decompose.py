@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 OUT = ROOT / "results" / "EXP68"
-TERMS = "ABCDEG"
+TERMS = "ABCDG"   # E (9 -> 8 chips) dropped: the torus model admits no 8-chip layout (deviation, see note)
 NAMES = {"A": "compute per byte", "B": "fabric bandwidth per byte", "C": "memory efficiency",
          "D": "busiest-group serving charge", "E": "8 chips instead of 9", "G": "memory capacity per TB/s",
          "F": "GPU measured / model"}

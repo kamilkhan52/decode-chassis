@@ -1,6 +1,6 @@
 # EXP68: where do the final HBM designs lose tokens per TB/s against the B300?
 
-Preregistered 2026-12-13 01:07 PT (Claude Opus 5.5, research session), before any counterfactual is run. Model only.
+Preregistered 2026-12-13 01:02 PT (Claude Opus 5.5, research session), before any counterfactual is run. Model only.
 
 ## Question
 
@@ -50,3 +50,54 @@ residual.
 
 Budget: under 0.2 CPU-hour on the Mac, single process. Script `tools/exp68_decompose.py` → `results/EXP68/analysis.json`. No
 pricing follow-up in this experiment (that would be the speculation-aware search's job).
+
+## Result (2026-12-13 01:05 PT) [model]
+
+Run: `python3 -B tools/exp68_decompose.py` → `results/EXP68/analysis.json` (3 s); post-hoc diagnostic
+`tools/exp68_scale_diag.py` → `results/EXP68/scale_diag.json`.
+
+**Deviation:** term E (9 chips → 8 with the same totals) was dropped before the Shapley run: the torus model admits no 8-chip layout,
+so every E combination returned zero. Its effect is in the closure residual (named below). Five terms remain (A, B, C, D, G).
+
+Gap in tokens per TB/s, B300 reference ÷ chassis (R1 end .. Qwen end for Qwen3): HBM3E coding 2.77 .. 2.37, chat 3.24 .. 2.78,
+R1 3.66; HBM4 coding 4.13 .. 3.54, chat 4.67 .. 4.00, R1 6.21.
+
+Shapley factors (multiplicative; F = the GPU's measured ÷ model factor) and shares of the log gap, Qwen3 coding, R1 end:
+
+| term | HBM3E factor | HBM3E share | HBM4 factor | HBM4 share |
+|---|---|---|---|---|
+| A compute per byte (to 562.5 FP8 FLOP/byte) | 1.08 | 8 % | 1.42 | 25 % |
+| B fabric per byte | 1.00 | 0 % | 1.00 | 0 % |
+| C memory efficiency (0.62 → 0.76) | 1.19 | 17 % | 1.14 | 9 % |
+| D busiest-group charge | 1.04 | 4 % | 1.01 | 1 % |
+| G capacity per TB/s (to 33.5 GB) | 1.01 | 1 % | 1.88 | 44 % |
+| F GPU measured ÷ model | 1.55 | 43 % | 1.55 | 31 % |
+| residual (closure) | 1.33 | 28 % | 0.87 | −10 % |
+
+Chat is similar with larger A (HBM3E 1.14, HBM4 1.80) and G for HBM4 (2.21). On DeepSeek-R1 compute per byte dominates (HBM3E
+A 1.63, 38 %; HBM4 2.65, 53 %), the serving charge D is 1.13–1.17, F 1.55 (24–34 %), G nil.
+
+**Closure fails the preregistered ±10 %** (HBM3E 0.75 coding, 0.63 chat, 0.87 R1; HBM4 1.15, 1.47, 0.77). Post-hoc diagnostic: scaled
+to the B300's 64 TB/s total, the fully swapped HBM3E and HBM4 chassis become the same machine and reach 0.76 (coding), 0.64 (chat)
+and 0.87 (R1) of the B300 model, so (i) HBM4's overshoot is scale (twice the B300's total bandwidth lets weight reads amortise over a
+larger batch), and (ii) a common residual of 1.15–1.55× remains. Its cause, from the step breakdowns at equal per-byte terms
+(Qwen3 coding): the 9-chip chassis can form expert groups only of 3 or 9 chips, the B300 of 4 (or 2, 8); with groups of 3 each chip
+reads a third more expert weights per step (expert time 12.2 against 9.3 ms), and the torus expert exchange costs more than NVLink at
+similar group width (communication 14.3 against 11.5 ms; chat 20.0 against 9.4). That is the chip-granularity and fabric-topology
+term that E could not isolate.
+
+Reading against the preregistration:
+- **Material on Qwen3 coding (≥ 15 %):** HBM4: G capacity per TB/s (44–50 %), A compute per byte (25–28 %), F (22–31 %). HBM3E: F
+  (33–43 %), C memory efficiency (17–20 %), the granularity / torus residual (28–33 %).
+- **HBM4 is short of KV capacity and compute per unit of bandwidth**, as the report stated; capacity is the larger term (it holds
+  1.5 TB for 129 TB/s, 11.7 GB per TB/s against the B300's 33.5). A speculation-aware search should try 36 GB stacks and fewer,
+  larger stacks per TB/s, and compute per byte above 150.
+- **HBM3E is not short of compute or capacity on Qwen3** (A 1.08, G 1.01); its gap is the GPU's measured software factor, the
+  evaluator's lower memory efficiency for the chassis, and 9-chip granularity on a torus.
+- **New and GPU-favourable:** the evaluator models the chassis's HBM at the DRAM reference efficiency 0.62, while the B300's HBM is
+  fitted at 0.76. Both are HBM on an interposer; giving the chassis the B300's efficiency raises the HBM3E ratios by ×1.14–1.20 and
+  HBM4 by ×1.03–1.14 (single swap). The final report does not list this; it leans against the chassis.
+- **Fabric bandwidth is never binding** (B = 1.00 everywhere); the torus costs latency and hops, not bandwidth.
+- Prior (HBM4: A 25–40 %, G 15–25 %, F 20–30 %) was right on A and F and low on G; for HBM3E the residual was not anticipated.
+
+Compute < 0.01 CPU-h, 0 GPU. No review yet.

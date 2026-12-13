@@ -403,7 +403,7 @@ upper ends of 1.65–2.09 against a Llama-calibrated B300.
 EXP66 replayed Qwen3-235B on the full public Mooncake conversation trace (12,020 requests, mean 12.4k in / 342 out, 6.9 % ≥ 32k)
 with speculative decoding on both sides and EXP47's like-for-like B300 rule; fresh review "stands with changes", applied
 (`experiments/EXP66_qwen3_long_conversation_replay.md`, `results/EXP66/applied.json`). Chassis ÷ HGX B300 per four-year $,
-α 0.6: **HBM4 per chip 0.99–1.16 (open), HBM3E per chip 0.94–1.10 (open), GDDR7 via chiplets 0.78–0.91 (refuted)**; at the
+α 0.6: **HBM4 per chip 0.99–1.16 (open), HBM3E per chip 0.94–1.10 (open), GDDR7 via chiplets 0.78–0.90 (refuted)**; at the
 public chat-like acceptance 0.62–0.72, HBM4 about 0.88–1.16 and HBM3E 0.90–1.10 [model × sim].
 The steady-model lead of HBM3E from 8k (section above) does not survive real long-context traffic: HBM4 loses less to it than
 the B300 does (adjustment 1.08), HBM3E more (0.96), so the two are tied within replay resolution (±2–3 %), HBM4 ahead at

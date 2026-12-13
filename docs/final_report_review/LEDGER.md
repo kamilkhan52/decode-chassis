@@ -107,3 +107,26 @@ summary items fixed). Reviewer 2 (Fable 5.2, fresh): **Accept with minor revisio
 | 14 | Minor: 3–4× space on R1; three reasons/four bullets; 0.68 per kW; margins chat/coding; "drafts" defined; Pareto/niche/64-lane/EAGLE defined; $15 vs $12.4 favours GPU; HBM price moves B300 too; compute density basis; boards sensitivity; rack per kW; 9 × 6 only at Qwen end; capacity vs bandwidth wording; NAND five-year horizon; Qwen3 cell split per trace; chiplets 32k | R1, R2 | Apply | throughout |
 | 15 | Upper reading may need spare compute | R2 | Apply (caveat) | Section 4.1 |
 
+## Round 4 (2026-12-13 00:23 – 00:30; draft 4 → draft 5)
+
+Reviewer 1 (Opus 5.5, fresh): **Accept with minor revisions**. Reviewer 2 (Fable 5.2, fresh): **Accept with minor revisions**.
+Verifier: 34 of 37 new items verified, 3 imprecise, none wrong, no ruling contradicted. First passing round (stop rule needs two
+consecutive).
+
+| # | Finding | Tally | Triage | Action in draft 5 |
+|---|---|---|---|---|
+| 1 | Qwen3 "about even" kinder than the report's own net reading | R1, R2 | Apply: verdict column states the net reading ("behind to about even"); ranges kept (E60 ruling on the reference stands) | Summary table, Section 5.2 |
+| 2 | Direction of the draft-model error stated wrongly ("favours the GPU") | R1, R2 | Apply: direction unknown, both cases explained | Summary, Section 4.2, risk 2 |
+| 3 | Llama central gives the chassis TensorRT-LLM-class overheads | R1, R2 | Apply: HBM3E about 1.4–1.6 at R1's software level shown first, 1.65 as the TRT-overhead reading; B200 named | Summary table, Section 11 |
+| 4 | "Re-optimising for speculation did not help" overstates a re-score; design-space limits | R1, R2 | Apply (10–2,000 FLOP/byte, 36 GB stacks allowed; no search with speculation in objective) | Section 5.2, Section 12 |
+| 5 | 2H26 HBM4 price paired with the B300 is time-inconsistent; "wins clearly" | R1 | Apply: no time-consistent case clears 1.0 | Summary 3 |
+| 6 | No launch-day reading for Qwen3/Llama | R1 | Apply (disclosed in the table note) | Summary note |
+| 7 | Hand design excluded from "at most half" without saying so | R2 | Apply ("among designs that meet the 14 kW limit") | Summary 1 |
+| 8 | CXL claim at equal capacity only; saved edge not traded | R1 | Apply | Summary 1, Section 6 |
+| 9 | Chassis price band; merchant price sanity | R2 | Apply ($97k–234k, $104k–317k; implied ~$10k per accelerator, not checked against public prices) | Section 2.3 |
+| 10 | Design cost recovery uses the whole margin; GDDR7 chiplet design differs | R2, verifier | Apply | Summary 3, Section 9 |
+| 11 | DDR5 chassis deserves its own item; MRDIMM/LPDDR5X; E14 basis | R2 | Apply | Section 6 |
+| 12 | Replay layout limit not stated in method | R2 | Apply | Section 3.2 |
+| 13 | Minor: "half-size boxes"; grouped-query MoE; GDDR7 chiplets for dense dominated; 3–8 % exact; duplicate medians; 0.35× history; NAND horizon; GDDR7 $15 source; Llama 0.92–1.13 basis; HBM-follows wording; Rubin 36–39 %; median wording; 5.1 column split; "more general than"; residual value; process language; GB300 held-out regime; 35 robust wording; compute density wording | R1, R2, verifier | Apply | throughout |
+| 14 | Interposer $0.36/mm² and $1.6k package look low (human check) | R1 | Disclosed (doubling sensitivity +15 %); new work for a human reviewer | Section 2.3 |
+

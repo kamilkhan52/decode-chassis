@@ -66,7 +66,7 @@ Length-matched steady ratio at 12,445 / 342 (serving term off): without drafts H
 |---|---|---|---|---|
 | HBM4 per chip | 1.15–1.34 | **0.99–1.16** | 0.88–1.03 | 1.76 |
 | HBM3E per chip | 1.02–1.19 | **0.94–1.10** | 0.90–1.05 | 1.06 |
-| GDDR7 via chiplets | 0.84–0.98 | **0.78–0.91** | 0.74–0.87 | 0.80 |
+| GDDR7 via chiplets | 0.84–0.98 | **0.78–0.90** | 0.74–0.87 | 0.80 |
 
 Range = B300 with R1's measured uplift .. × 1.166 (Qwen same-layout factor) [model × sim].
 **Verdict (preregistered rule, α 0.6): HBM4 open (lower end 0.99), HBM3E open (0.94), GDDR7 via chiplets refuted (upper

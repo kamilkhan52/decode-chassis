@@ -6,7 +6,7 @@ E.enable_spec()
 L=json.load(open('/Users/kamil/decode-chassis/results/EXP69/leaders.json'))
 out={}
 for name in ('hbm3e_mesh','hbm3e_torus'):
-    for fpb in (300,330,380):
+    for fpb in range(300,381,10):
         d=dict(L[name],flop_per_byte=float(fpb))
         r=E.score(E.validate(d))
         out[f'{name}@{fpb}']=dict(score=r['combined_score'],error=r.get('error'))

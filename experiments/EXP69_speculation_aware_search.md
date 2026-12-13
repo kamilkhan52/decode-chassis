@@ -281,3 +281,11 @@ should quote the HBM3E family as **0.93–0.95 as modelled, about 0.81–0.87 on
 Method caveat (04:50): EXP54's proxy included the HBM4 seed's traffic adjustment, which is why it multiplied by (design factor ÷
 seed factor). Here the proxy is the raw v5.8 Qwen3 ratio; if v5.8 already contains a different traffic adjustment (or none), the
 absolute applied numbers need re-basing. The relative loss against HBM4 (factor ratio 0.86 / 0.92) does not depend on this.
+
+## Replay result, part 2: full mesh of 8 at 330 FLOP/byte (2026-12-13 04:53 PT) [sim, AISim × model; `results/EXP69/replay.json`]
+AISim accepts the full-mesh layout. Chat: 26,883 / 36,098 tok/s (factor 0.745, ÷ seed 0.828), applied **0.85** from a v5.8 Qwen3
+ratio of 1.025; coding: 15,025 / 19,044 (0.789, ÷ seed 0.888), applied **0.91**. Both qualify (window share 0.71–0.74).
+**The model's mesh lead does not appear in AISim:** synthetic goodput is +11 % over the torus on chat but −0.6 % on coding (model:
++8 % on Qwen3), and the mesh loses more to real traffic than the torus. Both HBM3E designs refute "holds under real traffic" on chat
+(−14 % to −17 %) and come within 8–11 % on coding. Reading until diagnosed (same method caveat as part 1): **HBM3E, 8–9 chips,
+0.93–0.95 as modelled; 0.81–0.91 on Qwen3 under replayed traffic; the full mesh is not shown to beat the torus.** Compute ≈ 0.3 CPU-h.

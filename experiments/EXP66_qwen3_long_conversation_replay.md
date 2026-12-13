@@ -1,6 +1,6 @@
 # EXP66: Qwen3-235B on long-context conversation traffic, with speculation on both sides
 
-Preregistered 2026-12-12 23:35 PT (Claude Opus 5.5, research session), before any replay on this window.
+Preregistered 2026-12-12 23:25 PT (Claude Opus 5.5, research session), before any replay on this window.
 
 ## Question
 The speculation-basis context sweep (`results/PHASE7/spec_context.json`, slide 77) puts every chassis design at or above the

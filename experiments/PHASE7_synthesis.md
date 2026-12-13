@@ -309,7 +309,7 @@ reference; 0.86 (0.81–1.03) / 0.96 (0.90–1.15) at the R1-factor bound. HBM3E
 part B designs: 9 × 6 HBM4 1.06 / 1.12, 6 × 6 HBM4 1.13 / 1.12 (bound 0.91–0.97). Rack level on Qwen3: about even, as at
 server level; per rack unit the chassis still loses (about 0.35×).
 
-## Sensitivity with speculative decoding on both sides (2026-12-12 23:01–23:25 PT; fresh review applied)
+## Sensitivity with speculative decoding on both sides (2026-12-12 23:01–23:18 PT; fresh review applied)
 The memory-price and context sensitivities above (and slides 66, 76) were computed without drafts on Qwen3 and Llama. Redone
 on the speculation basis from existing results, no new replays [model × sim; exploratory, not preregistered (a sensitivity
 grid on fixed designs)]. A fresh Opus 5.5 review (`results/PHASE7/review_spec_sensitivity_2026-12-12.md`, "stands with
@@ -379,7 +379,7 @@ at 35 tok/s, `speed_context.json` adjustment_at_35); the B300 reference has no m
 contexts (step model × R1's 8k factor, the evaluator rule); the Qwen same-layout factor behind the × 1.166 upper end was
 measured only on the 2.2k / 5.8k windows and is assumed independent of context; nothing above 32k was replayed.
 
-## Recommended configurations, refreshed on the speculation basis (2026-12-12 23:25 PT; review applied)
+## Recommended configurations, refreshed on the speculation basis (2026-12-12 23:18 PT; review applied)
 Supersedes the list near the top of this note (written before EXP45–EXP65). Ratios are chassis ÷ HGX B300 per four-year $,
 seller's margin 0.5, speculative decoding on both sides; Qwen3 and Llama as ranges over the B300 uplift (neither end
 preferred, EXP60 / EXP63).

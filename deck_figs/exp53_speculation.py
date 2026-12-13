@@ -22,16 +22,16 @@ def main(name="exp53_speculation"):
         for j, (kk, hatch, fc) in enumerate((("nospec", "//", "white"), ("spec", None, col))):
             v = t[k][kk] / 1e3
             x = i + (j - 0.5) * w
-            if k == "b300" and kk == "spec":   # r29: primary = Qwen-family factor (EXP57); R1's uplift as a dashed outline
-                vb = v
+            if k == "b300" and kk == "spec":   # r30 (EXP60 ruling): a range, neither end preferred: solid to the x 1.33 value
+                vb = v                         # (EXP57 f_primary), cross-hatched up to the R1-uplift value (x 1.546)
                 v = vb * q57["f_primary"] / q57["f_r1"]
-                l.bar(x, vb, w * 0.92, fill=False, edgecolor=ORANGE, linewidth=2, linestyle="--")
-                l.text(x, vb + 1.2, f"{vb:.0f}*", ha="center", va="bottom", fontsize=18, color=INK)
+                l.bar(x, vb - v, w * 0.92, bottom=v, facecolor=ORANGE_L, edgecolor=ORANGE, linewidth=2, hatch="xx")
+                l.text(x, vb + 1.2, f"{vb:.0f}", ha="center", va="bottom", fontsize=19, color=INK)
             l.bar(x, v, w * 0.92, color=fc, edgecolor=col if k != "hbm4" else HBM, linewidth=2, hatch=hatch)
             if not (k == "b300" and kk == "spec"):
-                l.text(x, v + 1.2, f"{v:.0f}", ha="center", va="bottom", fontsize=18, color=INK)
+                l.text(x, v + 1.2, f"{v:.0f}", ha="center", va="bottom", fontsize=19, color=INK)
             else:
-                l.text(x, v - 1.5, f"{v:.0f}", ha="center", va="top", fontsize=18, color="white")
+                l.text(x, v - 1.5, f"{v:.0f}", ha="center", va="top", fontsize=19, color="white")
     l.set_xticks(range(4), [s[1] for s in sys_], fontsize=19)
     l.set_ylabel("decode tokens/s per system\n(thousands)", fontsize=22)
     l.set_ylim(0, 100)
@@ -39,8 +39,9 @@ def main(name="exp53_speculation"):
     from matplotlib.patches import Patch
     l.legend(handles=[Patch(facecolor="white", edgecolor=INK, hatch="//", label="hatched: without"),
                       Patch(facecolor=INK2, edgecolor=INK2, label="solid: with, both sides"),
-                      Patch(facecolor="white", edgecolor=ORANGE, linestyle="--", label="*B300 with R1’s uplift")], loc="upper right", fontsize=18,
-             frameon=False)
+                      Patch(facecolor=ORANGE_L, edgecolor=ORANGE, hatch="xx",
+                            label="B300 uplift range\n(× 1.33 to × 1.55)")], loc="upper right", fontsize=19,
+             frameon=False, labelcolor=INK)
     rows = [(k, v) for k, v in a.items() if k.split("|")[0] in ("b300", "gb300") or "qwen35" in k
             or k.startswith("b200|dynamo-sglang|deepseek_v3")]   # r27: SGLang rows for both families
     rows.sort(key=lambda kv: (kv[0].split("|")[2] != "deepseek_v3", kv[0]))
@@ -59,7 +60,8 @@ def main(name="exp53_speculation"):
     r.text(0.612, -0.75, "0.6 used for Qwen", fontsize=19, color=INK, ha="left")
     r.set_yticks(list(y), labs, fontsize=19)
     r.set_ylim(len(rows) - 0.5, -1.2)
-    r.set_xlim(0.4, 0.85)
+    r.set_xlim(0, 0.85)   # r30 minor f: from 0 so bar length is proportional to acceptance
+    r.set_xticks([0, 0.2, 0.4, 0.6, 0.8])
     r.set_xlabel("draft acceptance fitted to measured runs", fontsize=20)
     save(fig, name)
 

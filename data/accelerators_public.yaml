@@ -1,0 +1,144 @@
+# Public facts on HGX B300 and the hyperscaler custom accelerators, for the paradigm explainer slides (13 Dec 2026).
+# Source of every value: docs/lit/L_custom_accelerator_paradigm.md (ref = its reference number; tag = its kind).
+# Figure scripts read this file; never type these numbers into a plot. "null" = not public.
+# Units: GB = 1e9 B, TB/s = 1e12 B/s, PFLOPS dense, W, kW. Bandwidths bidirectional unless noted.
+
+b300_gpu:
+  name: NVIDIA B300 (HGX B300, per GPU)
+  process: {value: TSMC 4NP, tag: vendor spec, ref: 3}
+  compute_dies: {value: 2, tag: vendor spec, ref: 3, note: "two reticle-sized dies joined by a 10 TB/s NV-HBI link"}
+  hbm_gen: {value: HBM3E, tag: vendor spec, ref: 3}
+  hbm_stacks: {value: 8, tag: vendor spec, ref: 3, note: "12-high"}
+  hbm_gb: {value: 288, tag: vendor spec, ref: 3}
+  hbm_tbs: {value: 8.0, tag: vendor spec, ref: 3}
+  fp8_pflops: {value: 4.5, tag: vendor spec, ref: 1, note: "HGX table 72 PF sparse per 8 GPUs; chip page says 5"}
+  fp4_pflops: {value: 13.5, tag: vendor spec, ref: 1, note: "HGX table 108 PF per 8 GPUs; chip page says 15"}
+  power_w: {value: 1100, tag: vendor spec, ref: 5, note: "HGX/Supermicro 8U rating; chip up to 1,400 W [ref 3]"}
+  scaleup_name: {value: NVLink 5 via NVSwitch, tag: vendor spec, ref: 1}
+  scaleup_tbs: {value: 1.8, tag: vendor spec, ref: 1}
+  topology: {value: switched, tag: vendor spec, ref: 1}
+  # added 13 Dec by the para_b300 slide builder (from the note's summary table rows "Compute dies" and "Scale-up bandwidth")
+  die_link_tbs: {value: 10, tag: vendor spec, ref: 3, note: "NV-HBI die-to-die link between the two dies"}
+  scaleup_links: {value: 18, tag: vendor spec, ref: "1, 3", note: "NVLink 5 links per GPU"}
+  scaleup_link_gbs: {value: 100, tag: vendor spec, ref: "1, 3", note: "per link, bidirectional; 18 x 100 GB/s = 1.8 TB/s"}
+  # added 13 Dec (round 34, rule 1) by the para_pattern builder:
+  scaleup_each_way_gbs: {value: 900, tag: vendor spec, ref: 1, note: "NVLink per GPU per direction (1.8 TB/s both ways)"}
+
+hgx_b300_server:
+  gpus: {value: 8, tag: vendor spec, ref: 1}
+  nvswitch_chips: {value: 2, tag: vendor spec, ref: 1}
+  hbm_tb_total: {value: 2.3, tag: vendor spec, ref: 4, note: "8 x 288 GB; NVIDIA's 2.1 TB is TiB"}
+  hbm_tbs_total: {value: 64, tag: derived, ref: 3}
+  host_cpus: {value: "2 x Intel Xeon", tag: vendor spec, ref: 2}
+  nics: {value: "8 x ConnectX-8, 800 Gb/s", tag: vendor spec, ref: 2}
+  power_kw: {value: 14, tag: vendor spec, ref: 2}
+  height_u: {value: 10, tag: vendor spec, ref: 2, note: "DGX B300; Supermicro air version 8U [ref 4]"}
+  cooling: {value: air, tag: vendor spec, ref: 2}
+  price_usd: {value: 425000, tag: estimate, ref: project, note: "server-only price the project uses (docs/final_report.md)"}
+
+trainium2:
+  name: AWS Trainium2
+  process: {value: 5 nm, tag: press, ref: 14}
+  compute_dies: {value: 2, tag: analyst estimate, ref: 15}
+  hbm_gen: {value: HBM3E, tag: analyst estimate, ref: 15}
+  hbm_stacks: {value: 4, tag: analyst estimate, ref: 15}
+  hbm_gb: {value: 103, tag: vendor spec, ref: 9, note: "96 GiB = 103 GB"}
+  hbm_gib: {value: 96, tag: vendor spec, ref: 9}
+  hbm_tbs: {value: 2.9, tag: vendor spec, ref: 9}
+  fp8_pflops: {value: 1.299, tag: vendor spec, ref: 9}
+  fp4_pflops: {value: null, tag: vendor spec, ref: 16, note: "no FP4"}
+  sram_mb: {value: 235, tag: vendor spec, ref: 9, note: "224 MiB SBUF"}
+  power_w: {value: 500, tag: analyst estimate, ref: 15}
+  scaleup_name: {value: NeuronLink-v3, tag: vendor spec, ref: 9}
+  scaleup_tbs: {value: 1.28, tag: vendor spec, ref: 9}
+  topology: {value: "4x4 2-D torus (16-chip server); 4x4x4 across a 64-chip UltraServer", tag: vendor spec, ref: 10}
+  chips_per_server: {value: 16, tag: vendor spec, ref: 10}
+  chips_per_domain: {value: 64, tag: vendor spec, ref: 10}
+  server_height_u: {value: 18, tag: analyst estimate, ref: 15}
+  cooling: {value: air, tag: analyst estimate, ref: 15}
+  unit_cost_usd: {value: 4000, tag: analyst estimate, ref: 33}
+  claim: {value: "30-40% better price performance than H200 (P5e/P5en) instances", tag: vendor claim, ref: 12}
+  # added 13 Dec by the para_trn2 slide builder (from the note's summary table and conflicts item 5)
+  sram_mib: {value: 224, tag: vendor spec, ref: 9, note: "SBUF"}
+  hbm_stack_gb: {value: 24, tag: analyst estimate, ref: "15; press 14", note: "the note says 24 GB; 8-high x 24 Gb dies = 24 GiB, and 4 x 24 GiB = the vendor 96 GiB, so read as GiB"}
+  scaleup_intra_gibs: {value: 1024, tag: vendor spec, ref: 10, note: "NeuronLink inside the 16-chip server"}
+  scaleup_inter_gibs: {value: 256, tag: vendor spec, ref: 10, note: "NeuronLink between the servers of an UltraServer"}
+  # added 13 Dec (round 34, rule 1) by the para_pattern builder:
+  scaleup_each_way_gbs: {value: 640, tag: analyst estimate, ref: 15, note: "one way across up to six neighbours; AWS's 1.28 TB/s [ref 9] is both ways (note section 5 item 5)"}
+  servers_per_ultraserver: {value: 4, tag: vendor spec, ref: 10, note: "same-coordinate chips of the 4 servers joined in a ring"}
+
+trainium3:
+  note: {value: "3 nm, 144 GiB HBM3E, 4.9 TB/s, 2.56 TB/s NeuronLink-v4; moves to the all-to-all NeuronSwitch-v1 fabric", tag: vendor spec, ref: 16}
+  # added 13 Dec by the para_trn2 slide builder (note section 1, context row "Trainium3")
+  fabric: {value: "NeuronSwitch-v1, all-to-all, replacing the 2-D torus", tag: vendor spec, ref: "17, 18"}
+  ga_date: {value: "2 Dec 2025", tag: vendor spec, ref: 20}
+
+ironwood:
+  name: Google Ironwood (TPU7x)
+  process: {value: null, tag: vendor spec, ref: null}
+  compute_dies: {value: 2, tag: vendor spec, ref: 25}
+  hbm_gen: {value: HBM3E, tag: vendor spec, ref: 26}
+  hbm_stacks: {value: 8, tag: vendor spec, ref: 26, note: "8-high"}
+  hbm_gb: {value: 192, tag: vendor spec, ref: 24}
+  hbm_tbs: {value: 7.37, tag: vendor spec, ref: 24}
+  fp8_pflops: {value: 4.614, tag: vendor spec, ref: 24}
+  fp4_pflops: {value: null, tag: vendor spec, ref: null}
+  power_w: {value: 1100, tag: derived, ref: 24, note: "all-in per chip from ~10 MW per 9,216-chip pod; chip TDP not public"}
+  scaleup_name: {value: ICI, tag: vendor spec, ref: 25}
+  scaleup_tbs: {value: 1.2, tag: vendor spec, ref: 25, note: "6 links x 200 GB/s"}
+  topology: {value: "3-D torus; 64-chip cube per rack, copper neighbour links; wrap-around links and links between cubes via optical circuit switches", tag: vendor spec, ref: 25, note: "corrected 13 Dec (round 34): was '64-chip cube per rack on copper; optical circuit switches join cubes'; wrap via OCS per TPU v4 paper"}
+  chips_per_tray: {value: 4, tag: vendor spec, ref: 26}
+  chips_per_rack: {value: 64, tag: vendor spec, ref: 26}
+  chips_per_pod: {value: 9216, tag: vendor spec, ref: 25}
+  # added 13 Dec by the para_ironwood builder:
+  ici_links: {value: 6, tag: vendor spec, ref: 25, note: "6 ICI links per chip, one per 3-D torus neighbour"}
+  ici_link_gbs: {value: 200, tag: vendor spec, ref: 25}
+  cube_shape: {value: [4, 4, 4], tag: vendor spec, ref: 25, note: "64-chip cube per rack; copper links between grid neighbours, wrap-around links via optical circuit switches (TPU v4 paper); also ref 27"}
+  chips_per_host: {value: 4, tag: vendor spec, ref: 25, note: "one host (224 vCPUs, 960 GB RAM) per 4 chips"}
+  pod_hbm_pb: {value: 1.77, tag: vendor spec, ref: 28, note: "shared HBM of a 9,216-chip pod; also ref 25"}
+  pod_power_mw: {value: 10, tag: vendor spec, ref: 24, note: "nearly 10 MW per 9,216-chip pod"}
+  # added 13 Dec (round 34) by the para_ironwood / para_unitcost builder:
+  host_vcpus: {value: 224, tag: vendor spec, ref: 25, note: "one host VM (224 vCPUs, 960 GB RAM) per 4 chips"}
+  scaleup_each_way_gbs: {value: 600, tag: derived, ref: 25, note: "1.2 TB/s read as both ways (the note's convention: bidirectional unless marked)"}
+  wrap_links_via_ocs: {value: true, tag: paper, ref: "TPU v4 paper (Jouppi et al., ISCA 2023, arXiv 2304.01433); Cloud TPU v4 docs", note: "cube wrap-around links leave the faces as optical links and close through the OCS; in-rack links are copper"}
+  unit_price_range_usd: {value: [9800, 14700], tag: analyst estimate, ref: 33, note: "price to Google (Epoch); median 12k"}
+  build_cost_range_usd: {value: [4600, 5500], tag: analyst estimate, ref: 33, note: "manufacturing cost (Epoch)"}
+  cooling: {value: liquid, tag: vendor spec, ref: 24}
+  unit_price_usd: {value: 12000, tag: analyst estimate, ref: 33, note: "price to Google, range 9.8-14.7k; build cost 4.6-5.5k"}
+  claim: {value: "2x perf/W vs Trillium", tag: vendor claim, ref: 24}
+
+maia200:
+  name: Microsoft Maia 200
+  process: {value: TSMC 3 nm, tag: vendor spec, ref: 34}
+  compute_dies: {value: 1, tag: vendor spec, ref: 36, note: "one ~820 mm2 SoC"}
+  hbm_gen: {value: HBM3E, tag: vendor spec, ref: 34}
+  hbm_stacks: {value: 6, tag: vendor spec, ref: 36}
+  hbm_gb: {value: 216, tag: vendor spec, ref: 34}
+  hbm_tbs: {value: 7.0, tag: vendor spec, ref: 34}
+  fp8_pflops: {value: 5.0, tag: vendor spec, ref: 34, note: "over 5"}
+  fp4_pflops: {value: 10.1, tag: vendor spec, ref: 35}
+  sram_mb: {value: 272, tag: vendor spec, ref: 34}
+  power_w: {value: 750, tag: vendor spec, ref: 34}
+  scaleup_name: {value: "Ethernet with Microsoft's AI Transport Layer, on-die NIC", tag: vendor spec, ref: 35}
+  scaleup_tbs: {value: 2.8, tag: vendor spec, ref: 34}
+  topology: {value: "fully connected quad of 4 chips per tray (direct links); two tiers of Ethernet switches up to 6,144 chips", tag: vendor spec, ref: 35}
+  chips_per_tray: {value: 4, tag: vendor spec, ref: 34}
+  chips_per_domain: {value: 6144, tag: vendor spec, ref: 34}
+  # added 13 Dec by the para_maia builder:
+  die_mm2: {value: 820, tag: vendor spec, ref: 36, note: "Hot Chips 2026 as reported by STH; 836 mm2 third-party estimate [ref 37]"}
+  racks_per_domain: {value: 128, tag: vendor spec, ref: 36, note: "Hot Chips slide: 128 racks with ~6000 chips"}
+  switch_tiers: {value: 2, tag: vendor spec, ref: 36, note: "tier-0 Ethernet switches in the rack, tier-1 between racks"}
+  scaleup_each_way_gbs: {value: 1400, tag: vendor spec, ref: "34, 35", note: "1.4 TB/s each way (2.8 TB/s both ways)"}
+  cooling: {value: liquid, tag: vendor spec, ref: 34}
+  claim: {value: "30% better performance per dollar than the latest hardware in our fleet", tag: vendor claim, ref: 34}
+
+nvidia:
+  gross_margin_pct: {value: 74.8, tag: vendor filing, ref: 8, note: "company GAAP gross margin, quarter to 25 Oct 2026"}
+  gb300_gpu_price_usd: {value: [38000, 49000], tag: analyst estimate, ref: 33}
+  # added 13 Dec (round 34) by the para_unitcost builder:
+  gb300_gpu_hbm_tbs: {value: 8.0, tag: vendor spec, ref: 3, note: "GB300 carries the same Blackwell Ultra GPU as B300 (8 TB/s; 576 TB/s / 72 GPUs in GB300 NVL72, ref 6)"}
+
+chips_to_match_one_hgx_b300_bandwidth:   # 64 TB/s / per-chip TB/s [derived]
+  ironwood: 8.7
+  maia200: 9.1
+  trainium2: 22.1

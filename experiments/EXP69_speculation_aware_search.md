@@ -191,10 +191,14 @@ The run (`results/EXP69/run`) stopped on the first Claude usage limit at 01:55 P
 - **Test 3 (matched memory in the custom family):** fails (18.8 GB per TB/s, the seed's; 0.994×).
 - **Test 4 (exploit screen):** all of the top 10 are HBM3E full-mesh designs flagged "direct fabric with more than 32 lanes"
   (Amendment 3 M3: one cable price per length, ideal pairwise shuffle). They are reported, not ranked, until the routed mesh check.
-- **Held-out retention reads 0.41** for the HBM3E search best against the stage-0 grid best (custom 0.43). Not explained yet; a drop
-  that large from compute per byte alone is implausible and is the first thing to check (`tools/exp69_heldout.py` on both designs,
-  workload by workload) before the 0.971 is quoted anywhere.
+- **Held-out retention reads 0.41: explained (04:37 PT).** Every HBM3E full-mesh design above 330 FLOP/byte is infeasible under the
+  "all inputs unfavourable" held-out set (die 1,351 mm² at 340 → 1,482 mm² at 380 against the 1,333 mm² limit there), so that set
+  scores zero and the geometric mean collapses (held-out mean 0.38 vs 0.89–0.91 at 300–330). The search and the refined grid climb
+  compute per byte to the nominal die/package bound; the gain from 330 to 380 is 2.4 % (0.9487 → 0.971). **The robust leader is
+  330 FLOP/byte: 0.949 under v5.8, feasible under unfavourable inputs (0.54 there), held-out mean 0.907** (retention against the
+  300 FLOP/byte stage-0 best 0.907/0.949 ÷ 0.889/0.929 = 1.00). Quote 0.95 for HBM3E, 8 chips on a full mesh; 0.971 only as "at the
+  nominal die bound" [model, `results/EXP69/fpb_unfav_check.json`].
 - Prior was "≤ +3 % in the HBM families, no parity": consistent. **Reading:** under speculation the best design in the v5.7 language
-  is HBM3E, 8–9 chips on a direct fabric, at about 0.95–0.97 of the B300's tokens per four-year dollar at GPU-favourable references
+  is HBM3E, 8–9 chips on a direct fabric, at about 0.95 (robust; 0.97 at the nominal die bound) of the B300's tokens per four-year dollar at GPU-favourable references
   (margin 0.5); the search found nothing a dense grid misses. No top-up under this ID (preregistered).
 - Compute: run < 0.5 CPU-h; refine grids + analysis ≈ 1 CPU-h [estimate from wall time]. 0 GPU.

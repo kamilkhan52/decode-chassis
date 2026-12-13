@@ -1,0 +1,75 @@
+[
+ {
+  "fpb": 300,
+  "search": 0.9288,
+  "unfav": 0.5372,
+  "heldout_mean": 0.8894,
+  "errors": {}
+ },
+ {
+  "fpb": 310,
+  "search": 0.936,
+  "unfav": 0.5378,
+  "heldout_mean": 0.8955,
+  "errors": {}
+ },
+ {
+  "fpb": 320,
+  "search": 0.9426,
+  "unfav": 0.5379,
+  "heldout_mean": 0.9013,
+  "errors": {}
+ },
+ {
+  "fpb": 330,
+  "search": 0.9487,
+  "unfav": 0.5375,
+  "heldout_mean": 0.9067,
+  "errors": {}
+ },
+ {
+  "fpb": 340,
+  "search": 0.9541,
+  "unfav": 0.0,
+  "heldout_mean": 0.3784,
+  "errors": {
+   "all_unfavourable": "infeasible: die 1351 mm2 > 1333.3333333333335 mm2"
+  }
+ },
+ {
+  "fpb": 350,
+  "search": 0.959,
+  "unfav": 0.0,
+  "heldout_mean": 0.3803,
+  "errors": {
+   "all_unfavourable": "infeasible: die 1384 mm2 > 1333.3333333333335 mm2"
+  }
+ },
+ {
+  "fpb": 360,
+  "search": 0.9635,
+  "unfav": 0.0,
+  "heldout_mean": 0.3819,
+  "errors": {
+   "all_unfavourable": "infeasible: die 1417 mm2 > 1333.3333333333335 mm2"
+  }
+ },
+ {
+  "fpb": 370,
+  "search": 0.9675,
+  "unfav": 0.0,
+  "heldout_mean": 0.3834,
+  "errors": {
+   "all_unfavourable": "infeasible: die 1450 mm2 > 1333.3333333333335 mm2"
+  }
+ },
+ {
+  "fpb": 380,
+  "search": 0.971,
+  "unfav": 0.0,
+  "heldout_mean": 0.3846,
+  "errors": {
+   "all_unfavourable": "infeasible: die 1482 mm2 > 1333.3333333333335 mm2"
+  }
+ }
+]

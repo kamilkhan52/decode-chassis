@@ -213,3 +213,13 @@ V3.2 128k. **Decision (preregistered rule, best variant ≥ 1.03× base): stage 
 NAND ≤ 0) was slightly optimistic for DRAM. Caveat: the HBM3E bases sit at the nominal die bound (above 330 FLOP/byte, see stage 1),
 so any added die edge costs them compute per byte; the HBM4 base is not at that bound and also loses, so the conclusion does not
 rest on the bound. Compute 0.05 CPU-h.
+
+## Full mesh check (Amendment 3 M3; 2026-12-13 04:41 PT) [model; `tools/exp69_checks.py` → `results/EXP69/checks.json`]
+
+On the refined leaders the full mesh of 8 leads the 9-chip torus by 2.7 % (HBM3E 0.971 vs 0.945) and 3.2 % (HBM4 0.818 vs 0.793).
+The lead **reverses** when every direct lane-link costs about 1.7× the modelled 0.9 m cable (HBM3E: ×1.5 → 0.951, ×2 → 0.932;
+HBM4 about ×1.85) or when the full mesh's pairwise shuffle bandwidth is derated to about 0.87 (HBM3E: 0.9 → 0.957, 0.8 → 0.940;
+HBM4 about 0.77). It holds at every lane count from 28 to 64. Both margins are thin against the unknowns (routed cable lengths,
+retimers, no path diversity), so the family stays reported as **"HBM3E, 8–9 chips on a direct fabric, 0.945–0.95"** (torus or
+robust-mesh), not as a full-mesh win, until a routed check. The free-capacity bound for a second memory is negative at every
+setting tested (−39 % to −84 %), consistent with the priced gate.

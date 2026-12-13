@@ -1,0 +1,703 @@
+{
+ "leaders": {
+  "hbm3e_mesh": {
+   "memory": "hbm3e",
+   "pin_rate_gbps": 8.0,
+   "capacity_gb_per_unit": 24,
+   "units_per_chip": 8,
+   "serdes_lanes": 64,
+   "chips": 8,
+   "flop_per_byte": 380.0,
+   "fabric": "fullmesh_groups",
+   "logic_dies": 2
+  },
+  "hbm3e_torus": {
+   "memory": "hbm3e",
+   "pin_rate_gbps": 8.0,
+   "capacity_gb_per_unit": 24,
+   "units_per_chip": 8,
+   "serdes_lanes": 64,
+   "chips": 9,
+   "flop_per_byte": 380.0,
+   "fabric": "torus2d",
+   "logic_dies": 2
+  },
+  "hbm4_mesh": {
+   "memory": "hbm4",
+   "pin_rate_gbps": 8.0,
+   "capacity_gb_per_unit": 24,
+   "units_per_chip": 6,
+   "serdes_lanes": 63,
+   "chips": 8,
+   "flop_per_byte": 210.0,
+   "fabric": "fullmesh_groups",
+   "logic_dies": 2
+  },
+  "hbm4_torus": {
+   "memory": "hbm4",
+   "pin_rate_gbps": 8.0,
+   "capacity_gb_per_unit": 24,
+   "units_per_chip": 6,
+   "serdes_lanes": 60,
+   "chips": 9,
+   "flop_per_byte": 210.0,
+   "fabric": "torus2d",
+   "logic_dies": 2
+  }
+ },
+ "gate": {
+  "hbm3e_torus": {
+   "design": {
+    "memory": "hbm3e",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24,
+    "units_per_chip": 8,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 380.0,
+    "fabric": "torus2d",
+    "logic_dies": 2
+   },
+   "base": {
+    "score": 0.9451,
+    "ratios": [
+     0.8185,
+     0.918,
+     1.1023,
+     0.9634
+    ],
+    "kv_limited": {
+     "deepseek_v3_35": false,
+     "qwen3_235b_35": false,
+     "llama31_70b_35": true,
+     "deepseek_v32_35_128k": true
+    },
+    "error": null
+   },
+   "free_capacity": {
+    "1.25": {
+     "score": 0.997,
+     "gain": 0.0549,
+     "ratio_gain": [
+      0.0,
+      0.0,
+      0.0403,
+      0.1905
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": true,
+      "deepseek_v32_35_128k": true
+     }
+    },
+    "1.5": {
+     "score": 1.0288,
+     "gain": 0.0886,
+     "ratio_gain": [
+      0.0,
+      0.0,
+      0.0422,
+      0.3473
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": false,
+      "deepseek_v32_35_128k": true
+     }
+    },
+    "2.0": {
+     "score": 1.0694,
+     "gain": 0.1315,
+     "ratio_gain": [
+      0.0,
+      0.0,
+      0.0422,
+      0.5729
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": false,
+      "deepseek_v32_35_128k": true
+     }
+    },
+    "4.0": {
+     "score": 1.089,
+     "gain": 0.1523,
+     "ratio_gain": [
+      0.0,
+      0.0,
+      0.0422,
+      0.691
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": false,
+      "deepseek_v32_35_128k": false
+     }
+    },
+    "10.0": {
+     "score": 1.089,
+     "gain": 0.1523,
+     "ratio_gain": [
+      0.0,
+      0.0,
+      0.0422,
+      0.691
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": false,
+      "deepseek_v32_35_128k": false
+     }
+    }
+   },
+   "free_pool": {
+    "0.3 TB/s per chip, 2 TB, kv": {
+     "score": 0.1594,
+     "gain": -0.8313,
+     "ratios": [
+      0.3497,
+      0.0928,
+      0.0913,
+      0.2178
+     ]
+    },
+    "1 TB/s per chip, 2 TB, kv": {
+     "score": 0.4579,
+     "gain": -0.5155,
+     "ratios": [
+      0.8186,
+      0.2654,
+      0.3044,
+      0.6651
+     ]
+    },
+    "0.3 TB/s per chip, 2 TB, latent": {
+     "score": 0.2548,
+     "gain": -0.7304,
+     "ratios": [
+      0.3497,
+      0.0928,
+      0.0913,
+      1.4225
+     ]
+    },
+    "1 TB/s per chip, 2 TB, latent": {
+     "score": 0.5724,
+     "gain": -0.3943,
+     "ratios": [
+      0.8186,
+      0.2654,
+      0.3044,
+      1.6231
+     ]
+    }
+   }
+  },
+  "hbm3e_mesh": {
+   "design": {
+    "memory": "hbm3e",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24,
+    "units_per_chip": 8,
+    "serdes_lanes": 64,
+    "chips": 8,
+    "flop_per_byte": 380.0,
+    "fabric": "fullmesh_groups",
+    "logic_dies": 2
+   },
+   "base": {
+    "score": 0.971,
+    "ratios": [
+     0.863,
+     1.0131,
+     1.082,
+     0.9396
+    ],
+    "kv_limited": {
+     "deepseek_v3_35": false,
+     "qwen3_235b_35": false,
+     "llama31_70b_35": true,
+     "deepseek_v32_35_128k": true
+    },
+    "error": null
+   },
+   "free_capacity": {
+    "1.25": {
+     "score": 1.0272,
+     "gain": 0.0579,
+     "ratio_gain": [
+      0.0,
+      0.0,
+      0.0403,
+      0.204
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": true,
+      "deepseek_v32_35_128k": true
+     }
+    },
+    "1.5": {
+     "score": 1.0631,
+     "gain": 0.0949,
+     "ratio_gain": [
+      0.0,
+      0.0,
+      0.0422,
+      0.3789
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": false,
+      "deepseek_v32_35_128k": true
+     }
+    },
+    "2.0": {
+     "score": 1.1101,
+     "gain": 0.1433,
+     "ratio_gain": [
+      0.0,
+      0.0,
+      0.0422,
+      0.639
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": false,
+      "deepseek_v32_35_128k": true
+     }
+    },
+    "4.0": {
+     "score": 1.1391,
+     "gain": 0.1731,
+     "ratio_gain": [
+      0.0,
+      0.0,
+      0.0422,
+      0.8172
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": false,
+      "deepseek_v32_35_128k": false
+     }
+    },
+    "10.0": {
+     "score": 1.1391,
+     "gain": 0.1731,
+     "ratio_gain": [
+      0.0,
+      0.0,
+      0.0422,
+      0.8172
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": false,
+      "deepseek_v32_35_128k": false
+     }
+    }
+   },
+   "free_pool": {
+    "0.3 TB/s per chip, 2 TB, kv": {
+     "score": 0.16,
+     "gain": -0.8352,
+     "ratios": [
+      0.3915,
+      0.0872,
+      0.0896,
+      0.2142
+     ]
+    },
+    "1 TB/s per chip, 2 TB, kv": {
+     "score": 0.4483,
+     "gain": -0.5383,
+     "ratios": [
+      0.875,
+      0.2274,
+      0.2988,
+      0.6794
+     ]
+    },
+    "0.3 TB/s per chip, 2 TB, latent": {
+     "score": 0.2601,
+     "gain": -0.7321,
+     "ratios": [
+      0.3915,
+      0.0872,
+      0.0896,
+      1.4952
+     ]
+    },
+    "1 TB/s per chip, 2 TB, latent": {
+     "score": 0.5639,
+     "gain": -0.4193,
+     "ratios": [
+      0.875,
+      0.2274,
+      0.2988,
+      1.7004
+     ]
+    }
+   }
+  },
+  "hbm4_mesh": {
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24,
+    "units_per_chip": 6,
+    "serdes_lanes": 63,
+    "chips": 8,
+    "flop_per_byte": 210.0,
+    "fabric": "fullmesh_groups",
+    "logic_dies": 2
+   },
+   "base": {
+    "score": 0.8178,
+    "ratios": [
+     0.7348,
+     0.983,
+     0.935,
+     0.6622
+    ],
+    "kv_limited": {
+     "deepseek_v3_35": false,
+     "qwen3_235b_35": true,
+     "llama31_70b_35": true,
+     "deepseek_v32_35_128k": true
+    },
+    "error": null
+   },
+   "free_capacity": {
+    "1.25": {
+     "score": 0.8921,
+     "gain": 0.0909,
+     "ratio_gain": [
+      0.0,
+      0.043,
+      0.078,
+      0.2597
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": true,
+      "deepseek_v32_35_128k": true
+     }
+    },
+    "1.5": {
+     "score": 0.9355,
+     "gain": 0.1439,
+     "ratio_gain": [
+      0.0,
+      0.043,
+      0.1194,
+      0.4668
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": true,
+      "deepseek_v32_35_128k": true
+     }
+    },
+    "2.0": {
+     "score": 0.9836,
+     "gain": 0.2027,
+     "ratio_gain": [
+      0.0,
+      0.043,
+      0.1456,
+      0.752
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": false,
+      "deepseek_v32_35_128k": true
+     }
+    },
+    "4.0": {
+     "score": 1.0825,
+     "gain": 0.3237,
+     "ratio_gain": [
+      0.0,
+      0.222,
+      0.1456,
+      1.1936
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": false,
+      "deepseek_v32_35_128k": false
+     }
+    },
+    "10.0": {
+     "score": 1.0825,
+     "gain": 0.3237,
+     "ratio_gain": [
+      0.0,
+      0.222,
+      0.1456,
+      1.1936
+     ],
+     "kv_limited": {
+      "deepseek_v3_35": false,
+      "qwen3_235b_35": false,
+      "llama31_70b_35": false,
+      "deepseek_v32_35_128k": false
+     }
+    }
+   },
+   "free_pool": {
+    "0.3 TB/s per chip, 2 TB, kv": {
+     "score": 0.1417,
+     "gain": -0.8267,
+     "ratios": [
+      0.3311,
+      0.0777,
+      0.0803,
+      0.195
+     ]
+    },
+    "1 TB/s per chip, 2 TB, kv": {
+     "score": 0.3876,
+     "gain": -0.526,
+     "ratios": [
+      0.6806,
+      0.2026,
+      0.2678,
+      0.6112
+     ]
+    },
+    "0.3 TB/s per chip, 2 TB, latent": {
+     "score": 0.2298,
+     "gain": -0.719,
+     "ratios": [
+      0.3311,
+      0.0777,
+      0.0803,
+      1.3508
+     ]
+    },
+    "1 TB/s per chip, 2 TB, latent": {
+     "score": 0.4811,
+     "gain": -0.4117,
+     "ratios": [
+      0.6806,
+      0.2026,
+      0.2678,
+      1.4502
+     ]
+    }
+   }
+  }
+ },
+ "mesh": {
+  "base": {
+   "hbm3e_mesh": 0.971,
+   "hbm3e_torus": 0.9451,
+   "hbm4_mesh": 0.8178,
+   "hbm4_torus": 0.7927
+  },
+  "cable_price": {
+   "1.0": {
+    "hbm3e_mesh": 0.971,
+    "hbm4_mesh": 0.8178
+   },
+   "1.25": {
+    "hbm3e_mesh": 0.961,
+    "hbm4_mesh": 0.8103
+   },
+   "1.33": {
+    "hbm3e_mesh": 0.9579,
+    "hbm4_mesh": 0.8079
+   },
+   "1.5": {
+    "hbm3e_mesh": 0.9512,
+    "hbm4_mesh": 0.803
+   },
+   "2.0": {
+    "hbm3e_mesh": 0.9323,
+    "hbm4_mesh": 0.7887
+   },
+   "3.0": {
+    "hbm3e_mesh": 0.8966,
+    "hbm4_mesh": 0.7616
+   }
+  },
+  "shuffle_derate": {
+   "1.0": {
+    "hbm3e_mesh": {
+     "score": 0.971,
+     "ratios": [
+      0.863,
+      1.0131,
+      1.082,
+      0.9396
+     ],
+     "kv_limited": null,
+     "error": null
+    },
+    "hbm4_mesh": {
+     "score": 0.8178,
+     "ratios": [
+      0.7348,
+      0.983,
+      0.935,
+      0.6622
+     ],
+     "kv_limited": null,
+     "error": null
+    }
+   },
+   "0.9": {
+    "hbm3e_mesh": {
+     "score": 0.9567,
+     "ratios": [
+      0.8467,
+      0.9807,
+      1.082,
+      0.9324
+     ],
+     "kv_limited": null,
+     "error": null
+    },
+    "hbm4_mesh": {
+     "score": 0.808,
+     "ratios": [
+      0.7241,
+      0.9566,
+      0.935,
+      0.6582
+     ],
+     "kv_limited": null,
+     "error": null
+    }
+   },
+   "0.8": {
+    "hbm3e_mesh": {
+     "score": 0.9396,
+     "ratios": [
+      0.8271,
+      0.943,
+      1.082,
+      0.9236
+     ],
+     "kv_limited": null,
+     "error": null
+    },
+    "hbm4_mesh": {
+     "score": 0.7963,
+     "ratios": [
+      0.7111,
+      0.9256,
+      0.935,
+      0.6532
+     ],
+     "kv_limited": null,
+     "error": null
+    }
+   },
+   "0.7": {
+    "hbm3e_mesh": {
+     "score": 0.9188,
+     "ratios": [
+      0.8033,
+      0.8986,
+      1.082,
+      0.9125
+     ],
+     "kv_limited": null,
+     "error": null
+    },
+    "hbm4_mesh": {
+     "score": 0.7826,
+     "ratios": [
+      0.6952,
+      0.8922,
+      0.935,
+      0.6469
+     ],
+     "kv_limited": null,
+     "error": null
+    }
+   },
+   "0.5": {
+    "hbm3e_mesh": {
+     "score": 0.8577,
+     "ratios": [
+      0.7379,
+      0.7714,
+      1.082,
+      0.8787
+     ],
+     "kv_limited": null,
+     "error": null
+    },
+    "hbm4_mesh": {
+     "score": 0.7407,
+     "ratios": [
+      0.6487,
+      0.7905,
+      0.935,
+      0.6277
+     ],
+     "kv_limited": null,
+     "error": null
+    }
+   }
+  },
+  "lanes": {
+   "28": {
+    "hbm3e_mesh": 0.8659,
+    "hbm3e_torus": 0.8079,
+    "hbm4_mesh": 0.7473,
+    "hbm4_torus": 0.6884
+   },
+   "42": {
+    "hbm3e_mesh": 0.9314,
+    "hbm3e_torus": 0.8776,
+    "hbm4_mesh": 0.793,
+    "hbm4_torus": 0.745
+   },
+   "49": {
+    "hbm3e_mesh": 0.9494,
+    "hbm3e_torus": 0.9078,
+    "hbm4_mesh": 0.8037,
+    "hbm4_torus": 0.7688
+   },
+   "56": {
+    "hbm3e_mesh": 0.9621,
+    "hbm3e_torus": 0.9295,
+    "hbm4_mesh": 0.8121,
+    "hbm4_torus": 0.786
+   },
+   "63": {
+    "hbm3e_mesh": 0.971,
+    "hbm3e_torus": 0.9377,
+    "hbm4_mesh": 0.8178,
+    "hbm4_torus": 0.7926
+   },
+   "64": {
+    "hbm3e_mesh": 0.971,
+    "hbm3e_torus": 0.9451,
+    "hbm4_mesh": 0.8177,
+    "hbm4_torus": 0.0
+   }
+  }
+ }
+}

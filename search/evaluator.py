@@ -113,6 +113,37 @@ ENERGY_ON_PROVISIONED = True
 # against the whole perimeter and the lanes only in the die-growth rule, never together. False reproduces v5.6.
 JOINT_PERIMETER = True
 
+# Evaluator v5.8 objective option (EXP69, 2026-12-13): speculative decoding on both sides for models without a shipped
+# multi-token-prediction head. SPEC_ALPHA maps a model to the per-position draft acceptance used for the chassis (draft
+# depths 0..3, the best wins per layout, as for DeepSeek); the B300 reference for those models is read from SPEC_CACHE
+# (built by tools/exp69_refs.py with the same acceptance; never computed inside a search worker). None reproduces v5.7.
+# Switched on by enable_spec() or by the environment variable DC_OBJECTIVE=spec69 (OpenEvolve workers inherit it).
+SPEC_ALPHA: dict | None = None
+SPEC_DEFAULT = {"qwen3_235b": 0.6, "llama31_70b": 0.708}
+SPEC_CACHE = ROOT / "results" / "EXP69" / "gpu_ref_spec.json"
+SPEC_DRAFTS = (0, 1, 2, 3)
+
+
+def enable_spec(alpha: dict | None = None) -> None:
+    global SPEC_ALPHA
+    SPEC_ALPHA = dict(SPEC_DEFAULT if alpha is None else alpha)
+
+
+def spec_key(model: str, prec: str, u: int, isl: int, osl: int, alpha: float) -> str:
+    return f"{model}|{prec}|{u}|{isl}|{osl}|a{alpha:g}"
+
+
+@functools.lru_cache(maxsize=4)
+def _spec_cache(_mtime: int) -> dict:
+    return json.loads(SPEC_CACHE.read_text())
+
+
+def spec_reference(model: str, prec: str, u: int, scen: str, isl: int, alpha: float) -> dict:
+    """HGX B300 tokens/s with drafts at `alpha` (precomputed, GPU-favourable bound) and its price."""
+    from run_exp02 import GPU_PRICE
+    row = _spec_cache(SPEC_CACHE.stat().st_mtime_ns)[spec_key(model, prec, u, isl, OSL, alpha)]
+    return dict(tok_s=row["tok_s"], price_usd=GPU_PRICE[scen], measured=False)
+
 
 def serving_params(P):
     """Chassis step parameters with the v5.4 serving term switched on (when SERVING_TERM)."""
@@ -136,6 +167,7 @@ MEM = {
     "gddr7_fanout": dict(bits=32, rate="gddr7_pin_rate", caps=(2, 3, 4, 6)),
 }
 IN_PACKAGE = ("hbm3e", "hbm4", "gddr7_fanout")
+FAMILIES = ("gddr7", "lpddr5x", "ddr5_rdimm", "socamm2", "hbm3e", "hbm4", "gddr7_fanout", "custom_dram")
 # v5.6: in-package memory is sold by the chip maker inside the module and carries the silicon margin. False is a
 # reporting sensitivity only (tools/exp43_memory_per_chip.py).
 MEMORY_MARGIN = True
@@ -540,10 +572,15 @@ def _ratio(b: dict, model: str, prec: str, u: int, P, scen: str, isl: int = ISL,
            energy_w: float | None = None) -> tuple[float, dict | None]:
     from model.chassis import evaluate as ev_layout
     from model.gpu_baseline import drafts_for
-    ev = ev_layout(b, model, prec, isl, OSL, 1 / u, P, drafts=drafts_for(model, True), single_stage=single_stage)
+    alpha = SPEC_ALPHA.get(model) if SPEC_ALPHA else None
+    if alpha is not None:                     # v5.8 objective: drafts on both sides at this acceptance
+        from dataclasses import replace
+        P = replace(P, mtp_alpha=alpha)
+    drafts = SPEC_DRAFTS if alpha is not None else drafts_for(model, True)
+    ev = ev_layout(b, model, prec, isl, OSL, 1 / u, P, drafts=drafts, single_stage=single_stage)
     if not ev:
         return 0.0, None
-    g = gpu_reference(model, prec, u, scen, isl)
+    g = spec_reference(model, prec, u, scen, isl, alpha) if alpha is not None else gpu_reference(model, prec, u, scen, isl)
     w = b["power_w"] if energy_w is None else energy_w
     ch = ev["tok_s"] / (b["price_usd"] + w / 1e3 * PER_KW_4YR)
     gp = g["tok_s"] / (g["price_usd"] + GPU_KW * PER_KW_4YR)
@@ -673,7 +710,12 @@ def score(d: dict, cases=SEARCH, scen: str = "mid", price_shock: float = 1.0, pr
                 die_mm2=round(b["die_mm2"], 1), usd_per_gbs=round(usd_per_gbs, 2),
                 # MAP-Elites features in [0, 1]: capacity 0.1-10 TB and $/(GB/s) 0.3-30, both on log scales
                 capacity_bin=min(1.0, max(0.0, (math.log10(cap_tb) + 1) / 2)),
-                cost_bw_bin=min(1.0, max(0.0, (math.log10(usd_per_gbs) + 0.5) / 2)))
+                cost_bw_bin=min(1.0, max(0.0, (math.log10(usd_per_gbs) + 0.5) / 2)),
+                # EXP69 niches (v5.8): memory family (so one family cannot evict another, as HBM3E was in EXP44) and
+                # EXP68's two levers, capacity per unit bandwidth (3-300 GB per TB/s) and compute per byte (50-800), log
+                family_bin=(FAMILIES.index(d["memory"]) + 0.5) / len(FAMILIES),
+                cap_per_bw_bin=min(1.0, max(0.0, math.log10(b["mem_gb_total"] / b["bw_total_tbs"] / 3) / 2)),
+                flop_per_byte_bin=min(1.0, max(0.0, math.log10(d["flop_per_byte"] / 50) / math.log10(16))))
 
 
 def evaluate(program_path: str) -> dict:
@@ -708,6 +750,10 @@ def heldout(d: dict) -> dict:
     out["all_unfavourable"] = score(d, SEARCH, "high", provisioning=False)
     return out
 
+
+import os as _os
+if _os.environ.get("DC_OBJECTIVE") == "spec69":
+    enable_spec()
 
 if __name__ == "__main__":
     print(json.dumps(evaluate(sys.argv[1]), indent=1))

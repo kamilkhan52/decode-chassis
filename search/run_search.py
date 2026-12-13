@@ -145,6 +145,10 @@ def main():
     cfg = Config()
     cfg.max_iterations, cfg.random_seed, cfg.checkpoint_interval = iters, 11, 5
     cfg.diff_based_evolution = True
+    global SYSTEM
+    extra = os.environ.get("OE_SYSTEM_EXTRA")          # EXP69: a run-specific paragraph (objective, what is known)
+    if extra:
+        SYSTEM = SYSTEM + "\n\n" + Path(extra).read_text().strip()
     cfg.prompt.system_message = cfg.llm.system_message = SYSTEM
     cfg.llm.models = [LLMModelConfig(name=llm_claude.MODEL, weight=1.0)]
     cfg.llm.evaluator_models = []
@@ -157,6 +161,9 @@ def main():
     cfg.database.validate_island_initial_programs()
     cfg.database.feature_dimensions = ["capacity_bin", "cost_bw_bin"]
     cfg.database.feature_bins = {"capacity_bin": 4, "cost_bw_bin": 4}
+    if os.environ.get("OE_FEATURES"):                  # EXP69: "name:bins,name:bins"
+        fb = {k: int(v) for k, v in (x.split(":") for x in os.environ["OE_FEATURES"].split(","))}
+        cfg.database.feature_dimensions, cfg.database.feature_bins = list(fb), fb
     cfg.database.migration_interval = int(os.environ.get("OE_MIGRATION", "5"))   # EXP10: 25 (EXP05 collapsed at 5)
     cfg.evaluator.parallel_evaluations = 2
     cfg.evaluator.cascade_evaluation = False

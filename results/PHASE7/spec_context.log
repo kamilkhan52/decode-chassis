@@ -1,0 +1,91 @@
+qwen3 hbm4|a0.5|ctx2k 1.057 (sc 1.0569 ) -> 0.952 primary 1.111
+qwen3 hbm4|a0.5|ctx8k 1.583 (sc 1.5825 ) -> 1.012 primary 1.181
+qwen3 hbm4|a0.5|ctx32k 1.853 (sc 1.8528 ) -> 1.154 primary 1.346
+qwen3 hbm4|a0.5|ctx64k 1.847 (sc 1.847 ) -> 1.128 primary 1.316
+qwen3 hbm4|a0.5|ctx128k 1.717 (sc 1.7173 ) -> 1.12 primary 1.306
+qwen3 hbm3e|a0.5|ctx2k 1.024 (sc 1.024 ) -> 0.893 primary 1.041
+qwen3 hbm3e|a0.5|ctx8k 1.143 (sc 1.1426 ) -> 1.055 primary 1.23
+qwen3 hbm3e|a0.5|ctx32k 1.152 (sc 1.1518 ) -> 1.206 primary 1.407
+qwen3 hbm3e|a0.5|ctx64k 1.115 (sc 1.1149 ) -> 1.248 primary 1.456
+qwen3 hbm3e|a0.5|ctx128k 1.174 (sc 1.1736 ) -> 1.243 primary 1.45
+qwen3 gddr7_fanout|a0.5|ctx2k 0.824 (sc 0.8242 ) -> 0.762 primary 0.889
+qwen3 gddr7_fanout|a0.5|ctx8k 0.886 (sc 0.8856 ) -> 0.878 primary 1.024
+qwen3 gddr7_fanout|a0.5|ctx32k 0.872 (sc 0.8724 ) -> 0.995 primary 1.161
+qwen3 gddr7_fanout|a0.5|ctx64k 0.84 (sc 0.8401 ) -> 1.027 primary 1.198
+qwen3 gddr7_fanout|a0.5|ctx128k 0.94 (sc 0.9395 ) -> 1.043 primary 1.217
+qwen3 hbm4|a0.6|ctx2k 1.057 (sc 1.0569 ) -> 0.786 primary 0.917
+qwen3 hbm4|a0.6|ctx8k 1.583 (sc 1.5825 ) -> 0.889 primary 1.037
+qwen3 hbm4|a0.6|ctx32k 1.853 (sc 1.8528 ) -> 1.03 primary 1.201
+qwen3 hbm4|a0.6|ctx64k 1.847 (sc 1.847 ) -> 1.063 primary 1.24
+qwen3 hbm4|a0.6|ctx128k 1.717 (sc 1.7173 ) -> 1.074 primary 1.252
+qwen3 hbm3e|a0.6|ctx2k 1.024 (sc 1.024 ) -> 0.838 primary 0.977
+qwen3 hbm3e|a0.6|ctx8k 1.143 (sc 1.1426 ) -> 1.008 primary 1.176
+qwen3 hbm3e|a0.6|ctx32k 1.152 (sc 1.1518 ) -> 1.188 primary 1.386
+qwen3 hbm3e|a0.6|ctx64k 1.115 (sc 1.1149 ) -> 1.219 primary 1.422
+qwen3 hbm3e|a0.6|ctx128k 1.174 (sc 1.1736 ) -> 1.235 primary 1.44
+qwen3 gddr7_fanout|a0.6|ctx2k 0.824 (sc 0.8242 ) -> 0.668 primary 0.779
+qwen3 gddr7_fanout|a0.6|ctx8k 0.886 (sc 0.8856 ) -> 0.816 primary 0.951
+qwen3 gddr7_fanout|a0.6|ctx32k 0.872 (sc 0.8724 ) -> 1.014 primary 1.182
+qwen3 gddr7_fanout|a0.6|ctx64k 0.84 (sc 0.8401 ) -> 1.043 primary 1.217
+qwen3 gddr7_fanout|a0.6|ctx128k 0.94 (sc 0.9395 ) -> 1.052 primary 1.227
+qwen3 hbm4|a0.7|ctx2k 1.057 (sc 1.0569 ) -> 0.691 primary 0.806
+qwen3 hbm4|a0.7|ctx8k 1.583 (sc 1.5825 ) -> 0.797 primary 0.93
+qwen3 hbm4|a0.7|ctx32k 1.853 (sc 1.8528 ) -> 0.988 primary 1.153
+qwen3 hbm4|a0.7|ctx64k 1.847 (sc 1.847 ) -> 1.02 primary 1.19
+qwen3 hbm4|a0.7|ctx128k 1.717 (sc 1.7173 ) -> 1.03 primary 1.202
+qwen3 hbm3e|a0.7|ctx2k 1.024 (sc 1.024 ) -> 0.834 primary 0.972
+qwen3 hbm3e|a0.7|ctx8k 1.143 (sc 1.1426 ) -> 0.976 primary 1.138
+qwen3 hbm3e|a0.7|ctx32k 1.152 (sc 1.1518 ) -> 1.188 primary 1.386
+qwen3 hbm3e|a0.7|ctx64k 1.115 (sc 1.1149 ) -> 1.219 primary 1.422
+qwen3 hbm3e|a0.7|ctx128k 1.174 (sc 1.1736 ) -> 1.235 primary 1.44
+qwen3 gddr7_fanout|a0.7|ctx2k 0.824 (sc 0.8242 ) -> 0.675 primary 0.788
+qwen3 gddr7_fanout|a0.7|ctx8k 0.886 (sc 0.8856 ) -> 0.837 primary 0.976
+qwen3 gddr7_fanout|a0.7|ctx32k 0.872 (sc 0.8724 ) -> 1.022 primary 1.191
+qwen3 gddr7_fanout|a0.7|ctx64k 0.84 (sc 0.8401 ) -> 1.043 primary 1.217
+qwen3 gddr7_fanout|a0.7|ctx128k 0.94 (sc 0.9395 ) -> 1.052 primary 1.227
+llama hbm4|a0.6|ctx2k 1.434 -> 1.307 bound 0.9276 -> 0.845
+llama hbm4|a0.6|ctx8k 2.235 -> 1.523 bound 1.5769 -> 1.075
+llama hbm4|a0.6|ctx32k 2.37 -> 1.934 bound 1.5882 -> 1.297
+llama hbm4|a0.6|ctx64k 2.484 -> 1.784 bound 1.6388 -> 1.177
+llama hbm4|a0.6|ctx128k 2.441 -> 2.085 bound 1.6001 -> 1.367
+llama hbm3e|a0.6|ctx2k 1.698 -> 1.585 bound 1.0977 -> 1.025
+llama hbm3e|a0.6|ctx8k 1.592 -> 1.714 bound 1.0691 -> 1.151
+llama hbm3e|a0.6|ctx32k 1.869 -> 1.751 bound 1.1877 -> 1.112
+llama hbm3e|a0.6|ctx64k 1.891 -> 1.768 bound 1.1936 -> 1.116
+llama hbm3e|a0.6|ctx128k 1.847 -> 1.908 bound 1.1654 -> 1.204
+llama gddr7_fanout|a0.6|ctx2k 1.321 -> 1.235 bound 0.7658 -> 0.716
+llama gddr7_fanout|a0.6|ctx8k 1.332 -> 1.379 bound 0.8866 -> 0.918
+llama gddr7_fanout|a0.6|ctx32k 1.507 -> 1.454 bound 0.9517 -> 0.918
+llama gddr7_fanout|a0.6|ctx64k 1.514 -> 1.488 bound 0.9628 -> 0.946
+llama gddr7_fanout|a0.6|ctx128k 1.488 -> 1.61 bound 0.9541 -> 1.032
+llama hbm4|a0.708|ctx2k 1.434 -> 1.229 bound 0.9276 -> 0.795
+llama hbm4|a0.708|ctx8k 2.235 -> 1.438 bound 1.5769 -> 1.015
+llama hbm4|a0.708|ctx32k 2.37 -> 1.934 bound 1.5882 -> 1.297
+llama hbm4|a0.708|ctx64k 2.484 -> 1.759 bound 1.6388 -> 1.161
+llama hbm4|a0.708|ctx128k 2.441 -> 2.085 bound 1.6001 -> 1.367
+llama hbm3e|a0.708|ctx2k 1.698 -> 1.585 bound 1.0977 -> 1.025
+llama hbm3e|a0.708|ctx8k 1.592 -> 1.697 bound 1.0691 -> 1.14
+llama hbm3e|a0.708|ctx32k 1.869 -> 1.751 bound 1.1877 -> 1.112
+llama hbm3e|a0.708|ctx64k 1.891 -> 1.768 bound 1.1936 -> 1.116
+llama hbm3e|a0.708|ctx128k 1.847 -> 1.908 bound 1.1654 -> 1.204
+llama gddr7_fanout|a0.708|ctx2k 1.321 -> 1.236 bound 0.7658 -> 0.717
+llama gddr7_fanout|a0.708|ctx8k 1.332 -> 1.356 bound 0.8866 -> 0.903
+llama gddr7_fanout|a0.708|ctx32k 1.507 -> 1.454 bound 0.9517 -> 0.918
+llama gddr7_fanout|a0.708|ctx64k 1.514 -> 1.488 bound 0.9628 -> 0.946
+llama gddr7_fanout|a0.708|ctx128k 1.488 -> 1.61 bound 0.9541 -> 1.032
+llama hbm4|a0.8|ctx2k 1.434 -> 1.197 bound 0.9276 -> 0.774
+llama hbm4|a0.8|ctx8k 2.235 -> 1.377 bound 1.5769 -> 0.972
+llama hbm4|a0.8|ctx32k 2.37 -> 1.934 bound 1.5882 -> 1.297
+llama hbm4|a0.8|ctx64k 2.484 -> 1.759 bound 1.6388 -> 1.161
+llama hbm4|a0.8|ctx128k 2.441 -> 2.085 bound 1.6001 -> 1.367
+llama hbm3e|a0.8|ctx2k 1.698 -> 1.545 bound 1.0977 -> 0.999
+llama hbm3e|a0.8|ctx8k 1.592 -> 1.656 bound 1.0691 -> 1.112
+llama hbm3e|a0.8|ctx32k 1.869 -> 1.751 bound 1.1877 -> 1.112
+llama hbm3e|a0.8|ctx64k 1.891 -> 1.768 bound 1.1936 -> 1.116
+llama hbm3e|a0.8|ctx128k 1.847 -> 1.908 bound 1.1654 -> 1.204
+llama gddr7_fanout|a0.8|ctx2k 1.321 -> 1.204 bound 0.7658 -> 0.698
+llama gddr7_fanout|a0.8|ctx8k 1.332 -> 1.316 bound 0.8866 -> 0.876
+llama gddr7_fanout|a0.8|ctx32k 1.507 -> 1.454 bound 0.9517 -> 0.918
+llama gddr7_fanout|a0.8|ctx64k 1.514 -> 1.488 bound 0.9628 -> 0.946
+llama gddr7_fanout|a0.8|ctx128k 1.488 -> 1.61 bound 0.9541 -> 1.032
+EXIT 0

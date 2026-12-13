@@ -1,0 +1,1179 @@
+{
+ "method": "Phase 7 on the speculation basis: memory-price and seller's-margin break-even of the three replayed designs (EXP44 seeds,\nevaluator v5.7) with speculative decoding on both sides. Arithmetic on existing results, no replays:\n\n  ratio(x) = ratio_spec(1) * C4(1) / C4(x)\n\nwhere ratio_spec(1) is each workload's standing ratio with drafts on both sides (Qwen3: EXP57 applied / EXP60 range;\nLlama-70B: EXP63 cells; DeepSeek-R1: EXP44 hook corrected_r1, MTP on both sides since EXP02) and C4 is the chassis's four-year\ncost (purchase price + provisioned kW x PER_KW_4YR) from search/evaluator.py with every memory $/GB x x (price_shock), or with\nthe seller's margin m on the chip and in-package memory (inputs silicon_margin, as tools/exp45_margin_c.py). Valid because\nprice_shock and the margin change cost only: checked here, every per-case steady ratio moves by the same factor C4(1)/C4(x).\nVariant \"b300_hbm_follows\": the B300's 2,304 GB of HBM3E follows the same price change at cost (no GPU-maker margin on it).\nOutput: results/PHASE7/spec_price.json   Run: python3 -B tools/phase7_spec_price.py\n",
+ "hbm3e_usd_per_gb_mid": 15,
+ "families": {
+  "hbm4": {
+   "c4_usd": 290686,
+   "price_usd": 204795,
+   "power_kw_provisioned": 13.64,
+   "price_check": {
+    "0.25": {
+     "cost_factor": 1.501,
+     "max_case_deviation": 5e-05,
+     "price_usd": 107775
+    },
+    "0.5": {
+     "cost_factor": 1.2862,
+     "max_case_deviation": 4e-05,
+     "price_usd": 140115
+    },
+    "0.75": {
+     "cost_factor": 1.1252,
+     "max_case_deviation": 3e-05,
+     "price_usd": 172455
+    },
+    "1.0": {
+     "cost_factor": 1.0,
+     "max_case_deviation": 0.0,
+     "price_usd": 204795
+    },
+    "1.25": {
+     "cost_factor": 0.8999,
+     "max_case_deviation": 5e-05,
+     "price_usd": 237135
+    },
+    "1.5": {
+     "cost_factor": 0.818,
+     "max_case_deviation": 4e-05,
+     "price_usd": 269475
+    },
+    "2.0": {
+     "cost_factor": 0.692,
+     "max_case_deviation": 4e-05,
+     "price_usd": 334154
+    }
+   },
+   "margin_cost_factor": {
+    "0.0": 1.3802,
+    "0.25": 1.2249,
+    "0.5": 1.0,
+    "0.6": 0.8789,
+    "0.65": 0.809,
+    "0.75": 0.6448
+   },
+   "workloads": {
+    "r1_traffic": {
+     "standing": {
+      "lo": 0.5857,
+      "hi": 0.5857,
+      "note": "EXP44 hook corrected_r1 (MTP both sides)"
+     },
+     "price_break_even_lo": 0.069,
+     "price_break_even_lo_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_lo": "below 1 over 0.0-0.8",
+     "at_price_lo": {
+      "0.25": 0.879,
+      "0.5": 0.753,
+      "0.75": 0.659,
+      "1.0": 0.586,
+      "1.25": 0.527,
+      "1.5": 0.479,
+      "2.0": 0.405
+     },
+     "at_margin_lo": {
+      "0.0": 0.808,
+      "0.25": 0.717,
+      "0.5": 0.586,
+      "0.6": 0.515,
+      "0.65": 0.474,
+      "0.75": 0.378
+     },
+     "price_break_even_hi": 0.069,
+     "price_break_even_hi_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_hi": "below 1 over 0.0-0.8",
+     "at_price_hi": {
+      "0.25": 0.879,
+      "0.5": 0.753,
+      "0.75": 0.659,
+      "1.0": 0.586,
+      "1.25": 0.527,
+      "1.5": 0.479,
+      "2.0": 0.405
+     },
+     "at_margin_hi": {
+      "0.0": 0.808,
+      "0.25": 0.717,
+      "0.5": 0.586,
+      "0.6": 0.515,
+      "0.65": 0.474,
+      "0.75": 0.378
+     }
+    },
+    "qwen3_chat": {
+     "standing": {
+      "lo": 0.8277312015284186,
+      "hi": 0.9653566494239398,
+      "chassis_favourable": 1.077441293392983,
+      "note": "EXP60 range: R1-factor bound .. Qwen same-layout primary"
+     },
+     "price_break_even_lo": 0.613,
+     "price_break_even_lo_b300_hbm_follows": 0.557,
+     "margin_break_even_lo": 0.273,
+     "at_price_lo": {
+      "0.25": 1.242,
+      "0.5": 1.065,
+      "0.75": 0.931,
+      "1.0": 0.828,
+      "1.25": 0.745,
+      "1.5": 0.677,
+      "2.0": 0.573
+     },
+     "at_margin_lo": {
+      "0.0": 1.142,
+      "0.25": 1.014,
+      "0.5": 0.828,
+      "0.6": 0.728,
+      "0.65": 0.67,
+      "0.75": 0.534
+     },
+     "price_break_even_hi": 0.922,
+     "price_break_even_hi_b300_hbm_follows": 0.909,
+     "margin_break_even_hi": 0.466,
+     "at_price_hi": {
+      "0.25": 1.449,
+      "0.5": 1.242,
+      "0.75": 1.086,
+      "1.0": 0.965,
+      "1.25": 0.869,
+      "1.5": 0.79,
+      "2.0": 0.668
+     },
+     "at_margin_hi": {
+      "0.0": 1.332,
+      "0.25": 1.183,
+      "0.5": 0.965,
+      "0.6": 0.848,
+      "0.65": 0.781,
+      "0.75": 0.622
+     }
+    },
+    "qwen3_coding": {
+     "standing": {
+      "lo": 0.9240105117547734,
+      "hi": 1.0776441555096592,
+      "chassis_favourable": 1.2027661625603154,
+      "note": "EXP60 range: R1-factor bound .. Qwen same-layout primary"
+     },
+     "price_break_even_lo": 0.829,
+     "price_break_even_lo_b300_hbm_follows": 0.801,
+     "margin_break_even_lo": 0.42,
+     "at_price_lo": {
+      "0.25": 1.387,
+      "0.5": 1.188,
+      "0.75": 1.04,
+      "1.0": 0.924,
+      "1.25": 0.832,
+      "1.5": 0.756,
+      "2.0": 0.639
+     },
+     "at_margin_lo": {
+      "0.0": 1.275,
+      "0.25": 1.132,
+      "0.5": 0.924,
+      "0.6": 0.812,
+      "0.65": 0.748,
+      "0.75": 0.596
+     },
+     "price_break_even_hi": 1.174,
+     "price_break_even_hi_b300_hbm_follows": 1.208,
+     "margin_break_even_hi": 0.562,
+     "at_price_hi": {
+      "0.25": 1.618,
+      "0.5": 1.386,
+      "0.75": 1.213,
+      "1.0": 1.078,
+      "1.25": 0.97,
+      "1.5": 0.882,
+      "2.0": 0.746
+     },
+     "at_margin_hi": {
+      "0.0": 1.487,
+      "0.25": 1.32,
+      "0.5": 1.078,
+      "0.6": 0.947,
+      "0.65": 0.872,
+      "0.75": 0.695
+     }
+    },
+    "llama_chat_u35": {
+     "standing": {
+      "lo": 0.7398,
+      "hi": 1.3297,
+      "bound_a0708": 0.7546,
+      "central_a0708": 1.2396,
+      "note": "EXP63: R1-uplift bound .. Llama-calibrated, alpha 0.6-0.8"
+     },
+     "price_break_even_lo": 0.415,
+     "price_break_even_lo_b300_hbm_follows": 0.342,
+     "margin_break_even_lo": 0.052,
+     "at_price_lo": {
+      "0.25": 1.11,
+      "0.5": 0.952,
+      "0.75": 0.832,
+      "1.0": 0.74,
+      "1.25": 0.666,
+      "1.5": 0.605,
+      "2.0": 0.512
+     },
+     "at_margin_lo": {
+      "0.0": 1.021,
+      "0.25": 0.906,
+      "0.5": 0.74,
+      "0.6": 0.65,
+      "0.65": 0.598,
+      "0.75": 0.477
+     },
+     "price_break_even_hi": 1.741,
+     "price_break_even_hi_b300_hbm_follows": 1.928,
+     "margin_break_even_hi": 0.687,
+     "at_price_hi": {
+      "0.25": 1.996,
+      "0.5": 1.71,
+      "0.75": 1.496,
+      "1.0": 1.33,
+      "1.25": 1.197,
+      "1.5": 1.088,
+      "2.0": 0.92
+     },
+     "at_margin_hi": {
+      "0.0": 1.835,
+      "0.25": 1.629,
+      "0.5": 1.33,
+      "0.6": 1.169,
+      "0.65": 1.076,
+      "0.75": 0.857
+     }
+    },
+    "llama_coding_u35": {
+     "standing": {
+      "lo": 0.5732,
+      "hi": 1.0631,
+      "bound_a0708": 0.6045,
+      "central_a0708": 0.9978,
+      "note": "EXP63: R1-uplift bound .. Llama-calibrated, alpha 0.6-0.8"
+     },
+     "price_break_even_lo": 0.041,
+     "price_break_even_lo_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_lo": "below 1 over 0.0-0.8",
+     "at_price_lo": {
+      "0.25": 0.86,
+      "0.5": 0.737,
+      "0.75": 0.645,
+      "1.0": 0.573,
+      "1.25": 0.516,
+      "1.5": 0.469,
+      "2.0": 0.397
+     },
+     "at_margin_lo": {
+      "0.0": 0.791,
+      "0.25": 0.702,
+      "0.5": 0.573,
+      "0.6": 0.504,
+      "0.65": 0.464,
+      "0.75": 0.37
+     },
+     "price_break_even_hi": 1.142,
+     "price_break_even_hi_b300_hbm_follows": 1.169,
+     "margin_break_even_hi": 0.551,
+     "at_price_hi": {
+      "0.25": 1.596,
+      "0.5": 1.367,
+      "0.75": 1.196,
+      "1.0": 1.063,
+      "1.25": 0.957,
+      "1.5": 0.87,
+      "2.0": 0.736
+     },
+     "at_margin_hi": {
+      "0.0": 1.467,
+      "0.25": 1.302,
+      "0.5": 1.063,
+      "0.6": 0.934,
+      "0.65": 0.86,
+      "0.75": 0.685
+     }
+    },
+    "llama_chat_u50": {
+     "standing": {
+      "lo": 0.6971,
+      "hi": 1.3348,
+      "bound_a0708": 0.7155,
+      "central_a0708": 1.2687,
+      "note": "EXP63: R1-uplift bound .. Llama-calibrated, alpha 0.6-0.8"
+     },
+     "price_break_even_lo": 0.319,
+     "price_break_even_lo_b300_hbm_follows": 0.239,
+     "margin_break_even_lo": "below 1 over 0.0-0.8",
+     "at_price_lo": {
+      "0.25": 1.046,
+      "0.5": 0.897,
+      "0.75": 0.784,
+      "1.0": 0.697,
+      "1.25": 0.627,
+      "1.5": 0.57,
+      "2.0": 0.482
+     },
+     "at_margin_lo": {
+      "0.0": 0.962,
+      "0.25": 0.854,
+      "0.5": 0.697,
+      "0.6": 0.613,
+      "0.65": 0.564,
+      "0.75": 0.449
+     },
+     "price_break_even_hi": 1.752,
+     "price_break_even_hi_b300_hbm_follows": 1.943,
+     "margin_break_even_hi": 0.689,
+     "at_price_hi": {
+      "0.25": 2.003,
+      "0.5": 1.717,
+      "0.75": 1.502,
+      "1.0": 1.335,
+      "1.25": 1.201,
+      "1.5": 1.092,
+      "2.0": 0.924
+     },
+     "at_margin_hi": {
+      "0.0": 1.842,
+      "0.25": 1.635,
+      "0.5": 1.335,
+      "0.6": 1.173,
+      "0.65": 1.08,
+      "0.75": 0.861
+     }
+    },
+    "llama_coding_u50": {
+     "standing": {
+      "lo": 0.5762,
+      "hi": 1.1625,
+      "bound_a0708": 0.6154,
+      "central_a0708": 1.0911,
+      "note": "EXP63: R1-uplift bound .. Llama-calibrated, alpha 0.6-0.8"
+     },
+     "price_break_even_lo": 0.048,
+     "price_break_even_lo_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_lo": "below 1 over 0.0-0.8",
+     "at_price_lo": {
+      "0.25": 0.865,
+      "0.5": 0.741,
+      "0.75": 0.648,
+      "1.0": 0.576,
+      "1.25": 0.519,
+      "1.5": 0.471,
+      "2.0": 0.399
+     },
+     "at_margin_lo": {
+      "0.0": 0.795,
+      "0.25": 0.706,
+      "0.5": 0.576,
+      "0.6": 0.506,
+      "0.65": 0.466,
+      "0.75": 0.372
+     },
+     "price_break_even_hi": 1.365,
+     "price_break_even_hi_b300_hbm_follows": 1.443,
+     "margin_break_even_hi": 0.614,
+     "at_price_hi": {
+      "0.25": 1.745,
+      "0.5": 1.495,
+      "0.75": 1.308,
+      "1.0": 1.163,
+      "1.25": 1.046,
+      "1.5": 0.951,
+      "2.0": 0.804
+     },
+     "at_margin_hi": {
+      "0.0": 1.604,
+      "0.25": 1.424,
+      "0.5": 1.163,
+      "0.6": 1.022,
+      "0.65": 0.94,
+      "0.75": 0.75
+     }
+    }
+   }
+  },
+  "hbm3e": {
+   "c4_usd": 224693,
+   "price_usd": 148184,
+   "power_kw_provisioned": 12.15,
+   "price_check": {
+    "0.25": {
+     "cost_factor": 1.3083,
+     "max_case_deviation": 7e-05,
+     "price_usd": 95229
+    },
+    "0.5": {
+     "cost_factor": 1.1864,
+     "max_case_deviation": 7e-05,
+     "price_usd": 112881
+    },
+    "0.75": {
+     "cost_factor": 1.0853,
+     "max_case_deviation": 4e-05,
+     "price_usd": 130532
+    },
+    "1.0": {
+     "cost_factor": 1.0,
+     "max_case_deviation": 0.0,
+     "price_usd": 148184
+    },
+    "1.25": {
+     "cost_factor": 0.9272,
+     "max_case_deviation": 7e-05,
+     "price_usd": 165835
+    },
+    "1.5": {
+     "cost_factor": 0.8642,
+     "max_case_deviation": 8e-05,
+     "price_usd": 183486
+    },
+    "2.0": {
+     "cost_factor": 0.7609,
+     "max_case_deviation": 7e-05,
+     "price_usd": 218789
+    }
+   },
+   "margin_cost_factor": {
+    "0.0": 1.3002,
+    "0.25": 1.1819,
+    "0.5": 1.0,
+    "0.6": 0.8965,
+    "0.65": 0.8348,
+    "0.75": 0.6841
+   },
+   "workloads": {
+    "r1_traffic": {
+     "standing": {
+      "lo": 0.6607,
+      "hi": 0.6607,
+      "note": "EXP44 hook corrected_r1 (MTP both sides)"
+     },
+     "price_break_even_lo": "below 1 over 0.02-4.0",
+     "price_break_even_lo_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_lo": "below 1 over 0.0-0.8",
+     "at_price_lo": {
+      "0.25": 0.864,
+      "0.5": 0.784,
+      "0.75": 0.717,
+      "1.0": 0.661,
+      "1.25": 0.613,
+      "1.5": 0.571,
+      "2.0": 0.503
+     },
+     "at_margin_lo": {
+      "0.0": 0.859,
+      "0.25": 0.781,
+      "0.5": 0.661,
+      "0.6": 0.592,
+      "0.65": 0.552,
+      "0.75": 0.452
+     },
+     "price_break_even_hi": "below 1 over 0.02-4.0",
+     "price_break_even_hi_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_hi": "below 1 over 0.0-0.8",
+     "at_price_hi": {
+      "0.25": 0.864,
+      "0.5": 0.784,
+      "0.75": 0.717,
+      "1.0": 0.661,
+      "1.25": 0.613,
+      "1.5": 0.571,
+      "2.0": 0.503
+     },
+     "at_margin_hi": {
+      "0.0": 0.859,
+      "0.25": 0.781,
+      "0.5": 0.661,
+      "0.6": 0.592,
+      "0.65": 0.552,
+      "0.75": 0.452
+     }
+    },
+    "qwen3_chat": {
+     "standing": {
+      "lo": 0.7654054127879386,
+      "hi": 0.8926680586349065,
+      "chassis_favourable": 0.9963130499387278,
+      "note": "EXP60 range: R1-factor bound .. Qwen same-layout primary"
+     },
+     "price_break_even_lo": 0.253,
+     "price_break_even_lo_b300_hbm_follows": 0.107,
+     "margin_break_even_lo": "below 1 over 0.0-0.8",
+     "at_price_lo": {
+      "0.25": 1.001,
+      "0.5": 0.908,
+      "0.75": 0.831,
+      "1.0": 0.765,
+      "1.25": 0.71,
+      "1.5": 0.661,
+      "2.0": 0.582
+     },
+     "at_margin_lo": {
+      "0.0": 0.995,
+      "0.25": 0.905,
+      "0.5": 0.765,
+      "0.6": 0.686,
+      "0.65": 0.639,
+      "0.75": 0.524
+     },
+     "price_break_even_hi": 0.658,
+     "price_break_even_hi_b300_hbm_follows": 0.578,
+     "margin_break_even_hi": 0.349,
+     "at_price_hi": {
+      "0.25": 1.168,
+      "0.5": 1.059,
+      "0.75": 0.969,
+      "1.0": 0.893,
+      "1.25": 0.828,
+      "1.5": 0.771,
+      "2.0": 0.679
+     },
+     "at_margin_hi": {
+      "0.0": 1.161,
+      "0.25": 1.055,
+      "0.5": 0.893,
+      "0.6": 0.8,
+      "0.65": 0.745,
+      "0.75": 0.611
+     }
+    },
+    "qwen3_coding": {
+     "standing": {
+      "lo": 0.952404850869919,
+      "hi": 1.110759572712961,
+      "chassis_favourable": 1.239726510804734,
+      "note": "EXP60 range: R1-factor bound .. Qwen same-layout primary"
+     },
+     "price_break_even_lo": 0.849,
+     "price_break_even_lo_b300_hbm_follows": 0.81,
+     "margin_break_even_lo": 0.443,
+     "at_price_lo": {
+      "0.25": 1.246,
+      "0.5": 1.13,
+      "0.75": 1.034,
+      "1.0": 0.952,
+      "1.25": 0.883,
+      "1.5": 0.823,
+      "2.0": 0.725
+     },
+     "at_margin_lo": {
+      "0.0": 1.238,
+      "0.25": 1.126,
+      "0.5": 0.952,
+      "0.6": 0.854,
+      "0.65": 0.795,
+      "0.75": 0.652
+     },
+     "price_break_even_hi": 1.352,
+     "price_break_even_hi_b300_hbm_follows": 1.463,
+     "margin_break_even_hi": 0.597,
+     "at_price_hi": {
+      "0.25": 1.453,
+      "0.5": 1.318,
+      "0.75": 1.205,
+      "1.0": 1.111,
+      "1.25": 1.03,
+      "1.5": 0.96,
+      "2.0": 0.845
+     },
+     "at_margin_hi": {
+      "0.0": 1.444,
+      "0.25": 1.313,
+      "0.5": 1.111,
+      "0.6": 0.996,
+      "0.65": 0.927,
+      "0.75": 0.76
+     }
+    },
+    "llama_chat_u35": {
+     "standing": {
+      "lo": 0.9867,
+      "hi": 1.6527,
+      "bound_a0708": 1.0061,
+      "central_a0708": 1.6527,
+      "note": "EXP63: R1-uplift bound .. Llama-calibrated, alpha 0.6-0.8"
+     },
+     "price_break_even_lo": 0.958,
+     "price_break_even_lo_b300_hbm_follows": 0.946,
+     "margin_break_even_lo": 0.485,
+     "at_price_lo": {
+      "0.25": 1.291,
+      "0.5": 1.171,
+      "0.75": 1.071,
+      "1.0": 0.987,
+      "1.25": 0.915,
+      "1.5": 0.853,
+      "2.0": 0.751
+     },
+     "at_margin_lo": {
+      "0.0": 1.283,
+      "0.25": 1.166,
+      "0.5": 0.987,
+      "0.6": 0.885,
+      "0.65": 0.824,
+      "0.75": 0.675
+     },
+     "price_break_even_hi": 3.077,
+     "price_break_even_hi_b300_hbm_follows": "above 1 over 0.02-4.0",
+     "margin_break_even_hi": 0.793,
+     "at_price_hi": {
+      "0.25": 2.162,
+      "0.5": 1.961,
+      "0.75": 1.794,
+      "1.0": 1.653,
+      "1.25": 1.532,
+      "1.5": 1.428,
+      "2.0": 1.258
+     },
+     "at_margin_hi": {
+      "0.0": 2.149,
+      "0.25": 1.953,
+      "0.5": 1.653,
+      "0.6": 1.482,
+      "0.65": 1.38,
+      "0.75": 1.131
+     }
+    },
+    "llama_coding_u35": {
+     "standing": {
+      "lo": 0.9081,
+      "hi": 1.7261,
+      "bound_a0708": 0.9288,
+      "central_a0708": 1.6493,
+      "note": "EXP63: R1-uplift bound .. Llama-calibrated, alpha 0.6-0.8"
+     },
+     "price_break_even_lo": 0.708,
+     "price_break_even_lo_b300_hbm_follows": 0.637,
+     "margin_break_even_lo": 0.376,
+     "at_price_lo": {
+      "0.25": 1.188,
+      "0.5": 1.077,
+      "0.75": 0.986,
+      "1.0": 0.908,
+      "1.25": 0.842,
+      "1.5": 0.785,
+      "2.0": 0.691
+     },
+     "at_margin_lo": {
+      "0.0": 1.181,
+      "0.25": 1.073,
+      "0.5": 0.908,
+      "0.6": 0.814,
+      "0.65": 0.758,
+      "0.75": 0.621
+     },
+     "price_break_even_hi": 3.311,
+     "price_break_even_hi_b300_hbm_follows": "above 1 over 0.02-4.0",
+     "margin_break_even_hi": "above 1 over 0.0-0.8",
+     "at_price_hi": {
+      "0.25": 2.258,
+      "0.5": 2.048,
+      "0.75": 1.873,
+      "1.0": 1.726,
+      "1.25": 1.6,
+      "1.5": 1.492,
+      "2.0": 1.313
+     },
+     "at_margin_hi": {
+      "0.0": 2.244,
+      "0.25": 2.04,
+      "0.5": 1.726,
+      "0.6": 1.547,
+      "0.65": 1.441,
+      "0.75": 1.181
+     }
+    },
+    "llama_chat_u50": {
+     "standing": {
+      "lo": 0.7882,
+      "hi": 1.6358,
+      "bound_a0708": 0.8085,
+      "central_a0708": 1.6358,
+      "note": "EXP63: R1-uplift bound .. Llama-calibrated, alpha 0.6-0.8"
+     },
+     "price_break_even_lo": 0.326,
+     "price_break_even_lo_b300_hbm_follows": 0.189,
+     "margin_break_even_lo": 0.076,
+     "at_price_lo": {
+      "0.25": 1.031,
+      "0.5": 0.935,
+      "0.75": 0.855,
+      "1.0": 0.788,
+      "1.25": 0.731,
+      "1.5": 0.681,
+      "2.0": 0.6
+     },
+     "at_margin_lo": {
+      "0.0": 1.025,
+      "0.25": 0.932,
+      "0.5": 0.788,
+      "0.6": 0.707,
+      "0.65": 0.658,
+      "0.75": 0.539
+     },
+     "price_break_even_hi": 3.023,
+     "price_break_even_hi_b300_hbm_follows": "above 1 over 0.02-4.0",
+     "margin_break_even_hi": 0.79,
+     "at_price_hi": {
+      "0.25": 2.14,
+      "0.5": 1.941,
+      "0.75": 1.775,
+      "1.0": 1.636,
+      "1.25": 1.517,
+      "1.5": 1.414,
+      "2.0": 1.245
+     },
+     "at_margin_hi": {
+      "0.0": 2.127,
+      "0.25": 1.933,
+      "0.5": 1.636,
+      "0.6": 1.467,
+      "0.65": 1.366,
+      "0.75": 1.119
+     }
+    },
+    "llama_coding_u50": {
+     "standing": {
+      "lo": 0.7275,
+      "hi": 1.6937,
+      "bound_a0708": 0.746,
+      "central_a0708": 1.6304,
+      "note": "EXP63: R1-uplift bound .. Llama-calibrated, alpha 0.6-0.8"
+     },
+     "price_break_even_lo": 0.133,
+     "price_break_even_lo_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_lo": "below 1 over 0.0-0.8",
+     "at_price_lo": {
+      "0.25": 0.952,
+      "0.5": 0.863,
+      "0.75": 0.79,
+      "1.0": 0.728,
+      "1.25": 0.675,
+      "1.5": 0.629,
+      "2.0": 0.554
+     },
+     "at_margin_lo": {
+      "0.0": 0.946,
+      "0.25": 0.86,
+      "0.5": 0.728,
+      "0.6": 0.652,
+      "0.65": 0.607,
+      "0.75": 0.498
+     },
+     "price_break_even_hi": 3.208,
+     "price_break_even_hi_b300_hbm_follows": "above 1 over 0.02-4.0",
+     "margin_break_even_hi": "above 1 over 0.0-0.8",
+     "at_price_hi": {
+      "0.25": 2.216,
+      "0.5": 2.009,
+      "0.75": 1.838,
+      "1.0": 1.694,
+      "1.25": 1.57,
+      "1.5": 1.464,
+      "2.0": 1.289
+     },
+     "at_margin_hi": {
+      "0.0": 2.202,
+      "0.25": 2.002,
+      "0.5": 1.694,
+      "0.6": 1.518,
+      "0.65": 1.414,
+      "0.75": 1.159
+     }
+    }
+   }
+  },
+  "gddr7_fanout": {
+   "c4_usd": 239152,
+   "price_usd": 156535,
+   "power_kw_provisioned": 13.12,
+   "price_check": {
+    "0.25": {
+     "cost_factor": 1.1011,
+     "max_case_deviation": 9e-05,
+     "price_usd": 134568
+    },
+    "0.5": {
+     "cost_factor": 1.0652,
+     "max_case_deviation": 0.0001,
+     "price_usd": 141890
+    },
+    "0.75": {
+     "cost_factor": 1.0316,
+     "max_case_deviation": 9e-05,
+     "price_usd": 149213
+    },
+    "1.0": {
+     "cost_factor": 1.0,
+     "max_case_deviation": 0.0,
+     "price_usd": 156535
+    },
+    "1.25": {
+     "cost_factor": 0.9703,
+     "max_case_deviation": 8e-05,
+     "price_usd": 163857
+    },
+    "1.5": {
+     "cost_factor": 0.9423,
+     "max_case_deviation": 0.00013,
+     "price_usd": 171180
+    },
+    "2.0": {
+     "cost_factor": 0.8909,
+     "max_case_deviation": 0.0001,
+     "price_usd": 185825
+    }
+   },
+   "margin_cost_factor": {
+    "0.0": 1.2048,
+    "0.25": 1.1278,
+    "0.5": 1.0,
+    "0.6": 0.9217,
+    "0.65": 0.8728,
+    "0.75": 0.7463
+   },
+   "workloads": {
+    "r1_traffic": {
+     "standing": {
+      "lo": 0.5503,
+      "hi": 0.5503,
+      "note": "EXP44 hook corrected_r1 (MTP both sides)"
+     },
+     "price_break_even_lo": "below 1 over 0.02-4.0",
+     "price_break_even_lo_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_lo": "below 1 over 0.0-0.8",
+     "at_price_lo": {
+      "0.25": 0.606,
+      "0.5": 0.586,
+      "0.75": 0.568,
+      "1.0": 0.55,
+      "1.25": 0.534,
+      "1.5": 0.519,
+      "2.0": 0.49
+     },
+     "at_margin_lo": {
+      "0.0": 0.663,
+      "0.25": 0.621,
+      "0.5": 0.55,
+      "0.6": 0.507,
+      "0.65": 0.48,
+      "0.75": 0.411
+     },
+     "price_break_even_hi": "below 1 over 0.02-4.0",
+     "price_break_even_hi_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_hi": "below 1 over 0.0-0.8",
+     "at_price_hi": {
+      "0.25": 0.606,
+      "0.5": 0.586,
+      "0.75": 0.568,
+      "1.0": 0.55,
+      "1.25": 0.534,
+      "1.5": 0.519,
+      "2.0": 0.49
+     },
+     "at_margin_hi": {
+      "0.0": 0.663,
+      "0.25": 0.621,
+      "0.5": 0.55,
+      "0.6": 0.507,
+      "0.65": 0.48,
+      "0.75": 0.411
+     }
+    },
+    "qwen3_chat": {
+     "standing": {
+      "lo": 0.5961769972665646,
+      "hi": 0.6953023245736818,
+      "chassis_favourable": 0.7760317767892895,
+      "note": "EXP60 range: R1-factor bound .. Qwen same-layout primary"
+     },
+     "price_break_even_lo": "below 1 over 0.02-4.0",
+     "price_break_even_lo_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_lo": "below 1 over 0.0-0.8",
+     "at_price_lo": {
+      "0.25": 0.656,
+      "0.5": 0.635,
+      "0.75": 0.615,
+      "1.0": 0.596,
+      "1.25": 0.578,
+      "1.5": 0.562,
+      "2.0": 0.531
+     },
+     "at_margin_lo": {
+      "0.0": 0.718,
+      "0.25": 0.672,
+      "0.5": 0.596,
+      "0.6": 0.549,
+      "0.65": 0.52,
+      "0.75": 0.445
+     },
+     "price_break_even_hi": "below 1 over 0.02-4.0",
+     "price_break_even_hi_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_hi": "below 1 over 0.0-0.8",
+     "at_price_hi": {
+      "0.25": 0.766,
+      "0.5": 0.741,
+      "0.75": 0.717,
+      "1.0": 0.695,
+      "1.25": 0.675,
+      "1.5": 0.655,
+      "2.0": 0.619
+     },
+     "at_margin_hi": {
+      "0.0": 0.838,
+      "0.25": 0.784,
+      "0.5": 0.695,
+      "0.6": 0.641,
+      "0.65": 0.607,
+      "0.75": 0.519
+     }
+    },
+    "qwen3_coding": {
+     "standing": {
+      "lo": 0.7368744682740864,
+      "hi": 0.8593933228874382,
+      "chassis_favourable": 0.9591748851553228,
+      "note": "EXP60 range: R1-factor bound .. Qwen same-layout primary"
+     },
+     "price_break_even_lo": "below 1 over 0.02-4.0",
+     "price_break_even_lo_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_lo": "below 1 over 0.0-0.8",
+     "at_price_lo": {
+      "0.25": 0.811,
+      "0.5": 0.785,
+      "0.75": 0.76,
+      "1.0": 0.737,
+      "1.25": 0.715,
+      "1.5": 0.694,
+      "2.0": 0.656
+     },
+     "at_margin_lo": {
+      "0.0": 0.888,
+      "0.25": 0.831,
+      "0.5": 0.737,
+      "0.6": 0.679,
+      "0.65": 0.643,
+      "0.75": 0.55
+     },
+     "price_break_even_hi": "below 1 over 0.02-4.0",
+     "price_break_even_hi_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_hi": 0.147,
+     "at_price_hi": {
+      "0.25": 0.946,
+      "0.5": 0.915,
+      "0.75": 0.887,
+      "1.0": 0.859,
+      "1.25": 0.834,
+      "1.5": 0.81,
+      "2.0": 0.766
+     },
+     "at_margin_hi": {
+      "0.0": 1.035,
+      "0.25": 0.969,
+      "0.5": 0.859,
+      "0.6": 0.792,
+      "0.65": 0.75,
+      "0.75": 0.641
+     }
+    },
+    "llama_chat_u35": {
+     "standing": {
+      "lo": 0.714,
+      "hi": 1.2836,
+      "bound_a0708": 0.7279,
+      "central_a0708": 1.2836,
+      "note": "EXP63: R1-uplift bound .. Llama-calibrated, alpha 0.6-0.8"
+     },
+     "price_break_even_lo": "below 1 over 0.02-4.0",
+     "price_break_even_lo_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_lo": "below 1 over 0.0-0.8",
+     "at_price_lo": {
+      "0.25": 0.786,
+      "0.5": 0.761,
+      "0.75": 0.737,
+      "1.0": 0.714,
+      "1.25": 0.693,
+      "1.5": 0.673,
+      "2.0": 0.636
+     },
+     "at_margin_lo": {
+      "0.0": 0.86,
+      "0.25": 0.805,
+      "0.5": 0.714,
+      "0.6": 0.658,
+      "0.65": 0.623,
+      "0.75": 0.533
+     },
+     "price_break_even_hi": 3.316,
+     "price_break_even_hi_b300_hbm_follows": "above 1 over 0.02-4.0",
+     "margin_break_even_hi": 0.727,
+     "at_price_hi": {
+      "0.25": 1.413,
+      "0.5": 1.367,
+      "0.75": 1.324,
+      "1.0": 1.284,
+      "1.25": 1.245,
+      "1.5": 1.21,
+      "2.0": 1.144
+     },
+     "at_margin_hi": {
+      "0.0": 1.546,
+      "0.25": 1.448,
+      "0.5": 1.284,
+      "0.6": 1.183,
+      "0.65": 1.12,
+      "0.75": 0.958
+     }
+    },
+    "llama_coding_u35": {
+     "standing": {
+      "lo": 0.7353,
+      "hi": 1.3691,
+      "bound_a0708": 0.7466,
+      "central_a0708": 1.3055,
+      "note": "EXP63: R1-uplift bound .. Llama-calibrated, alpha 0.6-0.8"
+     },
+     "price_break_even_lo": "below 1 over 0.02-4.0",
+     "price_break_even_lo_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_lo": "below 1 over 0.0-0.8",
+     "at_price_lo": {
+      "0.25": 0.81,
+      "0.5": 0.783,
+      "0.75": 0.759,
+      "1.0": 0.735,
+      "1.25": 0.713,
+      "1.5": 0.693,
+      "2.0": 0.655
+     },
+     "at_margin_lo": {
+      "0.0": 0.886,
+      "0.25": 0.829,
+      "0.5": 0.735,
+      "0.6": 0.678,
+      "0.65": 0.642,
+      "0.75": 0.549
+     },
+     "price_break_even_hi": "above 1 over 0.02-4.0",
+     "price_break_even_hi_b300_hbm_follows": "above 1 over 0.02-4.0",
+     "margin_break_even_hi": 0.76,
+     "at_price_hi": {
+      "0.25": 1.508,
+      "0.5": 1.458,
+      "0.75": 1.412,
+      "1.0": 1.369,
+      "1.25": 1.328,
+      "1.5": 1.29,
+      "2.0": 1.22
+     },
+     "at_margin_hi": {
+      "0.0": 1.649,
+      "0.25": 1.544,
+      "0.5": 1.369,
+      "0.6": 1.262,
+      "0.65": 1.195,
+      "0.75": 1.022
+     }
+    },
+    "llama_chat_u50": {
+     "standing": {
+      "lo": 0.5735,
+      "hi": 1.2267,
+      "bound_a0708": 0.5881,
+      "central_a0708": 1.2267,
+      "note": "EXP63: R1-uplift bound .. Llama-calibrated, alpha 0.6-0.8"
+     },
+     "price_break_even_lo": "below 1 over 0.02-4.0",
+     "price_break_even_lo_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_lo": "below 1 over 0.0-0.8",
+     "at_price_lo": {
+      "0.25": 0.632,
+      "0.5": 0.611,
+      "0.75": 0.592,
+      "1.0": 0.574,
+      "1.25": 0.556,
+      "1.5": 0.54,
+      "2.0": 0.511
+     },
+     "at_margin_lo": {
+      "0.0": 0.691,
+      "0.25": 0.647,
+      "0.5": 0.574,
+      "0.6": 0.529,
+      "0.65": 0.501,
+      "0.75": 0.428
+     },
+     "price_break_even_hi": 2.851,
+     "price_break_even_hi_b300_hbm_follows": "above 1 over 0.02-4.0",
+     "margin_break_even_hi": 0.7,
+     "at_price_hi": {
+      "0.25": 1.351,
+      "0.5": 1.307,
+      "0.75": 1.265,
+      "1.0": 1.227,
+      "1.25": 1.19,
+      "1.5": 1.156,
+      "2.0": 1.093
+     },
+     "at_margin_hi": {
+      "0.0": 1.478,
+      "0.25": 1.383,
+      "0.5": 1.227,
+      "0.6": 1.131,
+      "0.65": 1.071,
+      "0.75": 0.915
+     }
+    },
+    "llama_coding_u50": {
+     "standing": {
+      "lo": 0.5412,
+      "hi": 1.2999,
+      "bound_a0708": 0.5547,
+      "central_a0708": 1.2416,
+      "note": "EXP63: R1-uplift bound .. Llama-calibrated, alpha 0.6-0.8"
+     },
+     "price_break_even_lo": "below 1 over 0.02-4.0",
+     "price_break_even_lo_b300_hbm_follows": "below 1 over 0.02-4.0",
+     "margin_break_even_lo": "below 1 over 0.0-0.8",
+     "at_price_lo": {
+      "0.25": 0.596,
+      "0.5": 0.577,
+      "0.75": 0.558,
+      "1.0": 0.541,
+      "1.25": 0.525,
+      "1.5": 0.51,
+      "2.0": 0.482
+     },
+     "at_margin_lo": {
+      "0.0": 0.652,
+      "0.25": 0.61,
+      "0.5": 0.541,
+      "0.6": 0.499,
+      "0.65": 0.472,
+      "0.75": 0.404
+     },
+     "price_break_even_hi": 3.449,
+     "price_break_even_hi_b300_hbm_follows": "above 1 over 0.02-4.0",
+     "margin_break_even_hi": 0.734,
+     "at_price_hi": {
+      "0.25": 1.431,
+      "0.5": 1.385,
+      "0.75": 1.341,
+      "1.0": 1.3,
+      "1.25": 1.261,
+      "1.5": 1.225,
+      "2.0": 1.158
+     },
+     "at_margin_hi": {
+      "0.0": 1.566,
+      "0.25": 1.466,
+      "0.5": 1.3,
+      "0.6": 1.198,
+      "0.65": 1.135,
+      "0.75": 0.97
+     }
+    }
+   }
+  }
+ }
+}

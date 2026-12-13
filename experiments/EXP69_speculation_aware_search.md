@@ -232,3 +232,33 @@ the mesh leads by 2.0 % there. **Corrected reading: HBM3E, 8–9 chips on a dire
 four-year dollar (robust, 330 FLOP/byte; GPU-favourable references, margin 0.5)**; 0.97 only at the nominal die bound. The mesh
 reversal thresholds above were computed at 380 and are slightly looser at 330 (lead 2.0 % instead of 2.7 %). The AISim replay
 (next step) uses the 330 settings for both fabrics.
+
+## Amendment 4 (2026-12-13 04:45 PT, before any replay): AISim replay of the robust leaders (preregistration)
+
+Question: does the robust HBM3E family hold its model ratio under real traffic? Designs: `leaders.json` HBM3E mesh and torus with
+flop_per_byte = 330 (v5.8: 0.949 / 0.930). Method: EXP54 part B (`tools/exp54_partB.py`) unchanged except the design list and the
+proxy (the v5.8 per-model ratio from `torus_330_check`-style scoring): table built as the HBM4 seed's (EXP45 arm C,
+`F.serving_slowest`, slowest mode; `single_stage=True` fallback if AISim refuses, EXP62), EXP51 cells (steady-window p99 TTFT ≤
+2 s, 24k Bailian windows) for Qwen3; Llama and R1 by EXP62's runners (`tools/exp62_other_models.py`). Applied = v5.8 ratio ×
+(design traffic factor ÷ seed factor). Unique table stems per work dir; delete prediction.json after each run (disk).
+Expected: traffic factor within ±5 % of the HBM4 seed's, so the applied ratios stay 0.88–1.0 on Qwen3 and below 1 on R1.
+Supports "HBM3E ≈ 0.93–0.95 under real traffic" if every applied ratio is within 5 % of its v5.8 ratio; refutes (needs a
+correction on the deck and in the report) if any falls more than 10 % below. A design is a "match" on a model only at ≥ 1.0 on
+both windows at the primary reference, as EXP54. Full-mesh caveat: if `fullmesh_groups` cannot be expressed in the AISim
+provider, replay the torus only and say so. Budget < 2 CPU-h, 0 GPU.
+
+## Close-out review (fresh Opus 5.5, 2026-12-13 04:45 PT): stands with changes — applied here
+Review: `results/EXP69/review_closeout_2026-12-13.md`. Tests 1–3, no parity and the stage-2 drop stand. Changes:
+1. (major) Robust range is 0.93–0.95, not 0.945–0.95: already corrected above ("Close-out correction").
+2. (major) **The "free-capacity bound … negative (−39 % to −84 %)" sentence in the mesh check is wrong as labelled.** Those numbers
+   are the free *slow pool* placements. Extra per-chip capacity at no cost is *positive*: HBM3E torus (380) 0.945 → 0.997 at 1.25×,
+   1.029 at 1.5×, 1.069 at 2×; the mesh 1.027 at 1.25×, 1.063 at 1.5× (`checks.json` gate.free_capacity). Almost all of it is
+   DeepSeek-V3.2 at 128k (+19 % to +57 %) and Llama (+4 %); R1 and Qwen3 gain nothing. So capacity is the largest lever left, but
+   only if it comes nearly free: priced 36 GB stacks (stage 0) and every priced second tier (stage 2) lose. Read the parity
+   crossing at 1.25–1.5× free capacity as an upper bound, not a design.
+3. (minor) Shuffle-derate reversal is about 0.83 (not 0.87); cable-price reversal about 1.66× stands.
+4. (minor) Stage 2: the best NAND variants do use the pool on V3, Qwen3 and Llama (`stage2_priced.json` pool_used); they still lose.
+5. (minor) HBM4 test 1: the search's best (0.807, its seed) is 0.987× the refined grid's 0.818, not 1.00×.
+6. (minor) The mesh check was at 380; at 330 the mesh lead is 2.0 %, so the reversal points sit closer (≈1.5× cable price).
+Corrected family reading for the deck and report: **HBM3E, 8–9 chips on a direct fabric, 0.93–0.95 (330 FLOP/byte); parity only
+with nearly free extra capacity, driven by long-context V3.2.**

@@ -44,13 +44,13 @@ def main(name="final_readings"):
     conv = json.loads((RES / "EXP66" / "applied.json").read_text())["families"]["hbm4"]["spec"]["0.6"]
     ll = json.loads((RES / "EXP63" / "llama50_spec.json").read_text())["cells"]["hbm3e|bltraceA|u35|a0.708"]
     # (label, low, high, matching-software value, four-year cost)
-    cases = [("DeepSeek-R1\nHBM3E per chip", r1, r1, r1 * f_r1, c3e),
-             ("Qwen3 coding\nHBM4 per chip", qc["gpu_favourable_r1"], qc["primary"], qc["gpu_favourable_r1"] * f_r1, c4),
-             ("Qwen3 long conv.\nHBM4 per chip", conv["bound_applied"], conv["primary_applied"],
+    cases = [("DeepSeek-R1 · HBM3E", r1, r1, r1 * f_r1, c3e),
+             ("Qwen3 coding · HBM4", qc["gpu_favourable_r1"], qc["primary"], qc["gpu_favourable_r1"] * f_r1, c4),
+             ("Qwen3 long conv. · HBM4", conv["bound_applied"], conv["primary_applied"],
               conv["bound_applied"] * f_r1, c4),
-             ("Llama-70B chat\nHBM3E per chip", ll["central_spec"], ll["central_spec"], ll["central_spec"], c3e)]
+             ("Llama-70B chat · HBM3E", ll["central_spec"], ll["central_spec"], ll["central_spec"], c3e)]
     plt.rcParams["hatch.linewidth"] = 2.5
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(16, 7.4), gridspec_kw=dict(width_ratios=[1.45, 1]))
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(18, 8.6), gridspec_kw=dict(height_ratios=[1.3, 1]))
     w = 0.27
     for i, (lab, lo, hi, sw, cost) in enumerate(cases):
         a1.bar(i - w, lo, w * 0.92, color=HBM, edgecolor=HBM, linewidth=2)
@@ -59,26 +59,28 @@ def main(name="final_readings"):
         a1.text(i - w, hi + 0.03, f"{lo:.2f}" if hi <= lo + 1e-6 else f"{lo:.2f}–\n{hi:.2f}", ha="center",
                 va="bottom", fontsize=FS - 2, color=INK)
         a1.bar(i, sw, w * 0.92, color=SURFACE, edgecolor=HBM, linewidth=3)
-        a1.text(i, sw + 0.03, f"{sw:.2f}", ha="center", va="bottom", fontsize=FS - 2, color=INK)
+        a1.text(i, sw + 0.03, "same" if abs(sw - hi) < 1e-6 else f"{sw:.2f}", ha="center", va="bottom",
+                fontsize=FS - 2, color=INK)
         a1.bar(i + w, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE)
         k = cost / b300
         blo, bhi = lo * k, hi * k
-        a2.bar(i - 0.18, blo, 0.34, color=HBM, edgecolor=HBM, linewidth=2)
+        a2.bar(i - 0.14, blo, 0.26, color=HBM, edgecolor=HBM, linewidth=2)
         if bhi > blo + 1e-6:
-            a2.bar(i - 0.18, bhi - blo, 0.34, bottom=blo, color=HBM_L, edgecolor=HBM, linewidth=2, hatch="//")
-        a2.text(i - 0.18, bhi + 0.03, f"{blo:.2f}" if bhi <= blo + 1e-6 else f"{blo:.2f}–\n{bhi:.2f}", ha="center",
+            a2.bar(i - 0.14, bhi - blo, 0.26, bottom=blo, color=HBM_L, edgecolor=HBM, linewidth=2, hatch="//")
+        a2.text(i - 0.14, bhi + 0.03, f"{blo:.2f}" if bhi <= blo + 1e-6 else f"{blo:.2f}–\n{bhi:.2f}", ha="center",
                 va="bottom", fontsize=FS - 2, color=INK)
-        a2.bar(i + 0.18, 1.0, 0.34, color=ORANGE, edgecolor=ORANGE)
+        a2.bar(i + 0.14, 1.0, 0.26, color=ORANGE, edgecolor=ORANGE)
     for a in (a1, a2):
         a.axhline(1.0, color=LIGHT, lw=2, zorder=0)
-        a.set_xticks(range(len(cases)), [c[0] for c in cases], fontsize=FS - 4)
-        a.tick_params(axis="y", labelsize=FS)
-    a1.set_ylim(0, 2.0)
-    a2.set_ylim(0, 1.3)
-    a1.set_ylabel("decode tokens per four-year $\n(HGX B300 = 1)", fontsize=FS)
-    a2.set_ylabel("decode tokens/s per 10U box\n(HGX B300 = 1)", fontsize=FS)
-    a1.set_title("per dollar", fontsize=FS, color=INK)
-    a2.set_title("same space (as modelled)", fontsize=FS, color=INK)
+        a.set_xticks(range(len(cases)), [c[0] for c in cases], fontsize=FS - 2)
+        a.tick_params(axis="y", labelsize=FS); a.tick_params(axis="x", pad=10)
+    a1.set_ylim(0, 2.05)
+    a1.set_yticks([0, 0.5, 1.0, 1.5, 2.0])
+    a2.set_ylim(0, 1.25)
+    a1.set_ylabel("tokens per\nfour-year $ (B300 = 1)", fontsize=FS)
+    a2.set_ylabel("tokens/s per\n10U box (B300 = 1)", fontsize=FS)
+    a1.set_title("per four-year dollar", fontsize=FS, color=INK, loc="left")
+    a2.set_title("in the same space, as modelled", fontsize=FS, color=INK, loc="left")
     from matplotlib.patches import Patch
     h = [Patch(facecolor=HBM, edgecolor=HBM, label="as modelled"),
          Patch(facecolor=HBM_L, edgecolor=HBM, hatch="//", label="range to the Qwen-family GPU advantage"),
@@ -87,7 +89,7 @@ def main(name="final_readings"):
     fig.legend(handles=h, loc="upper center", fontsize=FS - 2, ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.0),
                labelcolor=INK)
     fig.tight_layout()
-    fig.subplots_adjust(top=0.80, wspace=0.28)
+    fig.subplots_adjust(top=0.84, hspace=0.55)
     save(fig, name, tight=False)
 
 

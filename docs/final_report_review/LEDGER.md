@@ -41,3 +41,43 @@ problems, about 150 numbers verified; headline numbers correct.
 | 29 | "January 2026 builds" not the strongest | R1 | Apply (disclosed; newer software would raise the B300) | Section 2.1 |
 | 30 | First-token rule relaxed on the trace where chassis does best | R1, R2 | Refuted (never binds; equals no TTFT limit for both machines, E66 review) and disclosed | Section 3.1 |
 
+## Round 2 (2026-12-13 00:07 – 00:15; draft 2 → draft 3)
+
+Reviewer 1 (Opus 5.5, fresh): **Major revision** (balance; would move to minor if the E47 rule is shown GPU-favourable and
+small). Reviewer 2 (Fable 5.2, fresh): **Major revision** (would move to minor if Llama runs are TensorRT-LLM-class and E47 is
+GPU-favourable). Verifier: about 150 numbers verified, 13 small problems, no verdict changes. Both reviewers reproduced every
+cost, ratio and break-even.
+
+| # | Finding | Tally | Triage | Action in draft 3 |
+|---|---|---|---|---|
+| 1 | E47 rule as written selects the weaker B300 | R1, R2 (both: top issue) | Wording error (the rule keeps the B300's better factor; cut coding 1.62 → 1.52, conversation −5 %); applied | Section 3.1 states the rule, both directions and sizes |
+| 2 | Traffic factors measured without drafts multiplied onto draft ratios; say it in method and summary | R1, R2 | Apply (not measurable this session) | Section 3.1, Summary "How far to trust this" |
+| 3 | Llama calibration software unknown; 1.65 should not be central | R2 | Partly refuted (72 of 132 runs TensorRT-LLM; TRT-only refit used, E52); verdict restated as 0.60–1.65 open, calibrated favoured | Summary table, Section 4.1 |
+| 4 | Summary omits design cost, Rubin, software age, FP4 | R1, R2 | Apply | Summary point 3 with numbers |
+| 5 | Qwen3 chat loses at both ends; "about even" too strong | R1, R2 | Apply | Verdict "behind on chat, about even on coding and long conversation" |
+| 6 | Combined band 0.7–1.4 is acceptance only | R2, verifier | Apply | 0.74–1.38 acceptance, ~0.7–1.6 with B300 price, wider with replay |
+| 7 | α table: refit not independent; zero-width cells; direction claim wrong for HBM3E; α 0.6 likely low; α definition | R1, R2, verifier | Apply | Section 4.2 rewritten, α 0.8 R1-end values, definition |
+| 8 | CXL claim in summary too broad | R1, R2 | Apply | Scoped to primary memory; KV tier not tested |
+| 9 | HBM vs GDDR7 per GB/s not like for like | R1, R2, verifier | Apply | Replaced by E43 at-cost $352 vs $375 per TB/s |
+| 10 | Compute package cost looks low; no basis | R1, R2 | Apply (explained: two N4/N5 dies + interposer at $0.36/mm²; ~$1.6k cost; doubling +15 %) | Section 2.3 |
+| 11 | Where bandwidth goes in the final designs | R2 | Apply as estimate; decomposition is new work | Section 5.2 paragraph |
+| 12 | E16 direction; "40 % slow" vs 1.546 | R1 | Apply | Section 3.2 |
+| 13 | Margin item in risks contradicts Section 8 | R1 | Apply | Risk 4 rewritten |
+| 14 | GDDR7 memory row label (no margin, no yield) | R2, verifier | Apply | Section 2.3 |
+| 15 | "original" design 32 vs 24 chips | R1, R2, verifier | Apply | Section 2.2 |
+| 16 | Kimi K2 HBM4 1.04 vs "latent attention: none" | R2 | Apply | Section 5.5 note [estimate], Section 11 |
+| 17 | "Lose on every other model" without numbers | R1, R2 | Apply | 0.15–0.72 steady, Section 5.5 column |
+| 18 | Llama bound mechanism (chassis side keeps 53 µs) | verifier | Apply | Section 5.3 |
+| 19 | 3–9 % vs ruling 3–8 %; rounding 0.91 → 0.90, 1.03 → 1.02; V3.2 chiplets 0.80; E57 preregistered | verifier | Apply | Sections 3.4, 4.2, 5.2, 5.5, 7, 11 |
+| 20 | HBM3E $15/GB is a synthesis mid, not "contract" | verifier | Apply | Section 2.3 |
+| 21 | Margin break-even is HBM4 only | verifier | Apply | Summary, Section 8 |
+| 22 | Whole-request dilution belongs in summary | R1, R2 | Apply | Summary point 5 |
+| 23 | Structural limit: chassis numbers conditional on the step model | R2 | Apply | Summary "How far to trust this" |
+| 24 | "Searches rediscovered it" overstated (shape added by hand) | R2 | Apply | Summary point 2 |
+| 25 | Design cost $300M probably low | R1 | Apply | $300M–1B range |
+| 26 | Internal references, undefined traces, OMI, layout, Shapley unused | R1, R2 | Apply | Removed / Appendix A; Shapley used in 5.1 |
+| 27 | KV transfer network, expert imbalance | R1 | Apply (disclosed) | Sections 2.3, 5.2 |
+| 28 | Rack Qwen3 only at mid price; source of NVIDIA ratio | R1 | Apply | Section 5.4 |
+| 29 | Round three-digit ratios | R1 | Partly applied (note in 5.1; headline tables two digits) | Section 5.1 |
+| 30 | Extend α to 0.84 at Qwen end; FP4 comparison; speed/Rubin with drafts; decomposition of final designs | R1, R2 | New work | Section 12; RESUME |
+

@@ -81,3 +81,29 @@ cost, ratio and break-even.
 | 29 | Round three-digit ratios | R1 | Partly applied (note in 5.1; headline tables two digits) | Section 5.1 |
 | 30 | Extend α to 0.84 at Qwen end; FP4 comparison; speed/Rubin with drafts; decomposition of final designs | R1, R2 | New work | Section 12; RESUME |
 
+## Round 3 (2026-12-13 00:15 – 00:23; draft 3 → draft 4)
+
+Prompt change: one sentence added to both reviewer prompts ("a modelling study; new measurements are out of scope … judge
+whether its claims are honestly stated given the evidence it has"), because rounds 1–2 kept asking for new runs.
+Reviewer 1 (Opus 5.5, fresh): **Major revision** (text only; would move to minor if the whole-request R1 figure is explained and
+summary items fixed). Reviewer 2 (Fable 5.2, fresh): **Accept with minor revisions**. Verifier: ~50 items correct, 4 wrong,
+5 imprecise; no ruling contradicted.
+
+| # | Finding | Tally | Triage | Action in draft 4 |
+|---|---|---|---|---|
+| 1 | Design cost stacked on the 0.5 margin double-counts | R1, R2 | Apply (merchant recovers $300M after ~4,000–6,000 chassis; self-builder −4 % to +7 %; $1B −30–40 %) | Summary 3, Section 9, risk 3, slide aside |
+| 2 | Whole-request R1 0.92–0.97 implausible | R1 (top issue), R2 (decode share) | Refuted as an error (R1 trace 11.5k in / 270 out: prefill 7–15× decode; Qwen3 coding 0.6–1.5×); explained | Summary 5, Section 8 |
+| 3 | Upper column also equals "B300 has no Qwen3 advantage"; why ~1.0 excluded | R1 | Apply (Qwen family plain runs 1.60) | Summary note, Section 4.1 |
+| 4 | Llama central gives chassis TRT-fitted overheads; show chassis at 53 µs | R1, R2 | Apply (E52: −5 to −13 % before speculation → HBM3E ~1.4–1.6 [estimate]) | Summary note, Section 5.3 |
+| 5 | Precision on R1 contradicts "FP4 not run" | R1, R2 | Apply (R1: FP4 both sides, chassis at 2× FP8 rate) | Section 2.1, Summary 3 |
+| 6 | Draft-model over-credit missing from trust paragraph and risks | R2 (top issue) | Apply | Summary trust paragraph, Section 4.2, risk 2 |
+| 7 | Model error by regime in one sentence | R2 | Apply | Summary trust paragraph |
+| 8 | Net reading of stated leanings | R2 | Apply (HBM4 0.74–0.92 behind; HBM3E coding 0.95–1.02) | Section 5.2, Summary table note |
+| 9 | "Depends on attention design" rests on one model per class; R1 is the only measured and the clearest loss | R1, R2 | Apply | Summary |
+| 10 | Rubin on mixed basis | R1 | Apply (1.52 → 0.97, about a third lower) | Summary 3, Sections 8, 10 |
+| 11 | E16 vs SGLang fit; no lower GQA reading | R1 | Apply (explained regime; disclosed) | Section 3.2 |
+| 12 | DDR5 chassis absolute score missing | R2 | Apply (0.02× per four-year $, E23) | Section 6 |
+| 13 | E16 46–55 % per point wrong; E12 8–30 %; die 410–440 mm²; E52 basis mix; "up to a quarter"; memory per TB/s; Kimi no MTP; Section 5.5 last row basis | verifier | Apply | Sections 2.3, 3.2, 3.4, 5.2, 5.5 |
+| 14 | Minor: 3–4× space on R1; three reasons/four bullets; 0.68 per kW; margins chat/coding; "drafts" defined; Pareto/niche/64-lane/EAGLE defined; $15 vs $12.4 favours GPU; HBM price moves B300 too; compute density basis; boards sensitivity; rack per kW; 9 × 6 only at Qwen end; capacity vs bandwidth wording; NAND five-year horizon; Qwen3 cell split per trace; chiplets 32k | R1, R2 | Apply | throughout |
+| 15 | Upper reading may need spare compute | R2 | Apply (caveat) | Section 4.1 |
+

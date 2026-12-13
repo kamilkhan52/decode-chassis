@@ -44,13 +44,13 @@ def main(name="final_readings"):
     conv = json.loads((RES / "EXP66" / "applied.json").read_text())["families"]["hbm4"]["spec"]["0.6"]
     ll = json.loads((RES / "EXP63" / "llama50_spec.json").read_text())["cells"]["hbm3e|bltraceA|u35|a0.708"]
     # (label, low, high, matching-software value, four-year cost)
-    cases = [("DeepSeek-R1 · HBM3E", r1, r1, r1 * f_r1, c3e),
-             ("Qwen3 coding · HBM4", qc["gpu_favourable_r1"], qc["primary"], qc["gpu_favourable_r1"] * f_r1, c4),
-             ("Qwen3 long conv. · HBM4", conv["bound_applied"], conv["primary_applied"],
+    cases = [("DeepSeek-R1\nHBM3E", r1, r1, r1 * f_r1, c3e),
+             ("Qwen3 coding\nHBM4", qc["gpu_favourable_r1"], qc["primary"], qc["gpu_favourable_r1"] * f_r1, c4),
+             ("Qwen3 long conv.\nHBM4", conv["bound_applied"], conv["primary_applied"],
               conv["bound_applied"] * f_r1, c4),
-             ("Llama-70B chat · HBM3E", ll["central_spec"], ll["central_spec"], ll["central_spec"], c3e)]
+             ("Llama-70B chat\nHBM3E", ll["central_spec"], ll["central_spec"], ll["central_spec"], c3e)]
     plt.rcParams["hatch.linewidth"] = 2.5
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(18, 8.6), gridspec_kw=dict(height_ratios=[1.3, 1]))
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(14, 7.4), gridspec_kw=dict(height_ratios=[1.3, 1]))
     w = 0.27
     for i, (lab, lo, hi, sw, cost) in enumerate(cases):
         a1.bar(i - w, lo, w * 0.92, color=HBM, edgecolor=HBM, linewidth=2)
@@ -77,6 +77,7 @@ def main(name="final_readings"):
     a1.set_ylim(0, 2.05)
     a1.set_yticks([0, 0.5, 1.0, 1.5, 2.0])
     a2.set_ylim(0, 1.25)
+    a2.set_yticks([0, 0.5, 1.0])
     a1.set_ylabel("tokens per\nfour-year $ (B300 = 1)", fontsize=FS)
     a2.set_ylabel("tokens/s per\n10U box (B300 = 1)", fontsize=FS)
     a1.set_title("per four-year dollar", fontsize=FS, color=INK, loc="left")
@@ -89,7 +90,7 @@ def main(name="final_readings"):
     fig.legend(handles=h, loc="upper center", fontsize=FS - 2, ncol=2, frameon=False, bbox_to_anchor=(0.5, 1.0),
                labelcolor=INK)
     fig.tight_layout()
-    fig.subplots_adjust(top=0.84, hspace=0.55)
+    fig.subplots_adjust(top=0.80, hspace=0.75, left=0.13)
     save(fig, name, tight=False)
 
 

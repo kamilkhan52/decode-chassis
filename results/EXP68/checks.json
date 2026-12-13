@@ -1,0 +1,30 @@
+{
+ "hbm3e|qwen3_coding": {
+  "A_single_spec": 1.087,
+  "G_single_full": 1.0,
+  "cap_envelope_single": 1.0,
+  "cap_envelope_with_AC": 1.016,
+  "A_single_nospec": 1.0
+ },
+ "hbm3e|qwen3_chat": {
+  "A_single_spec": 1.115,
+  "G_single_full": 1.0,
+  "cap_envelope_single": 1.0,
+  "cap_envelope_with_AC": 1.0,
+  "A_single_nospec": 1.0
+ },
+ "hbm4|qwen3_coding": {
+  "A_single_spec": 1.174,
+  "G_single_full": 1.501,
+  "cap_envelope_single": 1.18,
+  "cap_envelope_with_AC": 1.349,
+  "A_single_nospec": 1.042
+ },
+ "hbm4|qwen3_chat": {
+  "A_single_spec": 1.388,
+  "G_single_full": 1.597,
+  "cap_envelope_single": 1.0,
+  "cap_envelope_with_AC": 1.036,
+  "A_single_nospec": 1.173
+ }
+}

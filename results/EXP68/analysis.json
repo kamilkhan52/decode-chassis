@@ -7,7 +7,7 @@
    "cases": {
     "qwen3_coding": {
      "chassis_tok_per_tbs": 475.49,
-     "all_swapped_tok_per_tbs": 641.45,
+     "all_swapped_tok_per_tbs": 931.54,
      "b300_model_tok_per_tbs": 850.95,
      "b300_model_layout": {
       "tp": 4,
@@ -24,49 +24,53 @@
        "draft": 1.357
       }
      },
-     "closure_ratio": 0.7538,
-     "closure_pass": false,
+     "closure_ratio": 1.0947,
+     "closure_pass": true,
      "shapley_log": {
-      "A": 0.0796,
-      "B": 0.0,
-      "C": 0.1745,
-      "D": 0.0361,
-      "G": 0.0093
+      "A": 0.1309,
+      "B": 0.0158,
+      "C": 0.1729,
+      "D": 0.0317,
+      "E": 0.2876,
+      "G": 0.0335
      },
-     "residual_log": 0.2826,
+     "residual_log": -0.0905,
      "factor": {
-      "A": 1.083,
-      "B": 1.0,
-      "C": 1.191,
-      "D": 1.037,
-      "G": 1.009,
-      "residual": 1.327
+      "A": 1.14,
+      "B": 1.016,
+      "C": 1.189,
+      "D": 1.032,
+      "E": 1.333,
+      "G": 1.034,
+      "residual": 0.913
      },
      "by_reference": {
       "r1_end": {
        "b300_reference_tok_per_tbs": 1315.56,
        "gap_factor": 2.767,
        "shares": {
-        "A": 0.0782,
-        "B": 0.0,
-        "C": 0.1714,
-        "D": 0.0354,
-        "G": 0.0091,
+        "A": 0.1286,
+        "B": 0.0156,
+        "C": 0.1699,
+        "D": 0.0312,
+        "E": 0.2826,
+        "G": 0.0329,
         "F": 0.4281,
-        "residual": 0.2777
+        "residual": -0.0889
        }
       },
       "qwen_end": {
        "b300_reference_tok_per_tbs": 1128.01,
        "gap_factor": 2.372,
        "shares": {
-        "A": 0.0921,
-        "B": 0.0,
-        "C": 0.202,
-        "D": 0.0417,
-        "G": 0.0107,
+        "A": 0.1515,
+        "B": 0.0183,
+        "C": 0.2002,
+        "D": 0.0367,
+        "E": 0.3329,
+        "G": 0.0388,
         "F": 0.3263,
-        "residual": 0.3271
+        "residual": -0.1047
        }
       }
      },
@@ -75,6 +79,7 @@
       "B": 1.0,
       "C": 1.197,
       "D": 1.039,
+      "E": 1.275,
       "G": 1.0
      },
      "combos": {
@@ -178,6 +183,26 @@
         }
        }
       },
+      "E": {
+       "tok_per_tbs": 606.08,
+       "ev": {
+        "batch": 638.3549884875711,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 5.616,
+         "expert": 10.81,
+         "attn": 16.76,
+         "comm": 9.417,
+         "fixed": 10.502,
+         "draft": 1.346,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "G": {
        "tok_per_tbs": 475.49,
        "ev": {
@@ -258,6 +283,26 @@
         }
        }
       },
+      "AE": {
+       "tok_per_tbs": 693.2,
+       "ev": {
+        "batch": 730.1176407907242,
+        "draft": 3,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.568,
+         "expert": 9.936,
+         "attn": 19.169,
+         "comm": 14.36,
+         "fixed": 10.502,
+         "draft": 2.087,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "AG": {
        "tok_per_tbs": 516.86,
        "ev": {
@@ -318,6 +363,26 @@
         }
        }
       },
+      "BE": {
+       "tok_per_tbs": 624.21,
+       "ev": {
+        "batch": 657.4493723585432,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 5.784,
+         "expert": 11.134,
+         "attn": 17.261,
+         "comm": 8.419,
+         "fixed": 10.502,
+         "draft": 1.351,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "BG": {
        "tok_per_tbs": 475.49,
        "ev": {
@@ -358,6 +423,26 @@
         }
        }
       },
+      "CE": {
+       "tok_per_tbs": 660.68,
+       "ev": {
+        "batch": 695.8652496321879,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 6.122,
+         "expert": 11.784,
+         "attn": 14.868,
+         "comm": 10.265,
+         "fixed": 10.502,
+         "draft": 1.197,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "CG": {
        "tok_per_tbs": 569.36,
        "ev": {
@@ -378,6 +463,26 @@
         }
        }
       },
+      "DE": {
+       "tok_per_tbs": 627.87,
+       "ev": {
+        "batch": 661.30824204289,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 5.818,
+         "expert": 11.199,
+         "attn": 17.362,
+         "comm": 9.755,
+         "fixed": 10.502,
+         "draft": 1.363,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "DG": {
        "tok_per_tbs": 493.91,
        "ev": {
@@ -394,6 +499,26 @@
          "comm": 14.719,
          "fixed": 10.502,
          "draft": 2.17,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "EG": {
+       "tok_per_tbs": 606.08,
+       "ev": {
+        "batch": 638.3549878660275,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 5.616,
+         "expert": 10.81,
+         "attn": 16.76,
+         "comm": 9.417,
+         "fixed": 10.502,
+         "draft": 1.346,
          "pp_hops": 0.0
         }
        }
@@ -438,6 +563,26 @@
         }
        }
       },
+      "ABE": {
+       "tok_per_tbs": 729.07,
+       "ev": {
+        "batch": 767.893212178157,
+        "draft": 3,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.804,
+         "expert": 9.936,
+         "attn": 20.16,
+         "comm": 13.11,
+         "fixed": 10.502,
+         "draft": 2.109,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ABG": {
        "tok_per_tbs": 516.86,
        "ev": {
@@ -478,6 +623,26 @@
         }
        }
       },
+      "ACE": {
+       "tok_per_tbs": 796.26,
+       "ev": {
+        "batch": 812.2530990940122,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.811,
+         "expert": 8.086,
+         "attn": 17.355,
+         "comm": 11.982,
+         "fixed": 10.502,
+         "draft": 1.239,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ACG": {
        "tok_per_tbs": 618.71,
        "ev": {
@@ -494,6 +659,26 @@
          "comm": 13.838,
          "fixed": 10.502,
          "draft": 1.313,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ADE": {
+       "tok_per_tbs": 720.86,
+       "ev": {
+        "batch": 759.2509802487946,
+        "draft": 3,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.75,
+         "expert": 9.936,
+         "attn": 19.934,
+         "comm": 14.933,
+         "fixed": 10.502,
+         "draft": 2.116,
          "pp_hops": 0.0
         }
        }
@@ -518,6 +703,26 @@
         }
        }
       },
+      "AEG": {
+       "tok_per_tbs": 693.2,
+       "ev": {
+        "batch": 730.1176404253058,
+        "draft": 3,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.568,
+         "expert": 9.936,
+         "attn": 19.169,
+         "comm": 14.36,
+         "fixed": 10.502,
+         "draft": 2.087,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "BCD": {
        "tok_per_tbs": 590.26,
        "ev": {
@@ -534,6 +739,26 @@
          "comm": 13.208,
          "fixed": 10.502,
          "draft": 1.312,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCE": {
+       "tok_per_tbs": 682.05,
+       "ev": {
+        "batch": 718.3788524140871,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 6.321,
+         "expert": 12.166,
+         "attn": 15.349,
+         "comm": 9.199,
+         "fixed": 10.502,
+         "draft": 1.203,
          "pp_hops": 0.0
         }
        }
@@ -558,6 +783,26 @@
         }
        }
       },
+      "BDE": {
+       "tok_per_tbs": 646.65,
+       "ev": {
+        "batch": 681.0892009670922,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 5.992,
+         "expert": 11.534,
+         "attn": 17.882,
+         "comm": 8.721,
+         "fixed": 10.502,
+         "draft": 1.369,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "BDG": {
        "tok_per_tbs": 493.91,
        "ev": {
@@ -574,6 +819,46 @@
          "comm": 14.719,
          "fixed": 10.502,
          "draft": 2.17,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BEG": {
+       "tok_per_tbs": 624.21,
+       "ev": {
+        "batch": 657.4493716357264,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 5.784,
+         "expert": 11.134,
+         "attn": 17.261,
+         "comm": 8.419,
+         "fixed": 10.502,
+         "draft": 1.351,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CDE": {
+       "tok_per_tbs": 679.83,
+       "ev": {
+        "batch": 716.0373885241141,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 6.3,
+         "expert": 12.126,
+         "attn": 15.299,
+         "comm": 10.562,
+         "fixed": 10.502,
+         "draft": 1.21,
          "pp_hops": 0.0
         }
        }
@@ -598,6 +883,46 @@
         }
        }
       },
+      "CEG": {
+       "tok_per_tbs": 732.52,
+       "ev": {
+        "batch": 385.76458007076013,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 9.051,
+         "expert": 17.421,
+         "attn": 16.825,
+         "comm": 5.599,
+         "fixed": 10.502,
+         "draft": 2.092,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "DEG": {
+       "tok_per_tbs": 627.87,
+       "ev": {
+        "batch": 661.3082425221168,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 5.818,
+         "expert": 11.199,
+         "attn": 17.362,
+         "comm": 9.755,
+         "fixed": 10.502,
+         "draft": 1.363,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ABCD": {
        "tok_per_tbs": 621.48,
        "ev": {
@@ -618,6 +943,26 @@
         }
        }
       },
+      "ABCE": {
+       "tok_per_tbs": 821.29,
+       "ev": {
+        "batch": 865.0246358873948,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.059,
+         "expert": 8.086,
+         "attn": 18.483,
+         "comm": 11.077,
+         "fixed": 10.502,
+         "draft": 2.518,
+         "pp_hops": 0.014
+        }
+       }
+      },
       "ABCG": {
        "tok_per_tbs": 618.71,
        "ev": {
@@ -634,6 +979,26 @@
          "comm": 13.838,
          "fixed": 10.502,
          "draft": 1.313,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABDE": {
+       "tok_per_tbs": 758.16,
+       "ev": {
+        "batch": 798.5338823270383,
+        "draft": 3,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.996,
+         "expert": 9.936,
+         "attn": 20.965,
+         "comm": 13.634,
+         "fixed": 10.502,
+         "draft": 2.139,
          "pp_hops": 0.0
         }
        }
@@ -658,6 +1023,46 @@
         }
        }
       },
+      "ABEG": {
+       "tok_per_tbs": 729.07,
+       "ev": {
+        "batch": 767.8932118893455,
+        "draft": 3,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.804,
+         "expert": 9.936,
+         "attn": 20.16,
+         "comm": 13.11,
+         "fixed": 10.502,
+         "draft": 2.109,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ACDE": {
+       "tok_per_tbs": 815.21,
+       "ev": {
+        "batch": 812.2530990940122,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.811,
+         "expert": 8.086,
+         "attn": 17.355,
+         "comm": 11.982,
+         "fixed": 10.502,
+         "draft": 1.239,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ACDG": {
        "tok_per_tbs": 641.45,
        "ev": {
@@ -674,6 +1079,66 @@
          "comm": 14.341,
          "fixed": 10.502,
          "draft": 1.327,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ACEG": {
+       "tok_per_tbs": 889.85,
+       "ev": {
+        "batch": 468.61902056483484,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 5.864,
+         "expert": 16.173,
+         "attn": 20.026,
+         "comm": 6.802,
+         "fixed": 10.502,
+         "draft": 2.138,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ADEG": {
+       "tok_per_tbs": 720.86,
+       "ev": {
+        "batch": 759.2509801351013,
+        "draft": 3,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.75,
+         "expert": 9.936,
+         "attn": 19.934,
+         "comm": 14.933,
+         "fixed": 10.502,
+         "draft": 2.116,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCDE": {
+       "tok_per_tbs": 701.67,
+       "ev": {
+        "batch": 739.0370079553566,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 6.502,
+         "expert": 12.515,
+         "attn": 15.791,
+         "comm": 9.463,
+         "fixed": 10.502,
+         "draft": 1.226,
          "pp_hops": 0.0
         }
        }
@@ -698,6 +1163,86 @@
         }
        }
       },
+      "BCEG": {
+       "tok_per_tbs": 743.56,
+       "ev": {
+        "batch": 391.58051899034024,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 9.187,
+         "expert": 17.684,
+         "attn": 17.079,
+         "comm": 4.934,
+         "fixed": 10.502,
+         "draft": 2.105,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BDEG": {
+       "tok_per_tbs": 646.65,
+       "ev": {
+        "batch": 681.0892005161811,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 5.992,
+         "expert": 11.534,
+         "attn": 17.882,
+         "comm": 8.721,
+         "fixed": 10.502,
+         "draft": 1.369,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CDEG": {
+       "tok_per_tbs": 744.38,
+       "ev": {
+        "batch": 392.0118273770339,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 6.898,
+         "expert": 16.173,
+         "attn": 16.752,
+         "comm": 4.267,
+         "fixed": 10.502,
+         "draft": 1.408,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCDE": {
+       "tok_per_tbs": 850.97,
+       "ev": {
+        "batch": 896.2850640518798,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.206,
+         "expert": 8.095,
+         "attn": 19.151,
+         "comm": 11.477,
+         "fixed": 10.502,
+         "draft": 2.555,
+         "pp_hops": 0.014
+        }
+       }
+      },
       "ABCDG": {
        "tok_per_tbs": 641.45,
        "ev": {
@@ -717,12 +1262,112 @@
          "pp_hops": 0.0
         }
        }
+      },
+      "ABCEG": {
+       "tok_per_tbs": 914.58,
+       "ev": {
+        "batch": 481.643561042899,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 6.027,
+         "expert": 16.173,
+         "attn": 20.582,
+         "comm": 6.068,
+         "fixed": 10.502,
+         "draft": 2.151,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABDEG": {
+       "tok_per_tbs": 758.16,
+       "ev": {
+        "batch": 798.5338815675606,
+        "draft": 3,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.996,
+         "expert": 9.936,
+         "attn": 20.965,
+         "comm": 13.634,
+         "fixed": 10.502,
+         "draft": 2.139,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ACDEG": {
+       "tok_per_tbs": 907.62,
+       "ev": {
+        "batch": 477.9769955051695,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 5.981,
+         "expert": 16.173,
+         "attn": 20.426,
+         "comm": 6.937,
+         "fixed": 10.502,
+         "draft": 2.153,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCDEG": {
+       "tok_per_tbs": 759.35,
+       "ev": {
+        "batch": 399.89679400208365,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.037,
+         "expert": 16.173,
+         "attn": 17.089,
+         "comm": 3.779,
+         "fixed": 10.502,
+         "draft": 1.421,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCDEG": {
+       "tok_per_tbs": 931.54,
+       "ev": {
+        "batch": 489.7404717295898,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 6.128,
+         "expert": 16.173,
+         "attn": 20.928,
+         "comm": 6.17,
+         "fixed": 10.502,
+         "draft": 2.164,
+         "pp_hops": 0.0
+        }
+       }
       }
      }
     },
     "qwen3_chat": {
      "chassis_tok_per_tbs": 679.61,
-     "all_swapped_tok_per_tbs": 896.39,
+     "all_swapped_tok_per_tbs": 1515.47,
      "b300_model_tok_per_tbs": 1423.17,
      "b300_model_layout": {
       "tp": 2,
@@ -739,49 +1384,53 @@
        "draft": 2.105
       }
      },
-     "closure_ratio": 0.6299,
-     "closure_pass": false,
+     "closure_ratio": 1.0649,
+     "closure_pass": true,
      "shapley_log": {
-      "A": 0.1334,
-      "B": 0.0,
-      "C": 0.1282,
-      "D": 0.0153,
-      "G": -0.0
+      "A": 0.1978,
+      "B": 0.0156,
+      "C": 0.1371,
+      "D": 0.0122,
+      "E": 0.4014,
+      "G": 0.0378
      },
-     "residual_log": 0.4623,
+     "residual_log": -0.0628,
      "factor": {
-      "A": 1.143,
-      "B": 1.0,
-      "C": 1.137,
-      "D": 1.015,
-      "G": 1.0,
-      "residual": 1.588
+      "A": 1.219,
+      "B": 1.016,
+      "C": 1.147,
+      "D": 1.012,
+      "E": 1.494,
+      "G": 1.039,
+      "residual": 0.939
      },
      "by_reference": {
       "r1_end": {
        "b300_reference_tok_per_tbs": 2200.22,
        "gap_factor": 3.237,
        "shares": {
-        "A": 0.1135,
-        "B": 0.0,
-        "C": 0.1092,
-        "D": 0.013,
-        "G": -0.0,
+        "A": 0.1683,
+        "B": 0.0133,
+        "C": 0.1167,
+        "D": 0.0104,
+        "E": 0.3417,
+        "G": 0.0322,
         "F": 0.3708,
-        "residual": 0.3935
+        "residual": -0.0535
        }
       },
       "qwen_end": {
        "b300_reference_tok_per_tbs": 1886.55,
        "gap_factor": 2.776,
        "shares": {
-        "A": 0.1306,
-        "B": 0.0,
-        "C": 0.1256,
-        "D": 0.015,
-        "G": -0.0,
+        "A": 0.1937,
+        "B": 0.0153,
+        "C": 0.1343,
+        "D": 0.012,
+        "E": 0.3932,
+        "G": 0.0371,
         "F": 0.2761,
-        "residual": 0.4528
+        "residual": -0.0615
        }
       }
      },
@@ -790,6 +1439,7 @@
       "B": 1.0,
       "C": 1.114,
       "D": 1.018,
+      "E": 1.378,
       "G": 1.0
      },
      "combos": {
@@ -893,6 +1543,26 @@
         }
        }
       },
+      "E": {
+       "tok_per_tbs": 936.69,
+       "ev": {
+        "batch": 493.28905322703315,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 8.68,
+         "expert": 19.872,
+         "attn": 9.802,
+         "comm": 5.37,
+         "fixed": 10.502,
+         "draft": 1.464,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "G": {
        "tok_per_tbs": 679.61,
        "ev": {
@@ -973,6 +1643,26 @@
         }
        }
       },
+      "AE": {
+       "tok_per_tbs": 1151.05,
+       "ev": {
+        "batch": 589.7091065819029,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.379,
+         "expert": 19.872,
+         "attn": 11.717,
+         "comm": 8.559,
+         "fixed": 10.502,
+         "draft": 2.142,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "AG": {
        "tok_per_tbs": 757.58,
        "ev": {
@@ -1033,6 +1723,26 @@
         }
        }
       },
+      "BE": {
+       "tok_per_tbs": 964.59,
+       "ev": {
+        "batch": 507.9818859963532,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 8.939,
+         "expert": 19.872,
+         "attn": 10.093,
+         "comm": 4.8,
+         "fixed": 10.502,
+         "draft": 1.483,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "BG": {
        "tok_per_tbs": 679.61,
        "ev": {
@@ -1073,6 +1783,26 @@
         }
        }
       },
+      "CE": {
+       "tok_per_tbs": 1059.13,
+       "ev": {
+        "batch": 557.7664409438671,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 9.815,
+         "expert": 18.891,
+         "attn": 9.019,
+         "comm": 6.072,
+         "fixed": 10.502,
+         "draft": 1.448,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "CG": {
        "tok_per_tbs": 756.95,
        "ev": {
@@ -1093,6 +1823,26 @@
         }
        }
       },
+      "DE": {
+       "tok_per_tbs": 948.49,
+       "ev": {
+        "batch": 499.49983712291066,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 8.79,
+         "expert": 19.872,
+         "attn": 9.925,
+         "comm": 5.437,
+         "fixed": 10.502,
+         "draft": 1.474,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "DG": {
        "tok_per_tbs": 692.15,
        "ev": {
@@ -1109,6 +1859,26 @@
          "comm": 15.462,
          "fixed": 10.502,
          "draft": 1.359,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "EG": {
+       "tok_per_tbs": 936.69,
+       "ev": {
+        "batch": 493.28905349518027,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 8.68,
+         "expert": 19.872,
+         "attn": 9.802,
+         "comm": 5.37,
+         "fixed": 10.502,
+         "draft": 1.464,
          "pp_hops": 0.0
         }
        }
@@ -1153,6 +1923,26 @@
         }
        }
       },
+      "ABE": {
+       "tok_per_tbs": 1173.13,
+       "ev": {
+        "batch": 589.7091065819029,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.379,
+         "expert": 19.872,
+         "attn": 11.717,
+         "comm": 7.43,
+         "fixed": 10.502,
+         "draft": 2.133,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ABG": {
        "tok_per_tbs": 757.58,
        "ev": {
@@ -1193,6 +1983,26 @@
         }
        }
       },
+      "ACE": {
+       "tok_per_tbs": 1283.63,
+       "ev": {
+        "batch": 589.7091065819029,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.379,
+         "expert": 16.173,
+         "attn": 9.536,
+         "comm": 8.559,
+         "fixed": 10.502,
+         "draft": 1.834,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ACG": {
        "tok_per_tbs": 884.38,
        "ev": {
@@ -1209,6 +2019,26 @@
          "comm": 19.715,
          "fixed": 10.502,
          "draft": 1.225,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ADE": {
+       "tok_per_tbs": 1157.0,
+       "ev": {
+        "batch": 589.7091065819029,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.379,
+         "expert": 19.872,
+         "attn": 11.717,
+         "comm": 8.559,
+         "fixed": 10.502,
+         "draft": 2.142,
          "pp_hops": 0.0
         }
        }
@@ -1233,6 +2063,26 @@
         }
        }
       },
+      "AEG": {
+       "tok_per_tbs": 1186.9,
+       "ev": {
+        "batch": 625.053068138202,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.821,
+         "expert": 19.872,
+         "attn": 12.42,
+         "comm": 9.072,
+         "fixed": 10.502,
+         "draft": 2.174,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "BCD": {
        "tok_per_tbs": 764.37,
        "ev": {
@@ -1249,6 +2099,26 @@
          "comm": 17.06,
          "fixed": 10.502,
          "draft": 1.212,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCE": {
+       "tok_per_tbs": 1078.6,
+       "ev": {
+        "batch": 568.0238158879085,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 9.995,
+         "expert": 19.239,
+         "attn": 9.185,
+         "comm": 5.367,
+         "fixed": 10.502,
+         "draft": 1.459,
          "pp_hops": 0.0
         }
        }
@@ -1273,6 +2143,26 @@
         }
        }
       },
+      "BDE": {
+       "tok_per_tbs": 976.74,
+       "ev": {
+        "batch": 514.377661109819,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 9.051,
+         "expert": 19.872,
+         "attn": 10.221,
+         "comm": 4.86,
+         "fixed": 10.502,
+         "draft": 1.494,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "BDG": {
        "tok_per_tbs": 692.15,
        "ev": {
@@ -1289,6 +2179,46 @@
          "comm": 15.462,
          "fixed": 10.502,
          "draft": 1.359,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BEG": {
+       "tok_per_tbs": 964.59,
+       "ev": {
+        "batch": 507.9818857571523,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 8.939,
+         "expert": 19.872,
+         "attn": 10.093,
+         "comm": 4.8,
+         "fixed": 10.502,
+         "draft": 1.483,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CDE": {
+       "tok_per_tbs": 1065.12,
+       "ev": {
+        "batch": 560.9221497419799,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 9.87,
+         "expert": 18.998,
+         "attn": 9.071,
+         "comm": 6.106,
+         "fixed": 10.502,
+         "draft": 1.453,
          "pp_hops": 0.0
         }
        }
@@ -1313,6 +2243,46 @@
         }
        }
       },
+      "CEG": {
+       "tok_per_tbs": 1059.13,
+       "ev": {
+        "batch": 557.7664406292415,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 9.815,
+         "expert": 18.891,
+         "attn": 9.019,
+         "comm": 6.072,
+         "fixed": 10.502,
+         "draft": 1.448,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "DEG": {
+       "tok_per_tbs": 948.49,
+       "ev": {
+        "batch": 499.4998372241762,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 8.79,
+         "expert": 19.872,
+         "attn": 9.925,
+         "comm": 5.437,
+         "fixed": 10.502,
+         "draft": 1.474,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ABCD": {
        "tok_per_tbs": 896.39,
        "ev": {
@@ -1329,6 +2299,26 @@
          "comm": 19.981,
          "fixed": 10.502,
          "draft": 1.229,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCE": {
+       "tok_per_tbs": 1311.15,
+       "ev": {
+        "batch": 589.7091065819029,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.379,
+         "expert": 16.173,
+         "attn": 9.536,
+         "comm": 7.43,
+         "fixed": 10.502,
+         "draft": 1.825,
          "pp_hops": 0.0
         }
        }
@@ -1353,6 +2343,26 @@
         }
        }
       },
+      "ABDE": {
+       "tok_per_tbs": 1179.31,
+       "ev": {
+        "batch": 589.7091065819029,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.379,
+         "expert": 19.872,
+         "attn": 11.717,
+         "comm": 7.43,
+         "fixed": 10.502,
+         "draft": 2.133,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ABDG": {
        "tok_per_tbs": 771.59,
        "ev": {
@@ -1369,6 +2379,46 @@
          "comm": 17.22,
          "fixed": 10.502,
          "draft": 1.371,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABEG": {
+       "tok_per_tbs": 1236.85,
+       "ev": {
+        "batch": 651.3631643547415,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 8.151,
+         "expert": 19.872,
+         "attn": 12.942,
+         "comm": 8.207,
+         "fixed": 10.502,
+         "draft": 2.187,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ACDE": {
+       "tok_per_tbs": 1289.64,
+       "ev": {
+        "batch": 589.7091065819029,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.379,
+         "expert": 16.173,
+         "attn": 9.536,
+         "comm": 8.559,
+         "fixed": 10.502,
+         "draft": 1.834,
          "pp_hops": 0.0
         }
        }
@@ -1393,6 +2443,66 @@
         }
        }
       },
+      "ACEG": {
+       "tok_per_tbs": 1444.18,
+       "ev": {
+        "batch": 760.5458563405996,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.138,
+         "expert": 16.173,
+         "attn": 12.299,
+         "comm": 8.279,
+         "fixed": 10.502,
+         "draft": 1.358,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ADEG": {
+       "tok_per_tbs": 1199.24,
+       "ev": {
+        "batch": 631.5523817418468,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.903,
+         "expert": 19.872,
+         "attn": 12.549,
+         "comm": 9.166,
+         "fixed": 10.502,
+         "draft": 2.18,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCDE": {
+       "tok_per_tbs": 1084.71,
+       "ev": {
+        "batch": 571.2375588243224,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 10.052,
+         "expert": 19.348,
+         "attn": 9.237,
+         "comm": 5.398,
+         "fixed": 10.502,
+         "draft": 1.464,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "BCDG": {
        "tok_per_tbs": 764.37,
        "ev": {
@@ -1409,6 +2519,86 @@
          "comm": 17.06,
          "fixed": 10.502,
          "draft": 1.212,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCEG": {
+       "tok_per_tbs": 1078.6,
+       "ev": {
+        "batch": 568.0238156109335,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 9.995,
+         "expert": 19.239,
+         "attn": 9.185,
+         "comm": 5.367,
+         "fixed": 10.502,
+         "draft": 1.459,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BDEG": {
+       "tok_per_tbs": 976.74,
+       "ev": {
+        "batch": 514.3776605518044,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 9.051,
+         "expert": 19.872,
+         "attn": 10.221,
+         "comm": 4.86,
+         "fixed": 10.502,
+         "draft": 1.494,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CDEG": {
+       "tok_per_tbs": 1065.12,
+       "ev": {
+        "batch": 560.9221495172624,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 9.87,
+         "expert": 18.998,
+         "attn": 9.071,
+         "comm": 6.106,
+         "fixed": 10.502,
+         "draft": 1.453,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCDE": {
+       "tok_per_tbs": 1317.42,
+       "ev": {
+        "batch": 589.7091065819029,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.379,
+         "expert": 16.173,
+         "attn": 9.536,
+         "comm": 7.43,
+         "fixed": 10.502,
+         "draft": 1.825,
          "pp_hops": 0.0
         }
        }
@@ -1432,12 +2622,112 @@
          "pp_hops": 0.0
         }
        }
+      },
+      "ABCEG": {
+       "tok_per_tbs": 1502.15,
+       "ev": {
+        "batch": 791.0761301230727,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.424,
+         "expert": 16.173,
+         "attn": 12.792,
+         "comm": 7.475,
+         "fixed": 10.502,
+         "draft": 1.381,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABDEG": {
+       "tok_per_tbs": 1249.72,
+       "ev": {
+        "batch": 658.136050722776,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 8.235,
+         "expert": 19.872,
+         "attn": 13.077,
+         "comm": 8.292,
+         "fixed": 10.502,
+         "draft": 2.193,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ACDEG": {
+       "tok_per_tbs": 1456.99,
+       "ev": {
+        "batch": 767.2901990365172,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.201,
+         "expert": 16.173,
+         "attn": 12.408,
+         "comm": 8.352,
+         "fixed": 10.502,
+         "draft": 1.365,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCDEG": {
+       "tok_per_tbs": 1084.71,
+       "ev": {
+        "batch": 571.2375585106408,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 10.052,
+         "expert": 19.348,
+         "attn": 9.237,
+         "comm": 5.398,
+         "fixed": 10.502,
+         "draft": 1.464,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCDEG": {
+       "tok_per_tbs": 1515.47,
+       "ev": {
+        "batch": 798.0912091133639,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.49,
+         "expert": 16.173,
+         "attn": 12.906,
+         "comm": 7.541,
+         "fixed": 10.502,
+         "draft": 1.388,
+         "pp_hops": 0.0
+        }
+       }
       }
      }
     },
     "r1": {
      "chassis_tok_per_tbs": 193.42,
-     "all_swapped_tok_per_tbs": 399.02,
+     "all_swapped_tok_per_tbs": 472.98,
      "b300_model_tok_per_tbs": 457.71,
      "b300_model_layout": {
       "tp": 8,
@@ -1454,36 +2744,39 @@
        "draft": 0.87
       }
      },
-     "closure_ratio": 0.8718,
-     "closure_pass": false,
+     "closure_ratio": 1.0334,
+     "closure_pass": true,
      "shapley_log": {
-      "A": 0.4885,
-      "B": 0.0,
-      "C": 0.0766,
-      "D": 0.1591,
+      "A": 0.5187,
+      "B": 0.0132,
+      "C": 0.0651,
+      "D": 0.1514,
+      "E": 0.1457,
       "G": -0.0
      },
-     "residual_log": 0.1372,
+     "residual_log": -0.0328,
      "factor": {
-      "A": 1.63,
-      "B": 1.0,
-      "C": 1.08,
-      "D": 1.172,
+      "A": 1.68,
+      "B": 1.013,
+      "C": 1.067,
+      "D": 1.164,
+      "E": 1.157,
       "G": 1.0,
-      "residual": 1.147
+      "residual": 0.968
      },
      "by_reference": {
       "measured": {
        "b300_reference_tok_per_tbs": 707.62,
        "gap_factor": 3.658,
        "shares": {
-        "A": 0.3766,
-        "B": 0.0,
-        "C": 0.0591,
-        "D": 0.1226,
+        "A": 0.3999,
+        "B": 0.0102,
+        "C": 0.0502,
+        "D": 0.1168,
+        "E": 0.1124,
         "G": -0.0,
         "F": 0.3359,
-        "residual": 0.1058
+        "residual": -0.0253
        }
       }
      },
@@ -1492,6 +2785,7 @@
       "B": 1.0,
       "C": 1.087,
       "D": 1.223,
+      "E": 1.14,
       "G": 1.0
      },
      "combos": {
@@ -1595,6 +2889,26 @@
         }
        }
       },
+      "E": {
+       "tok_per_tbs": 220.51,
+       "ev": {
+        "batch": 464.49756084919125,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 2.996,
+         "expert": 8.047,
+         "attn": 19.503,
+         "comm": 3.585,
+         "fixed": 9.04,
+         "draft": 0.862,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "G": {
        "tok_per_tbs": 193.42,
        "ev": {
@@ -1675,6 +2989,26 @@
         }
        }
       },
+      "AE": {
+       "tok_per_tbs": 387.13,
+       "ev": {
+        "batch": 815.4854017429465,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 2.996,
+         "expert": 8.047,
+         "attn": 18.261,
+         "comm": 6.294,
+         "fixed": 9.04,
+         "draft": 0.874,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "AG": {
        "tok_per_tbs": 324.37,
        "ev": {
@@ -1735,6 +3069,26 @@
         }
        }
       },
+      "BE": {
+       "tok_per_tbs": 224.26,
+       "ev": {
+        "batch": 472.40710347426125,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.042,
+         "expert": 8.047,
+         "attn": 19.835,
+         "comm": 3.165,
+         "fixed": 9.04,
+         "draft": 0.862,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "BG": {
        "tok_per_tbs": 193.42,
        "ev": {
@@ -1775,6 +3129,26 @@
         }
        }
       },
+      "CE": {
+       "tok_per_tbs": 232.77,
+       "ev": {
+        "batch": 490.34258025143833,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.157,
+         "expert": 6.549,
+         "attn": 20.588,
+         "comm": 3.785,
+         "fixed": 9.04,
+         "draft": 0.775,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "CG": {
        "tok_per_tbs": 210.33,
        "ev": {
@@ -1795,6 +3169,26 @@
         }
        }
       },
+      "DE": {
+       "tok_per_tbs": 260.65,
+       "ev": {
+        "batch": 549.0566491766451,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.535,
+         "expert": 8.047,
+         "attn": 23.053,
+         "comm": 4.238,
+         "fixed": 9.04,
+         "draft": 0.897,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "DG": {
        "tok_per_tbs": 236.63,
        "ev": {
@@ -1811,6 +3205,26 @@
          "comm": 6.318,
          "fixed": 9.04,
          "draft": 0.949,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "EG": {
+       "tok_per_tbs": 220.51,
+       "ev": {
+        "batch": 464.4975597116003,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 2.996,
+         "expert": 8.047,
+         "attn": 19.503,
+         "comm": 3.585,
+         "fixed": 9.04,
+         "draft": 0.862,
          "pp_hops": 0.0
         }
        }
@@ -1855,6 +3269,26 @@
         }
        }
       },
+      "ABE": {
+       "tok_per_tbs": 399.88,
+       "ev": {
+        "batch": 842.3591120069414,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 2.996,
+         "expert": 8.047,
+         "attn": 18.863,
+         "comm": 5.644,
+         "fixed": 9.04,
+         "draft": 0.874,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ABG": {
        "tok_per_tbs": 324.37,
        "ev": {
@@ -1895,6 +3329,26 @@
         }
        }
       },
+      "ACE": {
+       "tok_per_tbs": 410.99,
+       "ev": {
+        "batch": 865.7636178595872,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 2.973,
+         "expert": 6.549,
+         "attn": 19.387,
+         "comm": 6.682,
+         "fixed": 9.04,
+         "draft": 0.789,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ACG": {
        "tok_per_tbs": 353.24,
        "ev": {
@@ -1911,6 +3365,26 @@
          "comm": 9.339,
          "fixed": 9.04,
          "draft": 0.831,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ADE": {
+       "tok_per_tbs": 436.19,
+       "ev": {
+        "batch": 918.8476960720061,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.155,
+         "expert": 8.047,
+         "attn": 20.576,
+         "comm": 7.092,
+         "fixed": 9.04,
+         "draft": 0.9,
          "pp_hops": 0.0
         }
        }
@@ -1935,6 +3409,26 @@
         }
        }
       },
+      "AEG": {
+       "tok_per_tbs": 387.13,
+       "ev": {
+        "batch": 815.4853999518476,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 2.996,
+         "expert": 8.047,
+         "attn": 18.261,
+         "comm": 6.294,
+         "fixed": 9.04,
+         "draft": 0.874,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "BCD": {
        "tok_per_tbs": 250.56,
        "ev": {
@@ -1951,6 +3445,26 @@
          "comm": 6.679,
          "fixed": 9.04,
          "draft": 0.855,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCE": {
+       "tok_per_tbs": 236.7,
+       "ev": {
+        "batch": 498.61017749927686,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.211,
+         "expert": 6.549,
+         "attn": 20.935,
+         "comm": 3.341,
+         "fixed": 9.04,
+         "draft": 0.774,
          "pp_hops": 0.0
         }
        }
@@ -1975,6 +3489,26 @@
         }
        }
       },
+      "BDE": {
+       "tok_per_tbs": 265.47,
+       "ev": {
+        "batch": 559.2098056623882,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.601,
+         "expert": 8.047,
+         "attn": 23.48,
+         "comm": 3.747,
+         "fixed": 9.04,
+         "draft": 0.896,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "BDG": {
        "tok_per_tbs": 236.63,
        "ev": {
@@ -1991,6 +3525,46 @@
          "comm": 6.318,
          "fixed": 9.04,
          "draft": 0.949,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BEG": {
+       "tok_per_tbs": 224.26,
+       "ev": {
+        "batch": 472.4071044140811,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.042,
+         "expert": 8.047,
+         "attn": 19.835,
+         "comm": 3.165,
+         "fixed": 9.04,
+         "draft": 0.862,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CDE": {
+       "tok_per_tbs": 274.04,
+       "ev": {
+        "batch": 577.2728702244361,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.717,
+         "expert": 6.549,
+         "attn": 24.238,
+         "comm": 4.456,
+         "fixed": 9.04,
+         "draft": 0.811,
          "pp_hops": 0.0
         }
        }
@@ -2015,6 +3589,46 @@
         }
        }
       },
+      "CEG": {
+       "tok_per_tbs": 232.77,
+       "ev": {
+        "batch": 490.34257855191055,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.157,
+         "expert": 6.549,
+         "attn": 20.588,
+         "comm": 3.785,
+         "fixed": 9.04,
+         "draft": 0.775,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "DEG": {
+       "tok_per_tbs": 260.65,
+       "ev": {
+        "batch": 549.0566461915428,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.535,
+         "expert": 8.047,
+         "attn": 23.053,
+         "comm": 4.238,
+         "fixed": 9.04,
+         "draft": 0.897,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ABCD": {
        "tok_per_tbs": 399.02,
        "ev": {
@@ -2031,6 +3645,26 @@
          "comm": 10.526,
          "fixed": 9.04,
          "draft": 0.859,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCE": {
+       "tok_per_tbs": 423.19,
+       "ev": {
+        "batch": 891.461834594676,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.061,
+         "expert": 6.549,
+         "attn": 19.963,
+         "comm": 5.973,
+         "fixed": 9.04,
+         "draft": 0.788,
          "pp_hops": 0.0
         }
        }
@@ -2055,6 +3689,26 @@
         }
        }
       },
+      "ABDE": {
+       "tok_per_tbs": 449.86,
+       "ev": {
+        "batch": 947.6413421520563,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.254,
+         "expert": 8.047,
+         "attn": 21.221,
+         "comm": 6.349,
+         "fixed": 9.04,
+         "draft": 0.899,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ABDG": {
        "tok_per_tbs": 370.27,
        "ev": {
@@ -2071,6 +3725,46 @@
          "comm": 9.781,
          "fixed": 9.04,
          "draft": 0.949,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABEG": {
+       "tok_per_tbs": 399.88,
+       "ev": {
+        "batch": 842.3591131042602,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 2.996,
+         "expert": 8.047,
+         "attn": 18.863,
+         "comm": 5.644,
+         "fixed": 9.04,
+         "draft": 0.874,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ACDE": {
+       "tok_per_tbs": 458.61,
+       "ev": {
+        "batch": 966.0676169175181,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.318,
+         "expert": 6.549,
+         "attn": 21.633,
+         "comm": 7.457,
+         "fixed": 9.04,
+         "draft": 0.814,
          "pp_hops": 0.0
         }
        }
@@ -2095,6 +3789,66 @@
         }
        }
       },
+      "ACEG": {
+       "tok_per_tbs": 410.99,
+       "ev": {
+        "batch": 865.7636169287421,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 2.973,
+         "expert": 6.549,
+         "attn": 19.387,
+         "comm": 6.682,
+         "fixed": 9.04,
+         "draft": 0.789,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ADEG": {
+       "tok_per_tbs": 436.19,
+       "ev": {
+        "batch": 918.8476989125385,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.155,
+         "expert": 8.047,
+         "attn": 20.576,
+         "comm": 7.092,
+         "fixed": 9.04,
+         "draft": 0.9,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCDE": {
+       "tok_per_tbs": 279.11,
+       "ev": {
+        "batch": 587.9478004659488,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.786,
+         "expert": 6.549,
+         "attn": 24.686,
+         "comm": 3.939,
+         "fixed": 9.04,
+         "draft": 0.81,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "BCDG": {
        "tok_per_tbs": 250.56,
        "ev": {
@@ -2111,6 +3865,86 @@
          "comm": 6.679,
          "fixed": 9.04,
          "draft": 0.855,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCEG": {
+       "tok_per_tbs": 236.7,
+       "ev": {
+        "batch": 498.6101759292857,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.211,
+         "expert": 6.549,
+         "attn": 20.935,
+         "comm": 3.341,
+         "fixed": 9.04,
+         "draft": 0.774,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BDEG": {
+       "tok_per_tbs": 265.47,
+       "ev": {
+        "batch": 559.2098018888612,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.601,
+         "expert": 8.047,
+         "attn": 23.48,
+         "comm": 3.747,
+         "fixed": 9.04,
+         "draft": 0.896,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CDEG": {
+       "tok_per_tbs": 274.04,
+       "ev": {
+        "batch": 577.2728728361983,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.717,
+         "expert": 6.549,
+         "attn": 24.238,
+         "comm": 4.456,
+         "fixed": 9.04,
+         "draft": 0.811,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCDE": {
+       "tok_per_tbs": 472.98,
+       "ev": {
+        "batch": 996.3409780681534,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.422,
+         "expert": 6.549,
+         "attn": 22.311,
+         "comm": 6.676,
+         "fixed": 9.04,
+         "draft": 0.813,
          "pp_hops": 0.0
         }
        }
@@ -2134,6 +3968,106 @@
          "pp_hops": 0.0
         }
        }
+      },
+      "ABCEG": {
+       "tok_per_tbs": 423.19,
+       "ev": {
+        "batch": 891.4618347158156,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.061,
+         "expert": 6.549,
+         "attn": 19.963,
+         "comm": 5.973,
+         "fixed": 9.04,
+         "draft": 0.788,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABDEG": {
+       "tok_per_tbs": 449.86,
+       "ev": {
+        "batch": 947.6413423745075,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.254,
+         "expert": 8.047,
+         "attn": 21.221,
+         "comm": 6.349,
+         "fixed": 9.04,
+         "draft": 0.899,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ACDEG": {
+       "tok_per_tbs": 458.61,
+       "ev": {
+        "batch": 966.0676190778319,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.318,
+         "expert": 6.549,
+         "attn": 21.633,
+         "comm": 7.457,
+         "fixed": 9.04,
+         "draft": 0.814,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCDEG": {
+       "tok_per_tbs": 279.11,
+       "ev": {
+        "batch": 587.9477989919098,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.786,
+         "expert": 6.549,
+         "attn": 24.686,
+         "comm": 3.939,
+         "fixed": 9.04,
+         "draft": 0.81,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCDEG": {
+       "tok_per_tbs": 472.98,
+       "ev": {
+        "batch": 996.3409774337327,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.422,
+         "expert": 6.549,
+         "attn": 22.311,
+         "comm": 6.676,
+         "fixed": 9.04,
+         "draft": 0.813,
+         "pp_hops": 0.0
+        }
+       }
       }
      }
     }
@@ -2144,7 +4078,7 @@
    "cases": {
     "qwen3_coding": {
      "chassis_tok_per_tbs": 318.47,
-     "all_swapped_tok_per_tbs": 974.91,
+     "all_swapped_tok_per_tbs": 1090.12,
      "b300_model_tok_per_tbs": 850.95,
      "b300_model_layout": {
       "tp": 4,
@@ -2161,49 +4095,53 @@
        "draft": 1.357
       }
      },
-     "closure_ratio": 1.1457,
+     "closure_ratio": 1.2811,
      "closure_pass": false,
      "shapley_log": {
-      "A": 0.3494,
-      "B": 0.0,
-      "C": 0.1276,
-      "D": 0.0133,
-      "G": 0.6285
+      "A": 0.3656,
+      "B": 0.0197,
+      "C": 0.1267,
+      "D": 0.0099,
+      "E": 0.2629,
+      "G": 0.4458
      },
-     "residual_log": -0.136,
+     "residual_log": -0.2477,
      "factor": {
-      "A": 1.418,
-      "B": 1.0,
-      "C": 1.136,
-      "D": 1.013,
-      "G": 1.875,
-      "residual": 0.873
+      "A": 1.441,
+      "B": 1.02,
+      "C": 1.135,
+      "D": 1.01,
+      "E": 1.301,
+      "G": 1.562,
+      "residual": 0.781
      },
      "by_reference": {
       "r1_end": {
        "b300_reference_tok_per_tbs": 1315.56,
        "gap_factor": 4.131,
        "shares": {
-        "A": 0.2463,
-        "B": 0.0,
-        "C": 0.09,
-        "D": 0.0094,
-        "G": 0.4431,
+        "A": 0.2577,
+        "B": 0.0139,
+        "C": 0.0893,
+        "D": 0.007,
+        "E": 0.1853,
+        "G": 0.3143,
         "F": 0.3071,
-        "residual": -0.0959
+        "residual": -0.1746
        }
       },
       "qwen_end": {
        "b300_reference_tok_per_tbs": 1128.01,
        "gap_factor": 3.542,
        "shares": {
-        "A": 0.2762,
-        "B": 0.0,
-        "C": 0.1009,
-        "D": 0.0105,
-        "G": 0.497,
+        "A": 0.2891,
+        "B": 0.0156,
+        "C": 0.1001,
+        "D": 0.0079,
+        "E": 0.2079,
+        "G": 0.3525,
         "F": 0.2229,
-        "residual": -0.1075
+        "residual": -0.1959
        }
       }
      },
@@ -2212,6 +4150,7 @@
       "B": 1.0,
       "C": 1.075,
       "D": 1.02,
+      "E": 1.42,
       "G": 1.501
      },
      "combos": {
@@ -2315,6 +4254,26 @@
         }
        }
       },
+      "E": {
+       "tok_per_tbs": 452.21,
+       "ev": {
+        "batch": 416.7609026324824,
+        "draft": 1,
+        "ep": 1,
+        "width": 2,
+        "attn_tp": 2,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 5.587,
+         "expert": 11.356,
+         "attn": 12.505,
+         "comm": 8.097,
+         "fixed": 5.598,
+         "draft": 2.529,
+         "pp_hops": 0.043
+        }
+       }
+      },
       "G": {
        "tok_per_tbs": 478.04,
        "ev": {
@@ -2395,6 +4354,26 @@
         }
        }
       },
+      "AE": {
+       "tok_per_tbs": 575.85,
+       "ev": {
+        "batch": 437.7207134011755,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.13,
+         "expert": 11.356,
+         "attn": 13.134,
+         "comm": 6.353,
+         "fixed": 10.502,
+         "draft": 6.292,
+         "pp_hops": 0.043
+        }
+       }
+      },
       "AG": {
        "tok_per_tbs": 821.32,
        "ev": {
@@ -2455,6 +4434,26 @@
         }
        }
       },
+      "BE": {
+       "tok_per_tbs": 509.2,
+       "ev": {
+        "batch": 440.8522997779945,
+        "draft": 1,
+        "ep": 1,
+        "width": 2,
+        "attn_tp": 2,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 5.91,
+         "expert": 11.376,
+         "attn": 13.228,
+         "comm": 4.248,
+         "fixed": 5.598,
+         "draft": 2.541,
+         "pp_hops": 0.043
+        }
+       }
+      },
       "BG": {
        "tok_per_tbs": 478.04,
        "ev": {
@@ -2495,6 +4494,26 @@
         }
        }
       },
+      "CE": {
+       "tok_per_tbs": 494.21,
+       "ev": {
+        "batch": 220.42614988899726,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 5.91,
+         "expert": 18.483,
+         "attn": 10.987,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 5.132,
+         "pp_hops": 0.1
+        }
+       }
+      },
       "CG": {
        "tok_per_tbs": 581.25,
        "ev": {
@@ -2515,6 +4534,26 @@
         }
        }
       },
+      "DE": {
+       "tok_per_tbs": 453.56,
+       "ev": {
+        "batch": 417.99982618486376,
+        "draft": 1,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 5.604,
+         "expert": 11.356,
+         "attn": 12.542,
+         "comm": 3.033,
+         "fixed": 10.502,
+         "draft": 2.634,
+         "pp_hops": 0.043
+        }
+       }
+      },
       "DG": {
        "tok_per_tbs": 478.04,
        "ev": {
@@ -2531,6 +4570,26 @@
          "comm": 0.0,
          "fixed": 3.635,
          "draft": 1.485,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "EG": {
+       "tok_per_tbs": 530.95,
+       "ev": {
+        "batch": 244.66263764283826,
+        "draft": 2,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 9.841,
+         "expert": 22.711,
+         "attn": 18.293,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 1.52,
          "pp_hops": 0.0
         }
        }
@@ -2575,6 +4634,26 @@
         }
        }
       },
+      "ABE": {
+       "tok_per_tbs": 652.7,
+       "ev": {
+        "batch": 862.9150812950749,
+        "draft": 3,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.085,
+         "expert": 5.938,
+         "attn": 12.946,
+         "comm": 8.419,
+         "fixed": 10.502,
+         "draft": 2.804,
+         "pp_hops": 0.014
+        }
+       }
+      },
       "ABG": {
        "tok_per_tbs": 821.32,
        "ev": {
@@ -2615,6 +4694,26 @@
         }
        }
       },
+      "ACE": {
+       "tok_per_tbs": 645.12,
+       "ev": {
+        "batch": 437.7207134011755,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.13,
+         "expert": 9.242,
+         "attn": 10.689,
+         "comm": 6.353,
+         "fixed": 10.502,
+         "draft": 5.433,
+         "pp_hops": 0.043
+        }
+       }
+      },
       "ACG": {
        "tok_per_tbs": 974.91,
        "ev": {
@@ -2635,6 +4734,26 @@
         }
        }
       },
+      "ADE": {
+       "tok_per_tbs": 581.17,
+       "ev": {
+        "batch": 437.7207134011755,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.13,
+         "expert": 11.356,
+         "attn": 13.134,
+         "comm": 6.353,
+         "fixed": 10.502,
+         "draft": 6.292,
+         "pp_hops": 0.043
+        }
+       }
+      },
       "ADG": {
        "tok_per_tbs": 821.32,
        "ev": {
@@ -2651,6 +4770,26 @@
          "comm": 0.0,
          "fixed": 3.635,
          "draft": 2.069,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "AEG": {
+       "tok_per_tbs": 921.42,
+       "ev": {
+        "batch": 393.4496381182147,
+        "draft": 3,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 5.627,
+         "expert": 22.711,
+         "attn": 23.611,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 2.028,
          "pp_hops": 0.0
         }
        }
@@ -2675,6 +4814,26 @@
         }
        }
       },
+      "BCE": {
+       "tok_per_tbs": 539.81,
+       "ev": {
+        "batch": 440.8522997779945,
+        "draft": 1,
+        "ep": 1,
+        "width": 2,
+        "attn_tp": 2,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 5.91,
+         "expert": 11.376,
+         "attn": 10.987,
+         "comm": 4.248,
+         "fixed": 5.598,
+         "draft": 2.347,
+         "pp_hops": 0.043
+        }
+       }
+      },
       "BCG": {
        "tok_per_tbs": 581.25,
        "ev": {
@@ -2692,6 +4851,26 @@
          "fixed": 3.635,
          "draft": 0.753,
          "pp_hops": 0.0
+        }
+       }
+      },
+      "BDE": {
+       "tok_per_tbs": 509.2,
+       "ev": {
+        "batch": 440.8522997779945,
+        "draft": 1,
+        "ep": 1,
+        "width": 2,
+        "attn_tp": 2,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 5.91,
+         "expert": 11.376,
+         "attn": 13.228,
+         "comm": 4.248,
+         "fixed": 5.598,
+         "draft": 2.541,
+         "pp_hops": 0.043
         }
        }
       },
@@ -2715,6 +4894,46 @@
         }
        }
       },
+      "BEG": {
+       "tok_per_tbs": 542.44,
+       "ev": {
+        "batch": 499.910514385277,
+        "draft": 1,
+        "ep": 1,
+        "width": 2,
+        "attn_tp": 2,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 6.702,
+         "expert": 12.9,
+         "attn": 15.0,
+         "comm": 4.818,
+         "fixed": 5.598,
+         "draft": 0.696,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CDE": {
+       "tok_per_tbs": 494.21,
+       "ev": {
+        "batch": 220.42614988899726,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 5.91,
+         "expert": 18.483,
+         "attn": 10.987,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 5.132,
+         "pp_hops": 0.1
+        }
+       }
+      },
       "CDG": {
        "tok_per_tbs": 581.25,
        "ev": {
@@ -2731,6 +4950,46 @@
          "comm": 0.0,
          "fixed": 3.635,
          "draft": 0.753,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CEG": {
+       "tok_per_tbs": 645.79,
+       "ev": {
+        "batch": 297.5823087083842,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 7.979,
+         "expert": 18.483,
+         "attn": 14.833,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 0.784,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "DEG": {
+       "tok_per_tbs": 530.95,
+       "ev": {
+        "batch": 244.66263764283826,
+        "draft": 2,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 9.841,
+         "expert": 22.711,
+         "attn": 18.293,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 1.52,
          "pp_hops": 0.0
         }
        }
@@ -2755,6 +5014,26 @@
         }
        }
       },
+      "ABCE": {
+       "tok_per_tbs": 716.89,
+       "ev": {
+        "batch": 440.8522997779945,
+        "draft": 2,
+        "ep": 1,
+        "width": 2,
+        "attn_tp": 2,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 2.364,
+         "expert": 9.242,
+         "attn": 10.765,
+         "comm": 6.373,
+         "fixed": 5.598,
+         "draft": 2.982,
+         "pp_hops": 0.043
+        }
+       }
+      },
       "ABCG": {
        "tok_per_tbs": 974.91,
        "ev": {
@@ -2772,6 +5051,26 @@
          "fixed": 3.635,
          "draft": 1.716,
          "pp_hops": 0.0
+        }
+       }
+      },
+      "ABDE": {
+       "tok_per_tbs": 665.92,
+       "ev": {
+        "batch": 862.9150812950749,
+        "draft": 3,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.085,
+         "expert": 5.938,
+         "attn": 12.946,
+         "comm": 8.419,
+         "fixed": 10.502,
+         "draft": 2.804,
+         "pp_hops": 0.014
         }
        }
       },
@@ -2795,6 +5094,46 @@
         }
        }
       },
+      "ABEG": {
+       "tok_per_tbs": 921.42,
+       "ev": {
+        "batch": 393.4496381182147,
+        "draft": 3,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 5.627,
+         "expert": 22.711,
+         "attn": 23.611,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 2.028,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ACDE": {
+       "tok_per_tbs": 650.54,
+       "ev": {
+        "batch": 437.7207134011755,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.13,
+         "expert": 9.242,
+         "attn": 10.689,
+         "comm": 6.353,
+         "fixed": 10.502,
+         "draft": 5.433,
+         "pp_hops": 0.043
+        }
+       }
+      },
       "ACDG": {
        "tok_per_tbs": 974.91,
        "ev": {
@@ -2812,6 +5151,66 @@
          "fixed": 3.635,
          "draft": 1.716,
          "pp_hops": 0.0
+        }
+       }
+      },
+      "ACEG": {
+       "tok_per_tbs": 1090.12,
+       "ev": {
+        "batch": 393.4496381182147,
+        "draft": 3,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 5.627,
+         "expert": 18.483,
+         "attn": 19.215,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 1.736,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ADEG": {
+       "tok_per_tbs": 921.42,
+       "ev": {
+        "batch": 393.4496381182147,
+        "draft": 3,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 5.627,
+         "expert": 22.711,
+         "attn": 23.611,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 2.028,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCDE": {
+       "tok_per_tbs": 539.81,
+       "ev": {
+        "batch": 440.8522997779945,
+        "draft": 1,
+        "ep": 1,
+        "width": 2,
+        "attn_tp": 2,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 5.91,
+         "expert": 11.376,
+         "attn": 10.987,
+         "comm": 4.248,
+         "fixed": 5.598,
+         "draft": 2.347,
+         "pp_hops": 0.043
         }
        }
       },
@@ -2835,6 +5234,86 @@
         }
        }
       },
+      "BCEG": {
+       "tok_per_tbs": 645.79,
+       "ev": {
+        "batch": 297.5823087083842,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 7.979,
+         "expert": 18.483,
+         "attn": 14.833,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 0.784,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BDEG": {
+       "tok_per_tbs": 542.44,
+       "ev": {
+        "batch": 499.910514385277,
+        "draft": 1,
+        "ep": 1,
+        "width": 2,
+        "attn_tp": 2,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 6.702,
+         "expert": 12.9,
+         "attn": 15.0,
+         "comm": 4.818,
+         "fixed": 5.598,
+         "draft": 0.696,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CDEG": {
+       "tok_per_tbs": 645.79,
+       "ev": {
+        "batch": 297.5823087083842,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 7.979,
+         "expert": 18.483,
+         "attn": 14.833,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 0.784,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCDE": {
+       "tok_per_tbs": 729.68,
+       "ev": {
+        "batch": 862.9150812950749,
+        "draft": 2,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 2.314,
+         "expert": 4.621,
+         "attn": 10.536,
+         "comm": 6.314,
+         "fixed": 10.502,
+         "draft": 1.629,
+         "pp_hops": 0.014
+        }
+       }
+      },
       "ABCDG": {
        "tok_per_tbs": 974.91,
        "ev": {
@@ -2854,12 +5333,112 @@
          "pp_hops": 0.0
         }
        }
+      },
+      "ABCEG": {
+       "tok_per_tbs": 1090.12,
+       "ev": {
+        "batch": 393.4496381182147,
+        "draft": 3,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 5.627,
+         "expert": 18.483,
+         "attn": 19.215,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 1.736,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABDEG": {
+       "tok_per_tbs": 927.03,
+       "ev": {
+        "batch": 854.3490158607244,
+        "draft": 3,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 6.109,
+         "expert": 11.758,
+         "attn": 25.635,
+         "comm": 6.151,
+         "fixed": 10.502,
+         "draft": 2.017,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ACDEG": {
+       "tok_per_tbs": 1090.12,
+       "ev": {
+        "batch": 393.4496381182147,
+        "draft": 3,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 5.627,
+         "expert": 18.483,
+         "attn": 19.215,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 1.736,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCDEG": {
+       "tok_per_tbs": 645.79,
+       "ev": {
+        "batch": 297.5823087083842,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 7.979,
+         "expert": 18.483,
+         "attn": 14.833,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 0.784,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCDEG": {
+       "tok_per_tbs": 1090.12,
+       "ev": {
+        "batch": 393.4496381182147,
+        "draft": 3,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 5.627,
+         "expert": 18.483,
+         "attn": 19.215,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 1.736,
+         "pp_hops": 0.0
+        }
+       }
       }
      }
     },
     "qwen3_chat": {
      "chassis_tok_per_tbs": 471.6,
-     "all_swapped_tok_per_tbs": 2091.68,
+     "all_swapped_tok_per_tbs": 2210.06,
      "b300_model_tok_per_tbs": 1423.17,
      "b300_model_layout": {
       "tp": 2,
@@ -2876,49 +5455,53 @@
        "draft": 2.105
       }
      },
-     "closure_ratio": 1.4697,
+     "closure_ratio": 1.5529,
      "closure_pass": false,
      "shapley_log": {
-      "A": 0.5897,
-      "B": 0.0,
-      "C": 0.1046,
-      "D": 0.004,
-      "G": 0.7913
+      "A": 0.6523,
+      "B": 0.007,
+      "C": 0.1205,
+      "D": 0.003,
+      "E": 0.2483,
+      "G": 0.5135
      },
-     "residual_log": -0.3851,
+     "residual_log": -0.4401,
      "factor": {
-      "A": 1.803,
-      "B": 1.0,
-      "C": 1.11,
-      "D": 1.004,
-      "G": 2.206,
-      "residual": 0.68
+      "A": 1.92,
+      "B": 1.007,
+      "C": 1.128,
+      "D": 1.003,
+      "E": 1.282,
+      "G": 1.671,
+      "residual": 0.644
      },
      "by_reference": {
       "r1_end": {
        "b300_reference_tok_per_tbs": 2200.22,
        "gap_factor": 4.665,
        "shares": {
-        "A": 0.3829,
-        "B": 0.0,
-        "C": 0.0679,
-        "D": 0.0026,
-        "G": 0.5138,
+        "A": 0.4236,
+        "B": 0.0046,
+        "C": 0.0782,
+        "D": 0.0019,
+        "E": 0.1612,
+        "G": 0.3334,
         "F": 0.2829,
-        "residual": -0.25
+        "residual": -0.2858
        }
       },
       "qwen_end": {
        "b300_reference_tok_per_tbs": 1886.55,
        "gap_factor": 4.0,
        "shares": {
-        "A": 0.4254,
-        "B": 0.0,
-        "C": 0.0754,
-        "D": 0.0029,
-        "G": 0.5708,
+        "A": 0.4705,
+        "B": 0.0051,
+        "C": 0.0869,
+        "D": 0.0021,
+        "E": 0.1791,
+        "G": 0.3704,
         "F": 0.2033,
-        "residual": -0.2778
+        "residual": -0.3175
        }
       }
      },
@@ -2927,6 +5510,7 @@
       "B": 1.0,
       "C": 1.027,
       "D": 1.009,
+      "E": 1.283,
       "G": 1.597
      },
      "combos": {
@@ -3030,6 +5614,26 @@
         }
        }
       },
+      "E": {
+       "tok_per_tbs": 604.83,
+       "ev": {
+        "batch": 557.4136044195352,
+        "draft": 1,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.473,
+         "expert": 14.384,
+         "attn": 6.329,
+         "comm": 4.045,
+         "fixed": 10.502,
+         "draft": 2.76,
+         "pp_hops": 0.043
+        }
+       }
+      },
       "G": {
        "tok_per_tbs": 753.34,
        "ev": {
@@ -3110,6 +5714,26 @@
         }
        }
       },
+      "AE": {
+       "tok_per_tbs": 1249.54,
+       "ev": {
+        "batch": 569.4843108935838,
+        "draft": 2,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 6.108,
+         "expert": 22.711,
+         "attn": 12.932,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 9.9,
+         "pp_hops": 0.1
+        }
+       }
+      },
       "AG": {
        "tok_per_tbs": 1793.24,
        "ev": {
@@ -3170,6 +5794,26 @@
         }
        }
       },
+      "BE": {
+       "tok_per_tbs": 672.04,
+       "ev": {
+        "batch": 619.3478346122675,
+        "draft": 1,
+        "ep": 1,
+        "width": 2,
+        "attn_tp": 2,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 8.304,
+         "expert": 15.983,
+         "attn": 7.032,
+         "comm": 5.969,
+         "fixed": 5.598,
+         "draft": 2.787,
+         "pp_hops": 0.043
+        }
+       }
+      },
       "BG": {
        "tok_per_tbs": 753.34,
        "ev": {
@@ -3210,6 +5854,26 @@
         }
        }
       },
+      "CE": {
+       "tok_per_tbs": 795.07,
+       "ev": {
+        "batch": 366.367306659953,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 9.824,
+         "expert": 18.909,
+         "attn": 6.91,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 6.336,
+         "pp_hops": 0.1
+        }
+       }
+      },
       "CG": {
        "tok_per_tbs": 918.5,
        "ev": {
@@ -3230,6 +5894,26 @@
         }
        }
       },
+      "DE": {
+       "tok_per_tbs": 607.98,
+       "ev": {
+        "batch": 560.3180869215062,
+        "draft": 1,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 7.512,
+         "expert": 14.459,
+         "attn": 6.362,
+         "comm": 4.066,
+         "fixed": 10.502,
+         "draft": 2.77,
+         "pp_hops": 0.043
+        }
+       }
+      },
       "DG": {
        "tok_per_tbs": 753.34,
        "ev": {
@@ -3246,6 +5930,26 @@
          "comm": 0.0,
          "fixed": 3.635,
          "draft": 1.707,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "EG": {
+       "tok_per_tbs": 810.84,
+       "ev": {
+        "batch": 373.63700579908175,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 10.019,
+         "expert": 22.711,
+         "attn": 8.485,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 0.865,
          "pp_hops": 0.0
         }
        }
@@ -3290,6 +5994,26 @@
         }
        }
       },
+      "ABE": {
+       "tok_per_tbs": 1318.21,
+       "ev": {
+        "batch": 1130.8779786819616,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 6.065,
+         "expert": 11.673,
+         "attn": 12.84,
+         "comm": 6.106,
+         "fixed": 10.502,
+         "draft": 4.722,
+         "pp_hops": 0.043
+        }
+       }
+      },
       "ABG": {
        "tok_per_tbs": 1793.24,
        "ev": {
@@ -3330,6 +6054,26 @@
         }
        }
       },
+      "ACE": {
+       "tok_per_tbs": 1453.28,
+       "ev": {
+        "batch": 569.4843108935838,
+        "draft": 2,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 6.108,
+         "expert": 18.483,
+         "attn": 10.525,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 8.771,
+         "pp_hops": 0.1
+        }
+       }
+      },
       "ACG": {
        "tok_per_tbs": 2091.68,
        "ev": {
@@ -3350,6 +6094,26 @@
         }
        }
       },
+      "ADE": {
+       "tok_per_tbs": 1249.54,
+       "ev": {
+        "batch": 569.4843108935838,
+        "draft": 2,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 6.108,
+         "expert": 22.711,
+         "attn": 12.932,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 9.9,
+         "pp_hops": 0.1
+        }
+       }
+      },
       "ADG": {
        "tok_per_tbs": 1793.24,
        "ev": {
@@ -3366,6 +6130,26 @@
          "comm": 0.0,
          "fixed": 3.635,
          "draft": 2.405,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "AEG": {
+       "tok_per_tbs": 1887.99,
+       "ev": {
+        "batch": 869.9847793513159,
+        "draft": 3,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 12.441,
+         "expert": 23.947,
+         "attn": 19.756,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 2.392,
          "pp_hops": 0.0
         }
        }
@@ -3390,6 +6174,26 @@
         }
        }
       },
+      "BCE": {
+       "tok_per_tbs": 795.07,
+       "ev": {
+        "batch": 366.367306659953,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 9.824,
+         "expert": 18.909,
+         "attn": 6.91,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 6.336,
+         "pp_hops": 0.1
+        }
+       }
+      },
       "BCG": {
        "tok_per_tbs": 918.5,
        "ev": {
@@ -3407,6 +6211,26 @@
          "fixed": 3.635,
          "draft": 0.903,
          "pp_hops": 0.0
+        }
+       }
+      },
+      "BDE": {
+       "tok_per_tbs": 672.04,
+       "ev": {
+        "batch": 619.3478346122675,
+        "draft": 1,
+        "ep": 1,
+        "width": 2,
+        "attn_tp": 2,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 8.304,
+         "expert": 15.983,
+         "attn": 7.032,
+         "comm": 5.969,
+         "fixed": 5.598,
+         "draft": 2.787,
+         "pp_hops": 0.043
         }
        }
       },
@@ -3430,6 +6254,46 @@
         }
        }
       },
+      "BEG": {
+       "tok_per_tbs": 810.84,
+       "ev": {
+        "batch": 373.63700579908175,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 10.019,
+         "expert": 22.711,
+         "attn": 8.485,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 0.865,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CDE": {
+       "tok_per_tbs": 795.07,
+       "ev": {
+        "batch": 366.367306659953,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 9.824,
+         "expert": 18.909,
+         "attn": 6.91,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 6.336,
+         "pp_hops": 0.1
+        }
+       }
+      },
       "CDG": {
        "tok_per_tbs": 918.5,
        "ev": {
@@ -3446,6 +6310,46 @@
          "comm": 0.0,
          "fixed": 3.635,
          "draft": 0.903,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CEG": {
+       "tok_per_tbs": 919.04,
+       "ev": {
+        "batch": 423.49482225152803,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 11.356,
+         "expert": 21.857,
+         "attn": 7.988,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 0.879,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "DEG": {
+       "tok_per_tbs": 810.84,
+       "ev": {
+        "batch": 373.63700579908175,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 10.019,
+         "expert": 22.711,
+         "attn": 8.485,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 0.865,
          "pp_hops": 0.0
         }
        }
@@ -3470,6 +6374,26 @@
         }
        }
       },
+      "ABCE": {
+       "tok_per_tbs": 1453.28,
+       "ev": {
+        "batch": 569.4843108935838,
+        "draft": 2,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 6.108,
+         "expert": 18.483,
+         "attn": 10.525,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 8.771,
+         "pp_hops": 0.1
+        }
+       }
+      },
       "ABCG": {
        "tok_per_tbs": 2091.68,
        "ev": {
@@ -3487,6 +6411,26 @@
          "fixed": 3.635,
          "draft": 1.506,
          "pp_hops": 0.0
+        }
+       }
+      },
+      "ABDE": {
+       "tok_per_tbs": 1322.72,
+       "ev": {
+        "batch": 1130.8779786819616,
+        "draft": 2,
+        "ep": 2,
+        "width": 2,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 6.065,
+         "expert": 11.673,
+         "attn": 12.84,
+         "comm": 6.106,
+         "fixed": 10.502,
+         "draft": 4.722,
+         "pp_hops": 0.043
         }
        }
       },
@@ -3510,6 +6454,46 @@
         }
        }
       },
+      "ABEG": {
+       "tok_per_tbs": 1887.99,
+       "ev": {
+        "batch": 869.9847793513159,
+        "draft": 3,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 12.441,
+         "expert": 23.947,
+         "attn": 19.756,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 2.392,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ACDE": {
+       "tok_per_tbs": 1453.28,
+       "ev": {
+        "batch": 569.4843108935838,
+        "draft": 2,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 6.108,
+         "expert": 18.483,
+         "attn": 10.525,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 8.771,
+         "pp_hops": 0.1
+        }
+       }
+      },
       "ACDG": {
        "tok_per_tbs": 2091.68,
        "ev": {
@@ -3527,6 +6511,66 @@
          "fixed": 3.635,
          "draft": 1.506,
          "pp_hops": 0.0
+        }
+       }
+      },
+      "ACEG": {
+       "tok_per_tbs": 2210.06,
+       "ev": {
+        "batch": 1016.5009738994936,
+        "draft": 2,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 10.903,
+         "expert": 20.985,
+         "attn": 18.786,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 1.588,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ADEG": {
+       "tok_per_tbs": 1887.99,
+       "ev": {
+        "batch": 869.9847793513159,
+        "draft": 3,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 12.441,
+         "expert": 23.947,
+         "attn": 19.756,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 2.392,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCDE": {
+       "tok_per_tbs": 795.07,
+       "ev": {
+        "batch": 366.367306659953,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 9.824,
+         "expert": 18.909,
+         "attn": 6.91,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 6.336,
+         "pp_hops": 0.1
         }
        }
       },
@@ -3550,6 +6594,86 @@
         }
        }
       },
+      "BCEG": {
+       "tok_per_tbs": 919.04,
+       "ev": {
+        "batch": 423.49482225152803,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 11.356,
+         "expert": 21.857,
+         "attn": 7.988,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 0.879,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BDEG": {
+       "tok_per_tbs": 810.84,
+       "ev": {
+        "batch": 373.63700579908175,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 10.019,
+         "expert": 22.711,
+         "attn": 8.485,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 0.865,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CDEG": {
+       "tok_per_tbs": 919.04,
+       "ev": {
+        "batch": 423.49482225152803,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 11.356,
+         "expert": 21.857,
+         "attn": 7.988,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 0.879,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCDE": {
+       "tok_per_tbs": 1453.28,
+       "ev": {
+        "batch": 569.4843108935838,
+        "draft": 2,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 6.108,
+         "expert": 18.483,
+         "attn": 10.525,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 8.771,
+         "pp_hops": 0.1
+        }
+       }
+      },
       "ABCDG": {
        "tok_per_tbs": 2091.68,
        "ev": {
@@ -3569,12 +6693,112 @@
          "pp_hops": 0.0
         }
        }
+      },
+      "ABCEG": {
+       "tok_per_tbs": 2210.06,
+       "ev": {
+        "batch": 1016.5009738994936,
+        "draft": 2,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 10.903,
+         "expert": 20.985,
+         "attn": 18.786,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 1.588,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABDEG": {
+       "tok_per_tbs": 1887.99,
+       "ev": {
+        "batch": 869.9847793513159,
+        "draft": 3,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 12.441,
+         "expert": 23.947,
+         "attn": 19.756,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 2.392,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ACDEG": {
+       "tok_per_tbs": 2210.06,
+       "ev": {
+        "batch": 1016.5009738994936,
+        "draft": 2,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 10.903,
+         "expert": 20.985,
+         "attn": 18.786,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 1.588,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCDEG": {
+       "tok_per_tbs": 919.04,
+       "ev": {
+        "batch": 423.49482225152803,
+        "draft": 1,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 11.356,
+         "expert": 21.857,
+         "attn": 7.988,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 0.879,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCDEG": {
+       "tok_per_tbs": 2210.06,
+       "ev": {
+        "batch": 1016.5009738994936,
+        "draft": 2,
+        "ep": 1,
+        "width": 1,
+        "attn_tp": 1,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 10.903,
+         "expert": 20.985,
+         "attn": 18.786,
+         "comm": 0.0,
+         "fixed": 3.635,
+         "draft": 1.588,
+         "pp_hops": 0.0
+        }
+       }
       }
      }
     },
     "r1": {
      "chassis_tok_per_tbs": 114.02,
-     "all_swapped_tok_per_tbs": 353.04,
+     "all_swapped_tok_per_tbs": 516.13,
      "b300_model_tok_per_tbs": 457.71,
      "b300_model_layout": {
       "tp": 8,
@@ -3591,36 +6815,39 @@
        "draft": 0.87
       }
      },
-     "closure_ratio": 0.7713,
+     "closure_ratio": 1.1276,
      "closure_pass": false,
      "shapley_log": {
-      "A": 0.9734,
-      "B": 0.0,
-      "C": 0.0311,
-      "D": 0.1226,
-      "G": 0.0031
+      "A": 1.0656,
+      "B": 0.0681,
+      "C": 0.0322,
+      "D": 0.1098,
+      "E": 0.2309,
+      "G": 0.0034
      },
-     "residual_log": 0.2597,
+     "residual_log": -0.1201,
      "factor": {
-      "A": 2.647,
-      "B": 1.0,
-      "C": 1.032,
-      "D": 1.13,
+      "A": 2.903,
+      "B": 1.07,
+      "C": 1.033,
+      "D": 1.116,
+      "E": 1.26,
       "G": 1.003,
-      "residual": 1.296
+      "residual": 0.887
      },
      "by_reference": {
       "measured": {
        "b300_reference_tok_per_tbs": 707.62,
        "gap_factor": 6.206,
        "shares": {
-        "A": 0.5332,
-        "B": 0.0,
-        "C": 0.017,
-        "D": 0.0671,
-        "G": 0.0017,
+        "A": 0.5837,
+        "B": 0.0373,
+        "C": 0.0177,
+        "D": 0.0601,
+        "E": 0.1265,
+        "G": 0.0019,
         "F": 0.2387,
-        "residual": 0.1422
+        "residual": -0.0658
        }
       }
      },
@@ -3629,6 +6856,7 @@
       "B": 1.0,
       "C": 1.03,
       "D": 1.202,
+      "E": 1.113,
       "G": 1.0
      },
      "combos": {
@@ -3732,6 +6960,26 @@
         }
        }
       },
+      "E": {
+       "tok_per_tbs": 126.94,
+       "ev": {
+        "batch": 228.10954655560616,
+        "draft": 1,
+        "ep": 1,
+        "width": 4,
+        "attn_tp": 4,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 3.357,
+         "expert": 9.196,
+         "attn": 21.892,
+         "comm": 7.549,
+         "fixed": 4.979,
+         "draft": 0.614,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "G": {
        "tok_per_tbs": 114.02,
        "ev": {
@@ -3812,6 +7060,26 @@
         }
        }
       },
+      "AE": {
+       "tok_per_tbs": 398.29,
+       "ev": {
+        "batch": 734.1272455575072,
+        "draft": 1,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 2.881,
+         "expert": 9.196,
+         "attn": 18.788,
+         "comm": 6.659,
+         "fixed": 9.04,
+         "draft": 0.736,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "AG": {
        "tok_per_tbs": 317.67,
        "ev": {
@@ -3872,6 +7140,26 @@
         }
        }
       },
+      "BE": {
+       "tok_per_tbs": 142.36,
+       "ev": {
+        "batch": 262.3965100404437,
+        "draft": 1,
+        "ep": 1,
+        "width": 4,
+        "attn_tp": 4,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 3.862,
+         "expert": 9.196,
+         "attn": 25.182,
+         "comm": 4.308,
+         "fixed": 4.979,
+         "draft": 1.269,
+         "pp_hops": 0.014
+        }
+       }
+      },
       "BG": {
        "tok_per_tbs": 114.02,
        "ev": {
@@ -3912,6 +7200,26 @@
         }
        }
       },
+      "CE": {
+       "tok_per_tbs": 132.48,
+       "ev": {
+        "batch": 244.19249833393573,
+        "draft": 1,
+        "ep": 1,
+        "width": 4,
+        "attn_tp": 4,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 3.594,
+         "expert": 7.484,
+         "attn": 23.435,
+         "comm": 8.081,
+         "fixed": 4.979,
+         "draft": 1.222,
+         "pp_hops": 0.014
+        }
+       }
+      },
       "CG": {
        "tok_per_tbs": 117.42,
        "ev": {
@@ -3932,6 +7240,26 @@
         }
        }
       },
+      "DE": {
+       "tok_per_tbs": 148.26,
+       "ev": {
+        "batch": 546.5493270807724,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.022,
+         "expert": 4.598,
+         "attn": 26.226,
+         "comm": 4.219,
+         "fixed": 9.04,
+         "draft": 0.705,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "DG": {
        "tok_per_tbs": 137.01,
        "ev": {
@@ -3948,6 +7276,26 @@
          "comm": 6.399,
          "fixed": 9.04,
          "draft": 0.73,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "EG": {
+       "tok_per_tbs": 128.32,
+       "ev": {
+        "batch": 236.51708198291456,
+        "draft": 1,
+        "ep": 1,
+        "width": 4,
+        "attn_tp": 4,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 3.481,
+         "expert": 9.196,
+         "attn": 22.699,
+         "comm": 7.827,
+         "fixed": 4.979,
+         "draft": 0.628,
          "pp_hops": 0.0
         }
        }
@@ -3992,6 +7340,26 @@
         }
        }
       },
+      "ABE": {
+       "tok_per_tbs": 472.62,
+       "ev": {
+        "batch": 1742.2762133902797,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.419,
+         "expert": 4.598,
+         "attn": 22.294,
+         "comm": 6.671,
+         "fixed": 9.04,
+         "draft": 0.686,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ABG": {
        "tok_per_tbs": 317.67,
        "ev": {
@@ -4032,6 +7400,26 @@
         }
        }
       },
+      "ACE": {
+       "tok_per_tbs": 417.66,
+       "ev": {
+        "batch": 753.8595584142886,
+        "draft": 1,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 2.959,
+         "expert": 7.484,
+         "attn": 19.293,
+         "comm": 6.838,
+         "fixed": 9.04,
+         "draft": 0.673,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ACG": {
        "tok_per_tbs": 335.68,
        "ev": {
@@ -4048,6 +7436,26 @@
          "comm": 8.084,
          "fixed": 9.04,
          "draft": 0.742,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ADE": {
+       "tok_per_tbs": 415.96,
+       "ev": {
+        "batch": 1533.386538090087,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.009,
+         "expert": 4.598,
+         "attn": 19.621,
+         "comm": 11.836,
+         "fixed": 9.04,
+         "draft": 0.706,
          "pp_hops": 0.0
         }
        }
@@ -4072,6 +7480,26 @@
         }
        }
       },
+      "AEG": {
+       "tok_per_tbs": 398.29,
+       "ev": {
+        "batch": 734.1272442570696,
+        "draft": 1,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 2.881,
+         "expert": 9.196,
+         "attn": 18.788,
+         "comm": 6.659,
+         "fixed": 9.04,
+         "draft": 0.736,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "BCD": {
        "tok_per_tbs": 140.7,
        "ev": {
@@ -4092,6 +7520,26 @@
         }
        }
       },
+      "BCE": {
+       "tok_per_tbs": 149.74,
+       "ev": {
+        "batch": 276.0078586930581,
+        "draft": 1,
+        "ep": 1,
+        "width": 4,
+        "attn_tp": 4,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 4.062,
+         "expert": 7.484,
+         "attn": 26.489,
+         "comm": 4.531,
+         "fixed": 4.979,
+         "draft": 1.251,
+         "pp_hops": 0.014
+        }
+       }
+      },
       "BCG": {
        "tok_per_tbs": 117.42,
        "ev": {
@@ -4108,6 +7556,26 @@
          "comm": 5.51,
          "fixed": 9.04,
          "draft": 0.634,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BDE": {
+       "tok_per_tbs": 158.0,
+       "ev": {
+        "batch": 582.4646178010474,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.286,
+         "expert": 4.598,
+         "attn": 27.95,
+         "comm": 2.23,
+         "fixed": 9.04,
+         "draft": 0.706,
          "pp_hops": 0.0
         }
        }
@@ -4132,6 +7600,46 @@
         }
        }
       },
+      "BEG": {
+       "tok_per_tbs": 145.1,
+       "ev": {
+        "batch": 267.4412009341196,
+        "draft": 1,
+        "ep": 1,
+        "width": 4,
+        "attn_tp": 4,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 3.936,
+         "expert": 9.196,
+         "attn": 25.667,
+         "comm": 4.39,
+         "fixed": 4.979,
+         "draft": 0.642,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CDE": {
+       "tok_per_tbs": 152.12,
+       "ev": {
+        "batch": 560.7732567651009,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.127,
+         "expert": 3.742,
+         "attn": 26.909,
+         "comm": 4.328,
+         "fixed": 9.04,
+         "draft": 0.664,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "CDG": {
        "tok_per_tbs": 140.7,
        "ev": {
@@ -4148,6 +7656,46 @@
          "comm": 6.566,
          "fixed": 9.04,
          "draft": 0.684,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CEG": {
+       "tok_per_tbs": 134.82,
+       "ev": {
+        "batch": 248.49220139259984,
+        "draft": 1,
+        "ep": 1,
+        "width": 4,
+        "attn_tp": 4,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 3.657,
+         "expert": 7.484,
+         "attn": 23.848,
+         "comm": 8.224,
+         "fixed": 4.979,
+         "draft": 0.618,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "DEG": {
+       "tok_per_tbs": 148.26,
+       "ev": {
+        "batch": 546.5493277419466,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.022,
+         "expert": 4.598,
+         "attn": 26.226,
+         "comm": 4.219,
+         "fixed": 9.04,
+         "draft": 0.705,
          "pp_hops": 0.0
         }
        }
@@ -4172,6 +7720,26 @@
         }
        }
       },
+      "ABCE": {
+       "tok_per_tbs": 485.71,
+       "ev": {
+        "batch": 1790.5391620867445,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.514,
+         "expert": 3.742,
+         "attn": 22.912,
+         "comm": 6.855,
+         "fixed": 9.04,
+         "draft": 0.645,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ABCG": {
        "tok_per_tbs": 335.68,
        "ev": {
@@ -4188,6 +7756,26 @@
          "comm": 8.084,
          "fixed": 9.04,
          "draft": 0.742,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABDE": {
+       "tok_per_tbs": 503.04,
+       "ev": {
+        "batch": 1854.4090032251465,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.639,
+         "expert": 4.598,
+         "attn": 23.729,
+         "comm": 7.1,
+         "fixed": 9.04,
+         "draft": 0.704,
          "pp_hops": 0.0
         }
        }
@@ -4212,6 +7800,46 @@
         }
        }
       },
+      "ABEG": {
+       "tok_per_tbs": 472.62,
+       "ev": {
+        "batch": 1742.2762051733807,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.419,
+         "expert": 4.598,
+         "attn": 22.294,
+         "comm": 6.671,
+         "fixed": 9.04,
+         "draft": 0.686,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ACDE": {
+       "tok_per_tbs": 434.37,
+       "ev": {
+        "batch": 800.6287591010038,
+        "draft": 1,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.142,
+         "expert": 7.484,
+         "attn": 20.49,
+         "comm": 7.262,
+         "fixed": 9.04,
+         "draft": 1.378,
+         "pp_hops": 0.014
+        }
+       }
+      },
       "ACDG": {
        "tok_per_tbs": 353.04,
        "ev": {
@@ -4228,6 +7856,66 @@
          "comm": 8.497,
          "fixed": 9.04,
          "draft": 0.752,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ACEG": {
+       "tok_per_tbs": 423.12,
+       "ev": {
+        "batch": 779.8928993812781,
+        "draft": 1,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.061,
+         "expert": 7.484,
+         "attn": 19.959,
+         "comm": 7.074,
+         "fixed": 9.04,
+         "draft": 0.682,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ADEG": {
+       "tok_per_tbs": 419.37,
+       "ev": {
+        "batch": 772.9752696283479,
+        "draft": 1,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.034,
+         "expert": 9.196,
+         "attn": 19.782,
+         "comm": 7.011,
+         "fixed": 9.04,
+         "draft": 0.747,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCDE": {
+       "tok_per_tbs": 162.12,
+       "ev": {
+        "batch": 597.6232402010244,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.398,
+         "expert": 3.742,
+         "attn": 28.677,
+         "comm": 2.288,
+         "fixed": 9.04,
+         "draft": 0.665,
          "pp_hops": 0.0
         }
        }
@@ -4252,6 +7940,86 @@
         }
        }
       },
+      "BCEG": {
+       "tok_per_tbs": 152.44,
+       "ev": {
+        "batch": 280.98225575974493,
+        "draft": 1,
+        "ep": 1,
+        "width": 4,
+        "attn_tp": 4,
+        "dpattn": false,
+        "ms": {
+         "nonexpert": 4.135,
+         "expert": 7.484,
+         "attn": 26.966,
+         "comm": 4.613,
+         "fixed": 4.979,
+         "draft": 0.633,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BDEG": {
+       "tok_per_tbs": 158.0,
+       "ev": {
+        "batch": 582.4646131007933,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.286,
+         "expert": 4.598,
+         "attn": 27.95,
+         "comm": 2.23,
+         "fixed": 9.04,
+         "draft": 0.706,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "CDEG": {
+       "tok_per_tbs": 152.12,
+       "ev": {
+        "batch": 560.7732572075963,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.127,
+         "expert": 3.742,
+         "attn": 26.909,
+         "comm": 4.328,
+         "fixed": 9.04,
+         "draft": 0.664,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCDE": {
+       "tok_per_tbs": 516.13,
+       "ev": {
+        "batch": 1902.6699387070096,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.734,
+         "expert": 3.742,
+         "attn": 24.347,
+         "comm": 7.285,
+         "fixed": 9.04,
+         "draft": 0.663,
+         "pp_hops": 0.0
+        }
+       }
+      },
       "ABCDG": {
        "tok_per_tbs": 353.04,
        "ev": {
@@ -4268,6 +8036,106 @@
          "comm": 8.497,
          "fixed": 9.04,
          "draft": 0.752,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCEG": {
+       "tok_per_tbs": 485.71,
+       "ev": {
+        "batch": 1790.539153924714,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.514,
+         "expert": 3.742,
+         "attn": 22.912,
+         "comm": 6.855,
+         "fixed": 9.04,
+         "draft": 0.645,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABDEG": {
+       "tok_per_tbs": 503.04,
+       "ev": {
+        "batch": 1854.4090046331144,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.639,
+         "expert": 4.598,
+         "attn": 23.729,
+         "comm": 7.1,
+         "fixed": 9.04,
+         "draft": 0.704,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ACDEG": {
+       "tok_per_tbs": 444.17,
+       "ev": {
+        "batch": 818.6963781802401,
+        "draft": 1,
+        "ep": 4,
+        "width": 4,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.213,
+         "expert": 7.484,
+         "attn": 20.952,
+         "comm": 7.426,
+         "fixed": 9.04,
+         "draft": 0.695,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "BCDEG": {
+       "tok_per_tbs": 162.12,
+       "ev": {
+        "batch": 597.6232389329828,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 4.398,
+         "expert": 3.742,
+         "attn": 28.677,
+         "comm": 2.288,
+         "fixed": 9.04,
+         "draft": 0.665,
+         "pp_hops": 0.0
+        }
+       }
+      },
+      "ABCDEG": {
+       "tok_per_tbs": 516.13,
+       "ev": {
+        "batch": 1902.6699381133467,
+        "draft": 1,
+        "ep": 8,
+        "width": 8,
+        "attn_tp": 1,
+        "dpattn": true,
+        "ms": {
+         "nonexpert": 3.734,
+         "expert": 3.742,
+         "attn": 24.347,
+         "comm": 7.285,
+         "fixed": 9.04,
+         "draft": 0.663,
          "pp_hops": 0.0
         }
        }

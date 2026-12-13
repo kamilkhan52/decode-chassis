@@ -20,9 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 OUT = ROOT / "results" / "EXP68"
-TERMS = "ABCDG"   # E (9 -> 8 chips) dropped: the torus model admits no 8-chip layout (deviation, see note)
+TERMS = "ABCDEG"
 NAMES = {"A": "compute per byte", "B": "fabric bandwidth per byte", "C": "memory efficiency",
-         "D": "busiest-group serving charge", "E": "8 chips instead of 9", "G": "memory capacity per TB/s",
+         "D": "busiest-group serving charge", "E": "8 chips on a switch instead of 9 on a torus", "G": "memory capacity per TB/s",
          "F": "GPU measured / model"}
 # (key, model, precision, isl, osl, tok/s per user, alpha or None for the evaluator default, measured/model factors)
 CASES = [("qwen3_coding", "qwen3_235b", "fp8", 5836, 796, 35, 0.6, {"r1_end": 1.546, "qwen_end": 1.3256}),
@@ -55,6 +55,7 @@ def variant(E, g, b0, I, on: frozenset):
             if f in dev:
                 dev[f] = dev[f] * k
         dev["nvl_domain"] = 8
+        dev.pop("fabric", None)       # 8 chips on a switch, as the B300 (and EXP42's E); bundles chip count and topology
         b["design"] = replace(b["design"], chips=8)
     b["device"] = dev
     scen, tau, cf, em = E.SETTING

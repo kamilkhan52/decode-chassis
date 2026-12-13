@@ -51,7 +51,7 @@ residual.
 Budget: under 0.2 CPU-hour on the Mac, single process. Script `tools/exp68_decompose.py` → `results/EXP68/analysis.json`. No
 pricing follow-up in this experiment (that would be the speculation-aware search's job).
 
-## Result (2026-12-13 01:05 PT) [model]
+## Result (2026-12-13 01:04 PT) [model]
 
 Run: `python3 -B tools/exp68_decompose.py` → `results/EXP68/analysis.json` (3 s); post-hoc diagnostic
 `tools/exp68_scale_diag.py` → `results/EXP68/scale_diag.json`.
@@ -101,3 +101,46 @@ Reading against the preregistration:
 - Prior (HBM4: A 25–40 %, G 15–25 %, F 20–30 %) was right on A and F and low on G; for HBM3E the residual was not anticipated.
 
 Compute < 0.01 CPU-h, 0 GPU. No review yet.
+
+## After the fresh review (2026-12-13 01:09 PT; Opus 5.5, "stands with changes"; applied — replaces the readings above)
+
+Review findings: (1) term E was implementable: it returned zero because the 9-chip torus object stayed in the device; E is now
+"8 chips on a switch" (bundles chip count and topology, as EXP42's E), and all 64 combinations were rerun; (2) the full G swap gives
+each HBM4 chip 480 GB (envelope 7 × 36 GB = 252 GB), so Qwen3 runs as nine one-chip replicas with no exchange: G's large factor
+measures that layout jump, not KV room for speculation; (3) HBM4's closure overshoot comes from per-chip size, not total bandwidth;
+(4) the memory-efficiency point is not new (EXP43 scored HBM at the reference 0.62 and also reported it at the B300's fitted 0.762),
+and 0.762 is a fitted value that absorbs other B300-model errors, so it is an upper-bound sensitivity; (5) the chat layouts differ
+(B300 groups of 2 at draft depth 3); (6) HBM4 shares exceed 100 % because of the negative residual; (7) the preregistered "A with
+drafts but not without" test was unreported. Checks: `tools/exp68_checks.py` → `results/EXP68/checks.json`.
+
+**Rerun with six terms** (`results/EXP68/analysis.json`). HBM3E closure now passes ±10 % (1.09 coding, 1.06 chat, 1.03 R1); HBM4
+still overshoots (1.28, 1.55, 1.13) because of the G layout jump. Qwen3 coding, R1 end, factor (share):
+
+| term | HBM3E | HBM4 |
+|---|---|---|
+| A compute per byte | 1.14 (13 %) | 1.44 (26 %) |
+| B fabric per byte | 1.02 (2 %) | 1.02 (1 %) |
+| C memory efficiency 0.62 → 0.76 (upper bound) | 1.19 (17 %) | 1.14 (9 %) |
+| D busiest-group charge | 1.03 (3 %) | 1.01 (1 %) |
+| E 8 chips on a switch instead of 9 on a torus | 1.33 (28 %) | 1.30 (19 %) |
+| G capacity to 33.5 GB per TB/s (HBM4: beyond its envelope) | 1.03 (3 %) | 1.56 (31 %, layout artefact) |
+| F GPU measured ÷ model | 1.55 (43 %) | 1.55 (31 %) |
+| residual | 0.91 (−9 %) | 0.78 (−17 %) |
+
+DeepSeek-R1: compute per byte dominates (A 1.68 HBM3E, 40 %; 2.90 HBM4, 58 %), then F (24–34 %), E 1.16–1.26, D 1.12–1.16.
+
+Checks: compute per byte matters because of speculation (A single swap on Qwen3: HBM3E 1.09–1.12 with drafts, 1.00 without; HBM4
+1.17–1.39 with, 1.04–1.17 without), which passes the preregistered test. Capacity inside the envelope (36 GB stacks: HBM4 252 GB,
+HBM3E 288 GB per chip): HBM4 coding ×1.18 alone and ×1.35 with A and C, chat ×1.00–1.04; HBM3E nil.
+
+**Readings (replace the earlier list):**
+- **HBM3E (closure passes):** the gap on Qwen3 is the GPU's measured software factor (43 %), nine chips on a torus against eight on
+  a switch (28 %: groups of 3 make each chip read a third more expert weights, and the torus exchange is slower), the memory
+  efficiency assumption (17 %, upper bound) and compute per byte under drafts (13 %). It is not short of capacity.
+- **HBM4:** compute per byte under drafts (×1.44) and chip count / topology (×1.30) are real; capacity matters only on coding and
+  only modestly inside the envelope (36 GB stacks ×1.18); the big G factor is an out-of-envelope one-chip-per-replica layout.
+- **For a speculation-aware search:** more compute per byte (above 150 for HBM4; HBM3E's 300 is near enough), a chip count with
+  group widths of 2, 4 or 8 or a switched fabric, and 36 GB stacks on coding-like traffic. Fabric bandwidth is never binding
+  (B ≤ 1.07); the torus costs hops, not bandwidth.
+- **Memory efficiency:** as EXP43 reported, scoring the chassis's HBM at the B300's fitted 0.76 instead of 0.62 is worth ×1.09–1.20
+  (HBM3E) and ×1.03–1.08 (HBM4) as a single swap; an upper-bound sensitivity, not a correction.

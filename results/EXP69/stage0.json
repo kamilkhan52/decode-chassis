@@ -4243,5 +4243,154 @@
     }
    }
   }
+ },
+ "table": {
+  "hbm3e": {
+   "v57_best": 0.909,
+   "v57_best_under_v58": 0.9154,
+   "v58_best": 0.9288,
+   "v58_best_design": {
+    "memory": "hbm3e",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24,
+    "units_per_chip": 8,
+    "serdes_lanes": 64,
+    "chips": 8,
+    "flop_per_byte": 300.0,
+    "fabric": "fullmesh_groups",
+    "logic_dies": 2
+   },
+   "v58_best_ratios": {
+    "deepseek_v3_35": 0.7455,
+    "qwen3_235b_35": 1.0271,
+    "llama31_70b_35": 1.0433,
+    "deepseek_v32_35_128k": 0.9314
+   },
+   "v58_best_gb_per_tbs": 23.4,
+   "v57_best_gb_per_tbs": 23.4,
+   "v58_best_price_usd": 134776
+  },
+  "hbm4": {
+   "v57_best": 0.9836,
+   "v57_best_under_v58": 0.7492,
+   "v58_best": 0.807,
+   "v58_best_design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24,
+    "units_per_chip": 6,
+    "serdes_lanes": 64,
+    "chips": 8,
+    "flop_per_byte": 200.0,
+    "fabric": "fullmesh_groups",
+    "logic_dies": 2
+   },
+   "v58_best_ratios": {
+    "deepseek_v3_35": 0.7097,
+    "qwen3_235b_35": 0.9829,
+    "llama31_70b_35": 0.9221,
+    "deepseek_v32_35_128k": 0.6595
+   },
+   "v58_best_gb_per_tbs": 11.7,
+   "v57_best_gb_per_tbs": 11.7,
+   "v58_best_price_usd": 166821
+  },
+  "gddr7_fanout": {
+   "v57_best": 0.7244,
+   "v57_best_under_v58": 0.7419,
+   "v58_best": 0.7419,
+   "v58_best_design": {
+    "memory": "gddr7_fanout",
+    "pin_rate_gbps": 28.0,
+    "capacity_gb_per_unit": 3,
+    "units_per_chip": 64,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 300.0,
+    "fabric": "torus2d",
+    "logic_dies": 2
+   },
+   "v58_best_ratios": {
+    "deepseek_v3_35": 0.5599,
+    "qwen3_235b_35": 0.7613,
+    "llama31_70b_35": 0.8759,
+    "deepseek_v32_35_128k": 0.8114
+   },
+   "v58_best_gb_per_tbs": 26.8,
+   "v57_best_gb_per_tbs": 26.8,
+   "v58_best_price_usd": 156713
+  },
+  "gddr7": {
+   "v57_best": 0.4414,
+   "v57_best_under_v58": 0.4653,
+   "v58_best": 0.4774,
+   "v58_best_design": {
+    "memory": "gddr7",
+    "pin_rate_gbps": 30.0,
+    "capacity_gb_per_unit": 4,
+    "units_per_chip": 16,
+    "serdes_lanes": 8,
+    "chips": 32,
+    "flop_per_byte": 350.0
+   },
+   "v58_best_ratios": {
+    "deepseek_v3_35": 0.3585,
+    "qwen3_235b_35": 0.3971,
+    "llama31_70b_35": 0.6024,
+    "deepseek_v32_35_128k": 0.6058
+   },
+   "v58_best_gb_per_tbs": 33.3,
+   "v57_best_gb_per_tbs": 33.3,
+   "v58_best_price_usd": 133900
+  },
+  "custom_dram": {
+   "v57_best": 0.4597,
+   "v57_best_under_v58": 0.453,
+   "v58_best": 0.4558,
+   "v58_best_design": {
+    "memory": "custom_dram",
+    "device": {
+     "package": "standard",
+     "die_capacity_gbit": 18,
+     "bit_density_gbit_mm2": 0.25,
+     "bandwidth_per_die_gbs": 120.0,
+     "link_rate_gts": 16
+    },
+    "units_per_chip": 40,
+    "chips": 12,
+    "flop_per_byte": 400.0,
+    "serdes_lanes": 24,
+    "logic_split": "1x2"
+   },
+   "v58_best_ratios": {
+    "deepseek_v3_35": 0.4404,
+    "qwen3_235b_35": 0.5088,
+    "llama31_70b_35": 0.5501,
+    "deepseek_v32_35_128k": 0.3502
+   },
+   "v58_best_gb_per_tbs": 18.8,
+   "v57_best_gb_per_tbs": 18.8,
+   "v58_best_price_usd": 202725,
+   "n_feasible": 408,
+   "dense_die": {
+    "v57": 0.4092,
+    "v58": 0.4475,
+    "design": {
+     "memory": "custom_dram",
+     "device": {
+      "package": "standard",
+      "die_capacity_gbit": 16,
+      "bit_density_gbit_mm2": 0.565,
+      "bandwidth_per_die_gbs": 51.2,
+      "link_rate_gts": 16
+     },
+     "units_per_chip": 64,
+     "chips": 20,
+     "flop_per_byte": 300.0,
+     "serdes_lanes": 24,
+     "logic_split": "1x2"
+    }
+   }
+  }
  }
 }

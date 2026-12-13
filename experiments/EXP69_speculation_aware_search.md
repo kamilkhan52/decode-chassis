@@ -141,3 +141,34 @@ search result existed. Fix: the settings are passed inside the tmux command, and
 `settings.json` into the run directory. Relaunched 01:43:12 with `OE_HOURS=1.35` (deadline about 03:04), same seeds, same
 budget; `results/EXP69/run/settings.json` shows the preregistered settings. The smoke test had not caught this because it ran
 without tmux.
+
+## Amendment 3 (2026-12-13 01:53 PT): the fresh review of stage 0, and a priced stage-2 gate (written before either is computed)
+
+Fresh review (Fable 5.2, `results/EXP69/review_stage0_2026-12-13.md`): **stands with changes**; the objective is symmetric or
+GPU-favourable and both headline scores reproduce. Changes it requires, all accepted:
+- **M1 (grid step in compute per byte).** The grids stepped 300 → 400 FLOP/byte; the leader keeps improving to the 1,400 W
+  package rule near 380. So "0.929" is the best grid point, not the best design, and test 1's baselines are too easy (the search's
+  0.9635 at checkpoint 40 is the same design at 360 FLOP/byte). **Test 1 is judged against a refined plain grid**
+  (`tools/exp69_refine.py fpb`: the 40 best designs per family, 100–600 FLOP/byte in steps of 10; started 01:51, before the search
+  ends). The 1.03 threshold and the retention rule stay.
+- **M4.** The "without drafts" column used the old grid only; `tools/exp69_refine.py v57ext` scores the extension grid under v5.7
+  so both columns cover one population.
+- **M3.** The full mesh's lead rests on one cable price for every length and an ideal pairwise shuffle; `tools/exp69_checks.py`
+  (`mesh`) records where it reverses. The family is reported as "HBM3E, 8–9 chips on a direct fabric" until a routed check.
+  Amendment 1's sentence about EXP43 finding 6 was wrong: that finding checked the 9-chip torus, not a 63-lane full mesh.
+- **M2.** "Stage 2 is dropped" did not follow: the preregistered trigger is met (Llama and the 128k workload are KV-limited on
+  the leaders), the bound is larger on the new leaders, and no option was priced. `tools/exp69_checks.py` (`gate`) is the
+  committed version of the bound. **Stage 2 is deferred to a priced gate, defined now:**
+  - Designs: the refined HBM3E full-mesh leader, the refined HBM3E torus leader and the refined HBM4 full-mesh leader, each
+    with a second memory that is used **only** for DeepSeek-V3.2's latent rows (per workload the better of "use the pool" and
+    "ignore it"; its price, power, die area and die edge are always paid): LPDDR5X (8–32 channels of 8 or 16 GB), SOCAMM2
+    (1–4 modules of 96–256 GB), DDR5 RDIMM (1–4 channels of 64 or 128 GB), or a NAND tier (low-latency SLC or pSLC, 2–8
+    channels × 4–8 dies, the EXP09 model with its lifetime rule); the main memory keeps its stacks or gives up one or two.
+  - Rules beyond v5.7: the joint perimeter rule also counts the second memory's (or the NAND channels') die edge; everything
+    else (die growth, board area, provisioning power, package power, prices) is the existing two-memory and NAND code.
+    Tool-level only (`tools/exp69_stage2_priced.py`); the search language is not changed.
+  - Decision: if the best priced variant scores ≥ 1.03× its own base leader, the language change (rules, one test per rule,
+    fresh review, then a search) is the next work unit; otherwise stage 2 is dropped with these numbers.
+  - Prior: DRAM second memory +0–2 % (the review's break-even is about $28 per GB against $17–24 in the inputs); NAND ≤ 0
+    (EXP09: scattered-read rate binds).
+- Minors m1–m8 are applied in the corrected result section below once the refined grids are in.

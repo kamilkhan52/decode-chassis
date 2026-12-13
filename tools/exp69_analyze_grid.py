@@ -84,6 +84,35 @@ def main():
                            top5=[brief(r) for r in sorted(rs, key=lambda r: -r["combined_score"])[:5]],
                            best_by_fabric_chips={f"{g[0]}|{g[1]}": brief(r) for g, r in sorted(e.items())})
         out["ext"] = xo
+    # One row per family for the note and the deck: best without drafts in the objective (v5.7), that design's score with
+    # drafts (v5.8), and the best with drafts over the known and extension grids (custom memory: its own grid).
+    table = {}
+    for fam, fo in out["families"].items():
+        b8 = fo["best_v58"]
+        x = out.get("ext", {}).get(fam, {}).get("best")
+        if x and x["score"] > b8["score"]:
+            b8 = x
+        table[fam] = dict(v57_best=fo["best_v57"]["v57_score"], v57_best_under_v58=fo["best_v57"]["score"],
+                          v58_best=b8["score"], v58_best_design=b8["design"], v58_best_ratios=b8["ratios"],
+                          v58_best_gb_per_tbs=b8["gb_per_tbs"], v57_best_gb_per_tbs=fo["best_v57_gb_per_tbs"],
+                          v58_best_price_usd=b8["price_usd"])
+    cf = OUT / "grid_custom.jsonl"
+    if cf.exists():
+        cs = [json.loads(l) for l in cf.read_text().splitlines()]
+        cs = [r for r in cs if r.get("v58", {}).get("combined_score", 0) > 0]
+        o, n = max(cs, key=lambda r: r["v57"]["combined_score"]), max(cs, key=lambda r: r["v58"]["combined_score"])
+        dense = [r for r in cs if r["design"]["device"]["bandwidth_per_die_gbs"] <= 51.2]
+        dn = max(dense, key=lambda r: r["v58"]["combined_score"])
+        table["custom_dram"] = dict(
+            v57_best=o["v57"]["combined_score"], v57_best_under_v58=o["v58"]["combined_score"],
+            v58_best=n["v58"]["combined_score"], v58_best_design=n["design"],
+            v58_best_ratios={k[6:]: v for k, v in n["v58"].items() if k.startswith("ratio_")},
+            v58_best_gb_per_tbs=round(n["v58"]["capacity_tb"] * 1e3 / n["v58"]["bandwidth_tbs"], 1),
+            v57_best_gb_per_tbs=round(o["v57"]["capacity_tb"] * 1e3 / o["v57"]["bandwidth_tbs"], 1),
+            v58_best_price_usd=n["v58"]["price_usd"], n_feasible=len(cs),
+            dense_die=dict(v57=max(r["v57"]["combined_score"] for r in dense), v58=dn["v58"]["combined_score"],
+                           design=dn["design"]))
+    out["table"] = table
     (OUT / "stage0.json").write_text(json.dumps(out, indent=1))
     for fam, fo in out["families"].items():
         b, o = fo["best_v58"], fo["best_v57"]

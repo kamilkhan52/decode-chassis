@@ -172,3 +172,29 @@ GPU-favourable and both headline scores reproduce. Changes it requires, all acce
   - Prior: DRAM second memory +0–2 % (the review's break-even is about $28 per GB against $17–24 in the inputs); NAND ≤ 0
     (EXP09: scattered-read rate binds).
 - Minors m1–m8 are applied in the corrected result section below once the refined grids are in.
+
+## Stage 1 result (2026-12-13 04:40 PT, Opus 5.5) [model; OpenEvolve run + refined plain grids]
+
+The run (`results/EXP69/run`) stopped on the first Claude usage limit at 01:55 PT, 12 minutes after launch: 83 proposer calls,
+**78 completed** (≥ 60, so the tests apply), 67 programs, 36 distinct feasible designs. The refined grids of Amendment 3
+(`grid_fpb.jsonl`, 7,931 designs; `grid_v57ext.jsonl`, 6,643) finished at 02:15; `tools/exp69_analyze_refine.py` →
+`results/EXP69/refined.json`, `leaders.json`; `tools/exp69_analyze_run.py` → `results/EXP69/analysis.json`.
+
+- **Refined grid leaders (v5.8, speculation on both sides):** HBM3E **0.971** (8 chips × 8 stacks of 24 GB, 380 FLOP/byte,
+  full mesh of 8, package 1,379 W; R1 0.86, Qwen3 1.01, Llama 1.08, V3.2 128k 0.94; the 9-chip torus at the same settings 0.945);
+  HBM4 0.818 (6 stacks, 210 FLOP/byte); GDDR7 via chiplets 0.764; plain GDDR7 0.487; custom memory 0.466. Without drafts (v5.7) on
+  the same population HBM4 still leads (1.024 against HBM3E 0.912): the family order flips with speculation, as at stage 0.
+- **Test 1 (search value): fails in every family.** The search's best HBM3E design (0.971, iteration 60) is the same design as the
+  refined grid's best: gain 1.00× against the refined grid (1.045× against the coarse stage-0 grid, which M1 ruled too easy).
+  HBM4, GDDR7 via chiplets: the search did not improve on its seed (1.00×); custom memory 0.994× its seed; plain GDDR7 not visited.
+- **Test 2 (parity):** no design ≥ 1.0. Nothing goes to S3.
+- **Test 3 (matched memory in the custom family):** fails (18.8 GB per TB/s, the seed's; 0.994×).
+- **Test 4 (exploit screen):** all of the top 10 are HBM3E full-mesh designs flagged "direct fabric with more than 32 lanes"
+  (Amendment 3 M3: one cable price per length, ideal pairwise shuffle). They are reported, not ranked, until the routed mesh check.
+- **Held-out retention reads 0.41** for the HBM3E search best against the stage-0 grid best (custom 0.43). Not explained yet; a drop
+  that large from compute per byte alone is implausible and is the first thing to check (`tools/exp69_heldout.py` on both designs,
+  workload by workload) before the 0.971 is quoted anywhere.
+- Prior was "≤ +3 % in the HBM families, no parity": consistent. **Reading:** under speculation the best design in the v5.7 language
+  is HBM3E, 8–9 chips on a direct fabric, at about 0.95–0.97 of the B300's tokens per four-year dollar at GPU-favourable references
+  (margin 0.5); the search found nothing a dense grid misses. No top-up under this ID (preregistered).
+- Compute: run < 0.5 CPU-h; refine grids + analysis ≈ 1 CPU-h [estimate from wall time]. 0 GPU.

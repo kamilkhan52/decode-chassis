@@ -1,0 +1,46 @@
+{
+ "hbm3e_mesh": {
+  "memory": "hbm3e",
+  "pin_rate_gbps": 8.0,
+  "capacity_gb_per_unit": 24,
+  "units_per_chip": 8,
+  "serdes_lanes": 64,
+  "chips": 8,
+  "flop_per_byte": 380.0,
+  "fabric": "fullmesh_groups",
+  "logic_dies": 2
+ },
+ "hbm3e_torus": {
+  "memory": "hbm3e",
+  "pin_rate_gbps": 8.0,
+  "capacity_gb_per_unit": 24,
+  "units_per_chip": 8,
+  "serdes_lanes": 64,
+  "chips": 9,
+  "flop_per_byte": 380.0,
+  "fabric": "torus2d",
+  "logic_dies": 2
+ },
+ "hbm4_mesh": {
+  "memory": "hbm4",
+  "pin_rate_gbps": 8.0,
+  "capacity_gb_per_unit": 24,
+  "units_per_chip": 6,
+  "serdes_lanes": 63,
+  "chips": 8,
+  "flop_per_byte": 210.0,
+  "fabric": "fullmesh_groups",
+  "logic_dies": 2
+ },
+ "hbm4_torus": {
+  "memory": "hbm4",
+  "pin_rate_gbps": 8.0,
+  "capacity_gb_per_unit": 24,
+  "units_per_chip": 6,
+  "serdes_lanes": 60,
+  "chips": 9,
+  "flop_per_byte": 210.0,
+  "fabric": "torus2d",
+  "logic_dies": 2
+ }
+}

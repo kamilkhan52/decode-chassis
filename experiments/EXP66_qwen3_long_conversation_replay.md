@@ -51,5 +51,35 @@ purpose (EXP49) is to catch capacity-bound layouts that queue instead of slowing
 becomes **p90 TTFT ≤ 2 s over the steady window** (`GOODPUT_TTFT_PCT=win_p90`) for both machines. The TPOT-only reading
 (EXP45 arm A/C rule) is reported beside it. The ten B300 runs are reused (same settings; only the acceptance test changed).
 
-## Result
-(pending)
+## Result (2026-12-12 23:36 PT; exploratory replays done, verdict by the preregistered rule)
+Replays (`tools/exp66_conv_replay.py replay`, about 4 minutes of AISim; amendment A rule): every run qualifies. B300 (AISim,
+DEP8): goodput 7,241 tok/s on the trace against 9,562 on mean lengths, **factor 0.757** (window shares 0.85 / 0.71).
+Chassis slowest-group factors and adjustments (÷ 0.757): **HBM3E 0.724 → 0.956, HBM4 0.818 → 1.080 (qualifies now: window
+share 0.77, against 0.40 on arm A's 2,000 requests), GDDR7 via chiplets 0.708 → 0.935** [sim, AISim; `results/EXP66/*.json`].
+Step 2, B300 timed like the chassis (`tools/exp66_b300_table.py`, EXP47's step-model table): variant B (calibrated) factor
+**0.800**, variant A 0.732, both qualified. EXP47's asymmetric rule takes the B300 that gives the lower chassis number, so
+every adjustment is cut by 0.757 ÷ 0.800 = 0.947 [sim; `results/EXP66/b300_table.json`].
+Length-matched steady ratio at 12,445 / 342 (serving term off): without drafts HBM3E 1.170, HBM4 1.723, chiplets 0.899
+[model]. With drafts on both sides and the rule above, chassis ÷ HGX B300 per four-year $, margin 0.5 (`results/EXP66/applied.json`):
+
+| design | α 0.5 | **α 0.6 (fitted)** | α 0.7 | without drafts |
+|---|---|---|---|---|
+| HBM4 per chip | 1.15–1.34 | **0.99–1.16** | 0.88–1.03 | 1.76 |
+| HBM3E per chip | 1.02–1.19 | **0.94–1.10** | 0.90–1.05 | 1.06 |
+| GDDR7 via chiplets | 0.84–0.98 | **0.78–0.91** | 0.74–0.87 | 0.80 |
+
+Range = B300 with R1's measured uplift .. × 1.166 (Qwen same-layout factor) [model × sim].
+**Verdict (preregistered rule, α 0.6): HBM4 open (lower end 0.99), HBM3E open (0.94), GDDR7 via chiplets refuted (upper
+end 0.91). HBM3E does not lead HBM4 on this traffic; HBM4 leads at both ends.** Before the EXP47 cut, HBM4's lower end was
+1.05 (the letter of "supported"); the like-for-like B300, preregistered as part of the result, removes that.
+Readings:
+- The steady context sweep (slide 77) put HBM3E ahead from 8k (here steady with drafts: HBM3E 1.04 vs HBM4 0.97 at the
+  lower end); real traffic reverses it, because HBM4 loses less to traffic than the B300 does (adjustment 1.08) and HBM3E
+  more (0.96). On every replayed Qwen3 trace the two HBM designs are now within 3–8 % of each other (chat 2.2k: HBM4
+  ahead; coding 5.8k: HBM3E ahead; conversation 12.4k: HBM4 ahead), so neither is the clear recommendation.
+- Acceptance decides as much as the B300 uplift: public EAGLE-3 acceptance for Qwen3-235B on chat-like data is 0.62–0.72
+  (`results/EXP57/public_acceptance.json`), which puts HBM4 at about 0.88–1.16.
+- Long context helps less on real traffic than in the steady sweep: 6.9 % of requests are ≥ 32k, the mean is 12.4k.
+Limits: layouts and tables at 8k (as every EXP45 arm); TTFT cap at p90 (amendment A); the B300 reference has no measured Qwen3
+run at 12k; output length 342 is short, so the steady ratio weights prefill-heavy requests little (decode-only question).
+Compute: about 0.2 CPU-h (Mac), 0 GPU. Exploratory; fresh review requested before the deck (below).

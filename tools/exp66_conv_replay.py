@@ -164,6 +164,21 @@ def apply():
         print(fam, {k: (round(v, 3) if isinstance(v, float) else v) for k, v in cell.items() if k != "spec"},
               {a: (round(v["bound"], 3) if v["bound"] else None, round(v["primary"], 3) if v["primary"] else None)
                for a, v in cell["spec"].items()}, flush=True)
+    # EXP47's asymmetric rule (step 2, tools/exp66_b300_table.py): use the B300 traffic factor (AISim's or the like-for-like
+    # variant-B table's) that gives the LOWER chassis number.
+    bt = OUT / "b300_table.json"
+    if bt.exists():
+        tb = json.loads(bt.read_text())["B"]
+        cut = min(1.0, gpu["gpu_factor"] / tb["factor"]) if tb.get("qualified") else 1.0
+        out.update(b300_factor_aisim=gpu["gpu_factor"], b300_factor_table_B=tb["factor"], table_qualified=tb.get("qualified"),
+                   cut=cut, basis="table B300 (EXP47 rule)" if cut < 1 else "AISim B300")
+        for fam, cell in out["families"].items():
+            for al, v in cell["spec"].items():
+                v["bound_applied"] = v["bound"] * cut if v["bound"] else None
+                v["primary_applied"] = v["primary"] * cut if v["primary"] else None
+            cell["applied_nospec_applied"] = cell["applied_nospec"] * cut if cell["applied_nospec"] else None
+            print(fam, "after EXP47 rule", {al: (round(v["bound_applied"], 3), round(v["primary_applied"], 3))
+                                            for al, v in cell["spec"].items()}, flush=True)
     (OUT / "applied.json").write_text(json.dumps(out, indent=1, default=float))
 
 

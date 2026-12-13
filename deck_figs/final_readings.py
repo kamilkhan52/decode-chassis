@@ -48,7 +48,7 @@ def main(name="final_readings"):
              ("Qwen3 coding\nHBM4", qc["gpu_favourable_r1"], qc["primary"], qc["gpu_favourable_r1"] * f_r1, c4),
              ("Qwen3 long conv.\nHBM4", conv["bound_applied"], conv["primary_applied"],
               conv["bound_applied"] * f_r1, c4),
-             ("Llama-70B chat\nHBM3E", ll["central_spec"], ll["central_spec"], ll["central_spec"], c3e)]
+             ("Llama-70B chat, HBM3E\nTRT-class overheads*", ll["central_spec"], ll["central_spec"], ll["central_spec"], c3e)]
     plt.rcParams["hatch.linewidth"] = 2.5
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(14, 7.4), gridspec_kw=dict(height_ratios=[1.3, 1]))
     w = 0.27

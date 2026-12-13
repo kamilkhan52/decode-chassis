@@ -130,3 +130,30 @@ consecutive).
 | 13 | Minor: "half-size boxes"; grouped-query MoE; GDDR7 chiplets for dense dominated; 3–8 % exact; duplicate medians; 0.35× history; NAND horizon; GDDR7 $15 source; Llama 0.92–1.13 basis; HBM-follows wording; Rubin 36–39 %; median wording; 5.1 column split; "more general than"; residual value; process language; GB300 held-out regime; 35 robust wording; compute density wording | R1, R2, verifier | Apply | throughout |
 | 14 | Interposer $0.36/mm² and $1.6k package look low (human check) | R1 | Disclosed (doubling sensitivity +15 %); new work for a human reviewer | Section 2.3 |
 
+## Round 5 (2026-12-13 00:30 – 00:37; draft 5 → draft 6)
+
+Reviewer 1 (Opus 5.5, fresh): **Accept with minor revisions**. Reviewer 2 (Fable 5.2, fresh): **Accept with minor revisions**.
+Verifier: 29 of 34 new items verified, 1 wrong (HBM share of the margin), 3 unsupported, 2 imprecise; no ruling contradicted.
+**Stop rule met:** rounds 4 and 5 both returned acceptance with minor revisions from both reviewers, no new blocker. Deferred rows
+raised by two or more readers now each have a sentence in the report: selling price per accelerator (R2 r4, R1 r5, R2 r5:
+break-even prices in Summary 3, Section 2.3, risk 3); no launch-day reading for grouped-query models (Summary note, Section 3.2);
+search with speculation in the objective (Sections 5.2, 12); FP4 on Qwen3/Llama (Summary 3, Section 2.1); Rubin with speculation
+(Section 8 estimate, Section 12). Next: a change-only review of draft 6 (plan: "then a change-only review").
+
+| # | Finding | Tally | Triage | Action in draft 6 |
+|---|---|---|---|---|
+| 1 | Unchecked selling price decides every per-dollar verdict; give break-even price per accelerator | R1 (top issue), R2 | Apply: about $9k–13k (HBM3E) / $14k–18k (HBM4) for Qwen3 coding against $10k / $16k assumed; unchecked against public prices | Summary 3, Section 2.3, risk 3 |
+| 2 | 1.546 factor applied at other lengths unchecked | R2 (top issue) | Apply (limit; direction for each case stated) | Summary trust paragraph, Section 4.1 |
+| 3 | GDDR7 on the chip: real traffic above steady | R2 | Explained (steady includes analytic busiest-group charge: 0.45 without, 0.35 with) | Section 5.1 note |
+| 4 | "No time-consistent case clears 1.0" unsupported (EXP48 band 0.64–1.31) | R2, verifier | Apply | Summary 3 |
+| 5 | Net reading should include α 0.8 (HBM4 chat 0.66, coding 0.82); band lower edge ~0.63; lean rests on exploratory E59 | R1, R2 | Apply | Summary table, Section 5.2 |
+| 6 | "Original idea" = many small chips; GDDR7 chiplets beat B300 on Llama | R1 | Apply | Summary 1 |
+| 7 | HBM3E vs B300 not "same generation"; Rubin applies to any chip designed now | R1 | Apply (Qwen3 central ~0.5–0.7 if the cut carried over [estimate]; HBM3E vs Rubin not computed) | Section 8, Section 11 |
+| 8 | DDR5/CXL thin: peak vs attained, why 0.02×, best DDR5 design, cost to match 64 TB/s; MRDIMM not modelled; die-edge claim unsupported | R1, verifier | Apply | Section 6, Section 2.2 |
+| 9 | Margin "half" is HBM → two-thirds to four-fifths; 7,400 → 7,300 | verifier, R1 | Apply | Section 9 |
+| 10 | FLOP/byte re-score wording (HBM3E peaks at 250; spanned 125–560) | verifier | Apply | Section 5.2 |
+| 11 | GDDR7 $15/GB source differs from HBM3E | verifier, R1 | Apply | Section 2.3 |
+| 12 | "Central" means mature software; rename column; trust paragraph | R2 | Apply | Summary table header, trust paragraph |
+| 13 | Llama cell overloaded; central should be 1.4–1.6 | R1, R2 | Apply (central HBM3E ~1.4–1.6, HBM4 ~0.94–1.17 [estimate]; upper 1.65 / 1.24 / 1.00) | Summary table; deck figure relabelled "TRT-class overheads" |
+| 14 | Minor: 5.2 heading; 1.52 → 0.92 at R1 end; per-dollar only for ×0.95/×1.15; hyperscaler B300 discount; fell to even at 50; FP4 3× vs 2×; Navi 31, switch tray, hand design defined; "exact values"; Kimi caveats; fabric lane rate vs NVLink 5; hand-design metric labelled; launch-day sentence moved | R1, R2 | Apply | throughout |
+

@@ -1,0 +1,343 @@
+--- docs/final_report_review/package_change_only/previous.md	2026-12-13 00:38:16
++++ docs/final_report_review/package_change_only/report.md	2026-12-13 00:38:16
+@@ -31,27 +31,31 @@
+ a property of the GPU we could not measure: how much faster its best software
+ runs than our model of it. The table shows two readings of that; a third, launch-day software, is given for DeepSeek-R1.
+ 
+-| Model served | Chassis software as modelled (central) | Chassis software matching the GPU's measured advantage (upper) | Verdict |
++| Model served | Chassis software as modelled: mature, SGLang-class (central) | Chassis software matching the GPU's measured advantage (upper) | Verdict |
+ |---|---|---|---|
+ | DeepSeek-R1 (latent attention, mixture of experts) | HBM3E per chip 0.66, HBM4 per chip 0.59, GDDR7 behind chiplets 0.55, GDDR7 on the chip 0.47 | 1.02, 0.91, 0.85, 0.72 | **Loses** unless the chassis's attention software reaches the GPU's; then even at best. With launch-day kernels 0.21–0.42 |
+ | Qwen3-235B chat (grouped-query attention, mixture of experts) | HBM4 0.83–0.97, HBM3E 0.77–0.89 | HBM4 1.28, HBM3E 1.18 | **Behind** as modelled |
+-| Qwen3-235B coding | HBM4 0.92–1.08, HBM3E 0.95–1.11 | 1.43, 1.47 | **Behind to about even** as modelled: HBM3E about even, HBM4 slightly behind on the net reading (0.87–0.92) |
++| Qwen3-235B coding | HBM4 0.92–1.08, HBM3E 0.95–1.11 | 1.43, 1.47 | **Behind to about even** as modelled: HBM3E about even, HBM4 behind on the net reading (0.82–0.92) |
+ | Qwen3-235B long conversation | HBM4 0.99–1.16, HBM3E 0.94–1.10 | 1.53, 1.45 | **Behind to about even** as modelled (net reading 0.88–0.99) |
+-| Llama-3.1-70B (dense) | HBM3E about 1.4–1.6 with the chassis at the same software level as on R1 [estimate]; 1.65 (HBM4 1.24 chat / 1.00 coding) with TensorRT-LLM-class overheads; against a B300 calibrated on 132 public B200 Llama runs (72 on TensorRT-LLM), which show no GPU advantage | 1.65 | **Open**: 0.60–1.65; the calibrated reference is favoured by the public runs, 0.60–1.01 if the B300 had DeepSeek-R1's advantage |
++| Llama-3.1-70B (dense) | HBM3E about 1.4–1.6, HBM4 about 0.94–1.17 [estimate] | HBM3E 1.65, HBM4 1.24 chat / 1.00 coding | **Open**: 0.60–1.65 over designs and references; if the B300 had DeepSeek-R1's advantage, 0.60–1.01 |
+ 
+ Sources: R1 [sim, E44 replay; ×1.546 in the upper column, model]; Qwen3 [model × sim; E53, E57, E66]; Llama [model × sim; E52,
+ E63]. The Qwen3 ranges in the central column span the GPU advantage itself, which is borrowed from either DeepSeek-R1 (×1.546)
+ or the Qwen family (×1.33). Neither is preferred (Section 4.1). In the upper column the borrowed factor cancels, because both
+ sides get it; the same numbers are what the chassis would score if the B300 had no advantage over our model on Qwen3, as on
+-Llama. The net reading takes the low end of each Qwen3 range, where the report's own evidence leans (Section 5.2). No lower
+-(launch-day software) reading was computed for Qwen3 or Llama; an immature chassis stack would lower them (Section 3.2).
++Llama. The net reading takes the low end of each Qwen3 range at the public acceptance levels; that lean rests on one exploratory
++experiment (E59) and the public acceptance figures (Section 5.2). The Llama B300 is calibrated on 132 public B200 Llama runs
++(72 on TensorRT-LLM), which show no GPU advantage; that reference was set after a review, on readings labelled exploratory
++(Section 3.4). No lower (launch-day software) reading was computed for Qwen3 or Llama; an immature chassis stack would lower
++them (Section 3.2).
+ 
+ **What this means.**
+-1. **The original idea does not work.** Among designs that meet the 14 kW limit, many small chips on commodity memory reach at
++1. **The original idea, many small chips on commodity memory, does not work.** Among designs that meet the 14 kW limit, they reach at
+    most about half of the B300 per four-year dollar on real DeepSeek-R1 traffic (GDDR7 on the chip, 0.47) and 0.15–0.72 in the steady model on the six other models scored.
+    A chassis can match the B300's memory bandwidth but turns it into far fewer tokens. A NAND tier for the KV cache, memory over
+-   CXL as the primary memory at equal capacity, and custom DRAM dies each made the design worse (Section 6). CXL as a separate KV-capacity tier was
+-   not tested.
++      CXL as the primary memory at equal capacity, and custom DRAM dies each made the design worse (Section 6). CXL as a separate KV-capacity tier was
++   not tested. Commodity GDDR7 on nine large chips behind interface chiplets does beat the B300 on Llama as modelled (1.28–1.31),
++   but HBM3E dominates it there and it rests on an unproven chiplet edge density.
+ 2. **What comes closest is a GPU-like shape.** It uses about nine large compute chips, each with 7–8 HBM stacks on an interposer,
+    joined by a 2-D torus of direct links. Hyperscaler accelerators already ship this pattern of few large HBM chips on direct-link
+    tori (Section 7). HBM per chip entered the design space by hand, after an analysis of why small chips lose; the searches then
+@@ -60,8 +64,12 @@
+    merchant margin against one B300 carrying NVIDIA's. On grouped-query mixture-of-experts models it is behind to about even per
+    dollar as modelled. It moves clearly ahead only if its software matches the B300's best (1.2–1.5×). Cheaper memory alone is a
+    weaker lever: at HBM4's 2H26 price it reaches 1.07–1.39, but that pairs a 2026 memory price with a chip that would ship in
+-   2027–28 against Rubin at 2027 prices; no time-consistent case clears 1.0. A seller's margin of at most 0.27 (chat) or 0.42
+-   (coding) for the HBM4 design would also break even at the GPU-favourable end (Section 8). Three things
++   2027–28 against Rubin at 2027 prices. The one time-consistent estimate, HBM4 against Rubin at the 2027 price, is 0.97 on
++   Qwen3 coding (0.64–1.31) without speculation, and speculation would likely lower it. A seller's margin of at most 0.27 (chat) or 0.42
++      (coding) for the HBM4 design would also break even at the GPU-favourable end (Section 8). In price terms, the chassis's
++   compute package with its HBM must sell for at most about $9k–13k (HBM3E, 192 GB) or $14k–18k (HBM4, 168 GB) for Qwen3 coding
++   to break even, against about $10k and $16k assumed. These were not checked against public prices of merchant HBM
++   accelerators, and every per-dollar verdict depends on them (Section 2.3). Three things
+    not in these numbers weigh against the chassis: the next GPU (an HBM4 chassis would ship against Rubin; without speculation it
+    scored 1.52 against the B300 but 0.97 against Rubin on Qwen3 coding, Section 8); GPU software from January 2026; and FP4 on
+    Qwen3 and Llama, which was not compared. A merchant's 0.5 margin would cover a $300M design after about 4,000–6,000 HBM
+@@ -75,8 +83,10 @@
+ 
+ **How far to trust this.** Every chassis number comes from our analytical model. Its error depends on the regime: median errors of 7–18 % on
+ held-out public GPU runs, 1.546× too slow against the measured B300 at the operating point on DeepSeek-R1, and faster than every
+-step we measured on our own H100 runs with vLLM at small batch (median errors 46–53 %). It assumes the chassis pays the same fixed
+-per-layer time as a GPU (Section 3), while the Qwen3 verdict turns on 5–20 %. Speculative decoding decides Qwen3 (it turned a
++step we measured on our own H100 runs with vLLM at small batch (median errors 46–53 %). It assumes the chassis pays the
++same fixed per-layer time as a GPU and runs mature, SGLang-class software, which a new chip would not have at launch (Section 3);
++the Qwen3 verdict turns on 5–20 %. The GPU's 1.546× advantage was measured at 8k tokens in and applied at other lengths
++unchecked (Section 4.1). Speculative decoding decides Qwen3 (it turned a
+ 1.5× chassis lead into "behind to about even"), and our draft model over-credits the one measured pair we have by 17–26 %, in a
+ direction for the ratio that is not known (Section 4.2).
+ The traffic adjustments were measured without speculative decoding. The Qwen3 range
+@@ -104,9 +114,10 @@
+ **HGX B300**:
+ - 8 × B300, 2.1–2.3 TB HBM3E, 64 TB/s, 36 PFLOP/s dense FP8 (about 560 FLOP per byte of memory bandwidth), 10U [vendor spec,
+   `data/specs.yaml`].
+-- Price $425k (low $400k, high $500k) [estimate, public quotes, `assets/prices.csv`].
++- Price $425k (low $400k, high $500k) [estimate, public quotes, `assets/prices.csv`]. A hyperscaler buying at volume may pay
++  nearer the low price.
+ - Energy and facility at 14 kW: $6,297 per kW over four years, made up of electricity $3,364 and facility $2,933 [estimate].
+-- Four-year cost $513k at mid inputs. At the low and high B300 price every ratio in this report moves by ×0.95 and ×1.15.
++- Four-year cost $513k at mid inputs. At the low and high B300 price every per-dollar ratio moves by ×0.95 and ×1.15 (per-box and per-kW ratios do not).
+ 
+ Its decode throughput is the better of its measured frontier and our model:
+ - **DeepSeek-R1** (FP4, 8k tokens in / 1k out, 35 tokens/s per user, multi-token prediction): 45,281 tokens/s per server, from
+@@ -116,7 +127,8 @@
+ - **Precision:** both sides run the same precision per model. On DeepSeek-R1 both run FP4 weights and FP4 compute (the chassis at
+   twice its FP8 rate). Qwen3 and Llama run FP8 on both sides, because the public runs that calibrate those models are FP8. The
+   chassis's compute per byte is quoted at FP8 (150–300 FLOP per byte; B300 about 560). FP4 on Qwen3 and Llama was not compared;
+-  it would likely favour the GPU, whose FP4 rate is about 1,690 FLOP per byte.
++    it would likely favour the GPU, whose FP4 rate is about 1,690 FLOP per byte. Blackwell Ultra runs FP4 at three times its
++  FP8 rate; the chassis is modelled at twice, as on B200-class parts [model assumption].
+ - **Software age:** newer software would raise the B300; that was not tested. Both omissions lean toward the chassis.
+ 
+ **GB300 NVL72** rack:
+@@ -136,9 +148,10 @@
+ 
+ The design space (`search/evaluator.py`) covers:
+ - the number and size of compute chips, and compute per byte;
+-- memory type and attach: DDR5 RDIMM, MRDIMM, LPDDR5X, GDDR7 on the chip or behind memory-interface chiplets, custom DRAM dies on
++- memory type and attach: DDR5 RDIMM (up to 8,000 MT/s; MRDIMM was not modelled), LPDDR5X, GDDR7 on the chip or behind memory-interface chiplets, custom DRAM dies on
+   an organic package, HBM3E and HBM4 on an interposer, memory over CXL, a NAND tier;
+-- split logic dies, the fabric (switched, torus, mesh, full mesh) and link rates.
++- split logic dies, the fabric (switched, torus, mesh, full mesh) and link rates. The final designs use 64 lanes of 112G SerDes per
++  chip, about 0.9 TB/s per direction, the same per-direction rate as NVLink 5's 1.8 TB/s per GPU.
+ 
+ Every device parameter sits inside a technology envelope with sourced low, mid and high bounds (`data/tech_envelope.yaml`).
+ Hard rules cover:
+@@ -183,11 +196,14 @@
+ doubling the boards, power and mechanical line about 5 % [model, arithmetic]. Compute density is the model's input of 2.5–5.3
+ (mid 4.0) FP8 TFLOP/s per mm² of tensor array, inside the sourced envelope of 2.43–5.39 for a whole compute die; the die-area
+ tools tried (Section 3.2) were not admitted. Over the low and high price inputs the purchase prices span $97k–234k (HBM3E) and
+-$104k–317k (HBM4). The implied selling price is about $10k per accelerator with 192 GB of HBM3E; whether merchant HBM
+-accelerators sell this close to cost plus a 0.5 margin was not checked against public prices.
++$104k–317k (HBM4). The implied selling price is about $10k per accelerator with 192 GB of HBM3E (about $5.1k to build) and
++$16k with 168 GB of HBM4 (about $7.9k). The break-even prices follow from the margins in Section 8: for Qwen3 coding at most about
++$9k–13k (HBM3E) and $14k–18k (HBM4); for Qwen3 chat about $11k–15k (HBM4), and HBM3E only at the Qwen end. Whether merchant HBM
++accelerators sell this close to cost plus a 0.5 margin was not checked against public prices; a reader can compare directly.
+ 
+-Memory prices are dated in `assets/prices.csv`. HBM3E $15/GB (and GDDR7 $15/GB) is the model's mid estimate from several 2026 reports (the press
+-contract figure is $12.4/GB, so $15 slightly favours the GPU). HBM4 $32/GB is the press-reported 2027
++Memory prices are dated in `assets/prices.csv`. HBM3E $15/GB is the model's mid estimate from several 2026 reports (the press contract figure is
++$12.4/GB, so $15 slightly favours the GPU). GDDR7's $15/GB (range $10–23) comes from different sources, press reports of 2026 part
++prices during the DRAM price surge; that the two land at the same price per GB is a coincidence of those sources [estimate]. HBM4 $32/GB is the press-reported 2027
+ level (4 USD/Gb). Its 2H26 level is $16/GB (2 USD/Gb, DigiTimes via Seoul Economic Daily, July 2026) [estimate, press report].
+ 
+ The B300's $425k is a server price with the same scope (GPUs, HBM, NVLink, host, chassis). NVIDIA's margin is inside it; the
+@@ -267,8 +283,10 @@
+   models against a 15 % limit [measured, E16]. Every prediction was faster than measured; the dense
+   model reached only 23–32 % of its specification bandwidth at batch 1–16. This is a small-batch regime on an older vLLM, far from
+   the large-batch operating point where the model was calibrated, so it does not contradict the fit to SGLang runs there; it shows
+-  how far an untuned stack can fall. No lower (launch-day) reading was computed for the grouped-query models. The held-out GB300
++    how far an untuned stack can fall. The held-out GB300
+   runs behind the 7 % median span many batch sizes; the median hides the large-batch TensorRT-LLM points where the gap sits.
++- **No lower reading for grouped-query models:** E07 measured only latent-attention kernels, so no launch-day reading was computed
++  for Qwen3 or Llama.
+ - **Replay layouts:** AI Simulate replays only single-stage layouts. The final designs were replayed in their best single-stage
+   layout; a design whose best layout pipelines over chips (the 6-chip × 6-stack HBM4 variant, the hand design) could not be. The model assumes software at least as efficient as the GPU frameworks it
+   was fitted to. A chassis with a less mature stack would sit below the central reading, toward the launch-day one. This is one
+@@ -332,6 +350,9 @@
+   collectives with compute (fits to zero), and the attention FLOP count (correct).
+ - What remains is a software effect, a kernel or a scheduling effect, or the batch estimate for those runs. It is not shown to
+   depend on Blackwell hardware.
++- It was measured at 8k tokens in and 1k out and applied unchanged at other lengths (the replay traces, 128k). That was not
++  checked, and NVIDIA's simulator, which also misses the factor at 8k, cannot settle it (E12). If the factor shrinks at long
++  context, the long-context results understate the chassis; if it grows, they overstate it.
+ 
+ How the chassis is treated:
+ - **Central reading:** the chassis's software is the step model at GPU-equal overheads. That is SGLang-class software, neither
+@@ -376,7 +397,7 @@
+ has less of both.
+ 
+ On Qwen3 the B300 gains 1.9–2.8× from drafts (by context), and HBM4 0.56–0.74× of that [model, `results/PHASE7/spec_context.json`].
+-This is why speculation on both sides moved Qwen3 HBM4 on coding traffic from 1.52 (no drafts, R1 factor) to 0.92–1.08.
++This is why speculation on both sides moved Qwen3 HBM4 on coding traffic from 1.52 to 0.92 (both at the R1 end).
+ 
+ The values of α:
+ - DeepSeek-R1 uses α 0.71, fitted to measured B300 multi-token-prediction runs [E03].
+@@ -422,7 +443,9 @@
+ | GDDR7 on the chip | 0.469 | n/a | 0.35 | 0.58 | 0.72 | n/a |
+ 
+ All per four-year dollar, margin 0.5. Real traffic is from replays of the final designs on public Mooncake windows (9–14k tokens
+-in) [sim, E44]. Three digits are kept here only to match the source files; the model's own error is 7–18 %.
++in) [sim, E44]. The steady columns include the evaluator's analytic charge for the busiest attention group; the real-traffic column
++replaces it with the replay. For the 32-chip design that charge is large (0.45 without it, 0.35 with it), which is why its
++real-traffic value is above its steady one. Three digits are kept here only to match the source files; the model's own error is 7–18 %.
+ 
+ Memory price and margin:
+ - Cheaper memory does not rescue R1. HBM4 would need memory at 7 % of its evaluator price; the other designs do not reach 1.0 at
+@@ -434,7 +457,7 @@
+ The original hand design [E06, E36]: 24 chips × 16 GDDR7.
+ - 1.01× per purchase dollar in the steady model, but 0.88× with the switch tray it needs and 0.71× per four-year dollar.
+ - It draws 17.1 kW at unfavourable inputs, against the 14 kW limit.
+-- On traffic, 0.86–1.1× per purchase dollar, not settled.
++- On traffic, 0.86–1.1× per purchase dollar (no four-year figure was computed), not settled.
+ 
+ **Why it loses.** E42 split the gap in tokens per TB/s of memory bandwidth between the 32-chip commodity chassis and the B300
+ (5.30×, closed within 2.4 %) into terms with a Shapley decomposition [model]. The terms, as multiplicative factors:
+@@ -452,7 +475,7 @@
+ compute-per-byte term. On the Pareto front of 32,585 designs, no design reaches both 0.75 on R1 and 1.0 on Qwen3 (steady, before
+ speculation).
+ 
+-### 5.2 Qwen3-235B (grouped-query mixture of experts): about even as modelled
++### 5.2 Qwen3-235B (grouped-query mixture of experts): behind to about even as modelled
+ 
+ Chassis ÷ B300 per four-year dollar, speculation on both sides, α 0.6. Ranges run over the borrowed GPU factor [model × sim]:
+ 
+@@ -466,28 +489,29 @@
+ 
+ Reading the table:
+ - On chat the chassis is behind at both ends of the range. On coding and long conversation the range straddles 1.0.
+-- At α 0.6 the two HBM designs are within 3–8 % of each other (exact values). They change order with the trace and with acceptance (near α 0.67
++- At α 0.6 the two HBM designs are within 3–8 % of each other (unrounded values). They change order with the trace and with acceptance (near α 0.67
+   on the conversation trace), and at other acceptances they differ by up to about a quarter. Neither is preferred.
+-- Both stated leanings (Qwen3's own GPU advantage likely nearer R1's; acceptance likely above 0.6) point to the low end of the
+-  ranges. On that net reading HBM4 is behind (about 0.74–0.92 on chat and coding, 0.88–0.99 on long conversation), HBM3E on
+-  coding stays about even (0.95–1.02) and on long conversation is slightly behind (0.90–0.94). The draft-model error (Section
++- Both stated leanings (Qwen3's own GPU advantage likely nearer R1's, from the exploratory E59; acceptance likely above 0.6,
++  from public benchmarks) point to the low end of the ranges. On that net reading, at the R1 end with α 0.6–0.8: HBM4 is behind
++  (chat 0.66–0.83, coding 0.82–0.92, long conversation 0.88–0.99 at α 0.6–0.7), HBM3E on coding stays about even (0.95–1.02),
++  on chat is behind (0.73–0.77) and on long conversation slightly behind (0.90–0.94). The draft-model error (Section
+   4.2) has an unknown direction and could cut either way. This net reading is what the Summary's verdicts state.
+ - GDDR7 behind chiplets loses on every trace.
+ 
+ Re-scoring the existing designs under speculation found no better one:
+ - None of 10,516 known designs reaches 1.0 on both Bailian traces at the R1 end (best 0.91 / 0.94) [E54 part A]. No search was
+-  run with speculation in its objective. The design space allowed 10–2,000 FLOP per byte and 36 GB HBM4 stacks; above 200 FLOP
+-  per byte the re-score found no gain.
++    run with speculation in its objective. The design space allowed 10–2,000 FLOP per byte and 36 GB HBM4 stacks; the re-scored
++  designs spanned 125–560 FLOP per byte, HBM4 peaked at 175–200, HBM3E at 250, and no family gained beyond 300.
+ - A re-sized HBM4 design with 9 chips × 6 stacks reaches 1.02–1.07 at the Qwen end only [E54 B].
+ 
+ **Combined uncertainty.** The central range carries only the borrowed factor. Other spans add to it:
+-- acceptance (Section 4.2): 0.74–1.38 at α 0.5–0.7;
++- acceptance with the borrowed factor (Section 4.2): 0.74–1.38 at α 0.5–0.7, down to 0.66 at α 0.8;
+ - the B300 price: ×0.95–1.15;
+ - replay rules: 5–10 % on past changes;
+ - the shared fixed time per layer: ±20 % gave a coding span of 1.00–1.49 at 50 tokens/s without speculation; its effect on the
+   speculation basis was not computed.
+ 
+-Acceptance with the borrowed factor spans 0.74–1.38. With the B300 price, roughly 0.7–1.6, and wider again with the replay terms (the spans are
++Acceptance with the borrowed factor spans 0.66–1.38. With the B300 price, roughly 0.63–1.6, and wider again with the replay terms (the spans are
+ multiplied at their extremes, which overstates a combined band). "About even" means that this evidence does not separate the
+ chassis from the B300 on Qwen3 coding and long conversation; it does not mean a measured tie. On chat the chassis is behind.
+ 
+@@ -548,7 +572,8 @@
+ | Qwen3.5-397B (held out) | 0.90 | 1.19 | 0.71 | 0.37 | Its B300 reference later fell 6.7 %, which would raise these by about 7 % [E56] |
+ | Qwen3-235B, Llama-70B, steady | 0.93, 1.07 | 1.41, 1.58 | 0.70, 0.89 | 0.36, 0.47 | Before speculation, with the B300 carrying R1's factor (the evaluator's reference, before E52); replayed values with speculation are in Sections 5.2–5.3 |
+ 
+-All rows are on the basis without speculation [model, `results/PHASE7/sensitivity.json`]. They carry the same borrowed-factor question
++All rows are on the basis without speculation, and would likely fall with it, as Qwen3 fell from 1.41 steady to 0.83–1.08
++(Kimi K2, with no draft head, was scored without speculation on both sides) [model, `results/PHASE7/sensitivity.json`]. They carry the same borrowed-factor question
+ as Qwen3 [E61] and were never replayed.
+ 
+ The early GDDR7 hand design reached 1.03 per four-year dollar on DeepSeek-V3.2 at 128k [E08]. That was on an early evaluator,
+@@ -575,9 +600,12 @@
+      in full every step, cannot live there.
+    - A NAND tier for DeepSeek-V3.2's sparsely read latent KV gives 0.42–0.63× of the DRAM-only chassis at 128k. Per-command read
+      overhead, not array read time, limits a channel [model, E09].
+-3. **DDR5 RDIMMs and memory over CXL.** A direct-attach DDR5 chassis (8 chips × 12 DDR5-6400 channels, 3 TB/s, the channel count
+-   a chip's die edge allows) scored only 0.02× the B300 per four-year dollar on DeepSeek-R1 and Qwen3 [model, E23]: its bandwidth is
+-   a twentieth of the B300's. MRDIMM and LPDDR5X never led a search. E23 tested serial attach (CXL Gen5 and a Gen6 bound, and OMI) as the primary memory of a DDR5 chassis
++3. **DDR5 RDIMMs and memory over CXL.** DDR5 lost to GDDR7 in every early comparison (E02–E04), so the searches dropped it. E23's
++   fixed DDR5 reference (8 chips × 12 DDR5-6400 channels; 4.9 TB/s peak, 3 TB/s attained at the model's 0.62 DRAM efficiency; 120
++   FP8 TFLOP/s per chip) scored only 0.02× the B300 per four-year dollar on DeepSeek-R1 and Qwen3 [model, E23]: at 35 tokens/s per
++   user its bandwidth and compute allow only a very small batch. It is a reference for comparing attach methods, not a tuned DDR5
++   design. Matching the B300's 64 TB/s with DDR5 RDIMMs at $16 per GB/s would cost about $1M in memory alone, twice the B300's
++   four-year cost [model, arithmetic]. MRDIMM was not modelled; LPDDR5X never led a search. E23 tested serial attach (CXL Gen5 and a Gen6 bound, and OMI) as the primary memory of a DDR5 chassis
+    with 8 chips × 12 channels. It saves die edge (14.4 against 60 mm per chip). At equal capacity Gen6 gives 2.61 against 3.05
+    TB/s per chassis and keeps 0.77–0.78× the direct-attach design's tokens per four-year dollar [model]. A second memory type per
+    chip for the KV cache scored 0.31× the B300 per four-year dollar on the search workloads [E14]. No search traded the saved die
+@@ -620,7 +648,8 @@
+ - a chiplet edge of 1.6 mm per device, which is 1.9× the escape density AMD achieved on Navi 31;
+ - GDDR7 board reach beyond 32 devices per chip.
+ 
+-Both are estimates. The design loses on real DeepSeek-R1 and Qwen3 traffic (0.55, and 0.60–0.90); it beats the B300 on Llama
++Both are estimates (Navi 31 is AMD's chiplet GPU, whose memory-interface chiplets are the precedent). The design loses on real
++DeepSeek-R1 and Qwen3 traffic (0.55, and 0.60–0.90); it beats the B300 on Llama
+ against the calibrated reference (1.28–1.31) and on Qwen3 in the steady model from 32k tokens in (Section 8).
+ 
+ ## 8. Sensitivities
+@@ -664,8 +693,9 @@
+ coding, 0.69 on chat and 0.36 on R1, against 1.52, 1.11 and 0.59 versus the B300 on the same basis: Rubin cuts the ratio by 36–39 %
+ [E48, model, estimate]. Drafts favour the GPU side (Section 4.2), so these would likely fall.
+ 
+-Timing matters here. An HBM4 chassis designed now would ship against Rubin, not the B300. The HBM3E design against the B300 is the
+-same-generation comparison.
++Timing matters here. Any chassis designed now, HBM3E or HBM4, would ship in 2027–28 against Rubin, not the B300. If Rubin's
++36–39 % cut carried over with speculation, the Qwen3 central range would be roughly 0.5–0.7 [estimate]. HBM3E against Rubin was
++not computed.
+ 
+ ## 9. What is not in the numbers
+ 
+@@ -677,10 +707,11 @@
+ 
+   Together this is plausibly $300M to $1B [estimate]. Design cost and seller's margin are alternatives, not additions:
+   - A merchant recovers design cost from the margin. At 0.5 the margin is about $52k per HBM3E chassis and $80k per HBM4 chassis
+-    (integrator markup included; half of it is the doubled HBM price), so a $300M design is recovered after about 4,000–6,000
+-    chassis, with nothing left for profit or operating cost. The GDDR7 chiplet design carries less margin ($41k; about 7,400
++    (integrator markup included; two-thirds to four-fifths of it is the doubled HBM price), so a $300M design is recovered after about 4,000–6,000
++    chassis, with nothing left for profit or operating cost. The GDDR7 chiplet design carries less margin ($41k; about 7,300
+     chassis).
+-  - A hyperscaler building for itself pays build cost plus design cost. With $300M over 5,000 chassis ($60k each) its four-year
++    - A hyperscaler building for itself pays build cost plus design cost, and would likely also buy the B300 near its low price
++    (×0.95 on the ratios). With $300M over 5,000 chassis ($60k each) its four-year
+     cost is within −7 % to +4 % of the margin-0.5 case for the HBM designs, so their ratios stand (−4 % to +7 %); the GDDR7
+     chiplet design's falls about 7 %. With $1B ($200k each) they fall by 30–40 %; over
+     50,000 chassis design cost is a few per cent [estimate, arithmetic].
+@@ -697,19 +728,21 @@
+    software stack, can close it.
+ 2. **Draft acceptance on real traffic, and draft cost.** At α 0.5–0.7 the HBM cells span 0.74–1.38. Our draft model over-credits
+    the one measured pair by 17–26 %, in an unknown direction for the ratio, by up to the width of the Qwen3 range.
+-3. **Design cost and volume** (Section 9). Covered by the margin above about 4,000–6,000 chassis; a $1B design at 5,000 chassis
++3. **The chassis's selling price** (Section 2.3): about $10k–16k per accelerator is assumed and unchecked; break-even prices are
++   about $9k–18k depending on design and trace.
++4. **Design cost and volume** (Section 9). Covered by the margin above about 4,000–6,000 chassis; a $1B design at 5,000 chassis
+    would cut every ratio by 30–40 %.
+-4. **Memory price year and seller's margin.** At a margin of 0.5, HBM4 at its 2H26 price clears the B300 on Qwen3. At its 2027
++5. **Memory price year and seller's margin.** At a margin of 0.5, HBM4 at its 2H26 price clears the B300 on Qwen3. At its 2027
+    price it needs a margin of at most 0.27 (chat) or 0.42 (coding) at the GPU-favourable end.
+-5. **Real-traffic factors.** They were measured without drafts, on layouts chosen at 8k tokens in, resolved to about ±2–3 %.
++6. **Real-traffic factors.** They were measured without drafts, on layouts chosen at 8k tokens in, resolved to about ±2–3 %.
+    Replay-rule changes have moved Qwen3 numbers by 5–10 %.
+-6. **GPU software age and precision.** January 2026 builds, and FP8 only on Qwen3 and Llama; both lean toward the chassis.
+-7. **Shared fixed per-layer time** (±20 %): without speculation the result held at 35 tokens/s per user but not at 50; its effect
++7. **GPU software age and precision.** January 2026 builds, and FP8 only on Qwen3 and Llama; both lean toward the chassis.
++8. **Shared fixed per-layer time** (±20 %): without speculation the result held at 35 tokens/s per user and fell to even at 50; its effect
+    on the speculation basis was not computed.
+-8. **Model class.** "About even" holds only for grouped-query mixture-of-experts models.
+-9. **Density and newer GPUs.** Per box, per kW and per rack the B300 and NVL72 lead; against Rubin the HBM4 chassis drops by
++9. **Model class.** "About even" holds only for grouped-query mixture-of-experts models.
++10. **Density and newer GPUs.** Per box, per kW and per rack the B300 and NVL72 lead; against Rubin the HBM4 chassis drops by
+    36–39 % (Qwen3 coding 0.97, range 0.64–1.31, before speculation).
+-10. **Commodity-memory and fabric estimates** (chiplet edge, board reach, links). The links pass channel checks on the longest
++11. **Commodity-memory and fabric estimates** (chiplet edge, board reach, links). The links pass channel checks on the longest
+    routes [E40]; none of these is decisive.
+ 
+ ## 11. If one were built anyway
+@@ -717,13 +750,13 @@
+ 1. **For grouped-query mixture-of-experts models:** HBM per chip, about nine chips with 6–8 stacks each, two logic dies and a 2-D
+    torus.
+    - HBM3E (300 FLOP/byte, $148k) and HBM4 (150 FLOP/byte, $205k) are within 3–8 % of each other on every replayed trace at
+-     α 0.6 (exact values), and change order with acceptance, so neither is preferred.
+-   - HBM3E is the cheaper box at today's memory prices and the same-generation match for the B300.
++          α 0.6 (unrounded values), and change order with acceptance, so neither is preferred.
++      - HBM3E is the cheaper box at today's memory prices.
+    - HBM4 depends on which year's HBM4 price applies. Its re-sized 9 × 6-stack variant does better across models than a 6 × 6
+      design (R1 0.57; Llama 0.92–1.13 against the calibrated B300), but matches the B300 on Qwen3 only at the Qwen end (1.02–1.07).
+ 2. **For dense models:** HBM3E per chip leads in every Llama reading (1.4–1.65 against the calibrated B300, 0.93–1.01 at the bound).
+ 3. **For DeepSeek-R1-class models: none,** unless chassis software reaches the GPU's best. Kimi K2, also latent attention, was
+-   scored only in the steady model (HBM4 1.04).
++   scored only in the steady model, unreplayed and without speculation, with a borrowed GPU factor (HBM4 1.04).
+ 4. **Not recommended:** GDDR7 on the chip, GDDR7 behind chiplets, a NAND KV tier, serial CXL attach as primary memory, custom flat
+    DRAM.
+ 
+@@ -770,6 +803,9 @@
+ | OMI | Open Memory Interface, a serial DRAM attach used by IBM POWER |
+ | Multi-token prediction | DeepSeek's built-in draft head; the same mechanism as speculative decoding |
+ | Drafts | Short for speculative decoding ("with drafts", "before drafts") |
++| Hand design | The project's first chassis, designed by hand before the searches: 24 chips × 16 GDDR7 devices |
++| Switch tray | The tray of Ethernet-style switch chips a many-chip chassis needs to join its chips |
++| Navi 31 | AMD's RDNA 3 GPU, which puts its memory interfaces on separate chiplets beside the compute die |
+ | 64-lane torus | Each compute chip has 64 SerDes lanes wired directly to its neighbours in a 2-D ring-of-rings, with no switch |
+ | Pareto front | The designs not beaten on both of two scores at once |
+ | Niche | A cell of the search archive that keeps one design per kind, so the search keeps diverse designs |

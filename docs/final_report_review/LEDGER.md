@@ -157,3 +157,15 @@ search with speculation in the objective (Sections 5.2, 12); FP4 on Qwen3/Llama 
 | 13 | Llama cell overloaded; central should be 1.4–1.6 | R1, R2 | Apply (central HBM3E ~1.4–1.6, HBM4 ~0.94–1.17 [estimate]; upper 1.65 / 1.24 / 1.00) | Summary table; deck figure relabelled "TRT-class overheads" |
 | 14 | Minor: 5.2 heading; 1.52 → 0.92 at R1 end; per-dollar only for ×0.95/×1.15; hyperscaler B300 discount; fell to even at 50; FP4 3× vs 2×; Navi 31, switch tray, hand design defined; "exact values"; Kimi caveats; fabric lane rate vs NVLink 5; hand-design metric labelled; launch-day sentence moved | R1, R2 | Apply | throughout |
 
+## Change-only review (2026-12-13 00:38 – 00:43; draft 6 → draft 7)
+
+One fresh reviewer (Opus 5.5) saw draft 6, draft 5 and their diff: **Accept with minor revisions**, "none of these findings should
+block treating the report as final". A verifier checked draft 6's new numbers: 48 verified, 5 corrections, 2 nuances. All applied
+in draft 7: Llama "central"/"upper" labels made consistent (Sections 2.4, 5.3); HBM4 Llama 0.94–1.17 derived (−5 to −6 %, E52);
+Summary point 3 restructured (Rubin applies to any chassis designed now; Qwen3 roughly 0.5–0.7 if the cut carried over, HBM3E
+against Rubin not computed; one Rubin mention; hyperscaler band −9 % to +7 % with the B300 at its low price); re-score peaks within
+about 10 % of the final designs; acceptance band top at α 0.7 stated; DDR5 memory-attach cost $0.5M–1M by DIMM size; fabric 0.8 TB/s
+payload per direction; V3.2 row already includes speculation; GDDR7 chiplet recovery 7,400 chassis; break-even span $8k–18k;
+AI Simulate misses "most of" the factor; Llama runs show a ~10 % TensorRT-LLM residual after the refit; E02/E04 in Appendix B; list
+indentation. **Loop closed** (plan: at most 20 rounds, then a change-only review). Open items for later work: EXP67 selling-price
+check, EXP68 decomposition, a speculation-aware search, speed/Rubin/whole-request on the speculation basis.

@@ -491,14 +491,17 @@ def fig_answer_bars():
                 if chi > clo:
                     ax.barh(y, chi - clo, left=clo, height=H, color=col, alpha=0.35, hatch="//", edgecolor=col, lw=0,
                             zorder=3)
+                # r31 (visual major 4): thicker, taller ticks; the bound is written under the bar's left part, clear of
+                # the bar and ending near 0.8, left of the ticks at 0.93 and 1.01.
                 for xb in sorted({blo, bhi}):
-                    ax.plot([xb, xb], [y - H * 0.62, y + H * 0.62], color=ORANGE, lw=5, ls=(0, (2, 1)), zorder=7,
+                    ax.plot([xb, xb], [y - H * 0.72, y + H * 0.72], color=ORANGE, lw=8, ls=(0, (1.6, 0.8)), zorder=7,
                             dash_capstyle="butt",
-                            path_effects=[pe.withStroke(linewidth=8, foreground="white")])
+                            path_effects=[pe.withStroke(linewidth=12, foreground="white")])
                 ax.text(chi + 0.025, y, txt[0], va="center", ha="left", fontsize=25, color=INK, zorder=6,
                         bbox=dict(boxstyle="square,pad=0.12", fc=SURFACE, ec="none"))
-                ax.text(0.02, y - 0.8, f"orange dashed ticks: {txt[1].strip('()')}", va="center", ha="left",
-                        fontsize=23, color=INK, zorder=6, bbox=dict(boxstyle="square,pad=0.02", fc=SURFACE, ec="none"))
+                bt = txt[1].strip("()").replace(" with R1's uplift", "")
+                ax.text(0.01, y - 0.97, f"R1's uplift (ticks): {bt}×", va="center", ha="left", fontsize=25, color=INK,
+                        zorder=6)
                 continue
             ax.text(xr + 0.025, y, txt, va="center", ha="left", fontsize=25, color=INK, zorder=6,
                     bbox=dict(boxstyle="square,pad=0.12", fc=SURFACE, ec="none"))
@@ -515,7 +518,7 @@ def fig_answer_bars():
         for t, r in zip(ax.get_yticklabels(), rows):
             t.set_color(ORANGE if r[1] == "b300" else INK)
         ax.tick_params(axis="y", length=0, pad=10)
-        ax.set_ylim(ys[-1] - (1.25 if rows is F else 0.6), ys[0] + 0.6)
+        ax.set_ylim(ys[-1] - (1.55 if rows is F else 0.6), ys[0] + 0.6)   # r31: room for the bound note under the Llama row
         ax.axvline(1.0, color=INK2, lw=2.2, zorder=4)
         ax.grid(axis="x", color=GRID, lw=1, zorder=0)
         ax.spines["left"].set_visible(False)

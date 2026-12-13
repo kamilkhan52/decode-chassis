@@ -1,6 +1,6 @@
 # S4: what the searches found, why it fits decode, and what silicon would need
 
-Draft 1, 2026-12-12 23:50 PT (Claude Opus 5.5, research session). Plan item "S4 Explain the winners". No new computation:
+Draft 1, 2026-12-12 23:47 PT (Claude Opus 5.5, research session). Plan item "S4 Explain the winners". No new computation:
 every number below is from an existing result file or experiment note, tagged as there. Ratios are chassis ÷ HGX B300
 tokens per four-year dollar (purchase price plus four years of energy at provisioned power), seller's margin 0.5.
 

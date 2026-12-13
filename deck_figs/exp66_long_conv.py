@@ -11,6 +11,8 @@ from style import BLUE, HBM, HBM_L, INK, LIGHT, ORANGE, RES, apply, plt, save
 
 FAMS = [("hbm4", "HBM4 per chip", HBM_L, HBM), ("hbm3e", "HBM3E per chip", HBM, HBM),
         ("gddr7_fanout", "GDDR7 via chiplets", BLUE, BLUE)]
+# r32: shown 1,356 px wide from a 15.5 in figure = 1.215 px per pt; 24 px needs 19.8 pt, so every text element is >= 21 pt.
+FS = 21
 
 
 def main(name="exp66_long_conv"):
@@ -31,10 +33,10 @@ def main(name="exp66_long_conv"):
             if hi:
                 ax.bar(x, hi - lo, w * 0.92, bottom=lo, color="white", edgecolor=edge, linewidth=2, hatch="//")
             txt = f"{lo:.2f}–{hi:.2f}" if hi else f"{lo:.2f}"
-            ax.text(x, (hi or lo) + 0.05, txt, ha="center", va="bottom", fontsize=19, color=INK, rotation=90)
+            ax.text(x, (hi or lo) + 0.05, txt, ha="center", va="bottom", fontsize=FS, color=INK, rotation=90)
         ax.bar(gi + 1.5 * w, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE)
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
-    ax.set_xticks(range(len(groups)), [g[0] for g in groups], fontsize=20)
+    ax.set_xticks(range(len(groups)), [g[0] for g in groups], fontsize=FS)
     ax.set_ylim(0, 2.45)
     ax.set_yticks([0, 0.5, 1.0, 1.5, 2.0])
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
@@ -42,9 +44,9 @@ def main(name="exp66_long_conv"):
     h = [Patch(facecolor=c, edgecolor=e, linewidth=2, label=l) for _, l, c, e in FAMS] + \
         [Patch(facecolor=ORANGE, edgecolor=ORANGE, label="HGX B300"),
          Patch(facecolor="white", edgecolor=INK, hatch="//", label="range to the lower B300 uplift")]
-    fig.legend(handles=h, loc="upper center", fontsize=19, ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.0))
+    fig.legend(handles=h, loc="upper center", fontsize=FS, ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.0))
     fig.text(0.08, 0.01, "Qwen3-235B, Mooncake conversation trace (12,020 requests, 12.4k in), 35 tok/s per user, margin 0.5",
-             fontsize=20, color=INK)
+             fontsize=FS, color=INK)
     fig.tight_layout()
     fig.subplots_adjust(top=0.78, bottom=0.2)
     save(fig, name, tight=False)

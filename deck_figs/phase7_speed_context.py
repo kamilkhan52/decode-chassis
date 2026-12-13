@@ -10,6 +10,8 @@ from style import BLUE, HBM, HBM_L, INK, LIGHT, ORANGE, RES, apply, plt, save
 
 FAMS = [("hbm4", "HBM4 per chip", HBM_L, HBM), ("hbm3e", "HBM3E per chip", HBM, HBM),
         ("gddr7_fanout", "GDDR7 via chiplets", BLUE, BLUE)]
+# r32: shown 1,400 px wide from a 17 in figure = 1.144 px per pt; 24 px needs 21.0 pt, so every text element is >= 22 pt.
+FS = 22
 
 
 def panel(ax, groups, title, held=(), whisk=None):
@@ -30,11 +32,11 @@ def panel(ax, groups, title, held=(), whisk=None):
                 else:
                     ax.bar(x, v, w * 0.92, color=col, edgecolor=edge, linewidth=2)
                 top = max(v, (whisk or {}).get((gi, k), (0, 0))[1])
-                ax.text(x, top + 0.10, f"{v:.2f}", ha="center", va="bottom", fontsize=21, color=INK, rotation=90)
+                ax.text(x, top + 0.10, f"{v:.2f}", ha="center", va="bottom", fontsize=FS, color=INK, rotation=90)
         ax.bar(gi + 1.5 * w, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE)
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
-    ax.set_xticks(range(len(groups)), [g[0] for g in groups], fontsize=20)
-    ax.set_title(title, fontsize=22, color=INK, loc="left")
+    ax.set_xticks(range(len(groups)), [g[0] for g in groups], fontsize=FS)
+    ax.set_title(title, fontsize=FS, color=INK, loc="left")
     ax.set_ylim(0, 2.45)
     ax.set_yticks([0, 0.5, 1.0, 1.5, 2.0])
 
@@ -58,17 +60,17 @@ def main(name="phase7_speed_context"):
     ctx = [(f"{c}k in", {k: r[k]["qwen3"][f"ctx{c}k|u35"]["steady"] for k, *_ in FAMS}) for c in (2, 8, 32, 128)]
     fig, (a, b) = plt.subplots(1, 2, figsize=(17.0, 6.4), sharey=True)
     panel(a, speed, "Qwen3 coding (5.8k in), by speed; no speculation", held, whisk)
-    fig.text(0.07, 0.01, "whiskers: shared fixed per-layer time of both machines ×0.8 to ×1.2", fontsize=21, color=INK)
+    fig.text(0.07, 0.01, "whiskers: shared fixed per-layer time of both machines ×0.8 to ×1.2", fontsize=FS, color=INK)
     if held:
-        fig.text(0.07, 0.01, "hatched: replay at this speed not steady (under half the run); bar uses the 35 tok/s traffic adjustment", fontsize=21, color=INK)
+        fig.text(0.07, 0.01, "hatched: replay at this speed not steady (under half the run); bar uses the 35 tok/s traffic adjustment", fontsize=FS, color=INK)
     panel(b, ctx, "Qwen3 steady, 35 tok/s, by context; no speculation")
     a.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
     from matplotlib.patches import Patch
     h = [Patch(facecolor=c, edgecolor=e, linewidth=2, label=l) for _, l, c, e in FAMS] + \
         [Patch(facecolor=ORANGE, edgecolor=ORANGE, label="HGX B300")]
-    fig.legend(handles=h, loc="upper center", fontsize=19, ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.0))
+    fig.legend(handles=h, loc="upper center", fontsize=FS, ncol=4, frameon=False, bbox_to_anchor=(0.5, 1.0))
     fig.tight_layout()
-    fig.subplots_adjust(top=0.78)
+    fig.subplots_adjust(top=0.78, bottom=fig.subplotpars.bottom + 0.025)   # r32: clear the caption below the ticks
     save(fig, name, tight=False)
 
 

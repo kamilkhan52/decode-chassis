@@ -202,3 +202,14 @@ The run (`results/EXP69/run`) stopped on the first Claude usage limit at 01:55 P
   is HBM3E, 8–9 chips on a direct fabric, at about 0.95 (robust; 0.97 at the nominal die bound) of the B300's tokens per four-year dollar at GPU-favourable references
   (margin 0.5); the search found nothing a dense grid misses. No top-up under this ID (preregistered).
 - Compute: run < 0.5 CPU-h; refine grids + analysis ≈ 1 CPU-h [estimate from wall time]. 0 GPU.
+
+## Stage 2 priced gate (2026-12-13 04:40 PT, Opus 5.5) [model; `tools/exp69_stage2_priced.py` → `results/EXP69/stage2_priced.json`]
+
+Run as defined in Amendment 3 (bases from `leaders.json`: the refined HBM3E full mesh and torus at 380 FLOP/byte, the HBM4 full mesh
+at 210; 342 variants each, 219–263 feasible). **Every best variant scores below its base:** HBM3E mesh 0.971 → best second memory
+0.949 (LPDDR5X 4 × 8 GB, −2.3 %), best NAND 0.961 (low-latency SLC, 2 channels × 4 dies, −1.0 %); HBM3E torus 0.945 → 0.907 / 0.935
+(−4.0 % / −1.0 %); HBM4 mesh 0.818 → 0.815 / 0.810 (−0.3 % / −0.9 %). In no case does a workload use the pool except HBM4 on
+V3.2 128k. **Decision (preregistered rule, best variant ≥ 1.03× base): stage 2 is dropped with these numbers.** Prior (DRAM +0–2 %,
+NAND ≤ 0) was slightly optimistic for DRAM. Caveat: the HBM3E bases sit at the nominal die bound (above 330 FLOP/byte, see stage 1),
+so any added die edge costs them compute per byte; the HBM4 base is not at that bound and also loses, so the conclusion does not
+rest on the bound. Compute 0.05 CPU-h.

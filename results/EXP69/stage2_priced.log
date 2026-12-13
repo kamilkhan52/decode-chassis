@@ -1,0 +1,4 @@
+hbm3e_mesh base 0.971 second 0.9491 ('lpddr5x', 9.6, 4, 8) 8 64 [0.847, 0.9881, 1.0573, 0.9171] {'deepseek_v3_35': False, 'qwen3_235b_35': False, 'llama31_70b_35': False, 'deepseek_v32_35_128k': False} | nand 0.9611 ('ll_slc', 2, 4) | gains -0.0226 -0.0102 feasible 239 / 342
+hbm3e_torus base 0.9451 second 0.9074 ('lpddr5x', 9.6, 4, 8) 8 56 [0.7814, 0.8566, 1.0856, 0.9331] {'deepseek_v3_35': False, 'qwen3_235b_35': False, 'llama31_70b_35': False, 'deepseek_v32_35_128k': False} | nand 0.9353 ('ll_slc', 2, 4) | gains -0.0399 -0.0104 feasible 219 / 342
+hbm4_mesh base 0.8178 second 0.8154 ('lpddr5x', 9.6, 8, 16) 6 56 [0.6774, 0.8859, 0.8718, 0.8448] {'deepseek_v3_35': False, 'qwen3_235b_35': False, 'llama31_70b_35': False, 'deepseek_v32_35_128k': True} | nand 0.8104 ('ll_slc', 2, 4) | gains -0.0029 -0.009 feasible 263 / 342
+python3 -B tools/exp69_stage2_priced.py 2  160.84s user 0.85s system 199% cpu 1:20.98 total

@@ -41,27 +41,27 @@ def main(name="exp63_llama_speed"):
                 b = m["bound_spec"]
                 ax.plot([x - w * 0.44, x + w * 0.44], [b, b], color=ORANGE, lw=5, ls=(0, (2, 1)), dash_capstyle="butt",
                         zorder=4, path_effects=halo)
-                ax.text(x, b - 0.05, f"{b:.2f}", ha="center", va="top", fontsize=19, color=tc, zorder=5,
+                ax.text(x, b - 0.05, f"{b:.2f}", ha="center", va="top", fontsize=22, color=tc, zorder=5,
                         bbox=dict(boxstyle="square,pad=0.03", fc=col, ec="none"))   # below the tick, clear of the 1.0 line
                 cs = [v["central_spec"] for v in lo]
                 ax.plot([x, x], [min(cs), max(cs)], color=INK, lw=2, zorder=4)
-                ax.text(x, max(cs) + 0.03, f"{m['central_spec']:.2f}", ha="center", va="bottom", fontsize=19,
+                ax.text(x, max(cs) + 0.03, f"{m['central_spec']:.2f}", ha="center", va="bottom", fontsize=22,
                         color=INK)
-        ax.text(fi * 2.6 + 0.525, 2.02, fl, ha="center", va="bottom", fontsize=21, color=INK, weight="semibold")
+        ax.text(fi * 2.6 + 0.525, 2.02, fl, ha="center", va="bottom", fontsize=24, color=INK, weight="semibold")
     ax.axhline(1.0, color=ORANGE, lw=3, zorder=1)
-    ax.set_xticks(ticks, labs, fontsize=19)
-    ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=21)
+    ax.set_xticks(ticks, labs, fontsize=22)
+    ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
     ax.set_ylim(0, 2.25)
     ax.set_yticks([0, 0.5, 1.0, 1.5, 2.0])
-    ax.tick_params(axis="y", labelsize=20)
+    ax.tick_params(axis="y", labelsize=22)
     ax.grid(axis="y", color=LIGHT, lw=1, zorder=0)
     ax.legend([Patch(facecolor="white", edgecolor=INK2), Patch(facecolor="white", edgecolor=INK2, hatch="//"),
                Line2D([], [], color=INK, lw=2), Line2D([], [], color=ORANGE, lw=5, ls=(0, (2, 1))),
                Line2D([], [], color=ORANGE, lw=3)],
-              ["bars (family colour): vs Llama-calibrated B300", "coding (plain = chat)", "whisker: draft acceptance 0.6–0.8",
-               "orange dashed: B300 with R1's uplift (GPU-favourable bound)", "HGX B300 = 1"],
-              loc="lower left", fontsize=19, ncol=2, frameon=False, bbox_to_anchor=(-0.02, 1.0), handlelength=1.6,
-              labelcolor=INK, columnspacing=1.2)
+              ["bar: vs Llama-calibrated B300", "hatched: coding (plain: chat)", "whisker: draft acceptance 0.6–0.8",
+               "orange dashed: B300 with R1's uplift (GPU-favourable)", "HGX B300 = 1"],
+              loc="lower left", fontsize=22, ncol=2, frameon=False, bbox_to_anchor=(-0.1, 1.0), handlelength=1.4,
+              labelcolor=INK, columnspacing=1.0, handletextpad=0.5)   # r31: every text >= 22 pt (shown 1,425 px wide)
     save(fig, name)
 
 

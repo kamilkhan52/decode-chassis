@@ -61,7 +61,7 @@ def main(name="exp62_other_models"):
             lo = lows[k].get(j)
             if (k, j) in model_est:      # model estimate, not a replay: grey outline, lighter fill
                 ax.bar(x, y, w * 0.92, facecolor=SURFACE, edgecolor=MUTED, linewidth=2.5, hatch=hat)
-                ax.text(x, y + 0.03, f"{y:.2f}\nmodel", ha="center", va="bottom", fontsize=19, color=INK, rotation=90,
+                ax.text(x, y + 0.03, f"{y:.2f}\nmodel", ha="center", va="bottom", fontsize=22, color=INK, rotation=90,
                         linespacing=1.0)
                 continue
             if lo is not None:           # Qwen3 range: solid to the R1-uplift end, pale dashed top up to the x 1.33 end
@@ -72,33 +72,36 @@ def main(name="exp62_other_models"):
             else:
                 ax.bar(x, y, w * 0.92, color=HBM_L, edgecolor=HBM, linewidth=2, hatch=hat)
                 txt = f"{y:.2f}"
-            ax.text(x, 0.04, txt, ha="center", va="bottom", fontsize=19, color=INK, rotation=90, zorder=5,
+            ax.text(x, 0.04, txt, ha="center", va="bottom", fontsize=22, color=INK, rotation=90, zorder=5,
                     bbox=dict(boxstyle="square,pad=0.08", fc=HBM_L, ec="none"))
     k2 = DES[2][0]
     a2 = ll[k2]["applied"]
     xb = len(DES) - 0.35
-    # r30: between the 1.0 and 1.5 gridlines, clear of both
-    ax.text(xb + 0.14, 1.17, f"6 × 6 on Llama, layout over 6 pipeline stages\n(not replayable): {a2['chat']['applied']:.2f} chat, "
-            f"{a2['coding']['applied']:.2f} coding", ha="right", va="bottom", fontsize=19, color=INK, zorder=5,
+    # r30: between the 1.0 and 1.5 gridlines, clear of both (r31: 22 pt, lowered to stay under 1.5)
+    ax.text(xb + 0.14, 1.13, f"6 × 6 on Llama, layout over 6 pipeline stages\n(not replayable): {a2['chat']['applied']:.2f} chat, "
+            f"{a2['coding']['applied']:.2f} coding", ha="right", va="bottom", fontsize=22, color=INK, zorder=5,
             linespacing=1.05)
     ax.bar(xb, 1.0, 0.28, color=ORANGE)
-    ax.text(xb, 0.96, "1.00", ha="center", va="top", fontsize=19, color="white")
+    ax.text(xb, 0.96, "1.00", ha="center", va="top", fontsize=22, color="white")
     ax.axhline(1.0, color=ORANGE, lw=3, zorder=0)
-    ax.set_xticks(list(range(len(DES))) + [xb], [d[1] for d in DES] + ["HGX\nB300"], fontsize=19)
-    ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=21)
+    ax.set_xticks(list(range(len(DES))) + [xb], [d[1] for d in DES] + ["HGX\nB300"], fontsize=22)
+    ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
     ax.set_ylim(0, 2.2)
     ax.set_yticks([0, 0.5, 1.0, 1.5])
-    ax.tick_params(axis="y", labelsize=20)
+    ax.tick_params(axis="y", labelsize=22)
     ax.grid(axis="y", color=LIGHT, lw=1, zorder=0)
     hs = [Patch(facecolor=HBM_L, edgecolor=HBM, hatch=h, label=l) for l, h in bars]
     hs.append(Patch(facecolor=SURFACE, edgecolor=MUTED, linewidth=2.5, label="grey outline: model estimate"))
-    leg = ax.legend(handles=hs, loc="upper left", fontsize=19, ncol=3, frameon=False, bbox_to_anchor=(0.0, 1.03),
-                    handlelength=1.6, labelcolor=INK)
+    leg = ax.legend(handles=hs, loc="upper left", fontsize=22, ncol=3, frameon=False, bbox_to_anchor=(-0.01, 1.04),
+                    handlelength=1.5, labelcolor=INK, columnspacing=1.2, handletextpad=0.5)
     ax.add_artist(leg)
-    ax.legend(handles=[Patch(facecolor=SURFACE, edgecolor=HBM, linestyle=(0, (3, 1.5)), linewidth=2,
+    leg.set_in_layout(False)    # r31: the 22 pt legend fits inside the figure; keep it from narrowing the axes
+    leg2 = ax.legend(handles=[Patch(facecolor=SURFACE, edgecolor=HBM, linestyle=(0, (3, 1.5)), linewidth=2,
                              label="Qwen3, pale dashed top: range of the B300's uplift (R1's × 1.55 to × 1.33), "
                                    "neither end preferred")],
-              loc="upper left", fontsize=19, frameon=False, bbox_to_anchor=(0.0, 0.86), handlelength=1.6, labelcolor=INK)
+              loc="upper left", fontsize=22, frameon=False, bbox_to_anchor=(-0.01, 0.865), handlelength=1.5, labelcolor=INK,
+              handletextpad=0.5)
+    leg2.set_in_layout(False)
     save(fig, name)
 
 

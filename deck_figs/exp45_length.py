@@ -49,8 +49,10 @@ def main(name="exp45_length"):
             cell = c63[f"{k}|{tr}|u35|a0.708"]
             assert abs(cell["central_spec"] - lc[k][f"{tr}|u35"]["applied_central_spec"]) < 0.002, (k, tr)
             lb[(g, k)] = cell["bound_spec"]
-    fig, ax = plt.subplots(figsize=(17.0, 6.2))
-    w = 0.31
+    # r31 (visual major 1): the figure is shown 1,481 px wide, so every text is >= 22 pt; bars widened to 0.33 per group slot
+    # and the B300 bar moved in so the base labels fit inside their bars.
+    fig, ax = plt.subplots(figsize=(17.0, 6.5))
+    w = 0.33
     for gi, (lab, vals) in enumerate(groups):
         for j, (k, _, col) in enumerate(FAMS):
             v = vals.get(k)
@@ -61,15 +63,16 @@ def main(name="exp45_length"):
                 tc = INK if col == HBM_L else "white"
                 if rb:   # Qwen3 (EXP60 ruling): a range, neither end preferred: solid to R1's uplift, hatched to x 1.33
                     lo, hi = min(rb, v), max(rb, v)
-                    ax.bar(x, lo, w * 0.92, color=col, edgecolor=ec, linewidth=2)
-                    ax.bar(x, hi - lo, w * 0.92, bottom=lo, facecolor=SURFACE if col == HBM_L else col,
+                    ax.bar(x, lo, w * 0.96, color=col, edgecolor=ec, linewidth=2)
+                    ax.bar(x, hi - lo, w * 0.96, bottom=lo, facecolor=SURFACE if col == HBM_L else col,
                            alpha=1.0 if col == HBM_L else 0.4, hatch="//", edgecolor=ec, linewidth=2)
-                    ax.text(x, 0.04, f"{lo:.2f}–\n{hi:.2f}", ha="center", va="bottom", fontsize=18, color=tc, zorder=5,
-                            linespacing=1.0)
+                    # r31: three lines ("0.83 / to / 0.97") so the 22 pt label stays clear of the bar edges
+                    ax.text(x, 0.03, f"{lo:.2f}\nto\n{hi:.2f}", ha="center", va="bottom", fontsize=22, color=tc, zorder=5,
+                            linespacing=0.88)
                 else:
-                    ax.bar(x, v, w * 0.92, color=col, edgecolor=ec, linewidth=2)
+                    ax.bar(x, v, w * 0.96, color=col, edgecolor=ec, linewidth=2)
                     # r29: every value label inside its bar at the base, clear of the ticks near the top
-                    ax.text(x, 0.04, f"{v:.2f}", ha="center", va="bottom", fontsize=19, color=tc, zorder=5)
+                    ax.text(x, 0.04, f"{v:.2f}", ha="center", va="bottom", fontsize=22, color=tc, zorder=5)
                 bd = bounds.get((lab, k))
                 if bd:
                     ax.plot([x - w * 0.42, x + w * 0.42], [bd, bd], color=INK, lw=4, solid_capstyle="butt")
@@ -78,12 +81,14 @@ def main(name="exp45_length"):
                     ax.plot([x - w * 0.42, x + w * 0.42], [lbv, lbv], color=ORANGE, lw=4.5, ls=(0, (2, 1)),
                             dash_capstyle="butt", zorder=6)
             else:
-                ax.text(x, 0.05, "not\nsteady", ha="center", va="bottom", fontsize=18, color=INK, rotation=90)
+                ax.text(x, 0.05, "not\nsteady", ha="center", va="bottom", fontsize=22, color=INK, rotation=90)
     n = len(groups)
-    ax.bar(n - 0.1, 1.0, w * 1.1, color=ORANGE, edgecolor=ORANGE)
-    ax.text(n - 0.1, 1.03, "1.00", ha="center", va="bottom", fontsize=19, color=INK)
+    xb = n - 0.22
+    ax.bar(xb, 1.0, w, color=ORANGE, edgecolor=ORANGE)
+    ax.text(xb, 1.03, "1.00", ha="center", va="bottom", fontsize=22, color=INK)
+    ax.set_xlim(-0.55, xb + 0.25)
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
-    ax.set_xticks(list(range(n)) + [n - 0.1], [g[0] for g in groups] + ["HGX\nB300"], fontsize=19)
+    ax.set_xticks(list(range(n)) + [xb], [g[0] for g in groups] + ["HGX\nB300"], fontsize=22)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
     ax.set_ylim(0, 2.75)
     ax.set_yticks([0, 0.5, 1.0, 1.5])
@@ -91,9 +96,9 @@ def main(name="exp45_length"):
     from matplotlib.lines import Line2D
     hs = [Patch(facecolor=c, edgecolor=HBM if "hbm" in k else BLUE, linewidth=2, label=l) for k, l, c in FAMS]
     if bounds:
-        hs.append(Line2D([0], [0], color=INK, lw=4, label="without speculative decoding"))
-    leg = ax.legend(handles=hs, loc="upper left", fontsize=19, ncol=4, frameon=False, labelcolor=INK,
-                    bbox_to_anchor=(0.0, 1.02))
+        hs.append(Line2D([0], [0], color=INK, lw=4, label="no speculative decoding"))
+    leg = ax.legend(handles=hs, loc="upper left", fontsize=22, ncol=4, frameon=False, labelcolor=INK,
+                    bbox_to_anchor=(-0.01, 1.04), handlelength=1.5, columnspacing=1.0, handletextpad=0.5)
     ax.add_artist(leg)
     h2 = []
     if r1b:
@@ -102,8 +107,8 @@ def main(name="exp45_length"):
     if lb:
         h2.append(Line2D([0], [0], color=ORANGE, lw=4.5, ls=(0, (2, 1)),
                          label="orange dashed: Llama B300 with R1's uplift (GPU-favourable bound)"))
-    ax.legend(handles=h2, loc="upper left", fontsize=19, ncol=1, frameon=False, labelcolor=INK,
-              bbox_to_anchor=(0.0, 0.89))
+    ax.legend(handles=h2, loc="upper left", fontsize=22, ncol=1, frameon=False, labelcolor=INK,
+              bbox_to_anchor=(-0.01, 0.905), handlelength=1.5, handletextpad=0.5)
     save(fig, name)
 
 

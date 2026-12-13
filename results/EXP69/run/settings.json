@@ -1,0 +1,8 @@
+{
+ "OE_HOURS": "1.35",
+ "OE_MIGRATION": "25",
+ "DC_OBJECTIVE": "spec69",
+ "OE_SYSTEM_EXTRA": "search/prompts/exp69_extra.txt",
+ "OE_FEATURES": "family_bin:8,cap_per_bw_bin:4,flop_per_byte_bin:4",
+ "OE_ALLOW_CODEX": null
+}

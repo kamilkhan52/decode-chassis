@@ -137,6 +137,9 @@ def main():
     seeds = [str(Path(s).resolve()) for s in sys.argv[3:]] or sorted(str(p) for p in (ROOT / "search" / "seeds").glob("*.py"))
     out.mkdir(parents=True, exist_ok=True)
     (out / "identity.json").write_text(json.dumps(check_identity(), indent=1))
+    # Record the run's settings, so a launch that lost its environment is visible at once (EXP69, first launch).
+    (out / "settings.json").write_text(json.dumps({k: os.environ.get(k) for k in (
+        "OE_HOURS", "OE_MIGRATION", "DC_OBJECTIVE", "OE_SYSTEM_EXTRA", "OE_FEATURES", "OE_ALLOW_CODEX")}, indent=1))
     os.environ["OE_RUN_DIR"] = str(out)
     os.environ["OE_DEADLINE"] = str(time.time() + 3600 * float(os.environ.get("OE_HOURS", "4")))
     from openevolve.config import Config, LLMModelConfig

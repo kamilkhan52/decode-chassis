@@ -129,3 +129,15 @@ both answered, seven islands, niche features present) checked the plumbing; it i
 Launch with `results/EXP69_launch.sh` (run directory `results/EXP69/run`), `OE_HOURS=1.4`, evaluator at the launch commit.
 Exploit screen in advance: the full-mesh seeds use 63 of 64 lanes per chip over seven links, inside the lane and reach rules that
 EXP43's review checked for 64-lane direct fabrics (finding 6).
+
+## Amendment 2 (2026-12-13 01:43 PT): launch fault, relaunch
+
+The first launch (01:41:30) ran with the wrong settings: the launch script exported them in its own shell, but a tmux server was
+already running (the grid sessions), and a new session takes the server's environment. The workers therefore scored with the v5.7
+objective, the default four-hour deadline, migration every 5 and no run-specific prompt. Seen at 01:42 when checkpoint 5 reported
+0.9646 for an HBM4 design whose v5.8 score is 0.7685 (its grid row). Stopped at 01:43 after 12 proposer calls; directory kept as
+`results/EXP69/run_fault_0141`; nothing from it is used. This is a plumbing fault, not a restart after seeing results: no v5.8
+search result existed. Fix: the settings are passed inside the tmux command, and `search/run_search.py` now writes
+`settings.json` into the run directory. Relaunched 01:43:12 with `OE_HOURS=1.35` (deadline about 03:04), same seeds, same
+budget; `results/EXP69/run/settings.json` shows the preregistered settings. The smoke test had not caught this because it ran
+without tmux.

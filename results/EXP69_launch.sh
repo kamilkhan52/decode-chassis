@@ -10,9 +10,8 @@ if [ -e "$run/identity.json" ] || [ -e "$run/openevolve" ]; then
 fi
 mkdir -p "$run"
 seeds=$(ls search/seeds/exp69/*.py | sort | tr '\n' ' ')
-export OE_HOURS=${OE_HOURS:-1.5} OE_MIGRATION=25 DC_OBJECTIVE=spec69
-export OE_SYSTEM_EXTRA=search/prompts/exp69_extra.txt
-export OE_FEATURES="family_bin:8,cap_per_bw_bin:4,flop_per_byte_bin:4"
-unset OE_ALLOW_CODEX
-tmux new-session -d -s exp69 "nice .venv-oe/bin/python -B -m search.run_search $run ${OE_ITERS:-200} $seeds > $run/run.log 2>&1"
+# The settings go inside the tmux command: a session started from an already running tmux server does not inherit this
+# shell's exports (the first launch at 01:41 ran with the v5.7 objective for that reason; kept in run_fault_0141).
+env="env -u OE_ALLOW_CODEX OE_HOURS=${OE_HOURS:-1.5} OE_MIGRATION=25 DC_OBJECTIVE=spec69 OE_SYSTEM_EXTRA=search/prompts/exp69_extra.txt OE_FEATURES=family_bin:8,cap_per_bw_bin:4,flop_per_byte_bin:4"
+tmux new-session -d -s exp69 "$env nice .venv-oe/bin/python -B -m search.run_search $run ${OE_ITERS:-200} $seeds > $run/run.log 2>&1"
 echo "started tmux session exp69 with seeds: $seeds"

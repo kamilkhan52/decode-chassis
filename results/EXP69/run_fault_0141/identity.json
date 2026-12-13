@@ -1,0 +1,9 @@
+{
+ "version": "0.4.1",
+ "commit": "73448d715968b3578d8458b16295e827edd2b6bf",
+ "clone_clean": true,
+ "package_dir": "/Users/kamil/decode-chassis/.venv-oe/lib/python3.11/site-packages/openevolve",
+ "package_files": 62,
+ "package_sha256": "989eb4ce7c6e222dcbbe9fc3bbb630b236fa428532254d6ab38056643d78554a",
+ "same_as_vidur_exp102": true
+}

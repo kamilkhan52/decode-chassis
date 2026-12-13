@@ -17,7 +17,8 @@ import time
 from dataclasses import replace
 from pathlib import Path
 
-# Standing goodput rule (EXP49 / EXP51): median TPOT within the speed target and p99 TTFT <= 2 s over the steady window,
+# Goodput rule: median TPOT within the speed target and TTFT <= 2 s over the steady window at p90 (EXP66 amendment A;
+# EXP51's p99 is a prefill floor on this window),
 # for both machines; replay tables extended to the KV capacity (EXP49 amendment A), installed in install().
 os.environ.update(GOODPUT_TTFT_MS="2000", GOODPUT_TTFT_PCT="win_p90")   # amendment A (EXP66 note)
 ROOT = Path(__file__).resolve().parents[1]

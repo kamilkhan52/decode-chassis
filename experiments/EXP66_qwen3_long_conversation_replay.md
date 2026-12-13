@@ -70,16 +70,25 @@ Length-matched steady ratio at 12,445 / 342 (serving term off): without drafts H
 
 Range = B300 with R1's measured uplift .. × 1.166 (Qwen same-layout factor) [model × sim].
 **Verdict (preregistered rule, α 0.6): HBM4 open (lower end 0.99), HBM3E open (0.94), GDDR7 via chiplets refuted (upper
-end 0.91). HBM3E does not lead HBM4 on this traffic; HBM4 leads at both ends.** Before the EXP47 cut, HBM4's lower end was
-1.05 (the letter of "supported"); the like-for-like B300, preregistered as part of the result, removes that.
+end 0.91). HBM3E does not lead HBM4 on this traffic (the preregistered test); the two are tied within replay resolution,
+HBM4 ahead at α ≤ 0.65 and HBM3E at α 0.7 (fresh review, finding 1).** Before the EXP47 cut, HBM4's lower end was 1.05 (the
+letter of "supported"); the like-for-like B300, preregistered as part of the result, removes that.
+The p90 TTFT cap of amendment A never binds (highest steady-window p90 in any passing run 1,014 ms), so the result equals the
+TPOT-only reading; under the original p99 cap every run of every machine fails. The TTFT tail is load on the fixed prefill
+pool (32 workers in every run), the same for any machine at the same request rate (review finding 2). Sensitivity: a p90 cap
+of 1 s would lower HBM4 to about 0.92–0.99 at α 0.6, tying or reversing the order with HBM3E.
 Readings:
 - The steady context sweep (slide 77) put HBM3E ahead from 8k (here steady with drafts: HBM3E 1.04 vs HBM4 0.97 at the
-  lower end); real traffic reverses it, because HBM4 loses less to traffic than the B300 does (adjustment 1.08) and HBM3E
-  more (0.96). On every replayed Qwen3 trace the two HBM designs are now within 3–8 % of each other (chat 2.2k: HBM4
-  ahead; coding 5.8k: HBM3E ahead; conversation 12.4k: HBM4 ahead), so neither is the clear recommendation.
+  lower end); real traffic closes the gap, because HBM4 loses less to traffic than the B300 does (adjustment 1.08) and HBM3E
+  more (0.96). At α 0.6 the two HBM designs are within 3–8 % of each other on every replayed Qwen3 trace (chat 2.2k: HBM4
+  ahead; coding 5.8k: HBM3E ahead; conversation 12.4k: HBM4 ahead); at α 0.7 HBM3E leads on all three. Neither is the clear
+  recommendation. (EXP57 and EXP66 move acceptance by different rules, so cross-trace comparisons at α ≠ 0.6 are rough.)
 - Acceptance decides as much as the B300 uplift: public EAGLE-3 acceptance for Qwen3-235B on chat-like data is 0.62–0.72
-  (`results/EXP57/public_acceptance.json`), which puts HBM4 at about 0.88–1.16.
+  (`results/EXP57/public_acceptance.json`), which puts HBM4 at about 0.88–1.16 and HBM3E at about 0.90–1.10.
 - Long context helps less on real traffic than in the steady sweep: 6.9 % of requests are ≥ 32k, the mean is 12.4k.
-Limits: layouts and tables at 8k (as every EXP45 arm); TTFT cap at p90 (amendment A); the B300 reference has no measured Qwen3
+Limits: the traffic factors are measured without drafts on fixed layouts (B300 DEP8; with drafts its best layout is
+tp4 ep4 at batch 524, and EXP47 shows the factor depends on batch), so they are assumed independent of speculation;
+each factor is resolved to about ±2–3 % by the concurrency bisection; layouts and tables at 8k (as every EXP45 arm); TTFT cap at p90 (amendment A); the B300 reference has no measured Qwen3
 run at 12k; output length 342 is short, so the steady ratio weights prefill-heavy requests little (decode-only question).
-Compute: about 0.2 CPU-h (Mac), 0 GPU. Exploratory; fresh review requested before the deck (below).
+Compute: about 0.2 CPU-h (Mac), 0 GPU. Fresh Opus 5.5 review (`results/EXP66/review_2026-12-12.md`): "stands with changes";
+the numbers reproduce; findings 1, 2, 3 and 4 applied above.

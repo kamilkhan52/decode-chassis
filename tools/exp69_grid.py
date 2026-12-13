@@ -57,6 +57,9 @@ def population():
             d["logic_dies"] = 2
         if key(d) not in seen:
             pop.append(d)
+    # most informative first (the job may be stopped early): 64 lanes or a full mesh, chip counts near the leaders
+    pop.sort(key=lambda d: (not (d["serdes_lanes"] == 64 or d.get("fabric") == "fullmesh_groups"),
+                            d["chips"] not in (4, 6, 8, 9, 10, 12, 16)))
     return pop
 
 

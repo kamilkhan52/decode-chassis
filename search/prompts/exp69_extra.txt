@@ -1,0 +1,16 @@
+THIS RUN (EXP69): the score assumes speculative decoding on both sides for every workload. Qwen3-235B and Llama-3.1-70B may now
+draft up to 3 tokens per step with a small draft head (acceptance per position 0.6 for Qwen3, 0.708 for Llama), as DeepSeek already
+does with its multi-token-prediction head; the evaluator picks the best draft depth for each layout, and the HGX B300 uses drafts
+too. A step with draft depth d verifies d+1 tokens per sequence: compute, expert routing and collective messages scale with
+batch x (d+1), while the weights and the KV cache are still read once per step. Each step then emits 1.6-2.6 tokens per sequence,
+so at 35 tokens/s per user a step may last 46-73 ms instead of 28.6 ms, and the batch grows until compute, KV capacity or the
+fabric binds. What is known under this score (plain grids, not searches):
+  - HBM3E (9 chips x 8 stacks of 24 GB, 300 FLOP/byte, 64-lane torus, two logic dies) scores 0.915; the best HBM4 design only
+    0.772 (9 x 6 stacks, 175 FLOP/byte): HBM4 has too little capacity and compute for its bandwidth once steps are long.
+  - GDDR7 behind interface chiplets reaches 0.742 (9 chips x 64 devices of 3 GB), GDDR7 on the chip 0.477, the best custom-memory
+    designs about 0.45.
+  - In those grids 36 GB HBM stacks, 8 chips on a switch and more than 300 FLOP/byte each scored lower per dollar than the leader,
+    although each raises tokens per unit of bandwidth. Llama and the 128k workload are limited by KV capacity on the leaders.
+Useful directions that no grid covered: the custom memory die's own parameters (capacity, density, bandwidth per die) now that
+capacity per unit of bandwidth is worth more; a second memory for the KV cache on commodity or custom-memory chips; fabrics and chip
+counts between the grid points. Change one or two things at a time and keep the design legal.

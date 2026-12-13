@@ -24,6 +24,15 @@ def spec_on():
     E.SPEC_ALPHA = old
 
 
+@pytest.fixture(autouse=True)
+def v57_switches(monkeypatch):
+    """tools/fidelity_run (imported by an earlier test file) pins older evaluator switches at import; set v5.7's here."""
+    from search import device as dv
+    for k in ("SERVING_TERM", "SWITCH_TRAY_RULE", "ENERGY_ON_PROVISIONED", "JOINT_PERIMETER", "MEMORY_MARGIN"):
+        monkeypatch.setattr(E, k, True)
+    monkeypatch.setattr(dv, "RULESET", "v5.3")
+
+
 def test_default_is_v57():
     assert E.SPEC_ALPHA is None
     assert E.score(_seed("a_hbm3e"))["combined_score"] == pytest.approx(0.909, abs=5e-4)

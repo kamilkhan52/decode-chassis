@@ -87,3 +87,45 @@ weights plus a second, capacity-matched memory for the KV cache on the same chip
 memory). Rules it needs before any search: the joint perimeter rule must count the second memory's interfaces, die growth and board
 area as for commodity chips, the KV read rate limited by the second memory's own bandwidth, one test per rule, and a fresh-agent
 review of the rule set before launch.
+
+## Stage 0 result (2026-12-13 01:41 PT) [model; plain grids]
+
+Runs: `tools/exp69_grid.py known` (17,342 designs, all scored), `ext` (stopped after its priority part: all 40,314 designs with
+64 lanes or a full mesh, plus 1,561 others; 6,643 feasible; the remaining 47k low-lane variants were not scored, a recorded cut to
+free the cores for stage 1), `tools/exp69_custom_grid.py` (1,536 custom-memory designs, 408 feasible), analysis
+`tools/exp69_analyze_grid.py` → `results/EXP69/stage0.json`. About 0.9 CPU-hour. Scores are chassis ÷ HGX B300 tokens per
+four-year dollar, geometric mean of the four workloads, drafts on both sides, GPU-favourable references.
+
+| Family | Best without drafts in the objective (v5.7) | The same design with drafts (v5.8) | Best with drafts (v5.8) |
+|---|---|---|---|
+| HBM3E per chip | 0.909 (9 chips × 8 stacks, torus) | 0.915 | **0.929**: 8 chips × 8 stacks of 24 GB, 300 FLOP/byte, full mesh of 8, two logic dies, $135k (R1 0.75, Qwen3 1.03, Llama 1.04, V3.2 at 128k 0.93) |
+| HBM4 per chip | 0.984 (9 × 7 stacks, 150 FLOP/byte, torus) | 0.749 | 0.807: 8 chips × 6 stacks, 200 FLOP/byte, full mesh |
+| GDDR7 via chiplets | 0.724 (9 × 64 devices of 3 GB) | 0.742 | 0.742 (the same design) |
+| GDDR7 on the chip | 0.441 | 0.465 | 0.477 |
+| Custom memory die | 0.460 (18 Gb die, 120 GB/s) | 0.456 | 0.456; dense 16 Gb die at 51.2 GB/s: 0.409 → 0.448 |
+
+Against the predictions:
+- **P1 (matched memory): supported across families, not within them.** The HBM order reverses (HBM3E 0.929, HBM4 0.807; HBM4 led
+  0.984 to 0.909 without drafts): the leader moves from 11.7 to 23.4 GB per TB/s, as predicted. Inside each family the capacity
+  lever does not pay per dollar: the best HBM4 design keeps 24 GB stacks (36 GB: 0.79), the best HBM3E with 36 GB stacks scores
+  0.906, and GDDR7 via chiplets keeps 3 GB devices (4 GB: 0.68, 6 GB: 0.67). By the stated rule P1 is not refuted (the order
+  reversed), but two of its four sub-predictions failed: more capacity per stack costs more than the longer step returns.
+  In the custom family the same direction shows (dense dies gain 9–32 %, the fast die loses 1–4 %) without changing the leader.
+- **P2: right on the switch and on HBM4 compute, wrong on the size of the full-mesh gain.** 8 chips on a switch scores 0.78
+  (HBM3E) against the 9-chip torus's 0.915. A full mesh of 8 (seven 9-lane links per chip, no switch) gives +1.5 % for HBM3E and
+  +4.6 % for HBM4 over the best torus, below the 5 % I gave even odds. HBM4's best compute per byte rises from 150 to 200.
+- **P3: right.** Best 0.929; no design reaches 1.0 at these references. On Qwen3 and Llama the leader is at 1.03–1.04.
+- **Stage 2 gate (free-capacity bound, `build_design` with the leader's capacity raised at no cost):** +25 % capacity gives Llama
+  +2.6 % and the 128k workload +19 %; +100 % gives +53 % on the 128k workload only, so at most +11 % on the score with free
+  capacity and about +7 % at +50 %. A second KV memory would have to be nearly free to matter; **stage 2 is dropped**.
+
+## Amendment 1 (2026-12-13 01:41 PT, before launch): seeds and launch
+
+Seven islands (`tools/exp69_seeds.py` → `search/seeds/exp69/`, `results/EXP69/seeds.json`; both HBM families' extension-grid
+bests beat their known bests, so each gets an island): HBM3E torus 0.9154, HBM4 torus 0.7717, GDDR7 via chiplets 0.7419, HBM3E
+full mesh 0.9288, HBM4 full mesh 0.807, custom 1×2 0.453, custom dense die 0.4475. Test 1's baselines are the stage-0 bests
+(HBM3E 0.9288, HBM4 0.807, chiplets 0.7419, custom 0.4558). A 2-iteration smoke test in a scratch directory (two proposer calls,
+both answered, seven islands, niche features present) checked the plumbing; it is not part of the run. Full test suite: 255 pass.
+Launch with `results/EXP69_launch.sh` (run directory `results/EXP69/run`), `OE_HOURS=1.4`, evaluator at the launch commit.
+Exploit screen in advance: the full-mesh seeds use 63 of 64 lanes per chip over seven links, inside the lane and reach rules that
+EXP43's review checked for 64-lane direct fabrics (finding 6).

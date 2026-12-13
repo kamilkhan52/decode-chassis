@@ -1,0 +1,179 @@
+[
+ {
+  "seed": "a_hbm3e",
+  "what": "best known HBM3E design",
+  "design": {
+   "memory": "hbm3e",
+   "pin_rate_gbps": 8.0,
+   "capacity_gb_per_unit": 24,
+   "units_per_chip": 8,
+   "serdes_lanes": 64,
+   "chips": 9,
+   "flop_per_byte": 300.0,
+   "fabric": "torus2d",
+   "logic_dies": 2
+  },
+  "score": 0.9154,
+  "gb_per_tbs": 23.4,
+  "price_usd": 148184,
+  "ratios": {
+   "deepseek_v3_35": 0.7192,
+   "qwen3_235b_35": 0.9597,
+   "llama31_70b_35": 1.0644,
+   "deepseek_v32_35_128k": 0.9559
+  }
+ },
+ {
+  "seed": "b_hbm4",
+  "what": "best known HBM4 design",
+  "design": {
+   "memory": "hbm4",
+   "pin_rate_gbps": 8.0,
+   "capacity_gb_per_unit": 24,
+   "units_per_chip": 6,
+   "serdes_lanes": 64,
+   "chips": 9,
+   "flop_per_byte": 175.0,
+   "fabric": "torus2d"
+  },
+  "score": 0.7717,
+  "gb_per_tbs": 11.7,
+  "price_usd": 180366,
+  "ratios": {
+   "deepseek_v3_35": 0.6289,
+   "qwen3_235b_35": 0.8936,
+   "llama31_70b_35": 0.9139,
+   "deepseek_v32_35_128k": 0.6905
+  }
+ },
+ {
+  "seed": "c_gddr7_chiplets",
+  "what": "best known GDDR7-via-chiplets design",
+  "design": {
+   "memory": "gddr7_fanout",
+   "pin_rate_gbps": 28.0,
+   "capacity_gb_per_unit": 3,
+   "units_per_chip": 64,
+   "serdes_lanes": 64,
+   "chips": 9,
+   "flop_per_byte": 300.0,
+   "fabric": "torus2d",
+   "logic_dies": 2
+  },
+  "score": 0.7419,
+  "gb_per_tbs": 26.8,
+  "price_usd": 156713,
+  "ratios": {
+   "deepseek_v3_35": 0.5599,
+   "qwen3_235b_35": 0.7613,
+   "llama31_70b_35": 0.8759,
+   "deepseek_v32_35_128k": 0.8114
+  }
+ },
+ {
+  "seed": "d_hbm3e_ext",
+  "what": "best extension-grid HBM3E design (beats the known best)",
+  "design": {
+   "memory": "hbm3e",
+   "pin_rate_gbps": 8.0,
+   "capacity_gb_per_unit": 24,
+   "units_per_chip": 8,
+   "serdes_lanes": 64,
+   "chips": 8,
+   "flop_per_byte": 300.0,
+   "fabric": "fullmesh_groups",
+   "logic_dies": 2
+  },
+  "score": 0.9288,
+  "gb_per_tbs": 23.4,
+  "price_usd": 134776,
+  "ratios": {
+   "deepseek_v3_35": 0.7455,
+   "qwen3_235b_35": 1.0271,
+   "llama31_70b_35": 1.0433,
+   "deepseek_v32_35_128k": 0.9314
+  }
+ },
+ {
+  "seed": "d_hbm4_ext",
+  "what": "best extension-grid HBM4 design (beats the known best)",
+  "design": {
+   "memory": "hbm4",
+   "pin_rate_gbps": 8.0,
+   "capacity_gb_per_unit": 24,
+   "units_per_chip": 6,
+   "serdes_lanes": 64,
+   "chips": 8,
+   "flop_per_byte": 200.0,
+   "fabric": "fullmesh_groups",
+   "logic_dies": 2
+  },
+  "score": 0.807,
+  "gb_per_tbs": 11.7,
+  "price_usd": 166821,
+  "ratios": {
+   "deepseek_v3_35": 0.7097,
+   "qwen3_235b_35": 0.9829,
+   "llama31_70b_35": 0.9221,
+   "deepseek_v32_35_128k": 0.6595
+  }
+ },
+ {
+  "seed": "e_custom_1x2",
+  "what": "custom memory, 1x2 split logic, 40 dies x 16 chips (EXP33 leader)",
+  "design": {
+   "capacity_gb_per_unit": 2.25,
+   "chips": 16,
+   "device": {
+    "bandwidth_per_die_gbs": 120.0,
+    "bit_density_gbit_mm2": 0.25,
+    "die_capacity_gbit": 18.0,
+    "link_rate_gts": 16,
+    "package": "standard"
+   },
+   "flop_per_byte": 300.0,
+   "logic_split": "1x2",
+   "memory": "custom_dram",
+   "pin_rate_gbps": null,
+   "serdes_lanes": 24,
+   "units_per_chip": 40
+  },
+  "score": 0.453,
+  "gb_per_tbs": 18.8,
+  "price_usd": 280190,
+  "ratios": {
+   "deepseek_v3_35": 0.3814,
+   "qwen3_235b_35": 0.5183,
+   "llama31_70b_35": 0.5091,
+   "deepseek_v32_35_128k": 0.4184
+  }
+ },
+ {
+  "seed": "f_custom_dense",
+  "what": "custom memory with a dense DDR5-class die (51.2 GB/s per die)",
+  "design": {
+   "memory": "custom_dram",
+   "device": {
+    "package": "standard",
+    "die_capacity_gbit": 16,
+    "bit_density_gbit_mm2": 0.565,
+    "bandwidth_per_die_gbs": 51.2,
+    "link_rate_gts": 16
+   },
+   "units_per_chip": 64,
+   "chips": 20,
+   "flop_per_byte": 300.0,
+   "serdes_lanes": 24,
+   "logic_split": "1x2"
+  },
+  "score": 0.4475,
+  "gb_per_tbs": 39.1,
+  "price_usd": 301050,
+  "ratios": {
+   "deepseek_v3_35": 0.3012,
+   "qwen3_235b_35": 0.4322,
+   "llama31_70b_35": 0.5283,
+   "deepseek_v32_35_128k": 0.5831
+  }
+ }
+]

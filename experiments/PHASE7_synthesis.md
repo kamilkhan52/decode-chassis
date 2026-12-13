@@ -412,3 +412,33 @@ the B300 does (adjustment 1.08), HBM3E more (0.96), so the two are tied within r
 coding and the steady sweep from 8k: HBM3E ahead; long conversation: HBM4 ahead); neither is the clear choice. HBM3E is the
 cheaper box with today's contract memory price; HBM4 depends on which year's HBM4 price applies. Long context helps less on
 real traffic than in the steady sweep, because most requests in a long-context trace are still short (median 7.4k).
+
+## Ranked risk list, speculation basis (2026-12-12 23:46 PT; supersedes the list near the top)
+Ranked by how far each can move the standing answer (no on DeepSeek-R1-class models; about even on Qwen3-class; open on
+Llama-70B). Each item names its evidence; nothing here is newly computed.
+1. **The B300's measured uplift over our model of it.** Qwen3: R1's measured ÷ model factor (1.546) against the Qwen family's
+   own (1.33) spans the range ends by × 1.166 (EXP55, EXP57, EXP59, EXP60). Llama-70B: R1's uplift against none (the Llama
+   data show none, EXP64–65) decides the verdict outright (1.0–1.65 vs 0.55–1.01, EXP63). Only a measured B300 run of the
+   model in question (Qwen3-235B, or Llama-70B in FP4) can close it.
+2. **Draft acceptance and draft cost.** The B300 gains 1.9–2.8× from drafts, HBM4 per chip 0.56–0.74× of that (compute-short
+   at 150 FLOP/byte). Acceptance 0.5 → 0.7 moves HBM4 on Qwen3 by about ±0.1–0.17 and flips the HBM3E / HBM4 order near 0.67
+   on long-conversation traffic (EXP66); public chat-like acceptance for Qwen3-235B drafts is 0.62–0.72 (model cards,
+   `results/EXP57/public_acceptance.json`). Our draft path over-credits EAGLE-3 by 1.17–1.26× on a measured B200 Llama pair
+   (EXP64), applied to both sides but not proven to cancel.
+3. **Memory price year and seller's margin.** HBM4's evaluator price is the press-reported 2027 level; at the 2H26 level (half)
+   HBM4 clears the B300 on Qwen3 (1.07–1.39); at today's level it needs margin ≤ 0.27–0.56 (`results/PHASE7/spec_price.json`).
+   The project assumes merchant silicon at 0.5; NVIDIA's implied margin is near 0.85.
+4. **Real-traffic factor.** Measured without drafts on layouts chosen at 8k and assumed independent of speculation (EXP66
+   review); resolved to about ±2–3 % by the concurrency bisection; replayed for Qwen3 on three windows only (Bailian chat 2.2k
+   and coding 5.8k, Mooncake conversation 12.4k). Replay-rule changes have moved Qwen3 numbers by 5–10 % (EXP47 like-for-like
+   B300, EXP49 / EXP51 first-token rule, EXP66 amendment A).
+5. **Shared fixed per-layer time.** Both machines spend most of a ~20 ms step on fixed per-layer and collective time fitted to
+   measured GPUs (53 µs per layer); ± 20 % leaves 35 tok/s robust but spans HBM4 Qwen3 coding 1.00–1.49 at 50 tok/s (EXP50 D).
+6. **Model class.** Latent-attention models (DeepSeek-R1, Kimi K2) are refuted at every price, margin and context tested; the
+   "about even" answer holds only for grouped-query MoE and dense models.
+7. **Density, power, newer GPUs.** Per rack unit the chassis loses (about 0.35× an NVL72 rack's Qwen3 tokens, EXP41 /
+   rack_qwen3.json); HBM thermals at 7–8 stacks per chip are modelled only through the perimeter rule; against a modelled HGX
+   Rubin the HBM4 chassis ties at best (EXP48, before speculation).
+8. **Commodity-memory estimates** (chiplet edge 1.6 mm, GDDR7 board reach above 32 devices; EXP43): no longer decisive, since
+   GDDR7 via chiplets is refuted on Qwen3 conversation traffic (0.78–0.90, EXP66) and on R1.
+9. **Fabric and links:** COM-checked to ≥ 3 dB on the longest routes (EXP40); not binding.

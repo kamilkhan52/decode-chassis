@@ -54,8 +54,8 @@ def main(name="exp53_speculation"):
         cols.append(ORANGE if mk == "deepseek_v3" else ORANGE_L)   # r27: GPU runs in GPU colours
     y = range(len(rows))
     r.barh(list(y), vals, 0.7, color=cols, edgecolor=ORANGE, linewidth=2)
-    for i, v in zip(y, vals):
-        r.text(v + 0.01, i, f"{v:.2f}", va="center", fontsize=19, color=INK)
+    for i, v, c in zip(y, vals, cols):   # r30: value at the bar base, clear of the 0.6 line
+        r.text(0.015, i, f"{v:.2f}", va="center", ha="left", fontsize=19, color="white" if c == ORANGE else INK, zorder=5)
     r.axvline(0.6, color=INK, lw=2, ls="--")
     r.text(0.612, -0.75, "0.6 used for Qwen", fontsize=19, color=INK, ha="left")
     r.set_yticks(list(y), labs, fontsize=19)

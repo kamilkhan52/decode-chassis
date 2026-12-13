@@ -275,7 +275,7 @@ axC.set_yticklabels(["0", "0.25", "0.5", "0.75", "1"], fontsize=19)
 axC.set_ylabel("Tokens per four-year $\n(HGX B300 = 1)", fontsize=19)
 axC.grid(axis="y", color=GRID)
 axC.set_xlim(-0.55, 8.9)
-for xm, lab in ((2.9, "evaluator, steady\nstate [model]"), (7.1, "real R1 traffic,\nbest layout [sim]")):
+for xm, lab in ((2.9, "evaluator, steady\nstate [model]"), (7.1, "four-model blend ×\nR1 factor [sim]")):
     axC.text(xm, 0.83, lab, ha="center", va="bottom", fontsize=19, color=INK2, linespacing=1.0)
 axC.plot([5.0, 5.0], [0, 1.1], color="#c9c8bf", lw=1.5, ls=(0, (3, 3)))
 

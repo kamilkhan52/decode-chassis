@@ -18,3 +18,5 @@ results/fidelity/cache/**/out_*/execution-events.jsonl
 results/fidelity/cache/**/out_*/prediction.json
 # EXP45 arm C 24k-request traces (70 MB; rebuilt from the cleaned Bailian CSVs by tools/exp45_qwen_replay.py armc_traces)
 results/EXP45/armC_traces/
+# EXP66 window (81 MB, rebuilt from the public Mooncake trace; experiments/EXP66_qwen3_long_conversation_replay.md)
+results/EXP66/traces/

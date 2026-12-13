@@ -21,7 +21,7 @@ ROUTE_NAMES = {"switch": "switch spoke\n0.88 m", "fullmesh": "full mesh\n0.93 m"
                "torus": "torus\n0.62 m", "mesh": "mesh\n0.57 m"}
 SCEN = [("sourced_high", "sourced unfavourable\ninputs", "#52514e"),
         ("sourced_high_svc", "sourced unfavourable +\nblind-mate connectors", MUTED),
-        ("cfg_high", "routing screen's harsher\ninputs (slide 54)", LIGHT)]
+        ("cfg_high", "routing screen's\nharsher inputs", LIGHT)]
 
 
 def save(fig, name):

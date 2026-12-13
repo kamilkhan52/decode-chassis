@@ -26,7 +26,7 @@ import re
 import sys
 from pathlib import Path
 
-DECK = Path("/Users/kamil/hermes-memories/20_Research/Decode_Chassis/slides_deck")
+DECK = Path(os.environ.get("DECK_ROOT", "/Users/kamil/hermes-memories/20_Research/Decode_Chassis/slides_deck"))  # DECK_ROOT: render a scratch copy
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 W, H = 1920, 1080
 

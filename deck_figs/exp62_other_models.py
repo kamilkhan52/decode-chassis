@@ -9,7 +9,7 @@ import json
 
 from matplotlib.patches import Patch
 
-from style import HBM, HBM_L, INK, LIGHT, MUTED, ORANGE, RES, apply, plt, save
+from style import HBM, HBM_L, INK, LIGHT, MUTED, ORANGE, RES, SURFACE, apply, plt, save
 
 DES = [("seed_hbm4_9x7_150", "seed: 9 chips × 7 stacks\n150 FLOP/byte, $205k"),
        ("q1_hbm4_9x6_175_torus", "9 chips × 6 stacks\n175 FLOP/byte, $180k"),
@@ -18,46 +18,87 @@ DES = [("seed_hbm4_9x7_150", "seed: 9 chips × 7 stacks\n150 FLOP/byte, $205k"),
 
 def main(name="exp62_other_models"):
     apply()
+    # r30 (EXP60 ruling, 12 Dec 03:58): the Qwen3 result is a range, neither end preferred: B300 with R1's uplift (x 1.546; seed
+    # results/EXP59/applied_bound.json r1_bound, designs results/EXP54/partB.json applied_r1_bound) to the lower uplift (x 1.33;
+    # primary / applied_primary). Every bar is an HBM4 design, so every bar is light plum; the workload is shown by hatch.
     ab = json.loads((RES / "EXP59" / "applied_bound.json").read_text())["families"]["hbm4"]
     pb = json.loads((RES / "EXP54" / "partB.json").read_text())
     r1 = json.loads((RES / "EXP62" / "stage1_r1.json").read_text())["designs"]
     ll = json.loads((RES / "EXP62" / "stage2_llama.json").read_text())
     r2 = json.loads((RES / "EXP62" / "stage2_r1.json").read_text())["applied"]["applied_r1"]
-    vals = {}
+    # Seed on Llama-70B: Llama-calibrated B300, speculation on both sides, 35 tok/s (results/EXP52/central.json)
+    lc = json.loads((RES / "EXP52" / "central.json").read_text())["families"]["hbm4"]
+    vals, lows, model_est = {}, {}, set()
     for k, _ in DES:
-        q = ((ab["bltraceA"]["primary"], ab["blcoder"]["primary"]) if k.startswith("seed") else
-             (pb[k]["applied"]["bltraceA"]["applied_primary"], pb[k]["applied"]["blcoder"]["applied_primary"]))
+        if k.startswith("seed"):
+            q = (ab["bltraceA"]["primary"], ab["blcoder"]["primary"])
+            qlo = (ab["bltraceA"]["r1_bound"], ab["blcoder"]["r1_bound"])
+        else:
+            pa = pb[k]["applied"]
+            q = (pa["bltraceA"]["applied_primary"], pa["blcoder"]["applied_primary"])
+            qlo = (pa["bltraceA"]["applied_r1_bound"], pa["blcoder"]["applied_r1_bound"])
         # The 6-chip design's best Llama layout (6 pipeline stages) cannot be replayed: bars show its replayed single-stage
         # layout; the pipelined reading is written above the group.
         key = "applied_single_stage" if ll.get(k, {}).get("table", {}).get("single_stage_fallback") else "applied"
-        la = (1.24, 1.00) if k.startswith("seed") else (ll[k]["applied"]["chat"][key], ll[k]["applied"]["coding"][key])
-        rr = r2 if k == "q1_hbm4_9x6_175_torus" else r1[k]["estimate"]["r1_traffic"]
+        la = ((lc["bltraceA|u35"]["applied_central_spec"], lc["blcoder|u35"]["applied_central_spec"]) if k.startswith("seed")
+              else (ll[k]["applied"]["chat"][key], ll[k]["applied"]["coding"][key]))
+        if k == "q1_hbm4_9x6_175_torus":
+            rr = r2                                            # AISim replay
+        else:
+            rr = r1[k]["estimate"]["r1_traffic"]               # seed: real traffic; others: stage-1 model estimate
+            if not k.startswith("seed"):
+                model_est.add((k, 2))
         vals[k] = [q[0], q[1], rr, la[0], la[1]]
-    bars = [("Qwen3 chat", HBM_L, None), ("Qwen3 coding", HBM_L, "//"), ("DeepSeek-R1 (real traffic)", "white", ".."),
-            ("Llama-70B chat", HBM, None), ("Llama-70B coding", HBM, "//")]
-    fig, ax = plt.subplots(figsize=(16.0, 5.4))
+        lows[k] = {0: qlo[0], 1: qlo[1]}
+    bars = [("Qwen3 chat", None), ("Qwen3 coding", "//"), ("DeepSeek-R1 (real traffic)", ".."),
+            ("Llama-70B chat", "xx"), ("Llama-70B coding", "\\\\")]
+    fig, ax = plt.subplots(figsize=(16.0, 6.2))
     w = 0.16
     for i, (k, _) in enumerate(DES):
-        for j, (lab, col, hat) in enumerate(bars):
+        for j, (lab, hat) in enumerate(bars):
             x = i + (j - 2) * w
             y = vals[k][j]
-            ax.bar(x, y, w * 0.92, color=col, edgecolor="white" if col == HBM else HBM, linewidth=2, hatch=hat)
-            ax.text(x, y + 0.03, f"{y:.2f}" + (" model" if (k, j) == ("q2_hbm4_6x6_200_l8", 2) else ""), ha="center", va="bottom", fontsize=17, color=INK, rotation=90)
+            lo = lows[k].get(j)
+            if (k, j) in model_est:      # model estimate, not a replay: grey outline, lighter fill
+                ax.bar(x, y, w * 0.92, facecolor=SURFACE, edgecolor=MUTED, linewidth=2.5, hatch=hat)
+                ax.text(x, y + 0.03, f"{y:.2f}\nmodel", ha="center", va="bottom", fontsize=19, color=INK, rotation=90,
+                        linespacing=1.0)
+                continue
+            if lo is not None:           # Qwen3 range: solid to the R1-uplift end, pale dashed top up to the x 1.33 end
+                ax.bar(x, lo, w * 0.92, color=HBM_L, edgecolor=HBM, linewidth=2, hatch=hat)
+                ax.bar(x, y - lo, w * 0.92, bottom=lo, facecolor=SURFACE, edgecolor=HBM, linewidth=2, hatch=hat,
+                       linestyle=(0, (3, 1.5)))
+                txt = f"{lo:.2f}–{y:.2f}"
+            else:
+                ax.bar(x, y, w * 0.92, color=HBM_L, edgecolor=HBM, linewidth=2, hatch=hat)
+                txt = f"{y:.2f}"
+            ax.text(x, 0.04, txt, ha="center", va="bottom", fontsize=19, color=INK, rotation=90, zorder=5,
+                    bbox=dict(boxstyle="square,pad=0.08", fc=HBM_L, ec="none"))
     k2 = DES[2][0]
     a2 = ll[k2]["applied"]
-    ax.text(2 + 1.5 * w, 1.22, f"Llama, layout over 6 pipeline\nstages (not replayable):\n{a2['chat']['applied']:.2f} chat, "
-            f"{a2['coding']['applied']:.2f} coding", ha="center", va="bottom", fontsize=15, color=MUTED)
+    xb = len(DES) - 0.35
+    # r30: between the 1.0 and 1.5 gridlines, clear of both
+    ax.text(xb + 0.14, 1.17, f"6 × 6 on Llama, layout over 6 pipeline stages\n(not replayable): {a2['chat']['applied']:.2f} chat, "
+            f"{a2['coding']['applied']:.2f} coding", ha="right", va="bottom", fontsize=19, color=INK, zorder=5,
+            linespacing=1.05)
+    ax.bar(xb, 1.0, 0.28, color=ORANGE)
+    ax.text(xb, 0.96, "1.00", ha="center", va="top", fontsize=19, color="white")
     ax.axhline(1.0, color=ORANGE, lw=3, zorder=0)
-    ax.set_xticks(range(len(DES)), [d[1] for d in DES], fontsize=18)
+    ax.set_xticks(list(range(len(DES))) + [xb], [d[1] for d in DES] + ["HGX\nB300"], fontsize=19)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=21)
-    ax.set_ylim(0, 1.75)
+    ax.set_ylim(0, 2.2)
+    ax.set_yticks([0, 0.5, 1.0, 1.5])
     ax.tick_params(axis="y", labelsize=20)
     ax.grid(axis="y", color=LIGHT, lw=1, zorder=0)
-    from matplotlib.lines import Line2D
-    ax.legend([Patch(facecolor=c, edgecolor="white" if c == HBM else HBM, hatch=h, label=l) for l, c, h in bars]
-              + [Line2D([], [], color=ORANGE, lw=3)], [b[0] for b in bars] + ["HGX B300 = 1"],
-              loc="upper center", fontsize=16, ncol=6, frameon=False, bbox_to_anchor=(0.5, 1.13), handlelength=1.6,
-              labelcolor=MUTED)
+    hs = [Patch(facecolor=HBM_L, edgecolor=HBM, hatch=h, label=l) for l, h in bars]
+    hs.append(Patch(facecolor=SURFACE, edgecolor=MUTED, linewidth=2.5, label="grey outline: model estimate"))
+    leg = ax.legend(handles=hs, loc="upper left", fontsize=19, ncol=3, frameon=False, bbox_to_anchor=(0.0, 1.03),
+                    handlelength=1.6, labelcolor=INK)
+    ax.add_artist(leg)
+    ax.legend(handles=[Patch(facecolor=SURFACE, edgecolor=HBM, linestyle=(0, (3, 1.5)), linewidth=2,
+                             label="Qwen3, pale dashed top: range of the B300's uplift (R1's × 1.55 to × 1.33), "
+                                   "neither end preferred")],
+              loc="upper left", fontsize=19, frameon=False, bbox_to_anchor=(0.0, 0.86), handlelength=1.6, labelcolor=INK)
     save(fig, name)
 
 

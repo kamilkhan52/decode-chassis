@@ -76,7 +76,7 @@ ax.set_title("Cost, 32-chip GDDR7 chassis [model]", fontsize=24, color=INK, pad=
 ax = fig.add_subplot(gs[0, 1])
 ax.bar(0, 1.0, width=0.62, color=ORANGE)
 ax.text(0, 1.02, "1.00", ha="center", va="bottom", fontsize=24, color=INK)
-groups = ((score, 1.75, "Search score, v5.4\n[model]"), (real, 3.75, "Real R1 traffic\n[sim]"))
+groups = ((score, 1.75, "Search score, v5.4\n[model]"), (real, 3.75, "Four-model blend,\nR1 factor [sim]"))
 for vals, c, _ in groups:
     for dx, k, col in ((-W - 0.02, "switch", SW), (W + 0.02, "torus2d", TO)):
         v = vals[k]

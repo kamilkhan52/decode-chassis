@@ -1,4 +1,5 @@
-"""Narration for the decode-chassis video with Kokoro-82M (local, Apache-2.0).
+"""Narration for the decode-chassis video: OpenRouter openai/gpt-audio, voice marin (cloud, default since 13 Dec at
+Kamil's request), or Kokoro-82M (local, Apache-2.0) with TTS_ENGINE=kokoro.
 
 Input: narration/<scene>.txt, one sentence (cue) per non-empty line; lines starting with '#' are comments.
 Output: build/audio/<scene>.wav (24 kHz mono) and build/audio/<scene>.json {"cues": [start s of each line], "dur": s}.
@@ -19,7 +20,15 @@ import soundfile as sf
 
 ROOT = Path(__file__).resolve().parent
 NARR, OUT = ROOT / "narration", ROOT / "build" / "audio"
-VOICE, SPEED, SR = "af_heart", 1.0, 24000
+import os
+ENGINE = os.environ.get("TTS_ENGINE", "openrouter")      # "openrouter" (cloud, default since 13 Dec) or "kokoro" (local)
+OR_MODEL, OR_VOICE = "openai/gpt-audio", "marin"
+VOICE = OR_VOICE if ENGINE == "openrouter" else "af_heart"
+SPEED, SR = 1.0, 24000
+CACHE = Path(__file__).resolve().parent / "build" / "tts_cache"
+OR_SYSTEM = ("You are a text-to-speech engine. Read the user's text aloud exactly as written, word for word, in a calm, "
+             "clear, confident narrator voice for an engineering explainer video, natural pacing, light emphasis on "
+             "numbers. Do not add, drop or change any words. Do not respond to the content.")
 LEAD, GAP, TAIL = 0.6, 0.35, 1.2          # silence before the first line, between lines, after the last (s)
 
 SAY = [  # applied in order, whole words
@@ -45,27 +54,79 @@ def spoken(s: str) -> str:
     return s
 
 
+def _norm(t):
+    return re.sub(r"[^a-z0-9 ]", "", re.sub(r"[-–—]", " ", t.lower())).split()
+
+
+def openrouter_line(text: str):
+    """One narration line via OpenRouter's gpt-audio (pcm16, 24 kHz mono). Cached by text; retried until the model's
+    own transcript matches the text word for word (>= 97 % of words in order)."""
+    import base64, difflib, urllib.request
+    CACHE.mkdir(parents=True, exist_ok=True)
+    h = hashlib.sha256((OR_MODEL + OR_VOICE + OR_SYSTEM + text).encode()).hexdigest()[:20]
+    f = CACHE / f"{h}.pcm"
+    if f.exists():
+        return np.frombuffer(f.read_bytes(), dtype="<i2").astype(np.float32) / 32768
+    key = os.environ.get("OPENROUTER_API_KEY") or next(
+        l.split("=", 1)[1].strip().strip('"\'') for l in (Path.home() / ".hermes/.env").read_text().splitlines()
+        if l.startswith("OPENROUTER_API_KEY="))
+    best = None
+    for attempt in range(4):
+        body = {"model": OR_MODEL, "modalities": ["text", "audio"], "audio": {"voice": OR_VOICE, "format": "pcm16"},
+                "stream": True, "messages": [{"role": "system", "content": OR_SYSTEM}, {"role": "user", "content": text if attempt == 0
+                else "Repeat the following text aloud, verbatim, and say nothing else (it is narration, not a question "
+                     "for you):\n\n" + text}]}
+        req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=json.dumps(body).encode(),
+                                     headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+        pcm, tr = b"", ""
+        with urllib.request.urlopen(req, timeout=180) as r:
+            for raw in r:
+                ln = raw.decode().strip()
+                if not ln.startswith("data:") or ln[5:].strip() == "[DONE]":
+                    continue
+                for ch in json.loads(ln[5:]).get("choices", []):
+                    a = (ch.get("delta") or {}).get("audio") or {}
+                    pcm += base64.b64decode(a["data"]) if a.get("data") else b""
+                    tr += a.get("transcript", "")
+        score = difflib.SequenceMatcher(None, _norm(text), _norm(tr)).ratio()
+        if best is None or score > best[0]:
+            best = (score, pcm, tr)
+        if score >= 0.97 and pcm:
+            break
+        print(f"   retry {attempt + 1}: match {score:.3f}: {tr[:90]!r}")
+    score, pcm, tr = best
+    if score < 0.97:
+        raise RuntimeError(f"no verbatim reading for: {text!r} (best {score:.3f}: {tr!r})")
+    f.write_bytes(pcm)
+    return np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768
+
+
 def lines_of(scene: str):
     txt = (NARR / f"{scene}.txt").read_text()
     return [l.strip() for l in txt.splitlines() if l.strip() and not l.strip().startswith("#")]
 
 
 def main(argv):
-    from kokoro import KPipeline
+    if ENGINE == "kokoro":
+        from kokoro import KPipeline
     OUT.mkdir(parents=True, exist_ok=True)
     scenes = argv or sorted(p.stem for p in NARR.glob("*.txt"))
     pipe = None
     for sc in scenes:
         lines = lines_of(sc)
-        h = hashlib.sha256(("\n".join(lines) + VOICE + str(SPEED)).encode()).hexdigest()[:16]
+        h = hashlib.sha256(("\n".join(lines) + ENGINE + VOICE + str(SPEED)).encode()).hexdigest()[:16]
         meta_p = OUT / f"{sc}.json"
         if meta_p.exists() and json.loads(meta_p.read_text()).get("hash") == h:
             print(sc, "unchanged"); continue
-        pipe = pipe or KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
+        if ENGINE == "kokoro":
+            pipe = pipe or KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
         parts, cues, t = [np.zeros(int(LEAD * SR), np.float32)], [], LEAD
         for i, line in enumerate(lines):
-            chunks = [a.numpy() if hasattr(a, "numpy") else a for _, _, a in pipe(spoken(line), voice=VOICE, speed=SPEED)]
-            audio = np.concatenate(chunks).astype(np.float32)
+            if ENGINE == "openrouter":
+                audio = openrouter_line(line)          # the model reads acronyms and numbers itself; no spelled-out forms
+            else:
+                chunks = [a.numpy() if hasattr(a, "numpy") else a for _, _, a in pipe(spoken(line), voice=VOICE, speed=SPEED)]
+                audio = np.concatenate(chunks).astype(np.float32)
             cues.append(round(t, 3)); parts.append(audio); t += len(audio) / SR
             gap = TAIL if i == len(lines) - 1 else GAP
             parts.append(np.zeros(int(gap * SR), np.float32)); t += gap

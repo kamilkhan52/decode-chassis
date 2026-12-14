@@ -157,59 +157,88 @@ def exp22_serial():
     return out
 
 
+def exp21_absolute(u=35):
+    """Tokens/s per $1,000 of four-year cost, B300 alone and B300 + chassis, from the EXP21 case files.
+
+    {split: {workload index: dict(b300, central, neteq)}}. Central and network-check cases share one B300 reference
+    (asserted); the adversarial case also strengthens the B300, so it has no place on a shared absolute axis."""
+    out = {}
+    for split, sub in (("attention", "cases"), ("experts", "reverse_cases")):
+        d = {}
+        for i, (mk, isl, _) in enumerate(WL):
+            f = RES / "EXP21" / sub / f"{mk}_{isl // 1024}k_{u}_central.json"
+            if not f.exists():
+                continue
+            c = json.loads(f.read_text())
+            n = json.loads((RES / "EXP21" / sub / f"{mk}_{isl // 1024}k_{u}_central_neteq.json").read_text())
+            close(n["b300"]["per_4yr_usd"], c["b300"]["per_4yr_usd"], 1e-9, f"EXP21 {split} {WL[i][2]} B300 reference")
+            close(c["best"]["per_4yr_usd"] / c["b300"]["per_4yr_usd"], c["ratio_4yr"], 1e-6, "EXP21 ratio check")
+            d[i] = dict(b300=1e3 * c["b300"]["per_4yr_usd"], central=1e3 * c["best"]["per_4yr_usd"],
+                        neteq=1e3 * n["best"]["per_4yr_usd"], r_central=c["ratio_4yr"], r_neteq=n["ratio_4yr"])
+        out[split] = d
+    return out
+
+
 def fig_split_results():
-    R = exp21_ratios()
+    R = exp21_ratios()            # cross-checks the files against the note's tables
+    A = exp21_absolute()
     S = exp22_serial()
+    for split in A:
+        for i in A[split]:
+            close(A[split][i]["r_central"], R[split][i]["central"], 0.0006, f"{split} {i} central ratio")
+    # EXP22 serial batches: same B300 reference as EXP21 (asserted through the fixed design's absolute value)
+    a22 = {next(k for k, (mk, isl, _) in enumerate(WL) if mk == w["model"] and isl == w["isl"]): w
+           for w in json.loads(EXP22_AUDIT.read_text())["workloads"]}
+    for i, w in a22.items():
+        s1 = w["settings"]["s1_no_pingpong"]
+        close(1e3 * s1["fixed"]["per_4yr_usd"] / s1["fixed_ratio_4yr"], A["experts"][i]["b300"], 0.005 * A["experts"][i]["b300"],
+              f"EXP22 B300 reference {WL[i][2]}")
     apply()
-    fig, axes = plt.subplots(1, 2, figsize=(17, 6.9), sharey=True, gridspec_kw=dict(wspace=0.06))
-    VCOL = 1.62   # fixed value column, right of every band and line
+    fig, axes = plt.subplots(1, 2, figsize=(17, 8.6), sharey=True, gridspec_kw=dict(wspace=0.05))
+    xmax = max(max(v["b300"], v["central"], v["neteq"]) for d in A.values() for v in d.values())
+    XL = xmax * 1.42
+    H = 0.27
     for ax, (split, title) in zip(axes, (("attention", "Attention on the chassis"),
                                          ("experts", "Experts on the chassis"))):
-        d = R[split]
+        d = A[split]
         ax.grid(axis="x", color=GRID, zorder=0)
-        ax.axvline(1.0, color=INK2, lw=2.6, zorder=1)
-        ax.axvline(1.10, color=RED, lw=2.4, ls=(0, (5, 3)), zorder=1)
         for i in range(len(WL)):
             if i not in d:
-                ax.text(0.05, i, "dense model: no experts", va="center", fontsize=24, color=MUTED,
-                        bbox=dict(fc=SURFACE, ec="none", pad=1), zorder=6)
+                ax.text(XL * 0.02, i, "dense model: no experts", va="center", fontsize=24, color=MUTED, zorder=6)
                 continue
-            r = d[i]
-            ax.plot([r["adversarial"], r["favourable"]], [i, i], color=BLUE_L, lw=11, solid_capstyle="round",
-                    zorder=2)
-            ax.plot([r["neteq"]], [i], marker="D", ms=14, mfc="white", mec=INK, mew=2.4, zorder=4, ls="")
+            v = d[i]
+            rows = [(-H, v["b300"], ORANGE, ORANGE, None),
+                    (0.0, v["central"], BLUE, BLUE, f"{v['r_central']:.2f}×")]
             if split == "experts":
-                ax.plot([S[i]], [i], marker="s", ms=15, mfc="white", mec=RED, mew=2.8, zorder=4, ls="")
-            ax.plot([r["central"]], [i], marker="o", ms=19, color=BLUE, mec="white", mew=2, zorder=5, ls="")
-            ax.text(VCOL, i, f"{r['central']:.2f}×", va="center", ha="left", fontsize=25, color=INK,
-                    weight="bold", bbox=dict(fc=SURFACE, ec="none", pad=1), zorder=6)
+                rows.append((H, S[i] * v["b300"], "white", RED, f"{S[i]:.2f}×"))
+            for off, val, fc, ec, lab in rows:
+                ax.barh(i + off, val, height=H * 0.9, color=fc, edgecolor=ec, lw=2.6, zorder=3)
+                if lab:
+                    xl = max(val, v["neteq"]) if off == 0.0 else val
+                    ax.text(xl + XL * 0.025, i + off, lab, va="center", ha="left", fontsize=24,
+                            color=RED if fc == "white" else INK, weight="bold", zorder=6)
+            ax.plot([v["neteq"]], [i], marker="D", ms=13, mfc="white", mec=INK, mew=2.4, zorder=5, ls="")
         ax.set_title(title, fontsize=28, weight="bold", color=INK, loc="left", pad=8)
-        ax.set_xlim(0, 1.98)
-        ax.set_xticks([0, 0.5, 1.0, 1.5])
-        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}×"))
-        ax.text(0.98, -0.5, "parity", ha="right", va="bottom", fontsize=24, color=INK2,
-                bbox=dict(fc=SURFACE, ec="none", pad=1), zorder=6)
-        ax.text(1.075, -1.02, "preregistered bar 1.10×", ha="right", va="bottom", fontsize=24, color=RED,
-                bbox=dict(fc=SURFACE, ec="none", pad=1), zorder=6)
-        ax.text(VCOL, -0.6, "central", ha="left", va="bottom", fontsize=24, color=INK2)
+        ax.set_xlim(0, XL)
         ax.tick_params(axis="y", length=0)
     axes[0].set_yticks(range(len(WL)), [w[2] for w in WL])
     axes[0].tick_params(axis="y", labelsize=25, labelcolor=INK)
-    axes[0].set_ylim(len(WL) - 0.5, -1.45)
+    axes[0].set_ylim(len(WL) - 0.5, -0.55)
     axes[1].spines["left"].set_visible(False)
-    fig.supxlabel("(B300 + chassis) ÷ B300 alone, tokens per four-year $, 35 tok/s per user", fontsize=27,
-                  x=0.6, y=0.03)
-    handles = [Line2D([], [], marker="o", ls="", ms=17, color=BLUE, mec="white", label="central"),
-               Line2D([], [], color=BLUE_L, lw=11, solid_capstyle="butt", label="adversarial to favourable"),
+    fig.supxlabel("tokens/s per $1,000 of four-year cost, 35 tok/s per user", fontsize=27, x=0.6, y=0.025)
+    handles = [plt.Rectangle((0, 0), 1, 1, fc=ORANGE, ec=ORANGE, label="B300 alone"),
+               plt.Rectangle((0, 0), 1, 1, fc=BLUE, ec=BLUE, label="B300 + chassis, central"),
+               plt.Rectangle((0, 0), 1, 1, fc="white", ec=RED, lw=2.6, label="B300 + chassis, serial batches (exp. 22)"),
                Line2D([], [], marker="D", ls="", ms=13, mfc="white", mec=INK, mew=2.2,
-                      label="network at B300's own collective efficiency"),
-               Line2D([], [], marker="s", ls="", ms=14, mfc="white", mec=RED, mew=2.6,
-                      label="serial batches (exp. 22)")]
-    fig.legend(handles=handles, loc="upper right", ncol=2, fontsize=24, bbox_to_anchor=(0.995, 1.0),
-               handlelength=1.8, handletextpad=0.7, columnspacing=1.8, labelspacing=0.3)
-    fig.subplots_adjust(left=0.215, right=0.99, top=0.74, bottom=0.16)
+                      label="network at B300's own collective efficiency")]
+    fig.legend(handles=handles, loc="upper left", ncol=2, fontsize=24, bbox_to_anchor=(0.005, 1.0),
+               handlelength=1.6, handletextpad=0.6, columnspacing=1.6, labelspacing=0.3)
+    axes[0].text(XL * 0.985, 3.55, "bar labels:\n(B300 + chassis)\n÷ B300 alone", ha="right", va="center",
+                 fontsize=24, color=INK2, linespacing=1.15)
+    fig.subplots_adjust(left=0.215, right=0.99, top=0.8, bottom=0.13)
     save(fig, "fig_split_results", tight=False)
-    return dict(R=R, serial=S)
+    return dict(abs={k: {i: {kk: round(vv, 2) for kk, vv in v.items()} for i, v in d.items()} for k, d in A.items()},
+                serial=S)
 
 
 # ------------------------------------------------------------------------------------------------ plan progress

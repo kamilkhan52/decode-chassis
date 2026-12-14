@@ -18,7 +18,7 @@ import yaml
 
 from fam_e_common import close, load
 from para_ours import ours
-from style import HBM, INK, INK2, MUTED, ORANGE, REPO, TEAL, apply, plt, save
+from style import HBM, HBM_L, INK, INK2, MUTED, ORANGE, REPO, TEAL, apply, plt, save
 
 Y = yaml.safe_load((REPO / "data/accelerators_public.yaml").read_text())
 
@@ -64,7 +64,7 @@ rows = [  # name, basis, colour, value, (lo, hi) or None, build (value or (lo, h
      (iwb_lo / iw_tbs, iwb_hi / iw_tbs)),
     ("Trainium2", "unit cost to Amazon", TEAL, t2, None, None),
     ("Ours, HBM3E", "builder’s margin 0.5", HBM, h3["accel_usd"] / h3["tbs"], None, h3["accel_build_usd"] / h3["tbs"]),
-    ("Ours, HBM4 9 × 6", "builder’s margin 0.5", HBM, h4["accel_usd"] / h4["tbs"], None, h4["accel_build_usd"] / h4["tbs"]),
+    ("Ours, HBM4 9 × 6", "builder’s margin 0.5", HBM_L, h4["accel_usd"] / h4["tbs"], None, h4["accel_build_usd"] / h4["tbs"]),
 ]
 gb_mid = rows[0][3]
 fr = {r[0]: r[3] / gb_mid for r in rows[2:]}
@@ -79,14 +79,17 @@ fig = plt.figure(figsize=(FW, FH))
 ax = fig.add_axes([0.255, 0.15, 0.72, 0.83])
 n = len(rows)
 ys = [n - 1 - i for i in range(n)]
-DARK = {ORANGE: "#b5481f", "#8f8d86": "#5f5d57", TEAL: "#145e59", HBM: "#6e2460"}
+DARK = {ORANGE: "#b5481f", "#8f8d86": "#5f5d57", TEAL: "#145e59", HBM: "#6e2460", HBM_L: "#c98bbb"}
+# r37 G5: HBM4 light plum with a plum edge (HBM3E dark plum); its build segment a mid plum, labels in the dark plum
+EDGE = {HBM_L: HBM}
+TXT = {HBM_L: "#6e2460"}
 for (name, basis, col, val, rng, build), y in zip(rows, ys):
-    ax.barh(y, val, height=0.58, color=col, zorder=3)
+    ax.barh(y, val, height=0.58, color=col, edgecolor=EDGE.get(col, "none"), lw=2 if col in EDGE else 0, zorder=3)
     if build is not None:
         b = build if not isinstance(build, tuple) else sum(build) / 2
-        ax.barh(y, b, height=0.58, color=DARK[col], zorder=4)
+        ax.barh(y, b, height=0.58, color=DARK[col], edgecolor=EDGE.get(col, "none"), lw=2 if col in EDGE else 0, zorder=4)
         btxt = f"\\${b:,.0f}" if not isinstance(build, tuple) else f"\\${build[0]:,.0f}–{build[1]:,.0f}"
-        ax.text(b / 2, y, "build", ha="center", va="center", fontsize=20, color="white", zorder=5)
+        ax.text(b / 2, y, "build", ha="center", va="center", fontsize=20, color=TXT.get(col, "white"), zorder=5)
     if rng is not None:
         ax.plot([rng[0], rng[1]], [y, y], color=INK, lw=2.2, zorder=6)
         for xr in rng:
@@ -100,9 +103,10 @@ for (name, basis, col, val, rng, build), y in zip(rows, ys):
     if build is not None:
         lab += f"; build {btxt}"
     ax.text(x_lab, y, lab, ha="left", va="center", fontsize=22, color=INK, zorder=6)
-    ax.text(-0.012, y + 0.14, name, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=24,
-            color=DARK.get(col, col) if col != "#8f8d86" else INK2, fontweight="bold")
-    ax.text(-0.012, y - 0.2, basis, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=20,
+    # r37 visual A m4: more gap between the row name and its sub-line
+    ax.text(-0.012, y + 0.2, name, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=24,
+            color=TXT.get(col, DARK.get(col, col)) if col != "#8f8d86" else INK2, fontweight="bold")
+    ax.text(-0.012, y - 0.26, basis, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=20,
             color=INK2)
 ax.set_yticks([])
 ax.set_ylim(-0.55, n - 0.45)

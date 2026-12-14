@@ -2,6 +2,8 @@
 by EXP54 part B's method, unchanged except the designs and the proxy: proxy = the design's v5.8 Qwen3 ratio (speculation on
 both sides, GPU-favourable reference); applied = proxy x (design traffic factor / HBM4 seed's factor, EXP51 cells).
 The 'applied_r1_bound' field equals applied_primary here (v5.8 ratio has no separate R1-factor bound). Not under nice (AISim).
+CORRECTION (EXP70, 13 Dec 23:18 PT): the raw v5.8 ratio carries no traffic adjustment, so dividing by the HBM4 seed's factor is
+wrong; the "applied" fields in replay.json are superseded by results/EXP70/analysis.json (re-based on the B300's factors).
 Run: python3 -B tools/exp69_replay.py      Output: results/EXP69/replay.json
 """
 import json

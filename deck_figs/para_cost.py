@@ -154,6 +154,10 @@ def main(name="para_cost"):
         y = 0.0
         for key, _, col, hat in segs:
             v = e["items"][key] / 1e3
+            if key == "hbm" and e is e4:                # r37 G5: HBM4 light plum with a plum edge, HBM3E dark plum
+                ax.bar(x, v, bw, bottom=y, color=HBM_L, edgecolor=HBM, lw=1.6)
+                y += v
+                continue
             ax.bar(x, v, bw, bottom=y, color=col, edgecolor=HBM if key == "margin" else (MUTED if key == "oem" else "white"),
                    hatch=hat, lw=1.4 if key == "margin" else 0.8)
             y += v
@@ -191,7 +195,10 @@ def main(name="para_cost"):
         tx.text(cx, n + 0.15, h, ha="right", va="center", fontsize=FS - 3, color=INK2, fontweight="bold")
     for i, (lab, col, hat, v3, v4) in enumerate(rows):
         y = n - 1 - i
-        if col is not None:
+        if col == HBM:                                   # r37 G5: split swatch, HBM3E dark plum | HBM4 light plum
+            tx.add_patch(Rectangle((0.0, y - 0.3), 0.025, 0.6, facecolor=HBM, edgecolor=HBM, lw=1.4))
+            tx.add_patch(Rectangle((0.025, y - 0.3), 0.025, 0.6, facecolor=HBM_L, edgecolor=HBM, lw=1.4))
+        elif col is not None:
             tx.add_patch(Rectangle((0.0, y - 0.3), 0.05, 0.6, facecolor=col, hatch=hat,
                                    edgecolor=HBM if hat == "xx" else (MUTED if (hat or col == GREY_L) else col), lw=1.4))
         elif lab == "purchase price":

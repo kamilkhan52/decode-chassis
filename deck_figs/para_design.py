@@ -38,7 +38,7 @@ ax.set_aspect("equal")
 ax.axis("off")
 EDGE_H, EDGE_O = "#7a2a68", "#b5481f"
 S = 0.056                                               # inches per mm, both packages
-YC = 3.45
+YC = 3.33                                               # r37: 0.12 lower for the two-line HBM4 role
 FS = 22
 
 
@@ -65,7 +65,7 @@ def package(d, cx, name, role, stack_name, fc):
         box(ax, x0, YC - sl * S / 2, 1.3 * S, sl * S, "#1d1d1b", "none", lw=0, z=6)
         strips.append((x0 + 0.65 * S, YC))
     ax.text(cx, FH - 0.08, name, ha="center", va="top", fontsize=25, color=INK, fontweight="bold")
-    ax.text(cx + (0.08 if cx < 3 else 0), FH - 0.55, role, ha="center", va="top", fontsize=18, color=INK2)
+    ax.text(cx + (0.08 if cx < 3 else 0), FH - 0.55, role, ha="center", va="top", fontsize=18, color=INK2, linespacing=1.0)
     txt = [f"{n} {stack_name} stacks × {d['unit_gb']:.0f} GB",
            f"{d['logic_dies']} logic die{'s' if d['logic_dies'] > 1 else ''}, {d['logic_mm2_on_pkg']:.0f} mm²",
            f"interposer {d['package_mm2']:,.0f} mm²",
@@ -77,8 +77,9 @@ def package(d, cx, name, role, stack_name, fc):
     return g, strips
 
 
-ga, sa = package(A, 2.05, "HBM3E design", "best on DeepSeek-R1, Qwen3 coding", "HBM3E", HBM)
-gb, sb = package(B, 6.2, "HBM4 9 × 6 design", "best across models", "HBM4", HBM)
+ga, sa = package(A, 2.05, "HBM3E design", "best on DeepSeek-R1,\nQwen3 coding", "HBM3E", HBM)
+# r37 accuracy A M2: the HBM3E design leads 9 x 6 on every reading but Qwen3 chat, so not "best across models"
+gb, sb = package(B, 6.2, "HBM4 9 × 6 design", "matches the B300 on Qwen3\nat one end; general across models", "HBM4", HBM)
 xl, yl = 4.27, YC + 1.0                                # one "SerDes lanes" label, leaders to both chips' strips
 ax.text(xl, yl, "SerDes lanes\n(chip-to-chip\nlinks)", ha="center", va="center", fontsize=19, color=INK2, linespacing=1.0,
         zorder=8)
@@ -96,8 +97,8 @@ groups = [
     ("FLOP per byte\n(per chip)", (A["fpb"], B["fpb"], B300_FPB), "{:.0f}"),
 ]
 gx0, gw, bw, gap, base, hmax = 8.7, 2.07, 0.52, 0.14, 0.95, 3.25
-# r35: both of our designs in the one plum (no shade that also means "stack" in the floorplans), named under each bar
-fills = [(HBM, EDGE_H), (HBM, EDGE_H), (ORANGE, EDGE_O)]
+# r37 G5 (supersedes r35's single plum): HBM3E dark plum, HBM4 light plum with a plum edge, as on every other slide
+fills = [(HBM, EDGE_H), (HBM_L, EDGE_H), (ORANGE, EDGE_O)]
 names = ("HBM3E", "HBM4", "B300")
 for gi, (title, vals, fmt) in enumerate(groups):
     x0 = gx0 + gi * gw
@@ -109,7 +110,8 @@ for gi, (title, vals, fmt) in enumerate(groups):
         hgt = hmax * v / top
         box(ax, x, base, bw, hgt, fc, ec, lw=1.4, z=3)
         ax.text(x + bw / 2, base + hgt + 0.06, fmt.format(v), ha="center", va="bottom", fontsize=FS - 3, color=INK)
-        ax.text(x + bw / 2, base + 0.1, names[bi], ha="center", va="bottom", rotation=90, fontsize=19, color="white",
+        ax.text(x + bw / 2, base + 0.1, names[bi], ha="center", va="bottom", rotation=90, fontsize=19,
+                color=EDGE_H if fc == HBM_L else "white",
                 fontweight="bold", zorder=5)
 ax.text(12.85, 0.55, "each group on its own scale; values on the bars", ha="center", va="center", fontsize=19,
         color=INK2)

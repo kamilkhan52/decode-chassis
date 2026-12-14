@@ -18,7 +18,7 @@ import yaml
 
 from fam_e_common import close
 from para_ours import ours
-from style import HBM, INK, INK2, ORANGE, REPO, TEAL, apply, plt, save
+from style import HBM, HBM_L, INK, INK2, ORANGE, REPO, TEAL, apply, plt, save
 
 Y = yaml.safe_load((REPO / "data/accelerators_public.yaml").read_text())
 
@@ -71,7 +71,7 @@ rows = [  # name, colour, TB/s, GB, fabric, link each way, directly wired group
      gbs(v("maia200", "scaleup_each_way_gbs")), f"{v('maia200', 'chips_per_tray')} direct"),
     (f"Ours, HBM3E\n{h3['units']} stacks per chip", HBM, h3["tbs"], h3["gb"], f"direct {R_}×{C_} torus,\nno switch",
      gbs(h3["link_gbs"]), f"{h3['chips']} direct"),
-    (f"Ours, HBM4\n{h4['units']} stacks per chip", HBM, h4["tbs"], h4["gb"], f"direct {R_}×{C_} torus,\nno switch",
+    (f"Ours, HBM4\n{h4['units']} stacks per chip", HBM_L, h4["tbs"], h4["gb"], f"direct {R_}×{C_} torus,\nno switch",
      gbs(h4["link_gbs"]), f"{h4['chips']} direct"),
 ]
 match = [HGX / r[2] for r in rows]
@@ -108,22 +108,24 @@ BH = 0.44
 bw_max = max(r[2] for r in rows) * 1.42
 cap_max = max(r[3] for r in rows) * 1.32
 for (name, col, tbs, gb, fab, link, per_box), m, y in zip(rows, match, ys):
+    # r37 G5: HBM4 bars light plum with a plum edge (HBM3E dark plum); text stays in the dark plum for legibility
+    tcol, ec, elw = (HBM, HBM, 2.2) if col == HBM_L else (col, "none", 0)
     if "\n" in name:                                    # our rows: name, then stacks per chip in a smaller line
         n1, n2 = name.split("\n")
-        T.text(COLS["name"], y + 0.13, n1, ha="left", va="center", fontsize=FS + 1, color=col, fontweight="bold")
-        T.text(COLS["name"], y - 0.17, n2, ha="left", va="center", fontsize=20, color=col)
+        T.text(COLS["name"], y + 0.13, n1, ha="left", va="center", fontsize=FS + 1, color=tcol, fontweight="bold")
+        T.text(COLS["name"], y - 0.17, n2, ha="left", va="center", fontsize=20, color=tcol)
     else:
         T.text(COLS["name"], y, name, ha="left", va="center", fontsize=FS + 1, color=col, fontweight="bold")
     for (x0, x1), val, vmax, fmt in ((COLS["bw"], tbs, bw_max, f"{tbs:.2f}".rstrip("0").rstrip(".")),
                                      (COLS["cap"], gb, cap_max, f"{gb:.0f}")):
         w = (x1 - x0) * val / vmax
-        T.add_patch(plt.Rectangle((x0, y - BH / 2), w, BH, fc=col, ec="none", zorder=3))
+        T.add_patch(plt.Rectangle((x0, y - BH / 2), w, BH, fc=col, ec=ec, lw=elw, zorder=3))
         T.text(x0 + w + 0.08, y, fmt, ha="left", va="center", fontsize=FS_V, color=INK, zorder=4)
     T.text(COLS["fab"], y, fab, ha="left", va="center", fontsize=FS - 1, color=INK, linespacing=1.0)
     T.text(COLS["link"], y, link, ha="left", va="center", fontsize=FS - 1, color=INK)
     T.text(COLS["box"], y, per_box, ha="left", va="center", fontsize=FS - 1, color=INK, linespacing=1.0)
     T.text(COLS["match"] + 0.95, y, f"{m:.1f}" if abs(m - round(m)) > 0.05 else f"{m:.0f}", ha="center",
-           va="center", fontsize=FS + 1, color=col, fontweight="bold")
+           va="center", fontsize=FS + 1, color=tcol, fontweight="bold")
 for (x0, _x1) in (COLS["bw"], COLS["cap"]):              # zero line of each bar column
     T.plot([x0, x0], [ys[-1] - 0.34, ys[0] + 0.34], color="#9a988f", lw=1.6, zorder=4)
 T.text(COLS["fab"], ys[-1] - 0.47, "~ analyst estimate, or each way derived from a both-ways figure", ha="left",

@@ -6,10 +6,10 @@ Run: python3 -B deck_figs/phase7_rack.py
 """
 import json
 
-from style import HBM, BLUE, INK, LIGHT, ORANGE, RES, apply, plt, save
+from style import HBM, HBM_L, BLUE, INK, LIGHT, ORANGE, RES, apply, plt, save
 
 A = json.loads((RES / "PHASE7" / "rack_carryover.json").read_text())
-ORDER = [("hbm3e", "HBM3E", HBM), ("hbm4", "HBM4", HBM),
+ORDER = [("hbm3e", "HBM3E", HBM), ("hbm4", "HBM4", HBM_L),
          ("gddr7_fanout", "GDDR7\nchiplets", BLUE), ("gddr7", "GDDR7\non chip", BLUE)]
 
 
@@ -17,7 +17,7 @@ def panel(ax, key, ref_label, title):
     rows = [(lab, A["designs"][k], col) for k, lab, col in ORDER if k in A["designs"]]
     for i, (lab, d, col) in enumerate(rows):
         v = d["over_b300_r1_traffic"] if key is None else d["over_nvl72"]["mid"]
-        ax.bar(i, v, 0.62, color=col, edgecolor=col)
+        ax.bar(i, v, 0.62, color=col, edgecolor=HBM if col == HBM_L else col, linewidth=2.5 if col == HBM_L else 0)
         top = v if key is None else max(v, d["over_nvl72"]["high"])
         ax.text(i, top + 0.025, f"{v:.2f}", ha="center", va="bottom", fontsize=20, color=INK)
         if key is not None:

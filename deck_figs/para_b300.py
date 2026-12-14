@@ -75,11 +75,11 @@ def box(x, y, w, h, fc, ec, lw=1.5, z=2, r=0.0):
 
 # --- server outline and baseboard ---------------------------------------------------------------------------------------
 BX0, BX1, BY0, BY1 = 0.2, 7.5, 0.72, 4.98          # baseboard
-box(0.05, 0.58, 11.15, 4.55, "#f3f2ed", "#bdbbb2", lw=1.5, z=0, r=0.12)
+box(0.05, 0.58, 11.15, 4.49, "#f3f2ed", "#bdbbb2", lw=1.5, z=0, r=0.12)   # r37 visual A m3: frame top 0.06 lower
 box(BX0, BY0, BX1 - BX0, BY1 - BY0, BOARD, "#a9a79e", lw=1.5, z=1, r=0.06)
-ax.text(BX0, FH + Y0 - 0.08, f"HGX baseboard: {N_GPU} GPUs, {N_SW} NVSwitch chips", ha="left", va="top", fontsize=24,
+ax.text(BX0, FH + Y0 - 0.04, f"HGX baseboard: {N_GPU} GPUs, {N_SW} NVSwitch chips", ha="left", va="top", fontsize=24,
         color=INK, fontweight="bold")
-ax.text(8.17, FH + Y0 - 0.08, "Host side", ha="left", va="top", fontsize=24, color=INK, fontweight="bold")
+ax.text(8.17, FH + Y0 - 0.04, "Host side", ha="left", va="top", fontsize=24, color=INK, fontweight="bold")
 
 # --- GPU packages -------------------------------------------------------------------------------------------------------
 PW, PH = 1.62, 1.22                                  # package (interposer) outline

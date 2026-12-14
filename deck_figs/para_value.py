@@ -16,7 +16,7 @@ import json
 from matplotlib.patches import Patch
 
 from para_cost import close, data
-from style import HBM, INK, INK2, ORANGE, RES, apply, plt, save
+from style import HBM, HBM_L, INK, INK2, ORANGE, RES, apply, plt, save
 
 FS = 22
 
@@ -40,7 +40,7 @@ def main(name="para_value"):
         for j, key in enumerate(("hbm3e", "hbm4")):
             lo, hi = vals[key]
             x = g + (j - 0.5) * w
-            ax.bar(x, lo, w * 0.9, color=HBM, edgecolor=HBM)
+            ax.bar(x, lo, w * 0.9, color=HBM if key == "hbm3e" else HBM_L, edgecolor=HBM, lw=1.8)   # r37 G5
             if hi > lo + 0.005:
                 ax.bar(x, hi - lo, w * 0.9, bottom=lo, color="white", edgecolor=HBM, hatch="//", lw=1.8)
             ax.text(x, hi + 0.03, f"{lo:.2f}" if hi - lo < 0.005 else f"{lo:.2f}–{hi:.2f}", ha="center", va="bottom",
@@ -55,11 +55,14 @@ def main(name="para_value"):
     ax.set_ylim(0, 1.3)
     ax.set_yticks([0, 0.5, 1.0], ["0", "0.5", "1"], fontsize=FS - 2)
     ax.set_ylabel("HGX B300 = 1", fontsize=FS - 1)
-    h = [Patch(facecolor=HBM, label="our chassis: HBM3E 9 chips × 8 stacks, HBM4 9 chips × 6 stacks"),
-         Patch(facecolor="white", edgecolor=HBM, hatch="//",
+    h0 = [Patch(facecolor=HBM, edgecolor=HBM, label="our HBM3E chassis: 9 chips × 8 stacks"),
+          Patch(facecolor=HBM_L, edgecolor=HBM, lw=1.8, label="our HBM4 chassis: 9 chips × 6 stacks")]
+    fig.legend(handles=h0, loc="upper left", bbox_to_anchor=(0.075, 1.0), ncol=2, fontsize=FS - 4, frameon=False,
+               handlelength=1.4, labelcolor=INK, columnspacing=2.0)
+    h = [Patch(facecolor="white", edgecolor=HBM, hatch="//",
                label=f"hatched: B300 credited ×{f_hi:.2f} (DeepSeek-R1 gap, solid end) to ×{f_lo:.2f} (Qwen gap) over our model; "
                      "neither end preferred")]
-    fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.075, 1.0), ncol=1, fontsize=FS - 4, frameon=False,
+    fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.075, 0.92), ncol=1, fontsize=FS - 4, frameon=False,
                handlelength=1.4, labelcolor=INK)
     save(fig, name, tight=False)
     # the one-line chain on the slide face (lead): why ×1.15 the bandwidth gives under half the tokens (HBM3E design)

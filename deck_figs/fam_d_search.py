@@ -277,10 +277,11 @@ def fig_search_feasibility():
     c30 = load("EXP30/analysis.json")["best_by_split"]["2x2"]       # evaluator v5.1: logic split into 2x2 chiplets
     # (label, value, held-out, note, kind)
     rows = [
+        ("HGX B300 (reference = 1)", 1.0, None, "8 GPUs, same four workloads", "b300"),
         ("Third search's leader, as run", as_run["best"], None, f"{n_dies} dies: beyond link reach", "fail"),
         ("Best after re-score (old rules)", a["verdict"]["best"], a["verdict"]["best_heldout"],
          "now infeasible", "old"),
-        ("… with design cost (old rules)", surv["nre"]["NRE mid $330M"]["5,000 boxes"], None, "mid estimate, 5,000 boxes",
+        ("… with design cost (old rules)", surv["nre"]["NRE mid $330M"]["5,000 boxes"], None, "5,000 boxes; = exp. 29 by chance",
          "light"),
         ("Same, typical links", 0.0, None,
          f"{typ['logic_mm2']:,.0f} mm² logic die > {typ['logic_cap_mm2']:g} mm²", "zero"),
@@ -294,29 +295,28 @@ def fig_search_feasibility():
     ]
     close(as_run["best"], 0.903, 0.0005, "as-run leader")
     close(n_dies, 54, 0, "as-run leader dies per chip")
-    close(rows[1][1], 0.739, 0.0005, "survivor")
-    close(rows[1][2], 0.713, 0.0005, "survivor held out")
-    close(rows[2][1], 0.593, 0.0005, "survivor with NRE")
+    close(rows[2][1], 0.739, 0.0005, "survivor")
+    close(rows[2][2], 0.713, 0.0005, "survivor held out")
+    close(rows[3][1], 0.593, 0.0005, "survivor with NRE")
     close(typ["logic_mm2"], 1053, 1, "typical-edge logic die")
-    close(rows[4][1], 0.416, 0.0005, "typical custom die grid")
-    close(rows[5][1], 0.593, 0.0006, "package rules, one die")
-    close(rows[5][2], 0.544, 0.0006, "package rules, one die held out")
-    close(rows[6][1], 0.645, 0.0006, "package rules, 2x2")
-    close(rows[6][2], 0.594, 0.0006, "package rules, 2x2 held out")
-    close(rows[7][1], 0.559, 0.0005, "GDDR7")
-    close(rows[7][2], 0.523, 0.0005, "GDDR7 held out")
-    close(rows[8][1], 0.312, 0.0006, "two memories")
-    close(surv["score"]["combined_score"], rows[1][1], 1e-4, "survivor file vs analysis")
-    close(gd["score"]["combined_score"], rows[7][1], 1e-4, "GDDR7 file vs analysis")
+    close(rows[5][1], 0.416, 0.0005, "typical custom die grid")
+    close(rows[6][1], 0.593, 0.0006, "package rules, one die")
+    close(rows[6][2], 0.544, 0.0006, "package rules, one die held out")
+    close(rows[7][1], 0.645, 0.0006, "package rules, 2x2")
+    close(rows[7][2], 0.594, 0.0006, "package rules, 2x2 held out")
+    close(rows[8][1], 0.559, 0.0005, "GDDR7")
+    close(rows[8][2], 0.523, 0.0005, "GDDR7 held out")
+    close(rows[9][1], 0.312, 0.0006, "two memories")
+    close(surv["score"]["combined_score"], rows[2][1], 1e-4, "survivor file vs analysis")
+    close(gd["score"]["combined_score"], rows[8][1], 1e-4, "GDDR7 file vs analysis")
 
     apply()
-    fig, ax = plt.subplots(figsize=(17, 7.6))
+    fig, ax = plt.subplots(figsize=(17, 8.3))
     n = len(rows)
     ys = np.arange(n)
-    colour = dict(fail=RED, search=VIOLET, old=VIOLET, light=VIOLET, zero=RED, gddr=BLUE, grey=MUTED)
+    colour = dict(b300=ORANGE, fail=RED, search=VIOLET, old=VIOLET, light=VIOLET, zero=RED, gddr=BLUE, grey=MUTED)
     bg = dict(facecolor=SURFACE, edgecolor="none", pad=2)
-    ax.axvline(1.0, color=INK2, lw=2.6, zorder=1)
-    ax.text(0.985, -0.78, "parity", ha="right", va="bottom", fontsize=26, color=INK2)
+    ax.axvline(1.0, color=INK2, lw=1.6, ls=(0, (4, 3)), zorder=1)
     for yv, (name, v, h, note, kind) in zip(ys, rows):
         c = colour[kind]
         if kind == "fail":
@@ -325,8 +325,10 @@ def fig_search_feasibility():
             ax.barh(yv, v, height=0.62, color=c, alpha={"light": 0.25, "old": 0.45}.get(kind, 1.0), zorder=2)
         if h:
             ax.plot([h], [yv], marker="D", ms=13, color="white", mec=INK, mew=2.2, zorder=5)
-        val = "0" if kind == "zero" else r3(v)
-        if kind == "fail":
+        val = "0" if kind == "zero" else ("1" if kind == "b300" else r3(v))
+        if kind == "b300":
+            pass                          # its value is the axis unit; the name says "= 1"
+        elif kind == "fail":
             note = f"{val} · {note}"      # value goes in the notes column, clear of the bar and the parity line
         else:
             ax.text(v + 0.012, yv, val, va="center", fontsize=25, zorder=4, color=RED if kind == "zero" else INK,
@@ -337,15 +339,15 @@ def fig_search_feasibility():
                 weight="bold" if kind == "fail" else "normal")
     ax.set_yticks(ys, [r[0] for r in rows])
     ax.tick_params(axis="y", length=0, labelsize=26, labelcolor=INK)
-    ax.set_ylim(n - 0.5, -0.95)
+    ax.set_ylim(n - 0.5, -0.6)
     ax.set_xlim(0, 2.2)
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}×"))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     ax.spines["bottom"].set_bounds(0, 1.0)
     ax.grid(axis="x", color=GRID)
     for gl in ax.get_xgridlines():
         gl.set_zorder(0)
-    ax.set_xlabel("Tokens per four-year $, chassis ÷ HGX B300   (◇ held out)", x=0.0, ha="left", fontsize=26)
+    ax.set_xlabel("Tokens per four-year $ (HGX B300 = 1)   ◇ held-out workloads", x=0.0, ha="left", fontsize=26)
     ax.tick_params(axis="x", labelsize=26)
     save(fig, "fig_search_feasibility")
 

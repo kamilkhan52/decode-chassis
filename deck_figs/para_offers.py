@@ -150,11 +150,12 @@ def data():
     return out, rubin, sc, llama
 
 
-MERCH = "#d6a6cb"    # merchant-margin bars (r34: one step darker than HBM_L for contrast)
+# r37 G5: light plum now means HBM4 on every slide, so the merchant-margin bars of the HBM3E chassis are drawn outline only
+MERCH = SURFACE
 
 
 def hbar(ax, y, lo, hi, fill, edge, h=0.68):
-    ax.barh(y, lo, h, color=fill, edgecolor=edge, lw=1.5)
+    ax.barh(y, lo, h, color=fill, edgecolor=edge, lw=2.6 if fill == MERCH else 1.5)
     if hi > lo + 0.005:
         ax.barh(y, hi - lo, h, left=lo, color="white", edgecolor=edge, hatch="//", lw=1.5)
 
@@ -202,7 +203,7 @@ def main(name="para_offers"):
     w = 0.36
     for g, (ref_lab, ref_col, val) in enumerate((("HGX B300", ORANGE, ru["chassis"]), ("HGX Rubin", ORANGE_L, ru["vs"]))):
         rx.bar(g - w / 2, 1.0, w * 0.92, color=ref_col, edgecolor=ORANGE, lw=1.5)
-        rx.bar(g + w / 2, val, w * 0.92, color=HBM, edgecolor=HBM)
+        rx.bar(g + w / 2, val, w * 0.92, color=HBM_L, edgecolor=HBM, lw=2)     # r37 G5: HBM4 light plum
     rx.plot([1 + w / 2] * 2, ru["band"], color=INK, lw=2.5)
     for yy in ru["band"]:
         rx.plot([1 + w / 2 - 0.06, 1 + w / 2 + 0.06], [yy, yy], color=INK, lw=2.5)

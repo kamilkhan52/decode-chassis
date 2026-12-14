@@ -32,7 +32,7 @@ def main(name="exp45_margin"):
     ax.text(n, 1.03, "1.00", ha="center", va="bottom", fontsize=18, color=INK)
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
     ax.set_xticks(list(range(n)) + [n], ["at cost", "0.5", "0.6", "0.65", "0.75"] + ["HGX B300"], fontsize=22)
-    ax.set_xlabel("seller's margin on the chip and its HBM", fontsize=22)
+    ax.set_xlabel("builder's margin on the chip and its HBM", fontsize=22)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
     ax.set_ylim(0, 2.9)
     ax.set_yticks([0, 0.5, 1.0, 1.5, 2.0, 2.5])

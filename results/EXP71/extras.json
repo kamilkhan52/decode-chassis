@@ -1,0 +1,746 @@
+{
+ "no_host": {
+  "hbm3e_torus9_330": {
+   "with_host": {
+    "v57": [
+     0.9113,
+     150575,
+     12.82
+    ],
+    "v58": [
+     0.9304,
+     150575,
+     12.82
+    ]
+   },
+   "cpuless_mid": {
+    "v57": [
+     1.0058,
+     136022,
+     11.68
+    ],
+    "v58": [
+     1.0268,
+     136022,
+     11.68
+    ]
+   },
+   "cpuless_low": {
+    "v57": [
+     1.0272,
+     132769,
+     11.5
+    ],
+    "v58": [
+     1.0486,
+     132769,
+     11.5
+    ]
+   },
+   "cpuless_high": {
+    "v57": [
+     0.8871,
+     157775,
+     12.68
+    ],
+    "v58": [
+     0.9056,
+     157775,
+     12.68
+    ]
+   }
+  },
+  "gddr7_chiplets": {
+   "with_host": {
+    "v57": [
+     0.7281,
+     152841,
+     13.99
+    ],
+    "v58": [
+     0.7636,
+     152841,
+     13.99
+    ]
+   },
+   "cpuless_mid": {
+    "v57": [
+     0.8002,
+     138289,
+     12.85
+    ],
+    "v58": [
+     0.8393,
+     138289,
+     12.85
+    ]
+   },
+   "cpuless_low": {
+    "v57": [
+     0.8164,
+     135036,
+     12.68
+    ],
+    "v58": [
+     0.8563,
+     135036,
+     12.68
+    ]
+   },
+   "cpuless_high": {
+    "v57": [
+     0.7094,
+     160041,
+     13.85
+    ],
+    "v58": [
+     0.7441,
+     160041,
+     13.85
+    ]
+   }
+  }
+ },
+ "lpddr_price": {
+  "as_is|v57": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 16,
+    "chips": 32,
+    "flop_per_byte": 500.0
+   },
+   "evaluator_13_17_21": 0.2342,
+   "usd10": 0.2628,
+   "usd20": 0.2238,
+   "usd27": 0.2027
+  },
+  "as_is|v58": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 16,
+    "chips": 32,
+    "flop_per_byte": 500.0
+   },
+   "evaluator_13_17_21": 0.3414,
+   "usd10": 0.3831,
+   "usd20": 0.3262,
+   "usd27": 0.2955
+  },
+  "cpuless|v57": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 16,
+    "chips": 32,
+    "flop_per_byte": 500.0
+   },
+   "evaluator_13_17_21": 0.247,
+   "usd10": 0.279,
+   "usd20": 0.2354,
+   "usd27": 0.2122
+  },
+  "cpuless|v58": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 16,
+    "chips": 32,
+    "flop_per_byte": 500.0
+   },
+   "evaluator_13_17_21": 0.3601,
+   "usd10": 0.4068,
+   "usd20": 0.3432,
+   "usd27": 0.3094
+  },
+  "cpuless_cxl|v57": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 32,
+    "chips": 64,
+    "flop_per_byte": 200.0
+   },
+   "evaluator_13_17_21": 0.363,
+   "usd10": 0.4373,
+   "usd20": 0.3383,
+   "usd27": 0.292
+  },
+  "cpuless_cxl|v58": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 32,
+    "chips": 32,
+    "flop_per_byte": 500.0
+   },
+   "evaluator_13_17_21": 0.4844,
+   "usd10": 0.5656,
+   "usd20": 0.4563,
+   "usd27": 0.4019
+  },
+  "cpuless_direct|v57": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 32,
+    "chips": 64,
+    "flop_per_byte": 200.0,
+    "fabric": "torus2d"
+   },
+   "evaluator_13_17_21": 0.2361,
+   "usd10": 0.2869,
+   "usd20": 0.2195,
+   "usd27": 0.1885
+  },
+  "cpuless_direct|v58": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 32,
+    "chips": 48,
+    "flop_per_byte": 300.0,
+    "fabric": "torus2d"
+   },
+   "evaluator_13_17_21": 0.307,
+   "usd10": 0.3682,
+   "usd20": 0.2866,
+   "usd27": 0.2481
+  }
+ },
+ "physical": {
+  "as_is|v57": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 16,
+    "chips": 32,
+    "flop_per_byte": 500.0
+   },
+   "provisioned_kw": 11.556704,
+   "price_usd": 224811.50688739706,
+   "workloads": {
+    "r1": {
+     "per_four_year_usd": 0.2643643492205327,
+     "tok_s_box": 6941.894244661719,
+     "tok_s_b300": 45281.05394691881,
+     "per_box": 0.15330681685985992,
+     "per_kw": 0.18571864746540526,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.15330681685985992,
+     "per_45kw_rack_10u_boxes": 0.15330681685985992
+    },
+    "qwen3": {
+     "per_four_year_usd": 0.08871400576110104,
+     "tok_s_box": 1576.9892438719492,
+     "tok_s_b300": 30653.351354440336,
+     "per_box": 0.051445899850800884,
+     "per_kw": 0.06232249246075805,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.051445899850800884,
+     "per_45kw_rack_10u_boxes": 0.051445899850800884
+    },
+    "llama": {
+     "per_four_year_usd": 0.2585148963772304,
+     "tok_s_box": 3827.218543518526,
+     "tok_s_b300": 25529.311969451275,
+     "per_box": 0.14991467643539427,
+     "per_kw": 0.18160934727544462,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.14991467643539427,
+     "per_45kw_rack_10u_boxes": 0.14991467643539427
+    },
+    "v32_128k": {
+     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+    }
+   }
+  },
+  "as_is|v58": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 16,
+    "chips": 32,
+    "flop_per_byte": 500.0
+   },
+   "provisioned_kw": 11.556704,
+   "price_usd": 224811.50688739706,
+   "workloads": {
+    "r1": {
+     "per_four_year_usd": 0.2643643492205327,
+     "tok_s_box": 6941.894244661719,
+     "tok_s_b300": 45281.05394691881,
+     "per_box": 0.15330681685985992,
+     "per_kw": 0.18571864746540526,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.15330681685985992,
+     "per_45kw_rack_10u_boxes": 0.15330681685985992
+    },
+    "qwen3": {
+     "per_four_year_usd": 0.288041881231469,
+     "tok_s_box": 11875.870118193308,
+     "tok_s_b300": 71096.99125595638,
+     "per_box": 0.16703759059843998,
+     "per_kw": 0.20235235482176922,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.16703759059843995,
+     "per_45kw_rack_10u_boxes": 0.16703759059843995
+    },
+    "llama": {
+     "per_four_year_usd": 0.359694538055926,
+     "tok_s_box": 11893.481349793075,
+     "tok_s_b300": 57018.60325197146,
+     "per_box": 0.2085894895957812,
+     "per_kw": 0.2526890759113443,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.2085894895957812,
+     "per_45kw_rack_10u_boxes": 0.2085894895957812
+    },
+    "v32_128k": {
+     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+    }
+   }
+  },
+  "cpuless|v57": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 16,
+    "chips": 32,
+    "flop_per_byte": 500.0
+   },
+   "provisioned_kw": 11.416704,
+   "price_usd": 210259.36688739705,
+   "workloads": {
+    "r1": {
+     "per_four_year_usd": 0.2788251688342105,
+     "tok_s_box": 6941.894244661719,
+     "tok_s_b300": 45281.05394691881,
+     "per_box": 0.15330681685985992,
+     "per_kw": 0.1879960657680219,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.15330681685985992,
+     "per_45kw_rack_10u_boxes": 0.15330681685985992
+    },
+    "qwen3": {
+     "per_four_year_usd": 0.09356669198108708,
+     "tok_s_box": 1576.9892438719492,
+     "tok_s_b300": 30653.351354440336,
+     "per_box": 0.051445899850800884,
+     "per_kw": 0.06308673658450042,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.051445899850800884,
+     "per_45kw_rack_10u_boxes": 0.051445899850800884
+    },
+    "llama": {
+     "per_four_year_usd": 0.2726557489353839,
+     "tok_s_box": 3827.218543518526,
+     "tok_s_b300": 25529.311969451275,
+     "per_box": 0.14991467643539427,
+     "per_kw": 0.18383637432445651,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.14991467643539427,
+     "per_45kw_rack_10u_boxes": 0.14991467643539427
+    },
+    "v32_128k": {
+     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+    }
+   }
+  },
+  "cpuless|v58": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 16,
+    "chips": 32,
+    "flop_per_byte": 500.0
+   },
+   "provisioned_kw": 11.416704,
+   "price_usd": 210259.36688739705,
+   "workloads": {
+    "r1": {
+     "per_four_year_usd": 0.2788251688342105,
+     "tok_s_box": 6941.894244661719,
+     "tok_s_b300": 45281.05394691881,
+     "per_box": 0.15330681685985992,
+     "per_kw": 0.1879960657680219,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.15330681685985992,
+     "per_45kw_rack_10u_boxes": 0.15330681685985992
+    },
+    "qwen3": {
+     "per_four_year_usd": 0.30379786988105045,
+     "tok_s_box": 11875.870118193308,
+     "tok_s_b300": 71096.99125595638,
+     "per_box": 0.16703759059843998,
+     "per_kw": 0.20483374784685315,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.16703759059843995,
+     "per_45kw_rack_10u_boxes": 0.16703759059843995
+    },
+    "llama": {
+     "per_four_year_usd": 0.37936995134893725,
+     "tok_s_box": 11893.481349793075,
+     "tok_s_b300": 57018.60325197146,
+     "per_box": 0.2085894895957812,
+     "per_kw": 0.2557877347385845,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.2085894895957812,
+     "per_45kw_rack_10u_boxes": 0.2085894895957812
+    },
+    "v32_128k": {
+     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+    }
+   }
+  },
+  "cpuless_cxl|v57": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 32,
+    "chips": 64,
+    "flop_per_byte": 200.0
+   },
+   "provisioned_kw": 13.39453952,
+   "price_usd": 296759.7559700047,
+   "workloads": {
+    "r1": {
+     "per_four_year_usd": 0.27210939418874336,
+     "tok_s_box": 9150.689101803664,
+     "tok_s_b300": 45281.05394691881,
+     "per_box": 0.20208648660277775,
+     "per_kw": 0.21122120758346818,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.20208648660277775,
+     "per_45kw_rack_10u_boxes": 0.20208648660277775
+    },
+    "qwen3": {
+     "per_four_year_usd": 0.26074409366977447,
+     "tok_s_box": 5935.894600728051,
+     "tok_s_b300": 30653.351354440336,
+     "per_box": 0.1936458605159399,
+     "per_kw": 0.20239904799826658,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.1936458605159399,
+     "per_45kw_rack_10u_boxes": 0.1936458605159399
+    },
+    "llama": {
+     "per_four_year_usd": 0.4303838385663279,
+     "tok_s_box": 8159.974530242427,
+     "tok_s_b300": 25529.311969451275,
+     "per_box": 0.3196315881919092,
+     "per_kw": 0.3340795872829474,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.3196315881919092,
+     "per_45kw_rack_10u_boxes": 0.3196315881919092
+    },
+    "v32_128k": {
+     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+    }
+   }
+  },
+  "cpuless_cxl|v58": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 32,
+    "chips": 32,
+    "flop_per_byte": 500.0
+   },
+   "provisioned_kw": 10.916213759999998,
+   "price_usd": 156876.33771556235,
+   "workloads": {
+    "r1": {
+     "per_four_year_usd": 0.37191706624476173,
+     "tok_s_box": 7404.247322287452,
+     "tok_s_b300": 45281.05394691881,
+     "per_box": 0.1635175570552567,
+     "per_kw": 0.2097106056279347,
+     "boxes_per_45kw_rack": 4,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.21802340940700893,
+     "per_45kw_rack_10u_boxes": 0.21802340940700893
+    },
+    "qwen3": {
+     "per_four_year_usd": 0.4172487439845313,
+     "tok_s_box": 13042.611047106679,
+     "tok_s_b300": 71096.99125595638,
+     "per_box": 0.1834481433982481,
+     "per_kw": 0.23527150200982083,
+     "boxes_per_45kw_rack": 4,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.24459752453099748,
+     "per_45kw_rack_10u_boxes": 0.24459752453099748
+    },
+    "llama": {
+     "per_four_year_usd": 0.5176062246518018,
+     "tok_s_box": 12975.806115785459,
+     "tok_s_b300": 57018.60325197146,
+     "per_box": 0.22757144818935585,
+     "per_kw": 0.29185946196156043,
+     "boxes_per_45kw_rack": 4,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.3034285975858078,
+     "per_45kw_rack_10u_boxes": 0.3034285975858078
+    },
+    "v32_128k": {
+     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+    }
+   }
+  },
+  "cpuless_direct|v57": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 32,
+    "chips": 64,
+    "flop_per_byte": 200.0,
+    "fabric": "torus2d"
+   },
+   "provisioned_kw": 12.114539520000001,
+   "price_usd": 290099.98797000473,
+   "workloads": {
+    "r1": {
+     "per_four_year_usd": 0.1956838015398121,
+     "tok_s_box": 6326.423681113948,
+     "tok_s_b300": 45281.05394691881,
+     "per_box": 0.13971458545399948,
+     "per_kw": 0.16145922782511113,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.13971458545399948,
+     "per_45kw_rack_10u_boxes": 0.13971458545399948
+    },
+    "qwen3": {
+     "per_four_year_usd": 0.11830797723933179,
+     "tok_s_box": 2589.2790772545613,
+     "tok_s_b300": 30653.351354440336,
+     "per_box": 0.08446968970260695,
+     "per_kw": 0.09761622832499516,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.08446968970260695,
+     "per_45kw_rack_10u_boxes": 0.08446968970260695
+    },
+    "llama": {
+     "per_four_year_usd": 0.3053987016905374,
+     "tok_s_box": 5566.640392849816,
+     "tok_s_b300": 25529.311969451275,
+     "per_box": 0.2180489783473575,
+     "per_kw": 0.2519852852700921,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.2180489783473575,
+     "per_45kw_rack_10u_boxes": 0.2180489783473575
+    },
+    "v32_128k": {
+     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+    }
+   }
+  },
+  "cpuless_direct|v58": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 32,
+    "chips": 48,
+    "flop_per_byte": 300.0,
+    "fabric": "torus2d"
+   },
+   "provisioned_kw": 11.195376640000001,
+   "price_usd": 221964.4708427835,
+   "workloads": {
+    "r1": {
+     "per_four_year_usd": 0.21846590720624198,
+     "tok_s_box": 5637.910549137008,
+     "tok_s_b300": 45281.05394691881,
+     "per_box": 0.12450926066663794,
+     "per_kw": 0.15570084914382398,
+     "boxes_per_45kw_rack": 4,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.16601234755551725,
+     "per_45kw_rack_10u_boxes": 0.16601234755551725
+    },
+    "qwen3": {
+     "per_four_year_usd": 0.23820332702567426,
+     "tok_s_box": 9651.993639467448,
+     "tok_s_b300": 71096.99125595638,
+     "per_box": 0.13575811674954416,
+     "per_kw": 0.16976772605424537,
+     "boxes_per_45kw_rack": 4,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.18101082233272556,
+     "per_45kw_rack_10u_boxes": 0.18101082233272556
+    },
+    "llama": {
+     "per_four_year_usd": 0.39143179232307646,
+     "tok_s_box": 12720.103720877685,
+     "tok_s_b300": 57018.60325197146,
+     "per_box": 0.22308690489428779,
+     "per_kw": 0.2789737914989905,
+     "boxes_per_45kw_rack": 4,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.29744920652571705,
+     "per_45kw_rack_10u_boxes": 0.29744920652571705
+    },
+    "v32_128k": {
+     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+    }
+   }
+  },
+  "hbm3e_torus9_330|v58": {
+   "design": {
+    "memory": "hbm3e",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24,
+    "units_per_chip": 8,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 330.0,
+    "fabric": "torus2d",
+    "logic_dies": 2
+   },
+   "provisioned_kw": 12.81756672,
+   "price_usd": 150574.51151708345,
+   "workloads": {
+    "r1": {
+     "per_four_year_usd": 0.7606051376211914,
+     "tok_s_box": 15522.990508827595,
+     "tok_s_b300": 45281.05394691881,
+     "per_box": 0.34281424913440806,
+     "per_kw": 0.3744392046263296,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.3428142491344081,
+     "per_45kw_rack_10u_boxes": 0.3428142491344081
+    },
+    "qwen3": {
+     "per_four_year_usd": 0.9451220090437839,
+     "tok_s_box": 30285.77625323069,
+     "tok_s_b300": 71096.99125595638,
+     "per_box": 0.42597831101176736,
+     "per_kw": 0.46527523393806397,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.42597831101176736,
+     "per_45kw_rack_10u_boxes": 0.42597831101176736
+    },
+    "llama": {
+     "per_four_year_usd": 1.0833117288971648,
+     "tok_s_box": 27840.02559823659,
+     "tok_s_b300": 57018.60325197146,
+     "per_box": 0.4882621462193394,
+     "per_kw": 0.5333048148994345,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.48826214621933933,
+     "per_45kw_rack_10u_boxes": 0.48826214621933933
+    },
+    "v32_128k": {
+     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+    }
+   }
+  },
+  "gddr7_chiplets|v58": {
+   "design": {
+    "memory": "gddr7_fanout",
+    "pin_rate_gbps": 28.0,
+    "capacity_gb_per_unit": 3,
+    "units_per_chip": 64,
+    "serdes_lanes": 56,
+    "chips": 9,
+    "flop_per_byte": 330.0,
+    "fabric": "torus2d",
+    "logic_dies": 2
+   },
+   "provisioned_kw": 13.990367999999998,
+   "price_usd": 152840.8420343945,
+   "workloads": {
+    "r1": {
+     "per_four_year_usd": 0.5966208795668804,
+     "tok_s_box": 12684.387858280912,
+     "tok_s_b300": 45281.05394691881,
+     "per_box": 0.2801257204205167,
+     "per_kw": 0.28031857960328377,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.2801257204205167,
+     "per_45kw_rack_10u_boxes": 0.2801257204205167
+    },
+    "qwen3": {
+     "per_four_year_usd": 0.7441643380176928,
+     "tok_s_box": 24841.3168653878,
+     "tok_s_b300": 71096.99125595638,
+     "per_box": 0.34940039552386315,
+     "per_kw": 0.34964094849642874,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.34940039552386315,
+     "per_45kw_rack_10u_boxes": 0.34940039552386315
+    },
+    "llama": {
+     "per_four_year_usd": 0.9210815982779318,
+     "tok_s_box": 24658.645595407972,
+     "tok_s_b300": 57018.60325197146,
+     "per_box": 0.4324666720866296,
+     "per_kw": 0.432764414003464,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.43246667208662953,
+     "per_45kw_rack_10u_boxes": 0.43246667208662953
+    },
+    "v32_128k": {
+     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+    }
+   }
+  }
+ }
+}

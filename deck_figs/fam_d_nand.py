@@ -15,7 +15,7 @@ import numpy as np
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 
 from fam_d_common import arrow, box, canvas, close, grab, label, load, text
-from style import GRID, INK, INK2, LIGHT, MUTED, RED, REPO, SURFACE, TEAL, apply, plt, save
+from style import BLUE, GRID, INK, INK2, LIGHT, MUTED, ORANGE, RED, REPO, SURFACE, TEAL, apply, plt, save
 
 TEAL_M = "#5fb3ad"
 TEAL_L = "#a9d6d2"
@@ -160,44 +160,100 @@ def fig_nand_tier():
     close(fav[4096][0], 0.87, 0.006, "favourable sensitivity low")
     close(fav[65536][1], 0.98, 0.006, "favourable sensitivity high")
 
+    # Real units since 14 Dec 2026 (Kamil's "No ratio axes" rule): y = tokens/s per $1M of four-year cost (price + 4 years
+    # of power), computed from EXP09 summary.json's absolute tok_s / price_usd / power_kw; the HGX B300 from its
+    # gpu_tok_s and the EXP08 case file's gpu_price_usd (same B300 run), four-year constants from tools/exp03_analyze.py.
+    # The DRAM-only chassis and the B300 are drawn as reference lines; tier ÷ DRAM-only ratios only as labels.
+    sys.path.insert(0, str(REPO / "tools"))
+    from exp03_analyze import GPU_KW, PER_KW_4YR
+    summ = load("EXP09/summary.json")
+    four = lambda r: r["tok_s"] / (r["price_usd"] + r["power_kw"] * PER_KW_4YR) * 1e3   # thousand tok/s per $1M
+
+    def panel_data(isl, tiers):
+        rows = sorted((r for r in summ if r["isl"] == isl and r["setting"] == "gpu_equal_overheads"),
+                      key=lambda r: r["d_tokens"])
+        gp = load(f"EXP08/isl_{isl}/cases/deepseek_v32_fp4_35_gpu_equal_overheads.json")
+        assert all(abs(r["gpu_tok_s"] - gp["gpu_tok_s"]) < 1 for r in rows), isl
+        gpu = gp["gpu_tok_s"] / (gp["gpu_price_usd"] + GPU_KW * PER_KW_4YR) * 1e3
+        dram = {four(r["best"]) for r in rows if r["best"]["nand"] is None}
+        assert len(dram) == 1, dram
+        dram = dram.pop()
+        tier = {t: [four(r["best_by_tier"][t]) for r in rows] for t in tiers}
+        for r in rows:                                   # absolute values reproduce the file's ratios (tok_s rounded)
+            close(four(r["best"]) / gpu, r["best"]["ratio"], 0.002, f"DRAM-only ratio {isl}")
+            for t in tiers:
+                close(four(r["best_by_tier"][t]) / gpu, r["best_by_tier"][t]["ratio"], 0.002, f"{t} ratio {isl}")
+        return [r["d_tokens"] for r in rows], gpu, dram, tier
+
+    d128, gpu128, dram128, t128 = panel_data(131072, ("ll_slc", "slc", "pslc"))
+    d64, gpu64, dram64, t64 = panel_data(65536, ("ll_slc",))
+    assert d128 == ds and d64 == ds
+    for t in ("ll_slc", "slc", "pslc"):
+        for a_, b_ in zip(t128[t], g[t]):
+            close(a_ / dram128, b_, 0.003, f"{t} gain 128k")
+    for a_, b_ in zip(t64["ll_slc"], g64):
+        close(a_ / dram64, b_, 0.003, "ll_slc gain 64k")
+    favA = {}
+    for r in sens:
+        if r["setting"] != "gpu_equal_overheads":
+            continue
+        vals = [four(v) for k, v in r["best_by_tier"].items() if k.startswith("ll_slc")]
+        favA[r["d_tokens"]] = (min(vals), max(vals))
+        close(four(r["best"]), dram128, 0.05, "sensitivity run's DRAM-only")
+
     apply()
-    fig, ax = plt.subplots(figsize=(17, 6.0))
-    ax.set_xscale("log", base=2)
-    ax.grid(axis="y", color=GRID)
-    ax.axhline(1.0, color=INK2, lw=2.6)
-    ax.text(ds[0] * 0.92, 1.03, f"DRAM-only GDDR7 chassis ({dram:.2f}× B300 per four-year $)", fontsize=25,
-            color=INK2, va="bottom")
-    ax.plot(ds, g["ll_slc"], color=TEAL, lw=4.2, marker="o", ms=16, mec="white", mew=2, zorder=4)
-    ax.plot(ds, g64, color=TEAL, lw=3, ls=(0, (5, 3)), marker="o", ms=11, mec="white", mew=1.5, zorder=3)
-    ax.plot(ds, g["pslc"], color=TEAL_M, lw=3.4, marker="o", ms=13, mec="white", mew=2)
-    ax.plot(ds, g["slc"], color="#7fa9a6", lw=3.4, marker="o", ms=13, mec="white", mew=2)
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(17, 6.6), gridspec_kw=dict(width_ratios=[2.25, 1]))
+    fmt = FuncFormatter(lambda v, _: f"{v / 1024:g}k")
+    for a_, gpu, dram, title in ((ax, gpu128, dram128, "128k context"), (ax2, gpu64, dram64, "64k context")):
+        a_.set_xscale("log", base=2)
+        a_.grid(axis="y", color=GRID)
+        a_.axhline(dram, color=BLUE, lw=3.0, zorder=2)
+        a_.axhline(gpu, color=ORANGE, lw=3.0, ls=(0, (6, 3)), zorder=2)
+        a_.set_xticks(ds)
+        a_.xaxis.set_major_formatter(fmt)
+        a_.xaxis.set_minor_locator(NullLocator())
+        a_.set_title(title, fontsize=27, color=INK, pad=10)
+    # 128k panel
+    ax.text(ds[0] * 0.9, dram128 + 1.0, f"DRAM-only GDDR7 chassis {dram128:.0f}", fontsize=24, color=BLUE, va="bottom")
+    ax.text(ds[-1] * 1.12, gpu128 - 1.0, f"HGX B300 {gpu128:.0f}", fontsize=24, color=ORANGE, va="top")
+    ax.plot(ds, t128["ll_slc"], color=TEAL, lw=4.2, marker="o", ms=16, mec="white", mew=2, zorder=4)
+    ax.plot(ds, t128["pslc"], color=TEAL_M, lw=3.4, marker="o", ms=13, mec="white", mew=2)
+    ax.plot(ds, t128["slc"], color="#7fa9a6", lw=3.4, marker="o", ms=13, mec="white", mew=2)
+    for d, v, gg in zip(ds, t128["ll_slc"], g["ll_slc"]):
+        ax.text(d, v - 2.2, f"{gg:.2f}×", fontsize=24, color=TEAL, ha="center", va="top", weight="bold")
     xr = ds[-1] * 1.12
-    ax.text(xr, g["ll_slc"][-1], "low-latency SLC, 128k", color=TEAL, fontsize=25, weight="bold", va="center")
-    ax.text(xr, g64[-1] - 0.02, "same, 64k", color=TEAL, fontsize=24, va="center")
-    ax.text(xr, g["pslc"][-1] + 0.02, "pSLC, 128k", color=TEAL_M, fontsize=24, va="center")
-    ax.text(xr, g["slc"][-1] - 0.03, "planar SLC, 128k", color="#7fa9a6", fontsize=24, va="center")
-    for d, (lo, hi) in fav.items():
+    ax.text(xr, t128["ll_slc"][-1] + 0.5, "low-latency\nSLC", color=TEAL, fontsize=24, weight="bold", va="bottom",
+            linespacing=1.0)
+    ax.text(xr, t128["pslc"][-1] + 1.0, "pSLC", color=TEAL_M, fontsize=24, va="center")
+    ax.text(xr, t128["slc"][-1] - 1.4, "planar SLC", color="#7fa9a6", fontsize=24, va="center")
+    for d, (lo, hi) in favA.items():
         ax.plot([d, d], [lo, hi], color=TEAL, lw=9, alpha=0.35, solid_capstyle="round")
         ax.plot([d, d], [lo, hi], ls="", marker="D", ms=12, mfc="white", mec=TEAL, mew=2.4)
-    ax.text(fav and 4096 * 1.12, np.mean(fav[4096]), "every flash input favourable,\n4 tokens per page: "
-            f"{min(v[0] for v in fav.values()):.2f}–{max(v[1] for v in fav.values()):.2f}×", fontsize=24, color=TEAL,
-            va="center")
-    ax.annotate("writes bind", xy=(ds[0], g["ll_slc"][0]), xytext=(ds[0] * 1.08, 0.30), fontsize=24, color=INK2,
-                arrowprops=dict(arrowstyle="-", color=INK2, lw=1.6))
-    ax.text(ds[2], g["ll_slc"][2] + 0.04, "random reads per second bind", fontsize=24, color=INK2, ha="center",
-            va="bottom")
-    ax.set_xlim(ds[0] * 0.85, ds[-1] * 4.6)
+    ax.text(ds[0] * 1.05, 36.5, "◇ every flash input favourable,\n   4 tokens per page: "
+            f"{min(v[0] for v in fav.values()):.2f}–{max(v[1] for v in fav.values()):.2f}×", fontsize=23, color=TEAL,
+            va="center", linespacing=1.05)
+    ax.text(ds[0] * 1.45, t128["ll_slc"][0] - 1.5, "← writes bind", fontsize=23, color=INK2, va="top")
+    ax.set_xlim(ds[0] * 0.8, ds[-1] * 3.4)
     ax.spines["bottom"].set_bounds(ds[0], ds[-1])
-    ax.set_xticks(ds)
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v / 1024:g}k"))
-    ax.xaxis.set_minor_locator(NullLocator())
-    ax.set_ylim(0, 1.12)
-    ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}×"))
-    ax.set_xlabel("Decode tokens per KV write, D (log scale)", x=0.3)
-    ax.set_ylabel("Tokens per four-year $,\nwith NAND tier ÷ DRAM only", linespacing=1.1)
-    save(fig, "fig_nand_tier")
-    return dict(g=g, g64=g64, fav=fav)
+    top = max(dram128, gpu128, dram64, gpu64) * 1.12
+    ax.set_ylim(0, max(dram128, gpu128) * 1.12)
+    ax.set_xlabel("Decode tokens per KV write, D (log scale)", x=0.4)
+    ax.set_ylabel("Thousand tokens/s per\n\\$1M four-year cost", linespacing=1.1)
+    # 64k panel (low-latency SLC only, as before)
+    ax2.plot(ds, t64["ll_slc"], color=TEAL, lw=3.6, marker="o", ms=14, mec="white", mew=2, zorder=4)
+    for d, v, gg in zip(ds, t64["ll_slc"], g64):
+        ax2.text(d, v - 2.6, f"{gg:.2f}×", fontsize=22, color=TEAL, ha="center", va="top", weight="bold")
+    ax2.text(ds[0], dram64 + 1.2, f"DRAM-only {dram64:.0f}", fontsize=23, color=BLUE, va="bottom")
+    ax2.text(ds[0], gpu64 + 1.2, f"HGX B300 {gpu64:.0f}", fontsize=23, color=ORANGE, va="bottom")
+    ax2.set_xlim(ds[0] * 0.55, ds[-1] * 1.6)
+    ax2.set_ylim(0, max(dram64, gpu64) * 1.12)
+    ax2.set_xlabel("D (log scale)")
+    fig.text(0.99, 0.015, "labels: NAND-tier chassis ÷ DRAM-only chassis", fontsize=23, color=INK2, ha="right",
+             va="bottom")
+    fig.tight_layout(w_pad=2.0, rect=(0, 0.04, 1, 1))
+    save(fig, "fig_nand_tier", tight=False)
+    return dict(g=g, g64=g64, fav=fav, dram128=dram128, gpu128=gpu128, dram64=dram64, gpu64=gpu64,
+                t128=t128, t64=t64, favA=favA)
 
 
 FIGS = OrderedDict([("mechanism", fig_nand_mechanism), ("life", fig_nand_life), ("tier", fig_nand_tier)])

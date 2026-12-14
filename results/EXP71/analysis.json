@@ -1,0 +1,2062 @@
+{
+ "as_is": {
+  "v57": {
+   "best": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "v57": {
+     "combined_score": 0.2342,
+     "ratio_deepseek_v3_35": 0.2644,
+     "ratio_qwen3_235b_35": 0.0887,
+     "ratio_llama31_70b_35": 0.2585,
+     "ratio_deepseek_v32_35_128k": 0.4962,
+     "feasible_unfavourable": false,
+     "capacity_tb": 4.096,
+     "bandwidth_tbs": 39.32,
+     "price_usd": 224812,
+     "power_kw": 8.9,
+     "power_kw_provisioned": 11.56,
+     "die_mm2": 582.8
+    },
+    "v58": {
+     "combined_score": 0.3414,
+     "ratio_deepseek_v3_35": 0.2644,
+     "ratio_qwen3_235b_35": 0.288,
+     "ratio_llama31_70b_35": 0.3597,
+     "ratio_deepseek_v32_35_128k": 0.4962,
+     "feasible_unfavourable": false,
+     "capacity_tb": 4.096,
+     "bandwidth_tbs": 39.32,
+     "price_usd": 224812,
+     "power_kw": 8.9,
+     "power_kw_provisioned": 11.56,
+     "die_mm2": 582.8
+    }
+   },
+   "scored": 2936,
+   "best_cap2": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.2342,
+    "ratio_deepseek_v3_35": 0.2644,
+    "ratio_qwen3_235b_35": 0.0887,
+    "ratio_llama31_70b_35": 0.2585,
+    "ratio_deepseek_v32_35_128k": 0.4962,
+    "feasible_unfavourable": false,
+    "capacity_tb": 4.096,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 224812,
+    "power_kw": 8.9,
+    "power_kw_provisioned": 11.56,
+    "die_mm2": 582.8
+   },
+   "best_cap4": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 4,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.1852,
+    "ratio_deepseek_v3_35": 0.2091,
+    "ratio_qwen3_235b_35": 0.0702,
+    "ratio_llama31_70b_35": 0.2045,
+    "ratio_deepseek_v32_35_128k": 0.3924,
+    "feasible_unfavourable": false,
+    "capacity_tb": 8.192,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 303496,
+    "power_kw": 8.9,
+    "power_kw_provisioned": 11.56,
+    "die_mm2": 582.8
+   },
+   "best_cap8": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.1306,
+    "ratio_deepseek_v3_35": 0.1474,
+    "ratio_qwen3_235b_35": 0.0495,
+    "ratio_llama31_70b_35": 0.1442,
+    "ratio_deepseek_v32_35_128k": 0.2767,
+    "feasible_unfavourable": false,
+    "capacity_tb": 16.384,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 460864,
+    "power_kw": 8.9,
+    "power_kw_provisioned": 11.56,
+    "die_mm2": 582.8
+   },
+   "best_cap16": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 16,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.0854,
+    "ratio_deepseek_v3_35": 0.1013,
+    "ratio_qwen3_235b_35": 0.0298,
+    "ratio_llama31_70b_35": 0.0987,
+    "ratio_deepseek_v32_35_128k": 0.1789,
+    "feasible_unfavourable": false,
+    "capacity_tb": 32.768,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 864214,
+    "power_kw": 10.18,
+    "power_kw_provisioned": 13.5,
+    "die_mm2": 660.2
+   },
+   "best_fpb10": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 4,
+     "chips": 64,
+     "flop_per_byte": 10.0
+    },
+    "score": 0.058
+   },
+   "best_fpb15": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 4,
+     "chips": 64,
+     "flop_per_byte": 15.0
+    },
+    "score": 0.075
+   },
+   "best_fpb30": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 4,
+     "chips": 64,
+     "flop_per_byte": 30.0
+    },
+    "score": 0.1099
+   },
+   "best_fpb60": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 64,
+     "flop_per_byte": 60.0
+    },
+    "score": 0.1579
+   },
+   "best_fpb120": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 64,
+     "flop_per_byte": 120.0
+    },
+    "score": 0.2131
+   },
+   "best_fpb200": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 200.0
+    },
+    "score": 0.2246
+   },
+   "best_fpb300": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 48,
+     "flop_per_byte": 300.0
+    },
+    "score": 0.2278
+   },
+   "best_fpb500": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "score": 0.2342
+   },
+   "best_512gb_device": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.1306,
+    "ratio_deepseek_v3_35": 0.1474,
+    "ratio_qwen3_235b_35": 0.0495,
+    "ratio_llama31_70b_35": 0.1442,
+    "ratio_deepseek_v32_35_128k": 0.2767,
+    "feasible_unfavourable": false,
+    "capacity_tb": 16.384,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 460864,
+    "power_kw": 8.9,
+    "power_kw_provisioned": 11.56,
+    "die_mm2": 582.8
+   }
+  },
+  "v58": {
+   "best": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "v57": {
+     "combined_score": 0.2342,
+     "ratio_deepseek_v3_35": 0.2644,
+     "ratio_qwen3_235b_35": 0.0887,
+     "ratio_llama31_70b_35": 0.2585,
+     "ratio_deepseek_v32_35_128k": 0.4962,
+     "feasible_unfavourable": false,
+     "capacity_tb": 4.096,
+     "bandwidth_tbs": 39.32,
+     "price_usd": 224812,
+     "power_kw": 8.9,
+     "power_kw_provisioned": 11.56,
+     "die_mm2": 582.8
+    },
+    "v58": {
+     "combined_score": 0.3414,
+     "ratio_deepseek_v3_35": 0.2644,
+     "ratio_qwen3_235b_35": 0.288,
+     "ratio_llama31_70b_35": 0.3597,
+     "ratio_deepseek_v32_35_128k": 0.4962,
+     "feasible_unfavourable": false,
+     "capacity_tb": 4.096,
+     "bandwidth_tbs": 39.32,
+     "price_usd": 224812,
+     "power_kw": 8.9,
+     "power_kw_provisioned": 11.56,
+     "die_mm2": 582.8
+    }
+   },
+   "scored": 3620,
+   "best_cap2": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.3414,
+    "ratio_deepseek_v3_35": 0.2644,
+    "ratio_qwen3_235b_35": 0.288,
+    "ratio_llama31_70b_35": 0.3597,
+    "ratio_deepseek_v32_35_128k": 0.4962,
+    "feasible_unfavourable": false,
+    "capacity_tb": 4.096,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 224812,
+    "power_kw": 8.9,
+    "power_kw_provisioned": 11.56,
+    "die_mm2": 582.8
+   },
+   "best_cap4": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 4,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.27,
+    "ratio_deepseek_v3_35": 0.2091,
+    "ratio_qwen3_235b_35": 0.2278,
+    "ratio_llama31_70b_35": 0.2845,
+    "ratio_deepseek_v32_35_128k": 0.3924,
+    "feasible_unfavourable": false,
+    "capacity_tb": 8.192,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 303496,
+    "power_kw": 8.9,
+    "power_kw_provisioned": 11.56,
+    "die_mm2": 582.8
+   },
+   "best_cap8": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.1993,
+    "ratio_deepseek_v3_35": 0.1516,
+    "ratio_qwen3_235b_35": 0.1879,
+    "ratio_llama31_70b_35": 0.2068,
+    "ratio_deepseek_v32_35_128k": 0.2677,
+    "feasible_unfavourable": false,
+    "capacity_tb": 16.384,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 549478,
+    "power_kw": 10.18,
+    "power_kw_provisioned": 13.5,
+    "die_mm2": 660.2
+   },
+   "best_cap16": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 16,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.1332,
+    "ratio_deepseek_v3_35": 0.1013,
+    "ratio_qwen3_235b_35": 0.1256,
+    "ratio_llama31_70b_35": 0.1382,
+    "ratio_deepseek_v32_35_128k": 0.1789,
+    "feasible_unfavourable": false,
+    "capacity_tb": 32.768,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 864214,
+    "power_kw": 10.18,
+    "power_kw_provisioned": 13.5,
+    "die_mm2": 660.2
+   },
+   "best_fpb10": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 4,
+     "chips": 64,
+     "flop_per_byte": 10.0
+    },
+    "score": 0.0386
+   },
+   "best_fpb15": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 4,
+     "chips": 64,
+     "flop_per_byte": 15.0
+    },
+    "score": 0.0507
+   },
+   "best_fpb30": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 30.0
+    },
+    "score": 0.0798
+   },
+   "best_fpb60": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 60.0
+    },
+    "score": 0.1364
+   },
+   "best_fpb120": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 120.0
+    },
+    "score": 0.2234
+   },
+   "best_fpb200": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 200.0
+    },
+    "score": 0.292
+   },
+   "best_fpb300": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 48,
+     "flop_per_byte": 300.0
+    },
+    "score": 0.324
+   },
+   "best_fpb500": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "score": 0.3414
+   },
+   "best_512gb_device": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.1993,
+    "ratio_deepseek_v3_35": 0.1516,
+    "ratio_qwen3_235b_35": 0.1879,
+    "ratio_llama31_70b_35": 0.2068,
+    "ratio_deepseek_v32_35_128k": 0.2677,
+    "feasible_unfavourable": false,
+    "capacity_tb": 16.384,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 549478,
+    "power_kw": 10.18,
+    "power_kw_provisioned": 13.5,
+    "die_mm2": 660.2
+   }
+  }
+ },
+ "cpuless": {
+  "v57": {
+   "best": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "v57": {
+     "combined_score": 0.247,
+     "ratio_deepseek_v3_35": 0.2788,
+     "ratio_qwen3_235b_35": 0.0936,
+     "ratio_llama31_70b_35": 0.2727,
+     "ratio_deepseek_v32_35_128k": 0.5233,
+     "feasible_unfavourable": false,
+     "capacity_tb": 4.096,
+     "bandwidth_tbs": 39.32,
+     "price_usd": 210259,
+     "power_kw": 8.06,
+     "power_kw_provisioned": 11.42,
+     "die_mm2": 582.8
+    },
+    "v58": {
+     "combined_score": 0.3601,
+     "ratio_deepseek_v3_35": 0.2788,
+     "ratio_qwen3_235b_35": 0.3038,
+     "ratio_llama31_70b_35": 0.3794,
+     "ratio_deepseek_v32_35_128k": 0.5233,
+     "feasible_unfavourable": false,
+     "capacity_tb": 4.096,
+     "bandwidth_tbs": 39.32,
+     "price_usd": 210259,
+     "power_kw": 8.06,
+     "power_kw_provisioned": 11.42,
+     "die_mm2": 582.8
+    }
+   },
+   "scored": 2944,
+   "best_cap2": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.247,
+    "ratio_deepseek_v3_35": 0.2788,
+    "ratio_qwen3_235b_35": 0.0936,
+    "ratio_llama31_70b_35": 0.2727,
+    "ratio_deepseek_v32_35_128k": 0.5233,
+    "feasible_unfavourable": false,
+    "capacity_tb": 4.096,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 210259,
+    "power_kw": 8.06,
+    "power_kw_provisioned": 11.42,
+    "die_mm2": 582.8
+   },
+   "best_cap4": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 4,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.1931,
+    "ratio_deepseek_v3_35": 0.218,
+    "ratio_qwen3_235b_35": 0.0732,
+    "ratio_llama31_70b_35": 0.2132,
+    "ratio_deepseek_v32_35_128k": 0.4092,
+    "feasible_unfavourable": false,
+    "capacity_tb": 8.192,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 288944,
+    "power_kw": 8.06,
+    "power_kw_provisioned": 11.42,
+    "die_mm2": 582.8
+   },
+   "best_cap8": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.1345,
+    "ratio_deepseek_v3_35": 0.1518,
+    "ratio_qwen3_235b_35": 0.0509,
+    "ratio_llama31_70b_35": 0.1485,
+    "ratio_deepseek_v32_35_128k": 0.2849,
+    "feasible_unfavourable": false,
+    "capacity_tb": 16.384,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 446312,
+    "power_kw": 8.06,
+    "power_kw_provisioned": 11.42,
+    "die_mm2": 582.8
+   },
+   "best_cap16": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 16,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.0868,
+    "ratio_deepseek_v3_35": 0.103,
+    "ratio_qwen3_235b_35": 0.0303,
+    "ratio_llama31_70b_35": 0.1003,
+    "ratio_deepseek_v32_35_128k": 0.1819,
+    "feasible_unfavourable": false,
+    "capacity_tb": 32.768,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 849662,
+    "power_kw": 9.34,
+    "power_kw_provisioned": 13.36,
+    "die_mm2": 660.2
+   },
+   "best_fpb10": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 4,
+     "chips": 64,
+     "flop_per_byte": 10.0
+    },
+    "score": 0.0609
+   },
+   "best_fpb15": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 4,
+     "chips": 64,
+     "flop_per_byte": 15.0
+    },
+    "score": 0.0786
+   },
+   "best_fpb30": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 4,
+     "chips": 64,
+     "flop_per_byte": 30.0
+    },
+    "score": 0.1152
+   },
+   "best_fpb60": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 64,
+     "flop_per_byte": 60.0
+    },
+    "score": 0.163
+   },
+   "best_fpb120": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 64,
+     "flop_per_byte": 120.0
+    },
+    "score": 0.2199
+   },
+   "best_fpb200": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 200.0
+    },
+    "score": 0.2333
+   },
+   "best_fpb300": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 48,
+     "flop_per_byte": 300.0
+    },
+    "score": 0.2369
+   },
+   "best_fpb500": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "score": 0.247
+   },
+   "best_512gb_device": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.1345,
+    "ratio_deepseek_v3_35": 0.1518,
+    "ratio_qwen3_235b_35": 0.0509,
+    "ratio_llama31_70b_35": 0.1485,
+    "ratio_deepseek_v32_35_128k": 0.2849,
+    "feasible_unfavourable": false,
+    "capacity_tb": 16.384,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 446312,
+    "power_kw": 8.06,
+    "power_kw_provisioned": 11.42,
+    "die_mm2": 582.8
+   }
+  },
+  "v58": {
+   "best": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "v57": {
+     "combined_score": 0.247,
+     "ratio_deepseek_v3_35": 0.2788,
+     "ratio_qwen3_235b_35": 0.0936,
+     "ratio_llama31_70b_35": 0.2727,
+     "ratio_deepseek_v32_35_128k": 0.5233,
+     "feasible_unfavourable": false,
+     "capacity_tb": 4.096,
+     "bandwidth_tbs": 39.32,
+     "price_usd": 210259,
+     "power_kw": 8.06,
+     "power_kw_provisioned": 11.42,
+     "die_mm2": 582.8
+    },
+    "v58": {
+     "combined_score": 0.3601,
+     "ratio_deepseek_v3_35": 0.2788,
+     "ratio_qwen3_235b_35": 0.3038,
+     "ratio_llama31_70b_35": 0.3794,
+     "ratio_deepseek_v32_35_128k": 0.5233,
+     "feasible_unfavourable": false,
+     "capacity_tb": 4.096,
+     "bandwidth_tbs": 39.32,
+     "price_usd": 210259,
+     "power_kw": 8.06,
+     "power_kw_provisioned": 11.42,
+     "die_mm2": 582.8
+    }
+   },
+   "scored": 3628,
+   "best_cap2": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.3601,
+    "ratio_deepseek_v3_35": 0.2788,
+    "ratio_qwen3_235b_35": 0.3038,
+    "ratio_llama31_70b_35": 0.3794,
+    "ratio_deepseek_v32_35_128k": 0.5233,
+    "feasible_unfavourable": false,
+    "capacity_tb": 4.096,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 210259,
+    "power_kw": 8.06,
+    "power_kw_provisioned": 11.42,
+    "die_mm2": 582.8
+   },
+   "best_cap4": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 4,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.2816,
+    "ratio_deepseek_v3_35": 0.218,
+    "ratio_qwen3_235b_35": 0.2376,
+    "ratio_llama31_70b_35": 0.2966,
+    "ratio_deepseek_v32_35_128k": 0.4092,
+    "feasible_unfavourable": false,
+    "capacity_tb": 8.192,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 288944,
+    "power_kw": 8.06,
+    "power_kw_provisioned": 11.42,
+    "die_mm2": 582.8
+   },
+   "best_cap8": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.2042,
+    "ratio_deepseek_v3_35": 0.1554,
+    "ratio_qwen3_235b_35": 0.1926,
+    "ratio_llama31_70b_35": 0.2119,
+    "ratio_deepseek_v32_35_128k": 0.2743,
+    "feasible_unfavourable": false,
+    "capacity_tb": 16.384,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 534926,
+    "power_kw": 9.34,
+    "power_kw_provisioned": 13.36,
+    "die_mm2": 660.2
+   },
+   "best_cap16": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 16,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.1354,
+    "ratio_deepseek_v3_35": 0.103,
+    "ratio_qwen3_235b_35": 0.1277,
+    "ratio_llama31_70b_35": 0.1405,
+    "ratio_deepseek_v32_35_128k": 0.1819,
+    "feasible_unfavourable": false,
+    "capacity_tb": 32.768,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 849662,
+    "power_kw": 9.34,
+    "power_kw_provisioned": 13.36,
+    "die_mm2": 660.2
+   },
+   "best_fpb10": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 4,
+     "chips": 64,
+     "flop_per_byte": 10.0
+    },
+    "score": 0.0405
+   },
+   "best_fpb15": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 4,
+     "chips": 64,
+     "flop_per_byte": 15.0
+    },
+    "score": 0.0532
+   },
+   "best_fpb30": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 4,
+     "chips": 64,
+     "flop_per_byte": 30.0
+    },
+    "score": 0.0832
+   },
+   "best_fpb60": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 60.0
+    },
+    "score": 0.142
+   },
+   "best_fpb120": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 120.0
+    },
+    "score": 0.2324
+   },
+   "best_fpb200": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 200.0
+    },
+    "score": 0.3034
+   },
+   "best_fpb300": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 48,
+     "flop_per_byte": 300.0
+    },
+    "score": 0.3369
+   },
+   "best_fpb500": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "score": 0.3601
+   },
+   "best_512gb_device": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.2042,
+    "ratio_deepseek_v3_35": 0.1554,
+    "ratio_qwen3_235b_35": 0.1926,
+    "ratio_llama31_70b_35": 0.2119,
+    "ratio_deepseek_v32_35_128k": 0.2743,
+    "feasible_unfavourable": false,
+    "capacity_tb": 16.384,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 534926,
+    "power_kw": 9.34,
+    "power_kw_provisioned": 13.36,
+    "die_mm2": 660.2
+   }
+  }
+ },
+ "cpuless_cxl": {
+  "v57": {
+   "best": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 200.0
+    },
+    "v57": {
+     "combined_score": 0.363,
+     "ratio_deepseek_v3_35": 0.2721,
+     "ratio_qwen3_235b_35": 0.2607,
+     "ratio_llama31_70b_35": 0.4304,
+     "ratio_deepseek_v32_35_128k": 0.5685,
+     "feasible_unfavourable": false,
+     "capacity_tb": 8.192,
+     "bandwidth_tbs": 78.64,
+     "price_usd": 296760,
+     "power_kw": 9.78,
+     "power_kw_provisioned": 13.39,
+     "die_mm2": 660.2
+    },
+    "v58": {
+     "combined_score": 0.4152,
+     "ratio_deepseek_v3_35": 0.2721,
+     "ratio_qwen3_235b_35": 0.456,
+     "ratio_llama31_70b_35": 0.4212,
+     "ratio_deepseek_v32_35_128k": 0.5685,
+     "feasible_unfavourable": false,
+     "capacity_tb": 8.192,
+     "bandwidth_tbs": 78.64,
+     "price_usd": 296760,
+     "power_kw": 9.78,
+     "power_kw_provisioned": 13.39,
+     "die_mm2": 660.2
+    }
+   },
+   "scored": 3020,
+   "best_cap2": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 200.0
+    },
+    "combined_score": 0.363,
+    "ratio_deepseek_v3_35": 0.2721,
+    "ratio_qwen3_235b_35": 0.2607,
+    "ratio_llama31_70b_35": 0.4304,
+    "ratio_deepseek_v32_35_128k": 0.5685,
+    "feasible_unfavourable": false,
+    "capacity_tb": 8.192,
+    "bandwidth_tbs": 78.64,
+    "price_usd": 296760,
+    "power_kw": 9.78,
+    "power_kw_provisioned": 13.39,
+    "die_mm2": 660.2
+   },
+   "best_cap4": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 4,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 200.0
+    },
+    "combined_score": 0.2575,
+    "ratio_deepseek_v3_35": 0.1926,
+    "ratio_qwen3_235b_35": 0.1845,
+    "ratio_llama31_70b_35": 0.3046,
+    "ratio_deepseek_v32_35_128k": 0.4061,
+    "feasible_unfavourable": false,
+    "capacity_tb": 16.384,
+    "bandwidth_tbs": 78.64,
+    "price_usd": 454128,
+    "power_kw": 9.78,
+    "power_kw_provisioned": 13.39,
+    "die_mm2": 660.2
+   },
+   "best_cap8": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 200.0
+    },
+    "combined_score": 0.1625,
+    "ratio_deepseek_v3_35": 0.1215,
+    "ratio_qwen3_235b_35": 0.1165,
+    "ratio_llama31_70b_35": 0.1922,
+    "ratio_deepseek_v32_35_128k": 0.2563,
+    "feasible_unfavourable": false,
+    "capacity_tb": 32.768,
+    "bandwidth_tbs": 78.64,
+    "price_usd": 768865,
+    "power_kw": 9.78,
+    "power_kw_provisioned": 13.39,
+    "die_mm2": 660.2
+   },
+   "best_cap16": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 16,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.0943,
+    "ratio_deepseek_v3_35": 0.1081,
+    "ratio_qwen3_235b_35": 0.0348,
+    "ratio_llama31_70b_35": 0.1056,
+    "ratio_deepseek_v32_35_128k": 0.1992,
+    "feasible_unfavourable": false,
+    "capacity_tb": 32.768,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 707665,
+    "power_kw": 7.78,
+    "power_kw_provisioned": 10.92,
+    "die_mm2": 660.2
+   },
+   "best_fpb10": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 48,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 10.0
+    },
+    "score": 0.0693
+   },
+   "best_fpb15": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 48,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 15.0
+    },
+    "score": 0.0906
+   },
+   "best_fpb30": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 64,
+     "flop_per_byte": 30.0
+    },
+    "score": 0.1347
+   },
+   "best_fpb60": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 60.0
+    },
+    "score": 0.2216
+   },
+   "best_fpb120": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 120.0
+    },
+    "score": 0.3009
+   },
+   "best_fpb200": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 200.0
+    },
+    "score": 0.363
+   },
+   "best_fpb300": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 48,
+     "flop_per_byte": 300.0
+    },
+    "score": 0.3174
+   },
+   "best_fpb500": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "score": 0.3245
+   },
+   "best_512gb_device": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 200.0
+    },
+    "combined_score": 0.1625,
+    "ratio_deepseek_v3_35": 0.1215,
+    "ratio_qwen3_235b_35": 0.1165,
+    "ratio_llama31_70b_35": 0.1922,
+    "ratio_deepseek_v32_35_128k": 0.2563,
+    "feasible_unfavourable": false,
+    "capacity_tb": 32.768,
+    "bandwidth_tbs": 78.64,
+    "price_usd": 768865,
+    "power_kw": 9.78,
+    "power_kw_provisioned": 13.39,
+    "die_mm2": 660.2
+   }
+  },
+  "v58": {
+   "best": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "v57": {
+     "combined_score": 0.3245,
+     "ratio_deepseek_v3_35": 0.3719,
+     "ratio_qwen3_235b_35": 0.1197,
+     "ratio_llama31_70b_35": 0.3635,
+     "ratio_deepseek_v32_35_128k": 0.6855,
+     "feasible_unfavourable": false,
+     "capacity_tb": 4.096,
+     "bandwidth_tbs": 39.32,
+     "price_usd": 156876,
+     "power_kw": 7.78,
+     "power_kw_provisioned": 10.92,
+     "die_mm2": 660.2
+    },
+    "v58": {
+     "combined_score": 0.4844,
+     "ratio_deepseek_v3_35": 0.3719,
+     "ratio_qwen3_235b_35": 0.4172,
+     "ratio_llama31_70b_35": 0.5176,
+     "ratio_deepseek_v32_35_128k": 0.6855,
+     "feasible_unfavourable": false,
+     "capacity_tb": 4.096,
+     "bandwidth_tbs": 39.32,
+     "price_usd": 156876,
+     "power_kw": 7.78,
+     "power_kw_provisioned": 10.92,
+     "die_mm2": 660.2
+    }
+   },
+   "scored": 3703,
+   "best_cap2": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.4844,
+    "ratio_deepseek_v3_35": 0.3719,
+    "ratio_qwen3_235b_35": 0.4172,
+    "ratio_llama31_70b_35": 0.5176,
+    "ratio_deepseek_v32_35_128k": 0.6855,
+    "feasible_unfavourable": false,
+    "capacity_tb": 4.096,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 156876,
+    "power_kw": 7.78,
+    "power_kw_provisioned": 10.92,
+    "die_mm2": 660.2
+   },
+   "best_cap4": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 4,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.3591,
+    "ratio_deepseek_v3_35": 0.2757,
+    "ratio_qwen3_235b_35": 0.3094,
+    "ratio_llama31_70b_35": 0.3838,
+    "ratio_deepseek_v32_35_128k": 0.5082,
+    "feasible_unfavourable": false,
+    "capacity_tb": 8.192,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 235560,
+    "power_kw": 7.78,
+    "power_kw_provisioned": 10.92,
+    "die_mm2": 660.2
+   },
+   "best_cap8": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.2367,
+    "ratio_deepseek_v3_35": 0.1818,
+    "ratio_qwen3_235b_35": 0.2039,
+    "ratio_llama31_70b_35": 0.253,
+    "ratio_deepseek_v32_35_128k": 0.335,
+    "feasible_unfavourable": false,
+    "capacity_tb": 16.384,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 392929,
+    "power_kw": 7.78,
+    "power_kw_provisioned": 10.92,
+    "die_mm2": 660.2
+   },
+   "best_cap16": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 16,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.1408,
+    "ratio_deepseek_v3_35": 0.1081,
+    "ratio_qwen3_235b_35": 0.1212,
+    "ratio_llama31_70b_35": 0.1504,
+    "ratio_deepseek_v32_35_128k": 0.1992,
+    "feasible_unfavourable": false,
+    "capacity_tb": 32.768,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 707665,
+    "power_kw": 7.78,
+    "power_kw_provisioned": 10.92,
+    "die_mm2": 660.2
+   },
+   "best_fpb10": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 48,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 10.0
+    },
+    "score": 0.0461
+   },
+   "best_fpb15": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 48,
+     "serdes_lanes": 16,
+     "chips": 64,
+     "flop_per_byte": 15.0
+    },
+    "score": 0.0623
+   },
+   "best_fpb30": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 64,
+     "flop_per_byte": 30.0
+    },
+    "score": 0.1016
+   },
+   "best_fpb60": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 60.0
+    },
+    "score": 0.1766
+   },
+   "best_fpb120": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 120.0
+    },
+    "score": 0.3041
+   },
+   "best_fpb200": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 200.0
+    },
+    "score": 0.4152
+   },
+   "best_fpb300": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 48,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 300.0
+    },
+    "score": 0.4662
+   },
+   "best_fpb500": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "score": 0.4844
+   },
+   "best_512gb_device": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0
+    },
+    "combined_score": 0.2367,
+    "ratio_deepseek_v3_35": 0.1818,
+    "ratio_qwen3_235b_35": 0.2039,
+    "ratio_llama31_70b_35": 0.253,
+    "ratio_deepseek_v32_35_128k": 0.335,
+    "feasible_unfavourable": false,
+    "capacity_tb": 16.384,
+    "bandwidth_tbs": 39.32,
+    "price_usd": 392929,
+    "power_kw": 7.78,
+    "power_kw_provisioned": 10.92,
+    "die_mm2": 660.2
+   }
+  }
+ },
+ "cpuless_direct": {
+  "v57": {
+   "best": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 200.0,
+     "fabric": "torus2d"
+    },
+    "v57": {
+     "combined_score": 0.2361,
+     "ratio_deepseek_v3_35": 0.1957,
+     "ratio_qwen3_235b_35": 0.1183,
+     "ratio_llama31_70b_35": 0.3054,
+     "ratio_deepseek_v32_35_128k": 0.4397,
+     "feasible_unfavourable": false,
+     "capacity_tb": 8.192,
+     "bandwidth_tbs": 78.64,
+     "price_usd": 290100,
+     "power_kw": 9.01,
+     "power_kw_provisioned": 12.11,
+     "die_mm2": 660.2
+    },
+    "v58": {
+     "combined_score": 0.3043,
+     "ratio_deepseek_v3_35": 0.1957,
+     "ratio_qwen3_235b_35": 0.2677,
+     "ratio_llama31_70b_35": 0.3724,
+     "ratio_deepseek_v32_35_128k": 0.4397,
+     "feasible_unfavourable": false,
+     "capacity_tb": 8.192,
+     "bandwidth_tbs": 78.64,
+     "price_usd": 290100,
+     "power_kw": 9.01,
+     "power_kw_provisioned": 12.11,
+     "die_mm2": 660.2
+    }
+   },
+   "scored": 4144,
+   "best_cap2": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 200.0,
+     "fabric": "torus2d"
+    },
+    "combined_score": 0.2361,
+    "ratio_deepseek_v3_35": 0.1957,
+    "ratio_qwen3_235b_35": 0.1183,
+    "ratio_llama31_70b_35": 0.3054,
+    "ratio_deepseek_v32_35_128k": 0.4397,
+    "feasible_unfavourable": false,
+    "capacity_tb": 8.192,
+    "bandwidth_tbs": 78.64,
+    "price_usd": 290100,
+    "power_kw": 9.01,
+    "power_kw_provisioned": 12.11,
+    "die_mm2": 660.2
+   },
+   "best_cap4": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 4,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 48,
+     "flop_per_byte": 300.0,
+     "fabric": "torus2d"
+    },
+    "combined_score": 0.168,
+    "ratio_deepseek_v3_35": 0.1557,
+    "ratio_qwen3_235b_35": 0.0806,
+    "ratio_llama31_70b_35": 0.2044,
+    "ratio_deepseek_v32_35_128k": 0.3108,
+    "feasible_unfavourable": false,
+    "capacity_tb": 12.288,
+    "bandwidth_tbs": 58.98,
+    "price_usd": 339991,
+    "power_kw": 8.21,
+    "power_kw_provisioned": 11.2,
+    "die_mm2": 660.2
+   },
+   "best_cap8": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 48,
+     "flop_per_byte": 300.0,
+     "fabric": "torus2d"
+    },
+    "combined_score": 0.1067,
+    "ratio_deepseek_v3_35": 0.0988,
+    "ratio_qwen3_235b_35": 0.0511,
+    "ratio_llama31_70b_35": 0.1298,
+    "ratio_deepseek_v32_35_128k": 0.1973,
+    "feasible_unfavourable": false,
+    "capacity_tb": 24.576,
+    "bandwidth_tbs": 58.98,
+    "price_usd": 576043,
+    "power_kw": 8.21,
+    "power_kw_provisioned": 11.2,
+    "die_mm2": 660.2
+   },
+   "best_cap16": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 16,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 24,
+     "flop_per_byte": 500.0,
+     "fabric": "torus2d"
+    },
+    "combined_score": 0.0634,
+    "ratio_deepseek_v3_35": 0.0622,
+    "ratio_qwen3_235b_35": 0.0296,
+    "ratio_llama31_70b_35": 0.0857,
+    "ratio_deepseek_v32_35_128k": 0.1023,
+    "feasible_unfavourable": false,
+    "capacity_tb": 24.576,
+    "bandwidth_tbs": 29.49,
+    "price_usd": 532041,
+    "power_kw": 5.64,
+    "power_kw_provisioned": 8.05,
+    "die_mm2": 660.2
+   },
+   "best_fpb10": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 10.0,
+     "fabric": "fullmesh_groups"
+    },
+    "score": 0.0677
+   },
+   "best_fpb15": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 15.0,
+     "fabric": "fullmesh_groups"
+    },
+    "score": 0.0873
+   },
+   "best_fpb30": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 16,
+     "chips": 64,
+     "flop_per_byte": 30.0,
+     "fabric": "fullmesh_groups"
+    },
+    "score": 0.1286
+   },
+   "best_fpb60": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 60.0,
+     "fabric": "torus2d"
+    },
+    "score": 0.1645
+   },
+   "best_fpb120": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 120.0,
+     "fabric": "torus2d"
+    },
+    "score": 0.2007
+   },
+   "best_fpb200": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 200.0,
+     "fabric": "torus2d"
+    },
+    "score": 0.2361
+   },
+   "best_fpb300": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 48,
+     "flop_per_byte": 300.0,
+     "fabric": "torus2d"
+    },
+    "score": 0.2358
+   },
+   "best_fpb500": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 24,
+     "flop_per_byte": 500.0,
+     "fabric": "torus2d"
+    },
+    "score": 0.2178
+   },
+   "best_512gb_device": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 48,
+     "flop_per_byte": 300.0,
+     "fabric": "torus2d"
+    },
+    "combined_score": 0.1067,
+    "ratio_deepseek_v3_35": 0.0988,
+    "ratio_qwen3_235b_35": 0.0511,
+    "ratio_llama31_70b_35": 0.1298,
+    "ratio_deepseek_v32_35_128k": 0.1973,
+    "feasible_unfavourable": false,
+    "capacity_tb": 24.576,
+    "bandwidth_tbs": 58.98,
+    "price_usd": 576043,
+    "power_kw": 8.21,
+    "power_kw_provisioned": 11.2,
+    "die_mm2": 660.2
+   }
+  },
+  "v58": {
+   "best": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 48,
+     "flop_per_byte": 300.0,
+     "fabric": "torus2d"
+    },
+    "v57": {
+     "combined_score": 0.2358,
+     "ratio_deepseek_v3_35": 0.2185,
+     "ratio_qwen3_235b_35": 0.1131,
+     "ratio_llama31_70b_35": 0.2869,
+     "ratio_deepseek_v32_35_128k": 0.4363,
+     "feasible_unfavourable": false,
+     "capacity_tb": 6.144,
+     "bandwidth_tbs": 58.98,
+     "price_usd": 221964,
+     "power_kw": 8.21,
+     "power_kw_provisioned": 11.2,
+     "die_mm2": 660.2
+    },
+    "v58": {
+     "combined_score": 0.307,
+     "ratio_deepseek_v3_35": 0.2185,
+     "ratio_qwen3_235b_35": 0.2382,
+     "ratio_llama31_70b_35": 0.3914,
+     "ratio_deepseek_v32_35_128k": 0.4363,
+     "feasible_unfavourable": false,
+     "capacity_tb": 6.144,
+     "bandwidth_tbs": 58.98,
+     "price_usd": 221964,
+     "power_kw": 8.21,
+     "power_kw_provisioned": 11.2,
+     "die_mm2": 660.2
+    }
+   },
+   "scored": 6005,
+   "best_cap2": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 48,
+     "flop_per_byte": 300.0,
+     "fabric": "torus2d"
+    },
+    "combined_score": 0.307,
+    "ratio_deepseek_v3_35": 0.2185,
+    "ratio_qwen3_235b_35": 0.2382,
+    "ratio_llama31_70b_35": 0.3914,
+    "ratio_deepseek_v32_35_128k": 0.4363,
+    "feasible_unfavourable": false,
+    "capacity_tb": 6.144,
+    "bandwidth_tbs": 58.98,
+    "price_usd": 221964,
+    "power_kw": 8.21,
+    "power_kw_provisioned": 11.2,
+    "die_mm2": 660.2
+   },
+   "best_cap4": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 4,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 48,
+     "flop_per_byte": 300.0,
+     "fabric": "torus2d"
+    },
+    "combined_score": 0.2188,
+    "ratio_deepseek_v3_35": 0.1557,
+    "ratio_qwen3_235b_35": 0.1697,
+    "ratio_llama31_70b_35": 0.2789,
+    "ratio_deepseek_v32_35_128k": 0.3108,
+    "feasible_unfavourable": false,
+    "capacity_tb": 12.288,
+    "bandwidth_tbs": 58.98,
+    "price_usd": 339991,
+    "power_kw": 8.21,
+    "power_kw_provisioned": 11.2,
+    "die_mm2": 660.2
+   },
+   "best_cap8": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 48,
+     "flop_per_byte": 300.0,
+     "fabric": "torus2d"
+    },
+    "combined_score": 0.1389,
+    "ratio_deepseek_v3_35": 0.0988,
+    "ratio_qwen3_235b_35": 0.1078,
+    "ratio_llama31_70b_35": 0.1771,
+    "ratio_deepseek_v32_35_128k": 0.1973,
+    "feasible_unfavourable": false,
+    "capacity_tb": 24.576,
+    "bandwidth_tbs": 58.98,
+    "price_usd": 576043,
+    "power_kw": 8.21,
+    "power_kw_provisioned": 11.2,
+    "die_mm2": 660.2
+   },
+   "best_cap16": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 16,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 48,
+     "flop_per_byte": 300.0,
+     "fabric": "torus2d"
+    },
+    "combined_score": 0.0803,
+    "ratio_deepseek_v3_35": 0.0571,
+    "ratio_qwen3_235b_35": 0.0623,
+    "ratio_llama31_70b_35": 0.1023,
+    "ratio_deepseek_v32_35_128k": 0.1141,
+    "feasible_unfavourable": false,
+    "capacity_tb": 49.152,
+    "bandwidth_tbs": 58.98,
+    "price_usd": 1048148,
+    "power_kw": 8.21,
+    "power_kw_provisioned": 11.2,
+    "die_mm2": 660.2
+   },
+   "best_fpb10": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 10.0,
+     "fabric": "fullmesh_groups"
+    },
+    "score": 0.0449
+   },
+   "best_fpb15": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 8,
+     "chips": 64,
+     "flop_per_byte": 15.0,
+     "fabric": "fullmesh_groups"
+    },
+    "score": 0.0579
+   },
+   "best_fpb30": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 48,
+     "flop_per_byte": 30.0,
+     "fabric": "torus2d"
+    },
+    "score": 0.0895
+   },
+   "best_fpb60": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 60.0,
+     "fabric": "torus2d"
+    },
+    "score": 0.1526
+   },
+   "best_fpb120": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 120.0,
+     "fabric": "torus2d"
+    },
+    "score": 0.2357
+   },
+   "best_fpb200": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 64,
+     "flop_per_byte": 200.0,
+     "fabric": "torus2d"
+    },
+    "score": 0.3043
+   },
+   "best_fpb300": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 48,
+     "flop_per_byte": 300.0,
+     "fabric": "torus2d"
+    },
+    "score": 0.307
+   },
+   "best_fpb500": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 2,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 32,
+     "flop_per_byte": 500.0,
+     "fabric": "torus2d"
+    },
+    "score": 0.2797
+   },
+   "best_512gb_device": {
+    "design": {
+     "memory": "lpddr5x",
+     "pin_rate_gbps": 9.6,
+     "capacity_gb_per_unit": 8,
+     "units_per_chip": 64,
+     "serdes_lanes": 32,
+     "chips": 48,
+     "flop_per_byte": 300.0,
+     "fabric": "torus2d"
+    },
+    "combined_score": 0.1389,
+    "ratio_deepseek_v3_35": 0.0988,
+    "ratio_qwen3_235b_35": 0.1078,
+    "ratio_llama31_70b_35": 0.1771,
+    "ratio_deepseek_v32_35_128k": 0.1973,
+    "feasible_unfavourable": false,
+    "capacity_tb": 24.576,
+    "bandwidth_tbs": 58.98,
+    "price_usd": 576043,
+    "power_kw": 8.21,
+    "power_kw_provisioned": 11.2,
+    "die_mm2": 660.2
+   }
+  }
+ }
+}

@@ -35,3 +35,18 @@ cpuless_direct 1000
 cpuless_direct 1500
 cpuless_direct 2000
 cpuless_direct 2500
+cpuless_direct 3000
+cpuless_direct 3500
+cpuless_direct 4000
+cpuless_direct 4500
+cpuless_direct 5000
+cpuless_direct 5500
+cpuless_direct 6000
+cpuless_direct 6500
+cpuless_direct 7000
+cpuless_direct 7500
+cpuless_direct 8000
+as_is v57 (0.2342, {'memory': 'lpddr5x', 'pin_rate_gbps': 9.6, 'capacity_gb_per_unit': 2, 'units_per_chip': 64, 'serdes_lanes': 16, 'chips': 32, 'flop_per_byte': 500.0}) | v58 (0.3414, {'memory': 'lpddr5x', 'pin_rate_gbps': 9.6, 'capacity_gb_per_unit': 2, 'units_per_chip': 64, 'serdes_lanes': 16, 'chips': 32, 'flop_per_byte': 500.0})
+cpuless v57 (0.247, {'memory': 'lpddr5x', 'pin_rate_gbps': 9.6, 'capacity_gb_per_unit': 2, 'units_per_chip': 64, 'serdes_lanes': 16, 'chips': 32, 'flop_per_byte': 500.0}) | v58 (0.3601, {'memory': 'lpddr5x', 'pin_rate_gbps': 9.6, 'capacity_gb_per_unit': 2, 'units_per_chip': 64, 'serdes_lanes': 16, 'chips': 32, 'flop_per_byte': 500.0})
+cpuless_cxl v57 (0.363, {'memory': 'lpddr5x', 'pin_rate_gbps': 9.6, 'capacity_gb_per_unit': 2, 'units_per_chip': 64, 'serdes_lanes': 32, 'chips': 64, 'flop_per_byte': 200.0}) | v58 (0.4844, {'memory': 'lpddr5x', 'pin_rate_gbps': 9.6, 'capacity_gb_per_unit': 2, 'units_per_chip': 64, 'serdes_lanes': 32, 'chips': 32, 'flop_per_byte': 500.0})
+cpuless_direct v57 (0.2361, {'memory': 'lpddr5x', 'pin_rate_gbps': 9.6, 'capacity_gb_per_unit': 2, 'units_per_chip': 64, 'serdes_lanes': 32, 'chips': 64, 'flop_per_byte': 200.0, 'fabric': 'torus2d'}) | v58 (0.307, {'memory': 'lpddr5x', 'pin_rate_gbps': 9.6, 'capacity_gb_per_unit': 2, 'units_per_chip': 64, 'serdes_lanes': 32, 'chips': 48, 'flop_per_byte': 300.0, 'fabric': 'torus2d'})

@@ -509,11 +509,12 @@ def fig_answer_bars():
             assert abs(chi - clo) < 0.005
             ax.barh(y, clo, height=H, color=fill, zorder=3)
             for xb in sorted({blo, bhi}):
-                ax.plot([xb, xb], [y - H * 0.72, y + H * 0.72], color=INK, lw=6, zorder=7, solid_capstyle="butt",
-                        path_effects=[pe.withStroke(linewidth=11, foreground="white")])
+                # r38 acc m6: R1-uplift ticks orange dashed, as on qwen_hbm and llama_speed
+                ax.plot([xb, xb], [y - H * 0.72, y + H * 0.72], color=ORANGE, lw=6, ls=(0, (1.2, 0.6)), zorder=7,
+                        solid_capstyle="butt", path_effects=[pe.withStroke(linewidth=11, foreground="white")])
             ax.text(clo + 0.03, y, txt[0].replace("×", ""), va="center", ha="left", fontsize=FS - 1, color=INK, zorder=6)
             bt = txt[1].strip("()").replace(" with R1's uplift", "")
-            ax.text(0.02, y - 0.95, f"black ticks: {bt} with R1's uplift on the B300", va="center", ha="left",
+            ax.text(0.02, y - 0.95, f"orange dashed ticks: {bt} with R1's uplift on the B300", va="center", ha="left",
                     fontsize=FS - 2, color=INK, zorder=6, bbox=dict(boxstyle="square,pad=0.1", fc=SURFACE, ec="none"))
             continue
         ax.text(xr + 0.03, y, txt, va="center", ha="left", fontsize=FS - 1, color=INK, zorder=6,

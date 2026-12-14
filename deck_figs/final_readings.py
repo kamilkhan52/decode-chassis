@@ -51,9 +51,11 @@ def main(name="final_readings"):
              ("Llama-70B chat, HBM3E\nTRT-class overheads*", ll["central_spec"], ll["central_spec"], ll["central_spec"], c3e,
               False)]
     plt.rcParams["hatch.linewidth"] = 2.5
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(14, 8.2), gridspec_kw=dict(height_ratios=[1.3, 1]))
-    w = 0.27
-    LFS = FS - 4   # value labels: 18 pt = 50 px on the PNG, about 28 px on the slide
+    # r38 visual M1: drawn at the slide box in slide inches (16.5 x 5.4 in = 1650 x 540 px, 1 pt = 1.39 px), so 18 pt = 25 px;
+    # the two panels sit side by side so the figure is as wide and short as its box
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(16.5, 5.4))
+    w = 0.28
+    LFS = FS   # value labels: 18 pt = 25 px on the slide
 
     def rng(ax, x, lo, hi, bw, h4):
         """Solid to the R1-uplift (GPU-favourable) end, hatched to the x1.33 end; r37 G5: HBM4 light plum, HBM3E dark."""
@@ -62,29 +64,33 @@ def main(name="final_readings"):
             ax.bar(x, hi - lo, bw, bottom=lo, color=SURFACE if h4 else HBM_L, edgecolor=HBM, linewidth=2, hatch="//")
         # one-line label, right-aligned to the bar's right edge so it clears the neighbouring bar (r37 visual A m1)
         one = abs(hi - lo) < 0.005
-        ax.text(x + (0 if one else bw / 2), hi + 0.03, f"{lo:.2f}" if one else f"{lo:.2f}–{hi:.2f}",
+        ax.text(x + (0 if one else bw / 2), hi + 0.03 * ax.get_ylim()[1] / 2, f"{lo:.2f}" if one else f"{lo:.2f}–{hi:.2f}",
                 ha="center" if one else "right", va="bottom", fontsize=LFS, color=INK)
 
+    a1.set_ylim(0, 2.0)
+    a2.set_ylim(0, 1.25)
     for i, (lab, lo, hi, sw, cost, h4) in enumerate(cases):
         rng(a1, i - w, lo, hi, w * 0.92, h4)
         a1.bar(i, sw, w * 0.92, color=SURFACE, edgecolor=HBM, linewidth=3)
         a1.text(i, sw + 0.03, f"{sw:.2f}", ha="center", va="bottom", fontsize=LFS, color=INK)
         a1.bar(i + w, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE)
         k = cost / b300
-        rng(a2, i - 0.14, lo * k, hi * k, 0.26, h4)
-        a2.bar(i + 0.14, 1.0, 0.26, color=ORANGE, edgecolor=ORANGE)
+        rng(a2, i - 0.15, lo * k, hi * k, 0.28, h4)
+        a2.bar(i + 0.15, 1.0, 0.28, color=ORANGE, edgecolor=ORANGE)
+    # tick labels in short lines so four cases fit under each half-width panel (r38 visual m6: no touching labels)
+    ticks = ["DeepSeek-R1\nHBM3E", "Qwen3 coding\nHBM4 9 × 7", "Qwen3\nlong conv.\nHBM4 9 × 7",
+             "Llama-70B\nchat, HBM3E\nTRT-class\noverheads*"]
     for a in (a1, a2):
         a.axhline(1.0, color=LIGHT, lw=2, zorder=0)
-        a.set_xticks(range(len(cases)), [c[0] for c in cases], fontsize=FS - 2)
-        a.tick_params(axis="y", labelsize=FS); a.tick_params(axis="x", pad=10)
-    a1.set_ylim(0, 2.05)
+        a.set_xticks(range(len(cases)), ticks, fontsize=FS, linespacing=0.95, va="top")
+        a.tick_params(axis="y", labelsize=FS, pad=3); a.tick_params(axis="x", pad=5, length=0)
+        a.set_xlim(-0.55, len(cases) - 0.45)
     a1.set_yticks([0, 0.5, 1.0, 1.5, 2.0])
-    a2.set_ylim(0, 1.25)
     a2.set_yticks([0, 0.5, 1.0])
-    a1.set_ylabel("tokens per\nfour-year $ (B300 = 1)", fontsize=FS)
-    a2.set_ylabel("tokens/s per\n10U box (B300 = 1)", fontsize=FS)
-    a1.set_title("per four-year dollar (builder's margin 0.5)", fontsize=FS, color=INK, loc="left")
-    a2.set_title("in the same space, as modelled", fontsize=FS, color=INK, loc="left")
+    a1.set_ylabel("tokens per\nfour-year $ (B300 = 1)", fontsize=FS, labelpad=4)
+    a2.set_ylabel("tokens/s per\n10U box (B300 = 1)", fontsize=FS, labelpad=4)
+    a1.set_title("per four-year dollar (builder's margin 0.5)", fontsize=FS + 1, color=INK, loc="left", pad=4)
+    a2.set_title("in the same space, as modelled", fontsize=FS + 1, color=INK, loc="left", pad=4)
     from matplotlib.patches import Patch
     h = [Patch(facecolor=HBM, edgecolor=HBM, label="HBM3E, as modelled"),
          Patch(facecolor=HBM_L, edgecolor=HBM, linewidth=2, label="HBM4 9 × 7, as modelled"),
@@ -93,11 +99,11 @@ def main(name="final_readings"):
          Patch(facecolor=HBM_L, edgecolor=HBM, hatch="//",
                label="hatched: range of the B300 uplift (×1.55 to ×1.33), neither end preferred"),
          Patch(facecolor=ORANGE, edgecolor=ORANGE, label="HGX B300")]
-    kw = dict(fontsize=FS - 2, frameon=False, labelcolor=INK, handlelength=1.6, labelspacing=0.25, columnspacing=1.6)
-    fig.legend(handles=[h[0], h[1], h[4]], loc="upper left", ncol=3, bbox_to_anchor=(0.11, 1.0), **kw)
-    fig.legend(handles=[h[2], h[3]], loc="upper left", ncol=1, bbox_to_anchor=(0.11, 0.945), **kw)
-    fig.tight_layout()
-    fig.subplots_adjust(top=0.775, hspace=0.75, left=0.13)
+    kw = dict(fontsize=FS, frameon=False, labelcolor=INK, handlelength=1.6, handletextpad=0.5, columnspacing=1.4,
+              borderaxespad=0, borderpad=0)
+    fig.legend(handles=[h[0], h[1], h[2]], loc="upper left", ncol=3, bbox_to_anchor=(0.005, 0.995), **kw)
+    fig.legend(handles=[h[4], h[3]], loc="upper left", ncol=2, bbox_to_anchor=(0.005, 0.925), **kw)
+    fig.subplots_adjust(left=0.075, right=0.995, top=0.775, bottom=0.25, wspace=0.17)
     save(fig, name, tight=False)
 
 

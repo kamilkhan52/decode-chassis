@@ -21,7 +21,9 @@ def fig_gap(key="deepseek_v3_35", name="exp42_gap"):
     apply()
     c = A["cases"][key]
     f = c["factor"]
-    fig, ax = plt.subplots(figsize=(21, 5.6))
+    # r37 visual B M4: 16 in wide for ~1500 px on the slide (1.3 px per pt), so 24-26 pt text reads at >= 31 px;
+    # the axis quantity is a one-line horizontal label above the plot
+    fig, ax = plt.subplots(figsize=(16, 4.6))
     labels, bottoms, heights, colors = ["GDDR7\nchassis"], [FLOOR], [c["chassis_tok_per_tbs"] - FLOOR], [BLUE]
     cur = c["chassis_tok_per_tbs"]
     for t, lab in STEPS:
@@ -48,13 +50,15 @@ def fig_gap(key="deepseek_v3_35", name="exp42_gap"):
             txt = f"{tp:.0f}"
         else:
             txt = f"×{f['F']:.2f}\n= {tp:.0f}"
-        ax.text(i, tp * 1.03, txt, ha="center", va="bottom", fontsize=26, color=INK2)
+        ax.text(i, tp * 1.03, txt, ha="center", va="bottom", fontsize=25, color=INK2, linespacing=1.0)
     for i in range(len(labels) - 1):   # connectors
         ax.plot([i + 0.33, i + 0.67], [tops[i]] * 2 if i < len(STEPS) else [tops[i]] * 2, color=LIGHT, lw=2)
-    ax.set_xticks(x, labels, fontsize=26)
-    ax.set_ylabel("tokens/s per TB/s of memory\nbandwidth (log scale)", fontsize=24)
+    ax.set_xticks(x, labels, fontsize=24)
+    ax.tick_params(axis="x", length=0, pad=6)
+    ax.tick_params(axis="y", labelsize=24)
+    ax.set_title("tokens/s per TB/s of memory bandwidth (log scale)", loc="left", fontsize=24, color="#0b0b0b", pad=6)
     ax.set_yscale("log")
-    ax.set_ylim(FLOOR, c["b300_reference_tok_per_tbs"] * 1.6)
+    ax.set_ylim(FLOOR, c["b300_reference_tok_per_tbs"] * 1.75)
     from matplotlib.ticker import NullFormatter
     ax.set_yticks([100, 200, 400, 800], ["100", "200", "400", "800"])
     ax.yaxis.set_minor_formatter(NullFormatter())

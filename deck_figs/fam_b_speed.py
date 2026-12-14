@@ -1,54 +1,50 @@
-"""fig_speed (slide `speed`): DeepSeek-R1 chassis ÷ HGX B300 tokens/s per purchase $ against per-user speed, GPU-equal
-overheads, as fitted and with the GPU's measured ÷ model factor shared.
+"""fig_speed (slide `speed`): DeepSeek-R1 tokens/s per $1M of purchase price for the HGX B300 and the chassis at each
+per-user speed, GPU-equal overheads; chassis as fitted and with the GPU's measured ÷ model factor shared. Bars, not a
+ratio axis (Kamil 6 Dec, DECK_RULES "No ratio axes"); the chassis ÷ B300 ratio is the bar label.
 
-Data: results/EXP06/run/analysis.csv rows model=deepseek_v3, setting=gpu_equal_overheads, tok_s_user 20/35/50/75/100;
-fields per_usd (as fitted), symmetric_per_usd (shared speed-up), throughput, symmetric_throughput [model].
+Data: results/EXP06/run/cases/deepseek_v3_fp4_<u>_gpu_equal_overheads.json (best.tok_s_per_kusd, gpu_tok_s_per_kusd,
+model_correction), cross-checked against results/EXP06/run/analysis.csv per_usd and symmetric_per_usd [model].
 Run: cd ~/decode-chassis/deck_figs && python3 -B fam_b_speed.py
 """
 import matplotlib.pyplot as plt
+import numpy as np
 
-from fam_b_common import close, exp06
-from style import BLUE, GRID, INK2, RED, SURFACE, apply, save
+from fam_b_common import close, exp06, exp06_case
+from style import BLUE, GRID, INK, INK2, ORANGE, SURFACE, apply, save
 
 U = [20, 35, 50, 75, 100]
 R = [exp06("deepseek_v3", u, "gpu_equal_overheads") for u in U]
-fit = [r["per_usd"] for r in R]
-shr = [r["symmetric_per_usd"] for r in R]
+C = [exp06_case("deepseek_v3", u, "gpu_equal_overheads") for u in U]
+gpu = [c["gpu_tok_s_per_kusd"] for c in C]                              # tokens/s per $1,000 -> per $1M below / 1e3
+fit = [c["best"]["tok_s_per_kusd"] for c in C]
+shr = [c["best"]["tok_s_per_kusd"] * c["model_correction"] for c in C]
+for u, r, g, f, s in zip(U, R, gpu, fit, shr):
+    close(f / g, r["per_usd"], 0.0006, f"as fitted ratio at {u}")
+    close(s / g, r["symmetric_per_usd"], 0.0006, f"shared ratio at {u}")
 # INVENTORY §2 EXP06: by speed, GPU-equal, as fitted / shared.
-for u, f, s, (ef, es) in zip(U, fit, shr, [(1.30, 1.93), (1.01, 1.57), (0.83, 1.34), (0.71, 1.17), (0.70, 0.87)]):
-    close(f, ef, 0.006, f"as fitted at {u}")
-    close(s, es, 0.006, f"shared at {u}")
+for u, r, (ef, es) in zip(U, R, [(1.30, 1.93), (1.01, 1.57), (0.83, 1.34), (0.71, 1.17), (0.70, 0.87)]):
+    close(r["per_usd"], ef, 0.006, f"as fitted at {u}")
+    close(r["symmetric_per_usd"], es, 0.006, f"shared at {u}")
 
 apply()
-fig, ax = plt.subplots(figsize=(17, 6.0))
-ax.axhline(1.0, color=INK2, lw=2.0, zorder=1)
-ax.axhline(1.5, color=RED, lw=2.2, ls=(0, (5, 3)), zorder=1)
-ax.text(104, 1.53, "support bar 1.5×", color=RED, fontsize=24, ha="left", va="bottom")
-ax.text(15.5, 0.97, "parity", color=INK2, fontsize=24, ha="left", va="top")
-ax.plot(U, shr, color=BLUE, lw=3.0, ls=(0, (4, 2.5)), zorder=2)
-ax.scatter(U, shr, s=230, facecolors=SURFACE, edgecolors=BLUE, linewidths=3, zorder=3)
-ax.plot(U, fit, color=BLUE, lw=3.5, zorder=2)
-ax.scatter(U, fit, s=260, color=BLUE, edgecolors=SURFACE, linewidths=2, zorder=4)
-BB = dict(fc="#FBFBF8", ec="none", pad=1)
-for u, f, s in list(zip(U, fit, shr))[:-1]:   # last point is labelled by the series label; hollow (shared) values above their points, filled (as fitted) values below
-    # place each hollow label where the dashed line is not (it falls left to right)
-    off, ha, va = {35: ((16, 12), "left", "bottom"), 50: ((-16, -12), "right", "top"),
-                   100: ((-16, -12), "right", "top")}.get(u, ((0, 16), "center", "bottom"))
-    ax.annotate(f"{s:.2f}×", (u, s), xytext=off, textcoords="offset points", color=BLUE, fontsize=24,
-                ha=ha, va=va, bbox=BB, zorder=5)
-    ax.annotate(f"{f:.2f}×", (u, f), xytext=(0, -16), textcoords="offset points", color=BLUE, fontsize=24,
-                ha="center", va="top", fontweight="bold", bbox=BB, zorder=5)
-# series labels at the right end of each line
-ax.annotate(f"{shr[-1]:.2f}×  shared speed-up", (U[-1], shr[-1]), xytext=(22, 0), textcoords="offset points", color=BLUE,
-            fontsize=26, ha="left", va="center", bbox=BB, zorder=5)
-ax.annotate(f"{fit[-1]:.2f}×  as fitted (central)", (U[-1], fit[-1]), xytext=(22, -14), textcoords="offset points", color=BLUE,
-            fontsize=26, ha="left", va="center", fontweight="bold", bbox=BB, zorder=5)
-
-ax.set_xlim(14, 140)
-ax.set_ylim(0.35, 2.15)
-ax.set_xticks(U, [str(u) for u in U])
-ax.set_yticks([0.5, 1.0, 1.5, 2.0], ["0.5×", "1.0×", "1.5×", "2.0×"])
+fig, ax = plt.subplots(figsize=(17, 6.6))
+x = np.arange(len(U))
+W = 0.29
+for xi, g, f, s in zip(x, gpu, fit, shr):     # values in thousands of tokens/s per $1M = tokens/s per $1,000
+    ax.bar(xi - W, g, W * 0.92, color=ORANGE, zorder=3)
+    ax.bar(xi, f, W * 0.92, color=BLUE, zorder=3)
+    ax.bar(xi + W, s, W * 0.92, color=SURFACE, edgecolor=BLUE, lw=2.8, hatch="//", zorder=3)
+    ax.text(xi, f + 3, f"{f / g:.2f}×", ha="center", va="bottom", fontsize=25, color=INK, weight="bold", zorder=5)
+    ax.text(xi + W, max(s, f + 17) + 3, f"{s / g:.2f}×", ha="center", va="bottom", fontsize=24, color=BLUE, zorder=5)
+ax.set_xticks(x, [str(u) for u in U])
+ax.set_xlim(-0.6, len(U) - 0.4)
+ax.set_ylim(0, max(shr + gpu) * 1.16)
 ax.grid(axis="y", color=GRID, lw=1)
 ax.set_xlabel("Per-user speed, output tokens/s per user")
-ax.set_ylabel("Tokens/s per purchase $,\nchassis ÷ HGX B300")
+ax.set_ylabel("Thousand tokens/s\nper $1M purchase price")
+handles = [plt.Rectangle((0, 0), 1, 1, fc=ORANGE, label="HGX B300"),
+           plt.Rectangle((0, 0), 1, 1, fc=BLUE, label="Chassis, as fitted (central)"),
+           plt.Rectangle((0, 0), 1, 1, fc=SURFACE, ec=BLUE, lw=2.6, hatch="//", label="Chassis, shared speed-up")]
+ax.legend(handles=handles, loc="upper right", ncol=1, fontsize=24, handlelength=1.4, labelspacing=0.3)
+ax.text(0.995, 0.6, "labels: chassis ÷ B300", transform=ax.transAxes, ha="right", va="top", fontsize=24, color=INK2)
 save(fig, "fig_speed")

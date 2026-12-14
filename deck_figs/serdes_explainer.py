@@ -240,8 +240,9 @@ assert abs(levels[-1][1] - end) < 1e-6 and abs(end / levels[0][1] - g6["value_vs
 for lab, val in levels:
     print(f"{lab!r:40s} {val:8.1f} tokens/s per $1M four-year")
 
-fig, ax = plt.subplots(figsize=(9.45, 5.0))
-FW = 19.5
+# r37 visual B M4: 11.5 in for ~1100 px on the slide (was 9.45 in at 888 px), text 20-22 pt (>= 26 px on the slide)
+fig, ax = plt.subplots(figsize=(11.5, 5.0))
+FW = 22
 xs = list(range(len(levels) + 1))
 prev = levels[0][1]
 ax.bar(0, prev, width=0.64, color=INK2)
@@ -258,15 +259,16 @@ ax.plot([len(levels) - 1 + 0.32, len(levels) - 0.32], [prev, prev], color=MUTED,
 ax.bar(len(levels), end, width=0.64, color=BLUE)
 ax.text(len(levels), end + 25, f"{end:,.0f}", ha="center", va="bottom", fontsize=FW, color=INK, fontweight="bold")
 labels = [levels[0][0]] + [lab for lab, _ in steps] + ["Gen6\nCXL"]
-ax.set_xticks(xs, labels, fontsize=FW - 1, linespacing=1.0)
+ax.set_xticks(xs, labels, fontsize=FW - 2, linespacing=1.0)
+ax.tick_params(axis="x", length=0, pad=6)
 ax.set_xlim(-0.55, len(levels) + 0.55)
 ax.set_ylim(0, 1700)
 ax.set_yticks([0, 500, 1000, 1500])
 ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: f"{x:,.0f}"))
 ax.tick_params(axis="y", labelsize=FW - 1)
-ax.set_ylabel("Tokens/s per $1M\nof four-year cost", fontsize=FW, linespacing=1.0)
+ax.set_ylabel("Tokens/s per $1M\nof four-year cost", fontsize=FW - 1, linespacing=1.0)
 ax.grid(axis="y", color=GRID)
-fig.subplots_adjust(left=0.16, right=0.99, bottom=0.215, top=0.97)
+fig.subplots_adjust(left=0.165, right=0.995, bottom=0.2, top=0.955)
 save(fig, "fig_serdes_waterfall", tight=False)
 
 # ---------------------------------------------------------------- per compute chip: what changed (absolute units)

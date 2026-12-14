@@ -1,5 +1,7 @@
-"""fig_kernels (slide `kernels`): DeepSeek-R1 chassis ÷ HGX B300 tokens/s per purchase $ against the chassis's attention
-efficiency, with the efficiencies that measured kernels imply marked.
+"""fig_kernels (slide `kernels`): DeepSeek-R1 tokens/s per $1M of purchase price, HGX B300 and the chassis at the attention
+efficiency each measured launch-day kernel implies, the mature (fitted) efficiency and the one the support bar needs.
+Bars, not a ratio axis (Kamil 6 Dec); chassis ÷ B300 in brackets. B300 reference: results/EXP06/run/cases/
+deepseek_v3_fp4_35_gpu_equal_overheads.json (gpu_tok_s_per_kusd), the same B300 EXP07's part_a ratios use.
 
 Data (GPU-equal overheads, 35 tok/s per user, MTP both sides):
 - curve: results/EXP07/analysis.json `part_a` rows setting=gpu_equal_overheads (eta_attn, per_usd, throughput) [model];
@@ -16,8 +18,8 @@ import re
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, NullLocator
 
-from fam_b_common import close
-from style import BLUE, GRID, INK2, RED, REPO, RES, SURFACE, apply, save
+from fam_b_common import close, exp06, exp06_case
+from style import BLUE, GRID, INK, INK2, ORANGE, RED, REPO, RES, SURFACE, apply, save
 
 E7 = json.loads((RES / "EXP07" / "analysis.json").read_text())
 SG = json.loads((RES / "EXP07" / "sglang_followup.json").read_text())
@@ -69,50 +71,47 @@ eta_bar = max(crossing("per_usd", 1.5), crossing("throughput", 0.5))   # both ha
 close(eta_bar, 0.75, 0.015, "support bar crossing eta")
 close(eta_bar / ETA_FIT, 2.3, 0.06, "crossing ÷ fitted eta")
 
+# absolute basis (Kamil 6 Dec, no ratio axes): the B300 reference is EXP06's at 35 tok/s per user, GPU-equal; part_a's
+# ratios use the same B300 (its 0.318 row is EXP06's design at the fitted efficiency), so chassis = ratio × B300.
+B6 = exp06_case("deepseek_v3", 35, "gpu_equal_overheads")
+r6 = exp06("deepseek_v3", 35, "gpu_equal_overheads")
+close(interp(ETA_FIT, "per_usd"), r6["per_usd"], 0.006, "part_a at fitted eta vs EXP06")
+close(B6["best"]["tok_s_per_kusd"] / B6["gpu_tok_s_per_kusd"], r6["per_usd"], 0.0006, "EXP06 case vs csv")
+B300 = B6["gpu_tok_s_per_kusd"]          # tokens/s per $1,000 = thousand tokens/s per $1M
+sgl = SG["NVIDIA_H100_NVL"]["per_usd_gpu_equal"][0]
+# (label, efficiency, ratio, kind)
+rows = [("HGX B300", None, 1.0, "b300"),
+        ("SGLang's public kernel, H100", eta_sgl, sgl, "launch"),
+        ("Our plain kernel, H100", eta_h100, lo_launch, "launch"),
+        ("Our plain kernel, L40S", eta_l40s, interp(eta_l40s, "per_usd"), "launch"),
+        ("FlashInfer's portable fa2, H100", eta_fa2, interp(eta_fa2, "per_usd"), "launch"),
+        ("Other frameworks' fitted value", eta_other, interp(eta_other, "per_usd"), "launch"),
+        ("Our plain kernel, L40S, chassis batches", eta_l40s_ch, hi_launch, "launch"),
+        ("Mature (TensorRT-LLM grade), as fitted", ETA_FIT, interp(ETA_FIT, "per_usd"), "fit"),
+        ("Needed for the support bar", eta_bar, interp(eta_bar, "per_usd"), "need")]
+
 apply()
-fig, ax = plt.subplots(figsize=(17, 6.0))
-ax.axvspan(eta_h100, eta_l40s_ch, color="#fbe3e2", lw=0, zorder=0)
-ax.axhline(1.0, color=INK2, lw=2.0, zorder=1)
-ax.axhline(1.5, color=RED, lw=2.2, ls=(0, (5, 3)), zorder=1)
-ax.text(0.042, 1.53, "support bar 1.5× (with ≥ 0.5× throughput)", color=RED, fontsize=24, ha="left", va="bottom")
-ax.text(0.042, 1.02, "parity", color=INK2, fontsize=24, ha="left", va="bottom")
-ax.plot([r["eta_attn"] for r in pa], [r["per_usd"] for r in pa], color=BLUE, lw=3.5, zorder=2)
-
-# measured-kernel points on the curve
-pts = [eta_h100, eta_l40s, eta_fa2, eta_other, eta_l40s_ch]
-ax.scatter(pts, [interp(e, "per_usd") for e in pts], s=200, color=RED, edgecolors=SURFACE, linewidths=2, zorder=4)
-ax.scatter([eta_sgl], [SG["NVIDIA_H100_NVL"]["per_usd_gpu_equal"][0]], s=200, facecolors=SURFACE, edgecolors=RED,
-           linewidths=2.6, zorder=4)
-ax.scatter([ETA_FIT], [interp(ETA_FIT, "per_usd")], s=480, color=BLUE, edgecolors=SURFACE, linewidths=2.5, zorder=5)
-ax.scatter([eta_bar], [interp(eta_bar, "per_usd")], s=200, color=SURFACE, edgecolors=BLUE, linewidths=2.6, zorder=5)
-
-ax.text((eta_h100 * eta_l40s_ch) ** 0.5, 1.30, f"At launch, from measured\nkernels: {lo_launch:.2f}–{hi_launch:.2f}×",
-        color=RED, fontsize=26, ha="center", va="center", fontweight="bold")
-ax.annotate(f"our plain kernel, H100: {lo_launch:.2f}×", (eta_h100, lo_launch), xytext=(eta_h100 * 1.06, 0.30),
-            fontsize=24, color=RED, ha="left", va="center",
-            arrowprops=dict(arrowstyle="-", color=RED, lw=1.3, shrinkA=2, shrinkB=8))
-ax.annotate(f"SGLang's public kernel,\nH100: {SG['NVIDIA_H100_NVL']['per_usd_gpu_equal'][0]:.2f}×",
-            (eta_sgl, SG["NVIDIA_H100_NVL"]["per_usd_gpu_equal"][0]), xytext=(0.043, 0.62), fontsize=24, color=RED,
-            ha="left", va="center", arrowprops=dict(arrowstyle="-", color=RED, lw=1.3, shrinkA=2, shrinkB=8))
-ax.annotate(f"L40S, chassis batches: {hi_launch:.2f}×", (eta_l40s_ch, hi_launch), xytext=(0.215, 0.56), fontsize=24,
-            color=RED, ha="left", va="center",
-            arrowprops=dict(arrowstyle="-", color=RED, lw=1.3, shrinkA=2, shrinkB=8))
-ax.annotate(f"As fitted, about TensorRT-LLM\ngrade: {interp(ETA_FIT, 'per_usd'):.2f}× (central)",
-            (ETA_FIT, interp(ETA_FIT, "per_usd")), xytext=(0.34, 0.80), fontsize=24, color=BLUE, ha="left",
-            va="center", fontweight="bold", arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.3, shrinkA=2, shrinkB=12))
-ax.annotate(f"support bar met at {eta_bar:.2f},\n{eta_bar / ETA_FIT:.1f}× the fitted {ETA_FIT}", (eta_bar, interp(eta_bar, "per_usd")),
-            xytext=(0.56, 1.80), fontsize=24, color=BLUE, ha="right", va="center",
-            arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.3, shrinkA=2, shrinkB=8))
-
-ax.set_xscale("log")
-ax.set_xlim(0.04, 0.9)
-ax.set_ylim(0.2, 1.95)
-ticks = [0.05, 0.1, 0.2, 0.3, 0.5, 0.8]
-ax.xaxis.set_major_locator(FixedLocator(ticks))
-ax.xaxis.set_minor_locator(NullLocator())
-ax.xaxis.set_major_formatter(lambda v, _: f"{v:g}")
-ax.set_yticks([0.5, 1.0, 1.5], ["0.5×", "1.0×", "1.5×"])
-ax.grid(axis="y", color=GRID, lw=1)
-ax.set_xlabel("Chassis attention efficiency, fraction of FP8 peak (log scale)")
-ax.set_ylabel("Tokens/s per purchase $,\nchassis ÷ HGX B300")
+fig, ax = plt.subplots(figsize=(17, 7.4))
+n = len(rows)
+ys = list(range(n))
+for yv, (name, eta, r, kind) in zip(ys, rows):
+    v = r * B300
+    if kind == "need":
+        ax.barh(yv, v, height=0.66, color=SURFACE, edgecolor=BLUE, hatch="//", lw=2.6, zorder=3)
+    else:
+        ax.barh(yv, v, height=0.66, color={"b300": ORANGE, "launch": RED, "fit": BLUE}[kind], zorder=3)
+    lab = f"{v:.0f}" if kind == "b300" else f"{v:.0f}  ({r:.2f}×)"
+    ax.text(v + 2, yv, lab, va="center", ha="left", fontsize=24, color=INK, zorder=5,
+            weight="bold" if kind != "launch" else "normal")
+names = [name if eta is None else f"{name}  ({eta * 100:.0f} %)" for name, eta, r, kind in rows]
+ax.set_yticks(ys, names)
+ax.tick_params(axis="y", length=0, labelsize=24, labelcolor=INK)
+for t, (_, _, _, kind) in zip(ax.get_yticklabels(), rows):
+    t.set_color({"b300": ORANGE, "launch": RED, "fit": BLUE, "need": BLUE}[kind])
+ax.set_ylim(n - 0.5, -0.6)
+ax.set_xlim(0, max(r for _, _, r, _ in rows) * B300 * 1.3)
+ax.grid(axis="x", color=GRID, lw=1)
+ax.set_xlabel("Thousand tokens/s per $1M purchase price")
+ax.text(ax.get_xlim()[1] * 0.995, 0.58, "DeepSeek-R1, 35 tok/s per user\n% = attention efficiency,\n"
+        "share of FP8 peak\n× = chassis ÷ HGX B300", ha="right", va="top", fontsize=24, color=INK2, linespacing=1.2)
 save(fig, "fig_kernels")

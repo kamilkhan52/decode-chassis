@@ -77,7 +77,7 @@ print(f"orgs {ref} {grp} {wid}; area {area_ref:.2f} -> {area_exp:.2f} (first fai
 
 # ---------------------------------------------------------------- figure
 apply()
-FS = 21               # 21 pt = 29 px on the slide (1 inch = 100 px)
+FS = 22               # r37 visual B M4: shown at 1545 px (1.26 px per pt), so 21-22 pt = 26-28 px; nothing smaller
 W, H = 17.0, 4.4
 fig = plt.figure(figsize=(W, H))
 GBOX = "#E8E6F7"
@@ -92,7 +92,7 @@ ax.axis("off")
 
 
 def path_row(y_top, title, groups, nbus, payload, col):
-    ax.text(0.12, y_top, title, fontsize=FS - 1, color=INK, ha="left", va="top")
+    ax.text(0.12, y_top, title, fontsize=FS - 1, color=INK, ha="left", va="top")      # 21 pt
     per_side = groups // 2
     x0, x1 = 0.12, 3.6
     pitch = (x1 - x0) / per_side
@@ -123,7 +123,7 @@ path_row(H - 0.04 - row_h, f"More groups: {grp[0]} × {grp[1]} B", grp[0], 1, gr
 path_row(H - 0.04 - 2 * row_h, f"Wider: {wid[0]} × {wid[1]} B (2 paths)", wid[0], 2, wid[2], RED)
 
 # --- middle: die area
-bx = fig.add_axes([6.75 / W, 0.25, 3.75 / W, 0.70])
+bx = fig.add_axes([6.45 / W, 0.24, 4.1 / W, 0.62])     # r37: room above for a one-line horizontal axis title
 xs = [0, 1]
 bx.bar(0, area_ref, width=0.62, color=VIOLET)
 bx.bar(1, area_exp, width=0.62, color="#A89FE6")
@@ -131,20 +131,22 @@ for x, v in zip(xs, (area_ref, area_exp)):
     bx.text(x, v + 2.5, f"{v:.1f}", ha="center", va="bottom", fontsize=FS, color=RED if x == 1 else INK,
             fontweight="bold" if x == 1 else None)   # the over-limit die in red (r18/r19)
 bx.axhline(first_fail["dram_die_mm2"], color=RED, lw=2.5, ls=(0, (4, 3)))
-bx.text(-0.45, 158, f"Dashed: above {first_fail['dram_die_mm2']:.0f} mm², 40 dies\nno longer fit",
-        ha="left", va="top", fontsize=FS - 2, color=RED, linespacing=1.0, bbox=dict(fc=SURFACE, ec="none", pad=1))
+bx.text(-0.45, 183, f"Dashed: above {first_fail['dram_die_mm2']:.0f} mm²,\n40 dies no longer fit",
+        ha="left", va="top", fontsize=FS - 1, color=RED, linespacing=1.0, bbox=dict(fc=SURFACE, ec="none", pad=1))
 bx.set_xticks(xs)
-bx.set_xticklabels([f"Now\n{ref[3]:.3f} Gb/mm²", f"Either change\n{grp[3]:.3f} Gb/mm²"], fontsize=FS - 2,
+bx.set_xticklabels([f"Now\n{ref[3]:.3f} Gb/mm²", f"Either change\n{grp[3]:.3f} Gb/mm²"], fontsize=FS - 1,
                    linespacing=1.0)
 bx.set_xlim(-0.5, 1.5)
-bx.set_ylim(0, 160)
+bx.set_ylim(0, 185)
 bx.set_yticks([0, 40, 80, 120])
-bx.tick_params(axis="y", labelsize=FS - 2)
-bx.set_ylabel("18 Gb die with link\ncircuit (mm²)", fontsize=FS - 2, linespacing=1.0)
+bx.tick_params(axis="y", labelsize=FS - 1)
+bx.tick_params(axis="x", length=0, pad=6)
+bx.text(-0.1, 1.04, "18 Gb die with link circuit, mm²", transform=bx.transAxes, ha="left", va="bottom",
+        fontsize=FS - 1, color=INK)
 bx.grid(axis="y", color=GRID)
 
 # --- right: provisioned chassis power
-px = fig.add_axes([11.95 / W, 0.25, 5.0 / W, 0.70])
+px = fig.add_axes([11.45 / W, 0.24, 5.5 / W, 0.62])
 bars = [(f"{ref[2]:g} GB/s\n16 GT/s link", p16, "solid"),
         (f"{ref[2]:g} GB/s\n24 GT/s link", p24, "solid"),
         (f"{grp[2]:g} GB/s\nwider core", p150, "hatch")]
@@ -155,17 +157,20 @@ for i, (_, v, kind) in enumerate(bars):
         px.bar(i, v, width=0.64, color="white", edgecolor=VIOLET, hatch="//", lw=2.5)
     px.text(i, v + 0.25, f"{v:.2f}", ha="center", va="bottom", fontsize=FS, color=INK if v <= limit else RED,
             fontweight="bold")
-px.text(2, p150 + 2.3, "if the larger\ndies fit", ha="center", va="bottom", fontsize=FS - 2, color=VIOLET_D,
+px.text(2, p150 + 2.9, "if the larger\ndies fit", ha="center", va="bottom", fontsize=FS - 1, color=VIOLET_D,
         linespacing=1.0)   # above the value, not over the hatch (r18/r19)
 px.axhline(limit, color=RED, lw=2.5, ls=(0, (4, 3)))
-px.text(-0.45, 22.6, f"Dashed: {limit:g} kW chassis limit", ha="left", va="top", fontsize=FS - 2, color=RED)
+px.text(-0.45, 25.1, f"Dashed: {limit:g} kW\nchassis limit", ha="left", va="top", fontsize=FS - 1, color=RED,
+        linespacing=1.0)
 px.set_xticks(range(3))
-px.set_xticklabels([b[0] for b in bars], fontsize=FS - 2, linespacing=1.0)
+px.set_xticklabels([b[0] for b in bars], fontsize=FS - 1, linespacing=1.0)
+px.tick_params(axis="x", length=0, pad=6)
 px.set_xlim(-0.5, 2.5)
-px.set_ylim(0, 23)
+px.set_ylim(0, 25.5)
 px.set_yticks([0, 5, 10, 15])
-px.tick_params(axis="y", labelsize=FS - 2)
-px.set_ylabel("Chassis power,\nprovisioned (kW)", fontsize=FS - 2, linespacing=1.0)
+px.tick_params(axis="y", labelsize=FS - 1)
+px.text(-0.08, 1.04, "Chassis power, provisioned, kW", transform=px.transAxes, ha="left", va="bottom",
+        fontsize=FS - 1, color=INK)
 px.grid(axis="y", color=GRID)
 
 save(fig, "wide_dram", tight=False)

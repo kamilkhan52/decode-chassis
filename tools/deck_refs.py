@@ -18,7 +18,7 @@ from pathlib import Path
 DECK = Path("/Users/kamil/hermes-memories/20_Research/Decode_Chassis/slides_deck/project")
 TOKEN = re.compile(r"\[\[([a-z0-9_]+)\]\]")
 SPAN = re.compile(r'<span data-ref="([a-z0-9_]+)">\d*</span>')
-BARE = re.compile(r"(?<![\w.])[Ss]lides?\s+\d{1,2}\b|\((?:\d{1,2}(?:\s*[,–-]\s*|\)))+")
+BARE = re.compile(r"(?<![\w.])[Ss]lides?\s+\d{1,2}\b|\((?:\d{1,2}(?:\s*[,–-]\s*|\)))+|;\s*\d{1,2}\)")  # "; 38)" (r37)
 
 
 def run(d: Path, check: bool) -> int:

@@ -15,7 +15,7 @@ from style import HBM, HBM_L, BLUE, BLUE_L, INK, INK2, LIGHT, ORANGE, RES, apply
 
 A = json.loads((RES / "EXP43" / "analysis.json").read_text())
 GROUPS = [("gddr7", "GDDR7\non the chip", BLUE_L, BLUE), ("gddr7_fanout", "GDDR7\nvia chiplets", BLUE, BLUE),
-          ("hbm3e", "HBM3E\nstacks", HBM_L, HBM), ("hbm4", "HBM4\nstacks", HBM, HBM)]
+          ("hbm3e", "HBM3E\nstacks", HBM, HBM), ("hbm4", "HBM4\nstacks", HBM_L, HBM)]   # r37 G5: HBM3E dark, HBM4 light
 
 
 def fig_per_chip(name="exp43_per_chip"):
@@ -32,9 +32,10 @@ def fig_per_chip(name="exp43_per_chip"):
         xs = [x + i for i in range(len(pts))]
         ys = [p["score"] for p in pts]
         ax.bar(xs, ys, 0.78, color=face, edgecolor=edge, linewidth=2)
-        ticks += xs
+        # r37 visual B m5: one range label per group ("0.4 → 1.9"), so neighbouring groups' ends no longer read as one axis
         fmt = [f"{p['bw_per_chip_tbs']:.1f}" if p["bw_per_chip_tbs"] < 10 else f"{p['bw_per_chip_tbs']:.0f}" for p in pts]
-        labels += [s if k in (0, len(fmt) - 1) else "" for k, s in enumerate(fmt)]   # ends only: legible on a phone
+        ticks.append((xs[0] + xs[-1]) / 2)
+        labels.append(f"{fmt[0]} → {fmt[-1]}")
         i = int(np.argmax(ys))
         ax.text(xs[i], ys[i] + 0.025, f"{ys[i]:.2f}", ha="center", va="bottom", fontsize=20, color=INK)
         a = after[key]
@@ -49,7 +50,8 @@ def fig_per_chip(name="exp43_per_chip"):
     ticks.append(x)
     labels.append("8.0")
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
-    ax.set_xticks(ticks, labels, fontsize=18)
+    ax.set_xticks(ticks, labels, fontsize=20)
+    ax.tick_params(axis="x", length=0, pad=8)
     ax.set_xlabel("memory bandwidth per compute chip, TB/s", fontsize=21)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=21)
     ax.set_ylim(0, 1.75)
@@ -59,36 +61,51 @@ def fig_per_chip(name="exp43_per_chip"):
 
 
 def fig_routes(name="exp43_routes"):
+    """r37 (visual B M1, m4): each family keeps its own colour (GDDR7 on the chip light blue, via chiplets blue, HBM3E
+    dark plum, HBM4 light plum); the scoring basis is the fill style: solid = as scored, outline only = scored like the
+    B300 model, hatched = plus the GPU's measured uplift. Full slide width, legend above the plot."""
+    from matplotlib.patches import Patch
+    from style import SURFACE
     apply()
-    rows = [("gddr7", "GDDR7\non the chip", BLUE), ("gddr7_fanout", "GDDR7\nvia chiplets", BLUE),
-            ("hbm3e", "HBM3E\nstacks", HBM), ("hbm4", "HBM4\nstacks", HBM)]
-    fig, ax = plt.subplots(figsize=(12.4, 4.96))
-    w = 0.26
-    for i, (key, lab, col) in enumerate(rows):
+    plt.rcParams["hatch.linewidth"] = 2.0
+    rows = [("gddr7", "GDDR7 on the chip", BLUE_L, BLUE), ("gddr7_fanout", "GDDR7 via chiplets", BLUE, BLUE),
+            ("hbm3e", "HBM3E stacks", HBM, HBM), ("hbm4", "HBM4 stacks", HBM_L, HBM)]
+    fig = plt.figure(figsize=(16.0, 4.32))
+    ax = fig.add_axes([0.105, 0.14, 0.885, 0.66])
+    w = 0.27
+    for i, (key, lab, face, edge) in enumerate(rows):
         r = A["routes"][key]
         s = r["sensitivities"]
         vals = [r["combined_score"], s["evaluated_as_b300_model"], s["evaluated_as_b300_measured"]]
-        for j, (v, alpha, hatch) in enumerate(zip(vals, (1.0, 0.55, 0.25), (None, None, "//"))):
-            ax.bar(i + (j - 1) * w, v, w * 0.92, color=col, alpha=alpha, edgecolor=col, linewidth=2, hatch=hatch)
-            if j != 1:      # middle value in the alt text and notes: adjacent labels would touch
-                ax.text(i + (j - 1) * w, v + 0.025, f"{v:.2f}", ha="center", va="bottom", fontsize=22, color=INK)
+        for j, v in enumerate(vals):
+            x = i + (j - 1) * w
+            if j == 0:
+                ax.bar(x, v, w * 0.9, color=face, edgecolor=edge, linewidth=2, zorder=3)
+            else:
+                ax.bar(x, v, w * 0.9, color=SURFACE, edgecolor=edge, linewidth=2.5, hatch="//" if j == 2 else None,
+                       zorder=3)
+            ax.text(x, v + 0.04, f"{v:.2f}", ha="center", va="bottom", fontsize=20, color=INK, zorder=4,
+                    bbox=dict(boxstyle="square,pad=0.05", fc=SURFACE, ec="none"))
     n = len(rows)
-    ax.bar(n, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE, linewidth=2)
-    ax.text(n, 1.025, "1.00", ha="center", va="bottom", fontsize=22, color=INK)
-    ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
-    ax.set_xticks(list(range(n)) + [n], [lab for _, lab, _ in rows] + ["HGX\nB300"], fontsize=24)
-    ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=26)
-    top = max(A["routes"][k]["sensitivities"]["evaluated_as_b300_measured"] for k, _, _ in rows)
-    ax.set_ylim(0, max(1.3, top * 1.78))
-    ax.set_title("first scoring (v5.6); after review HBM3E 0.91×, HBM4 0.98×", fontsize=21, color=INK2,
-                 loc="right")
+    ax.bar(n, 1.0, w * 0.9, color=ORANGE, edgecolor=ORANGE, linewidth=2, zorder=3)
+    ax.text(n, 1.04, "1.00", ha="center", va="bottom", fontsize=20, color=INK, zorder=4)
+    ax.axhline(1.0, color=LIGHT, lw=2, zorder=1)
+    ax.set_xticks(list(range(n)) + [n], [lab for _, lab, _, _ in rows] + ["HGX B300"], fontsize=22)
+    ax.tick_params(axis="x", length=0, pad=8)
+    ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=21)
+    top = max(A["routes"][k]["sensitivities"]["evaluated_as_b300_measured"] for k, _, _, _ in rows)
+    ax.set_ylim(0, top * 1.16)
     ax.set_yticks([0, 0.5, 1.0, 1.5, 2.0])
-    from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(facecolor=INK2, alpha=1.0, label="as scored"),
-                       Patch(facecolor=INK2, alpha=0.55, label="scored like the B300 model"),
-                       Patch(facecolor=INK2, alpha=0.25, hatch="//", label="plus the GPU's measured uplift")],
-              loc="upper left", fontsize=21, ncol=1, frameon=False, handlelength=1.2)
-    save(fig, name)
+    ax.tick_params(axis="y", labelsize=20)
+    ax.set_xlim(-0.55, n + 0.45)
+    fig.legend(handles=[Patch(facecolor=INK2, edgecolor=INK2, label="as scored"),
+                        Patch(facecolor=SURFACE, edgecolor=INK2, lw=2.5, label="outline: scored like the B300 model"),
+                        Patch(facecolor=SURFACE, edgecolor=INK2, lw=2.5, hatch="//", label="hatched: plus the GPU's measured uplift")],
+               loc="upper left", bbox_to_anchor=(0.095, 1.0), fontsize=20, ncol=3, frameon=False, handlelength=1.3,
+               columnspacing=1.6)
+    fig.text(0.99, 0.845, "first scoring (v5.6); after review HBM3E 0.91×, HBM4 0.98×", fontsize=20, color=INK2,
+             ha="right", va="center")
+    save(fig, name, tight=False)
 
 
 
@@ -190,42 +207,53 @@ def fig_attach(name="exp43_attach"):
 def fig_replay(name="exp43_replay"):
     """Steady score against real-traffic replay (AISim, layout re-picked) for every replayed EXP43 design.
     Steady: results/EXP43/analysis.json (routes, routes_robust, best_with_chiplet_edge_as_navi31) [model];
-    real traffic: results/EXP43/hook.json [<key>]["corrected"] [sim]."""
+    real traffic: results/EXP43/hook.json [<key>]["corrected"] [sim].
+    r37 (visual B M1, m6): each family keeps its own colour (HBM3E dark plum, HBM4 light plum, GDDR7 chiplets blue);
+    the basis is the fill style: outline only = steady, hatched = four-model blend, solid = DeepSeek-R1 real traffic."""
+    from matplotlib.patches import Patch
+    from style import SURFACE
     H = json.loads((RES / "EXP43" / "hook.json").read_text())
     R1 = json.loads((RES / "EXP43" / "r1_only.json").read_text())     # tools/exp43_r1_only.py (review finding 1)
     R, RR = A["routes"], A["routes_robust"]
-    rows = [("hbm3e", "HBM3E\nbest", R["hbm3e"], HBM), ("hbm3e_robust", "HBM3E\nrobust", RR["hbm3e"], HBM),
-            ("hbm4", "HBM4\nbest", R["hbm4"], HBM), ("hbm4_robust", "HBM4\nrobust", RR["hbm4"], HBM),
-            ("gddr7_fanout", "chiplets\n64 dev.", R["gddr7_fanout"], BLUE),
-            ("gddr7_fanout_robust", "40 dev.\n(inflated)", RR["gddr7_fanout"], BLUE),
-            ("gddr7_fanout_edge_as_navi31", "chiplets\nAMD edge", R["gddr7_fanout"]["best_with_chiplet_edge_as_navi31"], BLUE)]
+    rows = [("hbm3e", "HBM3E\nbest", R["hbm3e"], HBM, HBM), ("hbm3e_robust", "HBM3E\nrobust", RR["hbm3e"], HBM, HBM),
+            ("hbm4", "HBM4\nbest", R["hbm4"], HBM_L, HBM), ("hbm4_robust", "HBM4\nrobust", RR["hbm4"], HBM_L, HBM),
+            ("gddr7_fanout", "chiplets\n64 dev.", R["gddr7_fanout"], BLUE, BLUE),
+            ("gddr7_fanout_robust", "40 dev.\ninflated", RR["gddr7_fanout"], BLUE, BLUE),
+            ("gddr7_fanout_edge_as_navi31", "chiplets\nAMD edge", R["gddr7_fanout"]["best_with_chiplet_edge_as_navi31"],
+             BLUE, BLUE)]
     apply()
-    fig, ax = plt.subplots(figsize=(14.0, 5.0))
-    w = 0.28
-    for i, (k, lab, st, col) in enumerate(rows):
-        # middle bar = the superseded four-model blend, drawn as a hatched outline; only the R1 bar is labelled
-        vals = ((st["combined_score"], 0.3, None), (H[k]["corrected"], 0.0, "//"), (R1[k]["r1_real_traffic"], 1.0, None))
-        for j, (v, alpha, hatch) in enumerate(vals):
-            if hatch:
-                ax.bar(i + (j - 1) * w, v, w * 0.92, facecolor="none", edgecolor=col, linewidth=1.5, hatch=hatch)
+    plt.rcParams["hatch.linewidth"] = 1.8
+    fig = plt.figure(figsize=(14.0, 5.0))
+    ax = fig.add_axes([0.125, 0.2, 0.865, 0.66])
+    w = 0.3
+    for i, (k, lab, st, face, edge) in enumerate(rows):
+        vals = (st["combined_score"], H[k]["corrected"], R1[k]["r1_real_traffic"])
+        for j, v in enumerate(vals):
+            x = i + (j - 1) * w
+            if j == 2:
+                ax.bar(x, v, w * 0.94, color=face, edgecolor=edge, linewidth=2, zorder=3)
             else:
-                ax.bar(i + (j - 1) * w, v, w * 0.92, color=col, alpha=alpha, edgecolor=col, linewidth=2)
+                ax.bar(x, v, w * 0.94, facecolor=SURFACE, edgecolor=edge, linewidth=2.2, hatch="//" if j == 1 else None,
+                       zorder=3)
         v = R1[k]["r1_real_traffic"]
-        ax.text(i + w, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=20, color=INK)
+        # centred on the solid bar; the label box masks the neighbouring hatched bar where it is taller
+        ax.text(i + w, v + 0.025, f"{v:.2f}", ha="center", va="bottom", fontsize=20, color=INK, zorder=5,
+                bbox=dict(boxstyle="square,pad=0.06", fc=SURFACE, ec="none"))
     n = len(rows)
-    ax.bar(n, 1.0, w * 0.92, color=ORANGE, edgecolor=ORANGE, linewidth=2)
+    ax.bar(n, 1.0, w * 0.94, color=ORANGE, edgecolor=ORANGE, linewidth=2, zorder=3)
     ax.text(n, 1.02, "1.00", ha="center", va="bottom", fontsize=20, color=INK)
     ax.axhline(1.0, color=LIGHT, lw=2, zorder=0)
     ax.set_xticks(list(range(n)) + [n], [r[1] for r in rows] + ["HGX\nB300"], fontsize=20)
+    ax.tick_params(axis="x", length=0, pad=6)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=22)
-    ax.set_ylim(0, 1.42)
+    ax.set_ylim(0, 1.12)
     ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
-    from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(facecolor=INK2, alpha=0.3, label="steady, four models"),
-                       Patch(facecolor="none", edgecolor=INK2, hatch="//", label="four-model blend (superseded)"),
-                       Patch(facecolor=INK2, alpha=1.0, label="DeepSeek-R1 on real traffic")],
-              loc="upper right", fontsize=20, ncol=3, frameon=False, handlelength=1.2, columnspacing=1.0)
-    save(fig, name)
+    fig.legend(handles=[Patch(facecolor=SURFACE, edgecolor=INK2, lw=2.2, label="outline: steady, four models"),
+                       Patch(facecolor=SURFACE, edgecolor=INK2, lw=2.2, hatch="//", label="hatched: four-model blend, superseded"),
+                       Patch(facecolor=INK2, edgecolor=INK2, label="solid: DeepSeek-R1, real traffic")],
+               loc="upper center", bbox_to_anchor=(0.5, 1.0), fontsize=18, ncol=3, frameon=False, handlelength=1.1,
+               columnspacing=0.9, handletextpad=0.5)
+    save(fig, name, tight=False)
 
 
 if __name__ == "__main__":

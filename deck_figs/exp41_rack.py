@@ -18,33 +18,38 @@ SYS = [("nvl72", "GB300 NVL72 (72 GPUs per rack)", ORANGE), ("b300", "HGX B300 s
 
 
 def fig_rack():
+    """r37 (visual B M4, m9): sized for ~1500 px display width (16 in), text >= 20 pt (~26 px on the slide), each
+    quantity named once in a one-line panel title; value labels clear of the price whiskers."""
+    from matplotlib.patches import Patch
     apply()
-    fig, axs = plt.subplots(1, 3, figsize=(20, 6.6), gridspec_kw={"wspace": 0.45})
+    fig, axs = plt.subplots(1, 3, figsize=(16, 5.0), gridspec_kw={"wspace": 0.28})
     x = np.arange(len(SYS))
-    panels = [("tok_s_per_musd_4yr", "tokens/s per $1M\nof four-year cost (thousands)", 1e-3, "{:.0f}k"),
-              ("tok_s_per_rack", "tokens/s per 48U rack\n(thousands)", 1e-3, "{:.0f}k"),
-              ("j_per_token", "energy per token\n(joules)", 1.0, "{:.2f}")]
-    for ax, (f, lab, sc, fmt) in zip(axs, panels):
+    panels = [("tok_s_per_musd_4yr", "tokens/s per $1M of four-year cost", 1e-3, "{:.0f}k", "{:.0f}k"),
+              ("tok_s_per_rack", "tokens/s per 48U rack", 1e-3, "{:.0f}k", "{:.0f}k"),
+              ("j_per_token", "energy per token, joules", 1.0, "{:.2f}", "{:.1f}")]
+    for ax, (f, lab, sc, fmt, tfmt) in zip(axs, panels):
         vals = [G[n][f] * sc for n, *_ in SYS]
-        ax.bar(x, vals, 0.7, color=[c for *_, c in SYS], edgecolor=[ORANGE, ORANGE, BLUE, VIOLET], linewidth=2)
+        ax.bar(x, vals, 0.72, color=[c for *_, c in SYS], edgecolor=[ORANGE, ORANGE, BLUE, VIOLET], linewidth=2)
         top = max(vals)
         heads = list(vals)
         if f == "tok_s_per_musd_4yr":   # price band low-high for the two GPU systems
             for i, n in enumerate(("nvl72", "b300")):
                 lo, hi = G[n]["tok_s_per_musd_4yr_high"] * sc, G[n]["tok_s_per_musd_4yr_low"] * sc
                 ax.plot([i, i], [lo, hi], color="#14213D", lw=3)
-                heads[i] = hi
+                heads[i] = max(hi, top * 1.0)
         for xi, v, h in zip(x, vals, heads):
-            ax.text(xi, h + top * 0.02, fmt.format(v), ha="center", va="bottom", fontsize=27, color=INK2)
+            ax.text(xi, h + top * 0.04, fmt.format(v), ha="center", va="bottom", fontsize=22, color=INK2)
         ax.set_xticks([])               # systems named in the shared legend (colour = system)
-        ax.set_ylabel(lab, fontsize=25)
-        ax.set_ylim(0, top * 1.18)
-    from matplotlib.patches import Patch
+        ax.set_title(lab, fontsize=22, color="#0b0b0b", pad=10)
+        ax.set_ylim(0, top * 1.22)
+        ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _p, t=tfmt: t.format(v) if v else "0"))
+        ax.tick_params(axis="y", labelsize=21)
     fig.legend(handles=[Patch(facecolor=c, edgecolor=e, linewidth=2, label=s)
                         for (_, s, c), e in zip(SYS, [ORANGE, ORANGE, BLUE, VIOLET])],
-               loc="upper center", bbox_to_anchor=(0.5, 1.13), ncol=2, fontsize=26, frameon=False)
-    fig.tight_layout()
-    fig.savefig(__import__("style").OUT / "exp41_rack.png", dpi=200, bbox_inches="tight", pad_inches=0.15)
+               loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=2, fontsize=22, frameon=False,
+               columnspacing=2.0, handlelength=1.4)
+    fig.subplots_adjust(left=0.055, right=0.99, bottom=0.03, top=0.70)
+    fig.savefig(__import__("style").OUT / "exp41_rack.png", dpi=200)
     plt.close(fig)
 
 

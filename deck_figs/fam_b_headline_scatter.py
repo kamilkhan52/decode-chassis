@@ -1,5 +1,6 @@
-"""fig_headline_scatter (slide `headline`): DeepSeek-R1 at 35 tok/s per user, chassis ÷ HGX B300, tokens/s per purchase $
-against throughput per box, one point per overhead/acceptance setting; the preregistered support region shaded.
+"""fig_headline_scatter (slide `headline`; file name kept): DeepSeek-R1 at 35 tok/s per user, grouped bars by setting of
+thousand tokens/s per $1M purchase price and thousand tokens/s per box, HGX B300 bar on top, support-bar lines at 1.5× and
+0.5× the B300; ratios as labels only (Kamil 6 Dec, no ratio axes). Was a ratio scatter until 13 Dec.
 
 Data: results/EXP06/run/analysis.csv (experiment 6, symmetric recalibration) rows model=deepseek_v3, tok_s_user=35,
 fields per_usd, throughput (as fitted), symmetric_per_usd, symmetric_throughput (shared speed-up) [model];
@@ -13,8 +14,8 @@ import json
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
-from fam_b_common import SETTING_NAMES, close, exp06
-from style import BLUE, BLUE_L, INK, INK2, MUTED, RED, RES, SURFACE, apply, save
+from fam_b_common import SETTING_NAMES, close, exp06, exp06_case
+from style import BLUE, BLUE_L, GRID, INK, INK2, MUTED, ORANGE, RED, RES, SURFACE, apply, save
 
 S = {k: exp06("deepseek_v3", 35, k) for k in SETTING_NAMES}
 ge = S["gpu_equal_overheads"]
@@ -56,83 +57,86 @@ launch = [(at_eta(e, "throughput"), at_eta(e, "per_usd")) for e in (0.078, 0.201
 close(launch[0][1], 0.45, 0.006, "launch-day low per $")
 close(launch[1][1], 0.78, 0.006, "launch-day high per $")
 
+# Absolute basis (Kamil 6 Dec, no ratio axes; r37 visual A major 1, minor 8): every setting's case file uses the same
+# B300 reference (asserted), so chassis = ratio × B300 on both axes; the launch-day range uses EXP07's part_a ratios,
+# whose B300 is the same (its fitted-efficiency point equals the GPU-equal setting).
+CASES = {k: exp06_case("deepseek_v3", 35, k) for k in SETTING_NAMES}
+B_TOK = CASES["gpu_equal_overheads"]["gpu_tok_s"]                 # tokens/s per box
+B_USD = CASES["gpu_equal_overheads"]["gpu_tok_s_per_kusd"]        # tokens/s per $1,000 = thousand tokens/s per $1M
+for k, c in CASES.items():
+    close(c["gpu_tok_s"], B_TOK, 1e-6, f"{k} B300 tokens/s")
+    close(c["gpu_tok_s_per_kusd"], B_USD, 1e-9, f"{k} B300 per $")
+    close(c["best"]["tok_s_per_kusd"] / B_USD, S[k]["per_usd"], 0.0006, f"{k} case vs csv per $")
+    close(c["best"]["tok_s"] / B_TOK, S[k]["throughput"], 0.0006, f"{k} case vs csv throughput")
+close(at_eta(0.318, "per_usd"), ge["per_usd"], 0.006, "EXP07 part_a at fitted eta vs GPU-equal")
+
+SHARED = ("optimistic_overheads", "base", "gpu_equal_overheads")   # the readings that reach the support region
+order = ["optimistic_overheads", "base", "gpu_equal_overheads", "reference_alpha_high", "reference", "sober",
+         "reference_alpha_low", "as_measured_rtx_pro"]
+names = {"gpu_equal_overheads": "GPU-equal (headline)",
+         "reference_alpha_high": f"Reference, draft acceptance {ACC['reference_alpha_high']}",
+         "reference_alpha_low": f"Reference, draft acceptance {ACC['reference_alpha_low']}",
+         "reference": f"Reference (draft acceptance {S['reference'].get('alpha', '') or 'fitted'})"}
+names["reference"] = "Reference"
+rows = [("HGX B300", "b300", None)] + [(names.get(k, SETTING_NAMES[k]), "set", k) for k in order] + \
+       [("GPU-equal, launch-day kernels", "launch", None)]
+
 apply()
-fig, ax = plt.subplots(figsize=(17, 6.4))
-X0, X1, Y0, Y1 = 0.0, 0.97, 0.2, 2.0
-ax.add_patch(Rectangle((0.5, 1.5), X1 - 0.5, Y1 - 1.5, color="#fbe3e2", lw=0, zorder=0))
-ax.plot([0.5, 0.5, X1], [Y1, 1.5, 1.5], color=RED, lw=2.4, ls=(0, (5, 3)), zorder=1)
-ax.text(0.006, 1.97, "Shaded: support bar, ≥ 1.5× per purchase $\nand ≥ 0.5× throughput", color=RED, fontsize=24,
-        ha="left", va="top")
-ax.axhline(1.0, color=INK2, lw=2.0, zorder=1)
-ax.text(0.006, 1.02, "parity", color=INK2, fontsize=24, ha="left", va="bottom")
-
-ax.text(0.006, 1.62, "Hollow: same speed-up given to both sides", color=BLUE, fontsize=24, ha="left",
-        va="center")
-
-# launch-day range (EXP07): red segment
-(lx0, ly0), (lx1, ly1) = launch
-ax.plot([lx0, lx1], [ly0, ly1], color=RED, lw=6, solid_capstyle="round", zorder=2)
-ax.text(0.006, 0.56, f"At launch\n(attention software)\n{ly0:.2f}–{ly1:.2f}×", color=RED, fontsize=24,
-        ha="left", va="bottom", linespacing=1.0)
-
-# shared-error reading of the headline setting
-ax.annotate("", (ge["symmetric_throughput"], ge["symmetric_per_usd"]), (ge["throughput"], ge["per_usd"]),
-            arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=2.2, mutation_scale=26, shrinkA=14, shrinkB=16,
-                            connectionstyle="arc3,rad=-0.35"), zorder=3)
-ax.scatter([ge["symmetric_throughput"]], [ge["symmetric_per_usd"]], s=420, facecolors=SURFACE, edgecolors=BLUE,
-           linewidths=3.5, zorder=4)
-ax.annotate(f"GPU-equal: {ge['symmetric_per_usd']:.2f}× at {ge['symmetric_throughput']:.2f}×",
-            (ge["symmetric_throughput"], ge["symmetric_per_usd"]), xytext=(0.635, 1.40), ha="left", va="center",
-            fontsize=24, color=BLUE, linespacing=1.0,
-            arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.3, shrinkA=4, shrinkB=12), zorder=6)
-
-# shared-error readings of the design case and optimistic settings (the only other readings inside the support region):
-# full-size hollow markers at their real throughput, labels on leader lines (review r1 visual 15).
-for k, name, xy in (("base", "Design case", (0.635, 1.70)), ("optimistic_overheads", "Optimistic", (0.635, 1.90))):
-    r = S[k]
-    ax.scatter([r["symmetric_throughput"]], [r["symmetric_per_usd"]], s=420, facecolors=SURFACE, edgecolors=BLUE,
-               linewidths=3.5, zorder=4)
-    ax.annotate(f"{name}: {r['symmetric_per_usd']:.2f}× at {r['symmetric_throughput']:.2f}×",
-                (r["symmetric_throughput"], r["symmetric_per_usd"]), xytext=xy, ha="left", va="center", fontsize=24,
-                color=BLUE, arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.3, shrinkA=4, shrinkB=12), zorder=6)
-
-# settings (as fitted)
-others = [k for k in SETTING_NAMES if k != "gpu_equal_overheads"]
-ax.scatter([S[k]["throughput"] for k in others], [S[k]["per_usd"] for k in others], s=200, color=BLUE_L,
-           edgecolors=BLUE, linewidths=1.8, zorder=3)
-ax.scatter([ge["throughput"]], [ge["per_usd"]], s=520, color=BLUE, edgecolors=SURFACE, linewidths=2.5, zorder=5)
-ax.annotate(f"GPU-equal (headline):\n{ge['per_usd']:.2f}× at {ge['throughput']:.2f}×",
-            (ge["throughput"], ge["per_usd"]), xytext=(0.30, 1.33), color=BLUE, fontsize=26, fontweight="bold",
-            ha="right", va="center", arrowprops=dict(arrowstyle="-", color=BLUE, lw=1.4, shrinkA=4, shrinkB=12))
-
-lab = {  # setting -> (text x, text y, ha)
-    "optimistic_overheads": (0.44, 1.235, "left"),
-    "base": (0.44, 1.10, "left"),
-    "reference": (0.44, 0.92, "left"),
-    "sober": (0.44, 0.76, "left"),
-    "reference_alpha_low": (0.44, 0.60, "left"),
-    "as_measured_rtx_pro": (0.185, 0.31, "left"),
-}
-for k, (tx, ty, ha) in lab.items():
-    r = S[k]
-    name = SETTING_NAMES[k]
-    if k == "base":
-        name = f"Design case {r['per_usd']:.2f}×"
-    elif k == "reference":  # draft-acceptance variants are on the REFERENCE setting (review r1 accuracy 7)
-        hi = S["reference_alpha_high"]
-        name = f"Reference {r['per_usd']:.2f}× (draft acceptance {ACC['reference_alpha_high']}: {hi['per_usd']:.2f}×)"
-    elif k == "reference_alpha_low":
-        name = f"Reference, draft acceptance {ACC['reference_alpha_low']}: {r['per_usd']:.2f}×"
-    else:
-        name = f"{name} {r['per_usd']:.2f}×"
-    ax.annotate(name, (r["throughput"], r["per_usd"]), xytext=(tx, ty), ha=ha, va="center", fontsize=24, color=INK2,
-                arrowprops=dict(arrowstyle="-", color=MUTED, lw=1.2, shrinkA=4, shrinkB=9),
-                bbox=dict(fc="#FBFBF8", ec="none", pad=1))
-
-ax.set_xlim(X0, X1)
-ax.set_ylim(Y0, Y1)
-ax.set_xticks([0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], ["0"] + [f"{v / 10:.1f}×" for v in range(1, 10)])
-ax.set_yticks([0.5, 1.0, 1.5, 2.0], ["0.5×", "1.0×", "1.5×", "2.0×"])
-ax.set_xlabel("Throughput per box (same 10U, 14 kW), chassis ÷ HGX B300")
-ax.set_ylabel("Tokens/s per purchase $,\nchassis ÷ HGX B300")
-save(fig, "fig_headline_scatter")
+fig, axes = plt.subplots(1, 2, figsize=(18, 8.0), sharey=True, gridspec_kw=dict(wspace=0.08))
+H = 0.38
+BB = dict(fc=SURFACE, ec="none", pad=0.3)
+for ax, (metric, B, key, skey, lkey, title, bar_x) in zip(axes, (
+        ("usd", B_USD, "per_usd", "symmetric_per_usd", "per_usd", "Thousand tokens/s per $1M purchase price", 1.5),
+        ("tok", B_TOK / 1e3, "throughput", "symmetric_throughput", "throughput", "Thousand tokens/s per box", 0.5))):
+    ax.grid(axis="x", color=GRID, lw=1, zorder=0)
+    vmax = 0
+    for y, (name, kind, k) in enumerate(rows):
+        if kind == "b300":
+            ax.barh(y, B, H * 2 * 0.9, color=ORANGE, zorder=3)
+            ax.text(B * 1.02 + 0.5, y, f"{B:.0f}", va="center", ha="left", fontsize=24, color=INK, bbox=BB, zorder=5)
+            vmax = max(vmax, B)
+            continue
+        if kind == "launch":
+            lo, hi = (B * at_eta(e, lkey) for e in (0.078, 0.201))
+            ax.barh(y, hi - lo, H * 2 * 0.9, left=lo, color=RED, alpha=0.85, zorder=3)
+            ax.text(hi + B * 0.02, y, f"{lo / B:.2f}–{hi / B:.2f}×", va="center", ha="left", fontsize=24,
+                    color=RED, bbox=BB, zorder=5)
+            continue
+        r = S[k]
+        two = k in SHARED
+        fit = B * r[key]
+        yf = y - H / 2 if two else y
+        hd = k == "gpu_equal_overheads"
+        ax.barh(yf, fit, H * 0.92 if two else H * 2 * 0.9, color=BLUE if hd else BLUE_L, edgecolor=BLUE, lw=1.6,
+                zorder=3)
+        ax.text(fit + B * 0.02, yf - (0.06 if two else 0), f"{r[key]:.2f}×", va="center", ha="left", fontsize=24, color=INK,
+                weight="bold" if hd else "normal", bbox=BB, zorder=5)
+        vmax = max(vmax, fit)
+        if two:
+            sh = B * r[skey]
+            ax.barh(y + H / 2, sh, H * 0.92, color=SURFACE, edgecolor=BLUE, hatch="//", lw=2.2, zorder=3)
+            ax.text(sh + B * 0.02, y + H / 2 + 0.05, f"{r[skey]:.2f}×", va="center", ha="left", fontsize=24, color=BLUE,
+                    bbox=BB, zorder=5)
+            vmax = max(vmax, sh)
+    ax.axvline(B * bar_x, color=RED, lw=2.4, ls=(0, (5, 3)), zorder=4)
+    ax.text(B * bar_x, -0.78, f"support bar {bar_x:g} × B300", color=RED, fontsize=24, ha="center", va="center",
+            bbox=BB, zorder=6)
+    ax.set_xlim(0, max(vmax, B * bar_x) * 1.25)
+    ax.set_xlabel(title, fontsize=26)
+    ax.tick_params(axis="y", length=0)
+axes[0].set_yticks(range(len(rows)), [r[0] for r in rows])
+axes[0].tick_params(axis="y", labelsize=24, labelcolor=INK)
+for t, (_, kind, k) in zip(axes[0].get_yticklabels(), rows):
+    t.set_color({"b300": ORANGE, "launch": RED}.get(kind, INK))
+    if k == "gpu_equal_overheads":
+        t.set_fontweight("bold")
+axes[0].set_ylim(len(rows) - 0.5, -1.05)
+axes[1].spines["left"].set_visible(False)
+handles = [Rectangle((0, 0), 1, 1, fc=BLUE_L, ec=BLUE, label="Chassis, as fitted"),
+           Rectangle((0, 0), 1, 1, fc=SURFACE, ec=BLUE, hatch="//", label="Chassis, shared speed-up"),
+           Rectangle((0, 0), 1, 1, fc=RED, alpha=0.85, label="Launch-day range")]
+fig.legend(handles=handles, loc="upper right", ncol=3, fontsize=24, bbox_to_anchor=(0.995, 1.0), handlelength=1.4,
+           columnspacing=1.4)
+fig.text(0.005, 0.985, "Labels: chassis ÷ HGX B300", ha="left", va="top", fontsize=24, color=INK2)
+fig.subplots_adjust(left=0.3, right=0.99, top=0.88, bottom=0.12)
+save(fig, "fig_headline_scatter", tight=False)

@@ -290,10 +290,14 @@ ratio of 1.025; coding: 15,025 / 19,044 (0.789, ÷ seed 0.888), applied **0.91**
 (−14 % to −17 %) and come within 8–11 % on coding. Reading until diagnosed (same method caveat as part 1): **HBM3E, 8–9 chips,
 0.93–0.95 as modelled; 0.81–0.91 on Qwen3 under replayed traffic; the full mesh is not shown to beat the torus.** Compute ≈ 0.3 CPU-h.
 
-## Correction to both replay results (2026-12-13 23:18 PT, EXP70) — read this instead of the "applied" numbers above
-`experiments/EXP70_hbm3e_traffic_factor_diagnosis.md`: (1) the torus table replayed here is identical to the EXP45 HBM3E seed's
-(no drafts in the table, so 330 against 380 FLOP/byte changes nothing); (2) "applied" divided by the HBM4 seed's traffic factor
-where the B300's belongs. Re-based on EXP47's B300 factors: **torus 0.87 chat / 0.91 coding, mesh 0.91 / 0.96**; with drafts in
-the replay tables on both sides [sim]: **torus 0.94 / 0.94–0.97, mesh 1.00 / 0.98–1.04** (Qwen3, GPU-favourable reference).
-Against Amendment 4's rule: torus in between on chat (−7.5 %) and supported on coding (−3.6 %); mesh refuted on chat by 0.9
-points (−10.9 %) on the no-draft basis; supported for both designs on chat with drafts in the tables. The HBM3E-over-HBM4 ranking stands.
+## Correction to both replay results (2026-12-13 23:28 PT, EXP70 after its fresh review) — read this instead of the "applied" numbers above
+`experiments/EXP70_hbm3e_traffic_factor_diagnosis.md` ("After the fresh review"): (1) the torus table replayed here equals the
+EXP45 HBM3E seed's below batch 1,416 (no drafts in the table, so 330 against 380 FLOP/byte changes nothing that is reached);
+(2) "applied" divided by the HBM4 seed's traffic factor where the B300's belongs, and used the 8k / 1k ratio with the
+busiest-group term on where the window-length ratio with the term off belongs. Corrected, Qwen3, GPU-favourable reference:
+share of the modelled ratio kept under traffic 0.89–0.98 on tables without drafts, 0.98–1.0 with drafts in the tables; per
+four-year $ against the B300 **torus 0.76–0.81 chat / 0.94–1.00 coding, mesh 0.78–0.86 / 0.99–1.08** (chat is low because of
+its short requests: steady at chat lengths is 0.82 / 0.88, not 0.945 / 1.025). Against Amendment 4's rule (share kept): torus
+in between on chat (−7.5 %, AISim B300 basis) and supported on coding (−3.6 %); mesh refuted on chat by 0.9 points (−10.9 %) on the
+no-draft AISim-B300 basis, in between on the table basis (−5.5 %); with drafts in the tables both are supported on chat (−1 to −2 %).
+HBM3E's lead over HBM4 rests on coding and the four-workload score; on Qwen3 chat they tie.

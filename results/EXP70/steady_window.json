@@ -1,0 +1,20 @@
+{
+ "hbm3e_torus9_330|8k1k|term_on": 0.9451220090437839,
+ "hbm3e_torus9_330|bltraceA|term_on": 0.8057972527539116,
+ "hbm3e_torus9_330|blcoder|term_on": 0.9385795796177091,
+ "hbm3e_mesh8_330|8k1k|term_on": 1.0245734314429804,
+ "hbm3e_mesh8_330|bltraceA|term_on": 0.8531360546401614,
+ "hbm3e_mesh8_330|blcoder|term_on": 1.0034591127283132,
+ "hbm4_torus9_210|8k1k|term_on": 0.8629619806711892,
+ "hbm4_torus9_210|bltraceA|term_on": 0.8073123892680074,
+ "hbm4_torus9_210|blcoder|term_on": 0.8231797215912992,
+ "hbm3e_torus9_330|8k1k|term_off": 0.9906493051426697,
+ "hbm3e_torus9_330|bltraceA|term_off": 0.8206663698054283,
+ "hbm3e_torus9_330|blcoder|term_off": 0.9752653916504864,
+ "hbm3e_mesh8_330|8k1k|term_off": 1.1012115312525061,
+ "hbm3e_mesh8_330|bltraceA|term_off": 0.8763553638451219,
+ "hbm3e_mesh8_330|blcoder|term_off": 1.060184042002501,
+ "hbm4_torus9_210|8k1k|term_off": 0.9163813793991015,
+ "hbm4_torus9_210|bltraceA|term_off": 0.8138146085956058,
+ "hbm4_torus9_210|blcoder|term_off": 0.8637335049272514
+}

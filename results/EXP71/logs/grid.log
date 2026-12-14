@@ -1,3 +1,13 @@
 as_is todo 4096 done 0
 as_is 0
 as_is 500
+as_is 1000
+as_is 1500
+as_is 2000
+as_is 2500
+as_is 3000
+as_is 3500
+as_is 4000
+cpuless todo 4096 done 0
+cpuless 0
+cpuless 500

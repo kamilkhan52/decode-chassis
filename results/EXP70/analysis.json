@@ -189,5 +189,74 @@
    "applied_qwen3": 0.8571390299084822,
    "applied_basis": "AISim chassis, predicted B300 (its AISim cell is capacity-bound)"
   }
- }
+ },
+ "applied_window_lengths_after_review": {
+  "hbm3e_torus9_330|bltraceA": {
+   "steady_window_term_off": 0.8206663698054283,
+   "retained_no_drafts_exp47_basis": 0.924737722348603,
+   "retained_no_drafts_table_basis": 0.9814724280457657,
+   "applied_no_drafts_exp47_basis": 0.7589011496219681,
+   "applied_no_drafts_table_basis": 0.805461414588438,
+   "retained_drafts_table_basis": 0.990739305901706,
+   "applied_drafts": 0.8130664295979028,
+   "drafts_basis": "AISim both sides, table B300"
+  },
+  "hbm3e_torus9_330|blcoder": {
+   "steady_window_term_off": 0.9752653916504864,
+   "retained_no_drafts_exp47_basis": 0.9641676967705193,
+   "retained_no_drafts_table_basis": 0.9641676967705193,
+   "applied_no_drafts_exp47_basis": 0.9403193864076479,
+   "applied_no_drafts_table_basis": 0.9403193864076479,
+   "retained_drafts_table_basis": 0.9992301371237572,
+   "retained_drafts_upper": 1.0294927269660703,
+   "retained_drafts_unqualified_b300": 0.9567281549250498,
+   "applied_drafts": 0.9745145710309703,
+   "applied_drafts_upper": 1.0040286275658918,
+   "drafts_basis": "predictor both sides (central); AISim chassis / predicted B300 (upper); B300 AISim cell unqualified"
+  },
+  "hbm3e_mesh8_330|bltraceA": {
+   "steady_window_term_off": 0.8763553638451219,
+   "retained_no_drafts_exp47_basis": 0.890713868904435,
+   "retained_no_drafts_table_basis": 0.9453611358985073,
+   "applied_no_drafts_exp47_basis": 0.7805818766656424,
+   "applied_no_drafts_table_basis": 0.8284723022153742,
+   "retained_drafts_table_basis": 0.9758980222712311,
+   "applied_drafts": 0.8552334663832396,
+   "drafts_basis": "AISim both sides, table B300"
+  },
+  "hbm3e_mesh8_330|blcoder": {
+   "steady_window_term_off": 1.060184042002501,
+   "retained_no_drafts_exp47_basis": 0.9329875083285556,
+   "retained_no_drafts_table_basis": 0.9329875083285556,
+   "applied_no_drafts_exp47_basis": 0.9891384677176102,
+   "applied_no_drafts_table_basis": 0.9891384677176102,
+   "retained_drafts_table_basis": 0.990738564813097,
+   "retained_drafts_upper": 1.0141874937736661,
+   "retained_drafts_unqualified_b300": 0.9425046960026936,
+   "applied_drafts": 1.050365216211306,
+   "applied_drafts_upper": 1.0752253964973517,
+   "drafts_basis": "predictor both sides (central); AISim chassis / predicted B300 (upper); B300 AISim cell unqualified"
+  }
+ },
+ "steady_window": {
+  "hbm3e_torus9_330|8k1k|term_on": 0.9451220090437839,
+  "hbm3e_torus9_330|bltraceA|term_on": 0.8057972527539116,
+  "hbm3e_torus9_330|blcoder|term_on": 0.9385795796177091,
+  "hbm3e_mesh8_330|8k1k|term_on": 1.0245734314429804,
+  "hbm3e_mesh8_330|bltraceA|term_on": 0.8531360546401614,
+  "hbm3e_mesh8_330|blcoder|term_on": 1.0034591127283132,
+  "hbm4_torus9_210|8k1k|term_on": 0.8629619806711892,
+  "hbm4_torus9_210|bltraceA|term_on": 0.8073123892680074,
+  "hbm4_torus9_210|blcoder|term_on": 0.8231797215912992,
+  "hbm3e_torus9_330|8k1k|term_off": 0.9906493051426697,
+  "hbm3e_torus9_330|bltraceA|term_off": 0.8206663698054283,
+  "hbm3e_torus9_330|blcoder|term_off": 0.9752653916504864,
+  "hbm3e_mesh8_330|8k1k|term_off": 1.1012115312525061,
+  "hbm3e_mesh8_330|bltraceA|term_off": 0.8763553638451219,
+  "hbm3e_mesh8_330|blcoder|term_off": 1.060184042002501,
+  "hbm4_torus9_210|8k1k|term_off": 0.9163813793991015,
+  "hbm4_torus9_210|bltraceA|term_off": 0.8138146085956058,
+  "hbm4_torus9_210|blcoder|term_off": 0.8637335049272514
+ },
+ "note": "After the fresh review (results/EXP70/review_2026-12-13.md): the 'applied_*' fields under 'rebased' and 'with_drafts_vs_b300' use the 8k/1k ratio with the busiest-group term on and are superseded by 'applied_window_lengths_after_review'."
 }

@@ -138,3 +138,54 @@ sides; imbalance between replicas is not modelled. (d) Concurrency is bisected t
 (e) Qwen3 only; the torus table without drafts equals the EXP45 HBM3E seed's, so its Llama and R1 replays (EXP51, EXP43–44) stand
 unchanged; the mesh has no Llama or R1 replay.
 Compute: about 0.25 CPU-h in all, 0 GPU.
+
+## After the fresh review (2026-12-13 23:28 PT; fresh Opus 5.5, `results/EXP70/review_2026-12-13.md`): stands with changes — this section replaces "Reading"
+The diagnosis stands (wrong partner factor in EXP69; the torus replay repeated EXP45; the predictor; factors close with drafts).
+The absolute "applied" Qwen3 numbers in Part 1's table and in "Reading" do not: they are superseded here. All nine findings applied.
+
+1. **(blocking, applied) The steady base was wrong in two ways.** (a) The v5.8 ratio contains the evaluator's busiest-group
+   charge (`SERVING_TERM`, chassis side), which AISim's factor charges again (double counting, as ruled in the EXP45 review);
+   Part 1 item 2 should read "the busiest-group serving term but no length or traffic factor". (b) The factors are measured at
+   each window's lengths, so the steady ratio must be too. Steady Qwen3 ratios with the term off, at window lengths
+   (`results/EXP70/steady_window.json`, recomputed here and equal to the reviewer's): torus **0.821 chat / 0.975 coding**
+   (8k / 1k: 0.991), mesh **0.876 / 1.060** (1.101). The chat window's short requests (2.2k in / 0.4k out) cost the chassis
+   17–20 % against 8k / 1k in the steady model itself; that is not a traffic effect.
+2. **What traffic itself costs: share of the modelled ratio kept (design factor ÷ B300 factor), no steady base needed.**
+
+| Design | Chat, tables without drafts (AISim B300 / table B300) | Coding, without drafts | Chat, drafts in tables [sim both sides, table B300] | Coding, drafts in tables [predictor both sides; upper: sim chassis ÷ predicted B300] |
+|---|---|---|---|---|
+| HBM3E torus of 9 | 0.925 / 0.981 | 0.964 | 0.991 | 0.999 (to 1.03) |
+| HBM3E full mesh of 8 | 0.891 / 0.945 | 0.933 | 0.976 | 0.991 (to 1.01) |
+
+   Like for like on the table B300, drafts in the tables add about 1–3 points on chat (0.981 → 0.991, 0.945 → 0.976) and
+   3–6 on coding; the AISim-native B300 basis (0.836 on chat) has no with-drafts run, so the larger jump from 0.925 mixes a change
+   of basis with the drafts (finding 2). If the unqualified B300 coding cell were used: 0.957 and 0.943.
+3. **Qwen3 under replayed traffic, per four-year $, B300 = 1 (GPU-favourable reference; steady at window lengths, term off):**
+
+| Design | Chat, no-draft tables (AISim B300 / table B300) | Coding, no-draft tables | Chat, drafts in tables | Coding, drafts in tables |
+|---|---|---|---|---|
+| HBM3E torus of 9, 330 | 0.76 / 0.80 | 0.94 | 0.81 | 0.97–1.00 |
+| HBM3E full mesh of 8, 330 | 0.78 / 0.83 | 0.99 | 0.86 | 1.05–1.08 |
+
+   **Quote: HBM3E, 8–9 chips: 0.93–0.95 as modelled over four workloads; on replayed Qwen3 traffic 0.76–0.86 chat and
+   0.94–1.08 coding; traffic itself takes 0–11 % (0–2 % on chat with drafts in the tables), the rest of the chat shortfall is its
+   short requests.** The EXP69 note's "0.81–0.91" and this note's earlier "0.87–0.97 / 0.91–1.04" are both withdrawn.
+4. (minor, applied) Ranking: on coding the HBM4 torus's with-drafts factor is 3.6 % below the HBM3E torus's (0.916 against
+   0.950; its trace cell stops at the time-to-first-token limit, not the speed limit), on chat 1.4 % above. At chat lengths the
+   modelled Qwen3 ratios tie (HBM4 torus 0.814, HBM3E torus 0.821, term off), so **HBM3E's lead rests on coding (0.975 against
+   0.864) and on the four-workload score (0.93 against 0.79), not on chat.**
+5. (minor, applied) Counting rule for Part 3: the B300 coding cell is excluded by the standing qualification rule (steady share
+   0.468 < 0.5), not by "not speed-limited"; the HBM4 coding trace cell is also not speed-limited (26.1 ms) but qualifies (0.588).
+   With the unqualified cell included the HBM3E coding ratios are within 0.042 and 0.048 of the predictor and HBM4 misses by 0.083.
+6. (minor, applied) "Reading" item 5 compared goodput with a per-dollar gain. The mesh costs 0.909× the torus, so with drafts in
+   the tables its AISim goodput per dollar on mean lengths is about +22 % (chat) and +17 % (coding) over the torus forced to one
+   replica (the model lets the torus split into three replicas with drafts and then gives the mesh +8 %). Not comparable; dropped.
+7. (minor, applied) The torus table equals the EXP45 seed's **below batch 1,416**; rows at or above it differ by up to 0.75 %
+   and are never reached (concurrency ≤ 928).
+8. (minor, applied) Part 2 wording: AISim lies strictly between the two group variants in 8 of 10 cells (the other two outside
+   by ≤ 0.001). KV time per group alone does not order the systems (the B300 at 12.8 µs loses like HBM3E at 19.0 because its
+   batch is larger); what orders them is the KV share of the step together with the excess per group. The rank order of
+   predicted and replayed factors is identical within each window (correlation 0.998 chat, 0.984 coding).
+9. (minor, applied) The B300 tables of Parts 2b and 3 are scaled ×1.546 (EXP47's table: ×1.231); at ×1.33 the predictor gives
+   0.919 against 0.922 with drafts and 0.804 against 0.815 without.
+Numbers: `results/EXP70/analysis.json` → `applied_window_lengths_after_review`.

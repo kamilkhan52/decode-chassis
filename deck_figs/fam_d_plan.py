@@ -266,24 +266,36 @@ def parse_plan():
             cur["items"][-1]["text"] += " " + line.strip()   # continuation lines of the item
     # every "Kamil's directions" section (6 Dec deck comments K1-K3 sit above the 5 Dec G1-G5); show G first, then K
     gs = [s for s in sections if s["head"].startswith("Kamil's directions")]
+    # r37 (accuracy A M8): the 13 Dec directions are a numbered list without checkboxes. Read each "N. **title**" item
+    # with its indented lines; an item counts as done only when its own text says "Done 20.." or carries "[x]".
+    dec13 = []
+    sec = next((s for s in sections if s["head"].startswith("Kamil's directions, 2026-12-13")), None)
+    if sec is not None:
+        body = src[src.index("## " + sec["head"]):]
+        body = body[len("## " + sec["head"]):]
+        body = body[:body.index("\n## ")] if "\n## " in body else body
+        for m in re.finditer(r"^(\d+)\. \*\*(.+?)\*\*(.*?)(?=^\d+\. \*\*|\Z)", body, re.M | re.S):
+            txt = m.group(2) + m.group(3)
+            dec13.append(dict(num=int(m.group(1)), name=m.group(2), text=txt,
+                              done=bool(re.search(r"\bDone 20\d\d|\[x\]", txt))))
     g = dict(items=sorted([it for s in gs for it in s["items"]], key=lambda it: it["name"][0] != "G"))
     phases = []
     for key, short in PHASE_NAMES.items():
         s = next(s for s in sections if s["head"].startswith(key))
         phases.append((short, s["items"]))
-    return g["items"], phases
+    return g["items"], phases, dec13
 
 
 def fig_plan():
-    gitems, phases = parse_plan()
+    gitems, phases, dec13 = parse_plan()
     assert gitems and all(re.match(r"[GK]\d", it["name"]) for it in gitems), [it["name"] for it in gitems]
     apply()
-    fig = plt.figure(figsize=(17, 6.8))
-    # top strip: Kamil's directions as chips, two rows
+    fig = plt.figure(figsize=(17, 7.6))
+    # top strip: Kamil's directions as chips (5-6 Dec rows, then a 13 Dec row)
     from matplotlib.patches import FancyBboxPatch
-    axg = fig.add_axes([0.0, 0.57, 1.0, 0.43])
+    axg = fig.add_axes([0.0, 0.49, 1.0, 0.51])
     axg.set_xlim(0, 1700)
-    axg.set_ylim(300, 0)
+    axg.set_ylim(388, 0)
     axg.axis("off")
     # plain words, no codes (r1_visual 35); in plan order. G1b's outcome (EXP22: fails the robustness test)
     # is asserted from the plan line so the chip cannot outlive the result.
@@ -324,7 +336,8 @@ def fig_plan():
     rend = fig.canvas.get_renderer()
     for k, it in enumerate(gitems):
         nm = short[it["name"][:3]]  # fails loudly on a new direction: add its plain name
-        t = axg.text(0, y, ("✓ " if it["done"] else "○ ") + nm, fontsize=24, va="center",
+        mark = ("✗ " if it["name"][:3] in lost else "✓ ") if it["done"] else "○ "   # r37 visual B m1: ✗ on failed
+        t = axg.text(0, y, mark + nm, fontsize=24, va="center",
                      color="white" if it["done"] else INK, weight="bold" if it["done"] else "normal", zorder=3)
         w = t.get_window_extent(rend).width / fig.dpi * 100 + 28   # measured text width in slide px + padding
         if x + w > 1690:
@@ -335,8 +348,33 @@ def fig_plan():
                                      edgecolor=c if it["done"] else BLUE, lw=2.4, zorder=2))
         x += w + 14
     assert y <= 45 + 216, "G strip needs a fifth row"
+    # 13 Dec directions: one row of tiles under a divider. Plain names keyed on the start of each item's bold title
+    # (fails loudly on a new item). Item 3, the bottleneck slide and video scene, is deck and video work in the attended
+    # session, not a research study, so it gets no tile (Plan: "do not duplicate").
+    short13 = {"CXL Type-3 near-memory": "CPU-less CXL near-memory chassis", "Packaging and space model": "packaging and space model"}
+    skip13 = ("Bottleneck analysis slide",)
+    y13 = y + 88
+    axg.plot([10, 1690], [y13 - 44, y13 - 44], color=LIGHT, lw=1.5)
+    axg.text(10, y13, "13 Dec:", fontsize=26, weight="bold", color=INK, va="center")
+    x = 235
+    tiles13 = []
+    for it in dec13:
+        if it["name"].startswith(skip13):
+            continue
+        key = next(k for k in short13 if it["name"].startswith(k))
+        nm = short13[key]
+        t = axg.text(0, y13, ("✓ " if it["done"] else "○ ") + nm, fontsize=24, va="center",
+                     color="white" if it["done"] else INK, weight="bold" if it["done"] else "normal", zorder=3)
+        w = t.get_window_extent(rend).width / fig.dpi * 100 + 28
+        t.set_position((x + 14, y13))
+        c = BLUE if it["done"] else "white"
+        axg.add_patch(FancyBboxPatch((x, y13 - 28), w, 56, boxstyle="round,pad=0,rounding_size=10", facecolor=c,
+                                     edgecolor=BLUE, lw=2.4, zorder=2))
+        x += w + 14
+        tiles13.append((nm, it["done"]))
+    assert len(tiles13) == 2 and x <= 1690, tiles13
     # phase bars
-    ax = fig.add_axes([0.23, 0.02, 0.72, 0.53])
+    ax = fig.add_axes([0.23, 0.02, 0.72, 0.46])
     n = len(phases)
     for i, (name, items) in enumerate(phases):
         done = sum(it["done"] for it in items)
@@ -356,7 +394,7 @@ def fig_plan():
     for sp in ("left", "bottom"):
         ax.spines[sp].set_visible(False)
     save(fig, "fig_plan", tight=False)
-    return dict(g=[(it["name"][:4], it["done"]) for it in gitems],
+    return dict(g=[(it["name"][:4], it["done"]) for it in gitems], dec13=tiles13,
                 phases=[(p[0], sum(i["done"] for i in p[1]), len(p[1])) for p in phases])
 
 
@@ -394,8 +432,8 @@ def fig_operations():
 
     apply()
     fig, ax = canvas(1700, 616)
-    box(ax, 10, 170, 300, 250, INK2, "Watchdog",
-        f"launchd, every\n{every} min; keeps one\nsession per lane;\nkills past {killed} h", title_color=INK,
+    box(ax, 10, 145, 300, 300, INK2, "Watchdog",            # r37 visual B m20: taller, text wrapped a word earlier
+        f"launchd, every\n{every} min; keeps\none session per\nlane; kills past\n{killed} h", title_color=INK,
         body_size=24)
     box(ax, 390, 20, 520, 255, BLUE, "Research lane",
         "Claude Opus 5.5, nightly\n23:00–05:00 PT, Claude only\n(since 10 Dec); one 2–4 h\nwork unit per session",

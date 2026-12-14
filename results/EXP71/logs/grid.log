@@ -11,3 +11,16 @@ as_is 4000
 cpuless todo 4096 done 0
 cpuless 0
 cpuless 500
+cpuless 1000
+cpuless 1500
+cpuless 2000
+cpuless 2500
+cpuless 3000
+cpuless 3500
+cpuless 4000
+cpuless_cxl todo 4096 done 0
+cpuless_cxl 0
+cpuless_cxl 500
+cpuless_cxl 1000
+cpuless_cxl 1500
+cpuless_cxl 2000

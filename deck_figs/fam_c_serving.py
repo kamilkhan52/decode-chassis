@@ -15,7 +15,7 @@ Usage: cd deck_figs && python3 -B fam_c_serving.py
 """
 import json
 
-from style import apply, save, BLUE, VIOLET, INK, INK2, MUTED, GRID, LIGHT, SURFACE, RES
+from style import apply, save, BLUE, ORANGE, VIOLET, INK, INK2, MUTED, GRID, LIGHT, SURFACE, RES
 import matplotlib.pyplot as plt
 
 TR = [("conv", "Mooncake\nchat"), ("tool", "Mooncake\ntools"), ("bltraceA", "Bailian\nchat"), ("blcoder", "Bailian\ncoding")]
@@ -52,41 +52,52 @@ assert round(q_l4l["bltraceA"][1], 3) == 0.829 and not q_ok["bltraceA"][1]      
 # R1 replays: the B300 (attention data parallelism) waits for its busiest attention group; the chassis table uses the
 # mean context, so only the B300 is charged for uneven groups (review r1 accuracy 5). Not like for like.
 # Qwen3-235B is drawn by fig_qwen_replay (family E) since round 1; this figure is DeepSeek-R1 only.
+#
+# Drawn in real units since 14 Dec 2026 (Kamil's "No ratio axes" rule): each system's own factor (goodput on the trace as
+# a % of its own steady-state goodput) as side-by-side bars, the B300 bar drawn; the serving adjustment (chassis factor ÷
+# B300 factor) only as the label on each chassis bar.
+fac = {"conv": (e13["conv"]["factor_gpu"], e13["conv"]["factor_chassis"], e13["conv"]["custom_v4"]["factor"]),
+       "tool": (e13["tool"]["factor_gpu"], e13["tool"]["factor_chassis"], e13["tool"]["custom_v4"]["factor"])}
+for k in ("bltraceA", "blcoder"):
+    f = e15[k]["factors"]
+    fac[k] = (f["gpu"], f["gddr7_exp10_r1"], f["custom_v4_r1"])
+for k, _ in TR:                                   # factors reproduce the adjustments read above
+    assert abs(fac[k][1] / fac[k][0] - r1[k][0]) < 0.0006 and abs(fac[k][2] / fac[k][0] - r1[k][1]) < 0.0006, k
+for k in ("conv", "tool"):
+    assert abs(e13[k]["chassis_trace"] / e13[k]["chassis_steady"] - fac[k][1]) < 1e-9
+    assert abs(e13[k]["gpu_trace"] / e13[k]["gpu_steady"] - fac[k][0]) < 1e-9
+
 apply()
-fig, ax = plt.subplots(figsize=(12, 5.8))
-ax.axhspan(0.9, 1.1, color="#e9eef7", zorder=0)
-ax.axhline(1.0, color=INK2, lw=1.8, zorder=1)
+fig, ax = plt.subplots(figsize=(12, 6.6))
 ax.grid(axis="y", color=GRID, lw=1, zorder=0)
-DX = 0.17
+W = 0.27
 xs_r1 = [0, 1, 2.3, 3.3]
 for xi, (k, _) in zip(xs_r1, TR):
-    for j, col in enumerate((BLUE, VIOLET)):
-        ax.scatter(xi + (j * 2 - 1) * DX, r1[k][j], s=340, color=col, edgecolors=SURFACE, linewidths=2, zorder=4)
+    g, c1, c2 = (100 * v for v in fac[k])
+    ax.bar(xi - W, g, W * 0.94, color=ORANGE, zorder=3)
+    ax.bar(xi, c1, W * 0.94, color=BLUE, zorder=3)
+    ax.bar(xi + W, c2, W * 0.94, color=VIOLET, zorder=3)
+    ax.text(xi, max(c1, c2) + 2, f"{r1[k][0]:.2f}×", ha="center", va="bottom", fontsize=24, color=BLUE, weight="bold", zorder=5)
+    ax.text(xi + W, max(c1, c2) + 13, f"{r1[k][1]:.2f}×", ha="center", va="bottom", fontsize=24, color=VIOLET,
+            weight="bold", zorder=5)
 import matplotlib.transforms as mtr
 ax.set_xticks(xs_r1, ["chat", "tools", "chat", "coding"], fontsize=25)
 tr = mtr.blended_transform_factory(ax.transData, ax.transAxes)
 for x0, name in ((0, "Mooncake"), (2.3, "Bailian")):     # trace family under each pair of ticks
-    ax.text(x0 + 0.5, -0.17, name, transform=tr, ha="center", va="top", fontsize=25, color=INK2)
-    ax.plot([x0 - 0.3, x0 + 1.3], [-0.155, -0.155], transform=tr, color=LIGHT, lw=1.5, clip_on=False)
-ax.set_xlim(-0.55, 3.85)
-ax.set_ylim(0.84, 1.2)
-ax.set_yticks([0.9, 1.0, 1.1, 1.2], ["0.9×", "1.0×", "1.1×", "1.2×"])
-ax.set_ylabel("Serving-adjusted ratio,\nchassis ÷ HGX B300", fontsize=27)
-# legend in one row above the panel (figure coordinates), not over the data
-lx = 0.13
-fig.text(lx, 0.95, "●", color=BLUE, fontsize=30, va="center", ha="left")
-fig.text(lx + 0.03, 0.95, "GDDR7 chassis", color=BLUE, fontsize=25, va="center", ha="left")
-fig.text(lx + 0.33, 0.95, "●", color=VIOLET, fontsize=30, va="center", ha="left")
-fig.text(lx + 0.36, 0.95, "custom die (earlier design)", color=VIOLET, fontsize=25, va="center", ha="left")
-ax.text(-0.5, 1.185, "B300 charged for uneven attention groups, chassis not", fontsize=24, color=INK2, va="top",
-        bbox=dict(fc="#FBFBF8", ec="none", pad=1), zorder=5)
-ax.text(-0.5, 0.855, "shaded: “no change” band 0.9–1.1 (preregistered)", fontsize=24, color=INK2, va="bottom",
-        bbox=dict(fc="#FBFBF8", ec="none", pad=1), zorder=5)
-# label the lowest and highest readings
-kv = [(r1[k][j], xi + (j * 2 - 1) * DX, (BLUE, VIOLET)[j]) for xi, (k, _) in zip(xs_r1, TR) for j in (0, 1)]
-for (v, x, col), side in ((min(kv), -1), (max(kv), 1)):   # r2 visual R2: min label left of its dot (violet dot sits right)
-    ax.text(x + side * 0.12, v, f"{v:.3f}", fontsize=24, color=col, ha="left" if side > 0 else "right", va="center",
-            bbox=dict(fc="#FBFBF8", ec="none", pad=1), zorder=5)
-fig.tight_layout(rect=(0, 0.0, 1, 0.95))
+    ax.text(x0 + 0.5, -0.15, name, transform=tr, ha="center", va="top", fontsize=25, color=INK2)
+    ax.plot([x0 - 0.4, x0 + 1.4], [-0.135, -0.135], transform=tr, color=LIGHT, lw=1.5, clip_on=False)
+ax.set_xlim(-0.6, 3.9)
+ax.set_ylim(0, 131)
+ax.set_yticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100"])
+ax.set_ylabel("Goodput on the trace,\n% of own steady state", fontsize=26, linespacing=1.05)
+handles = [plt.Rectangle((0, 0), 1, 1, fc=ORANGE, label="HGX B300"),
+           plt.Rectangle((0, 0), 1, 1, fc=BLUE, label="GDDR7 chassis"),
+           plt.Rectangle((0, 0), 1, 1, fc=VIOLET, label="custom die (earlier)")]
+fig.legend(handles=handles, loc="upper center", ncol=3, fontsize=24, frameon=False, handlelength=1.2,
+           columnspacing=1.0, handletextpad=0.4, bbox_to_anchor=(0.5, 1.0))
+fig.text(0.5, 0.885, "labels: chassis ÷ B300 · only the B300 is charged for uneven attention groups",
+         ha="center", va="center", fontsize=22, color=INK2)
+fig.tight_layout(rect=(0, 0.0, 1, 0.86))
 save(fig, "fig_serving", tight=False)
+print("factors %", {k: [round(100 * v, 1) for v in f] for k, f in fac.items()})
 print("R1", {k: [round(v, 3) for v in p] for k, p in r1.items()}, "min", min(allr1), "max", max(allr1))

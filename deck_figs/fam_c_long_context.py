@@ -1,5 +1,9 @@
 """fig_long_context (slide 18, long_context): DeepSeek-V3.2 with sparse attention, chassis ÷ HGX B300 vs input context.
 
+Drawn in real units since 14 Dec 2026 (Kamil's "No ratio axes" rule): grouped bars per context, HGX B300 (orange) and the
+chassis at GPU-equal overheads (blue), the reference setting as a dashed level on the chassis bar; y = thousand tokens/s
+per $1M of purchase price (left) or of four-year cost (right); chassis ÷ B300 ratios only as labels.
+
 Left panel: tokens/s per purchase $ (EXP08's metric), GPU-equal overheads and reference setting, 35 tok/s per user, plus
 the post-hoc launch-day attention reading at 128k (EXP08 summary_eta.json). Right panel: tokens/s per four-year $ of the
 same designs, computed here with the project's own four-year formula (tools/exp04_analyze.py: price + kW x PER_KW_4YR,
@@ -15,7 +19,7 @@ Usage: cd deck_figs && python3 -B fam_c_long_context.py
 import json
 import sys
 
-from style import (apply, save, BLUE, BLUE_L, RED, INK, INK2, MUTED, GRID, SURFACE, RES, REPO)
+from style import (apply, save, BLUE, BLUE_L, ORANGE, RED, INK, INK2, MUTED, GRID, SURFACE, RES, REPO)
 import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(REPO / "tools"))
@@ -38,6 +42,7 @@ def row(isl, st):
 
 
 purchase, thr, four = {}, {}, {}
+absP, absF, g_absP, g_absF = {}, {}, {}, {}
 for st in SET:
     purchase[st], thr[st], four[st] = [], [], []
     for isl in ISL:
@@ -49,6 +54,11 @@ for st in SET:
         purchase[st].append(r["per_usd"])
         thr[st].append(r["throughput"])
         four[st].append((b["tok_s"] / (b["price_usd"] + b["power_kw"] * PER_KW_4YR)) / (gpu / (gp + GPU_KW * PER_KW_4YR)))
+        # absolute values (tokens/s per $1M = thousand tokens/s per $1,000 x 1e3); "No ratio axes" rule, 14 Dec 2026
+        absP.setdefault(st, []).append(b["tok_s"] / b["price_usd"] * 1e6)
+        absF.setdefault(st, []).append(b["tok_s"] / (b["price_usd"] + b["power_kw"] * PER_KW_4YR) * 1e6)
+        g_absP[isl] = gpu / gp * 1e6
+        g_absF[isl] = gpu / (gp + GPU_KW * PER_KW_4YR) * 1e6
 
 # Values INVENTORY quotes (EXP08 row; section 1): 0.94/1.08/1.30 GPU-equal, 0.82/0.93/1.10 reference; throughput 0.49/0.50/0.47
 assert [round(v, 2) for v in purchase["gpu_equal_overheads"]] == [0.94, 1.08, 1.30], purchase
@@ -69,66 +79,71 @@ launch = sorted(r["per_usd"] for r in eta if r["model"] == "deepseek_v32" and r[
                 and r["setting"] == "gpu_equal_overheads")
 assert [round(v, 2) for v in launch] == [0.60, 0.94], launch
 
+# the B300 is one number per context in both settings (same server, same model run)
+for isl in ISL:
+    assert len({row(isl, st)["gpu_tok_s"] for st in SET}) == 1, isl
+assert all(r["gpu_tok_s"] == row(131072, "gpu_equal_overheads")["gpu_tok_s"] for r in eta
+           if r["isl"] == 131072 and r["model"] == "deepseek_v32")
+for st in SET:                                                   # absolute / B300 reproduces the ratios plotted before
+    for i, isl in enumerate(ISL):
+        assert abs(absP[st][i] / g_absP[isl] - purchase[st][i]) < 0.002 and abs(absF[st][i] / g_absF[isl] - four[st][i]) < 1e-9
+
 apply()
-fig, axes = plt.subplots(1, 2, figsize=(17, 6.0), sharey=True)
+from matplotlib.lines import Line2D
+from matplotlib.ticker import MultipleLocator
+fig, axes = plt.subplots(1, 2, figsize=(17, 6.9))
 x = [0, 1, 2]
-STY = {"gpu_equal_overheads": dict(color=BLUE, ls="-", mfc=BLUE),
-       "reference": dict(color="#7fa9e0", ls=(0, (5, 3)), mfc=SURFACE)}
-panels = [(axes[0], purchase, "Tokens/s per purchase $"), (axes[1], four, "Tokens/s per four-year $")]
-for ax, data, title in panels:
-    ax.axhline(1.0, color=INK2, lw=1.8, zorder=1)
+W = 0.36
+panels = [(axes[0], absP, g_absP, purchase, "Per purchase price", "Thousand tokens/s\nper \\$1M purchase price"),
+          (axes[1], absF, g_absF, four, "Per four-year cost (price + power)", "Thousand tokens/s\nper \\$1M four-year cost")]
+for ax, A, GA, Rt, title, ylab in panels:
     ax.grid(axis="y", color=GRID, lw=1)
-    for st in SET:
-        s = STY[st]
-        ax.plot(x, data[st], color=s["color"], ls=s["ls"], lw=3.5, zorder=3)
-        ax.scatter(x, data[st], s=260, color=s["color"], facecolors=s["mfc"], edgecolors=s["color"] if
-                   s["mfc"] == SURFACE else SURFACE, linewidths=3 if s["mfc"] == SURFACE else 2, zorder=4)
-        for xi, v in zip(x, data[st]):
-            if st == "gpu_equal_overheads" and ax is axes[1] and xi == 1:   # 0.91: below-left, between the two lines, clear of parity
-                ax.annotate(f"{v:.2f}", (xi, v), xytext=(-14, -12), textcoords="offset points", ha="right",
-                            va="top", fontsize=25, color=INK, bbox=dict(fc="#FBFBF8", ec="none", pad=1), zorder=5)
-            elif st == "gpu_equal_overheads":
-                ax.annotate(f"{v:.2f}", (xi, v), xytext=(0, 13), textcoords="offset points", ha="center",
-                            va="bottom", fontsize=25, color=INK)
-            elif xi < 2:   # below-right of the point, clear of the rising lines
-                ax.annotate(f"{v:.2f}", (xi, v), xytext=(16, -6), textcoords="offset points", ha="left",
-                            va="top", fontsize=25, color=INK2)
-            elif ax is axes[0]:   # 128k, purchase: right of the point, clear of the parity line
-                ax.annotate(f"{v:.2f}", (xi, v), xytext=(18, 0), textcoords="offset points", ha="left",
-                            va="center", fontsize=25, color=INK2)
-            else:   # 128k, four-year: below the point (line label sits to its right)
-                ax.annotate(f"{v:.2f}", (xi, v), xytext=(0, -16), textcoords="offset points", ha="center",
-                            va="top", fontsize=25, color=INK2)
+    gv = [GA[i] / 1e3 for i in ISL]
+    ge = [v / 1e3 for v in A["gpu_equal_overheads"]]
+    rf = [v / 1e3 for v in A["reference"]]
+    ax.bar([xi - W / 2 for xi in x], gv, W * 0.94, color=ORANGE, zorder=3)
+    ax.bar([xi + W / 2 for xi in x], ge, W * 0.94, color=BLUE, zorder=3)
+    for xi, r in zip(x, rf):         # reference setting: black dashed level across the chassis bar
+        ax.plot([xi + W / 2 - W * 0.47, xi + W / 2 + W * 0.47], [r, r], color=INK, lw=3.5, ls=(0, (2.2, 1.2)), zorder=5)
+    top = max(gv + ge)
+    for xi, g, a, r1, r2 in zip(x, gv, ge, Rt["gpu_equal_overheads"], Rt["reference"]):
+        yl = max(a, g) + top * 0.02
+        if ax is axes[0] and yl - top * 0.03 < 1.5 * g < yl + top * 0.34:   # keep the labels clear of the support bar
+            yl = 1.5 * g + top * 0.04
+        ax.text(xi + W / 2, yl, f"ref {r2:.2f}×", ha="center", va="bottom", fontsize=24, color=INK2, zorder=6)
+        ax.text(xi + W / 2, yl + top * 0.115, f"{r1:.2f}×", ha="center", va="bottom", fontsize=25, color=INK,
+                weight="bold", zorder=6)
     ax.set_xticks(x, XL)
-    ax.set_xlim(-0.35, 2.75)
-    ax.set_title(title, fontsize=28, color=INK, pad=12)
+    ax.set_xlim(-0.5, 2.5)
+    ax.set_title(title, fontsize=27, color=INK, pad=10)
     ax.set_xlabel("Input context, tokens")
+    ax.set_ylabel(ylab, linespacing=1.05)
+    ax.yaxis.set_major_locator(MultipleLocator(50))
+    ax.set_ylim(0, top * 1.38)
 
 ax = axes[0]
-# support bar (preregistered, per purchase $, needs >= 0.5x throughput)
-ax.axhline(1.5, color=RED, lw=2.2, ls=(0, (6, 4)), zorder=1)
-ax.text(-0.3, 1.52, "support bar 1.5× (with ≥ 0.5× throughput)", fontsize=24, color=RED, va="bottom")
-# launch-day attention at 128k
-xl = 2.38
-ax.plot([xl, xl], launch, color=RED, lw=4, solid_capstyle="round", zorder=3)
-ax.scatter([xl, xl], launch, s=200, facecolors=SURFACE, edgecolors=RED, linewidths=3, zorder=4)
-ax.text(xl + 0.07, sum(launch) / 2, "launch-day\nattention\n" + f"{launch[0]:.2f}–{launch[1]:.2f}", fontsize=24,
-        color=RED, va="center", ha="left", linespacing=1.05)
-ax.set_xlim(-0.35, 3.0)
-ax.set_ylabel("Chassis ÷ HGX B300")
-# direct line labels at the right end of the four-year panel; parity label at its left
-a1 = axes[1]
-a1.text(2.3, four["gpu_equal_overheads"][2] + 0.06, "GPU-equal\noverheads", color=BLUE, fontsize=25, ha="left", va="center",
-        linespacing=1.0)
-a1.text(2.3, four["reference"][2] - 0.08, "reference\nsetting", color="#5b8fd4", fontsize=25, ha="left", va="center",
-        linespacing=1.0)
-a1.set_xlim(-0.35, 3.3)
-a1.tick_params(axis="y", labelleft=True)   # same scale as the left panel, labelled for phone readers
-a1.text(-0.3, 1.0 + 0.015, "parity", fontsize=24, color=INK2, va="bottom", ha="left")
-ax.set_ylim(0.5, 1.65)
-ax.set_yticks([0.6, 0.8, 1.0, 1.2, 1.4, 1.6], ["0.6×", "0.8×", "1.0×", "1.2×", "1.4×", "1.6×"])
-fig.tight_layout(w_pad=2.5)
+gv0 = [g_absP[i] / 1e3 for i in ISL]
+for xi, g in zip(x, gv0):     # preregistered support bar: 1.5 x the B300, per purchase $ (with >= 0.5x throughput)
+    ax.plot([xi - W, xi + W], [1.5 * g, 1.5 * g], color=RED, lw=2.6, ls=(0, (5, 3)), zorder=5)
+ax.text(0.15 + W, 1.5 * gv0[0], "1.5 × B300", fontsize=24, color=RED, va="center", ha="left")
+ax.set_ylim(0, 1.5 * gv0[0] * 1.08)
+# launch-day attention at 128k (same B300): red range drawn on the GPU-equal bar
+lv = [v * g_absP[131072] / 1e3 for v in launch]
+ax.plot([2 + W / 2] * 2, lv, color=RED, lw=4.5, solid_capstyle="round", zorder=6)
+ax.scatter([2 + W / 2] * 2, lv, s=170, facecolors=SURFACE, edgecolors=RED, linewidths=3, zorder=7)
+fig.text(0.012, 0.02, f"red ○–○ on the 128k bar: launch-day attention, {launch[0]:.2f}–{launch[1]:.2f}×", fontsize=24,
+         color=RED, ha="left", va="bottom")
+fig.text(0.988, 0.02, "labels: chassis ÷ B300", fontsize=24, color=INK2, ha="right", va="bottom")
+handles = [plt.Rectangle((0, 0), 1, 1, fc=ORANGE, label="HGX B300"),
+           plt.Rectangle((0, 0), 1, 1, fc=BLUE, label="Chassis, GPU-equal overheads"),
+           Line2D([], [], color=INK, lw=3.5, ls=(0, (2.2, 1.2)), label="Chassis, reference setting (ref)")]
+fig.legend(handles=handles, loc="upper center", ncol=3, fontsize=24, frameon=False, handlelength=1.6,
+           columnspacing=1.4, bbox_to_anchor=(0.5, 1.0))
+fig.tight_layout(w_pad=2.5, rect=(0, 0.06, 1, 0.92))
 save(fig, "fig_long_context", tight=False)
+for st in SET:
+    print(st, "abs purchase", [round(v / 1e3, 1) for v in absP[st]], "abs four-year", [round(v / 1e3, 1) for v in absF[st]])
+print("B300 purchase", [round(g_absP[i] / 1e3, 1) for i in ISL], "four-year", [round(g_absF[i] / 1e3, 1) for i in ISL])
 for st in SET:
     print(st, "purchase", [round(v, 3) for v in purchase[st]], "four-year", [round(v, 3) for v in four[st]],
           "throughput", thr[st])

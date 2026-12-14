@@ -24,3 +24,14 @@ cpuless_cxl 500
 cpuless_cxl 1000
 cpuless_cxl 1500
 cpuless_cxl 2000
+cpuless_cxl 2500
+cpuless_cxl 3000
+cpuless_cxl 3500
+cpuless_cxl 4000
+cpuless_direct todo 8192 done 0
+cpuless_direct 0
+cpuless_direct 500
+cpuless_direct 1000
+cpuless_direct 1500
+cpuless_direct 2000
+cpuless_direct 2500

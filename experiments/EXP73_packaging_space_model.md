@@ -89,3 +89,32 @@ search workloads, drafts on both sides, B300 at its GPU-favourable reference.
    rack below the B300 held; the CXL box was board-area-bound in liquid as expected and package-bound in air.
 **Not yet reviewed.** Stage 2 (next session): GB300 NVL72 rack (EXP41 frontier), the multi-tray group variant, and the
 switch second layer for the CXL box.
+
+## After the fresh review (2026-12-15 03:52 PT; fresh Opus 5.5, `results/EXP73/review_2026-12-15.md`): stands with changes — this section replaces the stage-1 table
+Applied and rerun (03:55): (1) heat and the air limit are sized on the provisioned power plus tray watts (package power
+1,250–1,375 W for the HBM and GDDR7 leaders, above the 1,200 W mid air limit, so at mid they are **liquid-only**); (2) the
+liquid rack gives 40 usable U at mid (the lit note's IT space), so 4U self-powered B300s fit 10 per 135 kW rack; air B300
+reference is the 8U HGX B300; (3) calibration statements corrected (DGX B300 class 11U at mid against 10U shipped; a GB300
+compute tray is 1U of body, 2U with the 1U front end the model adds; liquid reference package 1,100 W; high-corner kW per U
+recalibrated to 1.3 air / 4.4 liquid so the reference boxes come out 10–11U and 4–5U); (4) double counting removed (liquid
+tray cost excludes cold plates and power shelves, which sit in the $/kW; air PSU $/kW 210; tray watts exclude NICs, which
+the host power already counts); (5) per-rack tokens per four-year $ including rack fixed cost added. Not modelled: the liquid
+facility cooling premium (lit note C6).
+
+| Design (package power provisioned) | Height, liquid (mid) | Boxes per 135 kW rack (B300 4U: 10) | Tokens per rack ÷ B300 rack | Tokens per rack per four-year $ ÷ B300 rack | Per four-year $ factor, mid (high corner) |
+|---|---|---|---|---|---|
+| HBM3E 9-chip torus, 330 (1,252 W) | 4U (packages) | 9 (power) | 0.37 | 0.85 | 0.95 (0.84) |
+| HBM3E 8-chip mesh, 330 (1,250 W) | 4U | 10 | 0.33 | 0.76 | 0.95 (0.87) |
+| HBM4 9-chip torus (1,370 W) | 4U | 9 | 0.28 | 0.55 | 0.96 (0.86) |
+| GDDR7 via chiplets (1,375 W) | 4U | 9 | 0.31 | 0.70 | 0.95 (0.85) |
+| CXL box, EXP71 arm C (309 W) | 8U (board, packages) | 5 (space) | 0.07 | 0.30 | 0.96 (0.88) |
+Air is possible only at the favourable corner (1.4 kW limit): 9.25–11.25U, 3–4 boxes per 45 kW rack against four 8U B300s,
+0.23–0.33× per rack. The CXL box can be air-cooled at mid: 14U, 2 per rack, 0.09×.
+
+**Reading against the rule:** at mid inputs every leader's score per four-year $ moves −4 to −5 % (within ±10 %) and no
+per-rack ratio comes near 1.0: **the packaging model does not change the answer at central inputs.** At the unfavourable
+corner the move is −12 to −16 % (beyond ±10 %): there the answer worsens for the chassis; the cause is the corner's kW per U
+and $500/kW cooling, not a double-counted host (the stage-1 explanation is withdrawn). The earlier "10–25 % lift in liquid
+racks" is withdrawn: with consistent heat sizing and 40U racks the B300 fits 10 boxes and the chassis 9–10. Same-space
+statements: **the HBM and GDDR7 leaders are 4U liquid boxes (not 0.3U, not 10U), and a rack of them gives 0.28–0.37× the
+tokens of a B300 rack at the same power** [model]. Stage 2: GB300 NVL72 rack, multi-tray groups.

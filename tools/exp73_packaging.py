@@ -55,8 +55,11 @@ def main():
                    tok_s_b300=w["tok_s_b300"], per_four_year_usd=w["per_four_year_usd"])) for k, w in phys["workloads"].items()},
                    cases={})
         for scen in ("low", "mid", "high"):
-            for cool in PK.cooling_options(b["chip_w"], P, scen):
-                h = PK.height(b, cool, P, scen, switch_trays=sw_trays)
+            pkg_w = b["chip_w"] * kw_prov / (b["power_w"] / 1e3)       # provisioned package power (review change 1)
+            for cool in PK.cooling_options(pkg_w, P, scen):
+                h0 = PK.height(b, cool, P, scen, switch_trays=sw_trays, kw=kw_prov, pkg_w=pkg_w)
+                c0 = PK.tray_cost(h0, b, P, scen)
+                h = PK.height(b, cool, P, scen, switch_trays=sw_trays, kw=kw_prov + c0["w"] / 1e3, pkg_w=pkg_w)
                 c = PK.tray_cost(h, b, P, scen)
                 old_pack = b["parts"]["mechanical"] + b["parts"]["power_cooling"]
                 margin = phys["price_usd"] / b["bom_usd"]
@@ -69,6 +72,14 @@ def main():
                 rb = PK.rack(ref["u"], ref["kw"], P, cool, scen)
                 per_rack = {k: (w and rk["boxes"] * w["tok_s_box"] / (rb["boxes"] * w["tok_s_b300"]))
                             for k, w in phys["workloads"].items()}
+                # per rack per four-year $ incl. rack fixed cost (review change 5); B300 price as the evaluator's reference
+                from run_exp02 import GPU_PRICE
+                rusd = P["rack"][cool]["usd"][scen]
+                b300_c4 = GPU_PRICE["mid"] + E.GPU_KW * PER_KW_4YR
+                rack_c4 = rk["boxes"] * cost4_new + rusd
+                b300_rack_c4 = rb["boxes"] * b300_c4 + rusd
+                per_rack_usd = {k: (w and (rk["boxes"] * w["tok_s_box"] / rack_c4) / (rb["boxes"] * w["tok_s_b300"] / b300_rack_c4))
+                                for k, w in phys["workloads"].items()}
                 vals = [x for x in per_rack.values() if x]
                 gm = math.exp(sum(math.log(x) for x in vals) / len(vals)) if vals else None
                 row["cases"][f"{cool}|{scen}"] = dict(
@@ -76,9 +87,10 @@ def main():
                     u_pkgs=round(h["u_pkgs"], 2), u_board=round(h["u_board"], 2), pkgs_per_tray=round(h["pkgs_per_tray"], 2),
                     packaging_usd=round(c["usd"]), replaced_usd=round(old_pack), price_new=round(price_new), kw_new=round(kw_new, 2),
                     per_four_year_usd_factor=round(per_usd_factor, 4), boxes_per_rack=rk["boxes"], rack_binding=rk["binding"],
-                    b300_per_rack=rb["boxes"], per_rack_vs_b300=per_rack, per_rack_gm=gm)
+                    b300_per_rack=rb["boxes"], per_rack_vs_b300=per_rack, per_rack_gm=gm, pkg_w=round(pkg_w),
+                    per_rack_four_year_usd_vs_b300={k: v_ for k, v_ in per_rack_usd.items()})
         out["designs"][name] = row
-        mid = {k: (v_["height_u"], v_["boxes_per_rack"], v_["per_four_year_usd_factor"], v_["per_rack_gm"] and round(v_["per_rack_gm"], 3))
+        mid = {k: (v_["height_u"], v_["boxes_per_rack"], v_["per_four_year_usd_factor"], v_["per_rack_gm"] and round(v_["per_rack_gm"], 3), v_["pkg_w"])
                for k, v_ in row["cases"].items() if k.endswith("|mid")}
         print(name, row["chip_w"], "W/chip", row["power_kw"], "kW", mid, flush=True)
     OUT.mkdir(parents=True, exist_ok=True)

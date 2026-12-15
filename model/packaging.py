@@ -33,14 +33,16 @@ def cooling_options(pkg_w: float, P: dict, scen: str = "mid") -> list[str]:
     return out
 
 
-def height(b: dict, cooling: str, P: dict, scen: str = "mid", switch_trays: int = 0) -> dict:
+def height(b: dict, cooling: str, P: dict, scen: str = "mid", switch_trays: int = 0, kw: float | None = None,
+           pkg_w: float | None = None) -> dict:
     """Rack units of a built design under one cooling class. b: build_design()[0] (keys chips via design, chip_w, power_w,
     board_m2, package_mm2)."""
     C = P[cooling]
     n = b["design"].chips
-    kw = b["power_w"] / 1e3
+    kw = kw if kw is not None else b["power_w"] / 1e3   # EXP73 review: size heat on provisioned power + tray watts
+    pw = pkg_w if pkg_w is not None else b["chip_w"]
     u_heat = kw / _g(C["kw_per_u"], scen)
-    dens = min(C["pkgs_cap"], _g(C["pkgs_per_tray"], scen) * (C["ref_pkg_w"] / max(b["chip_w"], 1.0)) ** C["pkg_w_exponent"])
+    dens = min(C["pkgs_cap"], _g(C["pkgs_per_tray"], scen) * (C["ref_pkg_w"] / max(pw, 1.0)) ** C["pkg_w_exponent"])
     per_tray = max(1, math.floor(dens)) if cooling == "liquid" else dens     # liquid: whole packages per 1U tray
     u_pkgs = (math.ceil(n / per_tray) if cooling == "liquid" else n / per_tray) * _g(C["tray_u"], scen)
     u_board = b["board_m2"] / _g(C["board_m2_per_u"], scen)

@@ -200,7 +200,7 @@ the single-box statements stand.
 V3.2 128k (capacity-bound) and DeepSeek-R1 batch, but collective hops grow (torus diameter) and per-$ is scale-free, so the
 four-workload score moves −5 to +8 %; no change of answer.
 
-## Stage 2(b) part 1 result (2026-12-15 04:05 PT) [model; `results/EXP73/stage2_groups.json`, `tools/exp73_groups.py`]
+## Stage 2(b) part 1 result (2026-12-15 04:04 PT) [model; `results/EXP73/stage2_groups.json`, `tools/exp73_groups.py`]
 **Deviation found before reading the numbers:** with the envelope scaled by N, the evaluator still charged **one host** (CPU,
 DRAM, NICs; $20k, 1.2 kW at mid) per group. A real multi-tray group carries a host per tray (a GB300 compute tray has two Grace
 CPUs), so the primary charges N hosts; the one-host reading is kept as a sensitivity (it is EXP71's "shared front end" effect,
@@ -228,3 +228,20 @@ Expected "−5 to +8 %, no change": held for the mesh, the torus came out lower 
 **Caveats.** Model only (part 2, AISim replay of an 18–36-chip instance on R1 and Qwen3, is not run; given part 1 it can only
 confirm a loss, so it is deprioritised). The fabric reach rule is the board-grid rule (0.22 m pitch), used for stacked trays.
 **Not yet reviewed.**
+
+## Stage 2(b) part 1 after the fresh review (2026-12-15 04:08 PT; fresh Opus 5.5, `results/EXP73/review_stage2b_2026-12-15.md`): stands with changes — this replaces the table above
+Applied and rerun: (1) the enclosure (`system.mechanical_usd`, $5k mid plus margin) is now charged per tray as the host is; the
+"+1–2 % from sharing fixed parts" for the mesh was this slip. (2) The mesh rows are a bookkeeping control: `fullmesh_groups` has
+no links between cliques (links = chips × 7 / 2), so N mesh boxes are N disconnected boxes; only the torus tests a larger domain.
+(3) The torus mechanism is "mainly" the lost wrap links (a 3×3 replica keeps a wrap only on a full axis: the row wrap in 3×6 and
+3×9, none in 6×6); width choice and the N-host cost also contribute.
+
+| Design, N boxes (chips) | Score per four-year $ vs B300 (host and enclosure per box) | vs single box | R1, Qwen3, Llama, V3.2 128k | NVL72 rack per four-year $ |
+|---|---|---|---|---|
+| HBM3E torus ×1 / ×2 / ×3 / ×4 (9 / 18 / 27 / 36) | 0.899 / 0.827 / 0.779 / 0.827 | 0 / −8.1 / −13.4 / −8.0 % | ×4: 0.62, 0.80, 1.08, 0.88 | 0.821 / 0.754 / 0.711 / 0.755 |
+| HBM3E mesh ×1–×4 (8–32) | 0.806 at every N | 0 % | 0.79, 1.03, 1.06, 0.49 | 0.733–0.731 |
+One host and one enclosure per group (sensitivity): torus ×4 0.945, mesh ×4 0.934 (about +14–16 %): front-end sharing (EXP71), not a
+domain gain. A fairer group the 2-D evaluator cannot represent, a 3×3×N torus that keeps each tray's wraps, is bounded by each
+workload's best of the single box and torus ×4: +1.9 % before enclosure cost or narrower links (reviewer's bound).
+**Reading: stacked-tray groups buy nothing per four-year $ in this model; the single 4U box stays the best unit, and the answer is
+unchanged** [model, `results/EXP73/stage2_groups.json`]. Part 2 (AISim replay) is deprioritised.

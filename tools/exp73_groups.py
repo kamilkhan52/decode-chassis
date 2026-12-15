@@ -26,7 +26,7 @@ def patch_envelope(n, hosts=True):
             I["envelope"]["power_w"] *= n
             I["envelope"]["rack_units"] *= n
         if hosts and "system" in I:     # one host per tray, as a GB300 tray carries its own CPUs (charged N times)
-            for k in ("host_usd", "host_w"):
+            for k in ("host_usd", "host_w", "mechanical_usd"):   # review 2026-12-15: one enclosure per tray too
                 I["system"][k] = {s_: (v * n if s_ in ("low", "mid", "high") else v) for s_, v in I["system"][k].items()}
         return I
     Ch.load_inputs = li

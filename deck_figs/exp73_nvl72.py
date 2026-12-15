@@ -46,6 +46,8 @@ def main():
         bx.bar(i, usd[i], 0.7, color=ORANGE if i == 0 else BLUE_L, edgecolor=ORANGE if i == 0 else BLUE, linewidth=1.5)
         if i:
             bx.errorbar(i, usd[i], yerr=[[usd[i] - lo[i]], [hi[i] - usd[i]]], color=INK, capsize=8, linewidth=2)
+            mp = usd[i] * D[NAMES[i - 1][0]]["gpu_unfavourable_midpack"]["per_four_year_usd_gm"] / D[NAMES[i - 1][0]]["mid"]["per_four_year_usd_gm"]
+            bx.plot([i], [mp], marker="D", color=INK, markersize=11, markerfacecolor="white", markeredgewidth=2)
             bx.text(i, hi[i] + 1.5, f"{ratio_usd[i]:.2f}×", ha="center", va="bottom", fontsize=FS - 8, color=INK)
         else:
             bx.text(i, usd[i] + 2, f"{usd[i]:.0f}k", ha="center", va="bottom", fontsize=FS - 8, color=INK)
@@ -55,7 +57,7 @@ def main():
     bx.set_ylabel("tokens/s per $1M of four-year cost\n(thousands)", fontsize=FS - 4)
     bx.set_ylim(0, max(hi) * 1.2)
     bx.yaxis.grid(True)
-    bx.set_title("Per four-year dollar (whisker: ratio at either\nunfavourable corner, scaled to NVL72 at mid)", fontsize=FS - 7, loc="left", color=INK2)
+    bx.set_title("Per four-year dollar (whisker: either unfavourable corner;\n◇ GPU-unfavourable with mid packaging; drawn to NVL72 at mid)", fontsize=FS - 7, loc="left", color=INK2)
     fig.subplots_adjust(left=0.07, right=0.99, top=0.88, bottom=0.17, wspace=0.28)
     save(fig, "exp73_nvl72", tight=False)
 

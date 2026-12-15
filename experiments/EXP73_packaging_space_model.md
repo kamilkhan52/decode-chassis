@@ -139,7 +139,7 @@ inputs); else in between. Tokens per rack: reported, no gate.
 a rack of ten 4U B300s per workload, so chassis ÷ NVL72 per rack 0.25–0.4× tokens and 0.6–0.9× per four-year $: refuted or in
 between, not supported.
 
-## Stage 2(a) result (2026-12-15 04:00 PT) [model + measured; `results/EXP73/stage2_nvl72.json`, `tools/exp73_nvl72.py`]
+## Stage 2(a) result (2026-12-15 03:58 PT) [model + measured; `results/EXP73/stage2_nvl72.json`, `tools/exp73_nvl72.py`]
 NVL72 on the chassis's own basis: GB300 ÷ B300 per GPU (EXP41) 1.05 R1, 1.07 Qwen3, 0.91 Llama-70B (floored to 1.00, primary),
 1.23 V3.2 128k; one NVL72 rack 450k tokens/s (geometric mean, drafts on both sides; EXP41's 291k was without drafts on Qwen3,
 Llama and V3.2). Four-year cost: NVL72 $4.85M (mid, 135 kW); a 135 kW rack of chassis $2.2–2.6M (rack $25k included).
@@ -160,3 +160,23 @@ Expected 0.25–0.4× per rack and 0.6–0.9× per four-year $ "refuted or in be
 EXP69's replay put the torus at 0.81 (chat) / 0.87 (coding) on Qwen3 against its 0.93–0.95 model score; scaling by that ratio
 (0.86–0.92) gives mid 0.70–0.76 and GPU-unfavourable 0.90–0.96, refuted [estimate].
 **Review pending** (fresh Opus, `results/EXP73/review_stage2_2026-12-15.md`).
+
+## Stage 2(a) after the fresh review (2026-12-15 04:05 PT; fresh Opus 5.5, `results/EXP73/review_stage2_2026-12-15.md`): stands with changes, applied (reporting only; numbers reproduced)
+1. **The verdict sits on the refuted boundary.** In between by the preregistered rule (1.046 at the stacked corner), but EXP41's
+   corner, whose form the rule copies, moved only the GPU side: with mid packaging the GPU-unfavourable corner is **0.993**, and
+   with only the NVL72 high price at 135 kW **0.986**, both refuted. The stacked low corner also puts 11 boxes (144 kW) in a
+   155 kW rack, above the NVL72's 142 kW. Only the HBM3E torus clears 1.0 at the stacked corner (mesh 0.94).
+2. **Traffic reading corrected.** The 0.81 / 0.87 replay figures quoted above are superseded (EXP70 re-based them). On EXP70's
+   bases the torus keeps 0.925 (chat, no drafts), 0.964 (coding, no drafts) or 0.99–1.03 (drafts on both sides) of its modelled
+   Qwen3 ratio: mid 0.76–0.85, stacked corner 0.97–1.08 [model × sim; Qwen3-only factors applied to the four-workload mean].
+   EXP41 made its traffic-corrected reading primary; this stage reports the model reading, which leans toward the chassis.
+3. **Untested GPU-side risk:** EXP41's GB300 ÷ B300 ratios for Qwen3 and Llama come from layouts without drafts and are applied to
+   v5.8's B300 with drafts; Llama's 1.07 at mid exists only because the floor holds GB300 at the B300's rate.
+4. Tokens per rack (0.29–0.37×; 2.7–3.5 chassis racks per NVL72 rack) stand. Costs are charged alike on both sides (NVL72 price
+   holds its rack and cooling content; the chassis pays $25k rack + $370/kW; neither pays a top-of-rack switch or CDU); the chassis
+   at provisioned power and the NVL72 at typical favours the GPU (inherited from EXP41).
+5. Code: four-workload assert in `gm()`; corner definitions, EXP70 factors and the torus traffic reading written to
+   `stage2_nvl72.json`.
+**Stage 2(a) reading: a rack of the best chassis gives 0.37× a GB300 NVL72 rack's tokens and 0.82× its tokens per four-year $ at
+central inputs; in between by the rule only through the stacked corner (1.05), refuted with mid packaging (0.99). The chassis
+does not match the NVL72 rack** [model + measured].

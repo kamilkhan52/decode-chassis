@@ -1,0 +1,54 @@
+{
+ "model": "deepseek_v32",
+ "isl": 131072,
+ "u": 35,
+ "setting": "adversarial",
+ "b300": {
+  "tok_s": 19679.032995520036,
+  "per_4yr_usd": 0.03834887694534634,
+  "per_kw": 1405.645213965717,
+  "layout": "tp8 ep8 dp=True a1 d3 B=250",
+  "kv_limited": true,
+  "ms": {
+   "nonexpert": 2.8085012206134414,
+   "expert": 7.544077373538189,
+   "attn": 7.0654332051921,
+   "comm": 3.855528714870941,
+   "fixed": 9.03393319485692,
+   "draft": 2.2530024831025783
+  },
+  "batch": 249.7550884433158,
+  "tp": 8
+ },
+ "best": {
+  "tok_s": 23042.563534271478,
+  "S": 647.8978865537642,
+  "tpot_ms": 28.117439519701794,
+  "mode": "serial",
+  "absorb_on_chassis": true,
+  "gpu_layout": "tp8 ep8 dp=True a1",
+  "draft": 2,
+  "cap_limited": false,
+  "gpu_ms": 29.779345745895444,
+  "net_ms": 14.519075685071249,
+  "chassis_ms": 17.84449694342215,
+  "N": 3,
+  "links": 8,
+  "cost4_usd": 1022859.4717838443,
+  "kw": 55.9458624,
+  "per_4yr_usd": 0.02252759462068211,
+  "per_kw": 411.87252364656507,
+  "design": "24 chips x 16 gddr7 units of 4 GB, 1000 FLOP/B, 4 lanes",
+  "mem": "gddr7",
+  "chassis_price_usd": 79040.12541701474,
+  "chassis_kw": 13.928620800000003
+ },
+ "ratio_4yr": 0.5874381837253737,
+ "ratio_kw": 0.29301314410949963,
+ "ratio_tok_s": 1.1709195029815314,
+ "by_mem": {
+  "lpddr5x": 0.51,
+  "gddr7": 0.587,
+  "socamm2": 0.282
+ }
+}

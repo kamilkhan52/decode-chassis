@@ -38,3 +38,39 @@ cpuless_cxl_box llama31_70b 8192 central 1.104 {'lpddr5x': 0.911, 'gddr7': 1.104
 cpuless_cxl_box llama31_70b 8192 favourable 1.167 {'lpddr5x': 0.928, 'gddr7': 1.167, 'socamm2': 0.496}
 cpuless_cxl_box llama31_70b 8192 adversarial 0.565 {'lpddr5x': 0.364, 'gddr7': 0.565, 'socamm2': 0.161}
 cpuless_cxl_box llama31_70b 8192 central_neteq 0.931 {'lpddr5x': 0.682, 'gddr7': 0.931, 'socamm2': 0.317}
+cxl_attach deepseek_v3 8192 central 1.221 {'lpddr5x': 1.035, 'gddr7': 1.221, 'socamm2': 0.635}
+cxl_attach deepseek_v3 8192 favourable 1.225 {'lpddr5x': 1.064, 'gddr7': 1.225, 'socamm2': 0.665}
+cxl_attach deepseek_v3 8192 adversarial 0.292 {'lpddr5x': 0.244, 'gddr7': 0.292, 'socamm2': 0.136}
+cxl_attach deepseek_v3 8192 central_neteq 0.534 {'lpddr5x': 0.477, 'gddr7': 0.534, 'socamm2': 0.326}
+cxl_attach deepseek_v32 32768 central 0.92 {'lpddr5x': 0.914, 'gddr7': 0.92, 'socamm2': 0.623}
+cxl_attach deepseek_v32 32768 favourable 0.931 {'lpddr5x': 0.921, 'gddr7': 0.931, 'socamm2': 0.64}
+cxl_attach deepseek_v32 32768 adversarial 0.338 {'lpddr5x': 0.291, 'gddr7': 0.338, 'socamm2': 0.185}
+cxl_attach deepseek_v32 32768 central_neteq 0.39 {'lpddr5x': 0.343, 'gddr7': 0.39, 'socamm2': 0.251}
+cxl_attach deepseek_v32 131072 central 1.625 {'lpddr5x': 1.625, 'gddr7': 1.578, 'socamm2': 0.876}
+cxl_attach deepseek_v32 131072 favourable 1.671 {'lpddr5x': 1.671, 'gddr7': 1.581, 'socamm2': 0.899}
+cxl_attach deepseek_v32 131072 adversarial 0.587 {'lpddr5x': 0.51, 'gddr7': 0.587, 'socamm2': 0.282}
+cxl_attach deepseek_v32 131072 central_neteq 0.775 {'lpddr5x': 0.667, 'gddr7': 0.775, 'socamm2': 0.423}
+cxl_attach qwen3_235b 8192 central 0.785 {'lpddr5x': 0.651, 'gddr7': 0.785, 'socamm2': 0.444}
+cxl_attach qwen3_235b 8192 favourable 0.874 {'lpddr5x': 0.654, 'gddr7': 0.874, 'socamm2': 0.459}
+cxl_attach qwen3_235b 8192 adversarial 0.487 {'lpddr5x': 0.363, 'gddr7': 0.487, 'socamm2': 0.186}
+cxl_attach qwen3_235b 8192 central_neteq 0.691 {'lpddr5x': 0.619, 'gddr7': 0.691, 'socamm2': 0.389}
+cxl_attach llama31_70b 8192 central 1.214 {'lpddr5x': 0.958, 'gddr7': 1.214, 'socamm2': 0.504}
+cxl_attach llama31_70b 8192 favourable 1.321 {'lpddr5x': 0.974, 'gddr7': 1.321, 'socamm2': 0.535}
+cxl_attach llama31_70b 8192 adversarial 0.817 {'lpddr5x': 0.502, 'gddr7': 0.817, 'socamm2': 0.206}
+cxl_attach llama31_70b 8192 central_neteq 1.089 {'lpddr5x': 0.834, 'gddr7': 1.089, 'socamm2': 0.39}
+exp21_now        deepseek_v32_128k  {'adversarial': 0.451, 'central': 1.294, 'central_neteq': 0.579, 'favourable': 1.359} lpddr5x c: 1.254
+exp21_now        deepseek_v32_32k   {'adversarial': 0.257, 'central': 0.771, 'central_neteq': 0.286, 'favourable': 0.809} lpddr5x c: 0.754
+exp21_now        deepseek_v3_8k     {'adversarial': 0.217, 'central': 0.958, 'central_neteq': 0.392, 'favourable': 1.005} lpddr5x c: 0.846
+exp21_now        llama31_70b_8k     {'adversarial': 0.478, 'central': 1.023, 'central_neteq': 0.843, 'favourable': 1.085} lpddr5x c: 0.845
+exp21_now        qwen3_235b_8k      {'adversarial': 0.31, 'central': 0.637, 'central_neteq': 0.596, 'favourable': 0.654} lpddr5x c: 0.558
+cpuless_cxl_box  deepseek_v32_128k  {'adversarial': 0.499, 'central': 1.435, 'central_neteq': 0.615, 'favourable': 1.509} lpddr5x c: 1.38
+cpuless_cxl_box  deepseek_v32_32k   {'adversarial': 0.28, 'central': 0.845, 'central_neteq': 0.303, 'favourable': 0.866} lpddr5x c: 0.806
+cpuless_cxl_box  deepseek_v3_8k     {'adversarial': 0.242, 'central': 1.074, 'central_neteq': 0.42, 'favourable': 1.092} lpddr5x c: 0.906
+cpuless_cxl_box  llama31_70b_8k     {'adversarial': 0.565, 'central': 1.104, 'central_neteq': 0.931, 'favourable': 1.167} lpddr5x c: 0.911
+cpuless_cxl_box  qwen3_235b_8k      {'adversarial': 0.333, 'central': 0.668, 'central_neteq': 0.631, 'favourable': 0.739} lpddr5x c: 0.59
+cxl_attach       deepseek_v32_128k  {'adversarial': 0.587, 'central': 1.625, 'central_neteq': 0.775, 'favourable': 1.671} lpddr5x c: 1.625
+cxl_attach       deepseek_v32_32k   {'adversarial': 0.338, 'central': 0.92, 'central_neteq': 0.39, 'favourable': 0.931} lpddr5x c: 0.914
+cxl_attach       deepseek_v3_8k     {'adversarial': 0.292, 'central': 1.221, 'central_neteq': 0.534, 'favourable': 1.225} lpddr5x c: 1.035
+cxl_attach       llama31_70b_8k     {'adversarial': 0.817, 'central': 1.214, 'central_neteq': 1.089, 'favourable': 1.321} lpddr5x c: 0.958
+cxl_attach       qwen3_235b_8k      {'adversarial': 0.487, 'central': 0.785, 'central_neteq': 0.691, 'favourable': 0.874} lpddr5x c: 0.651
+verdict: supports

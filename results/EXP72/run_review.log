@@ -1,0 +1,41 @@
+cxl_attach_review deepseek_v3 8192 central 1.111 {'lpddr5x': 0.972, 'gddr7': 1.111, 'socamm2': 0.599}
+cxl_attach_review deepseek_v3 8192 favourable 1.152 {'lpddr5x': 0.982, 'gddr7': 1.152, 'socamm2': 0.63}
+cxl_attach_review deepseek_v3 8192 adversarial 0.26 {'lpddr5x': 0.223, 'gddr7': 0.26, 'socamm2': 0.127}
+cxl_attach_review deepseek_v3 8192 central_neteq 0.503 {'lpddr5x': 0.462, 'gddr7': 0.503, 'socamm2': 0.317}
+cxl_attach_review deepseek_v32 32768 central 0.875 {'lpddr5x': 0.866, 'gddr7': 0.875, 'socamm2': 0.569}
+cxl_attach_review deepseek_v32 32768 favourable 0.907 {'lpddr5x': 0.895, 'gddr7': 0.907, 'socamm2': 0.589}
+cxl_attach_review deepseek_v32 32768 adversarial 0.305 {'lpddr5x': 0.267, 'gddr7': 0.305, 'socamm2': 0.172}
+cxl_attach_review deepseek_v32 32768 central_neteq 0.376 {'lpddr5x': 0.332, 'gddr7': 0.376, 'socamm2': 0.244}
+cxl_attach_review deepseek_v32 131072 central 1.524 {'lpddr5x': 1.467, 'gddr7': 1.524, 'socamm2': 0.814}
+cxl_attach_review deepseek_v32 131072 favourable 1.538 {'lpddr5x': 1.519, 'gddr7': 1.538, 'socamm2': 0.839}
+cxl_attach_review deepseek_v32 131072 adversarial 0.528 {'lpddr5x': 0.467, 'gddr7': 0.528, 'socamm2': 0.264}
+cxl_attach_review deepseek_v32 131072 central_neteq 0.745 {'lpddr5x': 0.646, 'gddr7': 0.745, 'socamm2': 0.413}
+cxl_attach_review qwen3_235b 8192 central 0.695 {'lpddr5x': 0.636, 'gddr7': 0.695, 'socamm2': 0.436}
+cxl_attach_review qwen3_235b 8192 favourable 0.796 {'lpddr5x': 0.641, 'gddr7': 0.796, 'socamm2': 0.444}
+cxl_attach_review qwen3_235b 8192 adversarial 0.423 {'lpddr5x': 0.317, 'gddr7': 0.423, 'socamm2': 0.165}
+cxl_attach_review qwen3_235b 8192 central_neteq 0.674 {'lpddr5x': 0.599, 'gddr7': 0.674, 'socamm2': 0.382}
+cxl_attach_review llama31_70b 8192 central 1.138 {'lpddr5x': 0.928, 'gddr7': 1.138, 'socamm2': 0.475}
+cxl_attach_review llama31_70b 8192 favourable 1.192 {'lpddr5x': 0.94, 'gddr7': 1.192, 'socamm2': 0.52}
+cxl_attach_review llama31_70b 8192 adversarial 0.687 {'lpddr5x': 0.434, 'gddr7': 0.687, 'socamm2': 0.188}
+cxl_attach_review llama31_70b 8192 central_neteq 1.06 {'lpddr5x': 0.81, 'gddr7': 1.06, 'socamm2': 0.374}
+exp21_now        deepseek_v32_128k  {'adversarial': 0.451, 'central': 1.294, 'central_neteq': 0.579, 'favourable': 1.359} lpddr5x c: 1.254
+exp21_now        deepseek_v32_32k   {'adversarial': 0.257, 'central': 0.771, 'central_neteq': 0.286, 'favourable': 0.809} lpddr5x c: 0.754
+exp21_now        deepseek_v3_8k     {'adversarial': 0.217, 'central': 0.958, 'central_neteq': 0.392, 'favourable': 1.005} lpddr5x c: 0.846
+exp21_now        llama31_70b_8k     {'adversarial': 0.478, 'central': 1.023, 'central_neteq': 0.843, 'favourable': 1.085} lpddr5x c: 0.845
+exp21_now        qwen3_235b_8k      {'adversarial': 0.31, 'central': 0.637, 'central_neteq': 0.596, 'favourable': 0.654} lpddr5x c: 0.558
+cpuless_cxl_box  deepseek_v32_128k  {'adversarial': 0.499, 'central': 1.435, 'central_neteq': 0.615, 'favourable': 1.509} lpddr5x c: 1.38
+cpuless_cxl_box  deepseek_v32_32k   {'adversarial': 0.28, 'central': 0.845, 'central_neteq': 0.303, 'favourable': 0.866} lpddr5x c: 0.806
+cpuless_cxl_box  deepseek_v3_8k     {'adversarial': 0.242, 'central': 1.074, 'central_neteq': 0.42, 'favourable': 1.092} lpddr5x c: 0.906
+cpuless_cxl_box  llama31_70b_8k     {'adversarial': 0.565, 'central': 1.104, 'central_neteq': 0.931, 'favourable': 1.167} lpddr5x c: 0.911
+cpuless_cxl_box  qwen3_235b_8k      {'adversarial': 0.333, 'central': 0.668, 'central_neteq': 0.631, 'favourable': 0.739} lpddr5x c: 0.59
+cxl_attach       deepseek_v32_128k  {'adversarial': 0.587, 'central': 1.625, 'central_neteq': 0.775, 'favourable': 1.671} lpddr5x c: 1.625
+cxl_attach       deepseek_v32_32k   {'adversarial': 0.338, 'central': 0.92, 'central_neteq': 0.39, 'favourable': 0.931} lpddr5x c: 0.914
+cxl_attach       deepseek_v3_8k     {'adversarial': 0.292, 'central': 1.221, 'central_neteq': 0.534, 'favourable': 1.225} lpddr5x c: 1.035
+cxl_attach       llama31_70b_8k     {'adversarial': 0.817, 'central': 1.214, 'central_neteq': 1.089, 'favourable': 1.321} lpddr5x c: 0.958
+cxl_attach       qwen3_235b_8k      {'adversarial': 0.487, 'central': 0.785, 'central_neteq': 0.691, 'favourable': 0.874} lpddr5x c: 0.651
+cxl_attach_review deepseek_v32_128k  {'adversarial': 0.528, 'central': 1.524, 'central_neteq': 0.745, 'favourable': 1.538} lpddr5x c: 1.467
+cxl_attach_review deepseek_v32_32k   {'adversarial': 0.305, 'central': 0.875, 'central_neteq': 0.376, 'favourable': 0.907} lpddr5x c: 0.866
+cxl_attach_review deepseek_v3_8k     {'adversarial': 0.26, 'central': 1.111, 'central_neteq': 0.503, 'favourable': 1.152} lpddr5x c: 0.972
+cxl_attach_review llama31_70b_8k     {'adversarial': 0.687, 'central': 1.138, 'central_neteq': 1.06, 'favourable': 1.192} lpddr5x c: 0.928
+cxl_attach_review qwen3_235b_8k      {'adversarial': 0.423, 'central': 0.695, 'central_neteq': 0.674, 'favourable': 0.796} lpddr5x c: 0.636
+verdict: supports

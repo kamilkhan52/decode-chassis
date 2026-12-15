@@ -1,0 +1,1585 @@
+{
+ "arms": {
+  "exp21_now": {
+   "deepseek_v32_128k": {
+    "adversarial": {
+     "ratio_4yr": 0.45136945473039575,
+     "ratio_kw": 0.2665740881154173,
+     "ratio_tok_s": 0.942106339570962,
+     "by_mem": {
+      "lpddr5x": 0.396,
+      "gddr7": 0.451,
+      "socamm2": 0.235
+     },
+     "N": 3,
+     "mode": "serial",
+     "design": "24 chips x 12 gddr7 units of 4 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 16.087813169889127,
+     "gpu_ms": 27.528557489863367,
+     "chassis_ms": 19.036615992321305,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    },
+    "central": {
+     "ratio_4yr": 1.2937811200539617,
+     "ratio_kw": 0.8052690083635989,
+     "ratio_tok_s": 2.9761270057217613,
+     "by_mem": {
+      "lpddr5x": 1.254,
+      "gddr7": 1.294,
+      "socamm2": 0.737
+     },
+     "N": 3,
+     "mode": "pingpong",
+     "design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 36.215280415607374,
+     "gpu_ms": 42.654455995989075,
+     "chassis_ms": 24.102876459008375,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.578579688131454,
+     "ratio_kw": 0.446898768544701,
+     "ratio_tok_s": 0.8586993846615256,
+     "by_mem": {
+      "lpddr5x": 0.501,
+      "gddr7": 0.579,
+      "socamm2": 0.34
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 31.408325581436685,
+     "gpu_ms": 23.160903626041506,
+     "chassis_ms": 14.128841543885006,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    },
+    "favourable": {
+     "ratio_4yr": 1.3592570820795276,
+     "ratio_kw": 0.8393138885566448,
+     "ratio_tok_s": 3.1019506575657374,
+     "by_mem": {
+      "lpddr5x": 1.319,
+      "gddr7": 1.359,
+      "socamm2": 0.772
+     },
+     "N": 3,
+     "mode": "pingpong",
+     "design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 37.48471928009626,
+     "gpu_ms": 43.98796450060489,
+     "chassis_ms": 24.738192846945957,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    }
+   },
+   "deepseek_v32_32k": {
+    "adversarial": {
+     "ratio_4yr": 0.25666959789870764,
+     "ratio_kw": 0.16456769119688697,
+     "ratio_tok_s": 0.444471943479007,
+     "by_mem": {
+      "lpddr5x": 0.225,
+      "gddr7": 0.257,
+      "socamm2": 0.154
+     },
+     "N": 2,
+     "mode": "serial",
+     "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 18.406907286006454,
+     "gpu_ms": 28.84446813870607,
+     "chassis_ms": 14.781621065482518,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    },
+    "central": {
+     "ratio_4yr": 0.7711950584789355,
+     "ratio_kw": 0.5518382575920527,
+     "ratio_tok_s": 1.2059463344425367,
+     "by_mem": {
+      "lpddr5x": 0.754,
+      "gddr7": 0.771,
+      "socamm2": 0.511
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "12 chips x 16 gddr7 units of 6 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 36.215280415607374,
+     "gpu_ms": 41.93712837501445,
+     "chassis_ms": 20.226483737897553,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.28634932767969623,
+     "ratio_kw": 0.21109689854087865,
+     "ratio_tok_s": 0.4056148498043525,
+     "by_mem": {
+      "lpddr5x": 0.256,
+      "gddr7": 0.286,
+      "socamm2": 0.194
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "32 chips x 16 gddr7 units of 2 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 38.43482705177652,
+     "gpu_ms": 23.764427745630883,
+     "chassis_ms": 7.698139420155809,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    },
+    "favourable": {
+     "ratio_4yr": 0.8087425902697656,
+     "ratio_kw": 0.6032375423127273,
+     "ratio_tok_s": 1.1523974242608712,
+     "by_mem": {
+      "lpddr5x": 0.796,
+      "gddr7": 0.809,
+      "socamm2": 0.536
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "24 chips x 16 gddr7 units of 6 GB, 750 FLOP/B, 4 lanes",
+     "net_ms": 35.605280415607375,
+     "gpu_ms": 41.93712837501445,
+     "chassis_ms": 26.053644983863403,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    }
+   },
+   "deepseek_v3_8k": {
+    "adversarial": {
+     "ratio_4yr": 0.21717524786307818,
+     "ratio_kw": 0.12475399091662845,
+     "ratio_tok_s": 0.440896287258223,
+     "by_mem": {
+      "lpddr5x": 0.19,
+      "gddr7": 0.217,
+      "socamm2": 0.113
+     },
+     "N": 3,
+     "mode": "serial",
+     "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 15.503298042227245,
+     "gpu_ms": 27.74072312089403,
+     "chassis_ms": 18.06321460623065,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central": {
+     "ratio_4yr": 0.9575955060266307,
+     "ratio_kw": 0.5535202483611745,
+     "ratio_tok_s": 1.799301386078464,
+     "by_mem": {
+      "lpddr5x": 0.846,
+      "gddr7": 0.958,
+      "socamm2": 0.566
+     },
+     "N": 3,
+     "mode": "pingpong",
+     "design": "16 chips x 16 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 36.51543101030553,
+     "gpu_ms": 44.89232449206213,
+     "chassis_ms": 23.843264873791373,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.39226820100431997,
+     "ratio_kw": 0.2887057567295183,
+     "ratio_tok_s": 0.5391769727849606,
+     "by_mem": {
+      "lpddr5x": 0.36,
+      "gddr7": 0.392,
+      "socamm2": 0.258
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 33.30243196632713,
+     "gpu_ms": 23.61756796079186,
+     "chassis_ms": 13.15287546473419,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "favourable": {
+     "ratio_4yr": 1.0047951248973332,
+     "ratio_kw": 0.6156061185986147,
+     "ratio_tok_s": 1.6626571471051317,
+     "by_mem": {
+      "lpddr5x": 0.875,
+      "gddr7": 1.005,
+      "socamm2": 0.589
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 32.399229355685634,
+     "gpu_ms": 42.198992702580135,
+     "chassis_ms": 27.839134964496267,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    }
+   },
+   "llama31_70b_8k": {
+    "adversarial": {
+     "ratio_4yr": 0.47789906577665653,
+     "ratio_kw": 0.34265305785473,
+     "ratio_tok_s": 1.1771726363533368,
+     "by_mem": {
+      "lpddr5x": 0.32,
+      "gddr7": 0.478,
+      "socamm2": 0.155
+     },
+     "N": 3,
+     "mode": "serial",
+     "design": "64 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 5.6101147193263285,
+     "gpu_ms": 15.108494756486007,
+     "chassis_ms": 7.766459580175697,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central": {
+     "ratio_4yr": 1.0234467574730006,
+     "ratio_kw": 0.8812412146206059,
+     "ratio_tok_s": 1.4593435084742574,
+     "by_mem": {
+      "lpddr5x": 0.845,
+      "gddr7": 1.023,
+      "socamm2": 0.45
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "48 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 4.571082387882535,
+     "gpu_ms": 15.650285760732592,
+     "chassis_ms": 18.238465306853247,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.8427962258238036,
+     "ratio_kw": 0.6735018917940342,
+     "ratio_tok_s": 1.3304641165585025,
+     "by_mem": {
+      "lpddr5x": 0.62,
+      "gddr7": 0.843,
+      "socamm2": 0.306
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 13.752311419265208,
+     "gpu_ms": 15.360979223034068,
+     "chassis_ms": 11.430591061494663,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "favourable": {
+     "ratio_4yr": 1.08534620155076,
+     "ratio_kw": 0.9428982185901152,
+     "ratio_tok_s": 1.4593435084742574,
+     "by_mem": {
+      "lpddr5x": 0.86,
+      "gddr7": 1.085,
+      "socamm2": 0.476
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "48 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 3.771082387882535,
+     "gpu_ms": 15.650285760732592,
+     "chassis_ms": 23.117953742471,
+     "cap_limited": true,
+     "b300_kv_limited": false
+    }
+   },
+   "qwen3_235b_8k": {
+    "adversarial": {
+     "ratio_4yr": 0.3095855076958956,
+     "ratio_kw": 0.253326316884462,
+     "ratio_tok_s": 0.49545647911000296,
+     "by_mem": {
+      "lpddr5x": 0.23,
+      "gddr7": 0.31,
+      "socamm2": 0.131
+     },
+     "N": 1,
+     "mode": "serial",
+     "design": "64 chips x 16 gddr7 units of 2 GB, 120 FLOP/B, 4 lanes",
+     "net_ms": 5.152388475669518,
+     "gpu_ms": 15.270741350199284,
+     "chassis_ms": 8.130602613643505,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central": {
+     "ratio_4yr": 0.6365259835779532,
+     "ratio_kw": 0.5966437099958508,
+     "ratio_tok_s": 0.7929101698078802,
+     "by_mem": {
+      "lpddr5x": 0.558,
+      "gddr7": 0.637,
+      "socamm2": 0.395
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "16 chips x 16 gddr7 units of 2 GB, 120 FLOP/B, 4 lanes",
+     "net_ms": 4.10963423794195,
+     "gpu_ms": 18.290372133835188,
+     "chassis_ms": 21.170850854356807,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.5955044751676225,
+     "ratio_kw": 0.5373016744842662,
+     "ratio_tok_s": 0.7937769487530577,
+     "by_mem": {
+      "lpddr5x": 0.505,
+      "gddr7": 0.596,
+      "socamm2": 0.312
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "32 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 12.005496085113302,
+     "gpu_ms": 18.290372133835188,
+     "chassis_ms": 11.667856644438487,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "favourable": {
+     "ratio_4yr": 0.6535213020726761,
+     "ratio_kw": 0.481991671275016,
+     "ratio_tok_s": 1.270082757209999,
+     "by_mem": {
+      "lpddr5x": 0.592,
+      "gddr7": 0.654,
+      "socamm2": 0.417
+     },
+     "N": 2,
+     "mode": "serial",
+     "design": "64 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 4.51031742352836,
+     "gpu_ms": 19.474818101350184,
+     "chassis_ms": 4.576481197954274,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    }
+   }
+  },
+  "cpuless_cxl_box": {
+   "deepseek_v32_128k": {
+    "adversarial": {
+     "ratio_4yr": 0.49899093089256064,
+     "ratio_kw": 0.2835233251276224,
+     "ratio_tok_s": 0.942106339570962,
+     "by_mem": {
+      "lpddr5x": 0.432,
+      "gddr7": 0.499,
+      "socamm2": 0.244
+     },
+     "N": 3,
+     "mode": "serial",
+     "design": "24 chips x 12 gddr7 units of 4 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 16.087813169889127,
+     "gpu_ms": 27.528557489863367,
+     "chassis_ms": 19.036615992321305,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    },
+    "central": {
+     "ratio_4yr": 1.4353811675962438,
+     "ratio_kw": 0.8566563071841518,
+     "ratio_tok_s": 2.9761270057217613,
+     "by_mem": {
+      "lpddr5x": 1.38,
+      "gddr7": 1.435,
+      "socamm2": 0.767
+     },
+     "N": 3,
+     "mode": "pingpong",
+     "design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 36.215280415607374,
+     "gpu_ms": 42.654455995989075,
+     "chassis_ms": 24.102876459008375,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.6154547812842355,
+     "ratio_kw": 0.4181146041911936,
+     "ratio_tok_s": 0.9478909423622136,
+     "by_mem": {
+      "lpddr5x": 0.532,
+      "gddr7": 0.615,
+      "socamm2": 0.352
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "24 chips x 16 gddr7 units of 4 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 34.73795512103754,
+     "gpu_ms": 23.506591945487223,
+     "chassis_ms": 10.695843848607629,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    },
+    "favourable": {
+     "ratio_4yr": 1.5093435852654862,
+     "ratio_kw": 0.8928737215410854,
+     "ratio_tok_s": 3.1019506575657374,
+     "by_mem": {
+      "lpddr5x": 1.453,
+      "gddr7": 1.509,
+      "socamm2": 0.802
+     },
+     "N": 3,
+     "mode": "pingpong",
+     "design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 37.48471928009626,
+     "gpu_ms": 43.98796450060489,
+     "chassis_ms": 24.738192846945957,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    }
+   },
+   "deepseek_v32_32k": {
+    "adversarial": {
+     "ratio_4yr": 0.27991153698146604,
+     "ratio_kw": 0.16049483578108967,
+     "ratio_tok_s": 0.48535061700116566,
+     "by_mem": {
+      "lpddr5x": 0.243,
+      "gddr7": 0.28,
+      "socamm2": 0.159
+     },
+     "N": 2,
+     "mode": "serial",
+     "design": "24 chips x 16 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 20.167981646097726,
+     "gpu_ms": 30.0561818966857,
+     "chassis_ms": 12.849784513399891,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    },
+    "central": {
+     "ratio_4yr": 0.8454634085772837,
+     "ratio_kw": 0.594300187997705,
+     "ratio_tok_s": 1.2059463344425367,
+     "by_mem": {
+      "lpddr5x": 0.806,
+      "gddr7": 0.845,
+      "socamm2": 0.528
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "24 chips x 16 gddr7 units of 6 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 36.215280415607374,
+     "gpu_ms": 41.93712837501445,
+     "chassis_ms": 20.226483737897553,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.3025032471760201,
+     "ratio_kw": 0.21954036498582996,
+     "ratio_tok_s": 0.4056148498043525,
+     "by_mem": {
+      "lpddr5x": 0.269,
+      "gddr7": 0.303,
+      "socamm2": 0.201
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "32 chips x 16 gddr7 units of 2 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 38.43482705177652,
+     "gpu_ms": 23.764427745630883,
+     "chassis_ms": 7.698139420155809,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    },
+    "favourable": {
+     "ratio_4yr": 0.866054641066626,
+     "ratio_kw": 0.6031257921939273,
+     "ratio_tok_s": 1.2820168667612133,
+     "by_mem": {
+      "lpddr5x": 0.85,
+      "gddr7": 0.866,
+      "socamm2": 0.555
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "16 chips x 16 gddr7 units of 6 GB, 750 FLOP/B, 4 lanes",
+     "net_ms": 39.46509433950624,
+     "gpu_ms": 44.60157776762156,
+     "chassis_ms": 21.74644906286292,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    }
+   },
+   "deepseek_v3_8k": {
+    "adversarial": {
+     "ratio_4yr": 0.24196941037887032,
+     "ratio_kw": 0.13873969326736002,
+     "ratio_tok_s": 0.4195611366692939,
+     "by_mem": {
+      "lpddr5x": 0.207,
+      "gddr7": 0.242,
+      "socamm2": 0.117
+     },
+     "N": 2,
+     "mode": "serial",
+     "design": "24 chips x 16 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 14.83748497250675,
+     "gpu_ms": 27.237037577082173,
+     "chassis_ms": 19.066638059176018,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central": {
+     "ratio_4yr": 1.0740710644018296,
+     "ratio_kw": 0.5949896226847827,
+     "ratio_tok_s": 1.799301386078464,
+     "by_mem": {
+      "lpddr5x": 0.906,
+      "gddr7": 1.074,
+      "socamm2": 0.585
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "24 chips x 16 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 36.51543101030553,
+     "gpu_ms": 44.89232449206213,
+     "chassis_ms": 23.843264873791373,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.42029291214680586,
+     "ratio_kw": 0.28492732117629194,
+     "ratio_tok_s": 0.5781708730612207,
+     "by_mem": {
+      "lpddr5x": 0.379,
+      "gddr7": 0.42,
+      "socamm2": 0.267
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "24 chips x 16 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 35.02543486239601,
+     "gpu_ms": 23.81041753769325,
+     "chassis_ms": 10.586337470100498,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "favourable": {
+     "ratio_4yr": 1.0924690960974253,
+     "ratio_kw": 0.6494761439552392,
+     "ratio_tok_s": 1.6626571471051317,
+     "by_mem": {
+      "lpddr5x": 0.947,
+      "gddr7": 1.092,
+      "socamm2": 0.609
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 32.399229355685634,
+     "gpu_ms": 42.198992702580135,
+     "chassis_ms": 27.839134964496267,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    }
+   },
+   "llama31_70b_8k": {
+    "adversarial": {
+     "ratio_4yr": 0.5648581609692056,
+     "ratio_kw": 0.34879066829853916,
+     "ratio_tok_s": 1.2391362899709053,
+     "by_mem": {
+      "lpddr5x": 0.364,
+      "gddr7": 0.565,
+      "socamm2": 0.161
+     },
+     "N": 3,
+     "mode": "serial",
+     "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 5.739551123823846,
+     "gpu_ms": 15.231435687957346,
+     "chassis_ms": 7.542977633993316,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central": {
+     "ratio_4yr": 1.103771205953053,
+     "ratio_kw": 0.9106685295083611,
+     "ratio_tok_s": 1.4593435084742574,
+     "by_mem": {
+      "lpddr5x": 0.911,
+      "gddr7": 1.104,
+      "socamm2": 0.466
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "64 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 4.571082387882535,
+     "gpu_ms": 15.650285760732592,
+     "chassis_ms": 18.238465306853247,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.9310228053925615,
+     "ratio_kw": 0.7100559856455504,
+     "ratio_tok_s": 1.3304641165585025,
+     "by_mem": {
+      "lpddr5x": 0.682,
+      "gddr7": 0.931,
+      "socamm2": 0.317
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 13.752311419265208,
+     "gpu_ms": 15.360979223034068,
+     "chassis_ms": 11.430591061494663,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "favourable": {
+     "ratio_4yr": 1.1670479302204055,
+     "ratio_kw": 0.9948671910566238,
+     "ratio_tok_s": 1.4593435084742574,
+     "by_mem": {
+      "lpddr5x": 0.928,
+      "gddr7": 1.167,
+      "socamm2": 0.496
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "48 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 3.771082387882535,
+     "gpu_ms": 15.650285760732592,
+     "chassis_ms": 23.117953742471,
+     "cap_limited": true,
+     "b300_kv_limited": false
+    }
+   },
+   "qwen3_235b_8k": {
+    "adversarial": {
+     "ratio_4yr": 0.3330201287501863,
+     "ratio_kw": 0.26523288229025244,
+     "ratio_tok_s": 0.49545647911000296,
+     "by_mem": {
+      "lpddr5x": 0.251,
+      "gddr7": 0.333,
+      "socamm2": 0.136
+     },
+     "N": 1,
+     "mode": "serial",
+     "design": "64 chips x 16 gddr7 units of 2 GB, 120 FLOP/B, 4 lanes",
+     "net_ms": 5.152388475669518,
+     "gpu_ms": 15.270741350199284,
+     "chassis_ms": 8.130602613643505,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central": {
+     "ratio_4yr": 0.6678653872095794,
+     "ratio_kw": 0.6282682568383348,
+     "ratio_tok_s": 0.7937769487530577,
+     "by_mem": {
+      "lpddr5x": 0.59,
+      "gddr7": 0.668,
+      "socamm2": 0.409
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "24 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 4.10963423794195,
+     "gpu_ms": 18.290372133835188,
+     "chassis_ms": 19.64618959011287,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.6313313961601581,
+     "ratio_kw": 0.565593605851323,
+     "ratio_tok_s": 0.7937769487530577,
+     "by_mem": {
+      "lpddr5x": 0.543,
+      "gddr7": 0.631,
+      "socamm2": 0.325
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "32 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 12.005496085113302,
+     "gpu_ms": 18.290372133835188,
+     "chassis_ms": 11.667856644438487,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "favourable": {
+     "ratio_4yr": 0.7391908883298537,
+     "ratio_kw": 0.5164037779561274,
+     "ratio_tok_s": 1.270082757209999,
+     "by_mem": {
+      "lpddr5x": 0.626,
+      "gddr7": 0.739,
+      "socamm2": 0.432
+     },
+     "N": 2,
+     "mode": "serial",
+     "design": "64 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 4.51031742352836,
+     "gpu_ms": 19.474818101350184,
+     "chassis_ms": 4.576481197954274,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    }
+   }
+  },
+  "cxl_attach": {
+   "deepseek_v32_128k": {
+    "adversarial": {
+     "ratio_4yr": 0.5874381837253737,
+     "ratio_kw": 0.29301314410949963,
+     "ratio_tok_s": 1.1709195029815314,
+     "by_mem": {
+      "lpddr5x": 0.51,
+      "gddr7": 0.587,
+      "socamm2": 0.282
+     },
+     "N": 3,
+     "mode": "serial",
+     "design": "24 chips x 16 gddr7 units of 4 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 14.519075685071249,
+     "gpu_ms": 29.779345745895444,
+     "chassis_ms": 17.84449694342215,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    },
+    "central": {
+     "ratio_4yr": 1.6249011194805327,
+     "ratio_kw": 1.162555287549701,
+     "ratio_tok_s": 2.92341918881474,
+     "by_mem": {
+      "lpddr5x": 1.625,
+      "gddr7": 1.578,
+      "socamm2": 0.876
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "48 chips x 48 lpddr5x units of 2 GB, 750 FLOP/B, 4 lanes",
+     "net_ms": 27.700707347625176,
+     "gpu_ms": 41.39053260192286,
+     "chassis_ms": 31.478932823221943,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.7751085868715593,
+     "ratio_kw": 0.5100453038620645,
+     "ratio_tok_s": 1.142313550815636,
+     "by_mem": {
+      "lpddr5x": 0.667,
+      "gddr7": 0.775,
+      "socamm2": 0.423
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "24 chips x 16 gddr7 units of 4 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 31.010226067936944,
+     "gpu_ms": 23.890408051676733,
+     "chassis_ms": 11.774624667792024,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    },
+    "favourable": {
+     "ratio_4yr": 1.6707919101042925,
+     "ratio_kw": 1.1939732730986914,
+     "ratio_tok_s": 2.998330790957691,
+     "by_mem": {
+      "lpddr5x": 1.671,
+      "gddr7": 1.581,
+      "socamm2": 0.899
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "48 chips x 48 lpddr5x units of 2 GB, 750 FLOP/B, 4 lanes",
+     "net_ms": 29.05328341237383,
+     "gpu_ms": 42.654455995989075,
+     "chassis_ms": 32.51038397084497,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    }
+   },
+   "deepseek_v32_32k": {
+    "adversarial": {
+     "ratio_4yr": 0.338291936876675,
+     "ratio_kw": 0.18233023831442122,
+     "ratio_tok_s": 0.547215262445901,
+     "by_mem": {
+      "lpddr5x": 0.291,
+      "gddr7": 0.338,
+      "socamm2": 0.185
+     },
+     "N": 2,
+     "mode": "serial",
+     "design": "24 chips x 16 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 11.45837642158236,
+     "gpu_ms": 26.202106778867726,
+     "chassis_ms": 10.351313575873087,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    },
+    "central": {
+     "ratio_4yr": 0.9203126640851811,
+     "ratio_kw": 0.6653491563717464,
+     "ratio_tok_s": 1.2059463344425367,
+     "by_mem": {
+      "lpddr5x": 0.914,
+      "gddr7": 0.92,
+      "socamm2": 0.623
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "24 chips x 16 gddr7 units of 6 GB, 750 FLOP/B, 4 lanes",
+     "net_ms": 29.17528341237383,
+     "gpu_ms": 41.93712837501445,
+     "chassis_ms": 26.663644983863403,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.38960359038481995,
+     "ratio_kw": 0.272800798036257,
+     "ratio_tok_s": 0.49653436627111625,
+     "by_mem": {
+      "lpddr5x": 0.343,
+      "gddr7": 0.39,
+      "socamm2": 0.251
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "32 chips x 16 gddr7 units of 2 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 38.17123710579653,
+     "gpu_ms": 24.634405782571267,
+     "chassis_ms": 9.27695302413234,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    },
+    "favourable": {
+     "ratio_4yr": 0.9312919973359406,
+     "ratio_kw": 0.6623170266144688,
+     "ratio_tok_s": 1.2820168667612133,
+     "by_mem": {
+      "lpddr5x": 0.921,
+      "gddr7": 0.931,
+      "socamm2": 0.64
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "48 chips x 12 gddr7 units of 6 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 32.24426714575582,
+     "gpu_ms": 44.60157776762156,
+     "chassis_ms": 28.893598750483893,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    }
+   },
+   "deepseek_v3_8k": {
+    "adversarial": {
+     "ratio_4yr": 0.29150044693946314,
+     "ratio_kw": 0.13984854343446101,
+     "ratio_tok_s": 0.5588533834160557,
+     "by_mem": {
+      "lpddr5x": 0.244,
+      "gddr7": 0.292,
+      "socamm2": 0.136
+     },
+     "N": 3,
+     "mode": "serial",
+     "design": "24 chips x 16 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 9.962248178025831,
+     "gpu_ms": 25.736158331262178,
+     "chassis_ms": 12.864937698524473,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central": {
+     "ratio_4yr": 1.2208873124838684,
+     "ratio_kw": 0.710464990042704,
+     "ratio_tok_s": 1.799301386078464,
+     "by_mem": {
+      "lpddr5x": 1.035,
+      "gddr7": 1.221,
+      "socamm2": 0.635
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 29.423423784974812,
+     "gpu_ms": 44.89232449206213,
+     "chassis_ms": 31.486019831721833,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.533817197807858,
+     "ratio_kw": 0.3491396733338056,
+     "ratio_tok_s": 0.6988933536725553,
+     "by_mem": {
+      "lpddr5x": 0.477,
+      "gddr7": 0.534,
+      "socamm2": 0.326
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "24 chips x 16 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 34.69657831527253,
+     "gpu_ms": 24.69109995572543,
+     "chassis_ms": 12.837395309346837,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "favourable": {
+     "ratio_4yr": 1.2246932623290085,
+     "ratio_kw": 0.7114281157912941,
+     "ratio_tok_s": 1.799301386078464,
+     "by_mem": {
+      "lpddr5x": 1.064,
+      "gddr7": 1.225,
+      "socamm2": 0.665
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 29.301423784974812,
+     "gpu_ms": 44.89232449206213,
+     "chassis_ms": 30.87601983172183,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    }
+   },
+   "llama31_70b_8k": {
+    "adversarial": {
+     "ratio_4yr": 0.8166284782157281,
+     "ratio_kw": 0.4542351731481522,
+     "ratio_tok_s": 1.9846748431225423,
+     "by_mem": {
+      "lpddr5x": 0.502,
+      "gddr7": 0.817,
+      "socamm2": 0.206
+     },
+     "N": 4,
+     "mode": "serial",
+     "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 4.161927831789188,
+     "gpu_ms": 16.13886505187232,
+     "chassis_ms": 8.206798139632081,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central": {
+     "ratio_4yr": 1.2137966675209801,
+     "ratio_kw": 1.0138243603840207,
+     "ratio_tok_s": 1.4593435084742574,
+     "by_mem": {
+      "lpddr5x": 0.958,
+      "gddr7": 1.214,
+      "socamm2": 0.504
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "48 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 2.7762519741092384,
+     "gpu_ms": 15.650285760732592,
+     "chassis_ms": 23.917953742470996,
+     "cap_limited": true,
+     "b300_kv_limited": false
+    },
+    "central_neteq": {
+     "ratio_4yr": 1.0891822637841713,
+     "ratio_kw": 0.8487257669784126,
+     "ratio_tok_s": 1.4593435084742574,
+     "by_mem": {
+      "lpddr5x": 0.834,
+      "gddr7": 1.089,
+      "socamm2": 0.39
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "64 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 11.474641117662301,
+     "gpu_ms": 15.650285760732592,
+     "chassis_ms": 13.978848980139936,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "favourable": {
+     "ratio_4yr": 1.3213938506002567,
+     "ratio_kw": 0.7744215314946987,
+     "ratio_tok_s": 2.727363590969011,
+     "by_mem": {
+      "lpddr5x": 0.974,
+      "gddr7": 1.321,
+      "socamm2": 0.535
+     },
+     "N": 3,
+     "mode": "serial",
+     "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 4.761546936265621,
+     "gpu_ms": 16.138865051872322,
+     "chassis_ms": 7.493309341753111,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    }
+   },
+   "qwen3_235b_8k": {
+    "adversarial": {
+     "ratio_4yr": 0.4871728462018752,
+     "ratio_kw": 0.3424993925874254,
+     "ratio_tok_s": 0.6805988226923402,
+     "by_mem": {
+      "lpddr5x": 0.363,
+      "gddr7": 0.487,
+      "socamm2": 0.186
+     },
+     "N": 1,
+     "mode": "serial",
+     "design": "96 chips x 12 gddr7 units of 2 GB, 120 FLOP/B, 4 lanes",
+     "net_ms": 2.515556971461858,
+     "gpu_ms": 17.122401100078683,
+     "chassis_ms": 8.812723438123582,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central": {
+     "ratio_4yr": 0.7850913850383244,
+     "ratio_kw": 0.5014975639129637,
+     "ratio_tok_s": 1.3469103504719333,
+     "by_mem": {
+      "lpddr5x": 0.651,
+      "gddr7": 0.785,
+      "socamm2": 0.444
+     },
+     "N": 2,
+     "mode": "serial",
+     "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 3.4861712043575817,
+     "gpu_ms": 19.636474379642028,
+     "chassis_ms": 5.256241603762054,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.6909313889209541,
+     "ratio_kw": 0.6088087453261953,
+     "ratio_tok_s": 0.7937769487530577,
+     "by_mem": {
+      "lpddr5x": 0.619,
+      "gddr7": 0.691,
+      "socamm2": 0.389
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "32 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 8.7469458375606,
+     "gpu_ms": 18.290372133835188,
+     "chassis_ms": 15.08714219258465,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "favourable": {
+     "ratio_4yr": 0.8743528526840492,
+     "ratio_kw": 0.5577366269285874,
+     "ratio_tok_s": 1.4960436620273139,
+     "by_mem": {
+      "lpddr5x": 0.654,
+      "gddr7": 0.874,
+      "socamm2": 0.459
+     },
+     "N": 2,
+     "mode": "serial",
+     "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 3.641208379019989,
+     "gpu_ms": 19.986298689665844,
+     "chassis_ms": 4.74046386232292,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    }
+   }
+  },
+  "cxl_attach_review": {
+   "deepseek_v32_128k": {
+    "adversarial": {
+     "ratio_4yr": 0.5284484603920828,
+     "ratio_kw": 0.29011761059622865,
+     "ratio_tok_s": 0.9727396402556214,
+     "by_mem": {
+      "lpddr5x": 0.467,
+      "gddr7": 0.528,
+      "socamm2": 0.264
+     },
+     "N": 3,
+     "mode": "serial",
+     "design": "24 chips x 12 gddr7 units of 4 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 14.114759230809833,
+     "gpu_ms": 27.528557489863367,
+     "chassis_ms": 19.036615992321305,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    },
+    "central": {
+     "ratio_4yr": 1.5242749456263547,
+     "ratio_kw": 0.9027560470004301,
+     "ratio_tok_s": 3.1548493212390114,
+     "by_mem": {
+      "lpddr5x": 1.467,
+      "gddr7": 1.524,
+      "socamm2": 0.814
+     },
+     "N": 3,
+     "mode": "pingpong",
+     "design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 35.32805978845074,
+     "gpu_ms": 43.98796450060489,
+     "chassis_ms": 25.348192846945956,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.7450725228968407,
+     "ratio_kw": 0.49695556805590596,
+     "ratio_tok_s": 1.1298329253380077,
+     "by_mem": {
+      "lpddr5x": 0.646,
+      "gddr7": 0.745,
+      "socamm2": 0.413
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "24 chips x 16 gddr7 units of 4 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 31.254226067936944,
+     "gpu_ms": 23.890408051676733,
+     "chassis_ms": 11.774624667792024,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    },
+    "favourable": {
+     "ratio_4yr": 1.5380229157208238,
+     "ratio_kw": 0.9087162270655955,
+     "ratio_tok_s": 3.16682998200722,
+     "by_mem": {
+      "lpddr5x": 1.519,
+      "gddr7": 1.538,
+      "socamm2": 0.839
+     },
+     "N": 3,
+     "mode": "pingpong",
+     "design": "32 chips x 16 gddr7 units of 6 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 35.08405978845074,
+     "gpu_ms": 43.98796450060489,
+     "chassis_ms": 24.738192846945957,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    }
+   },
+   "deepseek_v32_32k": {
+    "adversarial": {
+     "ratio_4yr": 0.30516154868061274,
+     "ratio_kw": 0.1818044710669202,
+     "ratio_tok_s": 0.46895171357196525,
+     "by_mem": {
+      "lpddr5x": 0.267,
+      "gddr7": 0.305,
+      "socamm2": 0.172
+     },
+     "N": 2,
+     "mode": "serial",
+     "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 17.11608649722428,
+     "gpu_ms": 29.43448153683443,
+     "chassis_ms": 15.40184547871632,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    },
+    "central": {
+     "ratio_4yr": 0.8745383189193314,
+     "ratio_kw": 0.637482122782129,
+     "ratio_tok_s": 1.170257012776706,
+     "by_mem": {
+      "lpddr5x": 0.866,
+      "gddr7": 0.875,
+      "socamm2": 0.569
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "24 chips x 16 gddr7 units of 6 GB, 750 FLOP/B, 4 lanes",
+     "net_ms": 33.5523238998558,
+     "gpu_ms": 41.93712837501445,
+     "chassis_ms": 26.663644983863403,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.37584887828833724,
+     "ratio_kw": 0.2656994170654505,
+     "ratio_tok_s": 0.4900945327692737,
+     "by_mem": {
+      "lpddr5x": 0.332,
+      "gddr7": 0.376,
+      "socamm2": 0.244
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "32 chips x 16 gddr7 units of 2 GB, 500 FLOP/B, 4 lanes",
+     "net_ms": 36.48215327950706,
+     "gpu_ms": 24.399558990191625,
+     "chassis_ms": 8.850759149211983,
+     "cap_limited": false,
+     "b300_kv_limited": true
+    },
+    "favourable": {
+     "ratio_4yr": 0.9067284207549532,
+     "ratio_kw": 0.6591523443927426,
+     "ratio_tok_s": 1.2036198345615126,
+     "by_mem": {
+      "lpddr5x": 0.895,
+      "gddr7": 0.907,
+      "socamm2": 0.589
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "24 chips x 16 gddr7 units of 6 GB, 750 FLOP/B, 4 lanes",
+     "net_ms": 33.3083238998558,
+     "gpu_ms": 41.93712837501445,
+     "chassis_ms": 26.053644983863403,
+     "cap_limited": true,
+     "b300_kv_limited": true
+    }
+   },
+   "deepseek_v3_8k": {
+    "adversarial": {
+     "ratio_4yr": 0.26025108214178483,
+     "ratio_kw": 0.13844725941080102,
+     "ratio_tok_s": 0.46420186984467715,
+     "by_mem": {
+      "lpddr5x": 0.223,
+      "gddr7": 0.26,
+      "socamm2": 0.127
+     },
+     "N": 3,
+     "mode": "serial",
+     "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 14.225356134325162,
+     "gpu_ms": 28.271459346262933,
+     "chassis_ms": 18.859678625625378,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central": {
+     "ratio_4yr": 1.1105614840618732,
+     "ratio_kw": 0.6561929186687289,
+     "ratio_tok_s": 1.684083743841118,
+     "by_mem": {
+      "lpddr5x": 0.972,
+      "gddr7": 1.111,
+      "socamm2": 0.599
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 30.523175128198822,
+     "gpu_ms": 42.198992702580135,
+     "chassis_ms": 28.449134964496267,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.5027023519480501,
+     "ratio_kw": 0.3101847268801549,
+     "ratio_tok_s": 0.7388872731448749,
+     "by_mem": {
+      "lpddr5x": 0.462,
+      "gddr7": 0.503,
+      "socamm2": 0.317
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "16 chips x 16 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 36.79087109471516,
+     "gpu_ms": 24.941604100031025,
+     "chassis_ms": 10.337020090081129,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "favourable": {
+     "ratio_4yr": 1.1521228123850082,
+     "ratio_kw": 0.6785159578803863,
+     "ratio_tok_s": 1.7347678135068303,
+     "by_mem": {
+      "lpddr5x": 0.982,
+      "gddr7": 1.152,
+      "socamm2": 0.63
+     },
+     "N": 2,
+     "mode": "pingpong",
+     "design": "24 chips x 12 gddr7 units of 2 GB, 1000 FLOP/B, 4 lanes",
+     "net_ms": 31.89222908196829,
+     "gpu_ms": 43.50804032547664,
+     "chassis_ms": 29.317869317751434,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    }
+   },
+   "llama31_70b_8k": {
+    "adversarial": {
+     "ratio_4yr": 0.6868491483434029,
+     "ratio_kw": 0.4514156567568464,
+     "ratio_tok_s": 1.2430002402723923,
+     "by_mem": {
+      "lpddr5x": 0.434,
+      "gddr7": 0.687,
+      "socamm2": 0.188
+     },
+     "N": 2,
+     "mode": "serial",
+     "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 3.9994247201661435,
+     "gpu_ms": 15.231435687957346,
+     "chassis_ms": 9.194466450989976,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central": {
+     "ratio_4yr": 1.1381181745141142,
+     "ratio_kw": 0.9588701349417812,
+     "ratio_tok_s": 1.4058749213440729,
+     "by_mem": {
+      "lpddr5x": 0.928,
+      "gddr7": 1.138,
+      "socamm2": 0.475
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "48 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 3.304069919011699,
+     "gpu_ms": 15.497479957812445,
+     "chassis_ms": 22.76006004134371,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central_neteq": {
+     "ratio_4yr": 1.060355000686066,
+     "ratio_kw": 0.8346203728648717,
+     "ratio_tok_s": 1.4593435084742574,
+     "by_mem": {
+      "lpddr5x": 0.81,
+      "gddr7": 1.06,
+      "socamm2": 0.374
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "64 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 11.794641117662302,
+     "gpu_ms": 15.650285760732592,
+     "chassis_ms": 13.978848980139936,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "favourable": {
+     "ratio_4yr": 1.191737126467442,
+     "ratio_kw": 1.0019925275994608,
+     "ratio_tok_s": 1.4593435084742574,
+     "by_mem": {
+      "lpddr5x": 0.94,
+      "gddr7": 1.192,
+      "socamm2": 0.52
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "48 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 3.127145113267701,
+     "gpu_ms": 15.650285760732592,
+     "chassis_ms": 23.117953742471,
+     "cap_limited": true,
+     "b300_kv_limited": false
+    }
+   },
+   "qwen3_235b_8k": {
+    "adversarial": {
+     "ratio_4yr": 0.4233390116508988,
+     "ratio_kw": 0.30289429192856343,
+     "ratio_tok_s": 0.614655473280904,
+     "by_mem": {
+      "lpddr5x": 0.317,
+      "gddr7": 0.423,
+      "socamm2": 0.165
+     },
+     "N": 1,
+     "mode": "serial",
+     "design": "96 chips x 12 gddr7 units of 2 GB, 120 FLOP/B, 4 lanes",
+     "net_ms": 3.5017636753566994,
+     "gpu_ms": 16.439598497143667,
+     "chassis_ms": 8.432184414440359,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central": {
+     "ratio_4yr": 0.6947846388772229,
+     "ratio_kw": 0.6472538791339862,
+     "ratio_tok_s": 0.7937769487530577,
+     "by_mem": {
+      "lpddr5x": 0.636,
+      "gddr7": 0.695,
+      "socamm2": 0.436
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "16 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 2.858608312492394,
+     "gpu_ms": 18.290372133835188,
+     "chassis_ms": 21.925713288876977,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "central_neteq": {
+     "ratio_4yr": 0.6736301826206218,
+     "ratio_kw": 0.5976202927663636,
+     "ratio_tok_s": 0.7937769487530577,
+     "by_mem": {
+      "lpddr5x": 0.599,
+      "gddr7": 0.674,
+      "socamm2": 0.382
+     },
+     "N": 1,
+     "mode": "pingpong",
+     "design": "32 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 9.122945837560602,
+     "gpu_ms": 18.290372133835188,
+     "chassis_ms": 15.08714219258465,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    },
+    "favourable": {
+     "ratio_4yr": 0.7958922740684656,
+     "ratio_kw": 0.518393481259876,
+     "ratio_tok_s": 1.415649820249634,
+     "by_mem": {
+      "lpddr5x": 0.641,
+      "gddr7": 0.796,
+      "socamm2": 0.444
+     },
+     "N": 2,
+     "mode": "serial",
+     "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+     "net_ms": 4.121376558918618,
+     "gpu_ms": 19.806812488412213,
+     "chassis_ms": 4.522805913762567,
+     "cap_limited": false,
+     "b300_kv_limited": false
+    }
+   }
+  }
+ },
+ "rule": {
+  "cpuless_cxl_box|deepseek_v32_128k": {
+   "central": 1.4353811675962438,
+   "neteq": 0.6154547812842355,
+   "supports": false,
+   "neteq_ge1": false
+  },
+  "cpuless_cxl_box|deepseek_v32_32k": {
+   "central": 0.8454634085772837,
+   "neteq": 0.3025032471760201,
+   "supports": false,
+   "neteq_ge1": false
+  },
+  "cpuless_cxl_box|deepseek_v3_8k": {
+   "central": 1.0740710644018296,
+   "neteq": 0.42029291214680586,
+   "supports": false,
+   "neteq_ge1": false
+  },
+  "cpuless_cxl_box|llama31_70b_8k": {
+   "central": 1.103771205953053,
+   "neteq": 0.9310228053925615,
+   "supports": false,
+   "neteq_ge1": false
+  },
+  "cpuless_cxl_box|qwen3_235b_8k": {
+   "central": 0.6678653872095794,
+   "neteq": 0.6313313961601581,
+   "supports": false,
+   "neteq_ge1": false
+  },
+  "cxl_attach|deepseek_v32_128k": {
+   "central": 1.6249011194805327,
+   "neteq": 0.7751085868715593,
+   "supports": false,
+   "neteq_ge1": false
+  },
+  "cxl_attach|deepseek_v32_32k": {
+   "central": 0.9203126640851811,
+   "neteq": 0.38960359038481995,
+   "supports": false,
+   "neteq_ge1": false
+  },
+  "cxl_attach|deepseek_v3_8k": {
+   "central": 1.2208873124838684,
+   "neteq": 0.533817197807858,
+   "supports": false,
+   "neteq_ge1": false
+  },
+  "cxl_attach|llama31_70b_8k": {
+   "central": 1.2137966675209801,
+   "neteq": 1.0891822637841713,
+   "supports": true,
+   "neteq_ge1": true
+  },
+  "cxl_attach|qwen3_235b_8k": {
+   "central": 0.7850913850383244,
+   "neteq": 0.6909313889209541,
+   "supports": false,
+   "neteq_ge1": false
+  },
+  "cxl_attach_review|deepseek_v32_128k": {
+   "central": 1.5242749456263547,
+   "neteq": 0.7450725228968407,
+   "supports": false,
+   "neteq_ge1": false
+  },
+  "cxl_attach_review|deepseek_v32_32k": {
+   "central": 0.8745383189193314,
+   "neteq": 0.37584887828833724,
+   "supports": false,
+   "neteq_ge1": false
+  },
+  "cxl_attach_review|deepseek_v3_8k": {
+   "central": 1.1105614840618732,
+   "neteq": 0.5027023519480501,
+   "supports": false,
+   "neteq_ge1": false
+  },
+  "cxl_attach_review|llama31_70b_8k": {
+   "central": 1.1381181745141142,
+   "neteq": 1.060355000686066,
+   "supports": true,
+   "neteq_ge1": true
+  },
+  "cxl_attach_review|qwen3_235b_8k": {
+   "central": 0.6947846388772229,
+   "neteq": 0.6736301826206218,
+   "supports": false,
+   "neteq_ge1": false
+  }
+ },
+ "verdict": "supports"
+}

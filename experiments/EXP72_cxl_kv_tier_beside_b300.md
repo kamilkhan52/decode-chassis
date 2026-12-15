@@ -46,3 +46,45 @@ calls for a measurement, not a model). Speed: 35 tok/s only (20 and 50 only if a
 Budget ≤ 10 CPU-h on the Mac (≤ 3 workers, niced), 0 GPU. Not covered: speculation on Qwen3 and Llama (the split model
 has DeepSeek's MTP only), and the expert-offload split (EXP22 failed its rule on serial timing; LPDDR5X's cost per TB/s is
 worse than GDDR7's, which that split needs).
+
+## Result (2026-12-15 03:25 PT) [model; `results/EXP72/analysis.json`, cases in `results/EXP72/<arm>/cases/`]
+Ran 03:05–03:21 PT (60 preregistered cases + 20 post-hoc; well under 1 CPU-h). Arm A0 reproduces EXP21 to three decimals in
+all 20 cases (e.g. R1 0.958, V3.2 128k 1.294, Llama 1.023 central). (B300 + boxes) ÷ B300 alone, tokens per four-year $,
+35 tok/s per user; **central / network at the GPU's collective efficiency** (best box of any memory; LPDDR5X best in brackets):
+
+| Workload | A0 EXP21 box, 800G | A1 CPU-less CXL box, 800G | A2 CPU-less box over PCIe 6 | A3 = A2 at the EXP71 review's inputs (post hoc) |
+|---|---|---|---|---|
+| DeepSeek-R1 8k | 0.96 / 0.39 | 1.07 / 0.42 | 1.22 / 0.53 (LP 1.04 / 0.48) | 1.11 / 0.50 |
+| DeepSeek-V3.2 32k | 0.77 / 0.29 | 0.85 / 0.30 | 0.92 / 0.39 | 0.88 / 0.38 |
+| DeepSeek-V3.2 128k | 1.29 / 0.58 | 1.44 / 0.62 | **1.63 / 0.78** (LP 1.63 / 0.67) | 1.52 / 0.75 |
+| Qwen3-235B 8k | 0.64 / 0.60 | 0.67 / 0.63 | 0.79 / 0.69 | 0.70 / 0.67 |
+| Llama-3.1-70B 8k | 1.02 / 0.84 | 1.10 / 0.93 | **1.21 / 1.09** (LP 0.96 / 0.83) | **1.14 / 1.06** |
+
+A3 (added after the EXP71 review, before any review of this note): box host = a real PCIe root (BlueField-3 class) + ¼
+front-end server, $11.3k / 460 W; PCIe 6 switch $22.5 + $6 cable + one retimer ($10, 0.69 W) per lane; 70 % link attainment;
+GPU-link latency ×2 (4 µs). Adversarial: A2 / A3 Llama 0.82 / 0.69, V3.2 128k 0.59 / 0.53, all others ≤ 0.49.
+
+**Against the preregistered rule: supports, on one workload.** Llama-3.1-70B in arm A2 is ≥ 1.10 centrally (1.21) and ≥ 1.0
+with the network at the GPU's own efficiency (1.09); it holds at the review's inputs (1.14 / 1.06). No other workload clears
+the network check (V3.2 128k 0.75–0.78, the rest ≤ 0.69). What the result rests on, and how far it goes:
+1. **The PCIe attach, not the box price, carries it.** Over the 800G network (A1) Llama is 1.10 / 0.93: below the rule.
+   PCIe 6 into the box's switch cuts each crossing from 10 to 2–4 µs (160 per step: 1.6 ms → 0.3–0.6 ms at 80 layers) and
+   adds 21 % bandwidth (968 against 800 GB/s), at about a tenth of the link price. An HGX B300 does not expose its GPUs'
+   PCIe 6 lanes for external cabling today (they end at the ConnectX-8's built-in switch), and a GPU is not a CXL host: A2
+   needs a server variant and PCIe peer-to-peer DMA into the box's device memory. It is a product-dependent upper bound.
+2. **The winning box is GDDR7, not the CXL near-memory device class.** Llama's best is 48–64 GDDR7 chips at 60 FLOP/byte
+   ($70–117k, 6–10 kW, one box per B300); LPDDR5X boxes reach 0.93–0.96 centrally and 0.81–0.83 on the network check. LPDDR5X
+   ties GDDR7 only at V3.2 128k (1.63 in A2), where capacity counts and the network check fails.
+3. **Mechanism (Llama, A3 central):** the B300 alone runs 16.5k tok/s (TP2, batch 118 per pair, not KV-limited); with the
+   KV and attention on one box it serves 648 sequences at 1.41× the tokens (GPU 15.5 ms + network 3.3 ms ping-ponged
+   against box attention 22.8 ms per step) for 1.24× the four-year cost. Per kW it is below the B300 (0.84–0.96).
+4. **Not on the current basis.** The split model has no draft tokens for Llama or Qwen3 (DeepSeek has MTP on both sides);
+   the deck's Llama answer uses speculation on both sides. Drafts verify 2–4 tokens per step, which multiplies the bytes per
+   crossing and the attention work on the box while the GPU's weight reads are shared, so the split's advantage could shrink
+   or grow; not known. The B300 here is our model without the measured software factor on either side.
+5. **Known optimism kept from EXP21:** sequences spread evenly over box chips (no imbalance); no port-count check in the box's
+   switch (EXP71 review). **Known pessimism:** box charged at full provisioned power; ping-pong pays fixed costs twice.
+6. Expectations: A0 within ±10 % of EXP21 held (identical); A1 +3–10 % held (+3–12 %); A2 +5–20 % over A1 held (+6–19 %);
+   "V3.2 128k the only case ≥ 1.10 centrally" failed (R1 and Llama also); "central_neteq < 1.0 everywhere" failed for Llama.
+**Next:** before this enters the answer, (i) a fresh adversarial review; (ii) harden like EXP22 (imbalance, serial timing,
+port count, B300 with a lean host); (iii) drafts in the split model for Llama at α 0.708.

@@ -180,3 +180,22 @@ EXP69's replay put the torus at 0.81 (chat) / 0.87 (coding) on Qwen3 against its
 **Stage 2(a) reading: a rack of the best chassis gives 0.37× a GB300 NVL72 rack's tokens and 0.82× its tokens per four-year $ at
 central inputs; in between by the rule only through the stacked corner (1.05), refuted with mid packaging (0.99). The chassis
 does not match the NVL72 rack** [model + measured].
+
+## Stage 2(b) part 1 preregistration (2026-12-15 04:07 PT, Claude Opus 5.5): multi-tray groups, model only
+Written before any group was scored. Part 2 (AISim replay on DeepSeek-R1 and Qwen3) is a later session.
+**Question.** If 2–4 liquid 4U boxes are wired into one direct fabric so one model instance spans 18–36 chips (the GB300 NVL72's
+idea: a larger domain), does the chassis's score per four-year $ against the B300 rise enough to change any answer?
+**Method.** Evaluator v5.8 with drafts on both sides (`tools/exp71_extras.physical(d, spec=True)`, as stage 1). A group of N boxes
+gets N× the box envelope (`model.chassis.load_inputs` patched: `envelope.power_w` and `rack_units` × N), so the 14 kW per box
+provisioning rule becomes 14·N kW per group. The direct fabric's own reach and loss rule (`model/fabric.py`: 0.22 m pitch, ≤ 2 m,
+≤ 28 dB) is kept; stacked 4U trays are about as far apart as the board grid pitch, so it is used as is [estimate]. Designs: HBM3E
+torus at 330 FLOP/byte, 64 lanes, at 9 (reference), 18, 27, 36 chips; HBM3E full mesh of 8 (fullmesh_groups) at 16, 24, 32 chips
+(groups of 8 joined as `fullmesh_groups` defines). Per-$ ratios are per group against one B300 server (scale-free). Then
+packaging: N × the stage-1 4U box (height and cost per box from `results/EXP73/stage1.json` liquid|mid), boxes per 135 kW rack
+in whole groups, tokens per rack against the B300 rack and the NVL72 rack (stage-2(a) basis).
+**Rule.** The multi-tray group *changes the answer* if any group's four-workload score per four-year $ beats the same design's
+single box by > 10 % (then rack results are restated), or its NVL72-rack ratio per four-year $ reaches 1.0 at mid. Otherwise
+the single-box statements stand.
+**Expected.** Small gain: the 9-chip torus already holds R1 and Qwen3 at their reference batch; more chips add capacity for
+V3.2 128k (capacity-bound) and DeepSeek-R1 batch, but collective hops grow (torus diameter) and per-$ is scale-free, so the
+four-workload score moves −5 to +8 %; no change of answer.

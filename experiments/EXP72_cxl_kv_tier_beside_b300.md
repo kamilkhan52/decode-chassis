@@ -157,7 +157,7 @@ devices: **1.101 central / 0.973 network leg** (favourable 1.152, adversarial 0.
 falls (DeepSeek-V3.2 128k 1.52 → 1.49, already ≤ 24 devices in the re-optimum). **Final reading: the one positive cell survives
 only with a traffic-aware tapered fabric; with whole-chip non-blocking switching the network leg is 0.97, below the rule.**
 The verdict of the arm (rule met only without drafts) becomes "met only without drafts and only with a tapered in-box fabric".
-**Step 3: the tapered fabric's contention and extra hop (preregistered 2026-12-15 04:41 PT, before computing).** Question: does
+**Step 3: the tapered fabric's contention and extra hop (preregistered 2026-12-15 04:39 PT, before computing).** Question: does
 the one positive cell (Llama-70B 8k, A2 reviewed, no drafts, (T) tapered: 1.115 / 1.041) survive once the tapered layout's two
 costs are charged? Method: `tools/exp72_switch_layer_contention.py` re-runs step 2's (T) arm on Llama-70B 8k (the only cell in
 question) with, in every box that needs the second layer, (a) one extra switch traversal per GPU↔box crossing, δ = 0.25 µs

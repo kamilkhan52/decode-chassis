@@ -11,7 +11,8 @@ a hyperscaler building for itself or a volume buyer's price) and at a merchant's
                 1.65 [estimate]) - the values final_readings.py plots
   merchant      ratio(m) = ratio(0.5) x spec_price.json families.hbm3e.margin_cost_factor[m], m = 0.75 (low end) .. 0.6 (high end)
                 (cost-only rescaling, checked there; reproduces its at_margin values and EXP67's merchant_price.json ratios)
-Against Rubin (before speculation, the only basis computed): results/EXP48/rubin.json, HGX Rubin NVL8 modelled with an analyst-
+Against Rubin (15 Dec: drafts on both sides, results/EXP48/rubin_spec.json, EXP48 addendum reviewed; the before-speculation
+numbers below are printed at the bottom): results/EXP48/rubin.json, HGX Rubin NVL8 modelled with an analyst-
 based price; Rubin's tokens per four-year $ relative to the B300 = Rubin/B300 tokens x B300 four-year cost / Rubin four-year cost
 (mid inputs; whisker over the 54-row input band); the HBM4 chassis (9 x 7 stacks, EXP44 seed) at results/EXP47/applied.json
 hbm4 blcoder applied (1.52), so chassis / Rubin = designs.hbm4.mid.qwen3_coding (0.97).
@@ -167,8 +168,15 @@ def main(name="para_offers"):
     close(spec4[0], 0.92, 0.006, "9x7 HBM4 spec low"); close(spec4[1], 1.08, 0.006, "9x7 HBM4 spec high")
     cut_coding = 1 - 1 / ru["mid"]          # Rubin per four-year $ vs B300 on Qwen3 coding, mid inputs
     close(cut_coding, ru["cuts"][0], 1e-9, "Qwen3-coding cut is the low end")
-    derived = (spec4[0] * (1 - cut_coding), spec4[1] * (1 - cut_coding))
-    close(derived[0], 0.59, 0.006, "derived vs Rubin low"); close(derived[1], 0.69, 0.006, "derived vs Rubin high")
+    # 15 Dec (EXP48 addendum, reviewed): Rubin with drafts on both sides, computed (replaces the "cut carries over" derivation)
+    rs = json.loads((RES / "EXP48" / "rubin_spec.json").read_text())["designs"]["hbm4"]
+    q4c = json.loads((RES / "EXP57" / "applied.json").read_text())["families"]["hbm4"]["bltraceA"]["primary"]
+    sv = dict(chassis=spec4[1], vs=rs["mid"]["coding_primary"], band=rs["band"]["coding_primary"],
+              cap=[rs["mid_by_cap"][c]["coding_primary"] for c in ("250", "288")])
+    close(sv["vs"], 0.965, 0.006, "HBM4 vs Rubin with drafts, coding, 250 GB")
+    sv["cut"] = 1 - sv["vs"] / sv["chassis"]
+    sv["cut_chat"] = 1 - rs["mid"]["chat_primary"] / q4c
+    sv["cut_hi"] = 1 - rs["mid_by_cap"]["288"]["chat_primary"] / q4c
     apply()
     plt.rcParams["hatch.linewidth"] = 2.0
     fig = plt.figure(figsize=(17.2, 5.35))
@@ -199,21 +207,21 @@ def main(name="para_offers"):
     ax.set_ylim(-0.6, n - 0.4)
     ax.set_xticks([0, 0.5, 1, 1.5], ["0", "0.5", "1", "1.5"], fontsize=fs)
     ax.set_title("tokens per four-year $, HGX B300 = 1, HBM3E chassis; hatched = range", fontsize=FS - 3, color=INK, loc="right", pad=8)
-    # Rubin: the same 9 x 7 HBM4 design against each GPU, each group with its reference bar drawn
+    # Rubin: the same 9 x 7 HBM4 design against each GPU, each group with its reference bar drawn (drafts on both sides)
     w = 0.36
-    for g, (ref_lab, ref_col, val) in enumerate((("HGX B300", ORANGE, ru["chassis"]), ("HGX Rubin", ORANGE_L, ru["vs"]))):
+    for g, (ref_lab, ref_col, val) in enumerate((("HGX B300", ORANGE, sv["chassis"]), ("HGX Rubin", ORANGE_L, sv["vs"]))):
         rx.bar(g - w / 2, 1.0, w * 0.92, color=ref_col, edgecolor=ORANGE, lw=1.5)
         rx.bar(g + w / 2, val, w * 0.92, color=HBM_L, edgecolor=HBM, lw=2)     # r37 G5: HBM4 light plum
-    rx.plot([1 + w / 2] * 2, ru["band"], color=INK, lw=2.5)
-    for yy in ru["band"]:
+    rx.plot([1 + w / 2] * 2, sv["band"], color=INK, lw=2.5)
+    for yy in sv["band"]:
         rx.plot([1 + w / 2 - 0.06, 1 + w / 2 + 0.06], [yy, yy], color=INK, lw=2.5)
-    rx.text(w / 2, ru["chassis"] + 0.03, f"{ru['chassis']:.2f}", ha="center", va="bottom", fontsize=fs, color=INK)
-    rx.text(1 + w / 2 + 0.24, ru["vs"], f"{ru['vs']:.2f}\n({ru['band'][0]:.2f}–\n{ru['band'][1]:.2f})", ha="left",
+    rx.text(w / 2, sv["chassis"] + 0.03, f"{sv['chassis']:.2f}", ha="center", va="bottom", fontsize=fs, color=INK)
+    rx.text(1 + w / 2 + 0.24, sv["vs"], f"{sv['vs']:.2f}\n({sv['band'][0]:.2f}–\n{sv['band'][1]:.2f})", ha="left",
             va="center", fontsize=fs - 1, color=INK, linespacing=1.05,
             bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1))
-    rx.annotate("", xy=(1 + w / 2 - 0.13, ru["vs"] + 0.08), xytext=(w / 2 + 0.1, ru["chassis"]),
+    rx.annotate("", xy=(1 + w / 2 - 0.13, sv["vs"] + 0.08), xytext=(w / 2 + 0.1, sv["chassis"]),
                 arrowprops=dict(arrowstyle="-|>", color=RED, lw=2.5, mutation_scale=22))
-    rx.text(0.62, 1.82, f"Rubin cuts the ratio by {100 * cut_coding:.0f} %\n({100 * ru['cuts'][0]:.0f}–{100 * ru['cuts'][1]:.0f} % across workloads)", ha="center",
+    rx.text(0.62, 1.82, f"Rubin cuts the ratio by {100 * sv['cut']:.0f} %\n({100 * sv['cut']:.0f}–{100 * sv['cut_hi']:.0f} % on Qwen3)", ha="center",
             va="bottom", fontsize=fs, color=RED, fontweight="bold", linespacing=1.05)
     rx.set_xticks([0, 1], ["vs HGX B300", "vs HGX Rubin"], fontsize=fs)
     rx.tick_params(axis="x", length=0, pad=6)
@@ -223,10 +231,10 @@ def main(name="para_offers"):
     rx.set_ylim(0, 2.45)
     rx.set_yticks([0, 0.5, 1, 1.5, 2], ["0", "0.5", "1", "1.5", "2"], fontsize=fs)
     rx.set_ylabel("GPU = 1", fontsize=fs)
-    fig.text(0.665, 0.985, "9 × 7: an HBM4 variant with 7 stacks per chip,\nthe only design priced against Rubin;\nQwen3 coding, before speculation",
+    fig.text(0.665, 0.985, "9 × 7: an HBM4 variant with 7 stacks per chip;\nQwen3 coding, drafts on both sides,\nRubin with 250 GB HBM (whisker 250–288 GB)",
              fontsize=FS - 3, color=INK, va="top", ha="left", linespacing=1.1)
-    fig.text(0.665, 0.02, f"With speculation today: {spec4[0]:.2f}–{spec4[1]:.2f} vs B300,\n"
-             f"so about {derived[0]:.2f}–{derived[1]:.2f} vs Rubin\n[derived; assumes the cut carries over]",
+    fig.text(0.665, 0.02, f"Before speculation: {ru['chassis']:.2f} vs B300,\n{ru['vs']:.2f} vs Rubin "
+             f"(cut {100 * ru['cuts'][0]:.0f}–{100 * ru['cuts'][1]:.0f} %): drafts lift\nthe B300 more; Rubin runs out of memory",
              fontsize=FS - 2, color=INK2, va="bottom", ha="left", linespacing=1.1)
     save(fig, name, tight=False)
     print("cases", cases)

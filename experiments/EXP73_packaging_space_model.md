@@ -229,7 +229,7 @@ Expected "−5 to +8 %, no change": held for the mesh, the torus came out lower 
 confirm a loss, so it is deprioritised). The fabric reach rule is the board-grid rule (0.22 m pitch), used for stacked trays.
 **Not yet reviewed.**
 
-## Stage 2(b) part 1 after the fresh review (2026-12-15 04:08 PT; fresh Opus 5.5, `results/EXP73/review_stage2b_2026-12-15.md`): stands with changes — this replaces the table above
+## Stage 2(b) part 1 after the fresh review (2026-12-15 04:06 PT; fresh Opus 5.5, `results/EXP73/review_stage2b_2026-12-15.md`): stands with changes — this replaces the table above
 Applied and rerun: (1) the enclosure (`system.mechanical_usd`, $5k mid plus margin) is now charged per tray as the host is; the
 "+1–2 % from sharing fixed parts" for the mesh was this slip. (2) The mesh rows are a bookkeeping control: `fullmesh_groups` has
 no links between cliques (links = chips × 7 / 2), so N mesh boxes are N disconnected boxes; only the torus tests a larger domain.

@@ -27,7 +27,7 @@ def main():
     ax.text(4.55, b300 / 1e3 + 0.6, "HGX B300", color=ORANGE, fontsize=FS - 4, va="bottom", ha="right")
     prim = {}
     for name, label, col in (("hbm3e_torus9_330", "HBM3E torus, 9 chips per box", HBM), ("hbm3e_mesh8_330", "HBM3E full mesh, 8 per box", BLUE)):
-        for key, ls, lab in (("designs", "-", "host per box"), ("designs_one_host", "--", "one host per group")):
+        for key, ls, lab in (("designs", "-", "host and enclosure per box"), ("designs_one_host", "--", "one host and enclosure per group")):
             R = G[key][name]
             ns = sorted(int(n) for n in R if "per_four_year_usd_gm" in R[n])
             ys = [R[str(n)]["per_four_year_usd_gm"] * b300 / 1e3 for n in ns]
@@ -48,7 +48,7 @@ def main():
     ax.set_ylim(60, b300 / 1e3 * 1.08)
     ax.yaxis.grid(True)
     ax.legend(loc="lower left", fontsize=FS - 10, ncol=2)
-    ax.set_title("4U liquid boxes wired into one direct fabric (labels: per four-year $ ÷ B300, host per box)",
+    ax.set_title("4U liquid boxes wired into one direct fabric (labels: per four-year $ ÷ B300; mesh boxes are not linked to each other)",
                  fontsize=FS - 7, loc="left", color=INK2)
     fig.subplots_adjust(left=0.1, right=0.9, top=0.92, bottom=0.17)
     save(fig, "exp73_groups", tight=False)

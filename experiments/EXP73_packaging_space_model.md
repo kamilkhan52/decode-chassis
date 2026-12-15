@@ -181,7 +181,7 @@ EXP69's replay put the torus at 0.81 (chat) / 0.87 (coding) on Qwen3 against its
 central inputs; in between by the rule only through the stacked corner (1.05), refuted with mid packaging (0.99). The chassis
 does not match the NVL72 rack** [model + measured].
 
-## Stage 2(b) part 1 preregistration (2026-12-15 04:07 PT, Claude Opus 5.5): multi-tray groups, model only
+## Stage 2(b) part 1 preregistration (2026-12-15 04:03 PT, Claude Opus 5.5): multi-tray groups, model only
 Written before any group was scored. Part 2 (AISim replay on DeepSeek-R1 and Qwen3) is a later session.
 **Question.** If 2–4 liquid 4U boxes are wired into one direct fabric so one model instance spans 18–36 chips (the GB300 NVL72's
 idea: a larger domain), does the chassis's score per four-year $ against the B300 rise enough to change any answer?
@@ -199,3 +199,32 @@ the single-box statements stand.
 **Expected.** Small gain: the 9-chip torus already holds R1 and Qwen3 at their reference batch; more chips add capacity for
 V3.2 128k (capacity-bound) and DeepSeek-R1 batch, but collective hops grow (torus diameter) and per-$ is scale-free, so the
 four-workload score moves −5 to +8 %; no change of answer.
+
+## Stage 2(b) part 1 result (2026-12-15 04:05 PT) [model; `results/EXP73/stage2_groups.json`, `tools/exp73_groups.py`]
+**Deviation found before reading the numbers:** with the envelope scaled by N, the evaluator still charged **one host** (CPU,
+DRAM, NICs; $20k, 1.2 kW at mid) per group. A real multi-tray group carries a host per tray (a GB300 compute tray has two Grace
+CPUs), so the primary charges N hosts; the one-host reading is kept as a sensitivity (it is EXP71's "shared front end" effect,
+not a larger domain). Also: in `model/fabric.py` a `fullmesh_groups` instance must fit inside one clique of 8, so mesh "groups"
+are N separate 8-chip instances sharing a box; only the torus groups put one instance across more chips.
+
+| Design, N boxes (chips) | Score per four-year $ vs B300, N hosts (one host) | vs single box, N hosts | R1, Qwen3, Llama, V3.2 128k (N hosts) | Groups per 135 kW rack | NVL72 rack: tokens, per four-year $ |
+|---|---|---|---|---|---|
+| HBM3E torus ×1 (9) | 0.899 | – | 0.76, 0.95, 1.08, 0.84 | 9 | 0.375, 0.821 |
+| torus ×2 (18, 3×6) | 0.837 (0.901) | −6.9 % | 0.67, 0.79, 1.10, 0.85 | 4 | 0.306, 0.763 |
+| torus ×3 (27, 3×9) | 0.792 (0.875) | −11.9 % | 0.63, 0.70, 1.10, 0.80 | 3 | 0.324, 0.723 |
+| torus ×4 (36, 6×6) | 0.843 (0.945) | −6.2 % | 0.63, 0.81, 1.10, 0.89 | 2 | 0.306, 0.769 |
+| HBM3E mesh ×1 (8) | 0.806 | – | 0.79, 1.03, 1.06, 0.49 | 10 | 0.338, 0.733 |
+| mesh ×2 / ×3 / ×4 (16 / 24 / 32) | 0.817 / 0.821 / 0.823 (0.887 / 0.918 / 0.934) | +1.4 / +1.9 / +2.1 % | ×4: 0.81, 1.05, 1.08, 0.50 | 5 / 3 / 2 | ×4: 0.271, 0.746 |
+
+**Against the rule: does not change the answer.** No group beats its single box by more than 10 % with a host per tray (best
++2.1 %, mesh ×4, from sharing the box's fixed parts); the torus groups lose 6–12 %. No NVL72-rack ratio reaches 1.0 (best 0.82,
+the single box). With one host per group the mesh ×4 gains 15.9 % (0.934): that is host sharing, already found by the EXP71
+review (0.93–1.03 with a shared front end), not a gain from a larger domain.
+**Why the larger torus loses** [model]: an instance laid out inside a 3×6 or 6×6 torus loses the wrap links a stand-alone 3×3
+torus has (`_tile` sub-rectangles wrap only on a full axis), so R1 and Qwen3 collectives slow (R1 0.76 → 0.63–0.67); only the
+capacity-bound V3.2 128k (+6 % at 36 chips) and Llama (+2 %) gain. Wiring N stand-alone 3×3 tori is just N single boxes, so the
+best "group" is the single box. Whole groups per rack also strand power (2 groups of 51 kW in 135 kW).
+Expected "−5 to +8 %, no change": held for the mesh, the torus came out lower (−6 to −12 %).
+**Caveats.** Model only (part 2, AISim replay of an 18–36-chip instance on R1 and Qwen3, is not run; given part 1 it can only
+confirm a loss, so it is deprioritised). The fabric reach rule is the board-grid rule (0.22 m pitch), used for stacked trays.
+**Not yet reviewed.**

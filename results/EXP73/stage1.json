@@ -1,0 +1,999 @@
+{
+ "inputs": "data/packaging_inputs.yaml",
+ "designs": {
+  "hbm3e_torus9_330": {
+   "design": {
+    "memory": "hbm3e",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24,
+    "units_per_chip": 8,
+    "serdes_lanes": 64,
+    "chips": 9,
+    "flop_per_byte": 330.0,
+    "fabric": "torus2d",
+    "logic_dies": 2
+   },
+   "arm": "as_is",
+   "chips": 9,
+   "chip_w": 968,
+   "power_kw": 9.91,
+   "provisioned_kw": 12.82,
+   "price_usd": 150575,
+   "board_m2": 0.057,
+   "switch_trays": 0,
+   "score_v58": null,
+   "workloads": {
+    "r1": {
+     "per_box": 0.34281424913440806,
+     "tok_s_box": 15522.990508827595,
+     "tok_s_b300": 45281.05394691881,
+     "per_four_year_usd": 0.7606051376211914
+    },
+    "qwen3": {
+     "per_box": 0.42597831101176736,
+     "tok_s_box": 30285.77625323069,
+     "tok_s_b300": 71096.99125595638,
+     "per_four_year_usd": 0.9451220090437839
+    },
+    "llama": {
+     "per_box": 0.4882621462193394,
+     "tok_s_box": 27840.02559823659,
+     "tok_s_b300": 57018.60325197146,
+     "per_four_year_usd": 1.0833117288971648
+    },
+    "v32_128k": {
+     "per_box": 0.37834024388779874,
+     "tok_s_box": 9371.654464537376,
+     "tok_s_b300": 24770.440406325506,
+     "per_four_year_usd": 0.8394269899705614
+    }
+   },
+   "cases": {
+    "air|low": {
+     "height_u": 8.25,
+     "body_u": 8,
+     "binding": "packages",
+     "u_heat": 4.96,
+     "u_pkgs": 7.26,
+     "u_board": 0.23,
+     "pkgs_per_tray": 1.24,
+     "packaging_usd": 8082,
+     "replaced_usd": 9461,
+     "price_new": 149016,
+     "kw_new": 13.12,
+     "per_four_year_usd_factor": 0.9986,
+     "boxes_per_rack": 4,
+     "rack_binding": "power",
+     "b300_per_rack": 3,
+     "per_rack_vs_b300": {
+      "r1": 0.4570856655125441,
+      "qwen3": 0.5679710813490232,
+      "llama": 0.6510161949591192,
+      "v32_128k": 0.5044536585170649
+     },
+     "per_rack_gm": 0.5403612821919723
+    },
+    "liquid|low": {
+     "height_u": 2.25,
+     "body_u": 2,
+     "binding": "packages",
+     "u_heat": 1.32,
+     "u_pkgs": 2,
+     "u_board": 0.17,
+     "pkgs_per_tray": 5,
+     "packaging_usd": 8478,
+     "replaced_usd": 9461,
+     "price_new": 149464,
+     "kw_new": 13.12,
+     "per_four_year_usd_factor": 0.9966,
+     "boxes_per_rack": 11,
+     "rack_binding": "power",
+     "b300_per_rack": 10,
+     "per_rack_vs_b300": {
+      "r1": 0.37709567404784883,
+      "qwen3": 0.4685761421129441,
+      "llama": 0.5370883608412733,
+      "v32_128k": 0.4161742682765786
+     },
+     "per_rack_gm": 0.44579805780837717
+    },
+    "air|mid": {
+     "height_u": 9.0,
+     "body_u": 8,
+     "binding": "packages",
+     "u_heat": 6.61,
+     "u_pkgs": 7.26,
+     "u_board": 0.28,
+     "pkgs_per_tray": 1.24,
+     "packaging_usd": 14974,
+     "replaced_usd": 9461,
+     "price_new": 156804,
+     "kw_new": 13.62,
+     "per_four_year_usd_factor": 0.9535,
+     "boxes_per_rack": 3,
+     "rack_binding": "power",
+     "b300_per_rack": 3,
+     "per_rack_vs_b300": {
+      "r1": 0.34281424913440806,
+      "qwen3": 0.4259783110117673,
+      "llama": 0.4882621462193394,
+      "v32_128k": 0.37834024388779874
+     },
+     "per_rack_gm": 0.40527096164397924
+    },
+    "liquid|mid": {
+     "height_u": 3.0,
+     "body_u": 2,
+     "binding": "packages",
+     "u_heat": 1.65,
+     "u_pkgs": 2,
+     "u_board": 0.19,
+     "pkgs_per_tray": 5,
+     "packaging_usd": 15668,
+     "replaced_usd": 9461,
+     "price_new": 157588,
+     "kw_new": 13.62,
+     "per_four_year_usd_factor": 0.9505,
+     "boxes_per_rack": 9,
+     "rack_binding": "power",
+     "b300_per_rack": 8,
+     "per_rack_vs_b300": {
+      "r1": 0.38566603027620905,
+      "qwen3": 0.4792255998882382,
+      "llama": 0.5492949144967568,
+      "v32_128k": 0.42563277437377356
+     },
+     "per_rack_gm": 0.45592983184947666
+    },
+    "air|high": {
+     "height_u": 11.0,
+     "body_u": 10,
+     "binding": "heat",
+     "u_heat": 9.91,
+     "u_pkgs": 9.08,
+     "u_board": 0.38,
+     "pkgs_per_tray": 0.99,
+     "packaging_usd": 40461,
+     "replaced_usd": 9461,
+     "price_new": 185605,
+     "kw_new": 15.52,
+     "per_four_year_usd_factor": 0.8163,
+     "boxes_per_rack": 1,
+     "rack_binding": "power",
+     "b300_per_rack": 1,
+     "per_rack_vs_b300": {
+      "r1": 0.34281424913440806,
+      "qwen3": 0.42597831101176736,
+      "llama": 0.4882621462193394,
+      "v32_128k": 0.37834024388779874
+     },
+     "per_rack_gm": 0.40527096164397924
+    },
+    "liquid|high": {
+     "height_u": 5.0,
+     "body_u": 4,
+     "binding": "heat",
+     "u_heat": 3.0,
+     "u_pkgs": 2,
+     "u_board": 0.23,
+     "pkgs_per_tray": 5,
+     "packaging_usd": 52957,
+     "replaced_usd": 9461,
+     "price_new": 199725,
+     "kw_new": 16.42,
+     "per_four_year_usd_factor": 0.7631,
+     "boxes_per_rack": 6,
+     "rack_binding": "space",
+     "b300_per_rack": 8,
+     "per_rack_vs_b300": {
+      "r1": 0.257110686850806,
+      "qwen3": 0.3194837332588255,
+      "llama": 0.3661966096645045,
+      "v32_128k": 0.28375518291584906
+     },
+     "per_rack_gm": 0.3039532212329844
+    }
+   }
+  },
+  "hbm3e_mesh8_330": {
+   "design": {
+    "memory": "hbm3e",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24,
+    "units_per_chip": 8,
+    "serdes_lanes": 64,
+    "chips": 8,
+    "flop_per_byte": 330.0,
+    "fabric": "fullmesh_groups",
+    "logic_dies": 2
+   },
+   "arm": "as_is",
+   "chips": 8,
+   "chip_w": 967,
+   "power_kw": 8.94,
+   "provisioned_kw": 11.55,
+   "price_usd": 136901,
+   "board_m2": 0.05,
+   "switch_trays": 0,
+   "score_v58": null,
+   "workloads": {
+    "r1": {
+     "per_box": 0.3241142232811084,
+     "tok_s_box": 14676.233629355558,
+     "tok_s_b300": 45281.05394691881,
+     "per_four_year_usd": 0.7934085056991005
+    },
+    "qwen3": {
+     "per_box": 0.41854709086335684,
+     "tok_s_box": 29757.438859318063,
+     "tok_s_b300": 71096.99125595638,
+     "per_four_year_usd": 1.0245734314429804
+    },
+    "llama": {
+     "per_box": 0.4340107966394128,
+     "tok_s_box": 24746.689420654744,
+     "tok_s_b300": 57018.60325197146,
+     "per_four_year_usd": 1.0624274804512217
+    },
+    "v32_128k": {
+     "per_box": 0.2000061304462891,
+     "tok_s_box": 4954.239935119569,
+     "tok_s_b300": 24770.440406325506,
+     "per_four_year_usd": 0.4896007447054204
+    }
+   },
+   "cases": {
+    "air|low": {
+     "height_u": 7.25,
+     "body_u": 7,
+     "binding": "packages",
+     "u_heat": 4.47,
+     "u_pkgs": 6.45,
+     "u_board": 0.2,
+     "pkgs_per_tray": 1.24,
+     "packaging_usd": 7877,
+     "replaced_usd": 9022,
+     "price_new": 135608,
+     "kw_new": 11.85,
+     "per_four_year_usd_factor": 0.9972,
+     "boxes_per_rack": 5,
+     "rack_binding": "power",
+     "b300_per_rack": 3,
+     "per_rack_vs_b300": {
+      "r1": 0.5401903721351807,
+      "qwen3": 0.6975784847722614,
+      "llama": 0.7233513277323546,
+      "v32_128k": 0.33334355074381516
+     },
+     "per_rack_gm": 0.5490290372957488
+    },
+    "liquid|low": {
+     "height_u": 2.25,
+     "body_u": 2,
+     "binding": "packages",
+     "u_heat": 1.19,
+     "u_pkgs": 2,
+     "u_board": 0.15,
+     "pkgs_per_tray": 5,
+     "packaging_usd": 8234,
+     "replaced_usd": 9022,
+     "price_new": 136012,
+     "kw_new": 11.85,
+     "per_four_year_usd_factor": 0.9953,
+     "boxes_per_rack": 13,
+     "rack_binding": "power",
+     "b300_per_rack": 10,
+     "per_rack_vs_b300": {
+      "r1": 0.42134849026544097,
+      "qwen3": 0.5441112181223638,
+      "llama": 0.5642140356312366,
+      "v32_128k": 0.2600079695801758
+     },
+     "per_rack_gm": 0.42824264909068405
+    },
+    "air|mid": {
+     "height_u": 8.0,
+     "body_u": 7,
+     "binding": "packages",
+     "u_heat": 5.96,
+     "u_pkgs": 6.45,
+     "u_board": 0.25,
+     "pkgs_per_tray": 1.24,
+     "packaging_usd": 14681,
+     "replaced_usd": 9022,
+     "price_new": 143296,
+     "kw_new": 12.35,
+     "per_four_year_usd_factor": 0.9483,
+     "boxes_per_rack": 3,
+     "rack_binding": "power",
+     "b300_per_rack": 3,
+     "per_rack_vs_b300": {
+      "r1": 0.32411422328110845,
+      "qwen3": 0.41854709086335684,
+      "llama": 0.4340107966394128,
+      "v32_128k": 0.2000061304462891
+     },
+     "per_rack_gm": 0.32941742237744925
+    },
+    "liquid|mid": {
+     "height_u": 3.0,
+     "body_u": 2,
+     "binding": "packages",
+     "u_heat": 1.49,
+     "u_pkgs": 2,
+     "u_board": 0.17,
+     "pkgs_per_tray": 5,
+     "packaging_usd": 15307,
+     "replaced_usd": 9022,
+     "price_new": 144003,
+     "kw_new": 12.35,
+     "per_four_year_usd_factor": 0.9453,
+     "boxes_per_rack": 10,
+     "rack_binding": "power",
+     "b300_per_rack": 8,
+     "per_rack_vs_b300": {
+      "r1": 0.4051427791013856,
+      "qwen3": 0.5231838635791961,
+      "llama": 0.542513495799266,
+      "v32_128k": 0.2500076630578614
+     },
+     "per_rack_gm": 0.41177177797181164
+    },
+    "air|high": {
+     "height_u": 10.0,
+     "body_u": 9,
+     "binding": "heat",
+     "u_heat": 8.94,
+     "u_pkgs": 8.06,
+     "u_board": 0.34,
+     "pkgs_per_tray": 0.99,
+     "packaging_usd": 40022,
+     "replaced_usd": 9022,
+     "price_new": 171931,
+     "kw_new": 14.25,
+     "per_four_year_usd_factor": 0.8011,
+     "boxes_per_rack": 1,
+     "rack_binding": "power",
+     "b300_per_rack": 1,
+     "per_rack_vs_b300": {
+      "r1": 0.3241142232811084,
+      "qwen3": 0.41854709086335684,
+      "llama": 0.4340107966394128,
+      "v32_128k": 0.2000061304462891
+     },
+     "per_rack_gm": 0.32941742237744925
+    },
+    "liquid|high": {
+     "height_u": 4.0,
+     "body_u": 3,
+     "binding": "heat",
+     "u_heat": 2.71,
+     "u_pkgs": 2,
+     "u_board": 0.2,
+     "pkgs_per_tray": 5,
+     "packaging_usd": 40468,
+     "replaced_usd": 9022,
+     "price_new": 172436,
+     "kw_new": 14.25,
+     "per_four_year_usd_factor": 0.7996,
+     "boxes_per_rack": 8,
+     "rack_binding": "power",
+     "b300_per_rack": 8,
+     "per_rack_vs_b300": {
+      "r1": 0.3241142232811084,
+      "qwen3": 0.41854709086335684,
+      "llama": 0.4340107966394128,
+      "v32_128k": 0.2000061304462891
+     },
+     "per_rack_gm": 0.32941742237744925
+    }
+   }
+  },
+  "hbm4_torus": {
+   "design": {
+    "memory": "hbm4",
+    "pin_rate_gbps": 8.0,
+    "capacity_gb_per_unit": 24,
+    "units_per_chip": 6,
+    "serdes_lanes": 60,
+    "chips": 9,
+    "flop_per_byte": 210.0,
+    "fabric": "torus2d",
+    "logic_dies": 2
+   },
+   "arm": "as_is",
+   "chips": 9,
+   "chip_w": 995,
+   "power_kw": 10.16,
+   "provisioned_kw": 13.98,
+   "price_usd": 184647,
+   "board_m2": 0.056,
+   "switch_trays": 0,
+   "score_v58": null,
+   "workloads": {
+    "r1": {
+     "per_box": 0.36853550710239186,
+     "tok_s_box": 16687.676178458485,
+     "tok_s_b300": 45281.05394691881,
+     "per_four_year_usd": 0.6934888388232185
+    },
+    "qwen3": {
+     "per_box": 0.4585973318567175,
+     "tok_s_box": 32604.890493021972,
+     "tok_s_b300": 71096.99125595638,
+     "per_four_year_usd": 0.8629619806711892
+    },
+    "llama": {
+     "per_box": 0.5069874077702131,
+     "tok_s_box": 28907.71385739525,
+     "tok_s_b300": 57018.60325197146,
+     "per_four_year_usd": 0.9540196315870179
+    },
+    "v32_128k": {
+     "per_box": 0.10575827212319502,
+     "tok_s_box": 2619.6789771035583,
+     "tok_s_b300": 24770.440406325506,
+     "per_four_year_usd": 0.199009810227831
+    }
+   },
+   "cases": {
+    "air|low": {
+     "height_u": 8.25,
+     "body_u": 8,
+     "binding": "packages",
+     "u_heat": 5.08,
+     "u_pkgs": 7.46,
+     "u_board": 0.22,
+     "pkgs_per_tray": 1.21,
+     "packaging_usd": 8133,
+     "replaced_usd": 9571,
+     "price_new": 183023,
+     "kw_new": 14.28,
+     "per_four_year_usd_factor": 0.999,
+     "boxes_per_rack": 4,
+     "rack_binding": "power",
+     "b300_per_rack": 3,
+     "per_rack_vs_b300": {
+      "r1": 0.4913806761365225,
+      "qwen3": 0.6114631091422901,
+      "llama": 0.6759832103602841,
+      "v32_128k": 0.14101102949759337
+     },
+     "per_rack_gm": 0.4113810966940467
+    },
+    "liquid|low": {
+     "height_u": 2.25,
+     "body_u": 2,
+     "binding": "packages",
+     "u_heat": 1.35,
+     "u_pkgs": 2,
+     "u_board": 0.17,
+     "pkgs_per_tray": 5,
+     "packaging_usd": 8539,
+     "replaced_usd": 9571,
+     "price_new": 183482,
+     "kw_new": 14.28,
+     "per_four_year_usd_factor": 0.9974,
+     "boxes_per_rack": 10,
+     "rack_binding": "power",
+     "b300_per_rack": 10,
+     "per_rack_vs_b300": {
+      "r1": 0.36853550710239186,
+      "qwen3": 0.4585973318567176,
+      "llama": 0.506987407770213,
+      "v32_128k": 0.10575827212319502
+     },
+     "per_rack_gm": 0.3085358225205351
+    },
+    "air|mid": {
+     "height_u": 9.0,
+     "body_u": 8,
+     "binding": "packages",
+     "u_heat": 6.77,
+     "u_pkgs": 7.46,
+     "u_board": 0.28,
+     "pkgs_per_tray": 1.21,
+     "packaging_usd": 15047,
+     "replaced_usd": 9571,
+     "price_new": 190836,
+     "kw_new": 14.78,
+     "per_four_year_usd_factor": 0.9605,
+     "boxes_per_rack": 3,
+     "rack_binding": "power",
+     "b300_per_rack": 3,
+     "per_rack_vs_b300": {
+      "r1": 0.36853550710239186,
+      "qwen3": 0.4585973318567175,
+      "llama": 0.506987407770213,
+      "v32_128k": 0.10575827212319502
+     },
+     "per_rack_gm": 0.308535822520535
+    },
+    "liquid|mid": {
+     "height_u": 3.0,
+     "body_u": 2,
+     "binding": "packages",
+     "u_heat": 1.69,
+     "u_pkgs": 2,
+     "u_board": 0.19,
+     "pkgs_per_tray": 5,
+     "packaging_usd": 15758,
+     "replaced_usd": 9571,
+     "price_new": 191639,
+     "kw_new": 14.78,
+     "per_four_year_usd_factor": 0.9578,
+     "boxes_per_rack": 9,
+     "rack_binding": "power",
+     "b300_per_rack": 8,
+     "per_rack_vs_b300": {
+      "r1": 0.4146024454901909,
+      "qwen3": 0.5159219983388073,
+      "llama": 0.5703608337414897,
+      "v32_128k": 0.1189780561385944
+     },
+     "per_rack_gm": 0.3471028003356019
+    },
+    "air|high": {
+     "height_u": 12.0,
+     "body_u": 11,
+     "binding": "heat",
+     "u_heat": 10.16,
+     "u_pkgs": 9.33,
+     "u_board": 0.37,
+     "pkgs_per_tray": 0.96,
+     "packaging_usd": 40571,
+     "replaced_usd": 9571,
+     "price_new": 219677,
+     "kw_new": 16.68,
+     "per_four_year_usd_factor": 0.8398,
+     "boxes_per_rack": 1,
+     "rack_binding": "power",
+     "b300_per_rack": 1,
+     "per_rack_vs_b300": {
+      "r1": 0.36853550710239186,
+      "qwen3": 0.4585973318567175,
+      "llama": 0.5069874077702131,
+      "v32_128k": 0.10575827212319502
+     },
+     "per_rack_gm": 0.3085358225205351
+    },
+    "liquid|high": {
+     "height_u": 5.0,
+     "body_u": 4,
+     "binding": "heat",
+     "u_heat": 3.08,
+     "u_pkgs": 2,
+     "u_board": 0.22,
+     "pkgs_per_tray": 5,
+     "packaging_usd": 53079,
+     "replaced_usd": 9571,
+     "price_new": 233811,
+     "kw_new": 17.58,
+     "per_four_year_usd_factor": 0.7915,
+     "boxes_per_rack": 6,
+     "rack_binding": "power",
+     "b300_per_rack": 8,
+     "per_rack_vs_b300": {
+      "r1": 0.27640163032679393,
+      "qwen3": 0.34394799889253813,
+      "llama": 0.3802405558276598,
+      "v32_128k": 0.07931870409239626
+     },
+     "per_rack_gm": 0.2314018668904013
+    }
+   }
+  },
+  "gddr7_chiplets": {
+   "design": {
+    "memory": "gddr7_fanout",
+    "pin_rate_gbps": 28.0,
+    "capacity_gb_per_unit": 3,
+    "units_per_chip": 64,
+    "serdes_lanes": 56,
+    "chips": 9,
+    "flop_per_byte": 330.0,
+    "fabric": "torus2d",
+    "logic_dies": 2
+   },
+   "arm": "as_is",
+   "chips": 9,
+   "chip_w": 1020,
+   "power_kw": 10.38,
+   "provisioned_kw": 13.99,
+   "price_usd": 152841,
+   "board_m2": 0.348,
+   "switch_trays": 0,
+   "score_v58": null,
+   "workloads": {
+    "r1": {
+     "per_box": 0.2801257204205167,
+     "tok_s_box": 12684.387858280912,
+     "tok_s_b300": 45281.05394691881,
+     "per_four_year_usd": 0.5966208795668804
+    },
+    "qwen3": {
+     "per_box": 0.34940039552386315,
+     "tok_s_box": 24841.3168653878,
+     "tok_s_b300": 71096.99125595638,
+     "per_four_year_usd": 0.7441643380176928
+    },
+    "llama": {
+     "per_box": 0.4324666720866296,
+     "tok_s_box": 24658.645595407972,
+     "tok_s_b300": 57018.60325197146,
+     "per_four_year_usd": 0.9210815982779318
+    },
+    "v32_128k": {
+     "per_box": 0.3405429035946733,
+     "tok_s_box": 8435.397699288907,
+     "tok_s_b300": 24770.440406325506,
+     "per_four_year_usd": 0.7252993633284113
+    }
+   },
+   "cases": {
+    "air|low": {
+     "height_u": 8.25,
+     "body_u": 8,
+     "binding": "packages",
+     "u_heat": 5.19,
+     "u_pkgs": 7.65,
+     "u_board": 1.39,
+     "pkgs_per_tray": 1.18,
+     "packaging_usd": 8180,
+     "replaced_usd": 9671,
+     "price_new": 151156,
+     "kw_new": 14.29,
+     "per_four_year_usd_factor": 0.9992,
+     "boxes_per_rack": 4,
+     "rack_binding": "power",
+     "b300_per_rack": 3,
+     "per_rack_vs_b300": {
+      "r1": 0.37350096056068893,
+      "qwen3": 0.46586719403181753,
+      "llama": 0.5766222294488395,
+      "v32_128k": 0.45405720479289774
+     },
+     "per_rack_gm": 0.46199678254275733
+    },
+    "liquid|low": {
+     "height_u": 2.25,
+     "body_u": 2,
+     "binding": "packages",
+     "u_heat": 1.38,
+     "u_pkgs": 2,
+     "u_board": 1.06,
+     "pkgs_per_tray": 5,
+     "packaging_usd": 8595,
+     "replaced_usd": 9671,
+     "price_new": 151625,
+     "kw_new": 14.29,
+     "per_four_year_usd_factor": 0.9972,
+     "boxes_per_rack": 10,
+     "rack_binding": "power",
+     "b300_per_rack": 10,
+     "per_rack_vs_b300": {
+      "r1": 0.2801257204205167,
+      "qwen3": 0.34940039552386315,
+      "llama": 0.4324666720866296,
+      "v32_128k": 0.3405429035946733
+     },
+     "per_rack_gm": 0.34649758690706806
+    },
+    "air|mid": {
+     "height_u": 9.0,
+     "body_u": 8,
+     "binding": "packages",
+     "u_heat": 6.92,
+     "u_pkgs": 7.65,
+     "u_board": 1.74,
+     "pkgs_per_tray": 1.18,
+     "packaging_usd": 15114,
+     "replaced_usd": 9671,
+     "price_new": 158992,
+     "kw_new": 14.79,
+     "per_four_year_usd_factor": 0.9556,
+     "boxes_per_rack": 3,
+     "rack_binding": "power",
+     "b300_per_rack": 3,
+     "per_rack_vs_b300": {
+      "r1": 0.2801257204205167,
+      "qwen3": 0.34940039552386315,
+      "llama": 0.4324666720866296,
+      "v32_128k": 0.3405429035946733
+     },
+     "per_rack_gm": 0.34649758690706806
+    },
+    "liquid|mid": {
+     "height_u": 3.0,
+     "body_u": 2,
+     "binding": "packages",
+     "u_heat": 1.73,
+     "u_pkgs": 2,
+     "u_board": 1.16,
+     "pkgs_per_tray": 5,
+     "packaging_usd": 15840,
+     "replaced_usd": 9671,
+     "price_new": 159813,
+     "kw_new": 14.79,
+     "per_four_year_usd_factor": 0.9525,
+     "boxes_per_rack": 9,
+     "rack_binding": "power",
+     "b300_per_rack": 8,
+     "per_rack_vs_b300": {
+      "r1": 0.31514143547308127,
+      "qwen3": 0.39307544496434604,
+      "llama": 0.4865250060974583,
+      "v32_128k": 0.3831107665440075
+     },
+     "per_rack_gm": 0.38980978527045157
+    },
+    "liquid|high": {
+     "height_u": 5.0,
+     "body_u": 4,
+     "binding": "heat",
+     "u_heat": 3.15,
+     "u_pkgs": 2,
+     "u_board": 1.39,
+     "pkgs_per_tray": 5,
+     "packaging_usd": 53190,
+     "replaced_usd": 9671,
+     "price_new": 202017,
+     "kw_new": 17.59,
+     "per_four_year_usd_factor": 0.7703,
+     "boxes_per_rack": 6,
+     "rack_binding": "power",
+     "b300_per_rack": 8,
+     "per_rack_vs_b300": {
+      "r1": 0.2100942903153875,
+      "qwen3": 0.26205029664289736,
+      "llama": 0.3243500040649722,
+      "v32_128k": 0.255407177696005
+     },
+     "per_rack_gm": 0.25987319018030103
+    }
+   }
+  },
+  "cxl_box_armC": {
+   "design": {
+    "memory": "lpddr5x",
+    "pin_rate_gbps": 9.6,
+    "capacity_gb_per_unit": 2,
+    "units_per_chip": 64,
+    "serdes_lanes": 32,
+    "chips": 32,
+    "flop_per_byte": 500.0
+   },
+   "arm": "cpuless_cxl",
+   "chips": 32,
+   "chip_w": 220,
+   "power_kw": 7.78,
+   "provisioned_kw": 10.92,
+   "price_usd": 156876,
+   "board_m2": 0.491,
+   "switch_trays": 4,
+   "score_v58": null,
+   "workloads": {
+    "r1": {
+     "per_box": 0.1635175570552567,
+     "tok_s_box": 7404.247322287452,
+     "tok_s_b300": 45281.05394691881,
+     "per_four_year_usd": 0.37191706624476173
+    },
+    "qwen3": {
+     "per_box": 0.1834481433982481,
+     "tok_s_box": 13042.611047106679,
+     "tok_s_b300": 71096.99125595638,
+     "per_four_year_usd": 0.4172487439845313
+    },
+    "llama": {
+     "per_box": 0.22757144818935585,
+     "tok_s_box": 12975.806115785459,
+     "tok_s_b300": 57018.60325197146,
+     "per_four_year_usd": 0.5176062246518018
+    },
+    "v32_128k": {
+     "per_box": 0.05854547819866637,
+     "tok_s_box": 1450.1972787798945,
+     "tok_s_b300": 24770.440406325506,
+     "per_four_year_usd": 0.1331603950405561
+    }
+   },
+   "cases": {
+    "air|low": {
+     "height_u": 11.25,
+     "body_u": 7,
+     "binding": "packages",
+     "u_heat": 3.89,
+     "u_pkgs": 6.04,
+     "u_board": 1.96,
+     "pkgs_per_tray": 5.3,
+     "packaging_usd": 7635,
+     "replaced_usd": 10003,
+     "price_new": 154200,
+     "kw_new": 11.22,
+     "per_four_year_usd_factor": 1.0035,
+     "boxes_per_rack": 3,
+     "rack_binding": "space",
+     "b300_per_rack": 3,
+     "per_rack_vs_b300": {
+      "r1": 0.16351755705525667,
+      "qwen3": 0.1834481433982481,
+      "llama": 0.22757144818935582,
+      "v32_128k": 0.058545478198666366
+     },
+     "per_rack_gm": 0.14139114467724007
+    },
+    "liquid|low": {
+     "height_u": 7.25,
+     "body_u": 3,
+     "binding": "packages",
+     "u_heat": 1.04,
+     "u_pkgs": 3,
+     "u_board": 1.49,
+     "pkgs_per_tray": 12,
+     "packaging_usd": 10946,
+     "replaced_usd": 10003,
+     "price_new": 157942,
+     "kw_new": 11.37,
+     "per_four_year_usd_factor": 0.983,
+     "boxes_per_rack": 5,
+     "rack_binding": "space",
+     "b300_per_rack": 10,
+     "per_rack_vs_b300": {
+      "r1": 0.08175877852762835,
+      "qwen3": 0.09172407169912407,
+      "llama": 0.11378572409467792,
+      "v32_128k": 0.02927273909933319
+     },
+     "per_rack_gm": 0.07069557233862003
+    },
+    "air|mid": {
+     "height_u": 12.0,
+     "body_u": 7,
+     "binding": "packages",
+     "u_heat": 5.19,
+     "u_pkgs": 6.04,
+     "u_board": 2.45,
+     "pkgs_per_tray": 5.3,
+     "packaging_usd": 14335,
+     "replaced_usd": 10003,
+     "price_new": 161772,
+     "kw_new": 11.72,
+     "per_four_year_usd_factor": 0.9578,
+     "boxes_per_rack": 3,
+     "rack_binding": "power",
+     "b300_per_rack": 3,
+     "per_rack_vs_b300": {
+      "r1": 0.16351755705525667,
+      "qwen3": 0.1834481433982481,
+      "llama": 0.22757144818935582,
+      "v32_128k": 0.058545478198666366
+     },
+     "per_rack_gm": 0.14139114467724007
+    },
+    "liquid|mid": {
+     "height_u": 8.0,
+     "body_u": 3,
+     "binding": "packages",
+     "u_heat": 1.3,
+     "u_pkgs": 3,
+     "u_board": 1.64,
+     "pkgs_per_tray": 12,
+     "packaging_usd": 20880,
+     "replaced_usd": 10003,
+     "price_new": 169168,
+     "kw_new": 12.12,
+     "per_four_year_usd_factor": 0.9191,
+     "boxes_per_rack": 4,
+     "rack_binding": "space",
+     "b300_per_rack": 8,
+     "per_rack_vs_b300": {
+      "r1": 0.08175877852762835,
+      "qwen3": 0.09172407169912405,
+      "llama": 0.11378572409467792,
+      "v32_128k": 0.029272739099333187
+     },
+     "per_rack_gm": 0.07069557233862003
+    },
+    "air|high": {
+     "height_u": 13.0,
+     "body_u": 8,
+     "binding": "heat",
+     "u_heat": 7.78,
+     "u_pkgs": 7.33,
+     "u_board": 3.27,
+     "pkgs_per_tray": 4.36,
+     "packaging_usd": 27503,
+     "replaced_usd": 10003,
+     "price_new": 176651,
+     "kw_new": 12.72,
+     "per_four_year_usd_factor": 0.8788,
+     "boxes_per_rack": 1,
+     "rack_binding": "power",
+     "b300_per_rack": 1,
+     "per_rack_vs_b300": {
+      "r1": 0.1635175570552567,
+      "qwen3": 0.1834481433982481,
+      "llama": 0.22757144818935585,
+      "v32_128k": 0.05854547819866637
+     },
+     "per_rack_gm": 0.14139114467724007
+    },
+    "liquid|high": {
+     "height_u": 8.0,
+     "body_u": 3,
+     "binding": "packages",
+     "u_heat": 2.36,
+     "u_pkgs": 3,
+     "u_board": 1.96,
+     "pkgs_per_tray": 12,
+     "packaging_usd": 39892,
+     "replaced_usd": 10003,
+     "price_new": 190651,
+     "kw_new": 13.62,
+     "per_four_year_usd_factor": 0.8163,
+     "boxes_per_rack": 4,
+     "rack_binding": "space",
+     "b300_per_rack": 8,
+     "per_rack_vs_b300": {
+      "r1": 0.08175877852762835,
+      "qwen3": 0.09172407169912405,
+      "llama": 0.11378572409467792,
+      "v32_128k": 0.029272739099333187
+     },
+     "per_rack_gm": 0.07069557233862003
+    }
+   }
+  }
+ },
+ "reference": {
+  "b300_air|low": {
+   "u": 10,
+   "kw": 14.0,
+   "boxes": 3,
+   "by_power": 4,
+   "by_space": 3,
+   "binding": "space"
+  },
+  "b300_liquid|low": {
+   "u": 4,
+   "kw": 13.2,
+   "boxes": 10,
+   "by_power": 11,
+   "by_space": 10,
+   "binding": "space"
+  },
+  "b300_air|mid": {
+   "u": 10,
+   "kw": 14.0,
+   "boxes": 3,
+   "by_power": 3,
+   "by_space": 3,
+   "binding": "power"
+  },
+  "b300_liquid|mid": {
+   "u": 4,
+   "kw": 13.2,
+   "boxes": 8,
+   "by_power": 10,
+   "by_space": 8,
+   "binding": "space"
+  },
+  "b300_air|high": {
+   "u": 10,
+   "kw": 14.0,
+   "boxes": 1,
+   "by_power": 1,
+   "by_space": 3,
+   "binding": "power"
+  },
+  "b300_liquid|high": {
+   "u": 4,
+   "kw": 13.2,
+   "boxes": 8,
+   "by_power": 9,
+   "by_space": 8,
+   "binding": "space"
+  }
+ }
+}

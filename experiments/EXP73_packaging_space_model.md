@@ -60,3 +60,32 @@ Designs: HBM3E 9-chip torus and 8-chip full mesh at 330 FLOP/byte, HBM4 9-chip t
   for every leader regardless.
 - Check against real boxes: the model must put a DGX B300 at 8–10U at ~14 kW and a GB300 NVL72 compute tray at 1U with
   4 GPUs (within one tray) before it is applied to the chassis.
+
+## Stage 1 result (2026-12-15 03:47 PT) [model; `results/EXP73/stage1.json`, `tools/exp73_packaging.py`]
+Heights, boxes per rack and tokens per rack against a rack of B300s in the same cooling class (mid inputs; low–high in
+`stage1.json`). Per-rack = boxes × the design's tokens per box ÷ (B300 boxes × B300 tokens), geometric mean over the four
+search workloads, drafts on both sides, B300 at its GPU-favourable reference.
+
+| Design (chip power, box provisioned) | Air: height, boxes per 45 kW rack (B300: 10U, 3) | Air: tokens per rack ÷ B300 rack | Liquid: height, boxes per 135 kW rack (B300 4U: 8, space-bound) | Liquid: per rack ÷ B300 | Per four-year $ factor (mid) |
+|---|---|---|---|---|---|
+| HBM3E 9-chip torus, 330 (968 W, 12.8 kW) | 9U, 3 (power) | 0.41 | 3U, 9 (power) | 0.46 | 0.95 |
+| HBM3E 8-chip mesh, 330 (967 W, 11.6 kW) | 8U, 3 | 0.33 | 3U, 10 | 0.41 | 0.95 |
+| HBM4 9-chip torus (995 W, 14.0 kW) | 9U, 3 | 0.31 | 3U, 9 | 0.35 | 0.96 |
+| GDDR7 via chiplets (1,020 W, 14.0 kW) | 9U, 3 | 0.35 | 3U, 9 | 0.39 | 0.96 |
+| CXL near-memory box, EXP71 arm C (220 W, 10.9 kW) | 12U, 3 | 0.14 | 8U, 4 (space) | 0.07 | 0.92–0.96 |
+
+1. **Height.** The board-area rule's "0.3U" becomes 8–9U air and 3U liquid for the HBM and GDDR7 leaders: about 1 kW
+   packages fit 1.2 per U in air and 5 per 1U liquid tray, so package count binds at mid inputs and heat at high. In air the
+   box is as tall as a DGX B300 and holds a little less power; the "10U box" assumption was close for air and 3× too tall for
+   liquid. The CXL box is board-area-bound (12U air, 8U liquid).
+2. **Per four-year $: −4 to −5 % at mid inputs** (packaging $14.7–15.8k replaces the evaluator's $9.0–9.7k mechanical and
+   PSU/cooling allowance, plus 400 W per tray), within ±10 %: **does not change the answer by the rule.** Unfavourable corner
+   (tray $12k, 1.0 kW/U air or 3.3 kW/U liquid, $500/kW): −16 to −24 %, but its $12k tray includes a host CPU that the
+   evaluator already charges, so that corner double-counts; favourable corner 0 to +0.4 %.
+3. **Per rack at fixed power: no design comes near a B300 rack** (0.31–0.46 for the HBM and GDDR7 leaders, best single
+   workload 0.55–0.72 at favourable inputs; CXL box 0.07–0.14). Air racks are power-bound on both sides (3 boxes each), so
+   per rack equals per box; liquid racks give the chassis 9–10 boxes against 8 space-bound 4U B300s, a 10–25 % lift.
+4. Expectations: heights held (7–8U expected air, 8–9 found; 2–3U liquid, 3 found); per-$ move < 5 % held at mid; per
+   rack below the B300 held; the CXL box was board-area-bound in liquid as expected and package-bound in air.
+**Not yet reviewed.** Stage 2 (next session): GB300 NVL72 rack (EXP41 frontier), the multi-tray group variant, and the
+switch second layer for the CXL box.

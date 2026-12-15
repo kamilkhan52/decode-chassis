@@ -85,7 +85,7 @@
     </div>
     <div class="colh" id="ch0" style="left:450px">shared + spare time (ms)</div>
     <div class="colh" id="chB" style="left:880px;width:174px;text-align:right;color:#E34948">budget 28.6</div>
-    <div class="colh" id="ch1" style="left:1100px">time per user (µs)</div>
+    <div class="colh" id="ch1" style="left:1120px">time per user (µs)</div>
     <div class="colh" id="ch2" style="left:1410px">spare ÷ per user = users</div>
     <div id="rows"></div>
     <div id="budget"></div>
@@ -145,7 +145,7 @@ const PC = ['#52514e', '#c9c8bf', '#8a9a2b', '#a5682a', '#e3c98f'];
 const PN = ['weight reads', 'overheads', 'KV reads', 'compute', 'chip exchange'];
 const PLT = [false, true, false, false, true];
 const X0 = 450, PX = 21;          // left panel: ms per token (28.6 ms = 600 px)
-const X1 = 1100, UX = 5.6;        // middle panel: µs per user (50 µs = 280 px)
+const X1 = 1120, UX = 5.6;        // middle panel: µs per user (50 µs = 280 px)
 const barTop = (i) => 340 + i * 100;
 const f1 = (x) => x.toFixed(1);
 const fmt = (x) => Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -414,7 +414,7 @@ window.build = function (tl) {
     <div class="pl t5l" style="left:110px;top:${y}px;width:310px;text-align:right;color:${SYSCOL[j + 1]};font-weight:600">${SYSLAB[j + 1]}</div>
     <div class="pb origin-left t5b" style="left:450px;top:${y}px;width:${s.tok * TS}px;background:${SYSCOL[j + 1]};color:#fff;font-size:30px;font-weight:600;line-height:40px;padding-left:14px">${k1(s.tok)}</div>
     <div class="pl t5v" style="left:${464 + s.tok * TS}px;top:${y}px;color:var(--ink)">${fmt(s.users)} users × 35 · <b>${s.rt.toFixed(2)}× per $</b> vs B300 <span class="tag sim">sim</span></div>`; }).join('')}`;
-  tl.add('#L5', {preset: 'fadeUp', at: 'c5+0.3', dur: 0.6}).add('#L5', {preset: 'fadeOut', at: 'c6', dur: 0.4, fill: 'forwards'})
+  tl.add('#L5', {preset: 'fadeUp', at: 'c5+0.3', dur: 0.6}).add('#L5', {preset: 'fadeOut', at: 'c6+0.5', dur: 0.4, fill: 'forwards'})
     .add('#t5l0', {preset: 'fadeRight', at: 'c5+0.6', dur: 0.4})
     .add('#t5b0', {preset: 'growX', at: 'c5+0.8', dur: 1.1})
     .add('.t5l', {preset: 'fadeRight', at: 'c5+1.6', dur: 0.4, stagger: 0.3})
@@ -422,11 +422,11 @@ window.build = function (tl) {
     .add('#t5x0', {preset: 'growX', at: 'c5+3.6', dur: 1.6, ease: 'inout'})
     .add('#t5v0', {preset: 'fadeLeft', at: 'c5+5.0', dur: 0.5})
     .add('.t5v', {preset: 'fadeLeft', at: 'c5+6.4', dur: 0.5, stagger: 0.4})
-    .add('#P5', {preset: 'fadeOut', at: 'c6', dur: 0.4, fill: 'forwards'})
+    .add('#P5', {preset: 'fadeOut', at: 'c6+0.5', dur: 0.4, fill: 'forwards'})
     .add(R[0].lab, {preset: 'pulse', at: 'c5+4.6', dur: 0.7, fill: 'none'});
 
   // ---------- c6: Qwen3 cause, groups of chips ----------
-  tl.add('#L6', {preset: 'fadeUp', at: 'c6+2.0', dur: 0.6}).add('#L6', {preset: 'fadeOut', at: 'c7', dur: 0.4, fill: 'forwards'})
+  tl.add('#L6', {preset: 'fadeUp', at: 'c6+0.9', dur: 0.6}).add('#L6', {preset: 'fadeOut', at: 'c7', dur: 0.4, fill: 'forwards'})
     .add('#L7', {preset: 'fadeUp', at: 'c7+3.6', dur: 0.6}).add('#L7', {preset: 'fadeOut', at: 'c8', dur: 0.4, fill: 'forwards'});
   const svg = document.getElementById('P6');
   const NS = 'http://www.w3.org/2000/svg';
@@ -466,7 +466,7 @@ window.build = function (tl) {
 
   // Qwen3 tokens/s with the borrowed B300 factor
   const P6R = document.getElementById('P6R');
-  const TQ = 3.2 / 1000, q3 = D.qw.b300, qLo = q3.tok * META.f_qwen, qHi = q3.tok * META.f_r1;
+  const TQ = 3.1 / 1000, q3 = D.qw.b300, qLo = q3.tok * META.f_qwen, qHi = q3.tok * META.f_r1;
   const rng = (s) => `${s.rt.toFixed(2)}–${(s.rt * META.f_r1 / META.f_qwen).toFixed(2)}×`;
   P6R.innerHTML = `
     <div class="pl" id="q6h" style="left:990px;top:826px;color:var(--muted)">tokens/s per box · per $ vs B300 <span class="tag sim">sim</span></div>

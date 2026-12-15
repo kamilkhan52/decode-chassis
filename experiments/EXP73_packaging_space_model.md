@@ -161,7 +161,7 @@ EXP69's replay put the torus at 0.81 (chat) / 0.87 (coding) on Qwen3 against its
 (0.86–0.92) gives mid 0.70–0.76 and GPU-unfavourable 0.90–0.96, refuted [estimate].
 **Review pending** (fresh Opus, `results/EXP73/review_stage2_2026-12-15.md`).
 
-## Stage 2(a) after the fresh review (2026-12-15 04:05 PT; fresh Opus 5.5, `results/EXP73/review_stage2_2026-12-15.md`): stands with changes, applied (reporting only; numbers reproduced)
+## Stage 2(a) after the fresh review (2026-12-15 03:59 PT; fresh Opus 5.5, `results/EXP73/review_stage2_2026-12-15.md`): stands with changes, applied (reporting only; numbers reproduced)
 1. **The verdict sits on the refuted boundary.** In between by the preregistered rule (1.046 at the stacked corner), but EXP41's
    corner, whose form the rule copies, moved only the GPU side: with mid packaging the GPU-unfavourable corner is **0.993**, and
    with only the NVL72 high price at 135 kW **0.986**, both refuted. The stacked low corner also puts 11 boxes (144 kW) in a

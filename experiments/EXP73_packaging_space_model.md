@@ -138,3 +138,25 @@ inputs); else in between. Tokens per rack: reported, no gate.
 **Expected.** NVL72 ≈ B300 per four-year $ (EXP41: B300 ÷ NVL72 1.00 R1, 0.99 Qwen3, 1.15 Llama, 0.86 V3.2); NVL72 rack ≈ 0.9–1.2×
 a rack of ten 4U B300s per workload, so chassis ÷ NVL72 per rack 0.25–0.4× tokens and 0.6–0.9× per four-year $: refuted or in
 between, not supported.
+
+## Stage 2(a) result (2026-12-15 04:00 PT) [model + measured; `results/EXP73/stage2_nvl72.json`, `tools/exp73_nvl72.py`]
+NVL72 on the chassis's own basis: GB300 ÷ B300 per GPU (EXP41) 1.05 R1, 1.07 Qwen3, 0.91 Llama-70B (floored to 1.00, primary),
+1.23 V3.2 128k; one NVL72 rack 450k tokens/s (geometric mean, drafts on both sides; EXP41's 291k was without drafts on Qwen3,
+Llama and V3.2). Four-year cost: NVL72 $4.85M (mid, 135 kW); a 135 kW rack of chassis $2.2–2.6M (rack $25k included).
+
+| Design (liquid, 4U) | Boxes, rack kW | Tokens per rack ÷ NVL72 | Per four-year $ ÷ NVL72: mid (chassis-unfav. … GPU-unfav.) | Per kW ÷ NVL72 | Per workload per four-year $ (R1, Qwen3, Llama, V3.2 128k) |
+|---|---|---|---|---|---|
+| HBM3E 9-chip torus, 330 | 9, 122 kW | 0.37 | **0.82** (0.68 … 1.05) | 0.41 | 0.72, 0.88, 1.07, 0.68 |
+| HBM3E 8-chip mesh, 330 | 10, 123 kW | 0.34 | 0.73 (0.63 … 0.94) | 0.37 | 0.74, 0.95, 1.04, 0.39 |
+| HBM4 9-chip torus | 9, 133 kW | 0.29 | 0.54 (0.45 … 0.68) | 0.29 | 0.66, 0.81, 0.95, 0.16 |
+| GDDR7 via chiplets | 9, 133 kW | 0.32 | 0.68 (0.56 … 0.86) | 0.33 | 0.56, 0.69, 0.91, 0.59 |
+| CXL box, EXP71 arm C | 5, 58 kW (space) | 0.07 | 0.29 (0.25 … 0.37) | 0.17 | 0.35, 0.39, 0.51, 0.11 |
+Without the Llama floor the HBM3E torus is 0.84 at mid.
+
+**Against the rule: in between** (best mid 0.82 < 0.9, but the GPU-unfavourable corner, NVL72 at $4.97M and 142 kW with the
+chassis's favourable packaging, reaches 1.05 ≥ 1.0). Only the HBM3E torus crosses 1.0 at that corner, and only on Llama-70B at
+mid. Per rack the chassis gives 0.29–0.37× the NVL72's tokens (0.07× CXL box): 2.7–3.5 chassis racks for one NVL72 rack.
+Expected 0.25–0.4× per rack and 0.6–0.9× per four-year $ "refuted or in between": held. On the model reading, before AISim:
+EXP69's replay put the torus at 0.81 (chat) / 0.87 (coding) on Qwen3 against its 0.93–0.95 model score; scaling by that ratio
+(0.86–0.92) gives mid 0.70–0.76 and GPU-unfavourable 0.90–0.96, refuted [estimate].
+**Review pending** (fresh Opus, `results/EXP73/review_stage2_2026-12-15.md`).

@@ -169,3 +169,11 @@ payload per direction; V3.2 row already includes speculation; GDDR7 chiplet reco
 AI Simulate misses "most of" the factor; Llama runs show a ~10 % TensorRT-LLM residual after the refit; E02/E04 in Appendix B; list
 indentation. **Loop closed** (plan: at most 20 rounds, then a change-only review). Open items for later work: EXP67 selling-price
 check, EXP68 decomposition, a speculation-aware search, speed/Rubin/whole-request on the speculation basis.
+
+**Draft 10 (2026-12-15 04:09–04:13 PT, research session).** Section 5.6 (Kamil's directions of 13 Dec: E71, E72, E73), real-height
+sentences in the Summary, 2.2 and 5.4, Appendix B E70–E73. Fresh Opus number verifier (`draft10_section56_review.md`): every number
+matched its source; verdict "revise" for text only. Applied all ten items: E72 legs labelled (1.21 central, 1.09 network; with drafts
+the network leg 0.62–0.65, central 1.30–1.38 under stated conditions); host sharing worth 7–10 % (E71), up to 16 % with a shared
+enclosure (E73); E71 parity stated before packaging (1.00, 0.93–0.99 with a lean-host B300) and 0.95 packaged; devices described as
+Type-2-presenting with LPDDR5X; 5.4's 10U sentence marked as superseded; 2.2 notes 4U = liquid B300 so per-box ratios stand; air
+limit, table air cells, GB300 ratio provenance and the Qwen3-only traffic factors qualified. Not re-reviewed after the fixes.

@@ -1,0 +1,54 @@
+{
+ "model": "qwen3_235b",
+ "isl": 8192,
+ "u": 35,
+ "setting": "favourable",
+ "b300": {
+  "tok_s": 19830.343917178358,
+  "per_4yr_usd": 0.0386437391937344,
+  "per_kw": 1416.4531369413112,
+  "layout": "tp8 ep8 dp=True a1 d0 B=567",
+  "kv_limited": false,
+  "ms": {
+   "nonexpert": 1.3120583390485823,
+   "expert": 4.657755488424235,
+   "attn": 9.735882841634192,
+   "comm": 2.370778605177195,
+   "fixed": 10.494953297143317,
+   "draft": 0.0
+  },
+  "batch": 566.5812547765038,
+  "tp": 8
+ },
+ "best": {
+  "tok_s": 25186.17787875242,
+  "S": 719.357959286017,
+  "tpot_ms": 28.561616722832817,
+  "mode": "serial",
+  "absorb_on_chassis": false,
+  "gpu_layout": "tp8 ep8 dp=True a1",
+  "draft": 0,
+  "cap_limited": false,
+  "gpu_ms": 19.474818101350184,
+  "net_ms": 4.51031742352836,
+  "chassis_ms": 4.576481197954274,
+  "N": 2,
+  "links": 8,
+  "cost4_usd": 881711.52785305,
+  "kw": 34.4326656,
+  "per_4yr_usd": 0.028565099903003717,
+  "per_kw": 731.461751214301,
+  "design": "64 chips x 16 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+  "mem": "gddr7",
+  "chassis_price_usd": 106620.51628492496,
+  "chassis_kw": 9.9763328
+ },
+ "ratio_4yr": 0.7391908883298537,
+ "ratio_kw": 0.5164037779561274,
+ "ratio_tok_s": 1.270082757209999,
+ "by_mem": {
+  "lpddr5x": 0.626,
+  "gddr7": 0.739,
+  "socamm2": 0.432
+ }
+}

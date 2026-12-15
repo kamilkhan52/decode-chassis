@@ -3,6 +3,9 @@
 Draft 9, 2026-12-13 01:08 PT (Claude Opus 5.5, research session; Plan Phase 8), after five review rounds and a change-only review; rounds 4 and 5
 both recommended acceptance with minor revisions, applied here; drafts 8–9 add the merchant-price check (E67) and the gap split (E68), both reviewed (each two fresh reviewers
 and a number verifier; `docs/final_report_review/LEDGER.md`).
+Draft 10, 2026-12-15 04:09 PT (Claude Opus 5.5, research session): adds Section 5.6 (Kamil's directions of 13 Dec: the CXL
+near-memory chassis E71, the KV tier E72, packaging and space E73) and the real-height sentences in the Summary and 5.4;
+the added text is under its own fresh review (ledger).
 
 Every number carries a provenance tag:
 - `[vendor spec]`, `[paper]`;
@@ -26,7 +29,9 @@ rack-level baseline.
 **Same space.** No design matches the B300 in the same space. The best chassis designs deliver 0.3–0.7× the B300's decode tokens
 per second in the same 10U and a similar power budget (12–14 kW). They cost 0.44–0.57× as much over four years
 (Section 2.4). So the question becomes whether about two chassis (three to four on DeepSeek-R1), which also take two to four
-times the space, cost less than one B300 for the same tokens. That is the per-dollar comparison below.
+times the space, cost less than one B300 for the same tokens. That is the per-dollar comparison below. With real packaging (E73) the best designs are not 10U but 4U
+liquid-cooled boxes (their 1.25–1.4 kW packages are too hot for air), and a 135 kW rack of them gives 0.28–0.37× the tokens of a
+rack of ten liquid B300s and 0.29–0.37× a GB300 NVL72 rack (Section 5.6) [model].
 
 **Per dollar.** The measure is decode tokens per four-year dollar: purchase price plus four years of electricity and facility
 cost at provisioned power. It is given as the chassis figure divided by the B300's, at 35 tokens/s per user. Both sides use
@@ -590,7 +595,8 @@ drafts as the B300 does.
 
 Floor space: four 10U chassis fit a 48U rack. They cost 0.24× an NVL72 rack over four years ($1.16M against $4.85M for HBM4).
 At 0.86–1.12 per dollar they deliver about 0.21–0.27× the rack's Qwen3 tokens, or 0.52–0.67× per kW (55 kW against 135 kW)
-[model, arithmetic].
+[model, arithmetic]. With real heights and the NVL72's power (E73, Section 5.6), nine 4U liquid HBM3E boxes fill a 135 kW rack and give
+0.37× its tokens and 0.82× its tokens per four-year dollar (four search workloads, drafts on both sides, before replay).
 
 ### 5.5 Other workloads (steady model only, no replays)
 
@@ -609,6 +615,49 @@ as Qwen3 [E61] and were never replayed.
 
 The early GDDR7 hand design reached 1.03 per four-year dollar on DeepSeek-V3.2 at 128k [E08]. That was on an early evaluator,
 before the switch-tray and power rules it fails.
+
+### 5.6 Kamil's directions of 13 Dec: CXL near-memory, packaging and space
+
+Two further questions were asked on 13 Dec; each was preregistered and reviewed by a fresh agent.
+
+**A CPU-less box of CXL memory expanders with compute near the memory (E71).** Many CXL Type-3 devices, each with LPDDR5X or GDDR7
+and a small compute die, joined by a CXL or PCIe 6 switch or directly, with no host CPU in the box. Best 0.48× the B300 per
+four-year dollar with drafts on both sides, about 0.4 with full switch costs (PCIe 6 switch ports at about $22.5 per lane,
+retimers, protocol efficiency), and 0.16–0.23× its tokens per box; every best design fails the unfavourable-inputs check:
+**refuted** [model, `results/EXP71/`]. The one finding that carries over is removing the host: with a real PCIe root and one
+front-end server shared by four boxes, the HBM3E 9-chip torus reaches about parity, 0.93–1.03 (not replayed).
+
+**The same box as a KV and attention tier beside a B300 (E72).** The B300 keeps the weights; N boxes hold the KV cache and run
+attention (the E21 split). It passes its rule only for Llama-70B without drafts and over a PCIe 6 x16 link per GPU that no
+server offers (1.21 at the GPU's own efficiency, 1.09 on the network check); with drafts on both sides it falls to 0.62–0.65,
+because every verified token adds its own query and output to each crossing while the B300 alone reads its KV once per step;
+the LPDDR5X box never passes [model, `results/EXP72/`]. **In between on the old basis, refuted on the current one.**
+
+**Packaging and space (E73).** Until E73 the only space rule was board area, under which the HBM designs "used" 0.3U. A box is now
+sized by heat on provisioned power, package count per tray and board area, plus a host, calibrated to a DGX B300 class box (11U
+modelled against 10U shipped), a liquid HGX B300 (4U) and a GB300 compute tray (1U body).
+
+| | HBM3E 9-chip torus | HBM3E 8-chip mesh | HBM4 9-chip torus | GDDR7 via chiplets | CXL box (E71) |
+|---|---|---|---|---|---|
+| Height, liquid (air) | 4U (air only at the favourable 1.4 kW limit) | 4U | 4U | 4U | 8U (14U air) |
+| Per four-year $ factor from packaging, mid | 0.95 | 0.95 | 0.96 | 0.95 | 0.96 |
+| Tokens per 135 kW rack ÷ rack of ten 4U B300s | 0.37 | 0.33 | 0.28 | 0.31 | 0.07 |
+| Tokens per rack ÷ GB300 NVL72 rack | 0.37 | 0.34 | 0.29 | 0.32 | 0.07 |
+| Tokens per four-year $ ÷ NVL72 rack (rack cost included) | 0.82 | 0.73 | 0.54 | 0.68 | 0.29 |
+
+[model + measured; `results/EXP73/stage1.json`, `stage2_nvl72.json`; four search workloads, drafts on both sides, B300 at its
+GPU-favourable reference, NVL72 = 72 × the B300 per GPU × the measured GB300 ÷ B300 ratio of E41 (450k tokens/s per rack)]
+
+Packaging moves the per-dollar scores by −4 to −5 % at central inputs (−12 to −16 % at the unfavourable corner). Against the
+NVL72 rack the best design is 0.82× per four-year dollar; it reaches 1.05× only when the NVL72's high price and power are stacked
+with the chassis's favourable packaging, and 0.99× with central packaging, so by E73's rule it sits on the line between "in
+between" and "refuted"; with E70's replayed Qwen3 factors it is 0.76–0.85 at central inputs. The NVL72's own strength, one
+large domain, does not transfer: wiring 2–4 boxes into one 18–36-chip torus loses 8–13 % per four-year dollar (a slice of a larger
+torus loses its wrap-around links), and sharing one host per group is the E71 effect, not a domain gain (`stage2_groups.json`).
+
+**Reading.** Neither direction changes the answer. Removing the host CPU from a box, or sharing one front end among several, is
+worth up to about 15 % per dollar in the model and is the one transferable idea; the CXL near-memory box itself is too slow per dollar, and at real heights
+the chassis leaders are 4U liquid boxes whose racks give about a third of a B300 or NVL72 rack's tokens.
 
 ## 6. What happened to the original hypothesis
 
@@ -886,6 +935,10 @@ architecture, and only a buyer that can recover the design cost over large volum
 | E66 | Qwen3 on the full long-conversation trace |
 | E67 | Public prices of merchant HBM accelerators against the chassis's assumed selling price |
 | E68 | Term-by-term split of where the final HBM designs lose tokens per TB/s against the B300 |
+| E70 | Replayed Qwen3 traffic factor of the HBM3E designs, re-based |
+| E71 | CPU-less CXL near-memory chassis |
+| E72 | The CXL box as a KV and attention tier beside a B300 |
+| E73 | Packaging and space: box heights, racks at fixed power against B300 and GB300 NVL72 racks, multi-tray groups |
 
 ## Appendix C. Files
 

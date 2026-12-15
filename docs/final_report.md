@@ -87,8 +87,8 @@ them (Section 3.2).
 
    Three things not in these numbers weigh against the chassis. First, any chassis designed now would ship against Rubin, not the
    B300: without speculation the HBM4 chassis scored 1.52 against the B300 but 0.97 (0.64–1.31) against Rubin at 2027 memory
-   prices on Qwen3 coding; if that 36–39 % cut carried over, the Qwen3 range would be roughly 0.5–0.7 (HBM3E against Rubin was not
-   computed) (Section 8). Second, GPU software from January 2026. Third, FP4 on Qwen3 and Llama, which was not compared. Design
+   prices on Qwen3 coding. With drafts on both sides the cut is smaller, about 10–25 %, because Rubin's 250–288 GB then fills
+   before its speed limit: HBM4 0.91–0.97 on Qwen3 coding and 0.73–0.83 on chat against Rubin, HBM3E 0.94–1.00 on coding (Section 8). Second, GPU software from January 2026. Third, FP4 on Qwen3 and Llama, which was not compared. Design
    cost is not a fourth: a merchant's 0.5 margin would cover a $300M design after about 4,000–6,000 HBM chassis, with nothing left
    for profit, and a hyperscaler paying build cost plus a $300M design over 5,000 chassis, and buying its B300s near the low price,
    lands within about −9 % to +7 % of these ratios for the HBM designs; a $1B design would lower them by 30–40 % (Section 9).
@@ -795,13 +795,17 @@ Each item states its basis.
 - The question asked was about the decode machine, so the verdicts above are decode-only. For a buyer of whole serving systems
   every difference is smaller.
 
-**Newer GPUs** (no speculation; not redone): against a modelled HGX Rubin NVL8, the HBM4 chassis is 0.97 (0.64–1.31) on Qwen3
-coding, 0.69 on chat and 0.36 on R1, against 1.52, 1.11 and 0.59 versus the B300 on the same basis: Rubin cuts the ratio by 36–39 %
-[E48, model, estimate]. Drafts favour the GPU side (Section 4.2), so these would likely fall.
+**Newer GPUs**: against a modelled HGX Rubin NVL8 without speculation, the HBM4 chassis is 0.97 (0.64–1.31) on Qwen3 coding,
+0.69 on chat and 0.36 on R1, against 1.52, 1.11 and 0.59 versus the B300 on the same basis: Rubin cuts the ratio by 36–39 %
+[E48, model, estimate]. With drafts on both sides (acceptance 0.6; E48 addendum, reviewed) Rubin's token lead over the B300 falls
+from about 2.9× to 2.1–2.5×: drafts amortise the B300's fixed per-layer and all-to-all time, while Rubin's KV fills its 250–288 GB
+before it reaches the 35 tok/s limit (with unlimited capacity Rubin would gain more than the B300). HBM4 ÷ Rubin per four-year $ is
+then 0.91–0.97 on Qwen3 coding and 0.73–0.83 on chat at the primary reference (0.78–0.83 and 0.62–0.71 with R1's uplift), against
+1.08 and 0.97 versus the B300: a cut of about 10–25 % [E48, model, estimate, `results/EXP48/rubin_spec.json`].
 
-Timing matters here. Any chassis designed now, HBM3E or HBM4, would ship in 2027–28 against Rubin, not the B300. If Rubin's
-36–39 % cut carried over with speculation, the Qwen3 central range would be roughly 0.5–0.7 [estimate]. HBM3E against Rubin was
-not computed.
+Timing matters here. Any chassis designed now, HBM3E or HBM4, would ship in 2027–28 against Rubin, not the B300. With speculation
+the Qwen3 range against Rubin is 0.67–0.83 on chat and 0.91–1.00 on coding (HBM4 and HBM3E per chip, Rubin HBM 250–288 GB, mid
+price): behind on chat, short of even on coding.
 
 ## 9. What is not in the numbers
 
@@ -847,7 +851,7 @@ not computed.
    on the speculation basis was not computed.
 9. **Model class.** "About even" holds only for grouped-query mixture-of-experts models.
 10. **Density and newer GPUs.** Per box, per kW and per rack the B300 and NVL72 lead; against Rubin the HBM4 chassis drops by
-   36–39 % (Qwen3 coding 0.97, range 0.64–1.31, before speculation).
+   36–39 % before speculation and about 10–25 % with drafts on both sides (Qwen3 coding 0.91–0.97).
 11. **Commodity-memory and fabric estimates** (chiplet edge, board reach, links). The links pass channel checks on the longest
    routes [E40]; none of these is decisive.
 

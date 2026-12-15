@@ -741,6 +741,23 @@ Both are estimates (Navi 31 is AMD's chiplet GPU, whose memory-interface chiplet
 DeepSeek-R1 and Qwen3 traffic (0.55, and 0.60–0.90); it beats the B300 on Llama
 against the calibrated reference (1.28–1.31) and on Qwen3 in the steady model from 32k tokens in (Section 8).
 
+**With speculation in the objective (E69, E70).** The last search scored every design with draft tokens on both sides (evaluator
+v5.8: tokens per four-year dollar over R1, Qwen3 and Llama at 8k in / 1k out and V3.2 at 128k, builder's margin 0.5). Plain grids
+over about 60,000 designs and 78 OpenEvolve proposals agreed: speculation moves the lead from HBM4 (family best 1.02 without
+drafts, 0.82 with) to HBM3E, 8 chips × 8 stacks of 24 GB on a full mesh or 9 chips on a torus, at 330 FLOP/byte (the most
+compute per byte whose die still fits under unfavourable inputs) [model, `results/EXP69/refined.json`, `torus_330_check.json`].
+Against the B300 these score:
+- 0.93–0.95 with the Qwen3 and Llama B300 references at the GPU-favourable end (our model × R1's measured 1.546);
+- 0.97–0.99 with the Qwen3 reference at the Qwen family's own uplift (×1.33, E57);
+- 1.08–1.10 with the Llama reference also at its own calibration (E52's central reference)
+  [model, `results/EXP69/alt_refs.json`].
+
+Each reference change multiplies every design's score by one constant (×1.039 and ×1.115), so the family order does not depend
+on it. A win needs the GPU-favourable bound at 1 or above (Decisions, 12 Dec), so the reading is "in between". On replayed Qwen3
+traffic (E70) the HBM3E designs keep most of their steady ratio but chat requests are short: at the GPU-favourable reference they
+score 0.76–0.86 on chat and 0.94–1.08 on coding, the same as the older HBM3E per-chip design of Section 5.2 (the 9-chip torus
+replays on the same simulator table), and with E73's 4U liquid packaging they lose a further 4–5 %.
+
 ## 8. Sensitivities
 
 Each item states its basis.
@@ -943,6 +960,7 @@ architecture, and only a buyer that can recover the design cost over large volum
 | E66 | Qwen3 on the full long-conversation trace |
 | E67 | Public prices of merchant HBM accelerators against the chassis's assumed selling price |
 | E68 | Term-by-term split of where the final HBM designs lose tokens per TB/s against the B300 |
+| E69 | Design search with speculative decoding in its objective (grids and OpenEvolve), and its winners at the central references |
 | E70 | Replayed Qwen3 traffic factor of the HBM3E designs, re-based |
 | E71 | CPU-less CXL near-memory chassis |
 | E72 | The CXL box as a KV and attention tier beside a B300 |

@@ -118,3 +118,23 @@ and $500/kW cooling, not a double-counted host (the stage-1 explanation is withd
 racks" is withdrawn: with consistent heat sizing and 40U racks the B300 fits 10 boxes and the chassis 9–10. Same-space
 statements: **the HBM and GDDR7 leaders are 4U liquid boxes (not 0.3U, not 10U), and a rack of them gives 0.28–0.37× the
 tokens of a B300 rack at the same power** [model]. Stage 2: GB300 NVL72 rack, multi-tray groups.
+
+## Stage 2(a) preregistration (2026-12-15 03:57 PT, Claude Opus 5.5): racks of 4U liquid chassis against a GB300 NVL72 rack
+Written before any stage-2 number was computed.
+**Question.** At the NVL72's power (135 kW, one liquid rack), how do racks of the EXP73 leaders (4U liquid boxes, heights and
+boxes per rack from `results/EXP73/stage1.json`, case `liquid|{low,mid,high}`) compare to one GB300 NVL72 rack, per rack and per
+four-year $ including the rack's fixed cost?
+**Method.** NVL72 tokens per workload on the same basis as the chassis's B300 reference (v5.8, drafts on both sides,
+GPU-favourable): NVL72 rack = 72 × (B300 tokens per GPU in v5.8) × (GB300 ÷ B300 per GPU from EXP41, `results/EXP41/analysis.json`
+`gpu`, measured on R1, modelled × R1 factor elsewhere). Primary uses EXP41's GPU-favourable floor (an NVL72 GPU at least a B300
+GPU: Llama-70B); the unfloored ratio is the sensitivity. NVL72 four-year cost = price ($3.70 / 4.00 / 4.97M; rack included, no
+CDU) + 135 kW (142 kW at high) × $6,297. Chassis rack four-year cost = boxes × (repriced box from stage 1 + kW × $6,297) + the
+liquid rack's fixed cost (stage-1 inputs; the NVL72 price already holds its rack, so the chassis side pays rack, manifolds and
+power shelves itself). Geometric mean over the four search workloads. Model reading only (no AISim traffic factor; EXP70's
+replayed factor for the HBM3E torus is quoted beside it).
+**Rule (same form as EXP41).** *Supports* at rack level if any leader's chassis rack ÷ NVL72 rack tokens per four-year $ ≥ 1.0 at
+mid; *refuted* if < 0.9 at mid and < 1.0 at the GPU-unfavourable corner (NVL72 $4.97M, 142 kW, chassis favourable packaging
+inputs); else in between. Tokens per rack: reported, no gate.
+**Expected.** NVL72 ≈ B300 per four-year $ (EXP41: B300 ÷ NVL72 1.00 R1, 0.99 Qwen3, 1.15 Llama, 0.86 V3.2); NVL72 rack ≈ 0.9–1.2×
+a rack of ten 4U B300s per workload, so chassis ÷ NVL72 per rack 0.25–0.4× tokens and 0.6–0.9× per four-year $: refuted or in
+between, not supported.

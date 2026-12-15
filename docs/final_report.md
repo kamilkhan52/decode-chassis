@@ -755,8 +755,9 @@ Against the B300 these score:
 Each reference change multiplies every design's score by one constant (×1.039 and ×1.115), so the family order does not depend
 on it. A win needs the GPU-favourable bound at 1 or above (Decisions, 12 Dec), so the reading is "in between". On replayed Qwen3
 traffic (E70) the HBM3E designs keep most of their steady ratio but chat requests are short: at the GPU-favourable reference they
-score 0.76–0.86 on chat and 0.94–1.08 on coding, the same as the older HBM3E per-chip design of Section 5.2 (the 9-chip torus
-replays on the same simulator table), and with E73's 4U liquid packaging they lose a further 4–5 %.
+score 0.76–0.86 on chat and 0.94–1.08 on coding: the 9-chip torus (0.76–0.81 / 0.94–1.00) scores the same as the older HBM3E
+per-chip design of Section 5.2 (0.77 / 0.95 at the R1 end; it replays on the same simulator table), the full mesh up to
+0.86 / 1.08; with E73's 4U liquid packaging they lose a further 4–5 %.
 
 ## 8. Sensitivities
 

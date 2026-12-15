@@ -11,7 +11,7 @@ import json
 from style import BLUE, HBM, HBM_L, INK, INK2, MUTED, ORANGE, ORANGE_L, RES, apply, plt, save
 
 FS = 26
-SYS = [("b300", "b300_table", "HGX B300", ORANGE, ORANGE_L),
+SYS = [("b300", "b300_table", "HGX\nB300", ORANGE, ORANGE_L),
        ("hbm3e_torus9_330", "hbm3e_torus9", "HBM3E\n9 chips", HBM, HBM_L),
        ("hbm3e_mesh8_330", "hbm3e_mesh8", "HBM3E\n8 chips", HBM, HBM_L),
        ("hbm4_torus9_210", "hbm4_seed", "HBM4\n9 chips", "#c98bb9", "#f1e2ec")]
@@ -21,7 +21,7 @@ def main():
     apply()
     mech = json.loads((RES / "EXP70/mechanism.json").read_text())["cells"]
     ad = json.loads((RES / "EXP70/aisim_drafts.json").read_text())
-    fig, axes = plt.subplots(1, 2, figsize=(18.6, 8.6), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(15, 7.2), sharey=True)   # r39: shown at 1200 px, text >= 24 px
     for ax, (tr, title) in zip(axes, (("bltraceA", "chat traffic (2.2k tokens in)"), ("blcoder", "coding traffic (5.8k tokens in)"))):
         for i, (kd, km, lab, col, col_l) in enumerate(SYS):
             m = mech[f"{km}|{tr}"]
@@ -43,15 +43,15 @@ def main():
         ax.set_xticks(range(len(SYS)))
         ax.set_xticklabels([s[2] for s in SYS], fontsize=FS - 2)
         ax.set_title(title, fontsize=FS, color=INK, pad=14)
-        ax.set_ylim(60, 104)
+        ax.set_ylim(0, 108)   # r39 visual: zero baseline
         ax.yaxis.grid(True)
     axes[0].set_ylabel("goodput kept with real request\nlengths (% of mean-length goodput)", fontsize=FS)
     h = [plt.Rectangle((0, 0), 1, 1, fc="#e6e5df", ec=INK2, lw=2), plt.Rectangle((0, 0), 1, 1, fc=INK2),
          plt.Line2D([0], [0], color=INK, lw=4)]
-    fig.legend(h, ["replay, no draft tokens in the table", "replay, draft tokens in the table", "predicted from lengths alone"],
-               loc="lower center", ncol=3, fontsize=FS - 3, frameon=False, bbox_to_anchor=(0.5, -0.005))
-    fig.text(0.995, 0.085, "* B300 coding with drafts: capacity-bound in the replay, predictor shown. HBM4 pale bar: the earlier HBM4 design (seed).", ha="right", fontsize=FS - 8, color=MUTED)
-    fig.tight_layout(rect=(0, 0.1, 1, 1))
+    fig.legend(h, ["replay, no drafts in the table", "replay, drafts in the table", "predicted from lengths"],
+               loc="lower center", ncol=3, fontsize=FS - 3, handlelength=1.2, columnspacing=1.0, frameon=False, bbox_to_anchor=(0.5, -0.005))
+    # r39: the footnote (B300 coding capacity-bound; HBM4 pale bar = seed design) moved to the slide lead, legible there
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     save(fig, "exp70_traffic_lengths", tight=False)
 
 

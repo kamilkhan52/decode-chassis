@@ -15,7 +15,7 @@ from dataclasses import replace
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 OUT = ROOT / "results" / "EXP72"
-ARMS = ("exp21_now", "cpuless_cxl_box", "cxl_attach")
+ARMS = ("exp21_now", "cpuless_cxl_box", "cxl_attach", "cxl_attach_review")
 SETTINGS = ("central", "favourable", "adversarial", "central_neteq")
 U = 35
 # A2 GPU<->box link: PCIe 6 x16 per GPU into the box's CXL switch (one extra x16 port each end at the arm's lane price).
@@ -32,6 +32,12 @@ def setup(arm: str):
     R.OUT = OUT / arm
     if arm != "exp21_now":
         import exp71_cxl_nmp as E71
+        if arm == "cxl_attach_review":
+            # Post hoc sensitivity after the EXP71 fresh review (results/EXP71/review_2026-12-15.md, changes 1 and 5): a real
+            # PCIe root in the box (self-hosted BlueField-3 class, $6.3k / 160 W) + 1/4 front-end server; PCIe 6 switch $22.5
+            # per lane + $6 cable + one retimer ($10, 0.69 W per lane); 70 % link attainment; GPU-link latency x2.
+            E71.HOST["cpuless"] = dict(usd=dict(low=8800, mid=11300, high=26300), w=dict(low=310, mid=460, high=1360))
+            E71.CXL = dict(lane_gbs=7.56 * 0.7, usd=dict(low=27.0, mid=38.5, high=55.0), w=dict(low=0.88, mid=1.065, high=1.4))
         E71.patch("cpuless_cxl")
         for k in SETTINGS:
             SD.SETTINGS[k] = replace(SD.SETTINGS[k], lane_bps=7.56e9)
@@ -39,6 +45,11 @@ def setup(arm: str):
         for k in SETTINGS:
             SD.SETTINGS[k] = replace(SD.SETTINGS[k], nic_bw=A2["nic_bw"], lat=A2["lat"][k], link_usd=A2["link_usd"][k],
                                      link_w=A2["link_w"][k])
+    if arm == "cxl_attach_review":
+        for k in SETTINGS:
+            eta = 0.7 if k != "central_neteq" else SD.SETTINGS[k].eta_net
+            SD.SETTINGS[k] = replace(SD.SETTINGS[k], lane_bps=7.56e9 * 0.7, nic_bw=A2["nic_bw"], lat=2 * A2["lat"][k],
+                                     eta_net=eta, link_usd=A2["link_usd"][k] / 17 * 38.5, link_w=A2["link_w"][k] / 0.375 * 1.065)
 
 
 def _init(arm):
@@ -82,7 +93,7 @@ def analyze():
                 N=b.get("N"), mode=b.get("mode"), design=b.get("design"), net_ms=b.get("net_ms"), gpu_ms=b.get("gpu_ms"),
                 chassis_ms=b.get("chassis_ms"), cap_limited=b.get("cap_limited"), b300_kv_limited=r["b300"]["kv_limited"])
     rule = {}
-    for arm in ("cpuless_cxl_box", "cxl_attach"):
+    for arm in ("cpuless_cxl_box", "cxl_attach", "cxl_attach_review"):
         for wl, s in out.get(arm, {}).items():
             c, n = s.get("central", {}).get("ratio_4yr") or 0, s.get("central_neteq", {}).get("ratio_4yr") or 0
             rule[f"{arm}|{wl}"] = dict(central=c, neteq=n, supports=c >= 1.10 and n >= 1.0, neteq_ge1=n >= 1.0)

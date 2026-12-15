@@ -194,7 +194,7 @@ def fig_split_results():
         close(1e3 * s1["fixed"]["per_4yr_usd"] / s1["fixed_ratio_4yr"], A["experts"][i]["b300"], 0.005 * A["experts"][i]["b300"],
               f"EXP22 B300 reference {WL[i][2]}")
     apply()
-    fig, axes = plt.subplots(1, 2, figsize=(17, 8.6), sharey=True, gridspec_kw=dict(wspace=0.05))
+    fig, axes = plt.subplots(1, 2, figsize=(13.4, 6.78), sharey=True, gridspec_kw=dict(wspace=0.05))  # r39: text >= 24 px at 976 px
     xmax = max(max(v["b300"], v["central"], v["neteq"]) for d in A.values() for v in d.values())
     XL = xmax * 1.42
     H = 0.27
@@ -222,10 +222,10 @@ def fig_split_results():
         ax.set_xlim(0, XL)
         ax.tick_params(axis="y", length=0)
     axes[0].set_yticks(range(len(WL)), [w[2] for w in WL])
-    axes[0].tick_params(axis="y", labelsize=25, labelcolor=INK)
+    axes[0].tick_params(axis="y", labelsize=24, labelcolor=INK)
     axes[0].set_ylim(len(WL) - 0.5, -0.55)
     axes[1].spines["left"].set_visible(False)
-    fig.supxlabel("tokens/s per $1,000 of four-year cost, 35 tok/s per user", fontsize=27, x=0.6, y=0.025)
+    fig.supxlabel("tokens/s per $1,000 of four-year cost, 35 tok/s per user", fontsize=26, x=0.64, y=0.005)
     handles = [plt.Rectangle((0, 0), 1, 1, fc=ORANGE, ec=ORANGE, label="B300 alone"),
                plt.Rectangle((0, 0), 1, 1, fc=BLUE, ec=BLUE, label="B300 + chassis, central"),
                plt.Rectangle((0, 0), 1, 1, fc="white", ec=RED, lw=2.6, label="B300 + chassis, serial batches (exp. 22)"),
@@ -235,7 +235,7 @@ def fig_split_results():
                handlelength=1.6, handletextpad=0.6, columnspacing=1.6, labelspacing=0.3)
     axes[0].text(XL * 0.985, 3.55, "bar labels:\n(B300 + chassis)\n÷ B300 alone", ha="right", va="center",
                  fontsize=24, color=INK2, linespacing=1.15)
-    fig.subplots_adjust(left=0.215, right=0.99, top=0.8, bottom=0.13)
+    fig.subplots_adjust(left=0.285, right=0.99, top=0.72, bottom=0.175)   # r39: smaller canvas, labels clear
     save(fig, "fig_split_results", tight=False)
     return dict(abs={k: {i: {kk: round(vv, 2) for kk, vv in v.items()} for i, v in d.items()} for k, d in A.items()},
                 serial=S)

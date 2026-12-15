@@ -98,3 +98,30 @@ ratios are given instead; (c) the helper for per-box ratios does not reproduce t
 ratios only.
 Not covered: the CXL box as a KV or attention tier beside a B300 (variant c), where capacity per dollar rather than bandwidth
 per dollar is what counts: next preregistration.
+
+## After the fresh review (2026-12-15 03:15 PT; fresh Opus 5.5, `results/EXP71/review_2026-12-15.md`): stands with changes
+The refutation stands and gets stronger; two side claims are cut. Applied (numbers marked "reviewer check" are the reviewer's
+short serial re-scores with patched inputs, re-optimised over lanes, devices and FLOP/byte; not a full grid rerun) [model]:
+1. **The CXL switch gain is about +7 % to +19 %, not +35–47 %.** The mid lane price ($17) is the XC50256 PCIe 5 / CXL 2.0
+   *sample* price unscaled ("scaled to PCIe 6 parts" above is wrong), and the arm priced no retimers, no Gen6 cable over the
+   box's reach, and assumed the FLIT rate is attained. With a PCIe 6 switch at $22.5 per lane + $6 cable + one retimer per
+   link ($10, 0.69 W per lane): 0.427; plus 90 % protocol efficiency 0.411; two retimers 0.386; collective latency ×2 0.378
+   (arm C, drafts; reviewer check). At 70 % link attainment alone 0.420.
+2. **Port count is not modelled.** The tray rule buys whole 256-lane switch chips as parallel planes and never checks the
+   32 ports per chip; the 64-device best without drafts needs a second switch layer it does not pay for, and striping 32
+   lanes over 4–8 planes needs several CXL ports per device (port bundling arrives only with CXL 4.0). Known optimism.
+3. **"Narrowly refuted" carries the stacked favourable case:** low switch price and LPDDR5X at $10/GB give **0.596**. The
+   switch-price sensitivities (0.447 / 0.384 / 0.512) belong to the 750 FLOP/byte edge design, not the 500 FLOP/byte one.
+4. **No host CPU: the floor is a real PCIe root, not a BMC.** A BMC has no root complex for the NIC to write KV into device
+   memory; the cheapest credible root is a self-hosted BlueField-3 class card ($6.3k, 160 W), and Llama-70B ingest needs
+   2 × 400G (about 290 Gb/s). With that root plus ¼ front-end server ($11.3k, 460 W) the HBM3E torus scores **1.003**
+   (reviewer check); 0.9969 is the preregistered arm (high-case host power provisioned), 1.027 all-mid. A decode-only B300
+   buyer can also take a leaner host (one socket, 0.5 TB DDR5: $20–37k less), which takes the torus to **about 0.93–0.99**.
+   Wording: the HBM3E torus is at **about parity (0.93–1.03)** with no host in the box; it does not "reach the B300". "A B300
+   cannot shed its own host" is replaced by "a B300 keeps an x86 host but can be bought with a leaner one; not yet priced".
+5. **Lead with the box:** the best designs give 0.16–0.23× a B300's tokens per 10U box (4–6 boxes, 40–60U, to match one
+   B300), and every best design fails the unfavourable-inputs check. The best device is a 660 mm², pad-limited accelerator
+   with a 1,024-bit LPDDR5X bus on a board, not a cheap controller; today's near-memory class (10–15 FLOP/byte) scores 0.05–0.09.
+**Quote:** a CPU-less box of CXL near-memory devices reaches at most 0.48× the B300's tokens per four-year dollar (about 0.4
+once PCIe 6 switch, retimer and protocol costs are priced; 0.60 with every favourable price stacked) and 0.16–0.23× its tokens
+per box: not a B300 alternative. Sharing one front-end server among boxes puts the HBM3E torus at about parity (0.93–1.03).

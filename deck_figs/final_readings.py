@@ -91,15 +91,15 @@ def main(name="final_readings"):
     h = [Patch(facecolor=HBM, edgecolor=HBM, label="HBM3E, as modelled"),
          Patch(facecolor=HBM_L, edgecolor=HBM, linewidth=2, label="HBM4 9 × 7, as modelled"),
          Patch(facecolor=SURFACE, edgecolor=HBM, linewidth=3,
-               label="if the chassis matched the B300's ×1.55 lead over our model"),
+               label="if the chassis matched the B300's ×1.55 lead"),
          Patch(facecolor=HBM_L, edgecolor=HBM, hatch="//",
-               label="hatched: range of the B300 uplift (×1.55 to ×1.33), neither end preferred"),
+               label="hatched: B300 uplift ×1.55 to ×1.33, neither end preferred"),
          Patch(facecolor=ORANGE, edgecolor=ORANGE, label="HGX B300")]
     kw = dict(fontsize=FS, frameon=False, labelcolor=INK, handlelength=1.4, handletextpad=0.45, columnspacing=1.0,
               borderaxespad=0, borderpad=0)
-    fig.legend(handles=[h[0], h[1], h[2]], loc="upper left", ncol=3, bbox_to_anchor=(0.004, 0.99), **kw)
-    fig.legend(handles=[h[4], h[3]], loc="upper left", ncol=2, bbox_to_anchor=(0.004, 0.925), **kw)
-    fig.subplots_adjust(left=0.18, right=0.995, top=0.79, bottom=0.12, wspace=0.05)
+    fig.legend(handles=[h[0], h[1], h[4]], loc="upper left", ncol=3, bbox_to_anchor=(0.004, 0.99), **kw)
+    fig.legend(handles=[h[2], h[3]], loc="upper left", ncol=2, bbox_to_anchor=(0.004, 0.925), **kw)
+    fig.subplots_adjust(left=0.215, right=0.99, top=0.79, bottom=0.155, wspace=0.05)  # r39: labels and x titles were clipped
     save(fig, name, tight=False)
 
 

@@ -41,6 +41,7 @@ class Setting:
     eta_net: float = 0.8          # [estimate]
     link_usd: float = 4501.0      # chassis NIC + 2 switch ports + 2 cables per 800G link (EXP21 note)
     link_w: float = 60.0
+    lane_bps: float = 12.5e9      # EXP72: chassis-internal fabric lane rate per direction (CXL arm 7.56e9); EXP21 = 12.5e9
     gpu_eta_attn: float | None = None   # override B300 attention efficiency (adversarial setting)
     # EXP22 (Plan G1b), reverse split only. Defaults reproduce EXP21.
     gemm_scale_ch: float = 1.0    # chassis expert-GEMM efficiency as a multiple of B300's fitted eta_gemm
@@ -180,7 +181,7 @@ def best_split(tables: list[dict], b: dict, model_key: str, ctx: float, ctx_max:
     best = None
     absorbs = (False, True) if m["attention"] == "mla" else (False,)
     links = max(8, N)
-    fabric = b["design"].chips * b["design"].lanes * 12.5e9 * N        # chassis-internal ingress per direction
+    fabric = b["design"].chips * b["design"].lanes * st.lane_bps * N        # chassis-internal ingress per direction
     cost4 = (GPU_PRICE[scen] + GPU_KW * PER_KW_4YR + N * (b["price_usd"] + b["power_w"] / 1e3 * PER_KW_4YR)
              + links * (st.link_usd + st.link_w / 1e3 * PER_KW_4YR))
     kw = GPU_KW + N * b["power_w"] / 1e3 + links * st.link_w / 1e3

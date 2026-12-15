@@ -13,23 +13,24 @@ WL = [("deepseek_v3_8k", "DeepSeek-R1\n8k context"), ("deepseek_v32_32k", "DeepS
       ("deepseek_v32_128k", "DeepSeek-V3.2\n128k"), ("qwen3_235b_8k", "Qwen3-235B\n8k"), ("llama31_70b_8k", "Llama-3.1-70B\n8k")]
 ARMS = [("exp21_now", "box with host CPUs, 800G network (6 Dec)", BLUE_L),
         ("cpuless_cxl_box", "CPU-less box, CXL switch inside, 800G network", BLUE),
-        ("cxl_attach", "CPU-less box reached over each GPU's PCIe 6 link", VIOLET)]
+        ("cxl_attach", "CPU-less box over each GPU's PCIe 6 link", VIOLET),
+        ("cxl_attach_review", "same, harsher link and host prices", "#b3a8ee")]
 
 
 def main():
     apply()
     a = json.loads((RES / "EXP72/analysis.json").read_text())["arms"]
     fig, ax = plt.subplots(figsize=(19.0, 8.6))
-    w = 0.19
+    w = 0.16
     for i, (k, lab) in enumerate(WL):
-        ax.bar(i - 1.5 * w, 1.0, w * 0.92, color=ORANGE, label="HGX B300 alone" if i == 0 else None)
+        ax.bar(i - 2.0 * w, 1.0, w * 0.92, color=ORANGE, label="HGX B300 alone" if i == 0 else None)
         for j, (arm, alab, col) in enumerate(ARMS):
             s = a[arm][k]
             v, t = s["central"]["ratio_4yr"], s["central_neteq"]["ratio_4yr"]
-            x = i + (j - 0.5) * w
+            x = i + (j - 1.0) * w
             ax.bar(x, v, w * 0.92, color=col, label=alab if i == 0 else None)
             ax.plot([x - w * 0.42, x + w * 0.42], [t, t], color=INK, lw=4)
-            ax.text(x, v + 0.03, f"{v:.2f}", ha="center", fontsize=FS - 9, color=INK, rotation=0)
+            ax.text(x, v + 0.03, f"{v:.2f}", ha="center", fontsize=FS - 7, color=INK, rotation=0)
     ax.set_xticks(range(len(WL)))
     ax.set_xticklabels([w_[1] for w_ in WL], fontsize=FS - 5)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 alone = 1)", fontsize=FS)

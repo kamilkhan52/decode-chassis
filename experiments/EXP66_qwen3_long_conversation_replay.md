@@ -70,7 +70,7 @@ Length-matched steady ratio at 12,445 / 342 (serving term off): without drafts H
 
 Range = B300 with R1's measured uplift .. × 1.166 (Qwen same-layout factor) [model × sim].
 **Verdict (preregistered rule, α 0.6): HBM4 open (lower end 0.99), HBM3E open (0.94), GDDR7 via chiplets refuted (upper
-end 0.91). HBM3E does not lead HBM4 on this traffic (the preregistered test); the two are tied within replay resolution,
+end 0.90; applied.json 0.9047). HBM3E does not lead HBM4 on this traffic (the preregistered test); the two are tied within replay resolution,
 HBM4 ahead at α ≤ 0.65 and HBM3E at α 0.7 (fresh review, finding 1).** Before the EXP47 cut, HBM4's lower end was 1.05 (the
 letter of "supported"); the like-for-like B300, preregistered as part of the result, removes that.
 The p90 TTFT cap of amendment A never binds (highest steady-window p90 in any passing run 1,014 ms), so the result equals the

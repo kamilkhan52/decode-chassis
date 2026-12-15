@@ -84,7 +84,7 @@ the network check (V3.2 128k 0.75–0.78, the rest ≤ 0.69). What the result re
    or grow; not known. The B300 here is our model without the measured software factor on either side.
 5. **Known optimism kept from EXP21:** sequences spread evenly over box chips (no imbalance); no port-count check in the box's
    switch (EXP71 review). **Known pessimism:** box charged at full provisioned power; ping-pong pays fixed costs twice.
-6. Expectations: A0 within ±10 % of EXP21 held (identical); A1 +3–10 % held (+3–12 %); A2 +5–20 % over A1 held (+6–19 %);
+6. Expectations: A0 within ±10 % of EXP21 held (identical); A1 +3–10 % held at the low end and was exceeded on three workloads (+5–12 %); A2 +5–20 % over A1 held (+9–18 %);
    "V3.2 128k the only case ≥ 1.10 centrally" failed (R1 and Llama also); "central_neteq < 1.0 everywhere" failed for Llama.
 **Next:** before this enters the answer, (i) a fresh adversarial review; (ii) harden like EXP22 (imbalance, serial timing,
 port count, B300 with a lean host); (iii) drafts in the split model for Llama at α 0.708.

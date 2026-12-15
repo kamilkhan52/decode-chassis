@@ -17,17 +17,17 @@ def main():
     d = json.loads((RES / "EXP69/refined.json").read_text())
     t = json.loads((RES / "EXP69/torus_330_check.json").read_text())
     c, tab = d["corrected"], d["table"]
-    rows = [("HGX B300", 1.0, None, ORANGE),
-            ("HBM3E\n8 chips,\nfull mesh", t["hbm3e_mesh@330"]["score"], tab["hbm3e"]["v57_best"], HBM),
-            ("HBM3E\n9 chips,\ntorus", t["hbm3e_torus@330"]["score"], None, HBM),
+    rows = [("HGX\nB300", 1.0, None, ORANGE),
+            ("HBM3E 8,\nfull mesh", t["hbm3e_mesh@330"]["score"], tab["hbm3e"]["v57_best"], HBM),
+            ("HBM3E 9,\ntorus", t["hbm3e_torus@330"]["score"], None, HBM),
             ("HBM4\nper chip", c["hbm4"]["best"]["score"], tab["hbm4"]["v57_best"], "#c98bb9"),
-            ("GDDR7 via\nchiplets", c["gddr7_fanout"]["best"]["score"], tab["gddr7_fanout"]["v57_best"], BLUE),
-            ("GDDR7\non the chip", tab["gddr7"]["v58_best"], tab["gddr7"]["v57_best"], "#8fb8ea"),
+            ("GDDR7\nchiplets", c["gddr7_fanout"]["best"]["score"], tab["gddr7_fanout"]["v57_best"], BLUE),
+            ("GDDR7\non chip", tab["gddr7"]["v58_best"], tab["gddr7"]["v57_best"], "#8fb8ea"),
             ("custom\nmemory", tab["custom_dram"]["v58_best"], tab["custom_dram"]["v57_best"], VIOLET)]
-    fig, ax = plt.subplots(figsize=(18.2, 8.4))
+    fig, ax = plt.subplots(figsize=(14.6, 6.74))   # r39: shown at 1170 px, text >= 24 px
     for i, (lab, v, old, col) in enumerate(rows):
         ax.bar(i, v, 0.62, color=col)
-        ax.text(i, min(v, old or 9) - 0.11, f"{v:.2f}", ha="center", fontsize=FS + 2, color="white", weight="bold")
+        ax.text(i, min(v, old or 9) - 0.11, f"{v:.2f}", ha="center", fontsize=FS + 2, color=INK if col == "#8fb8ea" else "white", weight="bold")   # r39: contrast on the light bar
         if old is not None:
             ax.plot([i - 0.3, i + 0.3], [old, old], color=INK, lw=4)
     ax.axhline(1.0, color=INK2, lw=2)
@@ -36,8 +36,8 @@ def main():
     ax.set_ylim(0, 1.2)
     ax.set_ylabel("tokens per four-year $\n(HGX B300 = 1)", fontsize=FS)
     ax.yaxis.grid(True)
-    ax.plot([1.6, 2.0], [1.13, 1.13], color=INK, lw=4)
-    ax.text(2.1, 1.13, "black tick: the same family's best when the objective has no draft tokens", va="center", fontsize=FS - 5, color=INK2)
+    ax.plot([2.6, 3.0], [1.13, 1.13], color=INK, lw=4)
+    ax.text(3.1, 1.13, "tick: family best with no drafts in the objective", va="center", fontsize=FS - 4, color=INK2)
     save(fig, "exp69_families")
 
 

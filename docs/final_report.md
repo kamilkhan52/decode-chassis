@@ -67,7 +67,7 @@ them (Section 3.2).
    tori (Section 7). HBM per chip entered the design space by hand, after an analysis of why small chips lose; the searches then
    confirmed it as the best shape found. They did not find a new kind of memory or system.
 3. **That shape's case is a pricing case, not an architectural one.** It is two full-size boxes, each with about half the B300's
-   throughput, sold at a merchant margin against one B300 carrying NVIDIA's. On grouped-query mixture-of-experts models it is
+   throughput, sold at the builder's margin of 0.5 (below a merchant's 0.6–0.75, experiment 67) against one B300 carrying NVIDIA's. On grouped-query mixture-of-experts models it is
    behind to about even per dollar as modelled. It moves clearly ahead only if its software matches the B300's best (1.2–1.5×).
    Cheaper memory alone is a weaker lever: at HBM4's 2H26 price it reaches 1.07–1.39, but that pairs a 2026 memory price with a
    chip that would ship in 2027–28. A seller's margin of at most 0.27 (chat) or 0.42 (coding) for the HBM4 design would also

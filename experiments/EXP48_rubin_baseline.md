@@ -80,3 +80,25 @@ EXP48 without drafts: HBM4 0.69 chat / 0.97 coding. Rubin's cut relative to the 
 standing against Rubin on coding is unchanged (0.97) and better on chat. **Reading by the rule: HBM4 coding at the primary
 reference stays ≥ 0.9 at mid, so Rubin is a cut, not a refutation.** Status: awaiting a fresh Opus review of why Rubin's draft gain
 is smaller (`results/EXP48/review_spec_2026-12-15.md`); not on the deck until it stands.
+
+### After the fresh review (2026-12-15 04:23 PT; `results/EXP48/review_spec_2026-12-15.md`, "stands with changes", applied)
+**Cause (replaces my prior's FLOP-per-byte reasoning):** with drafts Rubin becomes **capacity-bound**: its 250 GB fills with KV
+(batch 837 chat / 1,004 coding) at a 17–18 ms step, about 57 tok/s per user, leaving ~40 % of the time budget unused, while the
+B300 stays speed-bound (its 10.5 ms of fixed per-layer and all-to-all overhead is what drafts amortise; that floor is also why
+Rubin ÷ B300 without drafts, 2.97, exceeds the 2.4 bandwidth ratio). With unlimited capacity on both, Rubin gains more (2.43–2.76×
+against 1.90–2.15×), as the prior said. Layout search, the Rubin HW entry, the MTP toggling and the EXP57 draft basis were checked
+and are correct (B300 with drafts 91,083 / 54,461 tok/s = EXP57's).
+**Change applied:** Rubin usable HBM is now a band (250 / 268 / 288 GB) in `tools/exp48_rubin_spec.py` (reproduces the reviewer):
+
+| Rubin HBM (mid bandwidth, price, power) | Rubin ÷ B300 chat / coding | HBM4 ÷ Rubin primary | R1-uplift bound |
+|---|---|---|---|
+| 250 GB | 2.17 / 2.08 | 0.83 / 0.97 | 0.71 / 0.83 |
+| 268 GB | 2.34 / 2.15 | 0.77 / 0.93 | 0.66 / 0.80 |
+| 288 GB | 2.47 / 2.21 | 0.73 / 0.91 | 0.62 / 0.78 |
+
+Full band (162 combinations): HBM4 primary chat 0.48–1.03, coding 0.61–1.22. KV is sized at the maximum context for every
+sequence (project-wide practice; at the mean context Rubin ÷ B300 is 2.26 / 2.10, chassis ÷ Rubin 0.79 / 0.96).
+**Corrected reading:** drafts narrow Rubin's token lead over the B300 from about 2.9× to 2.1–2.5×, because Rubin's HBM fills
+before its per-user speed limit. HBM4 chassis ÷ Rubin per four-year $ (primary reference, mid inputs) **0.73–0.83 chat,
+0.91–0.97 coding**; against the B300 it was 0.97 / 1.08, so Rubin cuts the chassis's standing by about 10–25 % with speculation on
+both sides (36–39 % without). By the rule (coding ≥ 0.9 at mid) Rubin is a cut, not a refutation, narrowly.

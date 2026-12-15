@@ -53,8 +53,8 @@ def main(name="exp48_rubin_spec"):
               loc="upper right", fontsize=19, ncol=4, frameon=False, handlelength=1.2, columnspacing=1.0)
     fig.tight_layout()
     fig.subplots_adjust(bottom=0.24)
-    fig.text(0.07, 0.01, "drafts on both sides · whiskers: all 36 combinations of Rubin bandwidth, FP8 rate, price and power",
-             fontsize=21, color=INK2)
+    fig.text(0.07, 0.01, "drafts on both sides · bars at 250 GB · whiskers: 162 combinations of Rubin bandwidth, FP8, HBM 250–288 GB, price, power",
+             fontsize=20, color=INK2)
     save(fig, name, tight=False)
 
 

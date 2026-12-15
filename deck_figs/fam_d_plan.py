@@ -210,12 +210,12 @@ def fig_split_results():
             rows = [(-H, v["b300"], ORANGE, ORANGE, None),
                     (0.0, v["central"], BLUE, BLUE, f"{v['r_central']:.2f}×")]
             if split == "experts":
-                rows.append((H, S[i] * v["b300"], "white", RED, f"{S[i]:.2f}×"))
+                rows.append((H, S[i] * v["b300"], "white", RED, None))   # r40: red labels collided at 976 px; values in the lead
             for off, val, fc, ec, lab in rows:
                 ax.barh(i + off, val, height=H * 0.9, color=fc, edgecolor=ec, lw=2.6, zorder=3)
                 if lab:
                     xl = max(val, v["neteq"]) if off == 0.0 else val
-                    ax.text(xl + XL * 0.025, i + off, lab, va="center", ha="left", fontsize=24,
+                    ax.text(xl + XL * 0.05, i + off, lab, va="center", ha="left", fontsize=24,
                             color=RED if fc == "white" else INK, weight="bold", zorder=6)
             ax.plot([v["neteq"]], [i], marker="D", ms=13, mfc="white", mec=INK, mew=2.4, zorder=5, ls="")
         ax.set_title(title, fontsize=28, weight="bold", color=INK, loc="left", pad=8)

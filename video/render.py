@@ -34,6 +34,10 @@ def open_scene(page, sc, m):
     init = ""
     if m:
         init = f"window.CUES = {json.dumps(m['cues'])}; window.DUR = {m['dur']};"
+        ref = ROOT / "build" / "audio_ref" / f"{sc}.json"          # cues of the voice the scene was timed against
+        if ref.exists():
+            r = json.loads(ref.read_text())
+            init += f" window.CUES_REF = {json.dumps({'cues': r['cues'], 'dur': r['dur']})};"
     page.add_init_script(init)
     page.goto((ROOT / "scenes" / f"{sc}.html").as_uri())
     page.wait_for_function("window.sceneReady === true", timeout=60000)

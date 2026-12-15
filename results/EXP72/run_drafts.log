@@ -1,0 +1,16 @@
+exp21_now central 1.114 {'lpddr5x': 0.85, 'gddr7': 1.114, 'socamm2': 0.431} tp1 ep1 dp=False a1 d3 B=113
+exp21_now favourable 1.189 {'lpddr5x': 0.906, 'gddr7': 1.189, 'socamm2': 0.455} tp1 ep1 dp=False a1 d3 B=113
+exp21_now adversarial 0.489 {'lpddr5x': 0.391, 'gddr7': 0.489, 'socamm2': 0.23} tp1 ep1 dp=False a1 d3 B=113
+exp21_now central_neteq 0.468 {'lpddr5x': 0.365, 'gddr7': 0.468, 'socamm2': 0.216} tp1 ep1 dp=False a1 d3 B=113
+cpuless_cxl_box central 1.256 {'lpddr5x': 0.933, 'gddr7': 1.256, 'socamm2': 0.447} tp1 ep1 dp=False a1 d3 B=113
+cpuless_cxl_box favourable 1.319 {'lpddr5x': 0.996, 'gddr7': 1.319, 'socamm2': 0.471} tp1 ep1 dp=False a1 d3 B=113
+cpuless_cxl_box adversarial 0.542 {'lpddr5x': 0.425, 'gddr7': 0.542, 'socamm2': 0.238} tp1 ep1 dp=False a1 d3 B=113
+cpuless_cxl_box central_neteq 0.517 {'lpddr5x': 0.394, 'gddr7': 0.517, 'socamm2': 0.224} tp1 ep1 dp=False a1 d3 B=113
+cxl_attach central 1.383 {'lpddr5x': 1.08, 'gddr7': 1.383, 'socamm2': 0.507} tp1 ep1 dp=False a1 d3 B=113
+cxl_attach favourable 1.387 {'lpddr5x': 1.083, 'gddr7': 1.387, 'socamm2': 0.521} tp1 ep1 dp=False a1 d3 B=113
+cxl_attach adversarial 0.645 {'lpddr5x': 0.491, 'gddr7': 0.645, 'socamm2': 0.268} tp1 ep1 dp=False a1 d3 B=113
+cxl_attach central_neteq 0.652 {'lpddr5x': 0.49, 'gddr7': 0.652, 'socamm2': 0.267} tp1 ep1 dp=False a1 d3 B=113
+cxl_attach_review central 1.305 {'lpddr5x': 0.995, 'gddr7': 1.305, 'socamm2': 0.474} tp1 ep1 dp=False a1 d3 B=113
+cxl_attach_review favourable 1.34 {'lpddr5x': 1.038, 'gddr7': 1.34, 'socamm2': 0.491} tp1 ep1 dp=False a1 d3 B=113
+cxl_attach_review adversarial 0.595 {'lpddr5x': 0.46, 'gddr7': 0.595, 'socamm2': 0.256} tp1 ep1 dp=False a1 d3 B=113
+cxl_attach_review central_neteq 0.624 {'lpddr5x': 0.47, 'gddr7': 0.624, 'socamm2': 0.261} tp1 ep1 dp=False a1 d3 B=113

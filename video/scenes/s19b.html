@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../lib/video.css">
+<style>
+  .tag { font-size:30px; padding:2px 14px; }
+  .kick { position:absolute; left:110px; top:64px; font-size:34px; font-weight:600; color:var(--kicker); white-space:nowrap; }
+  .hl { position:absolute; left:110px; right:110px; top:112px; font-family:'Source Serif 4', serif; font-weight:600;
+        font-size:58px; line-height:1.12; color:var(--ink); white-space:nowrap; }
+  /* model tabs */
+  .tab { position:absolute; top:190px; height:46px; line-height:40px; font-size:30px; font-weight:600; padding:0 22px;
+         border-radius:999px; border:3px solid #c9c8bf; color:#6b6a64; white-space:nowrap; }
+  #tagModel { position:absolute; top:193px; left:1690px; }
+  /* legend and column heads */
+  #legend { position:absolute; left:110px; top:246px; font-size:30px; color:var(--body); white-space:nowrap; display:flex; align-items:center; }
+  #legend .it { display:inline-flex; align-items:center; margin-right:26px; }
+  #legend .sw { width:30px; height:24px; border-radius:3px; margin-right:9px; display:inline-block; }
+  .colh { position:absolute; top:292px; font-size:30px; font-weight:600; color:var(--ink); white-space:nowrap; }
+  /* board rows */
+  .row { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+  .lab { position:absolute; left:110px; width:310px; text-align:right; font-size:34px; font-weight:600; height:50px; line-height:50px; white-space:nowrap; }
+  .box { position:absolute; height:50px; background:#fff; border:2px solid #8a877d; }
+  .seg { position:absolute; height:50px; overflow:hidden; color:#fff; font-size:30px; font-weight:600; line-height:50px; text-align:center; white-space:nowrap; }
+  .seg.lt { color:var(--ink); }
+  .spl { position:absolute; z-index:2; height:50px; line-height:50px; font-size:30px; color:#6b6a64; white-space:nowrap; text-align:center; }
+  .ticks { position:absolute; height:50px; }
+  .eqr { position:absolute; left:1410px; height:50px; line-height:50px; font-size:30px; color:var(--ink); white-space:nowrap; }
+  #budget { position:absolute; top:326px; height:376px; width:0; border-left:4px dashed var(--red); }
+  .ax { position:absolute; top:702px; height:2px; background:#c3c2b7; }
+  .tk { position:absolute; top:708px; font-size:30px; color:var(--muted); transform:translateX(-50%); white-space:nowrap; }
+  /* bottom panel */
+  .line { position:absolute; left:110px; right:110px; top:770px; font-size:32px; font-weight:600; color:var(--ink); white-space:nowrap; }
+  .line .c { color:#a5682a; } .line .k { color:#6f7d1f; } .line .o { color:var(--orange); } .line .p { color:var(--hbm); }
+  .line .b { color:var(--blue); } .line .r { color:var(--red); } .line .g { color:#52514e; }
+  .pl { position:absolute; font-size:30px; color:var(--body); white-space:nowrap; height:40px; line-height:40px; }
+  .pb { position:absolute; height:40px; border-radius:3px; }
+  .eq { position:absolute; font-size:34px; color:var(--ink); white-space:nowrap; }
+  .eq .num { font-size:34px; }
+  .crd { position:absolute; top:826px; height:140px; background:#fff; border-radius:12px; box-shadow:0 2px 10px rgba(20,33,61,.08);
+         border-top:7px solid var(--blue); padding:8px 22px; font-size:30px; line-height:1.28; white-space:nowrap; }
+  .crd b { color:var(--ink); }
+  .hatchO { background:repeating-linear-gradient(135deg, rgba(235,104,52,.9) 0 5px, rgba(235,104,52,.18) 5px 13px); }
+  .gb { position:absolute; height:30px; border:2px solid #8a877d; border-radius:5px; background:#fff; }
+  .gf { position:absolute; left:0; top:0; height:100%; border-radius:3px; }
+  /* summary table */
+  #tbl { position:absolute; left:110px; top:214px; width:1700px; }
+  .tr { position:absolute; left:0; width:1700px; height:70px; }
+  .tr.band { background:#efeee8; }
+  .tc { position:absolute; top:0; height:70px; line-height:70px; font-size:32px; white-space:nowrap; padding-left:16px; color:var(--body); }
+  .tc .sw { display:inline-block; width:26px; height:26px; border-radius:4px; margin-right:12px; vertical-align:-3px; }
+  .tc .tag { line-height:normal; }
+  .hlbox { position:absolute; border:5px solid var(--orange); border-radius:10px; }
+</style></head>
+<body><div class="stage">
+  <div class="kick" id="k0">Bottleneck analysis · per output token at 35 tokens/s per user</div>
+  <div class="kick" id="k1">DeepSeek-R1 · 8k in / 1k out · why the B300 fits more users</div>
+  <div class="kick" id="k2">Qwen3-235B · coding, 5,836 in / 796 out · two different limits</div>
+  <div class="kick" id="k3">The original GDDR7 chassis · 32 small chips on a switch</div>
+  <div class="kick" id="k4">Llama-3.1-70B · chat, 2,151 in / 416 out · price decides</div>
+  <div class="kick" id="k5">Summary · what limits each system</div>
+
+  <div class="hl" id="h0">What limits each system's decode step?</div>
+  <div class="hl" id="h1">Every token gets a 28.6 ms time budget</div>
+  <div class="hl" id="h2">The time budget, not KV memory, caps users in 11 of 12 cases</div>
+  <div class="hl" id="h3">On R1, compute fills most of each user's time</div>
+  <div class="hl" id="h4">A B300 user costs 20.0 µs per token, ours 31.8 µs</div>
+  <div class="hl" id="h5">B300: modelled 29.3k → measured 45.3k tokens/s</div>
+  <div class="hl" id="h6">On Qwen3 the B300 reads KV; our chips read experts</div>
+  <div class="hl" id="h7">HBM4 9×7 fills its KV memory before its time budget</div>
+  <div class="hl" id="h8">The GDDR7 chassis loses on every model</div>
+  <div class="hl" id="h9">On Llama, compute fills the time: price decides</div>
+  <div class="hl" id="h10">B300 wins on compute or measured edge; we, on price</div>
+
+  <div id="board">
+    <div class="tab" id="tab0" style="left:110px">DeepSeek-R1 · 8k in</div>
+    <div class="tab" id="tab1" style="left:470px">Qwen3-235B · coding</div>
+    <div class="tab" id="tab2" style="left:850px">Llama-3.1-70B · chat</div>
+    <span class="tag model" id="tagModel">model</span>
+    <div id="legend">
+      <span class="it"><span class="sw" style="background:#52514e"></span>weight reads</span>
+      <span class="it"><span class="sw" style="background:#c9c8bf"></span>overheads (fixed, drafts)</span>
+      <span class="it"><span class="sw" style="background:#fff;border:2px solid #8a877d"></span>spare time</span>
+      <span class="it" style="margin-left:14px"><span class="sw" style="background:#8a9a2b"></span>KV reads</span>
+      <span class="it"><span class="sw" style="background:#a5682a"></span>compute</span>
+      <span class="it"><span class="sw" style="background:#e3c98f"></span>chip exchange</span>
+    </div>
+    <div class="colh" id="ch0" style="left:450px">shared + spare time (ms)</div>
+    <div class="colh" id="chB" style="left:880px;width:174px;text-align:right;color:#E34948">budget 28.6</div>
+    <div class="colh" id="ch1" style="left:1100px">time per user (µs)</div>
+    <div class="colh" id="ch2" style="left:1410px">spare ÷ per user = users</div>
+    <div id="rows"></div>
+    <div id="budget"></div>
+    <div class="ax" id="axL"></div><div class="ax" id="axM"></div>
+    <div id="tks"></div>
+  </div>
+
+  <!-- c1 -->
+  <div class="line" id="L1">Time budget per token, at 35 tokens/s for every user <span class="tag model">model</span></div>
+  <div class="eq" id="E1a" style="left:110px;top:836px">1,000 ms ÷ 35 tokens/s = <b class="num" id="n286" style="color:var(--red)">28.6 ms</b> per output token</div>
+  <div class="eq" id="E1b" style="left:110px;top:906px"><b>shared time</b> (once, for all users) + <b>spare time</b> (shared out among the users)</div>
+  <!-- c2 -->
+  <div class="line" id="L2">Users are added until one of two limits is hit; whichever comes first is the bottleneck</div>
+  <div class="crd" id="C2a" style="left:110px;width:820px;border-top-color:var(--red)">
+    <b>1 · Time budget runs out</b><br>users = spare time ÷ time per user<br><span id="C2aok" style="color:var(--orange);font-weight:600">B300 on R1: 16.7 ms ÷ 20.0 µs = 837 users</span></div>
+  <div class="crd" id="C2b" style="left:990px;width:820px;border-top-color:#8a9a2b">
+    <b>2 · KV memory fills</b><br>every user's KV cache needs memory<br>
+    <span id="C2bok" style="color:var(--muted)">B300 on R1: 837 of 4,400 users' worth</span></div>
+  <div class="gb" id="C2g" style="left:1610px;top:938px;width:170px"><div class="gf" id="C2gf" style="background:#8a9a2b"></div></div>
+  <!-- c3-c4 -->
+  <div class="line" id="L3">Cause: attention <span class="c">compute</span>; every user's attention runs on compute, and the B300 has more</div>
+  <div id="P3"></div><div id="P4"></div>
+  <!-- c5 -->
+  <div class="line" id="L5">tokens/s per box = users × 35 · the B300's measured edge is one our model cannot explain</div>
+  <div id="P5"></div>
+  <!-- c6-c7 -->
+  <div class="line" id="L6">Cause: <span class="o">B300</span> → KV reads · <span class="p">ours</span>: groups of 3 chips each read a third more expert weights, then exchange tokens</div>
+  <div class="line" id="L7"><span class="p">HBM4 9×7</span>: <span class="r">317 users per 3-chip copy fill its KV memory</span>; its spare time would allow 1,420</div>
+  <svg id="P6" class="fig" style="left:110px;top:822px" width="820" height="170" viewBox="0 0 820 170"></svg>
+  <div id="P6R"></div><div id="P7"></div>
+  <!-- c8 -->
+  <div class="line" id="L8">Cause: <span class="b">32 small chips</span> · weight reads or chip exchange use up the time budget</div>
+  <div id="P8"></div>
+  <!-- c9 -->
+  <div class="line" id="L9">Cause: checking drafts multiplies dense-layer work, so <span class="c">compute</span> dominates on the B300 and both HBM boxes</div>
+  <div id="P9"></div>
+  <!-- c10 -->
+  <div id="tbl"></div>
+
+  <div class="src" id="src">[model] results/BOTTLENECK/analysis.json (tools/bottleneck.py) · [sim] real-traffic replay EXP44, EXP47, EXP51 · [vendor spec] B300 36 PF · [estimate] Llama</div>
+  <div id="progress"></div>
+</div>
+<script src="../lib/anim.js"></script>
+<script>
+// Values copied from results/BOTTLENECK/analysis.json (cases r1, qwen3_coding, llama_chat): per system, ms per step of one model copy
+// seg = [weights, fixed, draft, kv, compute, exchange] (group = 0 in every case), acc = tokens accepted per step, users = users per box.
+// Per output token, as deck_figs/bottleneck.py: shared = (weights + fixed + draft) / acc; spare = 28.571429 − shared;
+// time per user (µs, box-wide) = (kv + compute + exchange) / acc / users × 1000; users = spare ÷ time per user unless KV-limited.
+const D = {"r1":{"b300":{"seg":[10.352579,9.033933,0.87011,5.249747,16.843637,6.460117],"acc":1.708354,"upr":836.952412,"reps":1,"users":836.952412,"kvfrac":0.190208,"kvlim":false,"tok":29293.334432,"cost":513158.0,"rt":null,"rs":null,"pf":null},"hbm3e":{"seg":[11.573871,9.225621,0.948903,3.334952,17.594603,6.132174],"acc":1.708354,"upr":498.474015,"reps":1,"users":498.474015,"kvfrac":0.156207,"kvlim":false,"tok":17446.590536,"cost":224692.55,"rt":0.660858,"rs":0.879947,"pf":22.1184},"hbm4":{"seg":[6.613641,9.225621,0.730116,1.93093,24.096412,6.213403],"acc":1.708354,"upr":505.076953,"reps":1,"users":505.076953,"kvfrac":0.194952,"kvlim":false,"tok":17677.693407,"cost":290686.08,"rt":0.585711,"rs":0.689185,"pf":19.3536},"gddr7":{"seg":[16.845433,10.785935,2.896528,4.809972,16.217787,11.590633],"acc":2.21012,"upr":299.560324,"reps":1,"users":299.560324,"kvfrac":0.161466,"kvlim":false,"tok":10484.611365,"cost":263751.06,"rt":0.468813,"rs":0.450498,"pf":19.84512}},"qw":{"b300":{"seg":[10.627569,10.494953,1.357034,19.150264,2.893603,11.476576],"acc":1.96,"upr":778.007394,"reps":2,"users":1556.014787,"kvfrac":0.703761,"kvlim":false,"tok":54460.517547,"cost":513158.0,"rt":null,"rs":null,"pf":null},"hbm3e":{"seg":[16.594994,10.652198,2.169893,13.657738,4.528221,14.568385],"acc":2.176,"upr":346.806354,"reps":3,"users":1040.419062,"kvfrac":0.828204,"kvlim":false,"tok":36414.667164,"cost":224692.55,"rt":0.952493,"rs":0.987892,"pf":22.1184},"hbm4":{"seg":[9.482853,10.652198,0.957578,7.138994,6.267417,9.994682],"acc":1.96,"upr":317.236632,"reps":3,"users":951.709895,"kvfrac":1.0,"kvlim":true,"tok":41923.923559,"cost":290686.08,"rt":0.924055,"rs":0.879143,"pf":19.3536},"gddr7":{"seg":[12.679102,10.501798,2.97681,10.505788,0.33234,19.004162],"acc":1.96,"upr":666.924891,"reps":1,"users":666.924891,"kvfrac":0.312998,"kvlim":false,"tok":23342.371229,"cost":263751.06,"rt":null,"rs":0.539476,"pf":19.84512}},"ll":{"b300":{"seg":[11.576257,3.067606,0.778787,14.305495,19.071855,0.0],"acc":1.708,"upr":225.578949,"reps":8,"users":1804.631591,"kvfrac":0.555961,"kvlim":false,"tok":63162.105684,"cost":513158.0,"rt":null,"rs":null,"pf":null},"hbm3e":{"seg":[13.89089,3.067606,0.826509,10.518595,20.4964,0.0],"acc":1.708,"upr":138.226553,"reps":9,"users":1244.038979,"kvfrac":0.56857,"kvlim":false,"tok":43541.36429,"cost":224692.55,"rt":1.652844,"rs":1.574374,"pf":22.1184},"hbm4":{"seg":[7.937652,3.067606,0.686579,5.975529,31.132634,0.0],"acc":1.708,"upr":137.419436,"reps":9,"users":1236.774927,"kvfrac":0.716642,"kvlim":false,"tok":43287.122493,"cost":290686.08,"rt":1.239627,"rs":1.209843,"pf":19.3536},"gddr7":{"seg":[29.633899,4.281699,3.008204,7.557199,4.786119,13.854707],"acc":2.209264,"upr":46.55174,"reps":16,"users":744.827838,"kvfrac":0.438514,"kvlim":false,"tok":26068.974342,"cost":263751.06,"rt":null,"rs":0.803016,"pf":19.84512}}};
+const META = {"budget_ms": 28.571429, "f_r1": 1.54578, "f_qwen": 1.325596};
+const BUD = META.budget_ms;
+const SYS = ['b300', 'hbm3e', 'hbm4', 'gddr7'];
+const SYSLAB = ['HGX B300', 'HBM3E 9×8', 'HBM4 9×7', 'GDDR7 32 chips'];
+const SYSCOL = ['#EB6834', '#A23B8C', '#c06aa9', '#2A78D6'];
+// five parts: 0 weight reads, 1 overheads | 2 KV reads, 3 compute, 4 chip exchange
+const PC = ['#52514e', '#c9c8bf', '#8a9a2b', '#a5682a', '#e3c98f'];
+const PN = ['weight reads', 'overheads', 'KV reads', 'compute', 'chip exchange'];
+const PLT = [false, true, false, false, true];
+const X0 = 450, PX = 21;          // left panel: ms per token (28.6 ms = 600 px)
+const X1 = 1100, UX = 5.6;        // middle panel: µs per user (50 µs = 280 px)
+const barTop = (i) => 340 + i * 100;
+const f1 = (x) => x.toFixed(1);
+const fmt = (x) => Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const k1 = (x) => (x / 1000).toFixed(1) + 'k';
+// per-token view of one system
+const tok = (s) => {
+  const a = s.acc, w = s.seg[0] / a, ov = (s.seg[1] + s.seg[2]) / a;
+  const pu = [3, 4, 5].map((k) => s.seg[k] / a / s.users * 1000);
+  const put = pu[0] + pu[1] + pu[2];
+  return {w, ov, shared: w + ov, spare: BUD - w - ov, pu, put, users: s.users, kvlim: s.kvlim, fill: s.users * put / 1000};
+};
+
+window.build = function (tl) {
+  const T = tl.T;
+  const E = (p) => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const K = (keys) => keys.map(([t, v]) => [T(t), v]);
+  const track = (keys, t, ease = E) => {
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++) {
+      if (t < keys[i][0]) { const [a, va] = keys[i - 1], [b, vb] = keys[i]; return va + (vb - va) * ease((t - a) / (b - a)); }
+    }
+    return keys[keys.length - 1][1];
+  };
+  const modelAt = (keys, t) => {
+    if (t <= keys[0][0]) return {a: keys[0][1], b: keys[0][1], w: 0};
+    for (let i = 1; i < keys.length; i++) {
+      if (t < keys[i][0]) { const [ta, ma] = keys[i - 1], [tb, mb] = keys[i]; return {a: ma, b: mb, w: ma === mb ? 0 : E((t - ta) / (tb - ta))}; }
+    }
+    const m = keys[keys.length - 1][1]; return {a: m, b: m, w: 0};
+  };
+  const lerp = (a, b, w) => a + (b - a) * w;
+
+  // ---------- kickers and headlines ----------
+  const swap = (sel, tin, tout, preset = 'fadeUp') => {
+    tl.add(sel, {preset, at: tin, dur: 0.7});
+    if (tout) tl.add(sel, {preset: 'fadeOut', at: tout, dur: 0.4, fill: 'forwards'});
+  };
+  swap('#k0', 0.1, 'c3', 'fadeRight'); swap('#k1', 'c3+0.2', 'c6', 'fadeRight'); swap('#k2', 'c6+0.2', 'c8', 'fadeRight');
+  swap('#k3', 'c8+0.2', 'c9', 'fadeRight'); swap('#k4', 'c9+0.2', 'c10', 'fadeRight'); swap('#k5', 'c10+0.2', null, 'fadeRight');
+  swap('#h0', 'c0', 'c1'); swap('#h1', 'c1+0.3', 'c2+6.0'); swap('#h2', 'c2+6.3', 'c3'); swap('#h3', 'c3+0.3', 'c4');
+  swap('#h4', 'c4+0.3', 'c5'); swap('#h5', 'c5+0.3', 'c6'); swap('#h6', 'c6+0.3', 'c7'); swap('#h7', 'c7+0.3', 'c8');
+  swap('#h8', 'c8+0.3', 'c9'); swap('#h9', 'c9+0.3', 'c10'); swap('#h10', 'c10+0.3', null);
+
+  // ---------- board rows ----------
+  const rowsEl = document.getElementById('rows');
+  const R = SYS.map((sys, i) => {
+    const row = document.createElement('div'); row.className = 'row'; rowsEl.appendChild(row);
+    const mk = (cls, css, html) => { const e = document.createElement('div'); e.className = cls; if (css) e.style.cssText = css; if (html) e.innerHTML = html; row.appendChild(e); return e; };
+    const y = barTop(i);
+    const lab = mk('lab', `top:${y}px;color:${SYSCOL[i]}`, SYSLAB[i]);
+    const box = mk('box origin-left', `top:${y}px;left:${X0}px;width:${BUD * PX}px`);
+    const spl = mk('spl', `top:${y}px`);
+    const sh = [0, 1].map((k) => mk('seg' + (PLT[k] ? ' lt' : ''), `top:${y}px;background:${PC[k]}`));
+    const fill = [2, 3, 4].map((k) => mk('seg', `top:${y + 3}px;height:44px;background:${PC[k]}`));
+    const ticks = mk('ticks', `top:${y + 3}px;height:44px`);
+    const mid = [2, 3, 4].map((k) => mk('seg', `top:${y}px;background:${PC[k]}`));
+    const eq = mk('eqr', `top:${y}px`);
+    return {sys, row, lab, box, spl, sh, fill, ticks, mid, eq};
+  });
+  R.forEach((r, i) => tl.add(r.lab, {preset: 'fadeRight', at: `c0+${0.5 + i * 0.35}`, dur: 0.6}));
+  // the empty 28.6 ms budget box of each row
+  [0, 1, 2].forEach((i) => tl.add(R[i].box, {preset: 'growX', at: `c1+${3.0 + i * 0.25}`, dur: 0.8}));
+  tl.add(R[3].box, {preset: 'growX', at: 'c8+0.2', dur: 0.6});
+
+  // schedules. sh: shared time grows in; pu: time-per-user bar grows in; u: users pack into the spare time
+  const MC = K([[0, 'r1'], ['c6+0.4', 'r1'], ['c6+1.8', 'qw'], ['c8+0.3', 'qw'], ['c8+1.3', 'r1'], ['c8+3.3', 'r1'], ['c8+4.3', 'qw'], ['c8+6.3', 'qw'], ['c8+7.3', 'll']]);
+  const DIM = [['c8+0.1', 1], ['c8+0.7', 0.2], ['c9+0.2', 0.2], ['c9+0.8', 1]];
+  const S = [
+    {model: MC, sh: K([[0, 0], ['c2+0.4', 0], ['c2+1.4', 1]]), pu: K([[0, 0], ['c2+1.8', 0], ['c2+2.6', 1]]),
+     u: K([[0, 0], ['c2+2.8', 0], ['c2+5.4', 1]]), op: K([[0, 1], ...DIM]),
+     focus: [['c3+1.0', 'c3+11.0', [3]], ['c6+2.4', 'c6+6.4', [2]], ['c9+0.8', 'c9+6.0', [3]]]},
+    {model: MC, sh: K([[0, 0], ['c3+0.5', 0], ['c3+1.2', 1]]), pu: K([[0, 0], ['c3+1.3', 0], ['c3+1.9', 1]]),
+     u: K([[0, 0], ['c3+2.0', 0], ['c3+3.8', 1]]), op: K([[0, 1], ...DIM]),
+     focus: [['c3+1.0', 'c3+11.0', [3]], ['c6+6.6', 'c6+13.8', [0, 4]], ['c9+0.8', 'c9+6.0', [3]]]},
+    {model: K([[0, 'r1'], ['c6+0.95', 'r1'], ['c6+1.0', 'qw'], ['c8+0.3', 'qw'], ['c8+1.3', 'r1'], ['c8+3.3', 'r1'], ['c8+4.3', 'qw'], ['c8+6.3', 'qw'], ['c8+7.3', 'll']]),
+     sh: K([[0, 0], ['c3+2.2', 0], ['c3+2.8', 1], ['c6+0.2', 1], ['c6+0.8', 0], ['c7+0.4', 0], ['c7+1.1', 1]]),
+     pu: K([[0, 0], ['c3+2.9', 0], ['c3+3.4', 1], ['c6+0.2', 1], ['c6+0.8', 0], ['c7+1.2', 0], ['c7+1.7', 1]]),
+     u: K([[0, 0], ['c3+3.5', 0], ['c3+4.8', 1], ['c6+0.2', 1], ['c6+0.8', 0], ['c7+1.9', 0], ['c7+4.6', 1]]),
+     op: K([[0, 1], ['c6+0.2', 1], ['c6+0.8', 0.35], ['c7+0.1', 0.35], ['c7+0.5', 1], ...DIM]),
+     focus: [['c3+1.0', 'c3+11.0', [3]], ['c9+0.8', 'c9+6.0', [3]]]},
+    {model: K([[0, 'r1'], ['c8+3.3', 'r1'], ['c8+4.3', 'qw'], ['c8+6.3', 'qw'], ['c8+7.3', 'll']]),
+     sh: K([[0, 0], ['c8+0.4', 0], ['c8+1.0', 1]]), pu: K([[0, 0], ['c8+1.0', 0], ['c8+1.4', 1]]),
+     u: K([[0, 0], ['c8+1.4', 0], ['c8+2.6', 1]]), op: K([[0, 1], ['c9+0.2', 1], ['c9+0.8', 0.3]]),
+     focus: [['c8+2.0', 'c8+3.2', [0]], ['c8+4.5', 'c8+6.2', [4]], ['c8+7.5', 'c8+9.4', [0]]]},
+  ];
+  S.forEach((s) => { s.focus = s.focus.map(([a, b, set]) => [T(a), T(b), set]); });
+
+  const blend = (sys, m) => {
+    const A = tok(D[m.a][sys]), B = tok(D[m.b][sys]), w = m.w, o = {};
+    ['w', 'ov', 'shared', 'spare', 'put', 'users', 'fill'].forEach((k) => { o[k] = lerp(A[k], B[k], w); });
+    o.pu = A.pu.map((v, k) => lerp(v, B.pu[k], w));
+    o.kvlimW = (A.kvlim ? 1 - w : 0) + (B.kvlim ? w : 0);
+    return o;
+  };
+
+  tl.fn(0, window.DUR, (p, t) => {
+    R.forEach((r, i) => {
+      const s = S[i], v = blend(r.sys, modelAt(s.model, t));
+      const sh = track(s.sh, t), pu = track(s.pu, t), u = track(s.u, t, (x) => x);
+      r.row.style.opacity = track(s.op, t);
+      let f = 0, set = [];
+      s.focus.forEach(([a, b, st]) => { const g = Math.min(clamp((t - a) / 0.4), clamp((b - t) / 0.4)); if (g > f) { f = g; set = st; } });
+      const fo = (k) => set.includes(k) ? 1 : 1 - 0.72 * f;
+      const ring = (k) => set.includes(k) && f > 0 ? `inset 0 0 0 ${3 * f}px rgba(20,33,61,${0.9 * f})` : 'none';
+      // shared time: weight reads, overheads
+      const shv = [v.w, v.ov]; let cum = 0;
+      r.sh.forEach((el, k) => {
+        const w = clamp(sh * v.shared - cum, 0, shv[k]); const wpx = w * PX;
+        el.style.left = (X0 + cum * PX) + 'px'; el.style.width = Math.max(0, wpx - (wpx > 3 ? 1.5 : 0)) + 'px';
+        el.style.display = wpx > 0.3 ? 'block' : 'none';
+        el.textContent = wpx >= 64 ? f1(w) : '';
+        el.style.opacity = fo(k); el.style.boxShadow = ring(k);
+        cum += shv[k];
+      });
+      // spare time label (under the users who fill it)
+      const sx = X0 + v.shared * PX;
+      r.spl.style.left = sx + 'px'; r.spl.style.width = (v.spare * PX) + 'px';
+      const unusedOn = v.kvlimW > 0.5 && u > 0.98;
+      if (unusedOn) {
+        r.spl.style.left = (sx + v.fill * PX) + 'px'; r.spl.style.width = ((v.spare - v.fill) * PX) + 'px';
+        r.spl.textContent = 'unused'; r.spl.style.color = '#E34948'; r.spl.style.opacity = clamp((u - 0.98) / 0.02);
+      } else {
+        r.spl.textContent = `spare ${f1(v.spare)} ms`; r.spl.style.color = '#6b6a64';
+        r.spl.style.opacity = (sh > 0.98 ? clamp((sh - 0.98) / 0.02) : 0) * (1 - clamp(u * 5));
+      }
+      // users pack into the spare time, each adding its time per user
+      const fillMs = u * v.fill; let c2 = 0;
+      r.fill.forEach((el, k) => {
+        const w = fillMs * v.pu[k] / v.put;
+        el.style.left = (sx + c2 * PX) + 'px'; el.style.width = Math.max(0, w * PX) + 'px';
+        el.style.display = w * PX > 0.3 ? 'block' : 'none';
+        el.style.opacity = fo(k + 2); el.style.boxShadow = ring(k + 2);
+        c2 += w;
+      });
+      const sp = 100 * v.put / 1000 * PX;        // one tick per 100 users
+      r.ticks.style.left = sx + 'px'; r.ticks.style.width = (fillMs * PX) + 'px';
+      r.ticks.style.background = `repeating-linear-gradient(90deg, transparent 0 ${sp - 3}px, rgba(255,255,255,.95) ${sp - 3}px ${sp}px)`;
+      // time per user (µs per token, box-wide)
+      let c3 = 0;
+      r.mid.forEach((el, k) => {
+        const w = Math.min(Math.max(0, pu * v.put - c3), v.pu[k]);
+        el.style.left = (X1 + c3 * UX) + 'px'; el.style.width = Math.max(0, w * UX - (w * UX > 3 ? 1 : 0)) + 'px';
+        el.style.display = w * UX > 0.3 ? 'block' : 'none';
+        el.style.opacity = fo(k + 2); el.style.boxShadow = ring(k + 2);
+        c3 += v.pu[k];
+      });
+      // spare ÷ per user = users, or KV memory full
+      const full = v.kvlimW > 0.5 && u > 0.995;
+      if (pu <= 0) r.eq.innerHTML = '';
+      else if (full) r.eq.innerHTML = `<span style="color:#E34948;font-weight:600">KV memory full: ${fmt(v.users)} users</span>`;
+      else r.eq.innerHTML = `${f1(v.spare)} ms ÷ ${f1(v.put)} µs = <b>${u > 0 ? fmt(u * v.users) : '?'}</b>`;
+    });
+  });
+
+  // ---------- axes, budget line, legend ----------
+  const tks = document.getElementById('tks');
+  const addTk = (x, txt, css) => { const e = document.createElement('div'); e.className = 'tk tkL'; e.style.left = x + 'px'; e.textContent = txt; if (css) e.style.cssText += css; tks.appendChild(e); return e; };
+  [0, 10, 20].forEach((v) => addTk(X0 + v * PX, v));
+  const tB = addTk(X0 + BUD * PX, '28.6', 'color:#E34948;font-weight:600');
+  [0, 10, 20, 30, 40, 50].forEach((v) => { const e = addTk(X1 + v * UX, v); e.className = 'tk tkM'; });
+  document.getElementById('axL').style.cssText += `left:${X0}px;width:${BUD * PX}px`;
+  document.getElementById('axM').style.cssText += `left:${X1}px;width:${50 * UX}px`;
+  document.getElementById('budget').style.left = (X0 + BUD * PX - 2) + 'px';
+  tl.add('#axL', {preset: 'wipeRight', at: 'c1+0.6', dur: 0.8})
+    .add('.tkL', {preset: 'fadeIn', at: 'c1+0.8', dur: 0.4, stagger: 0.15})
+    .add('#budget', {preset: 'wipeDown', at: 'c1+4.2', dur: 0.8, ease: 'inout'})
+    .add('#chB', {preset: 'fadeIn', at: 'c1+4.6', dur: 0.5})
+    .add('#budget', {kf: [{opacity: 1}, {opacity: 0.35}, {opacity: 1}], at: 'c1+5.4', dur: 0.8, fill: 'none'})
+    .add('#ch0', {preset: 'fadeIn', at: 'c1+1.0', dur: 0.5})
+    .add('#legend .it', {preset: 'pop', at: 'c2+0.4', dur: 0.4, ease: 'back', stagger: 0.25})
+    .add('#ch1', {preset: 'fadeIn', at: 'c2+1.7', dur: 0.5})
+    .add('#axM', {preset: 'wipeRight', at: 'c2+1.7', dur: 0.6})
+    .add('.tkM', {preset: 'fadeIn', at: 'c2+1.8', dur: 0.4, stagger: 0.08})
+    .add('#ch2', {preset: 'fadeIn', at: 'c2+2.6', dur: 0.5})
+    .add('#tagModel', {preset: 'pop', at: 'c0+1.8', dur: 0.5, ease: 'back'});
+  tl.add('#budget', {kf: [{borderLeftColor: '#E34948', borderLeftWidth: '4px'}, {borderLeftColor: '#E34948', borderLeftWidth: '9px'}, {borderLeftColor: '#E34948', borderLeftWidth: '4px'}], at: 'c2+5.3', dur: 0.8, fill: 'none'});
+
+  // ---------- model tabs ----------
+  const tabKeys = K([[0, -1], ['c2+0.2', 0], ['c6+0.2', 1], ['c8+0.3', 0], ['c8+3.3', 1], ['c8+6.3', 2]]);
+  const tabs = [0, 1, 2].map((k) => document.getElementById('tab' + k));
+  tl.add('.tab', {preset: 'fadeDown', at: 'c0+1.2', dur: 0.5, stagger: 0.2});
+  tl.fn(0, window.DUR, (p, t) => {
+    let act = -1, since = 0;
+    tabKeys.forEach(([tt, k]) => { if (t >= tt) { act = k; since = t - tt; } });
+    const a = clamp(since / 0.4);
+    tabs.forEach((el, k) => {
+      const on = k === act ? a : 0;
+      el.style.background = `rgba(20,33,61,${on})`;
+      el.style.color = on > 0.5 ? '#fff' : '#6b6a64';
+      el.style.borderColor = on > 0.5 ? '#14213D' : '#c9c8bf';
+      el.style.transform = `scale(${1 + 0.06 * Math.sin(Math.PI * clamp(since / 0.5)) * (k === act ? 1 : 0)})`;
+    });
+  });
+
+  // ---------- c1: the time budget ----------
+  tl.add('#L1', {preset: 'fadeUp', at: 'c1+0.3', dur: 0.6}).add('#L1', {preset: 'fadeOut', at: 'c2', dur: 0.4, fill: 'forwards'})
+    .add('#E1a', {preset: 'fadeRight', at: 'c1+1.4', dur: 0.6})
+    .count('#n286', {from: 0, to: BUD, dec: 1, post: ' ms', at: 'c1+2.2', dur: 1.4})
+    .add('#E1b', {preset: 'fadeRight', at: 'c1+5.2', dur: 0.6})
+    .add('#E1a, #E1b', {preset: 'fadeOut', at: 'c2', dur: 0.4, fill: 'forwards'});
+
+  // ---------- c2: two limits ----------
+  tl.add('#L2', {preset: 'fadeUp', at: 'c2+0.3', dur: 0.6}).add('#L2', {preset: 'fadeOut', at: 'c3', dur: 0.4, fill: 'forwards'})
+    .add('#C2a', {preset: 'fadeUp', at: 'c2+1.0', dur: 0.6})
+    .add('#C2b', {preset: 'fadeUp', at: 'c2+3.0', dur: 0.6})
+    .add('#C2g', {preset: 'fadeIn', at: 'c2+3.3', dur: 0.4})
+    .add('#C2aok', {preset: 'pop', at: 'c2+5.5', dur: 0.5, ease: 'back'})
+    .add('#C2bok', {preset: 'fadeIn', at: 'c2+6.3', dur: 0.5})
+    .add('#C2a', {kf: [{boxShadow: '0 2px 10px rgba(20,33,61,.08)'}, {boxShadow: '0 0 0 5px rgba(227,73,72,.75)'}], at: 'c2+6.6', dur: 0.5, fill: 'forwards'})
+    .add('#C2a, #C2b, #C2g', {preset: 'fadeOut', at: 'c3', dur: 0.4, fill: 'forwards'});
+  // KV memory gauge of the demo: fills with the users, stops at 19 %
+  const c2gf = document.getElementById('C2gf');
+  tl.fn('c2+2.8', 2.6, (p) => { c2gf.style.width = (170 * D.r1.b300.kvfrac * p - 4 * p) + 'px'; });
+
+  // ---------- c3: R1 cause, compute ----------
+  const P3 = document.getElementById('P3');
+  const pfRows = [['HGX B300', 36, '#EB6834', '36 PF FP8'], ['HBM3E 9×8', D.r1.hbm3e.pf, '#A23B8C', Math.round(D.r1.hbm3e.pf) + ' PF'], ['HBM4 9×7', D.r1.hbm4.pf, '#c06aa9', Math.round(D.r1.hbm4.pf) + ' PF']];
+  pfRows.forEach(([lab, v, c, txt], k) => {
+    const y = 826 + k * 54;
+    P3.insertAdjacentHTML('beforeend', `<div class="pl p3" style="left:110px;top:${y}px;width:200px;text-align:right;color:${c};font-weight:600">${lab}</div>
+      <div class="pb p3b origin-left" style="left:326px;top:${y}px;width:${v * 11}px;background:${c}"></div>
+      <div class="pl p3v" style="left:${338 + v * 11}px;top:${y}px;color:var(--ink);font-weight:600">${txt}${k === 0 ? ' <span class="tag vendor">vendor spec</span>' : ''}</div>`);
+  });
+  tl.add('#L3', {preset: 'fadeUp', at: 'c3+4.0', dur: 0.6}).add('#L3', {preset: 'fadeOut', at: 'c5', dur: 0.4, fill: 'forwards'});
+  const p3l = P3.querySelectorAll('.p3'), p3b = P3.querySelectorAll('.p3b'), p3v = P3.querySelectorAll('.p3v');
+  [5.4, 8.6, 9.7].forEach((dt, k) => {
+    tl.add(p3l[k], {preset: 'fadeRight', at: `c3+${dt}`, dur: 0.4})
+      .add(p3b[k], {preset: 'growX', at: `c3+${dt + 0.1}`, dur: 0.9})
+      .add(p3v[k], {preset: 'fadeLeft', at: `c3+${dt + 0.7}`, dur: 0.4});
+  });
+  tl.add('#P3', {preset: 'fadeOut', at: 'c5', dur: 0.4, fill: 'forwards'});
+
+  // ---------- c4: one user's time, and users = spare ÷ time per user ----------
+  const P4 = document.getElementById('P4');
+  const UB = 10;                              // px per µs for the magnified user
+  const oneUser = (sysK, lab, col, y, id) => {
+    const v = tok(D.r1[sysK]); let x = 1330, h = '';
+    v.pu.forEach((w, k) => { h += `<div class="pb" style="left:${x}px;top:${y}px;width:${w * UB - 2}px;background:${PC[k + 2]}"></div>`; x += w * UB; });
+    P4.insertAdjacentHTML('beforeend', `<div id="${id}" style="position:absolute;left:0;top:0">
+      <div class="pl" style="left:1180px;top:${y}px;color:${col};font-weight:600">${lab}</div>${h}
+      <div class="pl" style="left:${x + 12}px;top:${y}px;color:var(--ink);font-weight:700">${f1(v.put)} µs</div></div>`);
+  };
+  P4.insertAdjacentHTML('beforeend', `<div class="pl" id="u4h" style="left:1180px;top:826px;color:var(--muted)">one user's time, magnified</div>`);
+  oneUser('b300', 'B300', '#EB6834', 880, 'u4a');
+  oneUser('hbm3e', 'HBM3E', '#A23B8C', 934, 'u4b');
+  tl.add('#u4h', {preset: 'fadeIn', at: 'c4+0.3', dur: 0.4})
+    .add('#u4a', {preset: 'fadeRight', at: 'c4+0.5', dur: 0.7})
+    .add('#u4b', {preset: 'fadeRight', at: 'c4+1.6', dur: 0.7})
+    .add('#P4', {preset: 'fadeOut', at: 'c5', dur: 0.4, fill: 'forwards'});
+  // the users of each row light up as they are named
+  tl.add(R[1].eq, {preset: 'pulse', at: 'c4+3.6', dur: 0.8, fill: 'none'}).add(R[0].eq, {preset: 'pulse', at: 'c4+6.8', dur: 0.8, fill: 'none'});
+  tl.add(R[1].eq, {kf: [{backgroundColor: 'rgba(162,59,140,0)'}, {backgroundColor: 'rgba(162,59,140,.16)'}, {backgroundColor: 'rgba(162,59,140,0)'}], at: 'c4+3.4', dur: 2.6, fill: 'none'})
+    .add(R[0].eq, {kf: [{backgroundColor: 'rgba(235,104,52,0)'}, {backgroundColor: 'rgba(235,104,52,.18)'}, {backgroundColor: 'rgba(235,104,52,0)'}], at: 'c4+6.6', dur: 2.4, fill: 'none'});
+
+  // ---------- c5: tokens/s, modelled → measured ----------
+  const P5 = document.getElementById('P5');
+  const TS = 15.5 / 1000;
+  const b3 = D.r1.b300, ref = b3.tok * META.f_r1;
+  P5.innerHTML = `
+    <div class="pl" id="t5l0" style="left:110px;top:826px;width:310px;text-align:right;color:#EB6834;font-weight:600">HGX B300</div>
+    <div class="pb origin-left" id="t5b0" style="left:450px;top:826px;width:${b3.tok * TS}px;background:#EB6834;color:#fff;font-size:30px;font-weight:600;line-height:40px;padding-left:14px;white-space:nowrap">${k1(b3.tok)} modelled</div>
+    <div class="pb hatchO origin-left" id="t5x0" style="left:${450 + b3.tok * TS}px;top:826px;width:${(ref - b3.tok) * TS}px;border:2px solid #EB6834"></div>
+    <div class="pl" id="t5v0" style="left:${464 + ref * TS}px;top:826px;color:var(--ink);font-weight:600">→ ${k1(ref)} measured (×${META.f_r1.toFixed(2)}) <span class="tag measured">measured</span></div>
+    ${['hbm3e', 'hbm4'].map((k, j) => { const s = D.r1[k]; const y = 880 + j * 54; return `
+    <div class="pl t5l" style="left:110px;top:${y}px;width:310px;text-align:right;color:${SYSCOL[j + 1]};font-weight:600">${SYSLAB[j + 1]}</div>
+    <div class="pb origin-left t5b" style="left:450px;top:${y}px;width:${s.tok * TS}px;background:${SYSCOL[j + 1]};color:#fff;font-size:30px;font-weight:600;line-height:40px;padding-left:14px">${k1(s.tok)}</div>
+    <div class="pl t5v" style="left:${464 + s.tok * TS}px;top:${y}px;color:var(--ink)">${fmt(s.users)} users × 35 · <b>${s.rt.toFixed(2)}× per $</b> vs B300 <span class="tag sim">sim</span></div>`; }).join('')}`;
+  tl.add('#L5', {preset: 'fadeUp', at: 'c5+0.3', dur: 0.6}).add('#L5', {preset: 'fadeOut', at: 'c6', dur: 0.4, fill: 'forwards'})
+    .add('#t5l0', {preset: 'fadeRight', at: 'c5+0.6', dur: 0.4})
+    .add('#t5b0', {preset: 'growX', at: 'c5+0.8', dur: 1.1})
+    .add('.t5l', {preset: 'fadeRight', at: 'c5+1.6', dur: 0.4, stagger: 0.3})
+    .add('.t5b', {preset: 'growX', at: 'c5+1.8', dur: 0.9, stagger: 0.3})
+    .add('#t5x0', {preset: 'growX', at: 'c5+3.6', dur: 1.6, ease: 'inout'})
+    .add('#t5v0', {preset: 'fadeLeft', at: 'c5+5.0', dur: 0.5})
+    .add('.t5v', {preset: 'fadeLeft', at: 'c5+6.4', dur: 0.5, stagger: 0.4})
+    .add('#P5', {preset: 'fadeOut', at: 'c6', dur: 0.4, fill: 'forwards'})
+    .add(R[0].lab, {preset: 'pulse', at: 'c5+4.6', dur: 0.7, fill: 'none'});
+
+  // ---------- c6: Qwen3 cause, groups of chips ----------
+  tl.add('#L6', {preset: 'fadeUp', at: 'c6+2.0', dur: 0.6}).add('#L6', {preset: 'fadeOut', at: 'c7', dur: 0.4, fill: 'forwards'})
+    .add('#L7', {preset: 'fadeUp', at: 'c7+3.6', dur: 0.6}).add('#L7', {preset: 'fadeOut', at: 'c8', dur: 0.4, fill: 'forwards'});
+  const svg = document.getElementById('P6');
+  const NS = 'http://www.w3.org/2000/svg';
+  const add = (tag, attrs, txt) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (txt) e.textContent = txt; svg.appendChild(e); return e; };
+  add('text', {x: 0, y: 30, 'font-size': 30, fill: '#EB6834', 'font-weight': 600, id: 'g6t0'}, 'B300 · 2 copies × 4 GPUs');
+  add('text', {x: 410, y: 30, 'font-size': 30, fill: '#A23B8C', 'font-weight': 600, id: 'g6t1'}, 'ours · 3 copies × 3 chips');
+  [0, 1].forEach((g) => {
+    add('rect', {x: g * 150 - 6, y: 48, width: 118, height: 110, rx: 10, fill: 'none', stroke: '#EB6834', 'stroke-width': 3, 'stroke-dasharray': '7 6', class: 'g6b'});
+    for (let k = 0; k < 4; k++) add('rect', {x: g * 150 + (k % 2) * 56, y: 54 + Math.floor(k / 2) * 52, width: 50, height: 46, rx: 6, fill: '#EB6834', class: 'g6c0'});
+  });
+  const ourC = [];
+  [0, 1, 2].forEach((g) => {
+    add('rect', {x: 404, y: 46 + g * 39, width: 220, height: 37, rx: 8, fill: 'none', stroke: '#A23B8C', 'stroke-width': 3, 'stroke-dasharray': '7 6', class: 'g6b'});
+    for (let k = 0; k < 3; k++) ourC.push(add('rect', {x: 412 + k * 72, y: 50 + g * 39, width: 60, height: 29, rx: 5, fill: '#A23B8C', class: 'g6c1'}));
+  });
+  add('text', {x: 640, y: 86, 'font-size': 30, fill: '#2E3746', id: 'g6n1'}, 'experts over');
+  add('text', {x: 640, y: 124, 'font-size': 30, fill: '#2E3746', id: 'g6n2'}, '3 chips, not 4');
+  const pk = []; for (let k = 0; k < 6; k++) pk.push(add('circle', {r: 8, cx: 0, cy: 0, fill: '#e3c98f', stroke: '#8a6d2b', 'stroke-width': 2.5, opacity: 0}));
+  tl.add('#g6t0', {preset: 'fadeIn', at: 'c6+5.0', dur: 0.4})
+    .add('.g6c0', {preset: 'pop', at: 'c6+5.2', dur: 0.4, ease: 'back', stagger: 0.06})
+    .add('#g6t1', {preset: 'fadeIn', at: 'c6+6.6', dur: 0.4})
+    .add('.g6c1', {preset: 'pop', at: 'c6+6.8', dur: 0.4, ease: 'back', stagger: 0.07})
+    .add('.g6b', {preset: 'fadeIn', at: 'c6+7.8', dur: 0.6})
+    .add('#g6n1, #g6n2', {preset: 'fadeLeft', at: 'c6+8.6', dur: 0.5, stagger: 0.3})
+    .add('#P6', {preset: 'fadeOut', at: 'c7+3.4', dur: 0.4, fill: 'forwards'});
+  const tX = T('c6+10.6'), tW = T('c6+9.4'), tEnd = T('c7+3.4');
+  tl.fn(0, window.DUR, (p, t) => {
+    pk.forEach((c, k) => {
+      if (t < tX || t > tEnd) { c.setAttribute('opacity', 0); return; }
+      const g = k % 3, ph = ((t - tX) * 0.7 + k * 0.37) % 1, dir = k < 3 ? 1 : -1;
+      c.setAttribute('cx', 442 + (dir > 0 ? 0 : 144) + dir * ph * 144); c.setAttribute('cy', 64.5 + g * 39);
+      c.setAttribute('opacity', Math.min(1, (t - tX) / 0.4, ph * 6, (1 - ph) * 6));
+    });
+    const on = t > tW && t < tEnd;   // weight reads: each chip flashes dark grey as it reads its experts
+    ourC.forEach((c, k) => { const ph = ((t - tW) * 0.9 + k * 0.23) % 1; c.setAttribute('fill', on && ph < 0.18 ? '#52514e' : '#A23B8C'); });
+  });
+
+  // Qwen3 tokens/s with the borrowed B300 factor
+  const P6R = document.getElementById('P6R');
+  const TQ = 3.2 / 1000, q3 = D.qw.b300, qLo = q3.tok * META.f_qwen, qHi = q3.tok * META.f_r1;
+  const rng = (s) => `${s.rt.toFixed(2)}–${(s.rt * META.f_r1 / META.f_qwen).toFixed(2)}×`;
+  P6R.innerHTML = `
+    <div class="pl" id="q6h" style="left:990px;top:826px;color:var(--muted)">tokens/s per box · per $ vs B300 <span class="tag sim">sim</span></div>
+    <div class="pl" style="left:990px;top:872px;color:#EB6834;font-weight:600" id="q6l0">B300</div>
+    <div class="pb origin-left" id="q6b0" style="left:1120px;top:875px;height:34px;width:${q3.tok * TQ}px;background:#EB6834;color:#fff;font-size:30px;font-weight:600;line-height:34px;padding-left:10px">${k1(q3.tok)}</div>
+    <div class="pb hatchO origin-left" id="q6x0" style="left:${1120 + q3.tok * TQ}px;top:875px;height:34px;width:${(qHi - q3.tok) * TQ}px;border:2px dashed #EB6834;opacity:.85"></div>
+    <div class="pl" id="q6v0" style="left:${1130 + qHi * TQ}px;top:872px;color:var(--ink);font-weight:600">${Math.round(qLo / 1000)}–${Math.round(qHi / 1000)}k borrowed ×${META.f_qwen.toFixed(2)}–${META.f_r1.toFixed(2)}</div>
+    ${['hbm3e', 'hbm4'].map((k, j) => { const s = D.qw[k]; const y = 919 + j * 40; return `
+    <div class="pl q6l" style="left:990px;top:${y - 3}px;color:${SYSCOL[j + 1]};font-weight:600">${j ? 'HBM4' : 'HBM3E'}</div>
+    <div class="pb origin-left q6b" style="left:1120px;top:${y}px;height:34px;width:${s.tok * TQ}px;background:${SYSCOL[j + 1]}"></div>
+    <div class="pl q6v" style="left:${1130 + s.tok * TQ}px;top:${y - 3}px;color:var(--ink)">${k1(s.tok)} · <b>${rng(s)} per $</b></div>`; }).join('')}`;
+  tl.add('#q6h', {preset: 'fadeIn', at: 'c6+11.0', dur: 0.4})
+    .add('#q6l0', {preset: 'fadeRight', at: 'c6+11.2', dur: 0.4})
+    .add('#q6b0', {preset: 'growX', at: 'c6+11.3', dur: 0.8})
+    .add('.q6l', {preset: 'fadeRight', at: 'c6+11.6', dur: 0.4, stagger: 0.25})
+    .add('.q6b', {preset: 'growX', at: 'c6+11.7', dur: 0.8, stagger: 0.25})
+    .add('.q6v', {preset: 'fadeLeft', at: 'c6+12.5', dur: 0.4, stagger: 0.25})
+    .add('#q6x0', {preset: 'growX', at: 'c7+0.2', dur: 1.2, ease: 'inout'})
+    .add('#q6v0', {preset: 'fadeLeft', at: 'c7+1.2', dur: 0.5})
+    .add('#P6R', {preset: 'fadeOut', at: 'c8', dur: 0.4, fill: 'forwards'});
+
+  // c7: HBM4's KV memory per 3-chip copy fills; its spare time could hold more
+  const P7 = document.getElementById('P7');
+  const h4 = D.qw.hbm4, h4t = tok(h4), allow = h4t.spare / h4t.put * 1000;
+  P7.innerHTML = `
+    <div class="pl" id="p7h" style="left:110px;top:826px;color:var(--muted)">HBM4 9×7, one 3-chip copy</div>
+    <div class="pl" style="left:110px;top:874px;width:210px;color:var(--ink)" id="p7a">KV memory</div>
+    <div class="gb" id="p7g" style="left:330px;top:879px;width:300px"><div class="gf" id="p7gf" style="background:#8a9a2b"></div></div>
+    <div class="pl" id="p7gv" style="left:648px;top:874px;color:var(--ink);font-weight:700"></div>
+    <div class="pl" style="left:110px;top:926px;width:210px;color:var(--ink)" id="p7b">spare time</div>
+    <div class="gb" id="p7s" style="left:330px;top:931px;width:300px"><div class="gf" id="p7sf" style="background:#a5682a;opacity:.75"></div></div>
+    <div class="pl" id="p7sv" style="left:648px;top:926px;color:var(--ink)">room for ${fmt(allow / 3)}</div>`;
+  tl.add('#p7h, #p7a, #p7g, #p7gv, #p7b, #p7s, #p7sv', {preset: 'fadeIn', at: 'c7+3.5', dur: 0.4})
+    .add('#P7', {preset: 'fadeOut', at: 'c8', dur: 0.4, fill: 'forwards'});
+  const p7gf = document.getElementById('p7gf'), p7gv = document.getElementById('p7gv'), p7sf = document.getElementById('p7sf');
+  // both gauges fill with the users being packed in (c7+1.9 .. c7+4.6): memory hits 100 %, spare time only ~67 %
+  tl.fn('c7+1.9', 2.7, (p) => {
+    const n = p * h4.upr;
+    p7gf.style.width = (296 * p) + 'px';
+    p7gf.style.background = p > 0.995 ? '#E34948' : '#8a9a2b';
+    p7gv.textContent = p > 0.995 ? `full at ${fmt(h4.upr)} users` : `${fmt(n)} users`;
+    p7gv.style.color = p > 0.995 ? '#E34948' : '#14213D';
+    p7sf.style.width = (296 * n / (allow / 3)) + 'px';
+  });
+
+  // ---------- c8: GDDR7 on every model ----------
+  const P8 = document.getElementById('P8');
+  const g8 = [
+    ['DeepSeek-R1', D.r1.gddr7, 0, `weight reads ${f1(tok(D.r1.gddr7).w)} ms`, `<b>${D.r1.gddr7.rt.toFixed(2)}× per $</b> <span class="tag sim">sim</span>`],
+    ['Qwen3 coding', D.qw.gddr7, 4, `chip exchange ${f1(tok(D.qw.gddr7).pu[2])} µs per user`, `<b>${D.qw.gddr7.rs.toFixed(2)}–${(D.qw.gddr7.rs * META.f_r1 / META.f_qwen).toFixed(2)}× per $</b>, no replay`],
+    ['Llama chat', D.ll.gddr7, 0, `weight reads ${f1(tok(D.ll.gddr7).w)} ms: 2-chip copies`, `<b>${D.ll.gddr7.rs.toFixed(2)}× per $</b>, no replay`],
+  ];
+  g8.forEach(([m, s, k, what, pd], j) => {
+    const w = [520, 540, 560][j], x = [110, 660, 1230][j];
+    P8.insertAdjacentHTML('beforeend', `<div class="crd g8" style="left:${x}px;width:${w}px">
+      <b>${m}</b> · <span class="num">${fmt(s.users)}</span> users<br>
+      <span style="color:${k === 4 ? '#8a6d2b' : '#52514e'};font-weight:600">${what}</span><br>${pd}</div>`);
+  });
+  const g8e = P8.querySelectorAll('.g8');
+  tl.add('#L8', {preset: 'fadeUp', at: 'c8+0.5', dur: 0.6}).add('#L8', {preset: 'fadeOut', at: 'c9', dur: 0.4, fill: 'forwards'})
+    .add(g8e[0], {preset: 'fadeUp', at: 'c8+2.2', dur: 0.5})
+    .add(g8e[1], {preset: 'fadeUp', at: 'c8+4.8', dur: 0.5})
+    .add(g8e[2], {preset: 'fadeUp', at: 'c8+7.8', dur: 0.5})
+    .add('#P8', {preset: 'fadeOut', at: 'c9', dur: 0.4, fill: 'forwards'});
+
+  // ---------- c9: Llama, price decides ----------
+  const P9 = document.getElementById('P9');
+  const CS = 0.7 / 1000;
+  const cost = [['HGX B300', D.ll.b300.cost, '#EB6834'], ['HBM3E 9×8', D.ll.hbm3e.cost, '#A23B8C'], ['HBM4 9×7', D.ll.hbm4.cost, '#c06aa9']];
+  P9.innerHTML = cost.map(([l, c, col], j) => { const y = 826 + j * 54; return `
+    <div class="pl c9l" style="left:110px;top:${y}px;width:200px;text-align:right;color:${col};font-weight:600">${l}</div>
+    <div class="pb origin-left c9b" style="left:326px;top:${y}px;width:${c * CS}px;background:${col}"></div>
+    <div class="pl c9v" style="left:${338 + c * CS}px;top:${y}px;color:var(--ink);font-weight:600">$${Math.round(c / 1000)}k${j ? '' : ' four-year'}</div>`; }).join('') + `
+    <div class="pl" id="c9h" style="left:1000px;top:826px;color:var(--muted)">HBM3E 9×8, tokens per four-year $ (B300 = 1, grey)</div>
+    <div id="c9par" style="position:absolute;left:1298px;top:870px;height:58px;border-left:4px dashed #52514e"></div>
+    <div class="pb origin-left" id="c9bar" style="left:1000px;top:880px;width:${D.ll.hbm3e.rt * 300}px;background:rgba(162,59,140,.30);border:3px dashed #A23B8C"></div>
+    <div class="pl" id="c9v" style="left:${1012 + D.ll.hbm3e.rt * 300}px;top:880px;color:var(--ink);font-weight:700">${D.ll.hbm3e.rt.toFixed(2)}× <span class="tag est">estimate</span></div>
+    <div id="c9tk" style="position:absolute;left:${1000 + 1.01 * 300 + 2}px;top:870px;height:58px;border-left:5px dashed #EB6834"></div>
+    <div class="pl" id="c9tkl" style="left:1000px;top:938px;color:#EB6834;font-weight:600">1.01× if the B300 has R1's ×1.55 edge</div>`;
+  tl.add('#L9', {preset: 'fadeUp', at: 'c9+2.6', dur: 0.6})
+    .add('.c9l', {preset: 'fadeRight', at: 'c9+5.0', dur: 0.4, stagger: 0.2})
+    .add('.c9b', {preset: 'growX', at: 'c9+5.2', dur: 0.9, stagger: 0.25})
+    .add('.c9v', {preset: 'fadeLeft', at: 'c9+5.9', dur: 0.4, stagger: 0.25})
+    .add('#c9h', {preset: 'fadeIn', at: 'c9+6.6', dur: 0.4})
+    .add('#c9par', {preset: 'fadeIn', at: 'c9+6.8', dur: 0.4})
+    .add('#c9bar', {preset: 'growX', at: 'c9+7.0', dur: 1.0})
+    .add('#c9v', {preset: 'fadeLeft', at: 'c9+7.8', dur: 0.4})
+    .add('#c9tk', {preset: 'wipeDown', at: 'c9+9.0', dur: 0.5})
+    .add('#c9tkl', {preset: 'fadeUp', at: 'c9+9.3', dur: 0.5})
+    .add('#c9tk', {preset: 'pulse', at: 'c9+10.6', dur: 0.7, fill: 'none'})
+    .add('#L9, #P9', {preset: 'fadeOut', at: 'c10', dur: 0.4, fill: 'forwards'});
+
+  // ---------- c10: summary table ----------
+  tl.add('#board', {preset: 'fadeOut', at: 'c10', dur: 0.5, fill: 'forwards'});
+  const tb = document.getElementById('tbl');
+  const CX = [0, 300, 770, 1240], CW = [300, 470, 470, 460];
+  const cellOf = (m, sys) => {
+    const s = D[m][sys];
+    if (s.kvlim) return `<span style="color:#E34948;font-weight:600"><span class="num">${fmt(s.users)}</span> · KV memory full</span>`;
+    // largest part of the step (as analysis.json "dominant"), in the five-part naming
+    const parts = [s.seg[0], s.seg[1] + s.seg[2], s.seg[3], s.seg[4], s.seg[5]];
+    let k = 0; parts.forEach((v, j) => { if (v > parts[k]) k = j; });
+    return `<span class="sw" style="background:${PC[k]}"></span><span class="num">${fmt(s.users)}</span> · ${PN[k]}`;
+  };
+  const rowsT = [
+    ['<span style="color:var(--muted);font-weight:500">users · largest part</span>', '<b>DeepSeek-R1</b>', '<b>Qwen3 coding</b>', '<b>Llama chat</b>'],
+    ...SYS.map((sys, i) => [`<span style="color:${SYSCOL[i]};font-weight:600">${SYSLAB[i]}</span>`, cellOf('r1', sys), cellOf('qw', sys), cellOf('ll', sys)]),
+    ['<b>Best per $</b>', `<b class="num">${D.r1.hbm3e.rt.toFixed(2)}×</b> HBM3E <span class="tag sim">sim</span>`, `<b class="num">${rng(D.qw.hbm3e)}</b> HBM3E`, `<b class="num">${D.ll.hbm3e.rt.toFixed(2)}×</b> HBM3E <span class="tag est">estimate</span>`],
+    ['<b style="color:#EB6834">B300 edge</b>', '36 PF + measured ×1.55', `borrowed ×${META.f_qwen.toFixed(2)}–${META.f_r1.toFixed(2)}`, 'none known; 1.01× if ×1.55'],
+  ];
+  rowsT.forEach((r, j) => {
+    const y = j === 0 ? 0 : 6 + j * 74;
+    tb.insertAdjacentHTML('beforeend', `<div class="tr${j > 0 && j % 2 === 0 ? ' band' : ''}" id="tr${j}" style="top:${y}px;${j === 0 ? 'border-bottom:3px solid #14213D' : ''}">
+      ${r.map((c, k) => `<div class="tc" style="left:${CX[k]}px;width:${CW[k]}px">${c}</div>`).join('')}</div>`);
+  });
+  tb.insertAdjacentHTML('beforeend', `<div class="pl" id="tnote" style="left:0;top:${6 + 7 * 74 + 14}px;color:var(--muted)">Every case is capped by the time budget except the one in red, where KV memory fills first.</div>
+    <div class="hlbox" id="hb0" style="left:${CX[1] - 4}px;top:${6 + 74 - 4}px;width:${CW[1] + 4}px;height:78px"></div>
+    <div class="hlbox" id="hb1" style="left:${CX[1] - 4}px;top:${6 + 6 * 74 - 4}px;width:${CX[3] - CX[1] + 4}px;height:78px"></div>
+    <div class="hlbox" id="hb2" style="left:${CX[3] - 4}px;top:${6 + 5 * 74 - 4}px;width:${CW[3] + 8}px;height:78px;border-color:#A23B8C"></div>`);
+  tl.add('#tr0', {preset: 'fadeDown', at: 'c10+0.4', dur: 0.5});
+  for (let j = 1; j < rowsT.length; j++) tl.add('#tr' + j, {preset: 'fadeRight', at: `c10+${0.6 + j * 0.5}`, dur: 0.5});
+  tb.insertAdjacentHTML('beforeend', `<div class="pl" id="tclose" style="left:0;top:${6 + 7 * 74 + 90}px;font-size:34px;color:var(--ink);font-weight:600;height:auto;line-height:1.35">
+    <span style="color:#EB6834">B300 wins</span> where its extra compute or its measured edge counts (R1, Qwen3);<br>
+    <span style="color:#A23B8C">the chassis keeps up</span> only where price is the difference (Llama, an estimate).</div>`);
+  tl.add('#tclose', {preset: 'fadeUp', at: 'c10+6.2', dur: 0.6});
+  tl.add('#tnote', {preset: 'fadeIn', at: 'c10+4.4', dur: 0.5})
+    .add('#hb0', {preset: 'pop', at: 'c10+4.3', dur: 0.5, ease: 'back'})
+    .add('#hb1', {preset: 'pop', at: 'c10+5.6', dur: 0.5, ease: 'back'})
+    .add('#hb2', {preset: 'pop', at: 'c10+7.6', dur: 0.5, ease: 'back'});
+};
+if (!window.CUES.length) { window.CUES = [0.6, 3.55, 11.7, 20.9, 32.6, 41.75, 50.35, 64.45, 71.8, 81.2, 93.35]; window.DUR = 104.2; }
+</script>
+</body></html>

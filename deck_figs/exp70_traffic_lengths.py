@@ -10,7 +10,7 @@ import json
 
 from style import BLUE, HBM, HBM_L, INK, INK2, MUTED, ORANGE, ORANGE_L, RES, apply, plt, save
 
-FS = 26
+FS = 30   # r39: shown ~1025 px wide
 SYS = [("b300", "b300_table", "HGX\nB300", ORANGE, ORANGE_L),
        ("hbm3e_torus9_330", "hbm3e_torus9", "HBM3E\n9 chips", HBM, HBM_L),
        ("hbm3e_mesh8_330", "hbm3e_mesh8", "HBM3E\n8 chips", HBM, HBM_L),
@@ -45,10 +45,10 @@ def main():
         ax.set_title(title, fontsize=FS, color=INK, pad=14)
         ax.set_ylim(0, 108)   # r39 visual: zero baseline
         ax.yaxis.grid(True)
-    axes[0].set_ylabel("goodput kept with real request\nlengths (% of mean-length goodput)", fontsize=FS)
+    axes[0].set_ylabel("goodput kept at real lengths\n(% of mean-length goodput)", fontsize=FS - 2)
     h = [plt.Rectangle((0, 0), 1, 1, fc="#e6e5df", ec=INK2, lw=2), plt.Rectangle((0, 0), 1, 1, fc=INK2),
          plt.Line2D([0], [0], color=INK, lw=4)]
-    fig.legend(h, ["replay, no drafts in the table", "replay, drafts in the table", "predicted from lengths"],
+    fig.legend(h, ["replay, no drafts in the table", "replay, with drafts", "predicted from lengths"],
                loc="lower center", ncol=3, fontsize=FS - 3, handlelength=1.2, columnspacing=1.0, frameon=False, bbox_to_anchor=(0.5, -0.005))
     # r39: the footnote (B300 coding capacity-bound; HBM4 pale bar = seed design) moved to the slide lead, legible there
     fig.tight_layout(rect=(0, 0.07, 1, 1))

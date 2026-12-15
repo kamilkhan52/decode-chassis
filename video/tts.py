@@ -10,6 +10,7 @@ pronunciation matters (e.g. "zero point six six times").
 Run: .venv/bin/python tts.py [scene ...]   (default: every narration file; skips scenes whose text is unchanged)
 """
 import hashlib
+import os
 import json
 import re
 import sys
@@ -19,7 +20,8 @@ import numpy as np
 import soundfile as sf
 
 ROOT = Path(__file__).resolve().parent
-NARR, OUT = ROOT / "narration", ROOT / "build" / "audio"
+NARR = ROOT / "narration"
+OUT = Path(os.environ["TTS_OUT"]) if os.environ.get("TTS_OUT") else ROOT / "build" / "audio"
 import os
 ENGINE = os.environ.get("TTS_ENGINE", "openrouter")      # "openrouter" (cloud, default since 13 Dec) or "kokoro" (local)
 OR_MODEL, OR_VOICE = "openai/gpt-audio", "marin"

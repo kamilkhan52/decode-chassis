@@ -1,0 +1,54 @@
+{
+ "model": "llama31_70b",
+ "isl": 8192,
+ "u": 35,
+ "setting": "central",
+ "b300": {
+  "tok_s": 35998.22258009094,
+  "per_4yr_usd": 0.07015036807394787,
+  "per_kw": 2571.301612863638,
+  "layout": "tp1 ep1 dp=False a1 d3 B=113",
+  "kv_limited": true,
+  "ms": {
+   "nonexpert": 30.709515500199334,
+   "expert": 0.0,
+   "attn": 26.444360207516702,
+   "comm": 0.0,
+   "fixed": 4.562608392477513,
+   "draft": 2.6843773663688704
+  },
+  "batch": 113.01544799804688,
+  "tp": 1
+ },
+ "best": {
+  "tok_s": 63170.03429113585,
+  "S": 1750.5407197065113,
+  "tpot_ms": 27.71156829896087,
+  "mode": "pingpong",
+  "absorb_on_chassis": false,
+  "gpu_layout": "tp1 ep1 dp=False a1",
+  "draft": 2,
+  "cap_limited": true,
+  "gpu_ms": 51.66091328372108,
+  "net_ms": 24.455059636488212,
+  "chassis_ms": 33.96711058994726,
+  "N": 1,
+  "links": 8,
+  "cost4_usd": 808471.9554542049,
+  "kw": 27.381248,
+  "per_4yr_usd": 0.07813509654227463,
+  "per_kw": 2307.0546050762864,
+  "design": "64 chips x 16 gddr7 units of 3 GB, 120 FLOP/B, 4 lanes",
+  "mem": "gddr7",
+  "chassis_price_usd": 175044.23679820495,
+  "chassis_kw": 12.901247999999999
+ },
+ "ratio_4yr": 1.1138230445193074,
+ "ratio_kw": 0.8972322008179111,
+ "ratio_tok_s": 1.7548098145843587,
+ "by_mem": {
+  "lpddr5x": 0.85,
+  "gddr7": 1.114,
+  "socamm2": 0.431
+ }
+}

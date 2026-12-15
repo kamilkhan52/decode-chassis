@@ -335,18 +335,18 @@ window.build = function (tl) {
   tl.add('#rbg2, #rbg3', { kf: [{ fill: '#ffffff' }, { fill: '#f8d3d2' }], at: 'c8+4.8', dur: 0.6, fill: 'forwards' });
   // Chiplet Actuary and the link checker (c9)
   focus(4, 'c9', 2.6);
-  focus(5, 'c9+2.6', 3.6);
+  focus(5, 'c9+2.3', 3.6);
   tl.add('#r4', { preset: 'growX', at: 'c9+0.5', dur: 0.7 })
     .add('#gt4', { preset: 'fadeRight', at: 'c9+0.9', dur: 0.4 })
     .add('#s4', { kf: stampKf, at: 'c9+1.6', dur: 0.35 })
-    .add('#bd5', { preset: 'growX', at: 'c9+2.6', dur: 0.5 })
-    .add('#r5', { preset: 'fadeIn', at: 'c9+2.8', dur: 0.3 })
-    .add('#gt5a', { preset: 'fadeIn', at: 'c9+2.9', dur: 0.4 })
-    .add('#gt5a', { preset: 'fadeOut', at: 'c9+4.1', dur: 0.4, fill: 'forwards' })
-    .add('#gt5b', { preset: 'fadeIn', at: 'c9+4.7', dur: 0.4 })
-    .add('#s5', { kf: stampKf, at: 'c9+5.0', dur: 0.35 });
+    .add('#bd5', { preset: 'growX', at: 'c9+2.3', dur: 0.5 })
+    .add('#r5', { preset: 'fadeIn', at: 'c9+2.5', dur: 0.3 })
+    .add('#gt5a', { preset: 'fadeIn', at: 'c9+2.6', dur: 0.4 })
+    .add('#gt5a', { preset: 'fadeOut', at: 'c9+3.4', dur: 0.4, fill: 'forwards' })
+    .add('#gt5b', { preset: 'fadeIn', at: 'c9+4.0', dur: 0.4 })
+    .add('#s5', { kf: stampKf, at: 'c9+4.3', dur: 0.35 });
   // the raw 1.6-2.1 dB error slides to the corrected 0.17 dB mean and turns green
-  tl.fn('c9+3.9', 0.9, (p) => {
+  tl.fn('c9+3.2', 0.9, (p) => {
     const e = 1 - Math.pow(1 - p, 3), r = document.getElementById('r5'), DB = 240;
     const a = 1.6 + (0.13 - 1.6) * e, w = 0.5 + (0.08 - 0.5) * e;   // 0.13-0.21 dB band around 0.17
     r.setAttribute('x', 900 + a * DB); r.setAttribute('width', w * DB);

@@ -18,9 +18,17 @@
     if (typeof at === 'number') return at;
     const m = /^c(\d+)([+-][\d.]+)?$/.exec(String(at).trim());
     if (!m) throw new Error('bad time ' + at);
-    const c = window.CUES[+m[1]];
-    if (c === undefined) throw new Error('no cue ' + m[1] + ' (have ' + window.CUES.length + ')');
-    return c + (m[2] ? parseFloat(m[2]) : 0);
+    const n = +m[1], c = window.CUES[n];
+    if (c === undefined) throw new Error('no cue ' + n + ' (have ' + window.CUES.length + ')');
+    let off = m[2] ? parseFloat(m[2]) : 0;
+    // Scenes were timed against a reference narration (window.CUES_REF, the earlier voice). A positive offset inside
+    // line n is stretched by that line's length ratio (new / reference), so beats keep their place within the sentence.
+    const R = window.CUES_REF;
+    if (R && R.cues && R.cues.length === window.CUES.length && off > 0) {
+      const len = (cs, d, i) => (i + 1 < cs.length ? cs[i + 1] : d) - cs[i];
+      off *= len(window.CUES, window.DUR, n) / len(R.cues, R.dur, n);
+    }
+    return c + off;
   }
   const els = (sel) => (typeof sel === 'string' ? Array.from(document.querySelectorAll(sel)) : (sel.length !== undefined ? Array.from(sel) : [sel]));
 

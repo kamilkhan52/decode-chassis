@@ -1,0 +1,234 @@
+{
+ "exp21_now": {
+  "central": {
+   "ratio_4yr": 1.1138230445193074,
+   "by_mem": {
+    "lpddr5x": 0.85,
+    "gddr7": 1.114,
+    "socamm2": 0.431
+   },
+   "N": 1,
+   "design": "64 chips x 16 gddr7 units of 3 GB, 120 FLOP/B, 4 lanes",
+   "draft": 2,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  },
+  "favourable": {
+   "ratio_4yr": 1.1890175971430106,
+   "by_mem": {
+    "lpddr5x": 0.906,
+    "gddr7": 1.189,
+    "socamm2": 0.455
+   },
+   "N": 1,
+   "design": "64 chips x 16 gddr7 units of 3 GB, 120 FLOP/B, 4 lanes",
+   "draft": 2,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  },
+  "adversarial": {
+   "ratio_4yr": 0.4891134892595477,
+   "by_mem": {
+    "lpddr5x": 0.391,
+    "gddr7": 0.489,
+    "socamm2": 0.23
+   },
+   "N": 1,
+   "design": "48 chips x 16 gddr7 units of 2 GB, 250 FLOP/B, 4 lanes",
+   "draft": 2,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  },
+  "central_neteq": {
+   "ratio_4yr": 0.4682317205289255,
+   "by_mem": {
+    "lpddr5x": 0.365,
+    "gddr7": 0.468,
+    "socamm2": 0.216
+   },
+   "N": 1,
+   "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+   "draft": 1,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  }
+ },
+ "cpuless_cxl_box": {
+  "central": {
+   "ratio_4yr": 1.256133230723437,
+   "by_mem": {
+    "lpddr5x": 0.933,
+    "gddr7": 1.256,
+    "socamm2": 0.447
+   },
+   "N": 1,
+   "design": "96 chips x 12 gddr7 units of 3 GB, 120 FLOP/B, 4 lanes",
+   "draft": 2,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  },
+  "favourable": {
+   "ratio_4yr": 1.3190979285701074,
+   "by_mem": {
+    "lpddr5x": 0.996,
+    "gddr7": 1.319,
+    "socamm2": 0.471
+   },
+   "N": 2,
+   "design": "64 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+   "draft": 1,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  },
+  "adversarial": {
+   "ratio_4yr": 0.5420548080426371,
+   "by_mem": {
+    "lpddr5x": 0.425,
+    "gddr7": 0.542,
+    "socamm2": 0.238
+   },
+   "N": 2,
+   "design": "48 chips x 12 gddr7 units of 2 GB, 250 FLOP/B, 4 lanes",
+   "draft": 2,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  },
+  "central_neteq": {
+   "ratio_4yr": 0.5172477007648147,
+   "by_mem": {
+    "lpddr5x": 0.394,
+    "gddr7": 0.517,
+    "socamm2": 0.224
+   },
+   "N": 1,
+   "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+   "draft": 1,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  }
+ },
+ "cxl_attach": {
+  "central": {
+   "ratio_4yr": 1.3828115841898154,
+   "by_mem": {
+    "lpddr5x": 1.08,
+    "gddr7": 1.383,
+    "socamm2": 0.507
+   },
+   "N": 2,
+   "design": "64 chips x 12 gddr7 units of 3 GB, 60 FLOP/B, 4 lanes",
+   "draft": 1,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  },
+  "favourable": {
+   "ratio_4yr": 1.3869028846196918,
+   "by_mem": {
+    "lpddr5x": 1.083,
+    "gddr7": 1.387,
+    "socamm2": 0.521
+   },
+   "N": 2,
+   "design": "64 chips x 12 gddr7 units of 3 GB, 60 FLOP/B, 4 lanes",
+   "draft": 1,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  },
+  "adversarial": {
+   "ratio_4yr": 0.6451802960332832,
+   "by_mem": {
+    "lpddr5x": 0.491,
+    "gddr7": 0.645,
+    "socamm2": 0.268
+   },
+   "N": 2,
+   "design": "64 chips x 12 gddr7 units of 2 GB, 120 FLOP/B, 4 lanes",
+   "draft": 1,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  },
+  "central_neteq": {
+   "ratio_4yr": 0.652296621754649,
+   "by_mem": {
+    "lpddr5x": 0.49,
+    "gddr7": 0.652,
+    "socamm2": 0.267
+   },
+   "N": 1,
+   "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+   "draft": 1,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  }
+ },
+ "cxl_attach_review": {
+  "central": {
+   "ratio_4yr": 1.3048934975594995,
+   "by_mem": {
+    "lpddr5x": 0.995,
+    "gddr7": 1.305,
+    "socamm2": 0.474
+   },
+   "N": 2,
+   "design": "64 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+   "draft": 1,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  },
+  "favourable": {
+   "ratio_4yr": 1.3402974545452724,
+   "by_mem": {
+    "lpddr5x": 1.038,
+    "gddr7": 1.34,
+    "socamm2": 0.491
+   },
+   "N": 2,
+   "design": "64 chips x 12 gddr7 units of 3 GB, 60 FLOP/B, 4 lanes",
+   "draft": 1,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  },
+  "adversarial": {
+   "ratio_4yr": 0.5950210095202906,
+   "by_mem": {
+    "lpddr5x": 0.46,
+    "gddr7": 0.595,
+    "socamm2": 0.256
+   },
+   "N": 1,
+   "design": "96 chips x 12 gddr7 units of 2 GB, 120 FLOP/B, 4 lanes",
+   "draft": 1,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  },
+  "central_neteq": {
+   "ratio_4yr": 0.6237537865295784,
+   "by_mem": {
+    "lpddr5x": 0.47,
+    "gddr7": 0.624,
+    "socamm2": 0.261
+   },
+   "N": 1,
+   "design": "96 chips x 12 gddr7 units of 2 GB, 60 FLOP/B, 4 lanes",
+   "draft": 1,
+   "b300": "tp1 ep1 dp=False a1 d3 B=113",
+   "b300_tok_s": 35998.22258009094,
+   "b300_kv_limited": true
+  }
+ }
+}

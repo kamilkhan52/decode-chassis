@@ -1,0 +1,7 @@
+{
+ "eta_attn": 0.6531849008892754,
+ "matched": true,
+ "model_tok_s": 45281.053958270306,
+ "measured_tok_s": 45281.05394691881,
+ "fitted_eta_attn": 0.3184757762166789
+}

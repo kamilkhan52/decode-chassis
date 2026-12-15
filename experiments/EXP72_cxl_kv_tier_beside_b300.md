@@ -88,3 +88,37 @@ the network check (V3.2 128k 0.75–0.78, the rest ≤ 0.69). What the result re
    "V3.2 128k the only case ≥ 1.10 centrally" failed (R1 and Llama also); "central_neteq < 1.0 everywhere" failed for Llama.
 **Next:** before this enters the answer, (i) a fresh adversarial review; (ii) harden like EXP22 (imbalance, serial timing,
 port count, B300 with a lean host); (iii) drafts in the split model for Llama at α 0.708.
+
+## After the fresh review (2026-12-15 03:30 PT; fresh Fable 5.2, `results/EXP72/review_2026-12-15.md`): does not stand as "supports"
+The arithmetic stands (the reviewer reproduces 1.214 / 1.089 exactly) and the rule is met literally on the preregistered
+basis, but the deciding leg (network at the GPU's own efficiency) fails under every realistic correction. **Verdict, replacing
+"supports": rule met literally on the no-draft basis; refuted on the project's current basis (drafts on both sides); in between
+overall, decided by attained link efficiency and overlap, on a server that does not exist.** Reviewer checks [model]:
+1. **Drafts on both sides (EAGLE-style head, α 0.708, the deck's Llama basis), which the split model already supports
+   (EXP53's switch):** the B300 alone rises to 36.0k tok/s (TP1, depth 3, KV-limited); the split gives A2 1.38 / **0.65**,
+   A3 1.30 / 0.62, A1 1.26 / 0.52. Each verified token adds its own query and output to every crossing, while the B300 alone
+   reads its KV once per step for 2–2.6 accepted tokens. "Not known" in item 4 is withdrawn. Own rerun: `tools/exp72_drafts.py`
+   → `results/EXP72/drafts/summary.json` (see below).
+2. **Timing:** the central leg survives serial timing (A2 1.20, A3 1.07, with 3–4 boxes); the network leg rests on perfect
+   ping-pong: serial 0.61 (A2) / 0.57 (A3), half the overlap saving 0.71. EXP22's failure mode. Each crossing is about 0.8 MB
+   per GPU (6–8 µs at line rate), a start-up-dominated burst for which the GPU's own fitted 0.176 is the realistic centre.
+3. **Fixed costs:** A2 assumes 2 µs per crossing and 15 µs per box layer against the GPU's own fitted 15.4 µs per collective
+   and 57 µs per layer. Crossing at 15.4 µs: 1.16 / 0.99; box layer at 57 µs: 1.11 / 0.92; both 1.07 / 0.72 (A3 1.04 / 0.69).
+4. **FP4 on both sides:** reference +26 % (20.8k tok/s, TP1); A2 2.29 / 1.01, A3 2.00 / 0.95, A1 1.83 / 0.77.
+5. **Item 1 reworded:** latency, bandwidth and link price stack; reverting any one keeps the network leg at 1.04–1.07, none
+   alone carries it. Box price A2 $61–107k (the "$70–117k" above is A3's). Per kW 1.01 / 0.96 centrally, 0.83–0.85 on the
+   network leg (the pair draws 20–24 kW).
+6. **Feasibility:** each GPU has one PCIe x16, which also carries host control and the ConnectX-8 path; A2 assumes all 16
+   lanes go to the box. No public GPU-initiated DMA into a third device's memory exists, so the box would act as a bus master
+   (a NIC-like device with a NIC's per-message cost, not a $544 switch port) [estimate, not re-verified].
+7. **Port count:** the central box needs 320 lanes and 56 ports, the network-leg box 384 lanes and 72, against a 256-lane,
+   32-port switch: a second layer, unpriced. Not breaking: box imbalance ×1.15 / ×1.30 (1.16 / 1.07, 1.16 / 1.03), a lean-host
+   B300 (1.20 / 1.07), the FP8 reference itself (as stated). The sequence grid steps 5.4 %, so 3–9 % margins are one step.
+8. **Answer to the question asked:** the LPDDR5X CXL near-memory box never passes (0.93–0.96 / 0.81–0.83; with drafts
+   1.00–1.08 / 0.47–0.49). The GDDR7 box's Llama result is a separate finding about attention offload, not about CXL devices.
+**Quote:** "Moving the KV cache and attention from a B300 to a box over a hypothetical PCIe 6 attach gives 1.1–1.4× tokens per
+four-year $ only if short per-layer messages reach 70–80 % of line rate and two half-batches overlap perfectly; at the GPU's
+own collective efficiency it is 1.09× without drafts and 0.62–0.65× with them; the LPDDR5X CXL box never passes." [model]
+Own rerun of the drafts check (`tools/exp72_drafts.py`, 03:33 PT; `results/EXP72/drafts/summary.json`): Llama, α 0.708, central /
+network leg: A0 1.11 / 0.47, A1 1.26 / 0.52 (central ties the reviewer's 1.26), A2 **1.38 / 0.65**, A3 1.30 / 0.62; LPDDR5X boxes
+0.85–1.08 / 0.37–0.49. Reproduces the review.

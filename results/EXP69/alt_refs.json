@@ -1,0 +1,81 @@
+{
+ "f_r1_35": 1.5457801177056931,
+ "f_qwen": 1.3255955074495607,
+ "designs": {
+  "hbm3e_mesh": {
+   "stored": {
+    "combined_score": 0.9487,
+    "ratio_deepseek_v3_35": 0.7934,
+    "ratio_qwen3_235b_35": 1.0246,
+    "ratio_llama31_70b_35": 1.0624,
+    "ratio_deepseek_v32_35_128k": 0.9378
+   },
+   "qwen_central": {
+    "combined_score": 0.9858,
+    "ratio_deepseek_v3_35": 0.7934,
+    "ratio_qwen3_235b_35": 1.1948,
+    "ratio_llama31_70b_35": 1.0624,
+    "ratio_deepseek_v32_35_128k": 0.9378
+   },
+   "llama_central": {
+    "combined_score": 1.0578,
+    "ratio_deepseek_v3_35": 0.7934,
+    "ratio_qwen3_235b_35": 1.0246,
+    "ratio_llama31_70b_35": 1.6423,
+    "ratio_deepseek_v32_35_128k": 0.9378
+   },
+   "both_central": {
+    "combined_score": 1.0992,
+    "ratio_deepseek_v3_35": 0.7934,
+    "ratio_qwen3_235b_35": 1.1948,
+    "ratio_llama31_70b_35": 1.6423,
+    "ratio_deepseek_v32_35_128k": 0.9378
+   }
+  },
+  "hbm3e_torus": {
+   "stored": {
+    "combined_score": 0.9304,
+    "ratio_deepseek_v3_35": 0.7606,
+    "ratio_qwen3_235b_35": 0.9451,
+    "ratio_llama31_70b_35": 1.0833,
+    "ratio_deepseek_v32_35_128k": 0.9621
+   },
+   "qwen_central": {
+    "combined_score": 0.9668,
+    "ratio_deepseek_v3_35": 0.7606,
+    "ratio_qwen3_235b_35": 1.1021,
+    "ratio_llama31_70b_35": 1.0833,
+    "ratio_deepseek_v32_35_128k": 0.9621
+   },
+   "llama_central": {
+    "combined_score": 1.0374,
+    "ratio_deepseek_v3_35": 0.7606,
+    "ratio_qwen3_235b_35": 0.9451,
+    "ratio_llama31_70b_35": 1.6746,
+    "ratio_deepseek_v32_35_128k": 0.9621
+   },
+   "both_central": {
+    "combined_score": 1.078,
+    "ratio_deepseek_v3_35": 0.7606,
+    "ratio_qwen3_235b_35": 1.1021,
+    "ratio_llama31_70b_35": 1.6746,
+    "ratio_deepseek_v32_35_128k": 0.9621
+   }
+  }
+ },
+ "llama_ref": {
+  "stored": {
+   "llama31_70b|fp8|35|8192|1024|a0.708": 57019,
+   "llama31_70b|fp8|35|2151|416|a0.708": 97635,
+   "llama31_70b|fp8|35|5836|796|a0.708": 67950
+  },
+  "c_trt": {
+   "8192": {
+    "tok_s": 36887,
+    "spec": 36887,
+    "nospec": 19398,
+    "layout": "tp1 d=3 B=113"
+   }
+  }
+ }
+}

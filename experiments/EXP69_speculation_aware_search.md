@@ -301,3 +301,33 @@ its short requests: steady at chat lengths is 0.82 / 0.88, not 0.945 / 1.025). A
 in between on chat (−7.5 %, AISim B300 basis) and supported on coding (−3.6 %); mesh refuted on chat by 0.9 points (−10.9 %) on the
 no-draft AISim-B300 basis, in between on the table basis (−5.5 %); with drafts in the tables both are supported on chat (−1 to −2 %).
 HBM3E's lead over HBM4 rests on coding and the four-workload score; on Qwen3 chat they tie.
+
+## Addendum 3, preregistered 2026-12-15 04:20 PT: the HBM3E winners at the central Qwen3 and Llama references (deck round 39)
+**Question.** EXP69's 0.93–0.95 (HBM3E torus of 9 / full mesh of 8 at 330 FLOP/byte) uses v5.8's GPU-favourable B300
+references for Qwen3 and Llama (each × R1's measured ÷ model factor, 1.546 at 35 tok/s per user). The project's central
+references are EXP57's Qwen-family factor (1.3256 in the measured layout) and EXP52's C_trt Llama reference (Llama-calibrated
+TRT fit, no borrowed factor). What are the four-workload scores at those, and does either winner reach 1.0?
+**Method** (`tools/exp69_alt_refs.py`, model only, < 0.01 CPU-h): score both designs under v5.8 with the stored references, then
+(a) Qwen3 reference × 1.3256 / 1.5458 (both terms of the GPU-favourable max scale by the same factor); (b) Llama reference
+recomputed as max(C_trt with drafts at α 0.708, C_trt without drafts), factor 1, same `best_at_target` call as `exp69_refs.py`;
+(c) both. Ratios on other workloads are unchanged; the score is the geometric mean of the four.
+**Reading rule.** If (c) ≥ 1.0 for a design, the deck says "about parity at the central references, short of it at the
+GPU-favourable bound" (a win still needs the bound ≥ 1, Decisions 12 Dec 03:13); if (c) < 1.0, "short of parity at both".
+Expected (reviewer estimate, round 39): (a) ≈ 0.97–0.99.
+
+### Result (2026-12-15 04:16 PT) [model, `results/EXP69/alt_refs.json`, `tools/exp69_alt_refs.py`]
+| design (330 FLOP/byte) | stored (GPU-favourable) | Qwen3 central (×1.3256) | Llama central (C_trt) | both central |
+|---|---|---|---|---|
+| HBM3E full mesh of 8 | 0.949 | **0.986** (Qwen3 1.02 → 1.19) | 1.058 (Llama 1.06 → 1.64) | **1.099** |
+| HBM3E 9-chip torus | 0.930 | **0.967** (Qwen3 0.95 → 1.10) | 1.037 (Llama 1.08 → 1.67) | **1.078** |
+
+R1 (0.76–0.79) and V3.2 at 128k (0.94–0.96) are unchanged. Both changes are exact constants on every design: the Qwen3 one
+multiplies the score by (1.5458 / 1.3256)^¼ = 1.039, the Llama one by 1.5458^¼ = 1.115 (C_trt is the stored reference ÷ R1's factor,
+the no-draft term never binds), so the family ranking and the margins between families do not change. The reviewer's estimate
+(0.97–0.99) holds. **Reading (by the rule above): about parity at the central references (1.08–1.10 as modelled; 0.97–0.99 with
+only the Qwen3 reference central), short of parity at the GPU-favourable bound (0.93–0.95), so in between, not a win (a win needs
+the bound ≥ 1).** Caveats: the Llama central reference is the one EXP52's own review called "probably still 5–10 %
+GPU-favourable" in the other direction, and its 1.64–1.67 Llama ratio is the open Llama estimate the deck already shows (Llama
+0.60–1.65); the score is steady-state, before EXP70's replayed Qwen3 traffic (chat 0.76–0.86, coding 0.94–1.08 at the
+GPU-favourable reference); and per box it is before EXP73's packaging (−4 to −5 % per four-year $). Not reviewed by a fresh agent
+(arithmetic only: two exact constants, checked against the stored ratios: 1.6423 / 1.0624 = 1.5458).

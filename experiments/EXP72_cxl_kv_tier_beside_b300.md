@@ -150,3 +150,10 @@ Two caveats in opposite directions: the designs were not re-optimised under the 
 fewer x8 devices, fits one chip and might recover part of the loss: favourable to the box, not run); the extra hop's latency
 and the tapered fabric's contention are not modelled (unfavourable to the box). EXP72's answer is unchanged: refuted with
 drafts on both sides; the one positive cell is now conditional on the tapered layout.
+**Step 2: re-optimised under the port rule (04:32 PT; `tools/exp72_switch_layer_reopt.py` → `results/EXP72/ports_{T,C}/`,
+log `results/EXP72/run_ports.log`; same grid and pruning with the second layer priced into every box; ~1 CPU-min).** (T)
+reproduces step 1 exactly (Llama 1.115 / 1.041: the 48- and 64-device boxes stay best). (C) moves Llama to one-chip boxes of 24
+devices: **1.101 central / 0.973 network leg** (favourable 1.152, adversarial 0.623). Every other workload is unchanged or
+falls (DeepSeek-V3.2 128k 1.52 → 1.49, already ≤ 24 devices in the re-optimum). **Final reading: the one positive cell survives
+only with a traffic-aware tapered fabric; with whole-chip non-blocking switching the network leg is 0.97, below the rule.**
+The verdict of the arm (rule met only without drafts) becomes "met only without drafts and only with a tapered in-box fabric".

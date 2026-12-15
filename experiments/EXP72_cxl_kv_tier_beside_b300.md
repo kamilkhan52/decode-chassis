@@ -157,3 +157,23 @@ devices: **1.101 central / 0.973 network leg** (favourable 1.152, adversarial 0.
 falls (DeepSeek-V3.2 128k 1.52 → 1.49, already ≤ 24 devices in the re-optimum). **Final reading: the one positive cell survives
 only with a traffic-aware tapered fabric; with whole-chip non-blocking switching the network leg is 0.97, below the rule.**
 The verdict of the arm (rule met only without drafts) becomes "met only without drafts and only with a tapered in-box fabric".
+**Step 3: the tapered fabric's contention and extra hop (preregistered 2026-12-15 04:41 PT, before computing).** Question: does
+the one positive cell (Llama-70B 8k, A2 reviewed, no drafts, (T) tapered: 1.115 / 1.041) survive once the tapered layout's two
+costs are charged? Method: `tools/exp72_switch_layer_contention.py` re-runs step 2's (T) arm on Llama-70B 8k (the only cell in
+question) with, in every box that needs the second layer, (a) one extra switch traversal per GPU↔box crossing, δ = 0.25 µs
+[estimate: PCIe 5/6 switch cut-through 0.1–0.25 µs per chip, taken at the top], added to the per-crossing latency, and (b) leaf
+uplink contention as a factor f on the network leg's bandwidth time (net bandwidth ÷ f): uplinks total the GPU side's 128 lanes,
+so the balanced load fits, and f stands for per-step imbalance across leaves (≈ 650 sequences on 3–4 leaves: a random
+placement gives ~8 % spread, a length-skewed one more). Central f = 1.25 [estimate], swept 1.10 / 1.25 / 1.50 / 2.0, designs
+re-optimised (one-chip boxes of ≤ 24 devices carry neither cost). **Rule:** the cell survives if at f = 1.25 it stays ≥ 1.10
+central and ≥ 1.00 network leg; otherwise report the f at which it fails and withdraw "met without drafts" to "met only with
+a balanced tapered fabric (f ≤ x)".
+**Step 3 result (04:40 PT; `results/EXP72/ports_TX_f*/cases`, log `results/EXP72/run_contention.log`; ~1 CPU-min).** Llama-70B 8k
+per four-year $ vs B300, central / network leg, δ = 0.25 µs, re-optimised: f = 1.00: 1.112 / 1.041 (the hop alone costs 0.3 %);
+1.10: 1.108 / 1.020; 1.15: 1.108 / 1.020; 1.20: 1.108 / 1.013; **1.25: 1.108 / 0.983**; 1.50 and 2.0: 1.108 / 0.973 (the network
+leg then moves to the one-chip 24-device box, step 2's (C) value). The central leg barely moves (its link runs at 70 % with
+4 µs crossings, so the box's attention binds); the network leg (link at the GPU's own 17.6 % efficiency) carries the loss.
+**Reading (per the preregistered rule): fails at f = 1.25** (network leg 0.983 < 1.00). The cell holds only if the leaf uplinks
+stay within about 22 % of balanced (break-even f ≈ 1.22 by interpolation). EXP72's positive cell becomes "met only without
+drafts, only with a tapered in-box fabric, and only if its leaf load stays within ~20 % of balanced" [model; contention as a
+single factor is an estimate, not a fabric simulation]. No other answer moves; EXP72 stays refuted with drafts on both sides.

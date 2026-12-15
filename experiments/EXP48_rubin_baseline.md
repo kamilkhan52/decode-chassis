@@ -50,3 +50,33 @@ only at a high Rubin price. Caveats: Rubin is modelled (no measurement), with th
 overheads; its price is scaled from analyst rack estimates; the chassis keeps HBM4 at 8 Gb/s per pin while Rubin runs ~11
 (at 10.7 Gb/s the HBM4 package would draw 1,770 W against the 1,400 W per-package cap, so a faster-pin chassis needs a
 re-sized design; not searched).
+
+## Addendum, preregistered 2026-12-15 04:20 PT: Qwen3 against Rubin with speculation on both sides (deck request)
+**Question.** EXP48 compared the chassis with HGX Rubin NVL8 on Qwen3 without drafts (R1 always had its multi-token head on
+both sides). With EAGLE-style drafts on both sides (acceptance 0.6, as EXP53/EXP57), does the HBM4 chassis still sit near
+Rubin on Qwen3 coding per four-year $, and does the "Rubin cuts it" reading on the deck change?
+**Method** (`tools/exp48_rubin_spec.py`, model only): Rubin ÷ B300 tokens at 35 tok/s per user from the same step model with
+drafts (depth 0–3, best wins; the no-draft layout also allowed, max of the two, as `exp69_refs.py`), Qwen3 FP8 at the chat and
+coding window lengths, over EXP48's Rubin bands (bandwidth, FP8, price, power). Chassis ÷ Rubin = EXP57's chassis ÷ B300 with
+drafts (primary ×1.33 and the R1-uplift bound) × B300 four-year cost ÷ Rubin's ÷ (Rubin ÷ B300 tokens).
+**Reading rule.** Report the mid value and band. If HBM4 coding at the primary reference stays ≥ 0.9 at mid, the deck's
+"Rubin cuts it" stays a cut, not a refutation; if it falls below 0.75 at mid, Rubin refutes the Qwen3 coding parity. Prior: the
+drafts add compute per byte read, and Rubin has more FP8 per byte than the B300 (about 650 vs 560 FLOP/byte), so Rubin gains
+a little (a few %).
+
+### Result (2026-12-15 04:18 PT, before review) [model, `results/EXP48/rubin_spec.json`, `tools/exp48_rubin_spec.py`]
+Rubin ÷ B300 tokens per server at mid Rubin inputs, Qwen3 FP8, 35 tok/s per user: **2.17 chat / 2.08 coding with drafts on both
+sides**, against 2.97 / 2.91 without (EXP48). The B300 gains 1.90× (chat) and 2.12× (coding) from drafts (layouts tp2 ep2 d=3,
+tp4 ep4 d=2); Rubin gains 1.39× and 1.51× (same layouts). **The prior was wrong in direction:** Rubin gains less, not more.
+
+| chassis ÷ HGX Rubin, per four-year $ (mid; band over Rubin bandwidth, FP8, price, power) | chat | coding |
+|---|---|---|
+| HBM4 9 × 7, B300 reference ×1.33 (primary) | 0.83 (0.54–1.03) | **0.97** (0.66–1.22) |
+| HBM4 9 × 7, R1-uplift bound | 0.71 (0.47–0.88) | 0.83 (0.56–1.04) |
+| HBM3E per chip, primary | 0.77 (0.50–0.95) | 0.99 (0.68–1.25) |
+| GDDR7 via chiplets, primary | 0.60 (0.39–0.74) | 0.77 (0.52–0.97) |
+EXP48 without drafts: HBM4 0.69 chat / 0.97 coding. Rubin's cut relative to the B300 shrinks from 36–39 % to about 10–15 %
+(HBM4 coding 1.08 → 0.97, chat 0.97 → 0.83, primary), because the B300 already gains more from drafts than Rubin does; the chassis's
+standing against Rubin on coding is unchanged (0.97) and better on chat. **Reading by the rule: HBM4 coding at the primary
+reference stays ≥ 0.9 at mid, so Rubin is a cut, not a refutation.** Status: awaiting a fresh Opus review of why Rubin's draft gain
+is smaller (`results/EXP48/review_spec_2026-12-15.md`); not on the deck until it stands.

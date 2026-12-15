@@ -122,3 +122,31 @@ own collective efficiency it is 1.09× without drafts and 0.62–0.65× with the
 Own rerun of the drafts check (`tools/exp72_drafts.py`, 03:33 PT; `results/EXP72/drafts/summary.json`): Llama, α 0.708, central /
 network leg: A0 1.11 / 0.47, A1 1.26 / 0.52 (central ties the reviewer's 1.26), A2 **1.38 / 0.65**, A3 1.30 / 0.62; LPDDR5X boxes
 0.85–1.08 / 0.37–0.49. Reproduces the review.
+
+## Addendum: switch port count and the second switch layer (preregistered 2026-12-15 04:29 PT, before computing)
+**Question.** Both reviews (EXP71, EXP72) flagged that the box's CXL switch is bought by lanes and never checked for ports.
+The only cell where EXP72's rule is met is the reviewed PCIe 6 attach (A2) on Llama-70B 8k **without drafts**: 1.14 central /
+1.06 network leg. Its boxes have 48 devices × x4 + 8 GPU × x16 = 320 lanes, 56 ports (network leg: 64 devices, 384 lanes, 72
+ports), against a 256-lane, 32-port switch chip (XC50256 class). Does pricing the second layer remove that cell?
+**Method (arithmetic on the stored cases, `results/EXP72/cxl_attach_review/cases/llama31_70b_8k_35_*.json`;
+`tools/exp72_switch_layer.py`).** Extra paid lanes over what the model already pays (one switch lane per endpoint lane):
+(T) traffic-aware tapered fabric, favourable: devices on leaves, GPU ports on a spine, uplinks sized to the GPU side (128
+lanes), so +2 × 128 = +256 lanes, priced per lane, no whole-chip rounding; (C) non-blocking leaf-spine of whole 32-port,
+256-lane chips: leaves = ceil(ports / 16), spines = ceil(16 × leaves / 32), extra = 256 × chips − endpoint lanes. Price per lane
+$27 / $38.5 / $55 (the arm's switch + cable + retimer), × (1 + 0.13 OEM margin), power 0.88 / 1.065 / 1.4 W per lane at the
+project's $6,297 per kW over four years, plus $0.30 / 0.45 / 0.70 per W of PSU and cooling (`chassis_inputs_v3.yaml`). The extra hop's
+latency is not modelled (favourable to the box). Applied also to the 4 other workloads' central cells for completeness.
+**Rule.** The "rule met without drafts" reading survives if the cell stays ≥ 1.10 central and ≥ 1.00 network leg under (C) at
+mid prices; if it holds only under (T), report "survives only with a traffic-aware tapered fabric"; if it fails under (T),
+withdraw it. Either way EXP72's answer (refuted with drafts on both sides) is unchanged; this only tests the one positive cell.
+**Result (04:31 PT; `results/EXP72/switch_layer.json`; arithmetic, < 0.01 CPU-h).** Reproduces the stored 1.138 / 1.060. Llama-70B
+8k, A2 reviewed, without drafts, per four-year $ vs B300 (central / network leg), low / mid / high switch prices:
+(T) tapered, +256 lanes per box: **1.106–1.122 / 1.033–1.047** (mid 1.115 / 1.041); (C) whole-chip leaf-spine, 6 chips (56 ports)
+/ 8 chips (72 ports): **1.000–1.064 / 0.906–0.977** (mid 1.037 / 0.947). DeepSeek-V3.2 128k central 1.52 → 1.47 (T) / 1.33 (C)
+(its network leg 0.745 already fails); boxes of ≤ 24 devices fit one 32-port chip and do not move.
+**Reading (per the preregistered rule): the "rule met without drafts" cell survives only with a traffic-aware tapered fabric**
+(devices on leaves, uplinks sized to the GPU side); with a non-blocking leaf-spine of whole chips it fails (network leg < 1.00).
+Two caveats in opposite directions: the designs were not re-optimised under the port rule (a box of ≤ 24 x4 devices, or
+fewer x8 devices, fits one chip and might recover part of the loss: favourable to the box, not run); the extra hop's latency
+and the tapered fabric's contention are not modelled (unfavourable to the box). EXP72's answer is unchanged: refuted with
+drafts on both sides; the one positive cell is now conditional on the tapered layout.

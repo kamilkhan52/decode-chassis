@@ -1,8 +1,9 @@
 # EXP73: packaging and space model, rack results at fixed rack power (Kamil's direction 2, 13 Dec)
 
-Status: **DRAFT design, 2026-12-15 03:45 PT (Claude Opus 5.5, research lane). Not yet preregistered: the inputs come from
-`docs/lit/N_packaging_space.md` (sourcing pass started 03:37) and the decision rule below is fixed in the next session before
-any score is computed.** Nothing has been run.
+Status: **preregistered 2026-12-15 03:47 PT (Claude Opus 5.5, research lane), stage 1 (box height, rack at fixed power against
+B300 racks) only; NVL72 rack and the multi-tray group are stage 2 (next session).** Inputs: `data/packaging_inputs.yaml` from
+`docs/lit/N_packaging_space.md` ("Inputs to use", sourcing pass 03:37–03:43). Calibration done before any chassis score
+(below). No chassis design has been scored.
 
 ## Why
 The evaluator's only space rule is board area (`model/chassis.py` line ~171: `board_m2 ≤ rack_units × board_m2_per_u`) plus
@@ -38,7 +39,21 @@ area A, provisioned power P_box, a fabric with L switch lanes.
    one model instance spans more chips; replay on DeepSeek-R1 and Qwen3 (AISim single-stage limits apply: memory
    `aisim_single_stage`).
 
-## To fix before running (next session)
+## Fixed before running (03:47 PT)
+**Calibration [model vs vendor spec]** (`model/packaging.py` on reference boxes): an 8 × 1.4 kW air box with host (DGX B300
+class, 14 kW) comes out 11U at mid inputs (10.25–15U low–high) against 10U shipped; the liquid version 4U (Supermicro 4U
+liquid HGX B300); a GB300 compute tray (4 × 1.4 kW, 6 kW) one 1U tray. Within one U: accepted.
+**Rule (stage 1):** the packaging model *changes the answer* if any leader's four-workload score per four-year $ moves by more
+than ±10 %, or its tokens per rack at fixed power (45 kW air or 135 kW liquid) cross 1.0× a rack of B300s in the same cooling
+class (air: DGX B300 10U 14 kW; liquid: 4U 13.2 kW). Otherwise the 10U-box statements stand with the new heights stated.
+**Expected:** HBM designs at 9–12 kW need about 7–8U air or 2–3U liquid of body (heat-bound), so a 45 kW air rack holds 3–4
+boxes (power-bound, as today) and a 135 kW liquid rack 10–12; the per-$ score moves < 5 % (packaging replaces $5k mechanical
+and ~$4.5k PSU/cooling with similar sums); per rack the chassis stays below the B300 because per-box tokens are 0.29–0.72×
+and both sides are power-bound. CXL box (64 LPDDR5X devices of ~150 W): air possible, board-area-bound.
+Designs: HBM3E 9-chip torus and 8-chip full mesh at 330 FLOP/byte, HBM4 9-chip torus (EXP69 leaders), GDDR7 via chiplets
+(EXP69 refined best), EXP71's best CXL box (arm C inputs). Score v5.8 (drafts on both sides). Tool `tools/exp73_packaging.py`.
+
+## Earlier draft notes
 - Inputs with low / mid / high and sources from `docs/lit/N_packaging_space.md` ("Inputs to use").
 - The decision rule. Proposal: the packaging model **changes the answer** if any leader's per-four-year-$ ratio against the
   B300 moves by more than ±10 %, or its tokens per rack at fixed power move across 1.0× the B300 rack; report height in U

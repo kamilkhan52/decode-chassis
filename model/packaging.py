@@ -40,9 +40,9 @@ def height(b: dict, cooling: str, P: dict, scen: str = "mid", switch_trays: int 
     n = b["design"].chips
     kw = b["power_w"] / 1e3
     u_heat = kw / _g(C["kw_per_u"], scen)
-    per_tray = max(1, math.floor(_g(C["pkgs_per_tray"], scen) * min(1.0, _g(C["ref_pkg_w"], scen) / max(b["chip_w"], 1.0))
-                                 ** _g(C.get("pkg_w_exponent", 0.0), scen)))
-    u_pkgs = math.ceil(n / per_tray) * _g(C["tray_u"], scen)
+    dens = min(C["pkgs_cap"], _g(C["pkgs_per_tray"], scen) * (C["ref_pkg_w"] / max(b["chip_w"], 1.0)) ** C["pkg_w_exponent"])
+    per_tray = max(1, math.floor(dens)) if cooling == "liquid" else dens     # liquid: whole packages per 1U tray
+    u_pkgs = (math.ceil(n / per_tray) if cooling == "liquid" else n / per_tray) * _g(C["tray_u"], scen)
     u_board = b["board_m2"] / _g(C["board_m2_per_u"], scen)
     tray_u = _g(C["tray_u"], scen)
     body = max(u_heat, u_pkgs, u_board)
@@ -58,8 +58,10 @@ def tray_cost(h: dict, b: dict, P: dict, scen: str = "mid") -> dict:
     cooling = h["cooling"]
     C = P[cooling]
     kw = b["power_w"] / 1e3
-    usd = h["trays"] * _g(C["tray_usd"], scen) + kw * _g(C["usd_per_kw"], scen)
-    return dict(usd=usd, cooling=cooling)
+    trays = h["trays"] if cooling == "liquid" else math.ceil(h["body_u"] / 4 - 1e-9)   # air: one 4U sled enclosure per 4U
+    usd = trays * _g(C["tray_usd"], scen) + kw * _g(C["usd_per_kw"], scen)
+    w = trays * _g(P["tray_fixed_w"], scen)
+    return dict(usd=usd, w=w, trays=trays, cooling=cooling)
 
 
 def rack(box_u: float, box_kw: float, P: dict, cooling: str, scen: str = "mid") -> dict:

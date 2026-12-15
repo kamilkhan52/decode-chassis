@@ -46,7 +46,7 @@ runs than our model of it. The table shows two readings of that; a third, launch
 | Qwen3-235B chat (grouped-query attention, mixture of experts) | HBM4 0.83–0.97, HBM3E 0.77–0.89 | HBM4 1.28, HBM3E 1.18 | **Behind** as modelled |
 | Qwen3-235B coding | HBM4 0.92–1.08, HBM3E 0.95–1.11 | 1.43, 1.47 | **Behind to about even** as modelled: HBM3E about even, HBM4 behind on the net reading (0.82–0.92) |
 | Qwen3-235B long conversation | HBM4 0.99–1.16, HBM3E 0.94–1.10 | 1.53, 1.45 | **Behind to about even** as modelled (net reading 0.88–0.99) |
-| Llama-3.1-70B (dense) | HBM3E about 1.4–1.6, HBM4 about 0.94–1.17 [estimate] | HBM3E 1.65, HBM4 1.24 chat / 1.00 coding | **Open**: 0.60–1.65 over designs and references; if the B300 had DeepSeek-R1's advantage, 0.60–1.01 |
+| Llama-3.1-70B (dense) | HBM3E about 1.4–1.6, HBM4 about 0.94–1.17 [estimate] | HBM3E 1.65, HBM4 1.24 chat / 1.00 coding | **Open**: 0.60–1.65 over designs and references; if the B300 had DeepSeek-R1's advantage, 0.60–1.01 (at 35 tok/s per user; the deck's 0.55–1.01 also covers 50 tok/s) |
 
 Sources: R1 [sim, E44 replay; ×1.546 in the upper column, model]; Qwen3 [model × sim; E53, E57, E66]; Llama [model × sim; E52,
 E63]. The Qwen3 ranges in the central column span the GPU advantage itself, which is borrowed from either DeepSeek-R1 (×1.546)

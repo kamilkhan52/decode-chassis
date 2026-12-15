@@ -633,7 +633,11 @@ reach 0.95.
 
 **The same box as a KV and attention tier beside a B300 (E72).** The B300 keeps the weights; N boxes hold the KV cache and run
 attention (the E21 split). It passes its rule only for Llama-70B without drafts and over a PCIe 6 x16 link per GPU that no
-server offers (1.21 centrally, 1.09 with the network at the GPU's own collective efficiency); with drafts on both sides the
+server offers (1.21 centrally, 1.09 with the network at the GPU's own collective efficiency; 1.14 / 1.06 at the review's inputs).
+Even that cell needs a second switch layer inside the box, because the boxes need 56–72 switch ports and one 256-lane chip has 32: with
+a traffic-aware tapered fabric it is 1.115 / 1.041, with whole-chip non-blocking switching 1.101 / 0.973 (fails), and with the tapered
+fabric's leaf-uplink contention charged the network leg falls below 1 once the busiest uplink carries about 22 % more than average
+(1.013 at 20 %, 0.983 at 25 %). So it is met only without drafts, with a tapered fabric, and with evenly loaded leaves. With drafts on both sides the
 network leg falls to 0.62–0.65 (the central leg is 1.30–1.38, but only if short messages reach 70–80 % of line rate and two
 half-batches overlap perfectly),
 because every verified token adds its own query and output to each crossing while the B300 alone reads its KV once per step;

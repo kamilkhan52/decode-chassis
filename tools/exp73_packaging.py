@@ -51,7 +51,8 @@ def main():
         for k, w in phys["workloads"].items():
             key = {"r1": "ratio_deepseek_v3_35", "qwen3": "ratio_qwen3_235b_35", "llama": "ratio_llama31_70b_35",
                    "v32_128k": "ratio_deepseek_v32_35_128k"}[k]
-            if w and sc.get(key):
+            assert (w is None) == (not sc.get(key)), (name, k, "physical and evaluator disagree on feasibility")
+            if w:
                 assert abs(w["per_four_year_usd"] / sc[key] - 1) < 1e-3, (name, k, w["per_four_year_usd"], sc[key])
         kw_prov = phys["provisioned_kw"]
         F = I["fabric"]

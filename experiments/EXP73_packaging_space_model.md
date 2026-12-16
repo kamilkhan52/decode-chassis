@@ -260,7 +260,7 @@ The verdicts change only if (a) the best rack reaches ≥ 0.90× the NVL72 rack 
 below 1.0), or (b) any EXP73 stage-2(a) corner crosses 1.0 (then the rack rule's "in between" reading must be re-read). Old outputs
 kept in the session scratch copy and in git history (commit before this fix).
 
-### Basis-fix result (2026-12-15 23:45 PT) [model; reruns of `tools/exp73_packaging.py`, `exp73_nvl72.py`, `exp73_groups.py`, `exp71_extras.py`]
+### Basis-fix result (written 23:36–23:38 PT, committed with the preregistration in 7f80600d) [model; reruns of `tools/exp73_packaging.py`, `exp73_nvl72.py`, `exp73_groups.py`, `exp71_extras.py`]
 The fixed `physical()` now reproduces `E.score()` on every design (asserted in `exp73_packaging.py`; HBM3E torus 0.7606 / 0.9451 /
 1.0833 / 0.9621 = evaluator). Only the V3.2 128k cell moved, but by much more than the 1–4 % expected: per four-year $ vs the B300,
 V3.2 128k torus 0.84 → 0.96, full mesh 0.49 → 0.94, HBM4 torus 0.20 → 0.69, GDDR7 chiplets 0.73 → 0.83, CXL box 0.13 → 0.69 (the
@@ -278,3 +278,30 @@ busiest-group term at 128k was charging these designs most of their V3.2 through
   1.0 with mid packaging and with the NVL72's high price alone, so the review's "refuted with mid packaging (0.99)" no longer holds:
   **in between by the rule on every corner reading; at central inputs a rack of the best chassis gives 0.39–0.40× an NVL72 rack's
   tokens and 0.85–0.86× its tokens per four-year $: it does not match the NVL72 rack.** Fresh review requested (below).
+
+### Basis fix after the fresh review (2026-12-15 23:42 PT; `results/EXP73/review_basisfix_2026-12-15.md`, Opus, "stands with changes"; applied)
+**This section replaces the result's mechanism sentence and verdict above; the stage-2(a) and stage-2(b) tables and readings
+earlier in this note (0.82, 0.99 "refuted with mid packaging", 0.29–0.37×, groups 0.71–0.75) are superseded by the basis-fix values.**
+1. Fix correct and complete: on all five leaders `physical()` equals `E.score()` to four decimals; no other tool that feeds the deck or
+   report applies the term above 32k (others guard on `TERM_MAX_ISL` or run at ≤ 12.4k). The check in `exp73_packaging.py` now fails on
+   a missing key instead of skipping.
+2. **Mechanism (corrected):** at 128k the KV cache holds only about 12–20 sequences per attention group, so the term's 20-sequence floor
+   per group (set at 8k) forced the full mesh (19.2 per group), HBM4 (12.6) and the CXL box (14.6) onto layouts with ½–⅐ of the batch;
+   the torus cleared it by 0.1 sequence. The excess term alone costs 13–15 % on the 128k cell (43 % on the CXL box).
+3. **Basis:** no term at 128k (the evaluator's basis) is the more defensible one: the B300 and NVL72 references never carry the term
+   though the B300 also runs 8 attention groups of 31 sequences at 128k; V3.2 reads a fixed 2,048 latents. It leans slightly to the
+   chassis: about −3 to −4 % on the 128k cell, −1 % on the four-workload mean if the trace excess transferred to both sides.
+   **Sensitivity (excess on the chassis only, no floor):** −13 % on the cell, −3.5 % on the mean (CXL box −43 % / −13 %). No 128k
+   replay evidence exists. Recorded in Decisions 15 Dec 23:45.
+4. **Verdict (revised): in between by the rule, fragile.** At central inputs a rack of the best chassis gives 0.39–0.40× a GB300
+   NVL72 rack's tokens and **0.85–0.86× its tokens per four-year $ (HBM3E torus 0.85, full mesh 0.86: a tie at model resolution; the
+   mesh's modelled lead was not seen in AISim, EXP69/70)**. The mid-packaging and NVL72-high-price corners clear 1.0 by only 2–4 %
+   (torus 1.03 / 1.02, mesh 1.04 / 1.03), and only on the 128k steady basis: 0.99–1.01 with the chassis-only excess, 0.95–1.06 on
+   EXP70's traffic factors. Only the stacked corner (1.08–1.10) clears robustly. **The chassis does not match the NVL72 rack.**
+5. Shared host per group (mesh 0.95–0.99× NVL72, 1.04–1.10× B300) is a **chassis-favourable bound**: one host and one enclosure
+   fronting 32 chips in four unconnected trays, below EXP71's floor of a real PCIe root per box; 0.92–0.96× NVL72 with the sensitivity.
+   Primary stays the per-box host (0.86). Not "near parity".
+6. Stage 1 vs B300 racks: tokens per 135 kW rack 0.32–0.39× a rack of liquid B300s (was 0.28–0.37×). Per-box groups: torus 0.86 /
+   0.81 / 0.86 (N = 2 / 3 / 4) against the single box's 0.930 per four-year $ vs B300; mesh 0.949 at every N.
+7. Process: the preregistration and the result were committed together (7f80600d), so the preregistration was not committed before
+   the run; the rule was written before running, but that is not provable from git.

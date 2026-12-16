@@ -1,0 +1,7 @@
+{"sections": [
+  {"from": "s01", "beds": ["dc1_question"]},
+  {"from": "s06", "beds": ["dc2_testing"]},
+  {"from": "s11", "beds": ["dc3_turn"]},
+  {"from": "s17", "beds": ["dc4_design"]},
+  {"from": "s20", "beds": ["dc5_answer"]}
+]}

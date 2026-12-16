@@ -1,0 +1,11 @@
+{
+ "model": "google/lyria-4",
+ "base": "Instrumental underscore for a calm, intelligent science documentary about designing AI server hardware. Warm analog synth pads, a soft pulsing arpeggio like data moving through wires, sparse felt piano, gentle sub bass, 84 BPM, in D minor, no drums, no vocals, restrained and unobtrusive so narration sits clearly on top, slowly evolving, about two minutes long, ends cleanly.",
+ "beds": {
+  "dc1_question": "the opening: framing a bold question, curious and open, starting from near silence.",
+  "dc2_testing": "investigative and sober: careful measurement, a steady pulse, a little tension as ideas fail.",
+  "dc3_turn": "a turn: a widening view, a sense of revelation as a new shape of design appears.",
+  "dc4_design": "constructive and purposeful: building something piece by piece, confident but understated.",
+  "dc5_answer": "resolving and reflective: weighing the answer honestly, a warm and clean ending."
+ }
+}

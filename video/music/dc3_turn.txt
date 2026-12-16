@@ -1,0 +1,31 @@
+# Design Revelation
+> This is an intelligent, contemplative, and awe-inspiring ambient documentary underscore composed in D minor at 84 BPM with a clean, polished studio production, containing no vocals and no drums. The arrangement is built around warm analog synthesizer pads that swell slowly, a delicate, soft pulsing synth arpeggio evoking data moving through circuits, sparse felt piano chords, and a gentle, round sub-bass foundation. The piece captures an unfolding sense of revelation, widening its harmonic scope and texture as a new paradigm emerges while remaining restrained, transparent, and unobtrusive. The track's structure is dynamic, evolving gracefully from a quiet, focused opening to an expansive, luminous climax before gently resolving. The production is pristine, polished, and high-fidelity, featuring a focused, centered mix with deep low-end warmth and spacious reverb that leaves ample sonic space for documentary narration.
+> is_full_song: true
+> is_instrumental: true
+> mosic: 4.5
+> duration_secs: 120
+> bpm: 84
+
+## A
+
+> Warm, sustained analog synthesizer pads and a quiet sub-bass drone introduce a calm, meditative space in D minor.
+
+## B
+
+> A soft, delicate pulsing synth arpeggio enters quietly, weaving through the warm pads like faint streams of data flowing through circuits.
+
+## C
+
+> Sparse, intimate felt piano chords drop in with gentle attack, adding acoustic warmth and thoughtful contemplation over the steady, unobtrusive arpeggios.
+
+## D
+
+> The texture widens into a luminous, revelatory swell as richer synth harmonics and higher piano voicings open up the harmonic space.
+
+## E
+
+> The full sonic spectrum peaks in quiet awe, combining layered analog pads, glistening arpeggiated pulses, and resonant felt piano notes in transparent harmony.
+
+## F
+
+> The pulsing arpeggio and sub-bass gradually recede, leaving a final soft felt piano chord to ring out over fading analog synth pads for a clean finish.

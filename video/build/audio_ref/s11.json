@@ -1,0 +1,18 @@
+{
+ "cues": [
+  0.6,
+  3.65,
+  7.225,
+  15.775,
+  23.85
+ ],
+ "dur": 28.0,
+ "hash": "c234c88d1540e7da",
+ "lines": [
+  "The decomposition pointed to the fix.",
+  "Put far more memory behind each compute chip.",
+  "With seven to fourteen terabytes per second per chip, every chip can hold a whole attention group, so attention never crosses chips.",
+  "In the model, every memory family improves, and HBM comes within two to nine percent of the B300.",
+  "That led us to a very different kind of box."
+ ]
+}

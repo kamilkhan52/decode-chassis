@@ -1,0 +1,31 @@
+# Logic Gates
+> This is a calm, intelligent, and constructive instrumental electronic underscore composed in D minor at 84 BPM, designed for a science documentary with a clean, polished studio production. The track is purely instrumental with no vocals or drums, creating an unobtrusive, focused sonic environment tailored for voiceover narration. The arrangement is built around warm analog synthesizer pads, a soft pulsing synthesizer arpeggio evoking data moving through circuits, sparse felt piano notes, and a gentle, grounding sub-bass foundation. The track's structure is dynamic yet restrained, slowly evolving as delicate melodic elements layer and build with purposeful, understated momentum before resolving cleanly. The production is modern, clean, and polished, featuring a focused, centered mix with spacious reverb providing natural depth and clarity.
+> is_full_song: true
+> is_instrumental: true
+> mosic: 4.5
+> duration_secs: 120
+> bpm: 84
+
+## A
+
+> Warm analog synthesizer pads introduce a gentle harmonic bed in D minor, accompanied by an extremely soft, rhythmic synthesizer arpeggio.
+
+## B
+
+> Sparse, resonant felt piano notes enter over the warm pads and pulsing arpeggio, introducing a purposeful and intelligent melodic motif.
+
+## C
+
+> A deep, smooth sub-bass enters to anchor the arrangement, while subtle harmonic layers of analog synth pads swell beneath the steady arpeggio.
+
+## A
+
+> The felt piano and synth arpeggios intertwine seamlessly, maintaining a restrained, constructive pocket that leaves ample dynamic space for spoken dialogue.
+
+## B
+
+> The arrangement reaches its peak understated complexity, with layered felt piano chords, shimmering analog textures, and gentle sub-bass warmth.
+
+## C
+
+> The sub-bass and pulsing arpeggio gently recede, leaving a final sustained analog synth pad and felt piano note to ring out and resolve cleanly.

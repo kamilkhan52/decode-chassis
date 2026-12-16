@@ -1,0 +1,27 @@
+# Server Architecture
+> This is a calm, intelligent, and reflective instrumental ambient underscore composed in D minor with a modern, polished production, containing no drums and no vocals. The arrangement is built around warm analog synthesizer pads, a soft pulsing electronic arpeggio evoking data moving through circuits, sparse felt piano notes, and a gentle, supportive sub-bass foundation. The overall mood is resolving, contemplative, and restrained, designed to sit unobtrusively under documentary narration. The track's structure is dynamic, evolving slowly from delicate electronic pulses and warm pads through subtle harmonic expansion before resolving into a warm, reflective conclusion. The production is clean, polished, and high-fidelity, featuring a focused, centered mix with smooth low-end clarity and spacious reverb that adds depth and space.
+> is_full_song: true
+> is_instrumental: true
+> mosic: 4.5
+> duration_secs: 120
+> bpm: 84
+
+## A
+
+> Soft, warm analog synthesizer pads swell gently beneath a delicate, muted synth arpeggio pulsing steadily in D minor.
+
+## B
+
+> Sparse, resonant felt piano chords enter over the pulsing arpeggio, anchored by a smooth, gentle sub-bass hum.
+
+## A
+
+> The warm analog pads broaden in harmonic texture as reflective felt piano notes weave thoughtfully around the continuous arpeggiated pulse.
+
+## B
+
+> The arrangement deepens with subtle synth layers and expressive low felt piano voicings, maintaining a restrained and unobtrusive dynamic.
+
+## C
+
+> The pulsing synth arpeggio softly recedes, leaving warm sustained analog pads and final felt piano notes to ring out and resolve cleanly into quiet.

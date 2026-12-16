@@ -23,3 +23,9 @@ Times are seconds or cue strings: `'c3'` = start of narration line 3 (0-based), 
 - `tl.T('c2+0.4')` — resolve a time.
 Rules: deterministic only (no Math.random without a seed, no setTimeout/rAF animation, no CSS animations/transitions —
 everything through tl so seeking works). Fonts come from Google Fonts (network needed when rendering).
+
+
+Voice and music (Kamil 2026-12-16): narration re-voiced with Google Gemini 3.8 Flash TTS, voice Iapetus, via
+OpenRouter (`tts.py`, default engine `gemini`); `build/audio/` holds the narration, `build/audio_ref/` the Kokoro cues
+the scenes were timed against. Lyria 4 music beds in `music/`; after a full render run
+`python3 score.py out/decode_chassis_video.mp4` for `out/decode_chassis_video_music.mp4` (sections in `music/score.json`).

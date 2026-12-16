@@ -1,0 +1,26 @@
+# Neural Grid
+> This is a purely instrumental ambient underscore track with no vocals, composed in D minor at 84 BPM, designed for a science documentary. The overall mood is calm, intelligent, curious, and unobtrusive, framing a bold question from near silence. The arrangement is built around warm analog synthesizer pads, a delicate pulsing synthesizer arpeggio evoking data moving through circuits, sparse felt piano notes, and a gentle, supportive sub bass, completely free of drums. The track's structure is dynamic and slowly evolving, building gradually from an intimate, near-silent atmospheric opening into a slightly richer ambient texture before settling into a clean resolution. The production is modern, clean, and polished, featuring a focused, centered mix with spacious reverb that leaves ample headroom for voiceover narration.
+> is_full_song: true
+> is_instrumental: true
+> duration_secs: 120
+> bpm: 84
+
+## A
+
+> The piece emerges from near silence with an airy, sustained analog synthesizer pad in D minor, establishing a quiet, curious, and contemplative tone.
+
+## B
+
+> A soft, delicate pulsing synthesizer arpeggio enters quietly, weaving a rhythmic data-like texture through the warm, slowly shifting synthesizer pad foundation.
+
+## C
+
+> Sparse, intimate felt piano notes gently drop into the mix, accompanied by a subtle, grounding sub bass while the pulsing arpeggio continues beneath.
+
+## B
+
+> The analog synthesizer pads swell slightly in warmth and harmonic breadth, maintaining an unobtrusive dynamic level beneath the steady, delicate arpeggio.
+
+## A
+
+> The felt piano notes and pulsing arpeggio gradually recede, leaving a pure, warm analog synthesizer chord in D minor that gently fades into a clean, resonant silence.

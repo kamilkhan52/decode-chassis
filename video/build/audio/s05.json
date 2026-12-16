@@ -1,0 +1,28 @@
+{
+ "cues": [
+  0.6,
+  5.263,
+  15.176,
+  20.616,
+  25.469,
+  33.939,
+  39.345,
+  43.911,
+  50.733,
+  58.339
+ ],
+ "dur": 65.489,
+ "hash": "292feec96dad4a33",
+ "lines": [
+  "To make the test fair, we leaned the rules toward the GPU.",
+  "The B300 is credited with its measured public results wherever they beat our model: about forty-five thousand tokens per second per server.",
+  "Costs include four years of power and facility, at provisioned power.",
+  "Every design must fit ten rack units and fourteen kilowatts.",
+  "And real request traces, from Mooncake and Alibaba's Bailian service, are replayed through NVIDIA's AI Simulate.",
+  "We also checked every simulator against measured hardware before trusting it.",
+  "AI Simulate passed at small batch, within six percent.",
+  "Ramulator matched read bandwidth closely, but missed mixed traffic by fifteen percent.",
+  "CACTI and LLMCompass failed their area and B300 checks, so we do not rely on them.",
+  "Chiplet Actuary passed on cost, and the link checker was corrected for a small bias."
+ ]
+}

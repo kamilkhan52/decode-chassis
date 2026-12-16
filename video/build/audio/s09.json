@@ -1,0 +1,26 @@
+{
+ "cues": [
+  0.6,
+  2.727,
+  11.248,
+  15.16,
+  21.662,
+  34.475,
+  40.571,
+  47.326,
+  53.716
+ ],
+ "dur": 61.878,
+ "hash": "832dee2f01292eca",
+ "lines": [
+  "So why does it lose?",
+  "Our chassis had almost as much memory bandwidth as the B300: sixty-one terabytes per second against sixty-four.",
+  "Yet it made about five times fewer tokens.",
+  "We broke that gap into factors, and the factors explain it to within about two percent.",
+  "First, the real B300 runs about one and a half times faster than even our model of it predicts. We credit that to the GPU, though we cannot fully explain it.",
+  "Splitting the work across thirty-two small chips costs another one and a half times.",
+  "DeepSeek's latent attention needs more compute per byte than a bandwidth-sized chip has.",
+  "Then serving overhead, the network, and memory efficiency each add a little.",
+  "The lesson: decode is memory-bound on average, but not in the details that decide the winner."
+ ]
+}

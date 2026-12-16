@@ -1,0 +1,27 @@
+# Circuits of Mind
+> This is a purely instrumental ambient electronic underscore track in D minor at 84 BPM, designed with an investigative, sober, and intelligent mood, containing no vocals and no drums. The arrangement is built around warm, slowly evolving analog synthesizer pads, a delicate pulsing synth arpeggio, a deep and gentle sub bass, and sparse, intimate felt piano motifs that evoke careful measurement and focused inquiry. The piece maintains a restrained, unobtrusive dynamic balance throughout, subtly swelling in harmonic tension before resolving gracefully to leave ample sonic space for documentary narration. The production is clean, polished, and high-fidelity, featuring a focused, centered mix with pristine low-end control and natural acoustic reverb on the felt piano.
+> is_full_song: true
+> is_instrumental: true
+> mosic: 4.5
+> duration_secs: 120
+> bpm: 84
+
+## A
+
+> Warm, atmospheric analog synth pads fade in alongside a quiet, pulsing modular synth arpeggio in D minor, establishing a steady, focused investigative pulse.
+
+## B
+
+> Sparse, resonant felt piano notes enter over the warm pads and pulsing arpeggio, introducing subtle melodic fragments with gentle sub bass providing low-end depth.
+
+## A
+
+> The pulsing synth arpeggio becomes slightly brighter and more articulate, while layered sustained pads introduce a subtle harmonic tension of trial and error.
+
+## B
+
+> Felt piano chords take a more prominent melodic role over continuous, soft synth pulses, evoking careful calculation and deliberate problem-solving.
+
+## C
+
+> The harmonic tension softens as the synth layers gradually thin out, leaving intimate felt piano chords and a fading warm pad to resolve cleanly in D minor.

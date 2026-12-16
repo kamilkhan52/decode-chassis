@@ -1,0 +1,18 @@
+{
+ "cues": [
+  0.6,
+  3.7,
+  13.807,
+  26.666,
+  36.465
+ ],
+ "dur": 42.684,
+ "hash": "eccd8b4c59451370",
+ "lines": [
+  "Here is the turn in one picture.",
+  "Our GDDR7 designs spread memory over twenty-four to thirty-two small chips, each with about two terabytes per second.",
+  "Our best design uses nine big chips, each with six to eight HBM stacks on a silicon interposer, eight to twelve terabytes per second per chip.",
+  "And that looks a lot like the B300 itself: eight GPUs, each with eight HBM stacks and eight terabytes per second.",
+  "The difference lies in what connects the chips, and in who sets the price."
+ ]
+}

@@ -21,5 +21,7 @@ results/EXP45/armC_traces/
 # EXP66 window (81 MB, rebuilt from the public Mooncake trace; experiments/EXP66_qwen3_long_conversation_replay.md)
 results/EXP66/traces/
 video/.venv/
-video/build/
+video/build/*
+!video/build/audio/
+!video/build/audio_ref/
 video/out/

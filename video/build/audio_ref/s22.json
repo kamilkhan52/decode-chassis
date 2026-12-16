@@ -1,0 +1,16 @@
+{
+ "cues": [
+  0.6,
+  2.65,
+  12.0,
+  17.025
+ ],
+ "dur": 21.325,
+ "hash": "93262687aba4cb1d",
+ "lines": [
+  "What is still open?",
+  "A new replay shows the best HBM3E design losing more to real traffic than expected, and that is being diagnosed now.",
+  "Llama on the B300 itself has no public measurements yet.",
+  "And the final report is in its last drafts."
+ ]
+}

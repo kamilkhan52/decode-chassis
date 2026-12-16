@@ -1,0 +1,22 @@
+{
+ "cues": [
+  0.6,
+  3.851,
+  15.591,
+  26.101,
+  37.026,
+  50.386,
+  62.95
+ ],
+ "dur": 70.773,
+ "hash": "67f64ab09c81cd70",
+ "lines": [
+  "Now the hyperscalers' own chips.",
+  "Amazon's Trainium2, by analysts' count, has two compute dies and four HBM stacks: about a hundred gigabytes, at two point nine terabytes per second.",
+  "Sixteen chips are wired straight to their neighbours as a four by four torus, with no switch, and four servers join into a sixty-four chip cube.",
+  "Google's Ironwood also has two chiplets, but eight HBM stacks: a hundred and ninety-two gigabytes, at about seven point four terabytes per second.",
+  "Sixty-four Ironwood chips form a four by four by four cube; optical switches close its wrap-around links and join cubes into pods of over nine thousand chips.",
+  "Microsoft's Maia 200 is one large three nanometre die with six HBM stacks: two hundred and sixteen gigabytes, at seven terabytes per second.",
+  "Four Maia chips on a tray are linked directly, and Ethernet switches connect the trays beyond that."
+ ]
+}

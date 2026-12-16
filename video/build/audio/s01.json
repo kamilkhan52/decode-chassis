@@ -1,0 +1,14 @@
+{
+ "cues": [
+  0.6,
+  5.09,
+  7.693
+ ],
+ "dur": 19.363,
+ "hash": "590fc6a0f962c2c7",
+ "lines": [
+  "This is the decode chassis project: the story so far.",
+  "The question is simple to state.",
+  "Can a box built only for LLM decode, from parts you could buy or build today, match NVIDIA's HGX B300 server, for less money?"
+ ]
+}

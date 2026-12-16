@@ -1,0 +1,18 @@
+{
+ "cues": [
+  0.6,
+  10.55,
+  20.145,
+  24.884,
+  33.724
+ ],
+ "dur": 42.266,
+ "hash": "c9af21dd490c929e",
+ "lines": [
+  "On one side is the HGX B300: eight Blackwell Ultra GPUs, about four hundred and twenty-five thousand dollars.",
+  "On the other, our chassis, which has to fit the same space, ten rack units, and the same fourteen kilowatt power budget.",
+  "Both must serve each user at thirty-five tokens per second.",
+  "And the score is tokens per second, divided by the purchase price plus four years of power and facility costs.",
+  "We call that tokens per four-year dollar, and we always quote the chassis as a multiple of the B300."
+ ]
+}

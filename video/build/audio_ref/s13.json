@@ -1,0 +1,18 @@
+{
+ "cues": [
+  0.6,
+  3.55,
+  15.025,
+  25.725,
+  33.2
+ ],
+ "dur": 40.45,
+ "hash": "5f05f497fb8c7ae6",
+ "lines": [
+  "Start with the B300 server.",
+  "Each GPU is two large dies in one package, ringed by eight stacks of HBM3E: two hundred and eighty-eight gigabytes, at eight terabytes per second.",
+  "Eight GPUs sit on one baseboard, and two NVLink switch chips connect every GPU to every other, at nine hundred gigabytes per second each way.",
+  "Add host CPUs and eight network cards, and the server draws about fourteen kilowatts in ten rack units.",
+  "The switch makes eight GPUs behave like one big GPU, and it is part of what you pay for."
+ ]
+}

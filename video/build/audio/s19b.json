@@ -1,0 +1,30 @@
+{
+ "cues": [
+  0.6,
+  3.944,
+  12.264,
+  21.358,
+  33.533,
+  43.235,
+  52.394,
+  65.773,
+  72.558,
+  82.549,
+  94.359
+ ],
+ "dur": 105.539,
+ "hash": "969af97bdfd43b7c",
+ "lines": [
+  "So what actually limits each system?",
+  "At thirty-five tokens per second per user, every decode step has about twenty-nine milliseconds per token to spend.",
+  "Each system packs in users until that time runs out, or until its memory fills. Whichever comes first is the bottleneck.",
+  "On DeepSeek-R1, attention compute fills most of the step. The B300 has about thirty-six petaflops of compute, our HBM3E box twenty-two.",
+  "So each user costs our box more time, and it fits about five hundred users, against the B300's eight hundred and forty.",
+  "Then the B300's measured advantage over our model lifts it from about twenty-nine thousand to forty-five thousand tokens per second.",
+  "On Qwen3 the picture changes. The B300 spends its time reading KV cache; our nine chips, in groups of three, spend it reading expert weights and exchanging tokens.",
+  "And the HBM4 box is the one design that runs out of memory before it runs out of time.",
+  "The original GDDR7 chassis loses on every model, to weight reads or to the exchange between its thirty-two small chips.",
+  "On dense Llama, compute fills the step on the B300 and on both HBM boxes, so price decides, as long as the B300 has no hidden advantage there.",
+  "In short: the B300 wins where its extra compute or its measured software edge counts; the chassis keeps up only where price is the difference."
+ ]
+}

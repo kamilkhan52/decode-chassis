@@ -1,0 +1,16 @@
+{
+ "cues": [
+  0.6,
+  3.425,
+  14.925,
+  20.575
+ ],
+ "dur": 25.1,
+ "hash": "0ba545837374202f",
+ "lines": [
+  "The hypothesis followed directly.",
+  "Instead of paying for idle compute, buy cheap memory bandwidth and capacity: GDDR7, LPDDR, DDR5, even NAND for the cache.",
+  "Spread it over many small chips, each with just enough compute to match its memory.",
+  "On paper, that should be far cheaper per token."
+ ]
+}

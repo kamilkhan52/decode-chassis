@@ -1,0 +1,18 @@
+{
+ "cues": [
+  0.6,
+  3.1,
+  14.625,
+  18.95,
+  31.85
+ ],
+ "dur": 41.45,
+ "hash": "b1384ce5ea2f5b64",
+ "lines": [
+  "Here is our design up close.",
+  "Each package holds one or two large logic dies, with HBM stacks along their edges on a silicon interposer; the remaining edge carries serial links to the neighbours.",
+  "Nine packages form a three by three torus in one box.",
+  "The HBM4 version holds about one point three terabytes, at a hundred and eleven terabytes per second, draws nine to twelve kilowatts, and costs about a hundred and eighty thousand dollars.",
+  "That is more memory bandwidth than the B300 server, at well under half its price. Yet it still makes fewer tokens per box."
+ ]
+}

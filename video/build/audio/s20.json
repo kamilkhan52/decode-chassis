@@ -1,0 +1,22 @@
+{
+ "cues": [
+  0.6,
+  7.6,
+  15.186,
+  23.514,
+  29.729,
+  36.489,
+  45.289
+ ],
+ "dur": 55.449,
+ "hash": "4adadb9aa1b5e762",
+ "lines": [
+  "Here is the answer by model, per four-year dollar, on real traffic, with drafts on both sides.",
+  "On DeepSeek-R1, the best design reaches about two thirds of the B300. It loses.",
+  "On Qwen3, it ranges from just over eight tenths to slightly above parity: about even.",
+  "On long Qwen conversations, from parity to about one point one five.",
+  "On dense Llama seventy B, the estimate is about one point six five times the B300.",
+  "But that holds only if the B300 lacks the speed-up it shows on DeepSeek; with it, Llama falls to about parity.",
+  "Public Blackwell runs on Llama show no such speed-up, but none exist for the B300 itself, so this stays open."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "cues": [
+  0.6,
+  3.25,
+  12.35,
+  21.05,
+  27.525
+ ],
+ "dur": 39.5,
+ "hash": "298e17191ce75eb4",
+ "lines": [
+  "Why can nine chips skip the switch?",
+  "In the B300, the switch lets any GPU reach any other in one hop, which matters when work is split finely across GPUs.",
+  "In our design, each chip has enough memory to hold a whole attention group for DeepSeek and Qwen, so attention never leaves the chip.",
+  "Only the expert shuffle, where tokens visit the chips holding their experts, crosses the torus.",
+  "It is not free: depending on the model, eight chips on a switch get fifteen to fifty percent more tokens from the same bandwidth. But the switch's price and power are gone."
+ ]
+}

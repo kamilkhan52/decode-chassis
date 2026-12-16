@@ -1,0 +1,20 @@
+{
+ "cues": [
+  0.6,
+  3.725,
+  12.2,
+  16.2,
+  20.725,
+  24.8
+ ],
+ "dur": 33.45,
+ "hash": "bcbc95f8aa868fcc",
+ "lines": [
+  "Two more things shape the final numbers.",
+  "First, speculative decoding: a small draft model guesses a few tokens ahead, and the big model checks them in one step.",
+  "Real deployments use it, so we give it to both sides.",
+  "Second, the B300's measured advantage over our model.",
+  "On DeepSeek-R1 it is about one and a half times.",
+  "For Qwen models the evidence points somewhere between one point three and one point five, and we report both ends."
+ ]
+}

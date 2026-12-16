@@ -16,6 +16,9 @@ numbers below are printed at the bottom): results/EXP48/rubin.json, HGX Rubin NV
 based price; Rubin's tokens per four-year $ relative to the B300 = Rubin/B300 tokens x B300 four-year cost / Rubin four-year cost
 (mid inputs; whisker over the 54-row input band); the HBM4 chassis (9 x 7 stacks, EXP44 seed) at results/EXP47/applied.json
 hbm4 blcoder applied (1.52), so chassis / Rubin = designs.hbm4.mid.qwen3_coding (0.97).
+Right panel with drafts (15 Dec, deck rule): both bars are ranges, solid to the B300-with-R1's-uplift end (EXP57 hbm4 blcoder
+gpu_favourable_r1; rubin_spec designs.hbm4.mid.coding_gpu_favourable_r1), hatched to the x1.33 end (primary; coding_primary);
+the Rubin whisker spans Rubin HBM 250-288 GB over both ends (mid_by_cap 288 R1 end .. 250 x1.33 end).
 Right: a drawn scorecard. Gains: seller's margin 0.5 (evaluator silicon_margin) in place of NVIDIA's ~0.75 company gross margin
 (docs/final_report.md, public filings [estimate]); compute per byte 300 FLOP/byte (HBM3E design) against the B300's
 36 PFLOP/s dense FP8 / 64 TB/s (data/specs.yaml); nine chips on direct links, $9k (evaluator parts['fabric']).
@@ -171,12 +174,20 @@ def main(name="para_offers"):
     # 15 Dec (EXP48 addendum, reviewed): Rubin with drafts on both sides, computed (replaces the "cut carries over" derivation)
     rs = json.loads((RES / "EXP48" / "rubin_spec.json").read_text())["designs"]["hbm4"]
     q4c = json.loads((RES / "EXP57" / "applied.json").read_text())["families"]["hbm4"]["bltraceA"]["primary"]
-    sv = dict(chassis=spec4[1], vs=rs["mid"]["coding_primary"], band=rs["band"]["coding_primary"],
-              cap=[rs["mid_by_cap"][c]["coding_primary"] for c in ("250", "288")])
-    close(sv["vs"], 0.965, 0.006, "HBM4 vs Rubin with drafts, coding, 250 GB")
-    sv["cut"] = 1 - sv["vs"] / sv["chassis"]
+    # 15 Dec (deck rule, EXP60 ruling): both the B300 and the Rubin readings are ranges, solid to the B300-with-R1's-uplift end
+    # (x1.546, gpu_favourable_r1), hatched to the Qwen family's x1.33 end (primary); neither end preferred.
+    sv = dict(chassis=spec4, vs=(rs["mid"]["coding_gpu_favourable_r1"], rs["mid"]["coding_primary"]),
+              # whisker: Rubin HBM 250-288 GB over both ends (288 GB R1-uplift end .. 250 GB x1.33 end), mid other inputs
+              cap=(rs["mid_by_cap"]["288"]["coding_gpu_favourable_r1"], rs["mid_by_cap"]["250"]["coding_primary"]))
+    close(sv["vs"][1], 0.965, 0.006, "HBM4 vs Rubin with drafts, coding, 250 GB, x1.33 end")
+    close(sv["vs"][0], 0.828, 0.006, "HBM4 vs Rubin with drafts, coding, 250 GB, R1-uplift end")
+    assert rs["mid"]["coding_primary"] == rs["mid_by_cap"]["250"]["coding_primary"]
+    sv["cut"] = 1 - sv["vs"][1] / sv["chassis"][1]
+    close(sv["cut"], 1 - sv["vs"][0] / sv["chassis"][0], 0.005, "cut the same at both ends")
+    q4c_r1 = json.loads((RES / "EXP57" / "applied.json").read_text())["families"]["hbm4"]["bltraceA"]["gpu_favourable_r1"]
     sv["cut_chat"] = 1 - rs["mid"]["chat_primary"] / q4c
     sv["cut_hi"] = 1 - rs["mid_by_cap"]["288"]["chat_primary"] / q4c
+    close(sv["cut_hi"], 1 - rs["mid_by_cap"]["288"]["chat_gpu_favourable_r1"] / q4c_r1, 0.005, "chat cut same at both ends")
     apply()
     plt.rcParams["hatch.linewidth"] = 2.0
     fig = plt.figure(figsize=(17.2, 5.35))
@@ -209,19 +220,21 @@ def main(name="para_offers"):
     ax.set_title("tokens per four-year $, HGX B300 = 1, HBM3E chassis; hatched = range", fontsize=FS - 3, color=INK, loc="right", pad=8)
     # Rubin: the same 9 x 7 HBM4 design against each GPU, each group with its reference bar drawn (drafts on both sides)
     w = 0.36
-    for g, (ref_lab, ref_col, val) in enumerate((("HGX B300", ORANGE, sv["chassis"]), ("HGX Rubin", ORANGE_L, sv["vs"]))):
+    for g, (ref_lab, ref_col, (lo, hi)) in enumerate((("HGX B300", ORANGE, sv["chassis"]), ("HGX Rubin", ORANGE_L, sv["vs"]))):
         rx.bar(g - w / 2, 1.0, w * 0.92, color=ref_col, edgecolor=ORANGE, lw=1.5)
-        rx.bar(g + w / 2, val, w * 0.92, color=HBM_L, edgecolor=HBM, lw=2)     # r37 G5: HBM4 light plum
-    rx.plot([1 + w / 2] * 2, sv["band"], color=INK, lw=2.5)
-    for yy in sv["band"]:
+        rx.bar(g + w / 2, lo, w * 0.92, color=HBM_L, edgecolor=HBM, lw=2)     # r37 G5: HBM4 light plum; solid = R1-uplift end
+        rx.bar(g + w / 2, hi - lo, w * 0.92, bottom=lo, color=SURFACE, edgecolor=HBM, lw=2, hatch="//")   # to the x1.33 end
+    rx.plot([1 + w / 2] * 2, sv["cap"], color=INK, lw=2.5)
+    for yy in sv["cap"]:
         rx.plot([1 + w / 2 - 0.06, 1 + w / 2 + 0.06], [yy, yy], color=INK, lw=2.5)
-    rx.text(w / 2, sv["chassis"] + 0.03, f"{sv['chassis']:.2f}", ha="center", va="bottom", fontsize=fs, color=INK)
-    rx.text(1 + w / 2 + 0.24, sv["vs"], f"{sv['vs']:.2f}\n({sv['band'][0]:.2f}–\n{sv['band'][1]:.2f})", ha="left",
-            va="center", fontsize=fs - 1, color=INK, linespacing=1.05,
+    rx.text(w / 2, sv["chassis"][1] + 0.03, f"{sv['chassis'][0]:.2f}–\n{sv['chassis'][1]:.2f}", ha="center", va="bottom",
+            fontsize=fs, color=INK, linespacing=1.0)
+    rx.text(1 + w / 2 + 0.24, sv["vs"][1], f"{sv['vs'][0]:.2f}–\n{sv['vs'][1]:.2f}", ha="left",
+            va="center", fontsize=fs, color=INK, linespacing=1.05,
             bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1))
-    rx.annotate("", xy=(1 + w / 2 - 0.13, sv["vs"] + 0.08), xytext=(w / 2 + 0.1, sv["chassis"]),
+    rx.annotate("", xy=(1 + w / 2 - 0.13, sv["vs"][1] + 0.08), xytext=(w / 2 + 0.24, sv["chassis"][1] + 0.08),
                 arrowprops=dict(arrowstyle="-|>", color=RED, lw=2.5, mutation_scale=22))
-    rx.text(0.62, 1.82, f"Rubin cuts the ratio by {100 * sv['cut']:.0f} %\n({100 * sv['cut']:.0f}–{100 * sv['cut_hi']:.0f} % on Qwen3)", ha="center",
+    rx.text(0.62, 1.82, f"Rubin cuts Qwen3 by\nabout {100 * sv['cut']:.0f}–{100 * sv['cut_hi']:.0f} %", ha="center",
             va="bottom", fontsize=fs, color=RED, fontweight="bold", linespacing=1.05)
     rx.set_xticks([0, 1], ["vs HGX B300", "vs HGX Rubin"], fontsize=fs)
     rx.tick_params(axis="x", length=0, pad=6)

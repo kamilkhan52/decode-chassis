@@ -785,18 +785,31 @@ Each item states its basis.
 - On the replayed long-conversation trace the gain is small (HBM4 0.99–1.16), because most requests in a long-context trace are
   still short (median 7.4k).
 
-**Per-user speed** (no drafts; not redone with drafts):
-- HBM4 on Qwen3 coding was flat from 35 to 75 tokens/s per user against the strongest simulated B300: 1.52 / 1.40 / 1.49 [E50].
-- With the shared fixed time per layer at ±20 %, coding at 50 spanned 1.00–1.49; at 35 tokens/s the result stayed above 1.0
-  (without speculation) [E50].
-- 20 tokens/s per user was checked only for DeepSeek-R1 in the steady model (HBM3E 0.90, HBM4 0.67).
-- On Llama with drafts, the speed matters less than the B300 reference [E63].
+**Per-user speed** (speculation basis, steady model, four workloads; E74, reviewed):
+- The search's HBM3E designs (full mesh of 8 / 9-chip torus) against the B300 at the same per-user speed, at the GPU-favourable
+  reference: 0.99 / 0.96 at 20 tokens/s, 0.93 / 0.91 at 35, 0.90 / 0.87 at 50, and 0.87–1.00 / 0.83–0.96 at 75 (central reading
+  1.13 / 1.10, 1.08 / 1.06, 1.05 / 1.01, 1.02–1.18 / 0.97–1.12). Flat to 50; at 75 the public B300 data do not decide, because
+  DeepSeek-R1's measured B300 runs jump from 42.5 to 95.2 tokens/s per user, and the B300's measured ÷ model factor at 75 is either
+  1.63 (straight line across the gap) or 1.42 (interpolated between the runs). No speed from 20 to 75 reaches parity at the
+  GPU-favourable reference; the answer does not change [model, `results/EXP74/readings.json`].
+- The reference here never falls as the speed drops (a B300 that serves faster users also serves slower ones; Decisions 15 Dec
+  23:25). On that envelope the 35 tokens/s values are 0.91–0.93, against 0.93–0.95 on the search's own rule (Section 7).
+- HBM4 designs gain at 75 (0.78 → 0.86–0.99), GDDR7 via chiplets loses (0.71 → 0.57–0.66).
+- Top per-user speed (model on both sides, drafts of up to three tokens, batch about 1): the chassis designs reach 7–20 % less than
+  the B300 (B300 380 / 300 / 280 tokens/s per user on R1 / Qwen3 / Llama; HBM3E full mesh 350 / 270 / 260). The B300's fastest
+  measured R1 run is 319 tokens/s per user, so these constants are unchecked at batch 1. Nothing binds at 20–75.
+- Before speculation, HBM4 on Qwen3 coding was flat from 35 to 75 against the strongest simulated B300 (1.52 / 1.40 / 1.49) [E50].
 
-**Whole request with prefill on GPUs** (no speculation for Qwen3 and Llama; DeepSeek-R1 with multi-token prediction):
+**Whole request with prefill on GPUs** (speculation basis; E74, reviewed):
 - Adding the prefill GPUs both sides need pulls every ratio toward 1.0, because the decode machine becomes a smaller share of
-  the bill. How much depends on the input-to-output ratio. On the DeepSeek-R1 trace (11.5k in, 270 out) the prefill GPUs cost
-  7–15× the decode machine (two prefill efficiencies), so the HBM designs move from 0.59–0.65 to 0.92–0.97. On Qwen3 coding (5.8k
-  in, 796 out) they cost 0.6–1.5×, and HBM4 moves from 1.52 to 1.16–1.27 [model, estimate, `results/PHASE7/whole_request.json`].
+  the bill; it cannot move a ratio across 1.0. With drafts the B300 decodes faster, so prefill is a larger share than before:
+  prefill ÷ decode GPU time per output token 2.8–3.3 (chat) and 2.7–3.1 (coding) at 1.3 PFLOP/s per GPU, against 1.5–1.7 without
+  drafts [model, estimate, `results/EXP74/whole_request.json`].
+- At the 3.0 PFLOP/s end (less prefill, so less dilution): within 5 % of the B300 are Qwen3 chat at the primary reading (HBM3E
+  full mesh 1.00, torus 0.98, HBM4 0.98) and Llama at the GPU-favourable bound for HBM3E (0.98–1.00). The chassis stays more than
+  5 % ahead on Qwen3 coding at the primary reading (full mesh 1.09, torus 1.06) and on Llama at its central reading (HBM3E 1.16),
+  and more than 5 % behind on Qwen3 chat at the GPU-favourable reading (0.89–0.93) and on DeepSeek-R1 (0.92–0.94 for the replayed
+  designs; about 0.94–0.95 estimated for the search's HBM3E designs).
 - The question asked was about the decode machine, so the verdicts above are decode-only. For a buyer of whole serving systems
   every difference is smaller.
 
@@ -889,7 +902,8 @@ architecture, and only a buyer that can recover the design cost over large volum
 - **A replay engine with pipelined layouts**, to settle the hand design [E36] and the 6-chip × 6-stack HBM4 variant [E62].
 - **A design search with speculative decoding in its objective**, exploring what E68 found the final designs lack: more compute per
   byte (HBM4), a chip count with expert groups of 2, 4 or 8 or a switched fabric, and 36 GB stacks for coding-like traffic.
-- **Per-user speed, the newer GPU and whole-request cost** redone on the speculation basis (Section 8).
+- **A measured B300 frontier between 45 and 95 tokens/s per user** (any model), to decide the 75 tokens/s reading (Section 8, E74).
+  Per-user speed, the newer GPU and whole-request cost are now on the speculation basis (E48 addendum, E74).
 
 ## Appendix A. Terms
 
@@ -974,6 +988,7 @@ architecture, and only a buyer that can recover the design cost over large volum
 | E71 | CPU-less CXL near-memory chassis |
 | E72 | The CXL box as a KV and attention tier beside a B300 |
 | E73 | Packaging and space: box heights, racks at fixed power against B300 and GB300 NVL72 racks, multi-tray groups |
+| E74 | Per-user speed (20–75 tokens/s, top speed) and whole-request cost with prefill on GPUs, on the speculation basis |
 
 ## Appendix C. Files
 

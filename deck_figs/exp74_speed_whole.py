@@ -1,14 +1,16 @@
 """EXP74 figure (15 Dec): per-user speed and whole-request cost on the speculation basis (drafts on both sides).
 Left: four-workload tokens per four-year $ with the HGX B300 at the same per-user speed = 1, for the search's HBM3E leaders, its
-HBM4 leader and the GDDR7-via-chiplets seed at 20 / 35 / 50 / 75 tok/s per user; solid to the GPU-favourable reference (R1's
-measured ÷ model factor at that speed), hatched to the central reading (Qwen3 x1.33, Llama calibrated on Llama). 20 tok/s is the
-strict reading (factor read at the B300's slowest measured run, 26 tok/s). Results/EXP74/speed.json.
+HBM4 leader and the GDDR7-via-chiplets seed at 20 / 35 / 50 / 75 tok/s per user; solid to the GPU-favourable reference after the
+review (monotone envelope over speed; 20 tok/s strict, factor read at the slowest measured run; 75 tok/s straight-line frontier),
+hatched to the central reading (Qwen3 x1.33, Llama calibrated on Llama); at 75 a whisker to the reading with R1's factor
+interpolated between measured runs. results/EXP74/readings.json.
 Right: decode-only and whole-request (prefill on B300 GPUs, both sides) tokens per four-year $, B300 = 1, best design per model;
 solid to the GPU-favourable reading, hatched to the other; whisker over prefill efficiency 1.3-3.0 PFLOP/s per GPU.
 results/EXP74/whole_request.json.  [model]  Run: python3 -B deck_figs/exp74_speed_whole.py
 """
 import json
 
+from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 from style import BLUE, BLUE_L, HBM, HBM_L, INK, INK2, LIGHT, ORANGE, ORANGE_L, RES, SURFACE, apply, plt, save
@@ -17,7 +19,7 @@ DES = [("hbm3e_mesh8_330", "HBM3E, 8 chips, full mesh", HBM, HBM),
        ("hbm3e_torus9_330", "HBM3E, 9-chip torus", HBM_L, HBM),
        ("hbm4_torus9_210", "HBM4, 9-chip torus", "#d9a8cc", HBM),
        ("seed_gddr7_fanout", "GDDR7 via chiplets", BLUE_L, BLUE)]
-SPEEDS = [("u20_strict", "20"), ("u35", "35"), ("u50", "50"), ("u75", "75")]
+SPEEDS = [("20", "20"), ("35", "35"), ("50", "50"), ("75", "75")]
 
 
 def hbar(ax, x, lo, hi, w, fc, ec):
@@ -29,18 +31,23 @@ def hbar(ax, x, lo, hi, w, fc, ec):
 def main(name="exp74_speed_whole"):
     apply()
     plt.rcParams["hatch.linewidth"] = 2.5
-    s = json.loads((RES / "EXP74" / "speed.json").read_text())
+    s = json.loads((RES / "EXP74" / "readings.json").read_text())
     wr = json.loads((RES / "EXP74" / "whole_request.json").read_text())["cases"]
     fig, (a, b) = plt.subplots(1, 2, figsize=(17.5, 7.0), gridspec_kw=dict(width_ratios=[1.15, 1]))
     w = 0.16
     for gi, (k, lab) in enumerate(SPEEDS):
         for j, (dn, dl, fc, ec) in enumerate(DES):
-            r = s["designs"][dn][k]
-            lo, hi = r["gpu_favourable"]["combined_score"], r["central"]["combined_score"]
+            r = s["designs"][dn]
+            lo, hi = r[f"u{k}|gpu_favourable|monotone"]["score"], r[f"u{k}|central|monotone"]["score"]
             x = gi + (j - 2) * w
             hbar(a, x, lo, hi, w * 0.92, fc, ec)
+            top = hi
+            if k == "75":
+                alt = r["u75|gpu_favourable|interp75_monotone"]["score"]
+                a.plot([x, x], [lo, alt], color=INK, lw=2.5)
+                a.plot([x - w * 0.3, x + w * 0.3], [alt, alt], color=INK, lw=2.5)
             if j < 2:
-                a.text(x, hi + 0.02, f"{lo:.2f}", ha="center", va="bottom", fontsize=17, color=INK, rotation=90)
+                a.text(x, top + 0.02, f"{lo:.2f}", ha="center", va="bottom", fontsize=17, color=INK, rotation=90)
         x = gi + 2 * w
         a.bar(x, 1.0, w * 0.92, color=ORANGE_L, edgecolor=ORANGE, linewidth=2)
     a.axhline(1.0, color=INK2, lw=1.5, zorder=0)
@@ -91,6 +98,7 @@ def main(name="exp74_speed_whole"):
     b.set_title("Decode only vs whole request", fontsize=24, color=INK, loc="left")
     hl += [Patch(facecolor=ORANGE_L, edgecolor=ORANGE, linewidth=2, label="HGX B300"),
            Patch(facecolor=SURFACE, edgecolor=INK2, linewidth=2, hatch="//", label="hatched: to the central B300 reading"),
+           Line2D([0], [0], color=INK, lw=2.5, label="left, 75: B300 factor interpolated between runs"),
            Patch(facecolor=BLUE_L, edgecolor=BLUE, linewidth=2, label="right: decode machine only"),
            Patch(facecolor=HBM_L, edgecolor=HBM, linewidth=2, label="right: with prefill on B300 GPUs (whisker 1.3–3.0 PFLOP/s)")]
     fig.tight_layout()

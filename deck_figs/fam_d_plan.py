@@ -250,6 +250,24 @@ PHASE_NAMES = OrderedDict([
 ])
 
 
+def dec13_status(num, txt):
+    """15 Dec: how the Plan records completion of a 13 Dec direction (numbered items, no checkbox of their own).
+    Done when the item says "Done 20..", or "Direction N closed" (item 1: "Direction 1 closed; deck slides cxl_box, cxl_tier"),
+    or its status bracket lists stages that are each "done" or "deprioritised", at least one stage per sub-bullet (item 2:
+    "[stage 1 done ...; ✅ stage 2(a) done ...; ✅ stage 2(b) part 1 done ...; part 2 replay deprioritised]", three sub-bullets).
+    Sub-bullet [x] boxes alone no longer count: item 1 had [x] parts long before the direction closed."""
+    if re.search(rf"\bDone 20\d\d|\bDirection {num} closed\b", txt):
+        return True, "closed"
+    br = re.search(r"\[(stage .*?)\]", txt, re.S)
+    if br:
+        clauses = [c.strip() for c in br.group(1).split(";") if c.strip()]
+        stages = set(re.findall(r"stage (\S+?)(?: part \d)? done", br.group(1)))
+        bullets = len(re.findall(r"^\s+- ", txt, re.M))
+        if clauses and all(re.search(r"stage \S+( part \d)? done|deprioritised", c) for c in clauses) and len(stages) >= bullets:
+            return True, "stages " + ", ".join(sorted(stages))
+    return False, "open"
+
+
 def parse_plan():
     src = (VAULT / "Decode_Chassis_Plan.md").read_text()
     sections, cur = [], None
@@ -276,8 +294,9 @@ def parse_plan():
         body = body[:body.index("\n## ")] if "\n## " in body else body
         for m in re.finditer(r"^(\d+)\. \*\*(.+?)\*\*(.*?)(?=^\d+\. \*\*|\Z)", body, re.M | re.S):
             txt = m.group(2) + m.group(3)
-            dec13.append(dict(num=int(m.group(1)), name=m.group(2), text=txt,
-                              done=bool(re.search(r"\bDone 20\d\d|\[x\]", txt))))
+            done, how = dec13_status(int(m.group(1)), txt)
+            dec13.append(dict(num=int(m.group(1)), name=m.group(2), text=txt, done=done, how=how,
+                              refuted=done and bool(re.search(r"\brefuted\b", txt))))
     g = dict(items=sorted([it for s in gs for it in s["items"]], key=lambda it: it["name"][0] != "G"))
     phases = []
     for key, short in PHASE_NAMES.items():
@@ -286,14 +305,20 @@ def parse_plan():
     return g["items"], phases, dec13
 
 
+# fig_plan is drawn 17 in wide and shown 1112 px wide (scale 0.654): 1 pt = 1.389 x 0.654 = 0.91 slide px.
+CHIP_FS = 28     # 25.4 px
+LAB_FS = 29      # 26.3 px (phase-row labels and counts, row titles)
+FIG_H = 8.6      # shown at 1112 x 563 px
+
+
 def fig_plan():
     gitems, phases, dec13 = parse_plan()
     assert gitems and all(re.match(r"[GK]\d", it["name"]) for it in gitems), [it["name"] for it in gitems]
     apply()
-    fig = plt.figure(figsize=(17, 7.6))
+    fig = plt.figure(figsize=(17, FIG_H))   # 15 Dec: 7.6 -> 8.6 in so 29 pt phase rows do not overlap
     # top strip: Kamil's directions as chips (5-6 Dec rows, then a 13 Dec row)
     from matplotlib.patches import FancyBboxPatch
-    axg = fig.add_axes([0.0, 0.49, 1.0, 0.51])
+    axg = fig.add_axes([0.0, 1 - 3.88 / FIG_H, 1.0, 3.88 / FIG_H])   # 388 px strip, 1 in = 100 px
     axg.set_xlim(0, 1700)
     axg.set_ylim(388, 0)
     axg.axis("off")
@@ -330,21 +355,21 @@ def fig_plan():
     first_open = next((it["name"][:3] for it in gitems if not it["done"] and it["name"].startswith("K")), None)
     if first_open:
         short[first_open] = "next: " + short[first_open]
-    axg.text(10, 150, "Your\ndirections\n(first):", fontsize=26, weight="bold", color=INK, va="center",
+    axg.text(10, 150, "Your\ndirections\n(first):", fontsize=LAB_FS, weight="bold", color=INK, va="center",
              linespacing=1.1)
     x, y = 235, 45
     rend = fig.canvas.get_renderer()
     for k, it in enumerate(gitems):
         nm = short[it["name"][:3]]  # fails loudly on a new direction: add its plain name
         mark = ("✗ " if it["name"][:3] in lost else "✓ ") if it["done"] else "○ "   # r37 visual B m1: ✗ on failed
-        t = axg.text(0, y, mark + nm, fontsize=24, va="center",
+        t = axg.text(0, y, mark + nm, fontsize=CHIP_FS, va="center",
                      color="white" if it["done"] else INK, weight="bold" if it["done"] else "normal", zorder=3)
         w = t.get_window_extent(rend).width / fig.dpi * 100 + 28   # measured text width in slide px + padding
         if x + w > 1690:
             x, y = 235, y + 72
         t.set_position((x + 14, y))
         c = (RED if it["name"][:3] in lost else BLUE) if it["done"] else "white"
-        axg.add_patch(FancyBboxPatch((x, y - 28), w, 56, boxstyle="round,pad=0,rounding_size=10", facecolor=c,
+        axg.add_patch(FancyBboxPatch((x, y - 30), w, 60, boxstyle="round,pad=0,rounding_size=10", facecolor=c,
                                      edgecolor=c if it["done"] else BLUE, lw=2.4, zorder=2))
         x += w + 14
     assert y <= 45 + 216, "G strip needs a fifth row"
@@ -355,7 +380,7 @@ def fig_plan():
     skip13 = ("Bottleneck analysis slide",)
     y13 = y + 88
     axg.plot([10, 1690], [y13 - 44, y13 - 44], color=LIGHT, lw=1.5)
-    axg.text(10, y13, "13 Dec:", fontsize=26, weight="bold", color=INK, va="center")
+    axg.text(10, y13, "13 Dec:", fontsize=LAB_FS, weight="bold", color=INK, va="center")
     x = 235
     tiles13 = []
     for it in dec13:
@@ -363,18 +388,20 @@ def fig_plan():
             continue
         key = next(k for k in short13 if it["name"].startswith(k))
         nm = short13[key]
-        t = axg.text(0, y13, ("✓ " if it["done"] else "○ ") + nm, fontsize=24, va="center",
+        if it["refuted"]:      # the Plan text says "refuted" (item 1: EXP71 refuted, EXP72 rule met only on a cell no server offers)
+            nm += ": refuted"
+        t = axg.text(0, y13, (("✗ " if it["refuted"] else "✓ ") if it["done"] else "○ ") + nm, fontsize=CHIP_FS, va="center",
                      color="white" if it["done"] else INK, weight="bold" if it["done"] else "normal", zorder=3)
         w = t.get_window_extent(rend).width / fig.dpi * 100 + 28
         t.set_position((x + 14, y13))
-        c = BLUE if it["done"] else "white"
-        axg.add_patch(FancyBboxPatch((x, y13 - 28), w, 56, boxstyle="round,pad=0,rounding_size=10", facecolor=c,
-                                     edgecolor=BLUE, lw=2.4, zorder=2))
+        c = (RED if it["refuted"] else BLUE) if it["done"] else "white"
+        axg.add_patch(FancyBboxPatch((x, y13 - 30), w, 60, boxstyle="round,pad=0,rounding_size=10", facecolor=c,
+                                     edgecolor=c if it["done"] else BLUE, lw=2.4, zorder=2))
         x += w + 14
-        tiles13.append((nm, it["done"]))
+        tiles13.append((nm, it["done"], it["how"]))
     assert len(tiles13) == 2 and x <= 1690, tiles13
     # phase bars
-    ax = fig.add_axes([0.23, 0.02, 0.72, 0.46])
+    ax = fig.add_axes([0.255, 0.015, 0.735, (FIG_H - 3.88 - 0.2) / FIG_H])
     n = len(phases)
     for i, (name, items) in enumerate(phases):
         done = sum(it["done"] for it in items)
@@ -384,12 +411,12 @@ def fig_plan():
         ax.barh(i, sup, left=done, color=LIGHT, height=0.64)
         ax.barh(i, open_, left=done + sup, facecolor="white", edgecolor=BLUE, lw=2, height=0.64)
         txt = f"{done} of {len(items)} done" + (f", {sup} superseded" if sup else "")
-        ax.text(len(items) + 0.2, i, txt, va="center", fontsize=24, color=INK2)
+        ax.text(len(items) + 0.2, i, txt, va="center", fontsize=LAB_FS, color=INK2)
     ax.set_yticks(range(n), [p[0] for p in phases])
-    ax.tick_params(axis="y", length=0, labelsize=25, labelcolor=INK)
+    ax.tick_params(axis="y", length=0, labelsize=LAB_FS, labelcolor=INK)
     ax.set_ylim(n - 0.5, -0.6)
     mx = max(len(p[1]) for p in phases)
-    ax.set_xlim(0, mx + 4.6)
+    ax.set_xlim(0, mx + 7.6)
     ax.set_xticks([])
     for sp in ("left", "bottom"):
         ax.spines[sp].set_visible(False)

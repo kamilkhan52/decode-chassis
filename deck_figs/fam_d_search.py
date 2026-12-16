@@ -276,19 +276,19 @@ def fig_search_feasibility():
     c29 = load("EXP29/analysis.json")["best_custom_v5"]            # evaluator v5: package review corrections as rules
     c30 = load("EXP30/analysis.json")["best_by_split"]["2x2"]       # evaluator v5.1: logic split into 2x2 chiplets
     # (label, value, held-out, note, kind)
+    # 15 Dec: labels and notes shortened so the figure fits 12.5 in at 24 pt (shown 1010 px wide; 24 pt = 27 px)
     rows = [
-        ("HGX B300 (reference = 1)", 1.0, None, "8 GPUs, same four workloads", "b300"),
-        ("Third search's leader, as run", as_run["best"], None, f"{n_dies} dies: beyond link reach", "fail"),
-        ("Best after re-score (old rules)", a["verdict"]["best"], a["verdict"]["best_heldout"],
-         "now infeasible", "old"),
-        ("… with design cost (old rules)", surv["nre"]["NRE mid $330M"]["5,000 boxes"], None, "5,000 boxes; = exp. 29 by chance",
+        ("HGX B300 (= 1)", 1.0, None, "8 GPUs, same four workloads", "b300"),
+        ("Third search, as run", as_run["best"], None, f"{n_dies} dies: beyond link reach", "fail"),
+        ("Re-scored, old rules", a["verdict"]["best"], a["verdict"]["best_heldout"], "now infeasible", "old"),
+        ("… with design cost", surv["nre"]["NRE mid $330M"]["5,000 boxes"], None, "5,000 boxes (= one-die row)",
          "light"),
-        ("Same, typical links", 0.0, None,
+        ("… at typical links", 0.0, None,
          f"{typ['logic_mm2']:,.0f} mm² logic die > {typ['logic_cap_mm2']:g} mm²", "zero"),
-        ("Custom die for typical links (old rules)", reopt["score"], None, "best of a fixed grid", "old"),
-        ("Package rules (exp. 29), one logic die", c29["score"]["combined_score"], c29["heldout_workloads"],
+        ("Custom die, typical links", reopt["score"], None, "old rules; best of a fixed grid", "old"),
+        ("Package rules, one die", c29["score"]["combined_score"], c29["heldout_workloads"],
          f"{c29['design']['units_per_chip']} dies × {c29['design']['chips']} chips", "search"),
-        ("Package rules (exp. 30), 2×2 chiplets", c30["score"]["combined_score"], c30["heldout_workloads"],
+        ("Package rules, 2×2 chiplets", c30["score"]["combined_score"], c30["heldout_workloads"],
          f"{c30['point']['units']} dies × {c30['point']['chips']} chips", "search"),
         ("GDDR7 chassis", gfam["search"], gfam["heldout_workloads"], "typical inputs", "gddr"),
         ("Two memory types", a["verdict"]["second_memory"]["best_two"], None, "custom die + GDDR7", "grey"),
@@ -311,45 +311,56 @@ def fig_search_feasibility():
     close(gd["score"]["combined_score"], rows[8][1], 1e-4, "GDDR7 file vs analysis")
 
     apply()
-    fig, ax = plt.subplots(figsize=(17, 8.3))
+    FS = 24                               # 24 pt = 27 px on the slide (12.5 in shown 1010 px wide)
+    fig = plt.figure(figsize=(12.5, 6.1))
+    ax = fig.add_axes([0.31, 0.135, 0.685, 0.85])
     n = len(rows)
     ys = np.arange(n)
     colour = dict(b300=ORANGE, fail=RED, search=VIOLET, old=VIOLET, light=VIOLET, zero=RED, gddr=BLUE, grey=MUTED)
-    bg = dict(facecolor=SURFACE, edgecolor="none", pad=2)
+    bg = dict(facecolor=SURFACE, edgecolor="none", pad=1)
     ax.axvline(1.0, color=INK2, lw=1.6, ls=(0, (4, 3)), zorder=1)
     for yv, (name, v, h, note, kind) in zip(ys, rows):
         c = colour[kind]
         if kind == "fail":
-            ax.barh(yv, v, height=0.62, facecolor="none", edgecolor=RED, hatch="///", lw=2.4, zorder=2)
+            ax.barh(yv, v, height=0.64, facecolor="none", edgecolor=RED, hatch="///", lw=2.4, zorder=2)
         elif kind != "zero":
-            ax.barh(yv, v, height=0.62, color=c, alpha={"light": 0.25, "old": 0.45}.get(kind, 1.0), zorder=2)
+            ax.barh(yv, v, height=0.64, color=c, alpha={"light": 0.25, "old": 0.45}.get(kind, 1.0), zorder=2)
         if h:
-            ax.plot([h], [yv], marker="D", ms=13, color="white", mec=INK, mew=2.2, zorder=5)
+            ax.plot([h], [yv], marker="D", ms=11, color="white", mec=INK, mew=2.0, zorder=5)
         val = "0" if kind == "zero" else ("1" if kind == "b300" else r3(v))
         if kind == "b300":
             pass                          # its value is the axis unit; the name says "= 1"
         elif kind == "fail":
             note = f"{val} · {note}"      # value goes in the notes column, clear of the bar and the parity line
         else:
-            ax.text(v + 0.012, yv, val, va="center", fontsize=25, zorder=4, color=RED if kind == "zero" else INK,
-                    weight="bold")
+            ax.text(v + 0.012, yv, val, va="center", fontsize=FS, zorder=4, color=RED if kind == "zero" else INK,
+                    weight="bold", bbox=bg)
         if h:
             note = f"held out {r3(h)} · {note}"
-        ax.text(1.04, yv, note, va="center", fontsize=26, color=RED if kind in ("fail", "zero") else INK2, zorder=4,
+        ax.text(1.09, yv, note, va="center", fontsize=FS, color=RED if kind in ("fail", "zero") else INK2, zorder=4,
                 weight="bold" if kind == "fail" else "normal")
     ax.set_yticks(ys, [r[0] for r in rows])
-    ax.tick_params(axis="y", length=0, labelsize=26, labelcolor=INK)
-    ax.set_ylim(n - 0.5, -0.6)
-    ax.set_xlim(0, 2.2)
-    ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.tick_params(axis="y", length=0, labelsize=FS, labelcolor=INK, pad=4)
+    ax.set_ylim(n - 0.5, -0.55)
+    ax.set_xlim(0, 3.3)
+    ax.set_xticks([0, 0.5, 1.0])
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     ax.spines["bottom"].set_bounds(0, 1.0)
     ax.grid(axis="x", color=GRID)
     for gl in ax.get_xgridlines():
         gl.set_zorder(0)
-    ax.set_xlabel("Tokens per four-year $ (HGX B300 = 1)   ◇ held-out workloads", x=0.0, ha="left", fontsize=26)
-    ax.tick_params(axis="x", labelsize=26)
-    save(fig, "fig_search_feasibility")
+    ax.tick_params(axis="x", labelsize=FS, pad=3)
+    fig.text(0.295, 0.005, "tokens per four-year $\n(HGX B300 = 1)", fontsize=FS, color=INK, ha="right", va="bottom",
+             linespacing=1.05)
+    fig.text(0.31 + 0.685 * 1.09 / 3.3, 0.03, "◇ held-out workloads", fontsize=FS, color=INK, ha="left", va="bottom")
+    # fail loudly if any text runs off the figure
+    fig.canvas.draw()
+    rend = fig.canvas.get_renderer()
+    W = fig.get_figwidth() * fig.dpi
+    for t in ax.texts + fig.texts + ax.get_yticklabels():
+        e = t.get_window_extent(rend)
+        assert e.x0 >= 2 and e.x1 <= W - 2, (t.get_text(), e.x0, e.x1, W)
+    save(fig, "fig_search_feasibility", tight=False)
 
 
 # ------------------------------------------------------------------------------------------------ design map

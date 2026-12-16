@@ -1,6 +1,6 @@
 # EXP77: how much of the CPU decode gap is llama.cpp? A tuned CPU serving engine on the same node (Plan 6.2 follow-up)
 
-Status: **preregistered 2026-12-16 04:50 PT (Claude Opus 5.5, research lane), before any build or measurement.**
+Status: **preregistered 2026-12-16 04:46 PT (Claude Opus 5.5, research lane), before any build or measurement.**
 
 ## Why
 EXP75 measured dense Qwen3-8B batch-1 decode on one socket of a 2× EPYC 9334 (DDR5-4800 assumed) at 0.46 of spec, which is

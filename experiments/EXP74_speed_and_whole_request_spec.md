@@ -199,3 +199,10 @@ Four mismatches in the new report text, all fixed in the report and here: torus 
 (HBM4 seed on R1 −5 %), not 7–20 %; R1 replayed designs 0.90–0.93 at the 3.0 PFLOP/s end (HBM 0.92–0.93); Llama central 1.15–1.16.
 Wording: "flat from 35 to 50"; "no speed clearly exceeds parity (best 1.00)"; Qwen3 coding at the GPU-favourable reading is also within
 5 % (0.97–1.02); the larger prefill share holds on Qwen3, not on Llama central. The E72 paragraph matched in full.
+
+### Correction to the exploratory addendum (15 Dec 23:55 PT): the witnesses disagree
+The same file (`results/EXP74/b200_witness.json`) holds the FP8 frontiers too. B300 FP8 R1: factor 0.765 (37.5 tok/s), 0.768 (66.4),
+**0.564 (76.5)**; B200 FP8: 0.765 (51.4) → 0.474 (70.4). On FP8 the factor falls by about a quarter between ~40–65 and ~75 tok/s, which
+leans to the factor-interpolated (chassis-favourable) end at 75; only the B200 FP4 frontier keeps its factor to 76 tok/s. FP4 is the
+precision of the R1 reference, but the FP8 runs are the B300's own. **So the 75 tok/s cell stays undecided (full mesh 0.87–1.00, torus
+0.83–0.96) with no lean either way**; the sentence above ("leans toward the GPU-favourable end") is withdrawn.

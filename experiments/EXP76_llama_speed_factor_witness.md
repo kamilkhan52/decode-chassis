@@ -28,3 +28,34 @@ frontier cannot replace a B300 run); only the stated lean may change. Caveat sta
 prefill, whose share changes with concurrency.
 
 Budget: < 0.1 CPU-h on the Mac. No GPU. Runner: `tools/exp76_llama_speed_factor.py` → `results/EXP76/factors.json`.
+
+## Result (2026-12-16 04:14 PT; `results/EXP76/factors.json`)
+Preregistered statistic, grid frontier (best measured run with TPOT ≤ 1/u ÷ model at u), r = f(75) ÷ f(35), FP8:
+1k/1k 1.17, 1k/8k 0.88, 8k/1k 0.90; **median 0.90 → between 0.85 and 0.95: no lean** (FP4 check: 1.13 / 0.73 / 0.82, median 0.82).
+The grid statistic is a step function: the measured runs sit at concurrency 16/32/64/128 and TP 1/2/4/8, so between runs the same
+measured point is compared against a model that keeps rising with u, and f(u) zig-zags by ±20 % (e.g. FP8 1k/8k 0.87 → 0.93 → 0.74 →
+0.89 → 0.76 → 0.99 from 40 to 90 tok/s). It cannot resolve a trend of the size in question (EXP74's FP8 R1 witnesses fall by ~25 %).
+
+## Exploratory addendum (04:14 PT, not preregistered, no review): factor on each measured Pareto run at its own speed
+The method of EXP74's R1 witness (`tools/exp76_pareto_points.py` → `results/EXP76/pareto_points.json`). B200 Llama-3.3-70B, measured ÷
+EXP52 TRT-refit model (decode-only, same speed), the runs nearest 35–50 and 70–95 tok/s:
+
+| precision, lengths | ~35–50 tok/s | ~65–75 tok/s | ~95–100 tok/s |
+|---|---|---|---|
+| FP8 1k/8k (decode-dominated) | 0.98 (47.6) | 1.00 (68.7) | 1.10 (94.9) |
+| FP8 1k/1k | 0.50 (33.4), 0.60 (53.1) | 0.68 (74.5) | 0.79 (101.5) |
+| FP8 8k/1k | 0.33 (44.1) | 0.32 (66.2) | 0.35 (92.9) |
+| FP4 1k/8k | 1.03 (38.9), 1.18 (52.3) | 1.05 (70.3) | 1.09 (94.7) |
+| FP4 1k/1k | 0.69 (45.1) | 0.85 (64.9) | 0.86 (82.6) |
+| FP4 8k/1k | 0.43 (34.0), 0.43 (52.3) | 0.39 (73.2) | 0.41 (100.1) |
+
+Read run by run, the Llama factor **holds or rises** from 35–50 to 70–75 tok/s on every FP8 length pair and on the decode-dominated
+FP4 pair (the FP4 1k/8k run at 52 tok/s is the one high outlier, so r = 0.89 against it); it falls only past ~120 tok/s (TP8,
+concurrency ≤ 16). The levels differ by length pair because aggregated runs carry prefill (8k/1k: ~0.3–0.4); the trend within a
+pair is what this witness reads. This is the B200 FP4 R1 witness's shape (holds to 76 tok/s), not the FP8 R1 witnesses' (fall ~25 %).
+
+**Reading.** Preregistered rule: no lean. The run-by-run reading leans to the GPU-favourable end of EXP74's 75 tok/s cell (HBM3E full
+mesh ~0.87, torus ~0.83 on the monotone basis), now on two witnesses (B200 FP4 R1, B200 Llama FP8 and FP4) against two (B300 FP8 R1,
+B200 FP8 R1). Caveats: Llama is dense with no expert parallelism, so its factor need not follow R1's; aggregated runs; B200, not
+B300. **The cell stays a range (0.87–1.00 / 0.83–0.96); no number changes. The verdict "no parity at any speed" is unaffected
+either way.** Compute: < 0.01 CPU-h. [measured (InferenceX B200, snapshot 2026-12-04), model (EXP52 TRT refit)]

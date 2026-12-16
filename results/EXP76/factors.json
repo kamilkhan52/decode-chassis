@@ -1,0 +1,996 @@
+{
+ "params": {
+  "tau_layer": 3.556671615084134e-05,
+  "tau_coll": 7.038270426458336e-06
+ },
+ "rows": [
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 20,
+   "measured": {
+    "tok_s_gpu": 4073.3956658936568,
+    "tpot_ms": 29.912919624856595,
+    "tp": 1,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 8300.126091028565,
+   "model_layout": "tp1 B=273",
+   "factor": 0.4907631066347903
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 25,
+   "measured": {
+    "tok_s_gpu": 4073.3956658936568,
+    "tpot_ms": 29.912919624856595,
+    "tp": 1,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 8300.126091028565,
+   "model_layout": "tp1 B=273",
+   "factor": 0.4907631066347903
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 30,
+   "measured": {
+    "tok_s_gpu": 4073.3956658936568,
+    "tpot_ms": 29.912919624856595,
+    "tp": 1,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 8300.126091028565,
+   "model_layout": "tp1 B=273",
+   "factor": 0.4907631066347903
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 35,
+   "measured": {
+    "tok_s_gpu": 3238.171247689109,
+    "tpot_ms": 18.816322739899228,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 8172.4851064053555,
+   "model_layout": "tp1 B=233",
+   "factor": 0.39622846729339706
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 40,
+   "measured": {
+    "tok_s_gpu": 3238.171247689109,
+    "tpot_ms": 18.816322739899228,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 8032.058166911328,
+   "model_layout": "tp1 B=201",
+   "factor": 0.4031558512647481
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 45,
+   "measured": {
+    "tok_s_gpu": 3238.171247689109,
+    "tpot_ms": 18.816322739899228,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 7891.631227417197,
+   "model_layout": "tp1 B=175",
+   "factor": 0.4103297726886954
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 50,
+   "measured": {
+    "tok_s_gpu": 3238.171247689109,
+    "tpot_ms": 18.816322739899228,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 6485.658920445028,
+   "model_layout": "tp1 B=130",
+   "factor": 0.4992817672667428
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 60,
+   "measured": {
+    "tok_s_gpu": 2269.0050092545243,
+    "tpot_ms": 13.427865942823182,
+    "tp": 4,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 5222.305193735024,
+   "model_layout": "tp2 B=174",
+   "factor": 0.4344834177781399
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 75,
+   "measured": {
+    "tok_s_gpu": 1528.3317099448725,
+    "tpot_ms": 9.852066252557226,
+    "tp": 4,
+    "conc": 64,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 3291.5504418488563,
+   "model_layout": "tp2 B=88",
+   "factor": 0.4643196988609453
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 90,
+   "measured": {
+    "tok_s_gpu": 1528.3317099448725,
+    "tpot_ms": 9.852066252557226,
+    "tp": 4,
+    "conc": 64,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2520.8874526543036,
+   "model_layout": "tp4 B=112",
+   "factor": 0.606267331901571
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 20,
+   "measured": {
+    "tok_s_gpu": 2976.778777159775,
+    "tpot_ms": 21.004907298648114,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 3440.041588523464,
+   "model_layout": "tp2 B=168",
+   "factor": 0.8653322061834343
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 25,
+   "measured": {
+    "tok_s_gpu": 2976.778777159775,
+    "tpot_ms": 21.004907298648114,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 3440.041588523464,
+   "model_layout": "tp2 B=168",
+   "factor": 0.8653322061834343
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 30,
+   "measured": {
+    "tok_s_gpu": 2976.778777159775,
+    "tpot_ms": 21.004907298648114,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 3440.041588523464,
+   "model_layout": "tp2 B=168",
+   "factor": 0.8653322061834343
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 35,
+   "measured": {
+    "tok_s_gpu": 2976.778777159775,
+    "tpot_ms": 21.004907298648114,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 3440.041588523464,
+   "model_layout": "tp2 B=168",
+   "factor": 0.8653322061834343
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 40,
+   "measured": {
+    "tok_s_gpu": 2976.778777159775,
+    "tpot_ms": 21.004907298648114,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 3440.041588523464,
+   "model_layout": "tp2 B=168",
+   "factor": 0.8653322061834343
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 45,
+   "measured": {
+    "tok_s_gpu": 2976.778777159775,
+    "tpot_ms": 21.004907298648114,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 3203.4433361174006,
+   "model_layout": "tp2 B=142",
+   "factor": 0.9292434623699807
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 50,
+   "measured": {
+    "tok_s_gpu": 2150.6809831986584,
+    "tpot_ms": 14.564750177389195,
+    "tp": 4,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2908.502663918065,
+   "model_layout": "tp2 B=116",
+   "factor": 0.7394461108388536
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 60,
+   "measured": {
+    "tok_s_gpu": 2150.6809831986584,
+    "tpot_ms": 14.564750177389195,
+    "tp": 4,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2404.3121724973666,
+   "model_layout": "tp4 B=160",
+   "factor": 0.8945098759637103
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 75,
+   "measured": {
+    "tok_s_gpu": 1476.4657862930112,
+    "tpot_ms": 10.533987555954319,
+    "tp": 4,
+    "conc": 64,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 1949.856662137568,
+   "model_layout": "tp4 B=104",
+   "factor": 0.7572176021771811
+  },
+  {
+   "prec": "fp8",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 90,
+   "measured": {
+    "tok_s_gpu": 1476.4657862930112,
+    "tpot_ms": 10.533987555954319,
+    "tp": 4,
+    "conc": 64,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 1495.4011517795866,
+   "model_layout": "tp4 B=66",
+   "factor": 0.9873376013760311
+  },
+  {
+   "prec": "fp8",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 20,
+   "measured": {
+    "tok_s_gpu": 839.3599571002496,
+    "tpot_ms": 37.088039943538114,
+    "tp": 2,
+    "conc": 64,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2583.6953883901438,
+   "model_layout": "tp2 B=168",
+   "factor": 0.32486800141840266
+  },
+  {
+   "prec": "fp8",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 25,
+   "measured": {
+    "tok_s_gpu": 839.3599571002496,
+    "tpot_ms": 37.088039943538114,
+    "tp": 2,
+    "conc": 64,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2583.6953883901438,
+   "model_layout": "tp2 B=168",
+   "factor": 0.32486800141840266
+  },
+  {
+   "prec": "fp8",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 30,
+   "measured": {
+    "tok_s_gpu": 677.9116437823596,
+    "tpot_ms": 22.657888212284746,
+    "tp": 2,
+    "conc": 32,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2583.6953883901438,
+   "model_layout": "tp2 B=168",
+   "factor": 0.2623806377596063
+  },
+  {
+   "prec": "fp8",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 35,
+   "measured": {
+    "tok_s_gpu": 677.9116437823596,
+    "tpot_ms": 22.657888212284746,
+    "tp": 2,
+    "conc": 32,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2424.7792311945077,
+   "model_layout": "tp2 B=139",
+   "factor": 0.27957664560183615
+  },
+  {
+   "prec": "fp8",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 40,
+   "measured": {
+    "tok_s_gpu": 677.9116437823596,
+    "tpot_ms": 22.657888212284746,
+    "tp": 2,
+    "conc": 32,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2236.24645938601,
+   "model_layout": "tp2 B=112",
+   "factor": 0.3031471065888189
+  },
+  {
+   "prec": "fp8",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 45,
+   "measured": {
+    "tok_s_gpu": 506.5037314316089,
+    "tpot_ms": 15.115863156303075,
+    "tp": 4,
+    "conc": 32,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2047.7136875790563,
+   "model_layout": "tp2 B=91",
+   "factor": 0.2473508550067033
+  },
+  {
+   "prec": "fp8",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 50,
+   "measured": {
+    "tok_s_gpu": 506.5037314316089,
+    "tpot_ms": 15.115863156303075,
+    "tp": 4,
+    "conc": 32,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 1924.4318257030684,
+   "model_layout": "tp4 B=154",
+   "factor": 0.2631965054135206
+  },
+  {
+   "prec": "fp8",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 60,
+   "measured": {
+    "tok_s_gpu": 506.5037314316089,
+    "tpot_ms": 15.115863156303075,
+    "tp": 4,
+    "conc": 32,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 1709.0698299520345,
+   "model_layout": "tp4 B=114",
+   "factor": 0.2963622214581039
+  },
+  {
+   "prec": "fp8",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 75,
+   "measured": {
+    "tok_s_gpu": 348.9956144535145,
+    "tpot_ms": 10.767506855515414,
+    "tp": 4,
+    "conc": 16,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 1386.0268363282046,
+   "model_layout": "tp4 B=74",
+   "factor": 0.2517957122519048
+  },
+  {
+   "prec": "fp8",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 90,
+   "measured": {
+    "tok_s_gpu": 348.9956144535145,
+    "tpot_ms": 10.767506855515414,
+    "tp": 4,
+    "conc": 16,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 1062.98384270148,
+   "model_layout": "tp4 B=47",
+   "factor": 0.3283169512403621
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 20,
+   "measured": {
+    "tok_s_gpu": 5477.890984663761,
+    "tpot_ms": 22.190945933401817,
+    "tp": 1,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 8300.126091028565,
+   "model_layout": "tp1 B=273",
+   "factor": 0.6599768394584631
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 25,
+   "measured": {
+    "tok_s_gpu": 5477.890984663761,
+    "tpot_ms": 22.190945933401817,
+    "tp": 1,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 8300.126091028565,
+   "model_layout": "tp1 B=273",
+   "factor": 0.6599768394584631
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 30,
+   "measured": {
+    "tok_s_gpu": 5477.890984663761,
+    "tpot_ms": 22.190945933401817,
+    "tp": 1,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 8300.126091028565,
+   "model_layout": "tp1 B=273",
+   "factor": 0.6599768394584631
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 35,
+   "measured": {
+    "tok_s_gpu": 5477.890984663761,
+    "tpot_ms": 22.190945933401817,
+    "tp": 1,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 8172.4851064053555,
+   "model_layout": "tp1 B=233",
+   "factor": 0.670284609068342
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 40,
+   "measured": {
+    "tok_s_gpu": 5477.890984663761,
+    "tpot_ms": 22.190945933401817,
+    "tp": 1,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 8032.058166911328,
+   "model_layout": "tp1 B=201",
+   "factor": 0.6820034007261485
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 45,
+   "measured": {
+    "tok_s_gpu": 5477.890984663761,
+    "tpot_ms": 22.190945933401817,
+    "tp": 1,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 7891.631227417197,
+   "model_layout": "tp1 B=175",
+   "factor": 0.694139250403948
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 50,
+   "measured": {
+    "tok_s_gpu": 3939.3526579578443,
+    "tpot_ms": 15.400353941874222,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 6485.658920445028,
+   "model_layout": "tp1 B=130",
+   "factor": 0.6073943613561992
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 60,
+   "measured": {
+    "tok_s_gpu": 3939.3526579578443,
+    "tpot_ms": 15.400353941874222,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 5222.305193735024,
+   "model_layout": "tp2 B=174",
+   "factor": 0.7543321410406495
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 75,
+   "measured": {
+    "tok_s_gpu": 2488.451876170287,
+    "tpot_ms": 12.10739150614559,
+    "tp": 2,
+    "conc": 64,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 3291.5504418488563,
+   "model_layout": "tp2 B=88",
+   "factor": 0.7560120739855742
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 1024,
+   "u": 90,
+   "measured": {
+    "tok_s_gpu": 1609.4256732736383,
+    "tpot_ms": 9.394350870417082,
+    "tp": 4,
+    "conc": 64,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2520.8874526543036,
+   "model_layout": "tp4 B=112",
+   "factor": 0.6384361473889026
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 20,
+   "measured": {
+    "tok_s_gpu": 3546.3544256652312,
+    "tpot_ms": 25.7289841518283,
+    "tp": 1,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 3440.041588523464,
+   "model_layout": "tp2 B=168",
+   "factor": 1.0309045208919696
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 25,
+   "measured": {
+    "tok_s_gpu": 3546.3544256652312,
+    "tpot_ms": 25.7289841518283,
+    "tp": 1,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 3440.041588523464,
+   "model_layout": "tp2 B=168",
+   "factor": 1.0309045208919696
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 30,
+   "measured": {
+    "tok_s_gpu": 3546.3544256652312,
+    "tpot_ms": 25.7289841518283,
+    "tp": 1,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 3440.041588523464,
+   "model_layout": "tp2 B=168",
+   "factor": 1.0309045208919696
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 35,
+   "measured": {
+    "tok_s_gpu": 3546.3544256652312,
+    "tpot_ms": 25.7289841518283,
+    "tp": 1,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 3440.041588523464,
+   "model_layout": "tp2 B=168",
+   "factor": 1.0309045208919696
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 40,
+   "measured": {
+    "tok_s_gpu": 3269.314145031939,
+    "tpot_ms": 19.11556470797264,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 3440.041588523464,
+   "model_layout": "tp2 B=168",
+   "factor": 0.9503705292223503
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 45,
+   "measured": {
+    "tok_s_gpu": 3269.314145031939,
+    "tpot_ms": 19.11556470797264,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 3203.4433361174006,
+   "model_layout": "tp2 B=142",
+   "factor": 1.0205625016593471
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 50,
+   "measured": {
+    "tok_s_gpu": 3269.314145031939,
+    "tpot_ms": 19.11556470797264,
+    "tp": 2,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2908.502663918065,
+   "model_layout": "tp2 B=116",
+   "factor": 1.124054031509059
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 60,
+   "measured": {
+    "tok_s_gpu": 2201.9198994518656,
+    "tpot_ms": 14.222924442410246,
+    "tp": 4,
+    "conc": 128,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2404.3121724973666,
+   "model_layout": "tp4 B=160",
+   "factor": 0.9158211336445236
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 75,
+   "measured": {
+    "tok_s_gpu": 1472.793087220676,
+    "tpot_ms": 10.559410061733054,
+    "tp": 4,
+    "conc": 64,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 1949.856662137568,
+   "model_layout": "tp4 B=104",
+   "factor": 0.7553340283003664
+  },
+  {
+   "prec": "fp4",
+   "isl": 1024,
+   "osl": 8192,
+   "u": 90,
+   "measured": {
+    "tok_s_gpu": 1472.793087220676,
+    "tpot_ms": 10.559410061733054,
+    "tp": 4,
+    "conc": 64,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 1495.4011517795866,
+   "model_layout": "tp4 B=66",
+   "factor": 0.9848816054929433
+  },
+  {
+   "prec": "fp4",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 20,
+   "measured": {
+    "tok_s_gpu": 1325.226890394254,
+    "tpot_ms": 47.09936075707863,
+    "tp": 1,
+    "conc": 64,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2583.6953883901438,
+   "model_layout": "tp2 B=168",
+   "factor": 0.5129191685479534
+  },
+  {
+   "prec": "fp4",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 25,
+   "measured": {
+    "tok_s_gpu": 1047.4197913116168,
+    "tpot_ms": 29.43924188857928,
+    "tp": 1,
+    "conc": 32,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2583.6953883901438,
+   "model_layout": "tp2 B=168",
+   "factor": 0.4053960060532701
+  },
+  {
+   "prec": "fp4",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 30,
+   "measured": {
+    "tok_s_gpu": 1047.4197913116168,
+    "tpot_ms": 29.43924188857928,
+    "tp": 1,
+    "conc": 32,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2583.6953883901438,
+   "model_layout": "tp2 B=168",
+   "factor": 0.4053960060532701
+  },
+  {
+   "prec": "fp4",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 35,
+   "measured": {
+    "tok_s_gpu": 802.5224292871751,
+    "tpot_ms": 19.12352223053277,
+    "tp": 2,
+    "conc": 32,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2424.7792311945077,
+   "model_layout": "tp2 B=139",
+   "factor": 0.3309672150614026
+  },
+  {
+   "prec": "fp4",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 40,
+   "measured": {
+    "tok_s_gpu": 802.5224292871751,
+    "tpot_ms": 19.12352223053277,
+    "tp": 2,
+    "conc": 32,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2236.24645938601,
+   "model_layout": "tp2 B=112",
+   "factor": 0.3588702962139146
+  },
+  {
+   "prec": "fp4",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 45,
+   "measured": {
+    "tok_s_gpu": 802.5224292871751,
+    "tpot_ms": 19.12352223053277,
+    "tp": 2,
+    "conc": 32,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 2047.7136875790563,
+   "model_layout": "tp2 B=91",
+   "factor": 0.3919114445320579
+  },
+  {
+   "prec": "fp4",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 50,
+   "measured": {
+    "tok_s_gpu": 802.5224292871751,
+    "tpot_ms": 19.12352223053277,
+    "tp": 2,
+    "conc": 32,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 1924.4318257030684,
+   "model_layout": "tp4 B=154",
+   "factor": 0.4170178535651597
+  },
+  {
+   "prec": "fp4",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 60,
+   "measured": {
+    "tok_s_gpu": 560.6997566011969,
+    "tpot_ms": 13.669765344656794,
+    "tp": 4,
+    "conc": 32,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 1709.0698299520345,
+   "model_layout": "tp4 B=114",
+   "factor": 0.3280730528236714
+  },
+  {
+   "prec": "fp4",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 75,
+   "measured": {
+    "tok_s_gpu": 378.10072932175746,
+    "tpot_ms": 9.98927923316631,
+    "tp": 4,
+    "conc": 16,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 1386.0268363282046,
+   "model_layout": "tp4 B=74",
+   "factor": 0.2727946670379079
+  },
+  {
+   "prec": "fp4",
+   "isl": 8192,
+   "osl": 1024,
+   "u": 90,
+   "measured": {
+    "tok_s_gpu": 378.10072932175746,
+    "tpot_ms": 9.98927923316631,
+    "tp": 4,
+    "conc": 16,
+    "framework": "trt"
+   },
+   "model_tok_s_gpu": 1062.98384270148,
+   "model_layout": "tp4 B=47",
+   "factor": 0.3556975319218848
+  }
+ ],
+ "summary": {
+  "fp8|1024/1024": {
+   "r_75_35": 1.1718484086534056,
+   "r_75_max35_50": 0.9299752750892686
+  },
+  "fp8|1024/8192": {
+   "r_75_35": 0.8750600021197699,
+   "r_75_max35_50": 0.8750600021197699
+  },
+  "fp8|8192/1024": {
+   "r_75_35": 0.9006321386747874,
+   "r_75_max35_50": 0.9006321386747874
+  },
+  "fp8|median_r_75_35": 0.9006321386747874,
+  "fp4|1024/1024": {
+   "r_75_35": 1.127897110805496,
+   "r_75_max35_50": 1.127897110805496
+  },
+  "fp4|1024/8192": {
+   "r_75_35": 0.7326905770544383,
+   "r_75_max35_50": 0.6719730610158654
+  },
+  "fp4|8192/1024": {
+   "r_75_35": 0.824234711547782,
+   "r_75_max35_50": 0.6541558465800393
+  },
+  "fp4|median_r_75_35": 0.824234711547782
+ }
+}

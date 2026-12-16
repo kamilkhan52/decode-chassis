@@ -787,30 +787,32 @@ Each item states its basis.
 
 **Per-user speed** (speculation basis, steady model, four workloads; E74, reviewed):
 - The search's HBM3E designs (full mesh of 8 / 9-chip torus) against the B300 at the same per-user speed, at the GPU-favourable
-  reference: 0.99 / 0.96 at 20 tokens/s, 0.93 / 0.91 at 35, 0.90 / 0.87 at 50, and 0.87–1.00 / 0.83–0.96 at 75 (central reading
-  1.13 / 1.10, 1.08 / 1.06, 1.05 / 1.01, 1.02–1.18 / 0.97–1.12). Flat to 50; at 75 the public B300 data do not decide, because
+  reference: 0.99 / 0.96 at 20 tokens/s, 0.93 / 0.91 at 35, 0.90 / 0.86 at 50, and 0.87–1.00 / 0.83–0.96 at 75 (central reading
+  1.13 / 1.10, 1.08 / 1.06, 1.05 / 1.01, 1.02–1.18 / 0.97–1.12). Flat from 35 to 50 (−3.5 % / −5.4 %); at 75 the public B300 data do not decide, because
   DeepSeek-R1's measured B300 runs jump from 42.5 to 95.2 tokens/s per user, and the B300's measured ÷ model factor at 75 is either
   1.63 (straight line across the gap) or 1.42 (interpolated between the runs). The B200's own runs inside that gap keep their factor up to
-  76 tokens/s, which leans to the first, GPU-favourable value (E74 addendum, exploratory). No speed from 20 to 75 reaches parity at the
-  GPU-favourable reference; the answer does not change [model, `results/EXP74/readings.json`].
+  76 tokens/s, which leans to the first, GPU-favourable value (E74 addendum, exploratory). No speed from 20 to 75 clearly exceeds parity at the
+  GPU-favourable reference (best 1.00, the full mesh at 75 on the interpolated reading); the answer does not change [model, `results/EXP74/readings.json`].
 - The reference here never falls as the speed drops (a B300 that serves faster users also serves slower ones; Decisions 15 Dec
   23:25). On that envelope the 35 tokens/s values are 0.91–0.93, against 0.93–0.95 on the search's own rule (Section 7).
-- HBM4 designs gain at 75 (0.78 → 0.86–0.99), GDDR7 via chiplets loses (0.71 → 0.57–0.66).
-- Top per-user speed (model on both sides, drafts of up to three tokens, batch about 1): the chassis designs reach 7–20 % less than
-  the B300 (B300 380 / 300 / 280 tokens/s per user on R1 / Qwen3 / Llama; HBM3E full mesh 350 / 270 / 260). The B300's fastest
+- From 35 to 75 the HBM4 torus gains (0.78 → 0.86–0.99; HBM4 seed 0.74 → 0.81–0.93) and GDDR7 via chiplets loses (0.71 → 0.57–0.66).
+- Top per-user speed (model on both sides, drafts of up to three tokens, batch about 1): the chassis designs reach 5–20 % less than
+  the B300 (B300 380 / 300 / 280 tokens/s per user on R1 / Qwen3 / Llama; HBM3E full mesh 350 / 270 / 260, 7–10 % less). The B300's fastest
   measured R1 run is 319 tokens/s per user, so these constants are unchecked at batch 1. Nothing binds at 20–75.
 - Before speculation, HBM4 on Qwen3 coding was flat from 35 to 75 against the strongest simulated B300 (1.52 / 1.40 / 1.49) [E50].
 
 **Whole request with prefill on GPUs** (speculation basis; E74, reviewed):
 - Adding the prefill GPUs both sides need pulls every ratio toward 1.0, because the decode machine becomes a smaller share of
-  the bill; it cannot move a ratio across 1.0. With drafts the B300 decodes faster, so prefill is a larger share than before:
+  the bill; it cannot move a ratio across 1.0. With drafts the B300 decodes faster, so on Qwen3 prefill is a larger share than before:
   prefill ÷ decode GPU time per output token 2.8–3.3 (chat) and 2.7–3.1 (coding) at 1.3 PFLOP/s per GPU, against 1.5–1.7 without
-  drafts [model, estimate, `results/EXP74/whole_request.json`].
+  drafts (Llama 4.5–7.0 with drafts against 4.0–5.9; on Llama it falls at the central reading) [model, estimate, `results/EXP74/whole_request.json`].
 - At the 3.0 PFLOP/s end (less prefill, so less dilution): within 5 % of the B300 are Qwen3 chat at the primary reading (HBM3E
-  full mesh 1.00, torus 0.98, HBM4 0.98) and Llama at the GPU-favourable bound for HBM3E (0.98–1.00). The chassis stays more than
-  5 % ahead on Qwen3 coding at the primary reading (full mesh 1.09, torus 1.06) and on Llama at its central reading (HBM3E 1.16),
-  and more than 5 % behind on Qwen3 chat at the GPU-favourable reading (0.89–0.93) and on DeepSeek-R1 (0.92–0.94 for the replayed
-  designs; about 0.94–0.95 estimated for the search's HBM3E designs).
+  full mesh 1.00, torus 0.98, HBM4 0.98) Llama at the GPU-favourable bound for HBM3E (0.98–1.00), and Qwen3 coding at the GPU-favourable reading (HBM designs
+  0.97–1.02). The chassis stays more than
+  5 % ahead on Qwen3 coding at the primary reading (full mesh 1.09, torus 1.06) and on Llama at its central reading (HBM3E 1.15–1.16),
+  and more than 5 % behind on Qwen3 chat at the GPU-favourable reading (HBM designs 0.89–0.93), on Llama at the bound for HBM4
+  (0.86–0.93), on DeepSeek-R1 (replayed HBM designs 0.92–0.93; about 0.94–0.95 estimated for the search's HBM3E designs) and for
+  GDDR7 via chiplets everywhere except Llama central.
 - The question asked was about the decode machine, so the verdicts above are decode-only. For a buyer of whole serving systems
   every difference is smaller.
 

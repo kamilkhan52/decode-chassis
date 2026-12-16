@@ -1,0 +1,41 @@
+# EXP75: decode on commodity memory, measured: what fraction of streaming bandwidth does decode reach? (Plan 6.1)
+
+Status: **preregistered 2026-12-15 23:40 PT (Claude Opus 5.5, research lane), before any measurement.**
+
+## Why
+Every chassis number rests on a memory efficiency η_mem (attained ÷ peak bandwidth while streaming weights and KV in decode):
+0.62 in the reference setting, and EXP68 found that moving it from 0.62 to 0.76 is worth ×1.19 on the HBM3E design (17 % of its gap
+to the B300, flagged there as an upper bound). The only measurements behind it are GPU ones (EXP16: H100 NVL whole-model decode at
+23–32 % of spec at batch 1–16, software-limited). Plan item 6.1 asked for decode on commodity memory, which is what the original
+hypothesis (many cheap chips on DDR5 / LPDDR) would use, and how it scales with batch. Two machines are available without money:
+- **Mac mini M4 Pro** (LPDDR5X-8533, 256-bit, 273 GB/s spec [vendor spec]); llama.cpp with Metal (GPU) and CPU-only.
+- **Cashew CPU node** (DDR4/DDR5 server, 64 cores; spec recorded from `lscpu` / `dmidecode` if readable), llama.cpp CPU, if a node
+  can be had exclusively (shared nodes would contaminate bandwidth; if none is free within this session the Cashew arm is recorded
+  as a blocker, not run shared).
+
+## Method
+1. **Streaming ceiling on the same machine, same run:** a read-dominated streaming benchmark (STREAM-like triad and a pure read
+   sum, large arrays ≫ caches, all cores / threads); on the Mac also the Metal path via llama.cpp's own tensor copy is not used: the
+   GPU ceiling is taken as the best of (a) a simple Metal read kernel if it builds quickly, else (b) the spec 273 GB/s.
+2. **Decode:** llama.cpp at a pinned release, `llama-batched-bench` (or `llama-bench -n`) on a dense model (Qwen3-8B Q8_0 GGUF, public)
+   at batch 1, 2, 4, 8, 16, 32 with a short prompt (512 tokens) and 128 generated tokens, three repeats, machine otherwise idle
+   (no other heavy job; the deck lane may be rendering, noted).
+3. **Bytes per step** = weight bytes read per step (GGUF tensor sizes, excluding the token-embedding table, which decode reads one
+   row of) + KV bytes read per step at the mean context (from the model shape); attained bandwidth = bytes per step ÷ measured step
+   time; efficiency = attained ÷ the streaming ceiling and ÷ the spec.
+
+## What would support or refute
+- The model's η_mem = 0.62 (of peak) is **supported** for commodity memory if batch-1 decode on the Metal path reaches 0.55–0.80 of
+  spec; **optimistic** if below 0.55; **pessimistic** if above 0.80 (then EXP68's ×1.19 upper bound is plausible).
+- Batch scaling: decode at batch 8 should keep ≥ 90 % of batch-1 attained weight bandwidth if decode stays memory-bound at the knee
+  (the chassis model assumes this up to its roofline knee); a drop below 80 % says compute or software overhead binds earlier than the
+  model's knee on this hardware (noted as a caveat, not a chassis result: the Mac GPU is not a chassis chip).
+- This is one data point per memory type. It calibrates nothing automatically; any change to η_mem would need its own decision.
+
+## Outputs
+`tools/exp75_*.{sh,py}`, `results/EXP75/` (raw logs, `summary.json`). Mac: ≤ 1 CPU-h, no GPU-hours in the AGENTS.md sense (Mac
+integrated GPU, not a datacentre GPU). Cashew: ≤ 4 CPU-h on one node, logged in the Compute Ledger. Disk: one ~9 GB model on the Mac,
+deleted after the run.
+
+## Results
+(to be filled in)

@@ -15,6 +15,9 @@ E=/home/kamil/decode-chassis/exp77
 O=$E/out_${EXP77_MODE:-eager}
 mkdir -p $O
 . /home/kamil/decode-chassis/exp77_venv/bin/activate
+# conda-forge gxx + libgomp toolchain (compute nodes have no g++; torch Inductor needs one): built by exp77/tc.sh
+TC=/home/kamil/decode-chassis/exp77/tc
+export CXX=$TC/bin/x86_64-conda-linux-gnu-g++ PATH=$TC/bin:$PATH LD_LIBRARY_PATH=$TC/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
 export VLLM_TARGET_DEVICE=cpu CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1
 { hostname; date; lscpu | head -20; numactl --hardware; } > $O/machine_${SLURM_JOB_ID:-manual}.txt 2>&1
 # streaming ceiling re-check with EXP75's binary (socket 0, 32 threads)

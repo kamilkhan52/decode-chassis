@@ -1,0 +1,537 @@
+{
+ "method": "Report round 6 (Fable review 16 Dec, findings 1-2): the E73 rack numbers at four B300 readings.\n  gpu_fav          : as stored (v5.8 rule at 35 tok/s; Qwen3 and Llama B300 = model x R1's 1.546)\n  gpu_fav_monotone : the B300 reference never falls as speed drops (Decisions 15 Dec 23:25): ref(35) = max over 35/50/75\n  central          : Qwen3 at the Qwen family's x1.3256 (EXP57), Llama at EXP52's Llama-calibrated C_trt (no borrowed factor)\n  central_monotone : central with the same envelope (moves V3.2 only; C_trt is highest at 35)\nEach per-workload ratio is inverse in its B300 reference (the NVL72 reference is the B300's x a fixed GB300 / B300 ratio), so\nratio_new = ratio x ref_old / ref_new. Sources: results/EXP73/stage1.json, stage2_nvl72.json, results/EXP74 reference caches.\nRun: python3 -B tools/report_round6_readings.py  ->  results/EXP73/round6_readings.json\n",
+ "multipliers": {
+  "gpu_fav": {
+   "r1": 1,
+   "qwen3": 1,
+   "llama": 1,
+   "v32_128k": 1
+  },
+  "gpu_fav_monotone": {
+   "r1": 1,
+   "qwen3": 1.0,
+   "llama": 0.9745634163133859,
+   "v32_128k": 0.9567799562360604
+  },
+  "central": {
+   "r1": 1,
+   "qwen3": 1.166102411345499,
+   "llama": 1.5457801177056931,
+   "v32_128k": 1
+  },
+  "central_monotone": {
+   "r1": 1,
+   "qwen3": 1.166102411345499,
+   "llama": 1.5457801177056931,
+   "v32_128k": 0.9567799562360604
+  }
+ },
+ "refs": {
+  "qwen3": {
+   "35": 71096.99125595638,
+   "50": 57939.27321270075,
+   "75": 40384.72020593061
+  },
+  "llama": {
+   "35": 57018.60325197146,
+   "50": 58506.81679357872,
+   "75": 56197.20750197192
+  },
+  "v32_128k": {
+   "35": 24770.440406325506,
+   "50": 25889.380567472977,
+   "75": 21143.075378239962
+  },
+  "llama_ctrt": {
+   "35": 36886.61964199713,
+   "50": 36213.526730021855,
+   "75": 34384.8266295451
+  },
+  "f_r1": 1.5457801177056931,
+  "f_qwen": 1.3255955074495607
+ },
+ "nvl72": {
+  "hbm3e_torus9_330|mid|gpu_fav": {
+   "per_four_year_usd_gm": 0.8498180424920798,
+   "per_rack_gm": 0.3876399051540442
+  },
+  "hbm3e_torus9_330|mid|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.835086553296763,
+   "per_rack_gm": 0.3809202160101134
+  },
+  "hbm3e_torus9_330|mid|central": {
+   "per_four_year_usd_gm": 0.9846843826629216,
+   "per_rack_gm": 0.4491584570066136
+  },
+  "hbm3e_torus9_330|mid|central_monotone": {
+   "per_four_year_usd_gm": 0.9738679358218889,
+   "per_rack_gm": 0.4442245932641282
+  },
+  "hbm3e_torus9_330|gpu_unfavourable|gpu_fav": {
+   "per_four_year_usd_gm": 1.0819559685250417,
+   "per_rack_gm": 0.4737821062993872
+  },
+  "hbm3e_torus9_330|gpu_unfavourable|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 1.0632003974931596,
+   "per_rack_gm": 0.46556915290124967
+  },
+  "hbm3e_torus9_330|gpu_unfavourable|central": {
+   "per_four_year_usd_gm": 1.253662656786289,
+   "per_rack_gm": 0.5489714474525278
+  },
+  "hbm3e_torus9_330|gpu_unfavourable|central_monotone": {
+   "per_four_year_usd_gm": 1.239891568585372,
+   "per_rack_gm": 0.5429411695450456
+  },
+  "hbm3e_torus9_330|chassis_unfavourable|gpu_fav": {
+   "per_four_year_usd_gm": 0.6982222560500163,
+   "per_rack_gm": 0.301497704008701
+  },
+  "hbm3e_torus9_330|chassis_unfavourable|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.6861186608018294,
+   "per_rack_gm": 0.29627127911897705
+  },
+  "hbm3e_torus9_330|chassis_unfavourable|central": {
+   "per_four_year_usd_gm": 0.8090303062335021,
+   "per_rack_gm": 0.3493454665606995
+  },
+  "hbm3e_torus9_330|chassis_unfavourable|central_monotone": {
+   "per_four_year_usd_gm": 0.8001433639256595,
+   "per_rack_gm": 0.3455080169832108
+  },
+  "hbm3e_torus9_330|gpu_unfavourable_midpack|gpu_fav": {
+   "per_four_year_usd_gm": 1.02750170244355,
+   "per_rack_gm": 0.3876399051540442
+  },
+  "hbm3e_torus9_330|gpu_unfavourable_midpack|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 1.0096900892853626,
+   "per_rack_gm": 0.3809202160101134
+  },
+  "hbm3e_torus9_330|gpu_unfavourable_midpack|central": {
+   "per_four_year_usd_gm": 1.190566484783897,
+   "per_rack_gm": 0.4491584570066136
+  },
+  "hbm3e_torus9_330|gpu_unfavourable_midpack|central_monotone": {
+   "per_four_year_usd_gm": 1.177488488097736,
+   "per_rack_gm": 0.4442245932641282
+  },
+  "hbm3e_torus9_330|nvl72_high_price_only|gpu_fav": {
+   "per_four_year_usd_gm": 1.0197783218716212,
+   "per_rack_gm": 0.3876399051540442
+  },
+  "hbm3e_torus9_330|nvl72_high_price_only|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 1.0021005925470992,
+   "per_rack_gm": 0.3809202160101134
+  },
+  "hbm3e_torus9_330|nvl72_high_price_only|central": {
+   "per_four_year_usd_gm": 1.1816174017446166,
+   "per_rack_gm": 0.4491584570066136
+  },
+  "hbm3e_torus9_330|nvl72_high_price_only|central_monotone": {
+   "per_four_year_usd_gm": 1.1686377079082568,
+   "per_rack_gm": 0.4442245932641282
+  },
+  "hbm3e_mesh8_330|mid|gpu_fav": {
+   "per_four_year_usd_gm": 0.8620433422564521,
+   "per_rack_gm": 0.3980537803130046
+  },
+  "hbm3e_mesh8_330|mid|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.8470999290228314,
+   "per_rack_gm": 0.3911535679491435
+  },
+  "hbm3e_mesh8_330|mid|central": {
+   "per_four_year_usd_gm": 0.9988498406191314,
+   "per_rack_gm": 0.46122501681035577
+  },
+  "hbm3e_mesh8_330|mid|central_monotone": {
+   "per_four_year_usd_gm": 0.9878777906979038,
+   "per_rack_gm": 0.45615860572075145
+  },
+  "hbm3e_mesh8_330|gpu_unfavourable|gpu_fav": {
+   "per_four_year_usd_gm": 1.1016805053548733,
+   "per_rack_gm": 0.47766453637560546
+  },
+  "hbm3e_mesh8_330|gpu_unfavourable|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 1.082583011950598,
+   "per_rack_gm": 0.46938428153897216
+  },
+  "hbm3e_mesh8_330|gpu_unfavourable|central": {
+   "per_four_year_usd_gm": 1.2765174826436436,
+   "per_rack_gm": 0.5534700201724269
+  },
+  "hbm3e_mesh8_330|gpu_unfavourable|central_monotone": {
+   "per_four_year_usd_gm": 1.2624953414014684,
+   "per_rack_gm": 0.5473903268649017
+  },
+  "hbm3e_mesh8_330|chassis_unfavourable|gpu_fav": {
+   "per_four_year_usd_gm": 0.7360979060036739,
+   "per_rack_gm": 0.31844302425040366
+  },
+  "hbm3e_mesh8_330|chassis_unfavourable|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.7233377411133296,
+   "per_rack_gm": 0.31292285435931483
+  },
+  "hbm3e_mesh8_330|chassis_unfavourable|central": {
+   "per_four_year_usd_gm": 0.8529168314986112,
+   "per_rack_gm": 0.3689800134482846
+  },
+  "hbm3e_mesh8_330|chassis_unfavourable|central_monotone": {
+   "per_four_year_usd_gm": 0.8435478095762997,
+   "per_rack_gm": 0.36492688457660116
+  },
+  "hbm3e_mesh8_330|gpu_unfavourable_midpack|gpu_fav": {
+   "per_four_year_usd_gm": 1.0422831211622428,
+   "per_rack_gm": 0.3980537803130046
+  },
+  "hbm3e_mesh8_330|gpu_unfavourable_midpack|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 1.024215273964228,
+   "per_rack_gm": 0.3911535679491435
+  },
+  "hbm3e_mesh8_330|gpu_unfavourable_midpack|central": {
+   "per_four_year_usd_gm": 1.2076937184246606,
+   "per_rack_gm": 0.46122501681035577
+  },
+  "hbm3e_mesh8_330|gpu_unfavourable_midpack|central_monotone": {
+   "per_four_year_usd_gm": 1.1944275844881573,
+   "per_rack_gm": 0.45615860572075145
+  },
+  "hbm3e_mesh8_330|nvl72_high_price_only|gpu_fav": {
+   "per_four_year_usd_gm": 1.0344486336968792,
+   "per_rack_gm": 0.3980537803130046
+  },
+  "hbm3e_mesh8_330|nvl72_high_price_only|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 1.016516596356594,
+   "per_rack_gm": 0.3911535679491435
+  },
+  "hbm3e_mesh8_330|nvl72_high_price_only|central": {
+   "per_four_year_usd_gm": 1.1986158957996087,
+   "per_rack_gm": 0.46122501681035577
+  },
+  "hbm3e_mesh8_330|nvl72_high_price_only|central_monotone": {
+   "per_four_year_usd_gm": 1.185449478876582,
+   "per_rack_gm": 0.45615860572075145
+  },
+  "hbm4_torus|mid|gpu_fav": {
+   "per_four_year_usd_gm": 0.7308052099850546,
+   "per_rack_gm": 0.38943534767239074
+  },
+  "hbm4_torus|mid|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.7181367933164635,
+   "per_rack_gm": 0.3826845347575616
+  },
+  "hbm4_torus|mid|central": {
+   "per_four_year_usd_gm": 0.8467841832714289,
+   "per_rack_gm": 0.4512388367107212
+  },
+  "hbm4_torus|mid|central_monotone": {
+   "per_four_year_usd_gm": 0.8374825265523358,
+   "per_rack_gm": 0.44628212065446404
+  },
+  "hbm4_torus|gpu_unfavourable|gpu_fav": {
+   "per_four_year_usd_gm": 0.9230388380731739,
+   "per_rack_gm": 0.43270594185821193
+  },
+  "hbm4_torus|gpu_unfavourable|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.9070380755686999,
+   "per_rack_gm": 0.42520503861951287
+  },
+  "hbm4_torus|gpu_unfavourable|central": {
+   "per_four_year_usd_gm": 1.0695253371847002,
+   "per_rack_gm": 0.5013764852341345
+  },
+  "hbm4_torus|gpu_unfavourable|central_monotone": {
+   "per_four_year_usd_gm": 1.0577769392630123,
+   "per_rack_gm": 0.4958690229494045
+  },
+  "hbm4_torus|chassis_unfavourable|gpu_fav": {
+   "per_four_year_usd_gm": 0.6113096271116089,
+   "per_rack_gm": 0.3028941593007483
+  },
+  "hbm4_torus|chassis_unfavourable|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.6007126513868062,
+   "per_rack_gm": 0.29764352703365904
+  },
+  "hbm4_torus|chassis_unfavourable|central": {
+   "per_four_year_usd_gm": 0.7083246209071931,
+   "per_rack_gm": 0.3509635396638942
+  },
+  "hbm4_torus|chassis_unfavourable|central_monotone": {
+   "per_four_year_usd_gm": 0.7005438987355691,
+   "per_rack_gm": 0.34710831606458314
+  },
+  "hbm4_torus|gpu_unfavourable_midpack|gpu_fav": {
+   "per_four_year_usd_gm": 0.8836051482411988,
+   "per_rack_gm": 0.38943534767239074
+  },
+  "hbm4_torus|gpu_unfavourable_midpack|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.8682879638047871,
+   "per_rack_gm": 0.3826845347575616
+  },
+  "hbm4_torus|gpu_unfavourable_midpack|central": {
+   "per_four_year_usd_gm": 1.0238335107150578,
+   "per_rack_gm": 0.4512388367107212
+  },
+  "hbm4_torus|gpu_unfavourable_midpack|central_monotone": {
+   "per_four_year_usd_gm": 1.012587023071201,
+   "per_rack_gm": 0.44628212065446404
+  },
+  "hbm4_torus|nvl72_high_price_only|gpu_fav": {
+   "per_four_year_usd_gm": 0.8769633890898975,
+   "per_rack_gm": 0.38943534767239074
+  },
+  "hbm4_torus|nvl72_high_price_only|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.8617613387154648,
+   "per_rack_gm": 0.3826845347575616
+  },
+  "hbm4_torus|nvl72_high_price_only|central": {
+   "per_four_year_usd_gm": 1.016137702691829,
+   "per_rack_gm": 0.4512388367107212
+  },
+  "hbm4_torus|nvl72_high_price_only|central_monotone": {
+   "per_four_year_usd_gm": 1.0049757510676836,
+   "per_rack_gm": 0.44628212065446404
+  },
+  "gddr7_chiplets|mid|gpu_fav": {
+   "per_four_year_usd_gm": 0.6993022703909829,
+   "per_rack_gm": 0.3314306336229659
+  },
+  "gddr7_chiplets|mid|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.6871799532296343,
+   "per_rack_gm": 0.32568532515211246
+  },
+  "gddr7_chiplets|mid|central": {
+   "per_four_year_usd_gm": 0.8102817191259409,
+   "per_rack_gm": 0.38402875974200396
+  },
+  "gddr7_chiplets|mid|central_monotone": {
+   "per_four_year_usd_gm": 0.801381030442848,
+   "per_rack_gm": 0.37981032514680535
+  },
+  "gddr7_chiplets|gpu_unfavourable|gpu_fav": {
+   "per_four_year_usd_gm": 0.8882919299544942,
+   "per_rack_gm": 0.36825625958107316
+  },
+  "gddr7_chiplets|gpu_unfavourable|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.8728935007448275,
+   "per_rack_gm": 0.36187258350234724
+  },
+  "gddr7_chiplets|gpu_unfavourable|central": {
+   "per_four_year_usd_gm": 1.029264085882065,
+   "per_rack_gm": 0.42669862193556
+  },
+  "gddr7_chiplets|gpu_unfavourable|central_monotone": {
+   "per_four_year_usd_gm": 1.0179579450857419,
+   "per_rack_gm": 0.4220114723853393
+  },
+  "gddr7_chiplets|chassis_unfavourable|gpu_fav": {
+   "per_four_year_usd_gm": 0.5771161890887542,
+   "per_rack_gm": 0.25777938170675124
+  },
+  "gddr7_chiplets|chassis_unfavourable|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.5671119523240556,
+   "per_rack_gm": 0.25331080845164305
+  },
+  "gddr7_chiplets|chassis_unfavourable|central": {
+   "per_four_year_usd_gm": 0.6687046755458055,
+   "per_rack_gm": 0.298689035354892
+  },
+  "gddr7_chiplets|chassis_unfavourable|central_monotone": {
+   "per_four_year_usd_gm": 0.6613591659563971,
+   "per_rack_gm": 0.29540803066973753
+  },
+  "gddr7_chiplets|gpu_unfavourable_midpack|gpu_fav": {
+   "per_four_year_usd_gm": 0.8455154367425322,
+   "per_rack_gm": 0.3314306336229659
+  },
+  "gddr7_chiplets|gpu_unfavourable_midpack|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.8308585326783161,
+   "per_rack_gm": 0.32568532515211246
+  },
+  "gddr7_chiplets|gpu_unfavourable_midpack|central": {
+   "per_four_year_usd_gm": 0.9796989522831296,
+   "per_rack_gm": 0.38402875974200396
+  },
+  "gddr7_chiplets|gpu_unfavourable_midpack|central_monotone": {
+   "per_four_year_usd_gm": 0.9689372688197154,
+   "per_rack_gm": 0.37981032514680535
+  },
+  "gddr7_chiplets|nvl72_high_price_only|gpu_fav": {
+   "per_four_year_usd_gm": 0.8391599849881718,
+   "per_rack_gm": 0.3314306336229659
+  },
+  "gddr7_chiplets|nvl72_high_price_only|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.8246132518831133,
+   "per_rack_gm": 0.32568532515211246
+  },
+  "gddr7_chiplets|nvl72_high_price_only|central": {
+   "per_four_year_usd_gm": 0.9723348887137866,
+   "per_rack_gm": 0.38402875974200396
+  },
+  "gddr7_chiplets|nvl72_high_price_only|central_monotone": {
+   "per_four_year_usd_gm": 0.9616540971620694,
+   "per_rack_gm": 0.37981032514680535
+  },
+  "cxl_box_armC|mid|gpu_fav": {
+   "per_four_year_usd_gm": 0.44046834242588295,
+   "per_rack_gm": 0.10937658655016931
+  },
+  "cxl_box_armC|mid|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.43283287894678585,
+   "per_rack_gm": 0.10748055713867391
+  },
+  "cxl_box_armC|mid|central": {
+   "per_four_year_usd_gm": 0.5103707807524375,
+   "per_rack_gm": 0.1267346787426378
+  },
+  "cxl_box_armC|mid|central_monotone": {
+   "per_four_year_usd_gm": 0.5047645189731088,
+   "per_rack_gm": 0.1253425383373763
+  },
+  "cxl_box_armC|gpu_unfavourable|gpu_fav": {
+   "per_four_year_usd_gm": 0.5621307071164839,
+   "per_rack_gm": 0.10937658655016931
+  },
+  "cxl_box_armC|gpu_unfavourable|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.5523862418025228,
+   "per_rack_gm": 0.10748055713867391
+  },
+  "cxl_box_armC|gpu_unfavourable|central": {
+   "per_four_year_usd_gm": 0.6513409937610559,
+   "per_rack_gm": 0.1267346787426378
+  },
+  "cxl_box_armC|gpu_unfavourable|central_monotone": {
+   "per_four_year_usd_gm": 0.6441862187301478,
+   "per_rack_gm": 0.1253425383373763
+  },
+  "cxl_box_armC|chassis_unfavourable|gpu_fav": {
+   "per_four_year_usd_gm": 0.3751785505549253,
+   "per_rack_gm": 0.08750126924013546
+  },
+  "cxl_box_armC|chassis_unfavourable|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.3686748774302563,
+   "per_rack_gm": 0.08598444571093909
+  },
+  "cxl_box_armC|chassis_unfavourable|central": {
+   "per_four_year_usd_gm": 0.4347194822531546,
+   "per_rack_gm": 0.10138774299411026
+  },
+  "cxl_box_armC|chassis_unfavourable|central_monotone": {
+   "per_four_year_usd_gm": 0.42994422608646665,
+   "per_rack_gm": 0.100274030669901
+  },
+  "cxl_box_armC|gpu_unfavourable_midpack|gpu_fav": {
+   "per_four_year_usd_gm": 0.5325633830836219,
+   "per_rack_gm": 0.10937658655016931
+  },
+  "cxl_box_armC|gpu_unfavourable_midpack|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.5233314636238855,
+   "per_rack_gm": 0.10748055713867391
+  },
+  "cxl_box_armC|gpu_unfavourable_midpack|central": {
+   "per_four_year_usd_gm": 0.6170813278602058,
+   "per_rack_gm": 0.1267346787426378
+  },
+  "cxl_box_armC|gpu_unfavourable_midpack|central_monotone": {
+   "per_four_year_usd_gm": 0.6103028844351732,
+   "per_rack_gm": 0.1253425383373763
+  },
+  "cxl_box_armC|nvl72_high_price_only|gpu_fav": {
+   "per_four_year_usd_gm": 0.5285602853987744,
+   "per_rack_gm": 0.10937658655016931
+  },
+  "cxl_box_armC|nvl72_high_price_only|gpu_fav_monotone": {
+   "per_four_year_usd_gm": 0.5193977591353971,
+   "per_rack_gm": 0.10748055713867391
+  },
+  "cxl_box_armC|nvl72_high_price_only|central": {
+   "per_four_year_usd_gm": 0.6124429375514,
+   "per_rack_gm": 0.1267346787426378
+  },
+  "cxl_box_armC|nvl72_high_price_only|central_monotone": {
+   "per_four_year_usd_gm": 0.6057154453784503,
+   "per_rack_gm": 0.1253425383373763
+  }
+ },
+ "b300_racks": {
+  "hbm3e_torus9_330|gpu_fav": {
+   "per_rack_gm": 0.3773964888489605,
+   "per_rack_four_year_usd_gm": 0.8796972788234168
+  },
+  "hbm3e_torus9_330|gpu_fav_monotone": {
+   "per_rack_gm": 0.37085436804210453,
+   "per_rack_four_year_usd_gm": 0.8644478368132965
+  },
+  "hbm3e_torus9_330|central": {
+   "per_rack_gm": 0.43728940792035037,
+   "per_rack_four_year_usd_gm": 1.019305461423598
+  },
+  "hbm3e_torus9_330|central_monotone": {
+   "per_rack_gm": 0.43248592193215407,
+   "per_rack_four_year_usd_gm": 1.0081087129706099
+  },
+  "hbm3e_mesh8_330|gpu_fav": {
+   "per_rack_gm": 0.3875351765022383,
+   "per_rack_four_year_usd_gm": 0.8923052189610805
+  },
+  "hbm3e_mesh8_330|gpu_fav_monotone": {
+   "per_rack_gm": 0.38081730281635323,
+   "per_rack_four_year_usd_gm": 0.8768372198897705
+  },
+  "hbm3e_mesh8_330|central": {
+   "per_rack_gm": 0.44903710789104523,
+   "per_rack_four_year_usd_gm": 1.0339142848779694
+  },
+  "hbm3e_mesh8_330|central_monotone": {
+   "per_rack_gm": 0.44410457713025503,
+   "per_rack_four_year_usd_gm": 1.0225570631148668
+  },
+  "hbm4_torus|gpu_fav": {
+   "per_rack_gm": 0.3791444866514181,
+   "per_rack_four_year_usd_gm": 0.7563897998114145
+  },
+  "hbm4_torus|gpu_fav_monotone": {
+   "per_rack_gm": 0.37257206452186387,
+   "per_rack_four_year_usd_gm": 0.7432778774866143
+  },
+  "hbm4_torus|central": {
+   "per_rack_gm": 0.4393148134200521,
+   "per_rack_four_year_usd_gm": 0.876429054031028
+  },
+  "hbm4_torus|central_monotone": {
+   "per_rack_gm": 0.43448907899235084,
+   "per_rack_four_year_usd_gm": 0.8668017577726813
+  },
+  "gddr7_chiplets|gpu_fav": {
+   "per_rack_gm": 0.32267255193086414,
+   "per_rack_four_year_usd_gm": 0.7238400902809372
+  },
+  "gddr7_chiplets|gpu_fav_monotone": {
+   "per_rack_gm": 0.3170790637078376,
+   "per_rack_four_year_usd_gm": 0.7112924130889573
+  },
+  "gddr7_chiplets|central": {
+   "per_rack_gm": 0.37388076825077954,
+   "per_rack_four_year_usd_gm": 0.8387136972931484
+  },
+  "gddr7_chiplets|central_monotone": {
+   "per_rack_gm": 0.3697738061359418,
+   "per_rack_four_year_usd_gm": 0.8295006923127264
+  },
+  "cxl_box_armC|gpu_fav": {
+   "per_rack_gm": 0.10648630127467075,
+   "per_rack_four_year_usd_gm": 0.4559729916986482
+  },
+  "cxl_box_armC|gpu_fav_monotone": {
+   "per_rack_gm": 0.10464037459597034,
+   "per_rack_four_year_usd_gm": 0.4480687570687656
+  },
+  "cxl_box_armC|central": {
+   "per_rack_gm": 0.123385704456474,
+   "per_rack_four_year_usd_gm": 0.5283360218207339
+  },
+  "cxl_box_armC|central_monotone": {
+   "per_rack_gm": 0.12203035147566652,
+   "per_rack_four_year_usd_gm": 0.5225324175442326
+  }
+ }
+}

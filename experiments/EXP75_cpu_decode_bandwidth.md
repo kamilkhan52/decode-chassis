@@ -1,6 +1,6 @@
 # EXP75: decode on commodity memory, measured: what fraction of streaming bandwidth does decode reach? (Plan 6.1)
 
-Status: **preregistered 2026-12-15 23:40 PT (Claude Opus 5.5, research lane), before any measurement.**
+Status: **preregistered 2026-12-15 23:28 PT (Claude Opus 5.5, research lane; committed 23:29), before any measurement.**
 
 ## Why
 Every chassis number rests on a memory efficiency η_mem (attained ÷ peak bandwidth while streaming weights and KV in decode):
@@ -39,3 +39,14 @@ deleted after the run.
 
 ## Results
 (to be filled in)
+
+## Deviations before any measurement (15 Dec 23:35–23:40)
+- **Mac arm dropped:** the Mac disk had 2.1 GB free (7.4 GB after deleting 5.3 GB of git-ignored AISim run files), below the 8 GB rule;
+  no model is downloaded to the Mac. One data point (DDR5 server) only.
+- **Node:** AMD EPYC 9334 ×2 (Genoa, 12 DDR5 channels per socket, DDR5-4800 → 460.8 GB/s per socket, 921.6 GB/s per node [vendor spec,
+  assuming all 24 channels populated; the job records EDAC DIMM data if readable]); Supermicro AS-1125HS-TNR.
+- First job (869677) landed on chiu-gpu1 (a GPU node that also matched) and every llama.cpp run failed at once: b13362 removed
+  `--no-mmap` (now `-lm none`). Its STREAM-like numbers (189 GB/s read on one socket) are not used: that node is not a pure CPU node.
+  Resubmitted as 869681 with GPU nodes excluded and `-lm none`; nothing else changed.
+- Analysis tool written before results: `tools/exp75_analyze.py` (byte accounting from the GGUF tensor sizes: Qwen3-8B Q8_0 8.04 GB
+  read per step excluding the embedding table; Qwen3-30B-A3B Q8_0 1.34 GB non-expert + expected distinct experts).

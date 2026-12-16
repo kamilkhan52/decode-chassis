@@ -306,7 +306,7 @@ earlier in this note (0.82, 0.99 "refuted with mid packaging", 0.29–0.37×, gr
 7. Process: the preregistration and the result were committed together (7f80600d), so the preregistration was not committed before
    the run; the rule was written before running, but that is not provable from git.
 
-## Addendum 2: does the shared-front-end "about parity" route survive 4U packaging and replay? (preregistered 2026-12-15 23:52 PT)
+## Addendum 2: does the shared-front-end "about parity" route survive 4U packaging and replay? (preregistered 2026-12-15 ~23:45 PT, written just before the run and committed with the result at 23:47)
 Deck request (r41 reader M3 / OPEN_ITEMS): EXP71's review put the HBM3E 9-chip torus at "about parity (0.93–1.03)" with no host in
 the box (a real PCIe root, BlueField-3 class, plus ¼ of a shared front-end server: $11.3k, 460 W) at the 10U evaluator basis. EXP73
 prices the host as the evaluator does (in-box), so that route was never put through packaging. **Method:** rerun stage 1 for the HBM3E
@@ -317,7 +317,7 @@ lean-host B300 sensitivity (−$20k / −$37k four-year, ×0.93–0.96) and EXP7
 vs the standard B300 at 4U mid before traffic and ≥ 0.90 at the low end after traffic; "survives" (parity) if ≥ 1.0 at mid after
 the traffic factor's central value; otherwise "does not survive packaging and replay". Ladder figure data written for the deck.
 
-### Addendum 2 result (2026-12-15 23:55 PT; `results/EXP73/frontend_route.json`, `tools/exp73_frontend_route.py`; model × sim multipliers; no review)
+### Addendum 2 result (2026-12-15 23:47 PT; `results/EXP73/frontend_route.json`, `tools/exp73_frontend_route.py`; model × sim multipliers; no review)
 | Per four-year $ ÷ HGX B300 (four workloads, drafts on both sides) | HBM3E 9-chip torus | HBM3E 8-chip full mesh |
 |---|---|---|
 | Search score, 10U, in-box host (evaluator) | 0.930 | 0.949 |
@@ -333,4 +333,4 @@ central with-drafts values 0.96 / 0.98 < 1.0. **The route does not survive packa
 lean-host B300.** The traffic factors are Qwen3-only (EXP70) applied to the four-workload mean, as in stage 2(a). The B300's
 four-year cost ($513k) is the evaluator's. The mesh's modelled lead over the torus was not seen in AISim (EXP69/70).
 
-Number check of the report text (16 Dec 00:00, `results/EXP73/numcheck_report_2026-12-16.md`): three stale neighbouring sentences fixed (groups lose 7–13 %; shared host 0.95–0.99 for two to four trays; the E71 paragraph now cites addendum 2).
+Number check of the report text (15 Dec 23:53, `results/EXP73/numcheck_report_2026-12-16.md`): three stale neighbouring sentences fixed (groups lose 7–13 %; shared host 0.95–0.99 for two to four trays; the E71 paragraph now cites addendum 2).

@@ -17,7 +17,7 @@ sys.path[:0] = [str(REPO), str(REPO / "tools")]
 FS = 20          # smallest text, pt (= 28 px displayed)
 FL = 21          # axis labels
 BASIS = "Geometric mean of DeepSeek-R1, Qwen3-235B, Llama-70B and DeepSeek-V3.2 at 128k; modelled; drafts on both sides"
-SUB = "4U liquid boxes wired into one direct fabric; numbers: per four-year $ ÷ B300; mesh boxes are not linked to each other"
+SUB = "boxes in one direct fabric, before the 4U packaging cost (about −5 %, slide 17); per four-year $ ÷ B300"
 
 
 def main():

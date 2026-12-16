@@ -1,0 +1,14 @@
+0.00.096.347 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.09.044.322 W llama_context: n_ctx is not divisible by n_seq_max - rounding down to 24576
+
+llama_batched_bench: n_kv_max = 24576, n_batch = 2048, n_ubatch = 512, flash_attn = -1, is_pp_shared = 0, is_tg_separate = 0, n_gpu_layers = -1, n_threads = 32, n_threads_batch = 32
+
+|    PP |     TG |    B |   N_KV |   T_PP s | S_PP t/s |   T_TG s | S_TG t/s |      T s |    S t/s |
+|-------|--------|------|--------|----------|----------|----------|----------|----------|----------|
+|   512 |    128 |    1 |    640 |    2.914 |   175.69 |    2.789 |    45.89 |    5.703 |   112.21 |
+|   512 |    128 |    2 |   1280 |    4.006 |   255.59 |    4.661 |    54.93 |    8.667 |   147.68 |
+|   512 |    128 |    4 |   2560 |    8.019 |   255.40 |    7.107 |    72.04 |   15.126 |   169.25 |
+|   512 |    128 |    8 |   5120 |   16.118 |   254.13 |   10.409 |    98.38 |   26.527 |   193.01 |
+|   512 |    128 |   16 |  10240 |   32.088 |   255.30 |   16.434 |   124.62 |   48.521 |   211.04 |
+|   512 |    128 |   32 |  20480 |   64.154 |   255.39 |   27.056 |   151.39 |   91.210 |   224.54 |
+

@@ -326,7 +326,7 @@ In a site limited by power or floor space rather than capital, the B300 is the b
   runs behind the 7 % median span many batch sizes; the median hides the large-batch TensorRT-LLM points where the gap sits.
 - **Decode on commodity DDR5 (one two-socket EPYC 9334 server, llama.cpp on the CPU):** a plain streaming read reaches 0.63 of the
   DDR5-4800 specification; batch-1 decode of a dense 8B model reaches 0.46 (0.74 of what the memory delivers) and falls with batch
-  (0.25 at batch 8), because 32 cores run out of compute [measured, E75, first of two repeats]. Under its preregistered rule the
+  (0.25 at batch 8), because 32 cores run out of compute [measured, E75, two repeats within 5 %]. Under its preregistered rule the
   chassis's 0.62 is optimistic for commodity memory with this software; a CPU is not a chassis chip, so nothing was recalibrated.
 - **No lower reading for grouped-query models:** E07 measured only latent-attention kernels, so no launch-day reading was computed
   for Qwen3 or Llama.

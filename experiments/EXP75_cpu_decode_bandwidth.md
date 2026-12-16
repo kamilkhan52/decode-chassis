@@ -61,6 +61,12 @@ preregistration says, this calibrates nothing automatically; η_mem stays 0.62 (
 added as a stated downside next to EXP16 (H100, 0.23–0.32 of spec with vLLM at batch 1–16). Second repeat and the MoE two-socket runs
 are collected by the next session; the reading changes only if the second repeat differs by more than 10 %.
 
+**Second repeat (16 Dec 04:40, before the job's last run finished).** Batch-1 attained bandwidth: dense one socket 212.9 vs 213.4 GB/s
+(−0.3 %), MoE one socket 152.7 vs 146.8 (+4 %), dense both sockets 259.8 vs 248.5 (+5 %); every other batch within a few per cent.
+MoE both sockets (first repeat): 0.15 of spec at batch 1, rising to 0.25 at batch 16. Below the 10 % threshold: the reading stands.
+Figure and `results/EXP75/summary.json` use the mean of the repeats present at 04:40; the last run (MoE both sockets, repeat 2) is
+collected by the next session for completeness only.
+
 ## Deviations before any measurement (15 Dec 23:35–23:40)
 - **Mac arm dropped:** the Mac disk had 2.1 GB free (7.4 GB after deleting 5.3 GB of git-ignored AISim run files), below the 8 GB rule;
   no model is downloaded to the Mac. One data point (DDR5 server) only.

@@ -245,3 +245,36 @@ domain gain. A fairer group the 2-D evaluator cannot represent, a 3×3×N torus 
 workload's best of the single box and torus ×4: +1.9 % before enclosure cost or narrower links (reviewer's bound).
 **Reading: stacked-tray groups buy nothing per four-year $ in this model; the single 4U box stays the best unit, and the answer is
 unchanged** [model, `results/EXP73/stage2_groups.json`]. Part 2 (AISim replay) is deprioritised.
+
+## Addendum: basis fix for DeepSeek-V3.2 at 128k (preregistered 2026-12-15 23:36 PT, Claude Opus 5.5; deck review r41 G1)
+**Problem (found by the deck lane's accuracy reviewer, verified there):** `tools/exp71_extras.physical()` applies the busiest-group
+serving term (`E.serving_params`) to every workload, but the evaluator (`search/evaluator.score`, line ~693) applies it only up to
+`TERM_MAX_ISL` = 32k tokens (EXP34: the term is fitted and validated only up to 32k). So every EXP73 number (stage 1, 2(a), 2(b)) and
+EXP71's `physical` section charged DeepSeek-V3.2 at 128k a penalty that no other result carries; that is why one box reads 0.90 on the
+packaging slides and 0.93 on the search slide.
+**Fix:** `physical()` applies the term only where the evaluator does (`isl <= TERM_MAX_ISL`); a check asserts that its
+per-four-year-$ ratios equal `E.score()` for the same design before packaging (within 0.1 %). Then rerun, unchanged otherwise:
+`tools/exp73_packaging.py` (stage 1), `tools/exp73_nvl72.py` (2(a)), `tools/exp73_groups.py` (2(b)); EXP71's extras only if cheap.
+**Expectation / rule:** only the V3.2 128k cell moves (up); four-workload scores rise ~1–4 % (one workload of four, geometric mean).
+The verdicts change only if (a) the best rack reaches ≥ 0.90× the NVL72 rack per four-year $ (stated as "closer", still refuted
+below 1.0), or (b) any EXP73 stage-2(a) corner crosses 1.0 (then the rack rule's "in between" reading must be re-read). Old outputs
+kept in the session scratch copy and in git history (commit before this fix).
+
+### Basis-fix result (2026-12-15 23:45 PT) [model; reruns of `tools/exp73_packaging.py`, `exp73_nvl72.py`, `exp73_groups.py`, `exp71_extras.py`]
+The fixed `physical()` now reproduces `E.score()` on every design (asserted in `exp73_packaging.py`; HBM3E torus 0.7606 / 0.9451 /
+1.0833 / 0.9621 = evaluator). Only the V3.2 128k cell moved, but by much more than the 1–4 % expected: per four-year $ vs the B300,
+V3.2 128k torus 0.84 → 0.96, full mesh 0.49 → 0.94, HBM4 torus 0.20 → 0.69, GDDR7 chiplets 0.73 → 0.83, CXL box 0.13 → 0.69 (the
+busiest-group term at 128k was charging these designs most of their V3.2 throughput; at 128k a few long sequences fill each group).
+- **Stage 1 (vs B300 racks, liquid, mid):** tokens per 135 kW rack ÷ a rack of liquid B300s: torus 0.365 → 0.377, mesh 0.329 → 0.388,
+  HBM4 0.278 → 0.379, GDDR7 0.312 → 0.323, CXL box 0.071 → 0.106. **0.28–0.37× becomes 0.32–0.39×.** Heights unchanged.
+- **Stage 2(a) (vs a GB300 NVL72 rack):** per four-year $ at mid: torus 0.82 → **0.85**, full mesh 0.73 → **0.86** (now the best),
+  HBM4 0.54 → 0.73, GDDR7 0.68 → 0.70, CXL box 0.29 → 0.44; tokens per rack 0.37 → 0.39 (torus), 0.34 → 0.40 (mesh), 0.29 → 0.39
+  (HBM4). Corners: torus stacked GPU-unfavourable 1.05 → 1.08, **with mid packaging 0.99 → 1.03, NVL72 high price only 0.99 → 1.02**;
+  mesh 0.94 → 1.10 / 1.04 / 1.03; chassis-unfavourable torus 0.70, mesh 0.74.
+- **Stage 2(b) (groups):** per-box hosts: torus groups 0.74–0.79× NVL72 (was 0.71–0.75), mesh 0.86 at every N (bookkeeping control);
+  one shared host and enclosure per group: torus 0.83–0.90, **mesh 0.95–0.99× NVL72 per four-year $ (1.04–1.10× the B300)** — this is
+  EXP71's host sharing, available to a single box too, and chassis-favourable (a GB300 tray carries its own host).
+- **Against this addendum's rule:** (a) best rack at mid 0.86 < 0.90: not "closer" by the letter; (b) the stage-2(a) corners now cross
+  1.0 with mid packaging and with the NVL72's high price alone, so the review's "refuted with mid packaging (0.99)" no longer holds:
+  **in between by the rule on every corner reading; at central inputs a rack of the best chassis gives 0.39–0.40× an NVL72 rack's
+  tokens and 0.85–0.86× its tokens per four-year $: it does not match the NVL72 rack.** Fresh review requested (below).

@@ -31,13 +31,15 @@ def physical(d, spec):
     v = E.validate(dict(d))
     b, I = E.build_design(v, "mid")
     _, tau, cf, em = E.SETTING
-    P = E.serving_params(chassis_params("mid", tau_layer_us=tau, coll_factor=cf, eta_mem=em, I=I))
+    P0 = chassis_params("mid", tau_layer_us=tau, coll_factor=cf, eta_mem=em, I=I)
+    P = E.serving_params(P0)   # applied below only where the evaluator applies it (isl <= TERM_MAX_ISL; EXP73 addendum 15 Dec)
     kw = E.provisioned_power_w(v) / 1e3
     out = dict(provisioned_kw=kw, price_usd=b["price_usd"], workloads={})
     for name, (model, prec, u) in zip(("r1", "qwen3", "llama", "v32_128k"), [c[:3] for c in E.SEARCH]):
         case = [c for c in E.SEARCH if c[0] == model][0]
         isl = case[3] if len(case) > 3 else E.ISL
-        r, ev = E._ratio(b, model, prec, u, P, "mid", isl=isl, energy_w=kw * 1e3)
+        Pc = P if isl <= E.TERM_MAX_ISL else P0
+        r, ev = E._ratio(b, model, prec, u, Pc, "mid", isl=isl, energy_w=kw * 1e3)
         if not ev:
             out["workloads"][name] = None
             continue

@@ -4,17 +4,29 @@ its bar shown (bars: drafts on both sides; black ticks: no drafts). Right: the s
 the HBM3E 9-chip torus (330 FLOP/byte) and the GDDR7-via-chiplets leader, B300 bar shown. The HBM3E no-host bar is the all-mid
 shared front end (extras.json); its whisker and value label are the fresh review's range ("about parity", review_2026-12-15.md section 3), and the
 annotation gives the review's real-PCIe-root re-score. The GDDR7 pair is the first reading (not re-scored by the review).
+Fill (r42 colour rule): family colour per memory (teal CXL box, dark plum HBM3E, blue GDDR7, orange B300); hatched white bar
+with a family-colour edge = host CPUs in the box, solid = no host CPU. One key in the left panel serves both.
 Drawn 15.6 x 5.7 in for display at 1560 x 570 px (0.5 scale): 19 pt = 26 px displayed, nothing smaller.
 Data: results/EXP71/analysis.json, extras.json, review_2026-12-15.md [model]. Run: python3 -B deck_figs/exp71_cxl_box.py
 """
 import json
 import re
 
-from style import BLUE_L, BLUE, HBM, HBM_L, INK, INK2, ORANGE, RED, RES, SURFACE, TEAL, apply, plt, save
+from matplotlib.patches import Patch
+
+from style import BLUE, HBM, INK, INK2, ORANGE, RED, RES, SURFACE, TEAL, apply, plt, save
 
 FS = 21        # main text (29 px displayed)
 FS_S = 19      # smallest text (26 px displayed)
-TEAL_L = "#bfe0dd"
+EDGE_W = 3.5   # outline width of the "hosts in the box" bars
+
+
+def bar(axis, x, v, col, hosts):
+    """Solid bar (no host CPU, or the B300); white bar with an edge in the family colour when hosts are in the box."""
+    if hosts:
+        axis.bar(x, v, 0.66 - 0.02, color="white", edgecolor=col, linewidth=EDGE_W, hatch="//")
+    else:
+        axis.bar(x, v, 0.66, color=col)
 
 
 def reviewed():
@@ -34,22 +46,25 @@ def main():
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(15.6, 5.7), gridspec_kw=dict(width_ratios=[1.0, 1.0]))
 
     # Left: CXL near-memory box arms
-    rows = [("HGX\nB300", 1.0, None, ORANGE),
-            ("hosts,\nEthernet\nswitch", sc("as_is", "v58"), sc("as_is", "v57"), TEAL_L),
-            ("no host\nCPU", sc("cpuless", "v58"), sc("cpuless", "v57"), TEAL_L),
-            ("no host,\nCXL\nswitch", sc("cpuless_cxl", "v58"), sc("cpuless_cxl", "v57"), TEAL),
-            ("no host,\ndirect\nlinks", sc("cpuless_direct", "v58"), sc("cpuless_direct", "v57"), TEAL_L)]
-    for i, (lab, v, old, col) in enumerate(rows):
-        ax.bar(i, v, 0.66, color=col)
+    rows = [("HGX\nB300", 1.0, None, ORANGE, False),
+            ("hosts,\nEthernet\nswitch", sc("as_is", "v58"), sc("as_is", "v57"), TEAL, True),
+            ("no host\nCPU", sc("cpuless", "v58"), sc("cpuless", "v57"), TEAL, False),
+            ("no host,\nCXL\nswitch", sc("cpuless_cxl", "v58"), sc("cpuless_cxl", "v57"), TEAL, False),
+            ("no host,\ndirect\nlinks", sc("cpuless_direct", "v58"), sc("cpuless_direct", "v57"), TEAL, False)]
+    for i, (lab, v, old, col, hosts) in enumerate(rows):
+        bar(ax, i, v, col, hosts)
         ax.text(i, v + 0.03, f"{v:.2f}", ha="center", fontsize=FS, color=INK, weight="bold")
         if old is not None:
             ax.plot([i - 0.31, i + 0.31], [old, old], color=INK, lw=4)
     ax.axhline(0.5, color=RED, lw=2.5, ls="--")
     ax.text(1.55, 0.64, "below 0.5: refuted\n(rule set before the run)", ha="left", va="bottom", fontsize=FS_S, color=RED,
             linespacing=1.1)
-    ax.plot([1.0, 1.4], [1.33, 1.33], color=INK, lw=4)
-    ax.text(1.5, 1.33, "black tick: no draft tokens\n(bars: drafts on both sides)", va="center", fontsize=FS_S, color=INK2,
-            linespacing=1.1)
+    hd = [plt.Line2D([], [], color=INK, lw=4),
+          Patch(facecolor="white", edgecolor=INK2, linewidth=EDGE_W, hatch="//"),
+          Patch(facecolor=INK2, edgecolor="none")]
+    lb = ["black tick: no draft tokens\n(bars: drafts on both sides)", "outline: hosts in the box", "solid: no host CPU"]
+    ax.legend(hd, lb, loc="upper left", bbox_to_anchor=(0.31, 1.0), fontsize=FS_S, handlelength=1.6, handleheight=1.0,
+              labelspacing=0.35, borderaxespad=0, labelcolor=INK2)   # fill key holds for both panels
     ax.set_xticks(range(len(rows)))
     ax.set_xticklabels([r[0] for r in rows], fontsize=FS_S, linespacing=1.05)
     ax.set_xlim(-0.5, len(rows) - 0.5)
@@ -64,10 +79,11 @@ def main():
     h, g = e["hbm3e_torus9_330"], e["gddr7_chiplets"]
     mid = h["cpuless_mid"]["v58"][0]
     assert f"{mid:.2f}" == f"{hi:.2f}", (mid, hi)   # bar top = reviewed upper end
-    bars = [("HGX\nB300", 1.0, ORANGE), ("HBM3E\nhosts", h["with_host"]["v58"][0], HBM_L), ("HBM3E\nno host", mid, HBM),
-            ("GDDR7\nhosts", g["with_host"]["v58"][0], BLUE_L), ("GDDR7\nno host", g["cpuless_mid"]["v58"][0], BLUE)]
-    for i, (lab, v, col) in enumerate(bars):
-        bx.bar(i, v, 0.66, color=col)
+    bars = [("HGX\nB300", 1.0, ORANGE, False), ("HBM3E\nhosts", h["with_host"]["v58"][0], HBM, True),
+            ("HBM3E\nno host", mid, HBM, False), ("GDDR7\nhosts", g["with_host"]["v58"][0], BLUE, True),
+            ("GDDR7\nno host", g["cpuless_mid"]["v58"][0], BLUE, False)]
+    for i, (lab, v, col, hosts) in enumerate(bars):
+        bar(bx, i, v, col, hosts)
         lab_v = f"{lo:.2f}–{hi:.2f}" if i == 2 else f"{v:.2f}"   # the reviewed range, not the 1.03 top, on the HBM3E bar
         bx.text(i, v + 0.03, lab_v, ha="center", fontsize=FS if i != 2 else FS_S, color=INK if i != 2 else HBM,
                 weight="bold", bbox=dict(facecolor=SURFACE, edgecolor="none", pad=0.5), zorder=4)

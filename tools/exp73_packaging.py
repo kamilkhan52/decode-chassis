@@ -44,6 +44,15 @@ def main():
         v = E.validate(dict(d))
         b, I = E.build_design(v, "mid")
         phys = XE.physical(d, spec=True)
+        # EXP73 addendum (15 Dec 23:36): physical() must reproduce the evaluator's own ratios (serving term only <= 32k)
+        E.enable_spec()
+        sc = E.score(v)
+        E.SPEC_ALPHA = None
+        for k, w in phys["workloads"].items():
+            key = {"r1": "ratio_deepseek_v3_35", "qwen3": "ratio_qwen3_235b_35", "llama": "ratio_llama31_70b_35",
+                   "v32_128k": "ratio_deepseek_v32_35_128k"}[k]
+            if w and sc.get(key):
+                assert abs(w["per_four_year_usd"] / sc[key] - 1) < 1e-3, (name, k, w["per_four_year_usd"], sc[key])
         kw_prov = phys["provisioned_kw"]
         F = I["fabric"]
         sw_lanes = b["design"].chips * b["design"].lanes if b["design"].fabric == "switch" else 0

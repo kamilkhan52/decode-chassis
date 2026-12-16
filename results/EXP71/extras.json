@@ -273,7 +273,15 @@
      "per_45kw_rack_10u_boxes": 0.14991467643539427
     },
     "v32_128k": {
-     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+     "per_four_year_usd": 0.49616735732865835,
+     "tok_s_box": 7127.225426558242,
+     "tok_s_b300": 24770.440406325506,
+     "per_box": 0.2877310742015793,
+     "per_kw": 0.3485626212129436,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.2877310742015793,
+     "per_45kw_rack_10u_boxes": 0.2877310742015793
     }
    }
   },
@@ -324,7 +332,15 @@
      "per_45kw_rack_10u_boxes": 0.2085894895957812
     },
     "v32_128k": {
-     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+     "per_four_year_usd": 0.49616735732865835,
+     "tok_s_box": 7127.225426558242,
+     "tok_s_b300": 24770.440406325506,
+     "per_box": 0.2877310742015793,
+     "per_kw": 0.3485626212129436,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.2877310742015793,
+     "per_45kw_rack_10u_boxes": 0.2877310742015793
     }
    }
   },
@@ -375,7 +391,15 @@
      "per_45kw_rack_10u_boxes": 0.14991467643539427
     },
     "v32_128k": {
-     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+     "per_four_year_usd": 0.5233078801475638,
+     "tok_s_box": 7127.225426558242,
+     "tok_s_b300": 24770.440406325506,
+     "per_box": 0.2877310742015793,
+     "per_kw": 0.352836951787671,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.2877310742015793,
+     "per_45kw_rack_10u_boxes": 0.2877310742015793
     }
    }
   },
@@ -426,7 +450,15 @@
      "per_45kw_rack_10u_boxes": 0.2085894895957812
     },
     "v32_128k": {
-     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+     "per_four_year_usd": 0.5233078801475638,
+     "tok_s_box": 7127.225426558242,
+     "tok_s_b300": 24770.440406325506,
+     "per_box": 0.2877310742015793,
+     "per_kw": 0.352836951787671,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.2877310742015793,
+     "per_45kw_rack_10u_boxes": 0.2877310742015793
     }
    }
   },
@@ -477,7 +509,15 @@
      "per_45kw_rack_10u_boxes": 0.3196315881919092
     },
     "v32_128k": {
-     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+     "per_four_year_usd": 0.5685260911987717,
+     "tok_s_box": 10458.703875105683,
+     "tok_s_b300": 24770.440406325506,
+     "per_box": 0.42222518871464615,
+     "per_kw": 0.4413106276015561,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.42222518871464615,
+     "per_45kw_rack_10u_boxes": 0.42222518871464615
     }
    }
   },
@@ -528,7 +568,15 @@
      "per_45kw_rack_10u_boxes": 0.3034285975858078
     },
     "v32_128k": {
-     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+     "per_four_year_usd": 0.6854585299884888,
+     "tok_s_box": 7465.058169908698,
+     "tok_s_b300": 24770.440406325506,
+     "per_box": 0.30136961828108566,
+     "per_kw": 0.3865053166506699,
+     "boxes_per_45kw_rack": 4,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.4018261577081142,
+     "per_45kw_rack_10u_boxes": 0.4018261577081142
     }
    }
   },
@@ -580,7 +628,15 @@
      "per_45kw_rack_10u_boxes": 0.2180489783473575
     },
     "v32_128k": {
-     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+     "per_four_year_usd": 0.4397222592902225,
+     "tok_s_box": 7776.7663082950985,
+     "tok_s_b300": 24770.440406325506,
+     "per_box": 0.31395349379049325,
+     "per_kw": 0.36281601176921213,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.31395349379049325,
+     "per_45kw_rack_10u_boxes": 0.31395349379049325
     }
    }
   },
@@ -632,7 +688,15 @@
      "per_45kw_rack_10u_boxes": 0.29744920652571705
     },
     "v32_128k": {
-     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+     "per_four_year_usd": 0.4362689389042577,
+     "tok_s_box": 6158.940428920124,
+     "tok_s_b300": 24770.440406325506,
+     "per_box": 0.24864073177105667,
+     "per_kw": 0.31092926631495565,
+     "boxes_per_45kw_rack": 4,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.3315209756947422,
+     "per_45kw_rack_10u_boxes": 0.3315209756947422
     }
    }
   },
@@ -685,7 +749,15 @@
      "per_45kw_rack_10u_boxes": 0.48826214621933933
     },
     "v32_128k": {
-     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+     "per_four_year_usd": 0.9621047633785217,
+     "tok_s_box": 10741.271735121607,
+     "tok_s_b300": 24770.440406325506,
+     "per_box": 0.4336326508098201,
+     "per_kw": 0.4736356941965254,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.4336326508098201,
+     "per_45kw_rack_10u_boxes": 0.4336326508098201
     }
    }
   },
@@ -738,7 +810,15 @@
      "per_45kw_rack_10u_boxes": 0.43246667208662953
     },
     "v32_128k": {
-     "note": "not computed here: this helper does not reproduce the evaluator's 128k case; use the grid ratio"
+     "per_four_year_usd": 0.8313702815696895,
+     "tok_s_box": 9669.026770170638,
+     "tok_s_b300": 24770.440406325506,
+     "per_box": 0.3903453718045928,
+     "per_kw": 0.3906141143152417,
+     "boxes_per_45kw_rack": 3,
+     "b300_per_45kw_rack": 3,
+     "per_45kw_rack_power_only": 0.3903453718045928,
+     "per_45kw_rack_10u_boxes": 0.3903453718045928
     }
    }
   }

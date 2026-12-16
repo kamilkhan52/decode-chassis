@@ -206,3 +206,9 @@ The same file (`results/EXP74/b200_witness.json`) holds the FP8 frontiers too. B
 leans to the factor-interpolated (chassis-favourable) end at 75; only the B200 FP4 frontier keeps its factor to 76 tok/s. FP4 is the
 precision of the R1 reference, but the FP8 runs are the B300's own. **So the 75 tok/s cell stays undecided (full mesh 0.87–1.00, torus
 0.83–0.96) with no lean either way**; the sentence above ("leans toward the GPU-favourable end") is withdrawn.
+
+### Central readings corrected (16 Dec 00:11 PT; report round-6 number check, `docs/final_report_review/round6_numcheck_2026-12-16.md`)
+`tools/exp74_readings.py` had applied the GPU-favourable envelope to the central reading too, lowering its Llama term, although the
+central Llama reference (EXP52's C_trt) carries no borrowed factor and is highest at 35 tok/s. Fixed (the central basis now takes its
+own envelope); GPU-favourable values unchanged. Central, full mesh / torus: **20 tok/s 1.15 / 1.12; 35 1.09 / 1.07; 50 1.05 / 1.01;
+75 1.02–1.14 / 0.97–1.08** (were 1.13 / 1.10, 1.08 / 1.06, 1.05 / 1.01, 1.02–1.18 / 0.97–1.12 in "After the fresh review").

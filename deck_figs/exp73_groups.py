@@ -28,6 +28,15 @@ def main():
     S1 = json.loads((RES / "EXP73/stage1.json").read_text())
     W = S1["designs"]["hbm3e_torus9_330"]["workloads"]
     b300 = math.exp(sum(math.log(w["tok_s_b300"]) for w in W.values()) / 4) / ((GPU_PRICE["mid"] + E.GPU_KW * (3364 + 2933)) / 1e6)
+    # 16 Dec (report round 6): B300 on the monotone GPU-favourable reference: its tokens rise by 1 / kk, every ratio falls by kk
+    R6 = json.loads((RES / "EXP73/round6_readings.json").read_text())["nvl72"]
+    kk = R6["hbm3e_torus9_330|mid|gpu_fav_monotone"]["per_four_year_usd_gm"] / R6["hbm3e_torus9_330|mid|gpu_fav"]["per_four_year_usd_gm"]
+    b300 = b300 / kk
+    for key in ("designs", "designs_one_host"):
+        for name in G[key]:
+            for n in G[key][name]:
+                if isinstance(G[key][name][n], dict) and "per_four_year_usd_gm" in G[key][name][n]:
+                    G[key][name][n]["per_four_year_usd_gm"] *= kk
     fig, ax = plt.subplots(figsize=(15.6, 5.6))
     ax.axhline(b300 / 1e3, color=ORANGE, linewidth=3)
     ax.text(0.75, b300 / 1e3 + 0.5, "HGX B300 = 1", color=ORANGE, fontsize=FS, va="bottom", ha="left")

@@ -75,17 +75,25 @@ def main():
     readings = {"plain": ref, "monotone": env(ref), "interp75": ref_b, "interp75_monotone": env(ref_b)}
     out["refs"]["monotone"] = {f"{m}|{u}": v for (m, u), v in readings["monotone"].items()}
     out["refs"]["interp75_monotone"] = {f"{m}|{u}": v for (m, u), v in readings["interp75_monotone"].items()}
+    # Central basis (number check 16 Dec 00:10): its Llama reference is EXP52's C_trt, which carries no borrowed factor, so its
+    # envelope is over C_trt itself (highest at 35) and the interpolated-factor reading does not touch it.
+    ct = {u: sp["refs"][f"llama_ctrt_{u}"] for u in SPEEDS}
+    refc, refc_b = dict(ref), dict(ref_b)
+    for u in SPEEDS:
+        refc[("llama31_70b", u)] = refc_b[("llama31_70b", u)] = ct[u]
+    readings_c = {"plain": refc, "monotone": env(refc), "interp75": refc_b, "interp75_monotone": env(refc_b)}
     for dn, rows in sp["designs"].items():
         o = out["designs"][dn] = {}
         for u in SPEEDS:
             ck = "u20_strict" if u == 20 else f"u{u}"
             for basis in ("gpu_favourable", "central"):
                 r = rows[ck][basis]
-                for rd, R in readings.items():
+                base, RD = (ref, readings) if basis == "gpu_favourable" else (refc, readings_c)
+                for rd, R in RD.items():
                     rat = {}
                     for m, _ in WL:
                         key = f"ratio_{m}_{u}" + ("_128k" if m == "deepseek_v32" else "")
-                        rat[m] = r[key] * ref[(m, u)] / R[(m, u)]
+                        rat[m] = r[key] * base[(m, u)] / R[(m, u)]
                     gm = math.exp(sum(math.log(v) for v in rat.values()) / len(rat))
                     o[f"u{u}|{basis}|{rd}"] = dict(score=gm, **rat)
     # Finding 4: R1 whole request for the EXP69 leaders, estimated by scaling the HBM3E seed's replayed R1 ratio by steady ratios

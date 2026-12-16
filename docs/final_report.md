@@ -105,7 +105,7 @@ them (Section 3.2).
    (Section 5.6).
 5. **For a buyer of whole serving systems the stakes are smaller.** Counting the prefill GPUs both sides need moves every ratio
    toward 1.0, because decode is only part of the bill. On the DeepSeek-R1 trace (11.5k tokens in, 270 out) the prefill GPUs cost
-   7–15× the decode machine, so the HBM3E design moves from 0.65 to 0.93–0.97; on Qwen3 coding, with drafts on both sides, they cost 1.2–3.1× (Section 8).
+   7–15× the decode machine, so the HBM3E design moves from 0.65 to 0.93–0.97; on Qwen3 coding, with drafts on both sides, they cost 1.1–3.1× (Section 8).
 
 **How far to trust this.** Every chassis number comes from our analytical model. Its error depends on the regime: median errors of 7–18 % on
 held-out public GPU runs, 1.546× too slow against the measured B300 at the operating point on DeepSeek-R1, and faster than every
@@ -640,9 +640,9 @@ Two further questions were asked on 13 Dec; each was preregistered and reviewed 
 four-year dollar with drafts on both sides, about 0.4 with full switch costs (PCIe 6 switch ports at about $22.5 per lane,
 retimers, protocol efficiency), and 0.16–0.23× its tokens per box; every best design fails the unfavourable-inputs check:
 **refuted** [model, `results/EXP71/`]. The one finding that carries over is removing the host: with a real PCIe root and one
-front-end server shared by four boxes, the HBM3E 9-chip torus comes to about parity before packaging (1.00 with a real PCIe
-root; 0.93–0.99 if the B300 is also bought with a lean host; not replayed); with E73's 4U liquid packaging the same route gives 0.95 (torus) and 0.97 (full mesh) per four-year
-dollar, and 0.88–1.00 after E70's replayed Qwen3 traffic factors, so it does not survive packaging and replay as "about parity"
+front-end server shared by four boxes, the HBM3E 9-chip torus comes to about parity before packaging (0.99 with a real PCIe
+root on the monotone B300 reference; about 0.91–0.97 if the B300 is also bought with a lean host; not replayed); with E73's 4U liquid packaging the same route gives 0.93 (torus) and 0.95 (full mesh) per four-year
+dollar, and 0.86–0.98 after E70's replayed Qwen3 traffic factors, so it does not survive packaging and replay as "about parity"
 (E73 addendum 2; not reviewed).
 
 **The same box as a KV and attention tier beside a B300 (E72).** The B300 keeps the weights; N boxes hold the KV cache and run
@@ -771,16 +771,16 @@ against the calibrated reference (1.28–1.31) and on Qwen3 in the steady model 
 v5.8: tokens per four-year dollar over R1, Qwen3 and Llama at 8k in / 1k out and V3.2 at 128k, builder's margin 0.5). Plain grids
 over about 60,000 designs agreed, and so did the OpenEvolve run, which stopped on a usage limit after 78 of 200 budgeted proposals
 (36 distinct feasible designs), so the finding rests on the grids and holds inside the sourced envelope: speculation moves the lead from HBM4 (family best 1.02 without
-drafts, 0.82 with) to HBM3E, 8 chips × 8 stacks of 24 GB on a full mesh or 9 chips on a torus, at 330 FLOP/byte (the most
+drafts, 0.82 with, on the search's own reference) to HBM3E, 8 chips × 8 stacks of 24 GB on a full mesh or 9 chips on a torus, at 330 FLOP/byte (the most
 compute per byte whose die still fits under unfavourable inputs) [model, `results/EXP69/refined.json`, `torus_330_check.json`].
 Against the B300 these score:
 - 0.91–0.93 with the Qwen3 and Llama B300 references at the GPU-favourable end (our model × R1's measured 1.546, on the
   monotone envelope: a B300 reference never falls as the speed per user drops; 0.93–0.95 without it);
 - 0.95–0.97 with the Qwen3 reference at the Qwen family's own uplift (×1.33, E57);
-- 1.06–1.08 with the Llama reference also at its own calibration (E52's central reference)
+- 1.07–1.09 with the Llama reference also at its own calibration (E52's central reference)
   [model, `results/EXP69/alt_refs.json`, `results/EXP74/readings.json`].
 
-Each reference change multiplies every design's score by one constant (×1.039 and ×1.115), so the family order does not depend
+Each reference change multiplies every design's score by one constant (×1.039 and ×1.12), so the family order does not depend
 on it. A win needs the GPU-favourable bound at 1 or above (Decisions, 12 Dec), so the reading is "in between". On replayed Qwen3
 traffic (E70) the HBM3E designs keep most of their steady ratio but chat requests are short: at the GPU-favourable reference they
 score 0.76–0.86 on chat and 0.94–1.08 on coding: the 9-chip torus (0.76–0.81 / 0.94–1.00) scores the same as the older HBM3E
@@ -812,7 +812,7 @@ Each item states its basis.
 **Per-user speed** (speculation basis, steady model, four workloads; E74, reviewed):
 - The search's HBM3E designs (full mesh of 8 / 9-chip torus) against the B300 at the same per-user speed, at the GPU-favourable
   reference: 0.99 / 0.96 at 20 tokens/s, 0.93 / 0.91 at 35, 0.90 / 0.86 at 50, and 0.87–1.00 / 0.83–0.96 at 75 (central reading
-  1.13 / 1.10, 1.08 / 1.06, 1.05 / 1.01, 1.02–1.18 / 0.97–1.12). Flat from 35 to 50 (−3.5 % / −5.4 %); at 75 the public B300 data do not decide, because
+  1.15 / 1.12, 1.09 / 1.07, 1.05 / 1.01, 1.02–1.14 / 0.97–1.08). Flat from 35 to 50 (−3.5 % / −5.4 %); at 75 the public B300 data do not decide, because
   DeepSeek-R1's measured B300 runs jump from 42.5 to 95.2 tokens/s per user, and the B300's measured ÷ model factor at 75 is either
   1.63 (straight line across the gap) or 1.42 (interpolated between the runs). Other measured frontiers inside that gap disagree: the B200's FP4 runs keep
   their factor up to 76 tokens/s, while the B300's and B200's FP8 runs lose about a quarter of it by 70–77 tokens/s (E74 addendum,

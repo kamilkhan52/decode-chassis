@@ -1,0 +1,77 @@
+{
+ "host": "_rr: BlueField-3 class root + 1/4 front-end server, $11.3k, 460 W (EXP71 review)",
+ "designs": {
+  "hbm3e_torus9_330|as_is": {
+   "score_10u": 0.9304,
+   "packaging_factor": 0.9517,
+   "height_u": 4.0,
+   "per_box_4u": 0.88546168,
+   "rack_tokens_vs_b300": 0.3773964888489605,
+   "rack_usd_vs_b300": 0.8796972788234168,
+   "lean_b300": {
+    "minus_20k": 0.850940756803119,
+    "minus_37k": 0.82159797208577
+   },
+   "traffic": {
+    "no_drafts_chat": 0.819052054,
+    "no_drafts_coding": 0.85358505952,
+    "drafts_low": 0.8766070632,
+    "drafts_high": 0.9120255304
+   }
+  },
+  "hbm3e_mesh8_330|as_is": {
+   "score_10u": 0.9487,
+   "packaging_factor": 0.9466,
+   "height_u": 4.0,
+   "per_box_4u": 0.89803942,
+   "rack_tokens_vs_b300": 0.3875351765022383,
+   "rack_usd_vs_b300": 0.8923052189610805,
+   "lean_b300": {
+    "minus_20k": 0.8630281365692007,
+    "minus_37k": 0.8332685456530214
+   },
+   "traffic": {
+    "no_drafts_chat": 0.8306864635000001,
+    "no_drafts_coding": 0.86571000088,
+    "drafts_low": 0.8890590258000001,
+    "drafts_high": 0.9249806026
+   }
+  },
+  "hbm3e_torus9_330|_rr": {
+   "score_10u": 1.003,
+   "packaging_factor": 0.9478,
+   "height_u": 3.25,
+   "per_box_4u": 0.9506433999999999,
+   "rack_tokens_vs_b300": 0.4193294320544005,
+   "rack_usd_vs_b300": 0.9449230094304379,
+   "lean_b300": {
+    "minus_20k": 0.9135812791423001,
+    "minus_37k": 0.8820784764132552
+   },
+   "traffic": {
+    "no_drafts_chat": 0.8793451449999999,
+    "no_drafts_coding": 0.9164202375999999,
+    "drafts_low": 0.941136966,
+    "drafts_high": 0.9791627019999999
+   }
+  },
+  "hbm3e_mesh8_330|_rr": {
+   "score_10u": 1.0311,
+   "packaging_factor": 0.9419,
+   "height_u": 3.25,
+   "per_box_4u": 0.9711930899999999,
+   "rack_tokens_vs_b300": 0.4262886941524622,
+   "rack_usd_vs_b300": 0.9652132793770717,
+   "lean_b300": {
+    "minus_20k": 0.9333298116374268,
+    "minus_37k": 0.9011460250292396
+   },
+   "traffic": {
+    "no_drafts_chat": 0.8983536082499999,
+    "no_drafts_coding": 0.9362301387599998,
+    "drafts_low": 0.9614811590999999,
+    "drafts_high": 1.0003288826999999
+   }
+  }
+ }
+}

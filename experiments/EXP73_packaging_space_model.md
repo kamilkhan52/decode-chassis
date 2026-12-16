@@ -305,3 +305,30 @@ earlier in this note (0.82, 0.99 "refuted with mid packaging", 0.29–0.37×, gr
    0.81 / 0.86 (N = 2 / 3 / 4) against the single box's 0.930 per four-year $ vs B300; mesh 0.949 at every N.
 7. Process: the preregistration and the result were committed together (7f80600d), so the preregistration was not committed before
    the run; the rule was written before running, but that is not provable from git.
+
+## Addendum 2: does the shared-front-end "about parity" route survive 4U packaging and replay? (preregistered 2026-12-15 23:52 PT)
+Deck request (r41 reader M3 / OPEN_ITEMS): EXP71's review put the HBM3E 9-chip torus at "about parity (0.93–1.03)" with no host in
+the box (a real PCIe root, BlueField-3 class, plus ¼ of a shared front-end server: $11.3k, 460 W) at the 10U evaluator basis. EXP73
+prices the host as the evaluator does (in-box), so that route was never put through packaging. **Method:** rerun stage 1 for the HBM3E
+torus and full mesh with that host ($11.3k / 460 W at every scenario) and a 0.25U front-end share (instead of 1U), V3.2 128k on the
+fixed basis; read per four-year $ vs the B300 box (evaluator score × packaging factor) and per 135 kW rack vs B300 racks; then the
+lean-host B300 sensitivity (−$20k / −$37k four-year, ×0.93–0.96) and EXP70's Qwen3 traffic factors (torus: 0.925 / 0.964 no drafts,
+0.99–1.03 with drafts) as multipliers. **Rule:** the route "survives as about parity" if the torus or mesh is ≥ 0.95 per four-year $
+vs the standard B300 at 4U mid before traffic and ≥ 0.90 at the low end after traffic; "survives" (parity) if ≥ 1.0 at mid after
+the traffic factor's central value; otherwise "does not survive packaging and replay". Ladder figure data written for the deck.
+
+### Addendum 2 result (2026-12-15 23:55 PT; `results/EXP73/frontend_route.json`, `tools/exp73_frontend_route.py`; model × sim multipliers; no review)
+| Per four-year $ ÷ HGX B300 (four workloads, drafts on both sides) | HBM3E 9-chip torus | HBM3E 8-chip full mesh |
+|---|---|---|
+| Search score, 10U, in-box host (evaluator) | 0.930 | 0.949 |
+| 4U liquid packaging, in-box host | 0.885 | 0.898 |
+| Shared front end (real root + ¼ server), 10U (reproduces EXP71 review's 1.003) | 1.003 | 1.031 |
+| **Shared front end, 4U liquid (3.25U box)** | **0.951** | **0.971** |
+| … × EXP70 Qwen3 traffic factor (no drafts 0.925–0.964; drafts 0.99–1.03) | 0.88–0.92; 0.94–0.98 | 0.90–0.94; 0.96–1.00 |
+| … against a lean-host B300 (−$20k / −$37k) | 0.91 / 0.88 | 0.93 / 0.90 |
+| Per 135 kW rack vs a rack of liquid B300s: tokens; per four-year $ | 0.42; 0.95 | 0.43; 0.97 |
+**Against the rule:** before traffic both clear 0.95 (0.951 / 0.971), but after traffic the low ends are 0.879 / 0.898 < 0.90 and the
+central with-drafts values 0.96 / 0.98 < 1.0. **The route does not survive packaging and replay as "about parity" by the letter
+(narrowly: the full mesh misses the 0.90 floor by 0.002); it is 0.88–1.00× the B300 per four-year $ at 4U, 0.88–0.93 against a
+lean-host B300.** The traffic factors are Qwen3-only (EXP70) applied to the four-workload mean, as in stage 2(a). The B300's
+four-year cost ($513k) is the evaluator's. The mesh's modelled lead over the torus was not seen in AISim (EXP69/70).

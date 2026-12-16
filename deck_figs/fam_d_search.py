@@ -288,7 +288,7 @@ def fig_search_feasibility():
         ("Custom die, typical links", reopt["score"], None, "old rules; best of a fixed grid", "old"),
         ("Package rules, one die", c29["score"]["combined_score"], c29["heldout_workloads"],
          f"{c29['design']['units_per_chip']} dies × {c29['design']['chips']} chips", "search"),
-        ("Package rules, 2×2 chiplets", c30["score"]["combined_score"], c30["heldout_workloads"],
+        ("Package rules, chiplets", c30["score"]["combined_score"], c30["heldout_workloads"],
          f"{c30['point']['units']} dies × {c30['point']['chips']} chips", "search"),
         ("GDDR7 chassis", gfam["search"], gfam["heldout_workloads"], "typical inputs", "gddr"),
         ("Two memory types", a["verdict"]["second_memory"]["best_two"], None, "custom die + GDDR7", "grey"),

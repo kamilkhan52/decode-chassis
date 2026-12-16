@@ -1,0 +1,9 @@
+0.00.015.565 W /proc/sys/kernel/numa_balancing is enabled, this has been observed to impair performance
+0.00.105.883 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.10.315.326 W llama_context: n_ctx is not divisible by n_seq_max - rounding down to 24576
+
+llama_batched_bench: n_kv_max = 24576, n_batch = 2048, n_ubatch = 512, flash_attn = -1, is_pp_shared = 0, is_tg_separate = 0, n_gpu_layers = -1, n_threads = 64, n_threads_batch = 64
+
+|    PP |     TG |    B |   N_KV |   T_PP s | S_PP t/s |   T_TG s | S_TG t/s |      T s |    S t/s |
+|-------|--------|------|--------|----------|----------|----------|----------|----------|----------|
+|   512 |    128 |    1 |    640 |    1.214 |   421.79 |    3.092 |    41.40 |    4.306 |   148.63 |

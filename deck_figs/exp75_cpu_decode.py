@@ -34,7 +34,7 @@ STY = {("dense", "socket0"): dict(color=BLUE, marker="o", ls="-", label="Qwen3-8
        ("moe", "node"): dict(color=MUTED, marker="D", ls="--", mfc="white", label="MoE, both sockets")}
 out = {}
 for key, sty in STY.items():
-    if key not in series:
+    if key not in series or len(series[key]) < 3:   # a run still in progress when the summary was taken
         continue
     bs = sorted(series[key])
     ys = [statistics.mean(series[key][b]) for b in bs]

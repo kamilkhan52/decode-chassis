@@ -67,6 +67,10 @@ MoE both sockets (first repeat): 0.15 of spec at batch 1, rising to 0.25 at batc
 Figure and `results/EXP75/summary.json` use the mean of the repeats present at 04:40; the last run (MoE both sockets, repeat 2) is
 collected by the next session for completeness only.
 
+**Last run collected (16 Dec 04:45, job 869983 finished).** MoE both sockets, repeat 2: batch 1 142.8 vs 137.7 GB/s (+4 %), every
+batch within 2–4 % of repeat 1 (0.15 → 0.26 of spec at batch 1 → 16). `results/EXP75/summary.json` and the run files now hold every
+run; the reading stands. The figure was not redrawn: its MoE two-socket line moves by under 2 % at the repeat mean.
+
 ## Deviations before any measurement (15 Dec 23:35–23:40)
 - **Mac arm dropped:** the Mac disk had 2.1 GB free (7.4 GB after deleting 5.3 GB of git-ignored AISim run files), below the 8 GB rule;
   no model is downloaded to the Mac. One data point (DDR5 server) only.

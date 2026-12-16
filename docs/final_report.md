@@ -819,7 +819,9 @@ Each item states its basis.
   DeepSeek-R1's measured B300 runs jump from 42.5 to 95.2 tokens/s per user, and the B300's measured ÷ model factor at 75 is either
   1.63 (straight line across the gap) or 1.42 (interpolated between the runs). Other measured frontiers inside that gap disagree: the B200's FP4 runs keep
   their factor up to 76 tokens/s, while the B300's and B200's FP8 runs lose about a quarter of it by 70–77 tokens/s (E74 addendum,
-  exploratory), so neither reading is preferred. No speed from 20 to 75 clearly exceeds parity at the
+  exploratory). A dense-model witness (E76: public B200 Llama-3.3-70B runs, measured ÷ a Llama-calibrated model) keeps its
+  factor from 35–50 to 70–75 tokens/s when read run by run (its preregistered frontier statistic, 0.90, shows no lean), so two
+  witnesses lean each way and neither reading is preferred. No speed from 20 to 75 clearly exceeds parity at the
   GPU-favourable reference (best 1.00, the full mesh at 75 on the interpolated reading); the answer does not change [model, `results/EXP74/readings.json`].
 - The reference here never falls as the speed drops (a B300 that serves faster users also serves slower ones; Decisions 15 Dec
   23:25, extended to every GPU-favourable number on 16 Dec 00:05). On that envelope the 35 tokens/s values are 0.91–0.93, against
@@ -1029,6 +1031,7 @@ architecture, and only a buyer that can recover the design cost over large volum
 | E72 | The CXL box as a KV and attention tier beside a B300 |
 | E73 | Packaging and space: box heights, racks at fixed power against B300 and GB300 NVL72 racks, multi-tray groups |
 | E74 | Per-user speed (20–75 tokens/s, top speed) and whole-request cost with prefill on GPUs, on the speculation basis |
+| E76 | A dense-model (Llama, public B200 runs) witness for the B300's measured ÷ model factor at 75 tokens/s |
 
 ## Appendix C. Files
 

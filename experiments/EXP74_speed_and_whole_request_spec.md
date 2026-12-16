@@ -212,3 +212,7 @@ precision of the R1 reference, but the FP8 runs are the B300's own. **So the 75 
 central Llama reference (EXP52's C_trt) carries no borrowed factor and is highest at 35 tok/s. Fixed (the central basis now takes its
 own envelope); GPU-favourable values unchanged. Central, full mesh / torus: **20 tok/s 1.15 / 1.12; 35 1.09 / 1.07; 50 1.05 / 1.01;
 75 1.02–1.14 / 0.97–1.08** (were 1.13 / 1.10, 1.08 / 1.06, 1.05 / 1.01, 1.02–1.18 / 0.97–1.12 in "After the fresh review").
+
+### Pointer (16 Dec 04:17 PT)
+A third witness for the 75 tok/s cell, from public B200 Llama runs, is EXP76 (`experiments/EXP76_llama_speed_factor_witness.md`):
+preregistered statistic no lean; read run by run the Llama factor holds to 75 tok/s. The cell stays 0.87–1.00 / 0.83–0.96.

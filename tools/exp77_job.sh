@@ -12,7 +12,7 @@
 # Every result is written as it finishes into exp77/out/; a rerun skips finished pieces.
 set -u
 E=/home/kamil/decode-chassis/exp77
-O=$E/out
+O=$E/out_${EXP77_MODE:-eager}
 mkdir -p $O
 . /home/kamil/decode-chassis/exp77_venv/bin/activate
 export VLLM_TARGET_DEVICE=cpu CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1
@@ -29,12 +29,12 @@ export VLLM_CPU_OMP_THREADS_BIND=${CORES} VLLM_CPU_KVCACHE_SPACE=8
 for rep in 1 2 3; do for bs in 1 2 4 8; do
   f=$O/lat_bs${bs}_r${rep}.json
   [ -s $f ] && continue
-  numactl --cpunodebind=0 --membind=0 vllm bench latency --model $E/models/Qwen3-8B --dtype bfloat16 \
+  numactl --cpunodebind=0 --membind=0 vllm bench latency --model $E/models/Qwen3-8B --dtype bfloat16 ${EXP77_FLAGS:---enforce-eager} \
     --input-len 512 --output-len 128 --batch-size $bs --num-iters-warmup 1 --num-iters 3 \
     --max-model-len 1024 --output-json $f.tmp > $O/lat_bs${bs}_r${rep}.log 2>&1 && mv $f.tmp $f
   # prefill-only time at the same batch, to subtract (output 1)
   g=$O/pre_bs${bs}_r${rep}.json
-  [ -s $g ] || { numactl --cpunodebind=0 --membind=0 vllm bench latency --model $E/models/Qwen3-8B --dtype bfloat16 \
+  [ -s $g ] || { numactl --cpunodebind=0 --membind=0 vllm bench latency --model $E/models/Qwen3-8B --dtype bfloat16 ${EXP77_FLAGS:---enforce-eager} \
     --input-len 512 --output-len 1 --batch-size $bs --num-iters-warmup 1 --num-iters 3 \
     --max-model-len 1024 --output-json $g.tmp > $O/pre_bs${bs}_r${rep}.log 2>&1 && mv $g.tmp $g; }
 done; done

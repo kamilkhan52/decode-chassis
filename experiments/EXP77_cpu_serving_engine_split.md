@@ -38,3 +38,16 @@ same model tells whether 0.74 is a llama.cpp property or close to what CPU decod
 `tools/exp77_*.{sh,py}`, `results/EXP77/` (raw logs, `summary.json`). ≤ 4 CPU-h on one exclusive node, ≤ 1 CPU-h login-node
 installs; logged in the Compute Ledger. Disk on Cashew: one BF16 model copy (~16 GB) in `~/decode-chassis`, deleted after.
 No GPU-hours.
+
+## Deviations
+- **16 Dec 04:50 PT:** the first job (870004) failed at model warm-up: vLLM's default torch.compile (Inductor) needs a C++ compiler
+  and the compute nodes have no g++. Rerun as job 870005 with `--enforce-eager` (output `exp77/out_eager/`). Eager mode is less
+  tuned than vLLM's default, so a result in the "typical" or "llama.cpp better" band is a lower bound for vLLM; a compiled arm
+  (`EXP77_MODE=compiled EXP77_FLAGS=" "`, with a C++ compiler provided to Inductor, e.g. a portable g++ in the venv, set via `CXX`)
+  is the follow-up before reading those bands.
+- **16 Dec 04:52 PT, blocked (two fixes tried):** `--enforce-eager` still reaches Inductor in vLLM 0.29 CPU (job 870005 failed the
+  same way; cancelled). A zig C++ wrapper (`pip install ziglang`, `exp77/cxx/g++`, dropping `-fno-tree-loop-vectorize`) gets past
+  the flag but has no `omp.h` (no OpenMP). No measurement exists yet. Next fixes, in order: (1) a conda-forge `gxx_linux-64` +
+  `libgomp` toolchain unpacked with a static micromamba into `~/decode-chassis/exp77/tc` (no root, prebuilt), `CXX` pointed at it;
+  (2) find which vLLM path calls Inductor in eager mode (traceback in `exp77/out_eager/lat_bs1_r1.log`) and disable it by config;
+  (3) otherwise arm (c), transformers eager BF16, as the preregistered floor.

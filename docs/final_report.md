@@ -628,8 +628,9 @@ four-year dollar with drafts on both sides, about 0.4 with full switch costs (PC
 retimers, protocol efficiency), and 0.16–0.23× its tokens per box; every best design fails the unfavourable-inputs check:
 **refuted** [model, `results/EXP71/`]. The one finding that carries over is removing the host: with a real PCIe root and one
 front-end server shared by four boxes, the HBM3E 9-chip torus comes to about parity before packaging (1.00 with a real PCIe
-root; 0.93–0.99 if the B300 is also bought with a lean host; not replayed); with E73's packaging, four trays sharing one host
-reach 0.95.
+root; 0.93–0.99 if the B300 is also bought with a lean host; not replayed); with E73's 4U liquid packaging the same route gives 0.95 (torus) and 0.97 (full mesh) per four-year
+dollar, and 0.88–1.00 after E70's replayed Qwen3 traffic factors, so it does not survive packaging and replay as "about parity"
+(E73 addendum 2; not reviewed).
 
 **The same box as a KV and attention tier beside a B300 (E72).** The B300 keeps the weights; N boxes hold the KV cache and run
 attention (the E21 split). It passes its rule only for Llama-70B without drafts and over a PCIe 6 x16 link per GPU that no
@@ -666,9 +667,9 @@ NVL72 rack the best designs are 0.85–0.86× per four-year dollar (HBM3E torus 
 packaging or the NVL72's high price alone. Those last crossings are 2–4 % and rest on the 128k steady basis (0.99–1.01 if the
 busiest-group excess is charged to the chassis alone at 128k), so by E73's rule the rack is "in between", fragile; with E70's
 replayed Qwen3 factors (applied to all four workloads) the torus is 0.79–0.88 at central inputs. The NVL72's own strength, one
-large domain, does not transfer: wiring 2–4 boxes into one 18–36-chip torus loses 8–13 % per four-year dollar (a slice of a larger
-torus loses its wrap-around links), and sharing one host per group is the E71 effect, not a domain gain (`stage2_groups.json`); with one host and enclosure for four
-full-mesh trays the rack reaches 0.95–0.99× the NVL72 per four-year dollar, a chassis-favourable bound below E71's floor of a
+large domain, does not transfer: wiring 2–4 boxes into one 18–36-chip torus loses 7–13 % per four-year dollar (a slice of a larger
+torus loses its wrap-around links), and sharing one host per group is the E71 effect, not a domain gain (`stage2_groups.json`); with one host and enclosure shared by two
+to four full-mesh trays the rack reaches 0.95–0.99× the NVL72 per four-year dollar (0.99 at four), a chassis-favourable bound below E71's floor of a
 real PCIe root per box.
 
 **Reading.** Neither direction changes the answer. Removing the host CPU from a box, or sharing one front end among several, is

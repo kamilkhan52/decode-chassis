@@ -298,8 +298,8 @@ earlier in this note (0.82, 0.99 "refuted with mid packaging", 0.29–0.37×, gr
    mesh's modelled lead was not seen in AISim, EXP69/70)**. The mid-packaging and NVL72-high-price corners clear 1.0 by only 2–4 %
    (torus 1.03 / 1.02, mesh 1.04 / 1.03), and only on the 128k steady basis: 0.99–1.01 with the chassis-only excess, 0.95–1.06 on
    EXP70's traffic factors. Only the stacked corner (1.08–1.10) clears robustly. **The chassis does not match the NVL72 rack.**
-5. Shared host per group (mesh 0.95–0.99× NVL72, 1.04–1.10× B300) is a **chassis-favourable bound**: one host and one enclosure
-   fronting 32 chips in four unconnected trays, below EXP71's floor of a real PCIe root per box; 0.92–0.96× NVL72 with the sensitivity.
+5. Shared host per group (mesh 0.95–0.99× NVL72 for two to four trays, 0.99 at four; 1.04–1.10× B300) is a **chassis-favourable bound**: one host and one enclosure
+   fronting up to 32 chips in four unconnected trays, below EXP71's floor of a real PCIe root per box; 0.92–0.96× NVL72 with the sensitivity.
    Primary stays the per-box host (0.86). Not "near parity".
 6. Stage 1 vs B300 racks: tokens per 135 kW rack 0.32–0.39× a rack of liquid B300s (was 0.28–0.37×). Per-box groups: torus 0.86 /
    0.81 / 0.86 (N = 2 / 3 / 4) against the single box's 0.930 per four-year $ vs B300; mesh 0.949 at every N.
@@ -332,3 +332,5 @@ central with-drafts values 0.96 / 0.98 < 1.0. **The route does not survive packa
 (narrowly: the full mesh misses the 0.90 floor by 0.002); it is 0.88–1.00× the B300 per four-year $ at 4U, 0.88–0.93 against a
 lean-host B300.** The traffic factors are Qwen3-only (EXP70) applied to the four-workload mean, as in stage 2(a). The B300's
 four-year cost ($513k) is the evaluator's. The mesh's modelled lead over the torus was not seen in AISim (EXP69/70).
+
+Number check of the report text (16 Dec 00:00, `results/EXP73/numcheck_report_2026-12-16.md`): three stale neighbouring sentences fixed (groups lose 7–13 %; shared host 0.95–0.99 for two to four trays; the E71 paragraph now cites addendum 2).

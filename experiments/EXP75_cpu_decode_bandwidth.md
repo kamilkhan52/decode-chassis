@@ -50,3 +50,5 @@ deleted after the run.
   Resubmitted as 869681 with GPU nodes excluded and `-lm none`; nothing else changed.
 - Analysis tool written before results: `tools/exp75_analyze.py` (byte accounting from the GGUF tensor sizes: Qwen3-8B Q8_0 8.04 GB
   read per step excluding the embedding table; Qwen3-30B-A3B Q8_0 1.34 GB non-expert + expected distinct experts).
+- **16 Dec 04:18:** 869681 pending until ~10:18 PT; resubmitted as **869983** on chiu-gpu1, exclusive (same CPU, memory and script;
+  GPU idle and unused; Decisions 16 Dec 04:18) and cancelled 869681. Nothing else changed.

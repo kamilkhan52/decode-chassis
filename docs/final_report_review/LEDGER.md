@@ -193,3 +193,8 @@ Number check of the round-6 edits: pending (fresh Opus).
 Round-6 number check (`round6_numcheck_2026-12-16.md`): 4 mismatches, fixed (central readings 1.07–1.09 and 1.15/1.12 …, a bug in
 `tools/exp74_readings.py`; prefill 1.1–3.1×; the E71 paragraph on the monotone reference). Finding 10 then stated in 5.4 (the two NVL72
 bases differ by about 5 % on Qwen3; not unified). Draft 11 not re-reviewed as a whole; the next step is a change-only review.
+**Round 7 (change-only, fresh Opus, `round7_changeonly_2026-12-16.md`): "accept with minor revisions".** Applied all nine: Qwen3 search
+designs 0.89–1.16 coding / 0.72–0.94 chat with the net reading 0.89–1.02; the stale 5.2 sentence; Section 11 names the E69 leaders;
+the header narrows the monotone claim (Llama-only bound figures omit its −2.5 %; stated in the Llama cell); the central rack reading
+named and the replayed 0.77–0.86 added; 5.4 basis note in Summary item 4; Section 8 restates R1 6.6–15.3× and Qwen3 coding 1.1–3.1×;
+2.2 per-dollar −4 to −5 %; Llama cell wording; "primary" defined. Two consecutive rounds without a blocker (6 had none; 7 minor only).

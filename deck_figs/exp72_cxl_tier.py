@@ -10,17 +10,22 @@ Data: results/EXP72/analysis.json, drafts/summary.json (last group: Llama with d
 import json
 import sys
 
-from style import BLUE, BLUE_L, INK, INK2, ORANGE, REPO, RES, SURFACE, VIOLET, apply, plt, save
+from style import INK, INK2, ORANGE, REPO, RES, SURFACE, TEAL, apply, plt, save
 
 FS = 21        # main text (29 px displayed)
 FS_S = 19      # smallest text (26 px displayed)
 WL = [("deepseek_v3_8k", "DeepSeek\nR1 8k"), ("deepseek_v32_32k", "DeepSeek\nV3.2 32k"),
       ("deepseek_v32_128k", "DeepSeek\nV3.2 128k"), ("qwen3_235b_8k", "Qwen3\n235B 8k"), ("llama31_70b_8k", "Llama\n70B 8k"),
       ("llama_drafts", "Llama 70B\n8k, drafts\nboth sides")]
-ARMS = [("exp21_now", "box with host CPUs, 800G network", BLUE_L),
-        ("cpuless_cxl_box", "CPU-less box, CXL switch, 800G network", BLUE),
-        ("cxl_attach", "CPU-less box over each GPU's PCIe 6 link", VIOLET),
-        ("cxl_attach_review", "same, harsher link and host prices", "#b3a8ee")]
+# All box arms are the CXL near-memory box family (teal); the arms differ by fill only (r42 colour rule):
+# white + teal edge = host CPUs in the box; solid = CPU-less, CXL switch; hatched = CPU-less over PCIe 6;
+# cross-hatched = the same with harsher prices.
+ARMS = [("exp21_now", "box with host CPUs, 800G network", dict(color="white", edgecolor=TEAL, linewidth=3)),
+        ("cpuless_cxl_box", "CPU-less box, CXL switch, 800G network", dict(color=TEAL)),
+        ("cxl_attach", "CPU-less box over each GPU's PCIe 6 link",
+         dict(color="white", edgecolor=TEAL, linewidth=3, hatch="////")),
+        ("cxl_attach_review", "same, harsher link and host prices",
+         dict(color="white", edgecolor=TEAL, linewidth=3, hatch="xxx"))]
 
 
 def efficiencies():
@@ -45,13 +50,13 @@ def main():
     w = 0.16
     for i, (k, lab) in enumerate(WL):
         ax.bar(i - 2.0 * w, 1.0, w * 0.92, color=ORANGE, label="HGX B300 alone" if i == 0 else None)
-        for j, (arm, alab, col) in enumerate(ARMS):
+        for j, (arm, alab, sty) in enumerate(ARMS):
             s = a[arm][k]
             v, t = s["central"]["ratio_4yr"], s["central_neteq"]["ratio_4yr"]
             x = i + (j - 1.0) * w
             if arm == "cxl_attach_review":
                 alab = f"{alab}\n(link at {eta_harsh:.0%} of line rate)".replace("%", " %")
-            ax.bar(x, v, w * 0.92, color=col, label=alab if i == 0 else None)
+            ax.bar(x, v, w * 0.92 - (0.012 if "edgecolor" in sty else 0), label=alab if i == 0 else None, **sty)
             ax.plot([x - w * 0.46, x + w * 0.46], [t, t], color=INK, lw=4)
             if arm == "cxl_attach":   # label only the PCIe arm (all values in the slide's alt text)
                 ax.text(x, v + 0.03, f"{v:.2f}", ha="center", fontsize=FS_S, color=INK, weight="bold",

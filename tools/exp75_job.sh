@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH -J exp75_bw
 #SBATCH -p all
-#SBATCH --exclude=smith-gpu1,smith-gpu2
+#SBATCH --exclude=smith-gpu1,smith-gpu2,chiu-gpu1,chiu-gpu2,barnes-gpu1,davenport-gpu1,engineering-gpu1
 #SBATCH --exclusive
 #SBATCH --no-requeue
 #SBATCH -N 1
@@ -16,7 +16,9 @@ mkdir -p $O
 B=$E/llama.cpp/build/bin
 cd $E
 { hostname; date; lscpu; numactl --hardware 2>/dev/null; cat /proc/meminfo | head -5;
-  cat /sys/devices/system/node/node*/meminfo | grep MemTotal; } > $O/node.txt 2>&1
+  cat /sys/devices/system/node/node*/meminfo | grep MemTotal;
+  for d in /sys/devices/system/edac/mc/mc*/dimm*; do echo "$d $(cat $d/size 2>/dev/null) $(cat $d/dimm_mem_type 2>/dev/null) $(cat $d/dimm_label 2>/dev/null)"; done;
+  ps -eo pid,user,rss,pcpu,comm --sort=-rss | head -8; } > $O/node.txt 2>&1
 gcc -O3 -march=native -fopenmp -o $O/membw $E/exp75_membw.c 2>> $O/node.txt
 # Streaming ceilings: one socket (32 threads, local memory) and the whole node (64 threads)
 for rep in 1 2; do
@@ -25,8 +27,8 @@ for rep in 1 2; do
 done
 run() {  # name model numactl-args threads extra
   local name=$1 model=$2 numa=$3 t=$4 extra=$5
-  [ -s $O/$name.txt ] && grep -q "llama_perf\|^|" $O/$name.txt && return
-  numactl $numa $B/llama-batched-bench -m $E/models/$model --no-mmap -t $t -tb $t -c 20480 -b 2048 -ub 512 \
+  [ -s $O/$name.txt ] && grep -q "^|" $O/$name.txt && return
+  numactl $numa $B/llama-batched-bench -m $E/models/$model -lm none -t $t -tb $t -c 20480 -b 2048 -ub 512 \
      -npp 512 -ntg 128 -npl 1,2,4,8,16,32 $extra > $O/$name.txt 2>&1
 }
 for rep in 1 2; do

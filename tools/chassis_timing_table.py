@@ -42,7 +42,9 @@ def make_table(design: dict, model: str, prec: str, isl: int, osl: int, u: float
     if b is None:
         raise SystemExit("design infeasible at mid inputs")
     _, tau, cf, em = E.SETTING
-    P = E.serving_params(chassis_params("mid", tau_layer_us=tau, coll_factor=cf, eta_mem=em, I=I))
+    P = chassis_params("mid", tau_layer_us=tau, coll_factor=cf, eta_mem=em, I=I)
+    if isl <= E.TERM_MAX_ISL:          # as search/evaluator.score (EXP73 basis-fix review, 15 Dec): term only <= 32k
+        P = E.serving_params(P)
     ev = evaluate(b, model, prec, isl, osl, 1 / u, P, drafts=(0,), single_stage=single_stage)
     if ev is None:
         raise SystemExit("no layout meets the per-user speed target")

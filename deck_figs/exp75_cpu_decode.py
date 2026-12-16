@@ -27,7 +27,7 @@ for name, rows in d["runs"].items():
 ceil = {s.replace("membw_", ""): v["read_GBps"] / SPEC[s.replace("membw_", "")] for s, v in d["stream"].items()}
 
 apply()
-fig, ax = plt.subplots(figsize=(9.6, 6.4))
+fig, ax = plt.subplots(figsize=(10.6, 6.4))
 STY = {("dense", "socket0"): dict(color=BLUE, marker="o", ls="-", label="Qwen3-8B dense, one socket"),
        ("moe", "socket0"): dict(color=BLUE, marker="D", ls="--", mfc="white", label="Qwen3-30B-A3B MoE, one socket"),
        ("dense", "node"): dict(color=MUTED, marker="o", ls="-", label="dense, both sockets"),
@@ -42,22 +42,22 @@ for key, sty in STY.items():
     ax.plot(bs, ys, lw=3.5, ms=13, mew=2.5, **sty)
 for scope, y in ceil.items():
     ax.axhline(y, color=INK2, lw=2, ls=":", zorder=1)
-    ax.text(33.5, y, f"streaming read,\n{'one socket' if scope == 'socket0' else 'both sockets'} {y:.2f}",
-            fontsize=20, color=INK2, va="center", ha="left")
-for v, lab in ((0.62, "model, reference 0.62"), (0.76, "model, GPU fit 0.76")):
+cl = sorted(ceil.values())
+ax.text(35, max(cl) + 0.01, ("streaming read " + (f"{cl[0]:.2f}" if f"{cl[0]:.2f}" == f"{cl[-1]:.2f}" else f"{cl[0]:.2f}–{cl[-1]:.2f}")), fontsize=19, color=INK2, va="bottom", ha="left")
+for v, lab, va in ((0.62, "model, reference 0.62", "top"), (0.76, "model, GPU fit 0.76", "center")):
     ax.axhline(v, color=RED, lw=2, ls="--", zorder=1)
-    ax.text(33.5, v, lab, fontsize=20, color=RED, va="center", ha="left")
+    ax.text(35, v - (0.012 if va == "top" else 0), lab, fontsize=19, color=RED, va=va, ha="left")
 ax.set_xscale("log", base=2)
 ax.xaxis.set_major_locator(FixedLocator([1, 2, 4, 8, 16, 32]))
 ax.xaxis.set_minor_locator(NullLocator())
 ax.xaxis.set_major_formatter(lambda v, _: f"{v:g}")
 ax.set_xlim(0.85, 34)
-ax.set_ylim(0, 0.9)
+ax.set_ylim(0, 1.12)
 ax.grid(axis="y", color=GRID, lw=1)
 ax.set_xlabel("Sequences decoded together (batch)")
 ax.set_ylabel("Attained ÷ spec memory\nbandwidth (DDR5-4800)")
-ax.legend(loc="upper right", fontsize=19, ncol=1, bbox_to_anchor=(1.0, 1.02))
+ax.legend(loc="upper left", fontsize=19, ncol=2, bbox_to_anchor=(-0.02, 1.04), columnspacing=1.0, handlelength=1.8)
 fig.tight_layout()
-fig.subplots_adjust(right=0.72)
+fig.subplots_adjust(right=0.71)
 print(json.dumps(dict(series=out, ceiling=ceil), indent=1))
 save(fig, "exp75_cpu_decode", tight=False)

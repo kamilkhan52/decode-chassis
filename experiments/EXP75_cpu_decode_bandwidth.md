@@ -37,8 +37,29 @@ hypothesis (many cheap chips on DDR5 / LPDDR) would use, and how it scales with 
 integrated GPU, not a datacentre GPU). Cashew: ≤ 4 CPU-h on one node, logged in the Compute Ledger. Disk: one ~9 GB model on the Mac,
 deleted after the run.
 
-## Results
-(to be filled in)
+## Results (16 Dec 04:30 PT, first repeat; job 869983 on chiu-gpu1 still running the second repeat)
+Machine: 2× AMD EPYC 9334 (32 cores each), 386 GB DDR5 (24 × 16 GB, consistent with all 24 channels; DIMM speed not readable,
+spec taken as DDR5-4800 = 460.8 GB/s per socket, 921.6 GB/s per node [vendor spec]). llama.cpp b13362 CPU, Q8_0 weights, f16 KV,
+prompt 512, 128 generated tokens. Attained = (weight bytes + KV bytes per step) ÷ measured step time (`tools/exp75_analyze.py`,
+written before results). [measured, `results/EXP75/summary.json`, figure `deck_figs/exp75_cpu_decode.py`]
+- **Streaming ceiling:** read 290 GB/s on one socket (0.63 of spec), 578 GB/s on the node (0.63); triad 230 / 453 GB/s. The hardware
+  plus a simple OpenMP read loop already sits at the model's reference efficiency 0.62.
+- **Dense Qwen3-8B, one socket, batch 1:** 213 GB/s = **0.46 of spec**, 0.74 of the streaming ceiling (26.3 tokens/s, 38 ms per step).
+  Both sockets: 249 GB/s = 0.27 of spec (0.43 of the node ceiling): llama.cpp's NUMA split adds almost nothing.
+- **Batch scaling (dense, one socket):** attained bandwidth falls with batch: 0.46 → 0.40 → 0.33 → 0.25 → 0.16 → 0.10 of spec at batch
+  1–32; batch 8 keeps **54 %** of batch-1 bandwidth (rule: ≥ 90 % memory-bound; < 80 % compute or software binds). On 32 Zen 4 cores
+  the Q8_0 matrix work binds by batch 2–4, far below the chassis model's knee.
+- **MoE Qwen3-30B-A3B, one socket:** 0.32 of spec at batch 1, 0.38 at batch 8 (more distinct experts per step amortise the routing
+  overhead), 0.31 at 32 (expected distinct experts from uniform routing; real routing is skewed, so batch > 1 values are slightly high).
+
+**Reading against the preregistered rule.** The rule was written for the Mac's batch-1 decode; applied to the one arm that ran, batch-1
+dense decode reaches 0.46 of spec, below 0.55 → on this platform and software the model's 0.62 is **optimistic** for commodity memory.
+Two qualifiers set the weight of this: (1) the streaming ceiling itself is 0.63 of spec, so the loss is split about evenly between the
+memory system (0.63) and the decode software (0.74 of what the memory delivers); (2) a CPU running llama.cpp is not a chassis chip: a
+chassis chip is sized for compute at the roofline knee, which these 32 cores are not (batch scaling fails at batch 2–4). As the
+preregistration says, this calibrates nothing automatically; η_mem stays 0.62 (reference) and 0.76 (GPU-equal), and the result is
+added as a stated downside next to EXP16 (H100, 0.23–0.32 of spec with vLLM at batch 1–16). Second repeat and the MoE two-socket runs
+are collected by the next session; the reading changes only if the second repeat differs by more than 10 %.
 
 ## Deviations before any measurement (15 Dec 23:35–23:40)
 - **Mac arm dropped:** the Mac disk had 2.1 GB free (7.4 GB after deleting 5.3 GB of git-ignored AISim run files), below the 8 GB rule;

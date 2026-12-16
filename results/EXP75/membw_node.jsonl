@@ -1,0 +1,2 @@
+{"threads": 64, "gib_per_array": 8.00, "read_GBps": 345.6, "triad_GBps": 357.0, "triad_with_write_allocate_GBps": 476.0, "sink": 0.0}
+{"threads": 64, "gib_per_array": 8.00, "read_GBps": 577.5, "triad_GBps": 452.6, "triad_with_write_allocate_GBps": 603.4, "sink": 0.0}

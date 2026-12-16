@@ -1,0 +1,284 @@
+{
+ "model_bytes": {
+  "dense": {
+   "total": 8703561728,
+   "token_embd": 661225472,
+   "experts": 0,
+   "non_expert_ex_embd": 8042336256,
+   "n_layer": 36,
+   "n_head_kv": 8,
+   "head_dim": 128,
+   "n_expert": 0,
+   "k_expert": 0
+  },
+  "moe": {
+   "total": 32477962240,
+   "token_embd": 330612736,
+   "experts": 30802968576,
+   "non_expert_ex_embd": 1344380928,
+   "n_layer": 48,
+   "n_head_kv": 4,
+   "head_dim": 128,
+   "n_expert": 128,
+   "k_expert": 8
+  }
+ },
+ "stream": {
+  "membw_socket0": {
+   "read_GBps": 289.9,
+   "triad_GBps": 230.0,
+   "runs": [
+    {
+     "threads": 32,
+     "gib_per_array": 8.0,
+     "read_GBps": 289.7,
+     "triad_GBps": 230.0,
+     "triad_with_write_allocate_GBps": 306.6,
+     "sink": 0.0
+    },
+    {
+     "threads": 32,
+     "gib_per_array": 8.0,
+     "read_GBps": 289.9,
+     "triad_GBps": 228.7,
+     "triad_with_write_allocate_GBps": 304.9,
+     "sink": 0.0
+    }
+   ]
+  },
+  "membw_node": {
+   "read_GBps": 577.5,
+   "triad_GBps": 452.6,
+   "runs": [
+    {
+     "threads": 64,
+     "gib_per_array": 8.0,
+     "read_GBps": 345.6,
+     "triad_GBps": 357.0,
+     "triad_with_write_allocate_GBps": 476.0,
+     "sink": 0.0
+    },
+    {
+     "threads": 64,
+     "gib_per_array": 8.0,
+     "read_GBps": 577.5,
+     "triad_GBps": 452.6,
+     "triad_with_write_allocate_GBps": 603.4,
+     "sink": 0.0
+    }
+   ]
+  }
+ },
+ "runs": {
+  "dense_node_r1": [
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 1,
+    "t_tg": 4.186,
+    "s_tg": 30.58,
+    "step_s": 0.032703125,
+    "weight_bytes": 8042336256,
+    "kv_bytes": 84934656.0,
+    "attained_GBps": 248.51664518299094,
+    "weight_GBps": 245.91950328905878
+   },
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 2,
+    "t_tg": 4.591,
+    "s_tg": 55.76,
+    "step_s": 0.0358671875,
+    "weight_bytes": 8042336256,
+    "kv_bytes": 169869312.0,
+    "attained_GBps": 228.9615144203877,
+    "weight_GBps": 224.2254499603572
+   },
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 4,
+    "t_tg": 5.367,
+    "s_tg": 95.4,
+    "step_s": 0.0419296875,
+    "weight_bytes": 8042336256,
+    "kv_bytes": 339738624.0,
+    "attained_GBps": 199.90787863610956,
+    "weight_GBps": 191.80529919284515
+   },
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 8,
+    "t_tg": 7.204,
+    "s_tg": 142.15,
+    "step_s": 0.05628125,
+    "weight_bytes": 8042336256,
+    "kv_bytes": 679477248.0,
+    "attained_GBps": 154.96836875513605,
+    "weight_GBps": 142.89548039533594
+   },
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 16,
+    "t_tg": 11.037,
+    "s_tg": 185.55,
+    "step_s": 0.0862265625,
+    "weight_bytes": 8042336256,
+    "kv_bytes": 1358954496.0,
+    "attained_GBps": 109.03010023158465,
+    "weight_GBps": 93.26982339113889
+   }
+  ],
+  "dense_socket0_r1": [
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 1,
+    "t_tg": 4.874,
+    "s_tg": 26.26,
+    "step_s": 0.038078125,
+    "weight_bytes": 8042336256,
+    "kv_bytes": 84934656.0,
+    "attained_GBps": 213.4367412260977,
+    "weight_GBps": 211.20620450718096
+   },
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 2,
+    "t_tg": 5.64,
+    "s_tg": 45.39,
+    "step_s": 0.0440625,
+    "weight_bytes": 8042336256,
+    "kv_bytes": 169869312.0,
+    "attained_GBps": 186.3762965787234,
+    "weight_GBps": 182.52110651914896
+   },
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 4,
+    "t_tg": 7.157,
+    "s_tg": 71.54,
+    "step_s": 0.0559140625,
+    "weight_bytes": 8042336256,
+    "kv_bytes": 339738624.0,
+    "attained_GBps": 149.90996012854546,
+    "weight_GBps": 143.83387463574124
+   },
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 8,
+    "t_tg": 9.666,
+    "s_tg": 105.93,
+    "step_s": 0.075515625,
+    "weight_bytes": 8042336256,
+    "kv_bytes": 679477248.0,
+    "attained_GBps": 115.49680617752948,
+    "weight_GBps": 106.498969663563
+   },
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 16,
+    "t_tg": 16.137,
+    "s_tg": 126.92,
+    "step_s": 0.1260703125,
+    "weight_bytes": 8042336256,
+    "kv_bytes": 1358954496.0,
+    "attained_GBps": 74.5718049362335,
+    "weight_GBps": 63.79246704889385
+   },
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 32,
+    "t_tg": 29.504,
+    "s_tg": 138.83,
+    "step_s": 0.2305,
+    "weight_bytes": 8042336256,
+    "kv_bytes": 2717908992.0,
+    "attained_GBps": 46.68219196529284,
+    "weight_GBps": 34.890829744034704
+   }
+  ],
+  "moe_socket0_r1": [
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 1,
+    "t_tg": 2.9,
+    "s_tg": 44.13,
+    "step_s": 0.02265625,
+    "weight_bytes": 3269566464.0,
+    "kv_bytes": 56623104.0,
+    "attained_GBps": 146.81112576,
+    "weight_GBps": 144.31189910068966
+   },
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 2,
+    "t_tg": 4.689,
+    "s_tg": 54.6,
+    "step_s": 0.0366328125,
+    "weight_bytes": 5074427904.0,
+    "kv_bytes": 113246208.0,
+    "attained_GBps": 141.61277166474727,
+    "weight_GBps": 138.52138445553425
+   },
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 4,
+    "t_tg": 7.177,
+    "s_tg": 71.34,
+    "step_s": 0.0560703125,
+    "weight_bytes": 8352789504.0,
+    "kv_bytes": 226492416.0,
+    "attained_GBps": 153.0093473261809,
+    "weight_GBps": 148.96991173359345
+   },
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 8,
+    "t_tg": 10.436,
+    "s_tg": 98.12,
+    "step_s": 0.08153125,
+    "weight_bytes": 13766618302.828125,
+    "kv_bytes": 452984832.0,
+    "attained_GBps": 174.4067843290533,
+    "weight_GBps": 168.85081858585667
+   },
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 16,
+    "t_tg": 16.559,
+    "s_tg": 123.68,
+    "step_s": 0.1293671875,
+    "weight_bytes": 21179209252.966904,
+    "kv_bytes": 905969664.0,
+    "attained_GBps": 170.7170059406826,
+    "weight_GBps": 163.7139189793927
+   },
+   {
+    "pp": 512,
+    "tg": 128,
+    "b": 32,
+    "t_tg": 27.345,
+    "s_tg": 149.79,
+    "step_s": 0.2136328125,
+    "weight_bytes": 28241878501.440083,
+    "kv_bytes": 1811939328.0,
+    "attained_GBps": 140.679783586335,
+    "weight_GBps": 132.19822447190825
+   }
+  ]
+ }
+}

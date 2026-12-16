@@ -324,6 +324,10 @@ In a site limited by power or floor space rather than capital, the B300 is the b
   the large-batch operating point where the model was calibrated, so it does not contradict the fit to SGLang runs there; it shows
     how far an untuned stack can fall. The held-out GB300
   runs behind the 7 % median span many batch sizes; the median hides the large-batch TensorRT-LLM points where the gap sits.
+- **Decode on commodity DDR5 (one two-socket EPYC 9334 server, llama.cpp on the CPU):** a plain streaming read reaches 0.63 of the
+  DDR5-4800 specification; batch-1 decode of a dense 8B model reaches 0.46 (0.74 of what the memory delivers) and falls with batch
+  (0.25 at batch 8), because 32 cores run out of compute [measured, E75, first of two repeats]. Under its preregistered rule the
+  chassis's 0.62 is optimistic for commodity memory with this software; a CPU is not a chassis chip, so nothing was recalibrated.
 - **No lower reading for grouped-query models:** E07 measured only latent-attention kernels, so no launch-day reading was computed
   for Qwen3 or Llama.
 - **Replay layouts:** AI Simulate replays only single-stage layouts. The final designs were replayed in their best single-stage
@@ -1031,6 +1035,7 @@ architecture, and only a buyer that can recover the design cost over large volum
 | E72 | The CXL box as a KV and attention tier beside a B300 |
 | E73 | Packaging and space: box heights, racks at fixed power against B300 and GB300 NVL72 racks, multi-tray groups |
 | E74 | Per-user speed (20–75 tokens/s, top speed) and whole-request cost with prefill on GPUs, on the speculation basis |
+| E75 | Decode on commodity DDR5 (llama.cpp on a two-socket EPYC server): attained ÷ spec bandwidth against batch |
 | E76 | A dense-model (Llama, public B200 runs) witness for the B300's measured ÷ model factor at 75 tokens/s |
 
 ## Appendix C. Files

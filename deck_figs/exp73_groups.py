@@ -52,7 +52,8 @@ def main():
     ax.set_xticks([1, 2, 3, 4])
     ax.set_xticklabels(["1 box (8–9 chips)", "2 boxes (16–18)", "3 boxes (24–27)", "4 boxes (32–36)"], fontsize=FS)
     ax.set_xlim(0.7, 4.25)
-    lo_y, hi_y = 66, b300 / 1e3 * 1.06
+    allmax = max(max(e[0] for e in ends), b300 / 1e3)
+    lo_y, hi_y = 66, allmax * 1.04   # 15 Dec basis fix: the shared-host mesh line rises above the B300
     ax.set_ylim(lo_y, hi_y)
     ax.set_ylabel("tokens/s per $1M of\nfour-year cost (thousands)", fontsize=FL)
     ax.tick_params(axis="y", labelsize=FS)

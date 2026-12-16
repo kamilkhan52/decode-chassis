@@ -10,20 +10,28 @@ results/EXP74/whole_request.json.  [model]  Run: python3 -B deck_figs/exp74_spee
 """
 import json
 
+from matplotlib.legend_handler import HandlerTuple
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 from style import BLUE, BLUE_L, HBM, HBM_L, INK, INK2, LIGHT, ORANGE, ORANGE_L, RES, SURFACE, apply, plt, save
 
-DES = [("hbm3e_mesh8_330", "HBM3E, 8 chips, full mesh", HBM, HBM),
-       ("hbm3e_torus9_330", "HBM3E, 9-chip torus", HBM_L, HBM),
-       ("hbm4_torus9_210", "HBM4, 9-chip torus", "#d9a8cc", HBM),
-       ("seed_gddr7_fanout", "GDDR7 via chiplets", BLUE_L, BLUE)]
+# Colour = memory family (HBM3E dark plum, HBM4 light plum, GDDR7 blue); variants of one family differ by fill style:
+# the HBM3E torus is dark plum with a white cross-hatch ("xx" drawn in white over the fill, plum outline).
+DES = [("hbm3e_mesh8_330", "HBM3E, 8 chips, full mesh", HBM, HBM, None),
+       ("hbm3e_torus9_330", "HBM3E, 9-chip torus", HBM, HBM, "xx"),
+       ("hbm4_torus9_210", "HBM4, 9-chip torus", HBM_L, HBM, None),
+       ("seed_gddr7_fanout", "GDDR7 via chiplets", BLUE_L, BLUE, None)]
 SPEEDS = [("20", "20"), ("35", "35"), ("50", "50"), ("75", "75")]
 
 
-def hbar(ax, x, lo, hi, w, fc, ec):
-    ax.bar(x, lo, w, color=fc, edgecolor=ec, linewidth=2)
+def hbar(ax, x, lo, hi, w, fc, ec, hatch=None, hatch_white=False):
+    if hatch and hatch_white:
+        # matplotlib 3.9 draws the hatch in the edge colour: draw the white hatch first, then the outline on top
+        ax.bar(x, lo, w, color=fc, edgecolor="white", linewidth=0, hatch=hatch)
+        ax.bar(x, lo, w, fill=False, edgecolor=ec, linewidth=2)
+    else:
+        ax.bar(x, lo, w, color=fc, edgecolor=ec, linewidth=2, hatch=hatch)
     if hi > lo:
         ax.bar(x, hi - lo, w, bottom=lo, color=SURFACE, edgecolor=ec, linewidth=2, hatch="//")
 
@@ -36,11 +44,11 @@ def main(name="exp74_speed_whole"):
     fig, (a, b) = plt.subplots(1, 2, figsize=(17.5, 6.6), gridspec_kw=dict(width_ratios=[1.15, 1]))
     w = 0.16
     for gi, (k, lab) in enumerate(SPEEDS):
-        for j, (dn, dl, fc, ec) in enumerate(DES):
+        for j, (dn, dl, fc, ec, ht) in enumerate(DES):
             r = s["designs"][dn]
             lo, hi = r[f"u{k}|gpu_favourable|monotone"]["score"], r[f"u{k}|central|monotone"]["score"]
             x = gi + (j - 2) * w
-            hbar(a, x, lo, hi, w * 0.92, fc, ec)
+            hbar(a, x, lo, hi, w * 0.92, fc, ec, hatch=ht, hatch_white=True)
             top = hi
             if k == "75":
                 alt = r["u75|gpu_favourable|interp75_monotone"]["score"]
@@ -58,7 +66,9 @@ def main(name="exp74_speed_whole"):
     a.set_yticks([0, 0.5, 1.0, 1.5])
     a.tick_params(labelsize=20)
     a.set_title("Per-user speed: four models", fontsize=24, color=INK, loc="left")
-    hl = [Patch(facecolor=fc, edgecolor=ec, linewidth=2, label=dl) for _, dl, fc, ec in DES]
+    hl = [(Patch(facecolor=fc, edgecolor="white", linewidth=0, hatch=ht), Patch(fill=False, edgecolor=ec, linewidth=2))
+          if ht else Patch(facecolor=fc, edgecolor=ec, linewidth=2) for _, _, fc, ec, ht in DES]
+    hlab = [dl for _, dl, _, _, _ in DES]
 
     # Right panel: decode only vs whole request
     G = [("R1", "R1", None),
@@ -78,9 +88,9 @@ def main(name="exp74_speed_whole"):
                                                                     vl["whole_high_eff"], vh["whole_high_eff"]))
             wlo = min(vl["whole_low_eff"], vh["whole_low_eff"], vl["whole_high_eff"], vh["whole_high_eff"])
         x0, x1, x2 = gi - 0.25, gi, gi + 0.25
-        hbar(b, x0, min(dec), max(dec), 0.23, BLUE_L, BLUE)
+        hbar(b, x0, min(dec), max(dec), 0.23, HBM, HBM)
         b.text(x0, max(dec) + 0.02, f"{dec[0]:.2f}", ha="center", va="bottom", fontsize=19, color=INK, rotation=90)
-        hbar(b, x1, min(whl[0], whl[1]), max(whl[0], whl[1]), 0.23, HBM_L, HBM)
+        hbar(b, x1, min(whl[0], whl[1]), max(whl[0], whl[1]), 0.23, SURFACE, HBM, hatch="..")
         if spec is None:
             wlo, whi = min(whl), max(whl)
         else:
@@ -95,15 +105,19 @@ def main(name="exp74_speed_whole"):
     b.set_ylim(0, 1.95)
     b.set_yticks([0, 0.5, 1.0, 1.5, 2.0])
     b.tick_params(axis="y", labelsize=20)
+    b.text(0.02, 0.97, "whisker: GPU prefill 1.3–3.0 PFLOP/s", transform=b.transAxes, ha="left", va="top",
+           fontsize=17, color=INK2)
     b.set_title("Decode only vs whole request (best HBM3E)", fontsize=24, color=INK, loc="left")
-    hl += [Patch(facecolor=ORANGE_L, edgecolor=ORANGE, linewidth=2, label="HGX B300"),
-           Patch(facecolor=SURFACE, edgecolor=INK2, linewidth=2, hatch="//", label="hatched: to the central B300 reading"),
-           Line2D([0], [0], color=INK, lw=2.5, label="left, 75: B300 factor interpolated between runs"),
-           Patch(facecolor=BLUE_L, edgecolor=BLUE, linewidth=2, label="right: decode machine only"),
-           Patch(facecolor=HBM_L, edgecolor=HBM, linewidth=2, label="right: with prefill on B300 GPUs (whisker 1.3–3.0 PFLOP/s)")]
+    hl += [Patch(facecolor=ORANGE_L, edgecolor=ORANGE, linewidth=2),
+           Patch(facecolor=SURFACE, edgecolor=INK2, linewidth=2, hatch="//"),
+           Line2D([0], [0], color=INK, lw=2.5),
+           Patch(facecolor=HBM, edgecolor=HBM, linewidth=2),
+           Patch(facecolor=SURFACE, edgecolor=HBM, linewidth=2, hatch="..")]
+    hlab += ["HGX B300", "hatched: to the central B300 reading", "left, 75: B300 factor interpolated between runs",
+             "right: decode only", "right: whole request (decode + GPU prefill)"]
     fig.tight_layout()
     fig.subplots_adjust(bottom=0.36, wspace=0.28)
-    fig.legend(handles=hl, loc="lower center", ncol=3, fontsize=19, frameon=False, handlelength=1.1, columnspacing=1.2)
+    fig.legend(hl, hlab, handler_map={tuple: HandlerTuple(ndivide=1)}, loc="lower center", ncol=3, fontsize=19, frameon=False, handlelength=1.1, columnspacing=1.2)
     save(fig, name, tight=False)
 
 

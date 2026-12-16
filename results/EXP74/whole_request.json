@@ -1,0 +1,301 @@
+{
+ "method": "EXP74 part B: whole-request cost with prefill on GPUs, on the speculation basis (drafts on both sides).\n\nSame construction as tools/phase7_whole_request.py: x = B300 GPU-seconds of prefill per output token \u00f7 B300 GPU-seconds of\ndecode per output token; whole ratio = (1 + x) / (1/R + x); prefill at 1.3 and 3.0 PFLOP/s per B300 GPU. Each reading uses its\nown decode ratio R and its own B300 decode rate:\n  Qwen3 (alpha 0.6): GPU-favourable = EXP69 window reference (v5.8 rule, x R1's 1.546); primary = that x 1.3256 / 1.546 (EXP57).\n    Seeds: results/EXP57/applied.json; HBM3E leaders: results/EXP70/analysis.json applied_window_lengths_after_review\n    (applied_drafts, GPU-favourable basis; primary = x 1.546 / 1.3256).\n  Llama-3.1-70B (alpha 0.708): central = EXP52's Llama-calibrated C_trt with drafts at the window lengths; bound (EXP63 rule) =\n    central x EXP52 reference / C_trt (no drafts). Ratios: results/EXP63/llama50_spec.json, u35, a0.708.\n  DeepSeek-R1: carried over from results/PHASE7/whole_request.json (MTP on both sides already).\nPreregistered: experiments/EXP74_speed_and_whole_request_spec.md.\nRun: python3 -B tools/exp74_whole_request_spec.py     Output: results/EXP74/whole_request.json\n",
+ "f_r1_35": 1.5457801177056931,
+ "f_qwen": 1.3255955074495607,
+ "cases": {
+  "qwen3_chat": {
+   "isl": 2151,
+   "osl": 416,
+   "prefill_flops_per_out_tok": 240167513088.0,
+   "readings": {
+    "gpu_favourable": {
+     "b300_decode_tok_s_per_gpu": 17599.262721582018,
+     "designs": {
+      "seed_hbm4": {
+       "decode_only": 0.8277312015284186,
+       "whole_low_eff": 0.9533305504478108,
+       "whole_high_eff": 0.9204745668054782
+      },
+      "seed_hbm3e": {
+       "decode_only": 0.7654054127879386,
+       "whole_low_eff": 0.9327541456107147,
+       "whole_high_eff": 0.8871271983987459
+      },
+      "seed_gddr7_fanout": {
+       "decode_only": 0.5961769972665646,
+       "whole_low_eff": 0.8625698605209255,
+       "whole_high_eff": 0.78052714945174
+      },
+      "hbm3e_mesh8_330": {
+       "decode_only": 0.8552334663832396,
+       "whole_low_eff": 0.96170880243416,
+       "whole_high_eff": 0.9343450140335616
+      },
+      "hbm3e_torus9_330": {
+       "decode_only": 0.8130664295979028,
+       "whole_low_eff": 0.9486949932342285,
+       "whole_high_eff": 0.9128737646556471
+      }
+     },
+     "x_low_eff": 3.2513624307882307,
+     "x_high_eff": 1.4089237200082332
+    },
+    "primary": {
+     "b300_decode_tok_s_per_gpu": 15092.381724239152,
+     "designs": {
+      "seed_hbm4": {
+       "decode_only": 0.9653566494239398,
+       "whole_low_eff": 0.9906157211529818,
+       "whole_high_eff": 0.984008616065067
+      },
+      "seed_hbm3e": {
+       "decode_only": 0.8926680586349065,
+       "whole_low_eff": 0.9692367335837276,
+       "whole_high_eff": 0.9483621383531109
+      },
+      "seed_gddr7_fanout": {
+       "decode_only": 0.6953023245736818,
+       "whole_low_eff": 0.8963141903075189,
+       "whole_high_eff": 0.8344113023291899
+      },
+      "hbm3e_mesh8_330": {
+       "decode_only": 0.9972898074128654,
+       "whole_low_eff": 0.9992831456469755,
+       "whole_high_eff": 0.9987708647031246
+      },
+      "hbm3e_torus9_330": {
+       "decode_only": 0.9481187241381898,
+       "whole_low_eff": 0.9857608817753734,
+       "whole_high_eff": 0.9758191092109442
+      }
+     },
+     "x_low_eff": 2.7882306040656144,
+     "x_high_eff": 1.2082332617617662
+    }
+   },
+   "no_draft_basis": {
+    "x_low_eff": 1.7110215887051734,
+    "x_high_eff": 0.7414426884389085,
+    "decode_tok_s_per_gpu": 9261.56929685035
+   }
+  },
+  "llama_chat": {
+   "isl": 2151,
+   "osl": 416,
+   "prefill_flops_per_out_tok": 733319269454.7693,
+   "ctrt_spec_layout": "tp1 d=1 B=226",
+   "exp69_gpu_fav_window_ref": 97634.72715948836,
+   "readings": {
+    "central": {
+     "b300_decode_tok_s_per_gpu": 7895.263210559469,
+     "designs": {
+      "seed_hbm4": {
+       "decode_only": 1.2396,
+       "whole_low_eff": 1.0367442506994047,
+       "whole_high_eff": 1.070630042992938
+      },
+      "seed_hbm3e": {
+       "decode_only": 1.6527,
+       "whole_low_eff": 1.078069007931146,
+       "whole_high_eff": 1.1557915503670226
+      },
+      "seed_gddr7_fanout": {
+       "decode_only": 1.2836,
+       "whole_low_eff": 1.0422230605528244,
+       "whole_high_eff": 1.081558926862184
+      }
+     },
+     "x_low_eff": 4.453652807477374,
+     "x_high_eff": 1.9299162165735289
+    },
+    "bound": {
+     "b300_decode_tok_s_per_gpu": 12204.340894936047,
+     "designs": {
+      "seed_hbm4": {
+       "decode_only": 0.7546,
+       "whole_low_eff": 0.9603870515228516,
+       "whole_high_eff": 0.9245188405379708
+      },
+      "seed_hbm3e": {
+       "decode_only": 1.0061,
+       "whole_low_eff": 1.0007695837679378,
+       "whole_high_eff": 1.0015244573710271
+      },
+      "seed_gddr7_fanout": {
+       "decode_only": 0.7279,
+       "whole_low_eff": 0.9547339793230324,
+       "whole_high_eff": 0.9142043723589692
+      }
+     },
+     "x_low_eff": 6.884367960962668,
+     "x_high_eff": 2.9832261164171556
+    }
+   },
+   "no_draft_basis": {
+    "x_low_eff": 5.925763075754096,
+    "x_high_eff": 2.5678306661601087,
+    "decode_tok_s_per_gpu": 10504.963280465758
+   }
+  },
+  "qwen3_coding": {
+   "isl": 5836,
+   "osl": 796,
+   "prefill_flops_per_out_tok": 382150013236.7437,
+   "readings": {
+    "gpu_favourable": {
+     "b300_decode_tok_s_per_gpu": 10522.998152946653,
+     "designs": {
+      "seed_hbm4": {
+       "decode_only": 0.9240105117547734,
+       "whole_low_eff": 0.9803049006369411,
+       "whole_high_eff": 0.9660548171803558
+      },
+      "seed_hbm3e": {
+       "decode_only": 0.952404850869919,
+       "whole_low_eff": 0.9879387722639985,
+       "whole_high_eff": 0.979094268174861
+      },
+      "seed_gddr7_fanout": {
+       "decode_only": 0.7368744682740864,
+       "whole_low_eff": 0.9197645074431368,
+       "whole_high_eff": 0.8676262324245576
+      },
+      "hbm3e_mesh8_330": {
+       "decode_only": 1.050365216211306,
+       "whole_low_eff": 1.0118529973832777,
+       "whole_high_eff": 1.0209160748423551
+      },
+      "hbm3e_torus9_330": {
+       "decode_only": 0.9745145710309703,
+       "whole_low_eff": 0.9936516892011427,
+       "whole_high_eff": 0.9889496114508597
+      }
+     },
+     "x_low_eff": 3.093356833414456,
+     "x_high_eff": 1.340454627812931
+    },
+    "primary": {
+     "b300_decode_tok_s_per_gpu": 9024.077174152111,
+     "designs": {
+      "seed_hbm4": {
+       "decode_only": 1.0776441555096592,
+       "whole_low_eff": 1.0201218387363524,
+       "whole_high_eff": 1.0346816078817411
+      },
+      "seed_hbm3e": {
+       "decode_only": 1.110759572712961,
+       "whole_low_eff": 1.0280649309480268,
+       "whole_high_eff": 1.0486462440355642
+      },
+      "seed_gddr7_fanout": {
+       "decode_only": 0.8593933228874382,
+       "whole_low_eff": 0.9571287111447235,
+       "whole_high_eff": 0.9292682852443771
+      },
+      "hbm3e_mesh8_330": {
+       "decode_only": 1.2248334114174402,
+       "whole_low_eff": 1.052912506639972,
+       "whole_high_eff": 1.0933706397792367
+      },
+      "hbm3e_torus9_330": {
+       "decode_only": 1.136383791170539,
+       "whole_low_eff": 1.033972616090911,
+       "whole_high_eff": 1.0591355117495056
+      }
+     },
+     "x_low_eff": 2.6527317011935585,
+     "x_high_eff": 1.1495170705172086
+    }
+   },
+   "no_draft_basis": {
+    "x_low_eff": 1.4596188221488877,
+    "x_high_eff": 0.6325014895978514,
+    "decode_tok_s_per_gpu": 4965.339272716553
+   }
+  },
+  "llama_coding": {
+   "isl": 5836,
+   "osl": 796,
+   "prefill_flops_per_out_tok": 1075208149516.8644,
+   "ctrt_spec_layout": "tp1 d=2 B=157",
+   "exp69_gpu_fav_window_ref": 67950.1648683101,
+   "readings": {
+    "central": {
+     "b300_decode_tok_s_per_gpu": 5494.811656101222,
+     "designs": {
+      "seed_hbm4": {
+       "decode_only": 0.9978,
+       "whole_low_eff": 0.99960250552315,
+       "whole_high_eff": 0.9992580158342749
+      },
+      "seed_hbm3e": {
+       "decode_only": 1.6493,
+       "whole_low_eff": 1.0764285335106205,
+       "whole_high_eff": 1.1528463159173015
+      },
+      "seed_gddr7_fanout": {
+       "decode_only": 1.3055,
+       "whole_low_eff": 1.0440642248324323,
+       "whole_high_eff": 1.0855504216005685
+      }
+     },
+     "x_low_eff": 4.544666363615609,
+     "x_high_eff": 1.9693554242334306
+    },
+    "bound": {
+     "b300_decode_tok_s_per_gpu": 8493.770608538762,
+     "designs": {
+      "seed_hbm4": {
+       "decode_only": 0.6045,
+       "whole_low_eff": 0.9246185042224636,
+       "whole_high_eff": 0.8607498868873199
+      },
+      "seed_hbm3e": {
+       "decode_only": 0.9288,
+       "whole_low_eff": 0.990538043771508,
+       "whole_high_eff": 0.9813975075369372
+      },
+      "seed_gddr7_fanout": {
+       "decode_only": 0.7466,
+       "whole_low_eff": 0.9594229280189756,
+       "whole_high_eff": 0.9225737676659325
+      }
+     },
+     "x_low_eff": 7.025054906482842,
+     "x_high_eff": 3.0441904594758977
+    }
+   },
+   "no_draft_basis": {
+    "x_low_eff": 4.046684368843728,
+    "x_high_eff": 1.7535632264989487,
+    "decode_tok_s_per_gpu": 4892.71745369554
+   }
+  },
+  "r1_mooncake": {
+   "isl": 11500,
+   "osl": 270,
+   "decode_tok_s_per_gpu": 4575.584300905789,
+   "prefill_flops_per_out_tok": 4343704780800.0,
+   "designs": {
+    "hbm4": {
+     "decode_only": 0.5874775288714488,
+     "whole_low_eff": 0.9586717995571497,
+     "whole_high_eff": 0.9156746889280933
+    },
+    "hbm3e": {
+     "decode_only": 0.6519775438879499,
+     "whole_low_eff": 0.9682684983825939,
+     "whole_high_eff": 0.9345742327787573
+    },
+    "gddr7_fanout": {
+     "decode_only": 0.5437462204047357,
+     "whole_low_eff": 0.9510091353557267,
+     "whole_high_eff": 0.9008643176025175
+    }
+   },
+   "x_low_eff": 15.288451848306076,
+   "x_high_eff": 6.624995800932633,
+   "note": "carried over: MTP on both sides already"
+  }
+ }
+}

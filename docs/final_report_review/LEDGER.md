@@ -190,3 +190,6 @@ replaced with E73/E74 values; 7 stale sentences — fixed (E70 drafts check, E69
 8 OpenEvolve stopped at 78/200 — stated; 9 rack power cliff — stated; 10 GB300 ÷ B300 basis 5.4 vs 5.6 — **not applied** (5.4 keeps
 the pre-E73 rack_qwen3_spec basis for its Qwen3-only figures; noted as open); 11 software age — size added to the Summary.
 Number check of the round-6 edits: pending (fresh Opus).
+Round-6 number check (`round6_numcheck_2026-12-16.md`): 4 mismatches, fixed (central readings 1.07–1.09 and 1.15/1.12 …, a bug in
+`tools/exp74_readings.py`; prefill 1.1–3.1×; the E71 paragraph on the monotone reference). Finding 10 then stated in 5.4 (the two NVL72
+bases differ by about 5 % on Qwen3; not unified). Draft 11 not re-reviewed as a whole; the next step is a change-only review.

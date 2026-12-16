@@ -604,7 +604,10 @@ rack's price range [model, measured; `results/PHASE7/rack_carryover.json`].
 
 Qwen3 with speculation, carried over through the B300 ÷ GB300 ratio on Qwen3 in NVIDIA's TensorRT-LLM 1.2.1 performance tables:
 HBM4 per chip 0.86–1.00 on chat and 0.96–1.12 on coding at the mid rack price (0.81–1.34 over the rack's price range) [model × sim, `results/PHASE7/rack_qwen3_spec.json`]. This assumes the NVL72 gains from
-drafts as the B300 does.
+drafts as the B300 does. It also takes the NVL72 as 4 % behind the B300 per four-year dollar on Qwen3 (NVIDIA's
+TensorRT-LLM tables, `rack_qwen3_spec.json`: B300 ÷ NVL72 1.039 at mid); E73's rack basis (Section 5.6: EXP41's GB300 ÷ B300
+per GPU, 1.07 on Qwen3) puts it 1 % ahead (0.986), which would lower these Qwen3 figures by about 5 % (round-6 review finding 10;
+not unified).
 
 Floor space, on the earlier 10U assumption: four 10U chassis fit a 48U rack. They cost 0.24× an NVL72 rack over four years ($1.16M against $4.85M for HBM4).
 At 0.86–1.12 per dollar they deliver about 0.21–0.27× the rack's Qwen3 tokens, or 0.52–0.67× per kW (55 kW against 135 kW)

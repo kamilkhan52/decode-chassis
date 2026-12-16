@@ -183,3 +183,13 @@ above is kept only as the record of the first reading. New readings: `tools/exp7
 speeds. EXP69's 35 tok/s headline (0.93–0.95 on the v5.8 rule) is 0.91–0.93 with it; the deck and report keep 0.93–0.95 where
 only 35 tok/s is discussed and give the envelope value where speeds are compared. Revisit if a measured B300 Qwen3 or Llama
 frontier replaces the borrowed factor.
+
+## Exploratory addendum (23:35 PT, not preregistered, no review): a B200 witness for the 75 tok/s gap
+InferenceX has disaggregated B200 FP4 DeepSeek-R1 runs inside the B300's gap. Measured ÷ model factor on each Pareto run (same model,
+`best_at_target("b200", …)`): 1.34 (29.9 tok/s), 1.23 (35.7), 0.88 (38.1), 1.13 (54.3), **1.33 (75.7)**, 0.80 (106.3); the B300 FP4
+runs: 1.49 (26.0), 1.63 (42.5), 1.28 (95.2). On the B200 the factor at 75.7 is as high as at 30–36 and falls only past ~100 tok/s, so
+if the B300 behaved the same its factor at 75 would stay near its 35–42 level (1.55–1.63), i.e. near the straight-line reading.
+This leans toward the GPU-favourable end at 75 (full mesh ~0.87, torus ~0.83, −7 % / −9 % from the monotone 35 value, inside the
+10 % band of Rule A on the monotone basis). The B200 frontier is noisy (0.88 at 38.1 between 1.23 and 1.13), so the 75 tok/s cell stays
+"undecided, leaning to 0.87 / 0.83"; it does not change the verdict "no parity at any speed". [measured, model; computed in-session,
+`tools/exp74_b200_witness.py` → `results/EXP74/b200_witness.json`.]

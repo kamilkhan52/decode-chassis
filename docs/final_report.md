@@ -790,7 +790,8 @@ Each item states its basis.
   reference: 0.99 / 0.96 at 20 tokens/s, 0.93 / 0.91 at 35, 0.90 / 0.87 at 50, and 0.87–1.00 / 0.83–0.96 at 75 (central reading
   1.13 / 1.10, 1.08 / 1.06, 1.05 / 1.01, 1.02–1.18 / 0.97–1.12). Flat to 50; at 75 the public B300 data do not decide, because
   DeepSeek-R1's measured B300 runs jump from 42.5 to 95.2 tokens/s per user, and the B300's measured ÷ model factor at 75 is either
-  1.63 (straight line across the gap) or 1.42 (interpolated between the runs). No speed from 20 to 75 reaches parity at the
+  1.63 (straight line across the gap) or 1.42 (interpolated between the runs). The B200's own runs inside that gap keep their factor up to
+  76 tokens/s, which leans to the first, GPU-favourable value (E74 addendum, exploratory). No speed from 20 to 75 reaches parity at the
   GPU-favourable reference; the answer does not change [model, `results/EXP74/readings.json`].
 - The reference here never falls as the speed drops (a B300 that serves faster users also serves slower ones; Decisions 15 Dec
   23:25). On that envelope the 35 tokens/s values are 0.91–0.93, against 0.93–0.95 on the search's own rule (Section 7).

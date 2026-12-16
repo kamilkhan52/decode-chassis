@@ -177,3 +177,16 @@ the network leg 0.62–0.65, central 1.30–1.38 under stated conditions); host 
 enclosure (E73); E71 parity stated before packaging (1.00, 0.93–0.99 with a lean-host B300) and 0.95 packaged; devices described as
 Type-2-presenting with LPDDR5X; 5.4's 10U sentence marked as superseded; 2.2 notes 4U = liquid B300 so per-box ratios stand; air
 limit, table air cells, GB300 ratio provenance and the Qwen3-only traffic factors qualified. Not re-reviewed after the fixes.
+
+**Draft 11 (2026-12-15 23:00 – 2026-12-16 00:07 PT, research session).** Inputs: E74 (fresh Opus review + number check, applied), the
+E73 basis fix (fresh Opus review + number check, applied) and addendum 2. **Round 6: one fresh Fable 5.2 reviewer**
+(`round6_fable_2026-12-16.md`), "major revision", text and rescaling only, no blocker. Triage (all verified against the files):
+1 rack numbers at both references — applied (`results/EXP73/round6_readings.json`, `tools/report_round6_readings.py`); 2 monotone
+reference at 35 tok/s too — applied everywhere (Decisions 16 Dec 00:05; −1.7 % on the four-workload mean; the "1.02–1.04" crossings
+become 1.00–1.02, "on the line"); 3 Qwen3 coding verdict — "about even" for HBM3E incl. the search's designs at 4U (0.93–1.16),
+HBM4 behind; 4 memory efficiency 0.62 vs 0.76 — added to the trust paragraph and as risk 11 (kept as an upper-bound sensitivity);
+5 Llama — label kept "open" (no measured B300 Llama run, EXP63 decision), as-modelled lead stated first; 6 Summary points 4–5 —
+replaced with E73/E74 values; 7 stale sentences — fixed (E70 drafts check, E69 search, six runs, evaluator v5.8, header);
+8 OpenEvolve stopped at 78/200 — stated; 9 rack power cliff — stated; 10 GB300 ÷ B300 basis 5.4 vs 5.6 — **not applied** (5.4 keeps
+the pre-E73 rack_qwen3_spec basis for its Qwen3-only figures; noted as open); 11 software age — size added to the Summary.
+Number check of the round-6 edits: pending (fresh Opus).

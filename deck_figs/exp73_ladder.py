@@ -12,6 +12,21 @@ def main(name="exp73_ladder"):
     apply()
     f = json.loads((RES / "EXP73" / "frontend_route.json").read_text())["designs"]
     n = json.loads((RES / "EXP73" / "stage2_nvl72.json").read_text())["designs"]
+    # 16 Dec (report round 6): every value on the monotone GPU-favourable B300 reference (results/EXP73/round6_readings.json);
+    # the envelope multiplies every four-workload score by the same constant kk (Llama x0.975, V3.2 x0.957)
+    R6 = json.loads((RES / "EXP73" / "round6_readings.json").read_text())["nvl72"]
+    kk = R6["hbm3e_torus9_330|mid|gpu_fav_monotone"]["per_four_year_usd_gm"] / R6["hbm3e_torus9_330|mid|gpu_fav"]["per_four_year_usd_gm"]
+
+    def sc(r):
+        r = json.loads(json.dumps(r))
+        for k_ in ("score_10u", "per_box_4u"):
+            r[k_] *= kk
+        r["traffic"] = {a: b * kk for a, b in r["traffic"].items()}
+        r["lean_b300"] = {a: b * kk for a, b in r["lean_b300"].items()}
+        return r
+    f = {k_: sc(v_) for k_, v_ in f.items()}
+    n = {d_: {c_: dict(v_, per_four_year_usd_gm=R6[f"{d_}|{c_}|gpu_fav_monotone"]["per_four_year_usd_gm"]) for c_, v_ in cs.items()
+              if "|" not in c_} for d_, cs in n.items()}
     T, Tr = f["hbm3e_torus9_330|as_is"], f["hbm3e_torus9_330|_rr"]
     M, Mr = f["hbm3e_mesh8_330|as_is"], f["hbm3e_mesh8_330|_rr"]
     tr = lambda r: (min(r["traffic"].values()), max(r["traffic"].values()))
@@ -46,7 +61,7 @@ def main(name="exp73_ladder"):
     ax.plot([], [], marker="D", ls="", color="white", markeredgecolor=INK, markersize=12, markeredgewidth=2,
             label="8-chip full mesh (its lead over the torus was not seen in replay)")
     fig.legend(loc="lower center", fontsize=20, frameon=False)
-    fig.text(0.01, 0.985, "HBM3E 9-chip torus, four workloads, drafts on both sides; whiskers: traffic factor or B300 host range",
+    fig.text(0.01, 0.985, "HBM3E 9-chip torus, four workloads, drafts on both sides, GPU-favourable B300; whiskers: traffic factor or B300 host range",
              fontsize=18, color=INK2, va="top")
     fig.subplots_adjust(left=0.1, right=0.99, top=0.88, bottom=0.27)
     save(fig, name, tight=False)

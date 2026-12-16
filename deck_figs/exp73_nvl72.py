@@ -27,7 +27,15 @@ def main():
     apply()
     plt.rcParams["hatch.linewidth"] = 2.0
     D = json.loads((RES / "EXP73/stage2_nvl72.json").read_text())["designs"]
-    m0 = D[NAMES[0][0]]["mid"]
+    # 16 Dec (report round 6): GPU-favourable B300 reference on the monotone envelope; the NVL72 is 72 x the B300 per GPU x a fixed
+    # GB300 / B300 ratio, so its tokens rise by 1 / k and every ratio falls by k (results/EXP73/round6_readings.json)
+    R6 = json.loads((RES / "EXP73/round6_readings.json").read_text())["nvl72"]
+    for k_, _ in NAMES:
+        D[k_]["mid"] = dict(D[k_]["mid"], per_rack_gm=R6[f"{k_}|mid|gpu_fav_monotone"]["per_rack_gm"],
+                            per_four_year_usd_gm=R6[f"{k_}|mid|gpu_fav_monotone"]["per_four_year_usd_gm"])
+    kk = R6[f"{NAMES[0][0]}|mid|gpu_fav_monotone"]["per_four_year_usd_gm"] / R6[f"{NAMES[0][0]}|mid|gpu_fav"]["per_four_year_usd_gm"]
+    m0 = dict(D[NAMES[0][0]]["mid"])
+    m0["nvl72_tok_s_rack_gm"] = m0["nvl72_tok_s_rack_gm"] / kk
     labels = ["GB300 NVL72"] + [n for _, n in NAMES]
     tok = [m0["nvl72_tok_s_rack_gm"] / 1e3] + [D[k]["mid"]["chassis_tok_s_rack_gm"] / 1e3 for k, _ in NAMES]
     ratio_tok = [None] + [D[k]["mid"]["per_rack_gm"] for k, _ in NAMES]
@@ -36,10 +44,9 @@ def main():
     def per_musd(r, who):
         return (r[f"{who}_tok_s_rack_gm"]) / ((r["chassis_rack_four_year_usd"] if who == "chassis" else r["nvl72_four_year_usd"]) / 1e6) / 1e3
     usd = [per_musd(m0, "nvl72")] + [per_musd(D[k]["mid"], "chassis") for k, _ in NAMES]
-    lo = [per_musd(m0, "nvl72")] + [usd[i + 1] * D[k]["chassis_unfavourable"]["per_four_year_usd_gm"] / D[k]["mid"]["per_four_year_usd_gm"]
-                                   for i, (k, _) in enumerate(NAMES)]
-    hi = [per_musd(m0, "nvl72")] + [usd[i + 1] * D[k]["gpu_unfavourable"]["per_four_year_usd_gm"] / D[k]["mid"]["per_four_year_usd_gm"]
-                                   for i, (k, _) in enumerate(NAMES)]
+    cr = lambda k, c: R6[f"{k}|{c}|gpu_fav_monotone"]["per_four_year_usd_gm"] / R6[f"{k}|mid|gpu_fav_monotone"]["per_four_year_usd_gm"]
+    lo = [per_musd(m0, "nvl72")] + [usd[i + 1] * cr(k, "chassis_unfavourable") for i, (k, _) in enumerate(NAMES)]
+    hi = [per_musd(m0, "nvl72")] + [usd[i + 1] * cr(k, "gpu_unfavourable") for i, (k, _) in enumerate(NAMES)]
     ratio_usd = [None] + [D[k]["mid"]["per_four_year_usd_gm"] for k, _ in NAMES]
 
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(15.6, 5.6), sharey=True)
@@ -65,7 +72,7 @@ def main():
         if i:
             bx.errorbar(usd[i], i, xerr=[[usd[i] - lo[i]], [hi[i] - usd[i]]], color=INK, capsize=9, linewidth=2.5,
                         capthick=2.5)
-            mp = usd[i] * D[NAMES[i - 1][0]]["gpu_unfavourable_midpack"]["per_four_year_usd_gm"] / D[NAMES[i - 1][0]]["mid"]["per_four_year_usd_gm"]
+            mp = usd[i] * cr(NAMES[i - 1][0], "gpu_unfavourable_midpack")
             bx.plot([mp], [i], marker="D", color=INK, markersize=12, markerfacecolor="white", markeredgewidth=2.5)
             bx.text(hi[i] + 2.5, i, f"{ratio_usd[i]:.2f}×", va="center", fontsize=FS, color=INK, zorder=5,
                     bbox=dict(facecolor=SURFACE, edgecolor="none", pad=1.0))

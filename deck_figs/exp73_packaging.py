@@ -41,8 +41,10 @@ def main():
     air_case = [None] + ["air|mid" if "air|mid" in D[k]["cases"] else "air|low" for k, _ in NAMES]
     air = [R["b300_air|mid"]["u"]] + [D[k]["cases"][c]["height_u"] for (k, _), c in zip(NAMES, air_case[1:])]
     liq = [R["b300_liquid|mid"]["u"]] + [D[k]["cases"]["liquid|mid"]["height_u"] for k, _ in NAMES]
-    tok = [1.0] + [D[k]["cases"]["liquid|mid"]["per_rack_gm"] for k, _ in NAMES]
-    usd = [1.0] + [gm(D[k]["cases"]["liquid|mid"]["per_rack_four_year_usd_vs_b300"]) for k, _ in NAMES]
+    # 16 Dec (report round 6): B300 at the monotone GPU-favourable reference (results/EXP73/round6_readings.json)
+    R6 = json.loads((RES / "EXP73/round6_readings.json").read_text())["b300_racks"]
+    tok = [1.0] + [R6[f"{k}|gpu_fav_monotone"]["per_rack_gm"] for k, _ in NAMES]
+    usd = [1.0] + [R6[f"{k}|gpu_fav_monotone"]["per_rack_four_year_usd_gm"] for k, _ in NAMES]
     nl = [R["b300_liquid|mid"]["boxes"]] + [D[k]["cases"]["liquid|mid"]["boxes_per_rack"] for k, _ in NAMES]
     labels = ["HGX B300"] + [n for _, n in NAMES]
     ys = list(range(len(labels)))

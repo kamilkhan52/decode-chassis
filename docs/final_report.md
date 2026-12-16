@@ -6,10 +6,10 @@ and a number verifier; `docs/final_report_review/LEDGER.md`).
 Draft 10, 2026-12-15 04:09 PT (Claude Opus 5.5, research session): adds Section 5.6 (Kamil's directions of 13 Dec: the CXL
 near-memory chassis E71, the KV tier E72, packaging and space E73) and the real-height sentences in the Summary and 5.4;
 the added text is under its own fresh review (ledger).
-Draft 11, 2026-12-16 00:20 PT (Claude Opus 5.5, research session): E74 (per-user speed and whole request with drafts), the E73
+Draft 11, 2026-12-16 00:07 PT (Claude Opus 5.5, research session): E74 (per-user speed and whole request with drafts), the E73
 basis fix (DeepSeek-V3.2 at 128k without the serving term) and addendum 2, and review round 6 (fresh Fable 5.2, "major revision",
 text and rescaling only; `docs/final_report_review/round6_fable_2026-12-16.md`): every GPU-favourable B300 reference is now the
-monotone envelope (Decisions 16 Dec 00:10), rack numbers are given at both references, and the Qwen3 coding verdict names the
+monotone envelope (Decisions 16 Dec 00:05), rack numbers are given at both references, and the Qwen3 coding verdict names the
 search's designs.
 
 Every number carries a provenance tag:
@@ -672,7 +672,7 @@ modelled against 10U shipped), a liquid HGX B300 (4U) and a GB300 compute tray (
 
 [model + measured; `results/EXP73/stage1.json`, `stage2_nvl72.json`; four search workloads, drafts on both sides, B300 at its
 GPU-favourable reference, NVL72 = 72 × the B300 per GPU × E41's GB300 ÷ B300 ratio (measured on R1, modelled elsewhere; Llama floored at 1.00;
-450k tokens/s per rack); GPU-favourable rows on the monotone B300 reference (Decisions 16 Dec 00:10; `results/EXP73/round6_readings.json`);
+450k tokens/s per rack); GPU-favourable rows on the monotone B300 reference (Decisions 16 Dec 00:05; `results/EXP73/round6_readings.json`);
 the torus fits 9 boxes because ten would draw 135.7 kW, 0.5 % over the rack (ten would give about 0.41× a B300 rack’s tokens); DeepSeek-V3.2 at 128k scored without the busiest-group serving term, as everywhere else
 (E73 basis fix, 15 Dec: the first E73 run charged it there and read 0.82 / 0.73 / 0.54 / 0.68 / 0.29 in the last row)]
 
@@ -819,7 +819,7 @@ Each item states its basis.
   exploratory), so neither reading is preferred. No speed from 20 to 75 clearly exceeds parity at the
   GPU-favourable reference (best 1.00, the full mesh at 75 on the interpolated reading); the answer does not change [model, `results/EXP74/readings.json`].
 - The reference here never falls as the speed drops (a B300 that serves faster users also serves slower ones; Decisions 15 Dec
-  23:25, extended to every GPU-favourable number on 16 Dec 00:10). On that envelope the 35 tokens/s values are 0.91–0.93, against
+  23:25, extended to every GPU-favourable number on 16 Dec 00:05). On that envelope the 35 tokens/s values are 0.91–0.93, against
   0.93–0.95 on the search's own rule (Section 7).
 - From 35 to 75 the HBM4 torus gains (0.78 → 0.86–0.99; HBM4 seed 0.74 → 0.81–0.93) and GDDR7 via chiplets loses (0.71 → 0.57–0.66).
 - Top per-user speed (model on both sides, drafts of up to three tokens, batch about 1): the chassis designs reach 5–20 % less than

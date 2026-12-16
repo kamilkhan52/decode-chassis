@@ -334,3 +334,10 @@ lean-host B300.** The traffic factors are Qwen3-only (EXP70) applied to the four
 four-year cost ($513k) is the evaluator's. The mesh's modelled lead over the torus was not seen in AISim (EXP69/70).
 
 Number check of the report text (15 Dec 23:53, `results/EXP73/numcheck_report_2026-12-16.md`): three stale neighbouring sentences fixed (groups lose 7–13 %; shared host 0.95–0.99 for two to four trays; the E71 paragraph now cites addendum 2).
+
+### Round 6 rescaling (16 Dec 00:08 PT; Decisions 16 Dec 00:05; `results/EXP73/round6_readings.json`)
+Every GPU-favourable number now uses the monotone B300 envelope (×0.983 on every four-workload score). NVL72 rack per four-year $:
+torus 0.835, mesh 0.847 (central references 0.974 / 0.988); tokens per rack 0.38 / 0.39 (central 0.44 / 0.46); B300 racks
+0.32–0.38× tokens. Corners: stacked 1.06–1.08; mid packaging 1.01 / 1.02; NVL72 high price alone 1.00 / 1.02 ("on the line").
+Addendum 2 on this basis (figure `deck_figs/exp73_ladder.py`): search 0.91 → 4U 0.87 → shared front end 0.93 → traffic 0.86–0.96 →
+lean-host B300 0.87–0.90; the route still does not survive.

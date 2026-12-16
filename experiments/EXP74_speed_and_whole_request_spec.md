@@ -1,6 +1,6 @@
 # EXP74: per-user speed and whole-request cost on the speculation basis (report Section 12)
 
-Status: **preregistered 2026-12-15 23:10 PT (Claude Opus 5.5, research lane), before any number below was computed.**
+Status: **preregistered 2026-12-15 23:04 PT (file created 23:03:57) (Claude Opus 5.5, research lane), before any number below was computed.**
 Plan item: "Redo per-user speed, Rubin and whole-request cost on the speculation basis" (Rubin done in the EXP48 addendum,
 15 Dec 04:24). This note covers the other two.
 
@@ -58,5 +58,85 @@ Part B: the R1 gap closes most (prefill is 7–15× the decode bill); Qwen3 codi
 `tools/exp74_speed_spec.py` → `results/EXP74/speed.json`; `tools/exp74_whole_request_spec.py` → `results/EXP74/whole_request.json`.
 Compute < 2 CPU-h (Mac, serial), 0 GPU. Fresh Opus review of the result before the deck.
 
-## Results
-(to be filled in)
+## Results (23:06–23:12 PT; model, no review yet)
+
+### Run notes
+- First run (archived in `results/EXP74/run1_no_set_lengths/`) computed R1's factor without `calibrate_gpu.set_lengths("measured")`,
+  which the evaluator and EXP52 use: factor at 35 came out 1.645 instead of 1.546 and the 35 tok/s scores did not reproduce EXP69.
+  Fixed; the rerun reproduces EXP69 at 35 exactly (full mesh 0.9487, torus 0.9304) and EXP69 addendum 3's both-central values
+  (1.0992 / 1.078), and the 35 / 50 references equal EXP69's cache to the token.
+- **20 tok/s is below the B300's slowest measured R1 run (26.0 tok/s per user).** `interp_frontier` clamps there, so the plain 20
+  tok/s cell reads the 26 tok/s run's throughput as the B300 at 20 and its factor falls to 1.374. Decision 12 Dec 02:57 says never to
+  read a frontier below its slowest run, so the **strict arm** (`u20_strict`) is the one quoted: factor = measured ÷ model at 26.0
+  (1.486), applied to the model at 20; R1 reference max(model × 1.486, the clamp) = 53.7k tok/s (clamp 49.7k). The factor rises with
+  speed (1.49 at 26, 1.51 at 30, 1.55 at 35, 1.62 at 50, 1.63 at 75), so holding 1.486 at 20 is, if anything, GPU-favourable.
+
+### Part A: four-workload score vs the HGX B300 per four-year $ (GPU-favourable references; central in brackets)
+| Design | 20 (strict) | 35 | 50 | 75 |
+|---|---|---|---|---|
+| HBM3E full mesh of 8, 330 | 1.023 (1.174) | 0.949 (1.099) | 0.899 (1.054) | 0.869 (1.020) |
+| HBM3E 9-chip torus, 330 | 0.994 (1.141) | 0.930 (1.078) | 0.865 (1.013) | 0.828 (0.973) |
+| HBM4 9-chip torus, 210 | 0.825 (0.946) | 0.793 (0.918) | 0.774 (0.907) | 0.861 (1.011) |
+| HBM4 seed | 0.788 (0.904) | 0.749 (0.868) | 0.754 (0.884) | 0.809 (0.950) |
+| HBM3E seed | 0.978 (1.122) | 0.915 (1.061) | 0.859 (1.006) | 0.819 (0.963) |
+| GDDR7 via chiplets seed | 0.798 (0.915) | 0.724 (0.839) | 0.701 (0.821) | 0.574 (0.665) |
+
+Per workload, full mesh (GPU-favourable): R1 0.92 / 0.79 / 0.67 / 0.81; Qwen3 1.10 / 1.02 / 1.06 / 0.93; Llama 1.10 / 1.06 / 1.02 /
+0.97; V3.2 128k 0.98 / 0.94 / 0.90 / 0.78 at 20 (strict) / 35 / 50 / 75. R1's dip at 50 and recovery at 75 follow the B300's measured
+frontier, which is linearly interpolated over a wide gap (42.5 → 95.2 tok/s; linear sits above the true curve there, GPU-favourable
+at 50 and 75).
+
+B300 references (v5.8 rule, ×R1 factor at the speed): Qwen3 8k 66.2k (20, clamp factor) / 71.1k / 57.9k / 40.4k tok/s; Llama
+50.7k / 57.0k / 58.5k / 56.2k; R1 measured 49.7k (clamp; strict 53.7k) / 45.3k / 37.4k / 23.3k.
+
+**Rule A:** no leader reaches 1.0 at 50 or 75 (not "speed-dependent parity"). At 50 both are within 10 % of their 35 value
+(−5 %, −7 %): flat. At 75 the full mesh is −8 % (flat by the rule) and the **9-chip torus −11 % (speed-limited by the rule)**.
+**Verdict: flat to 50 tok/s; at 75 the in-between reading weakens (torus speed-limited, mesh 0.87).** Outside the rule (20 was in
+the grid but not in the parity clause): **at 20 tok/s per user the HBM3E leaders reach parity at the GPU-favourable references
+(1.02 / 0.99 strict; 1.11 / 1.08 with the clamped reading) and 1.14–1.17 central**; this is a slow, batch-like tier, and the B300 side
+at 20 rests on a factor read at 26 tok/s. HBM4 designs gain at 75 (0.79 → 0.86) as their larger bandwidth per chip pays at small
+batch; GDDR7 via chiplets falls to 0.57 at 75 (Qwen3 0.48).
+
+### Part A: top per-user speed (model, drafts on both sides, step 10 tok/s from 150)
+| System | R1 8k | Qwen3 8k | Llama 8k | V3.2 128k |
+|---|---|---|---|---|
+| HGX B300 (model, no factor) | 380 | 300 | 280 | 370 |
+| HBM3E full mesh of 8 | 350 | 270 | 260 | 340 |
+| HBM3E 9-chip torus | 330 | 250 | 240 | 320 |
+| HBM4 9-chip torus | 350 | 260 | 260 | 350 |
+| GDDR7 via chiplets seed | 320 | 240 | 240 | 310 |
+
+Every chassis tops out 7–16 % below the B300 (the B300's fastest measured R1 run is 319 tok/s per user, consistent with its model).
+**Floor rule: the chassis cannot serve the fastest tier (above ~240–350 tok/s per user by model); no floor binds between 20 and 75.**
+
+### Part B: whole request with prefill on GPUs (decode-only → whole, at 1.3 / 3.0 PFLOP/s prefill per GPU)
+Drafts make the B300 decode faster, so prefill is a larger share: x (prefill ÷ decode GPU-seconds per output token) rises from
+1.71 / 0.74 to 2.79–3.25 / 1.21–1.41 on Qwen3 chat and from 1.46 / 0.63 to 2.65–3.09 / 1.15–1.34 on Qwen3 coding; on Llama it
+falls at the central reading (5.93 → 4.45 chat; the old basis used the GPU-favourable no-draft reference) and rises at the bound
+(6.88). R1 unchanged (x 15.3 / 6.6).
+- Qwen3 chat, primary: HBM3E full mesh 0.997 → 0.999 / 0.999; torus 0.948 → 0.986 / 0.976; HBM4 seed 0.965 → 0.991 / 0.984;
+  GPU-favourable: mesh 0.855 → 0.962 / 0.934, HBM4 0.828 → 0.953 / 0.920. GDDR7 0.60–0.70 → 0.78–0.90.
+- Qwen3 coding, primary: mesh 1.225 → 1.053 / 1.093; torus 1.136 → 1.034 / 1.059; HBM4 1.078 → 1.020 / 1.035; GPU-favourable:
+  mesh 1.050 → 1.012 / 1.021, HBM4 0.924 → 0.980 / 0.966.
+- Llama chat / coding, central: HBM3E 1.65 → 1.08 / 1.16 (both); HBM4 1.24 → 1.04 / 1.07 chat, 1.00 coding; bound: HBM3E
+  1.01 / 0.93 → 0.98–1.00; HBM4 0.76 / 0.61 → 0.93–0.96 / 0.86–0.93.
+- R1 (carried over): HBM3E 0.65 → 0.97 / 0.93, HBM4 0.59 → 0.96 / 0.92.
+
+**Rule B:** no ratio changes side (by construction). Within ±0.05 of 1 at the high-prefill-efficiency end: Qwen3 chat at the primary
+reading for the HBM designs (0.95–1.00), Qwen3 coding for every HBM design at both readings except the full mesh primary (1.09), Llama
+at the bound (0.86–1.00; HBM3E 0.98). Not within: R1 (0.92–0.94), Qwen3 chat at the GPU-favourable reading (0.89–0.93), Llama central
+(HBM3E 1.16). **For a buyer of whole serving systems, the chassis and the B300 are indistinguishable (within 5 %) on Qwen3 at the
+primary reading and on Llama at the GPU-favourable bound; R1 stays 6–8 % behind; only Llama at its central reading keeps a gap above
+5 % in the chassis's favour.**
+
+### How much is the borrowed factor (arithmetic on the table)
+Qwen3, Llama and V3.2 references scale with R1's factor at the speed (R1 itself is read from the measured frontier). Holding the
+factor at its 35 tok/s value (1.546) multiplies the 75 tok/s scores by (1.634 / 1.546)^(3/4) = 1.042: full mesh 0.906 (−4.5 % vs 35),
+torus 0.863 (−7.2 %), both inside the 10 % band. At 20 (strict, all four references on the model × 1.486) holding 1.546 multiplies by
+1.486 / 1.546 = 0.961: full mesh 0.983, torus 0.955. So the torus's "speed-limited" verdict at 75 and the parity at 20 both rest on how
+the B300's measured advantage varies with speed, which is measured only for R1 (Decisions 12 Dec 00:08, the borrowed factor).
+
+### Against the prior
+Qwen3 and Llama were not flat at the GPU-favourable references: every HBM3E design loses 5–11 % from 35 to 75, about half of it
+because R1's measured ÷ model factor rises with speed (1.55 → 1.63). R1 did not simply lose at 75 (it dips at 50 and recovers on the
+interpolated frontier). The top-speed prior was right (chassis 7–16 % slower at the limit). Part B went as expected.

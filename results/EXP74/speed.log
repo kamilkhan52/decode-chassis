@@ -1,0 +1,61 @@
+ref qwen3_235b|fp8|20|8192|1024|a0.6 66225 A tp4 ep4 d=2 B=796  0
+ref llama31_70b|fp8|20|8192|1024|a0.708 50698 refit_trt tp1 ep1 d=3 B=113  0
+ref qwen3_235b|fp8|35|8192|1024|a0.6 71097 A tp4 ep4 d=3 B=657 exp69 71097
+ref llama31_70b|fp8|35|8192|1024|a0.708 57019 refit_trt tp1 ep1 d=3 B=113 exp69 57019
+ref qwen3_235b|fp8|50|8192|1024|a0.6 57939 A tp4 ep4 d=3 B=359 exp69 57939
+ref llama31_70b|fp8|50|8192|1024|a0.708 58507 refit_trt tp1 ep1 d=3 B=91 exp69 58507
+ref qwen3_235b|fp8|75|8192|1024|a0.6 40385 A tp8 ep8 d=3 B=329  0
+ref llama31_70b|fp8|75|8192|1024|a0.708 56197 refit_trt tp1 ep1 d=3 B=57  0
+hbm3e_mesh8_330 u20 {'combined_score': 1.1064, 'ratio_deepseek_v3_20': 0.9979, 'ratio_qwen3_235b_20': 1.1916, 'ratio_llama31_70b_20': 1.1949, 'ratio_deepseek_v32_20_128k': 1.0547} | central 1.2449
+hbm3e_mesh8_330 u35 {'combined_score': 0.9487, 'ratio_deepseek_v3_35': 0.7934, 'ratio_qwen3_235b_35': 1.0246, 'ratio_llama31_70b_35': 1.0624, 'ratio_deepseek_v32_35_128k': 0.9378} | central 1.0992
+hbm3e_mesh8_330 u50 {'combined_score': 0.8992, 'ratio_deepseek_v3_50': 0.6738, 'ratio_qwen3_235b_50': 1.0583, 'ratio_llama31_70b_50': 1.0218, 'ratio_deepseek_v32_50_128k': 0.8972} | central 1.0535
+hbm3e_mesh8_330 u75 {'combined_score': 0.8685, 'ratio_deepseek_v3_75': 0.8069, 'ratio_qwen3_235b_75': 0.9289, 'ratio_llama31_70b_75': 0.9708, 'ratio_deepseek_v32_75_128k': 0.7821} | central 1.0205
+hbm3e_torus9_330 u20 {'combined_score': 1.0754, 'ratio_deepseek_v3_20': 0.9474, 'ratio_qwen3_235b_20': 1.0706, 'ratio_llama31_70b_20': 1.2184, 'ratio_deepseek_v32_20_128k': 1.0821} | central 1.21
+hbm3e_torus9_330 u35 {'combined_score': 0.9304, 'ratio_deepseek_v3_35': 0.7606, 'ratio_qwen3_235b_35': 0.9451, 'ratio_llama31_70b_35': 1.0833, 'ratio_deepseek_v32_35_128k': 0.9621} | central 1.078
+hbm3e_torus9_330 u50 {'combined_score': 0.8646, 'ratio_deepseek_v3_50': 0.6525, 'ratio_qwen3_235b_50': 0.8929, 'ratio_llama31_70b_50': 1.0419, 'ratio_deepseek_v32_50_128k': 0.9205} | central 1.0129
+hbm3e_torus9_330 u75 {'combined_score': 0.8284, 'ratio_deepseek_v3_75': 0.7824, 'ratio_qwen3_235b_75': 0.7706, 'ratio_llama31_70b_75': 0.9898, 'ratio_deepseek_v32_75_128k': 0.7891} | central 0.9733
+hbm4_torus9_210 u20 {'combined_score': 0.8919, 'ratio_deepseek_v3_20': 0.8078, 'ratio_qwen3_235b_20': 0.9383, 'ratio_llama31_70b_20': 1.073, 'ratio_deepseek_v32_20_128k': 0.7779} | central 1.0035
+hbm4_torus9_210 u35 {'combined_score': 0.7927, 'ratio_deepseek_v3_35': 0.6935, 'ratio_qwen3_235b_35': 0.863, 'ratio_llama31_70b_35': 0.954, 'ratio_deepseek_v32_35_128k': 0.6917} | central 0.9185
+hbm4_torus9_210 u50 {'combined_score': 0.7738, 'ratio_deepseek_v3_50': 0.637, 'ratio_qwen3_235b_50': 0.9148, 'ratio_llama31_70b_50': 0.9298, 'ratio_deepseek_v32_50_128k': 0.6618} | central 0.9066
+hbm4_torus9_210 u75 {'combined_score': 0.8607, 'ratio_deepseek_v3_75': 0.7642, 'ratio_qwen3_235b_75': 0.9156, 'ratio_llama31_70b_75': 0.968, 'ratio_deepseek_v32_75_128k': 0.8103} | central 1.0113
+seed_hbm4 u20 {'combined_score': 0.8518, 'ratio_deepseek_v3_20': 0.6698, 'ratio_qwen3_235b_20': 0.9516, 'ratio_llama31_70b_20': 1.0009, 'ratio_deepseek_v32_20_128k': 0.825} | central 0.9584
+seed_hbm4 u35 {'combined_score': 0.7492, 'ratio_deepseek_v3_35': 0.5735, 'ratio_qwen3_235b_35': 0.8416, 'ratio_llama31_70b_35': 0.89, 'ratio_deepseek_v32_35_128k': 0.7335} | central 0.8681
+seed_hbm4 u50 {'combined_score': 0.7544, 'ratio_deepseek_v3_50': 0.5539, 'ratio_qwen3_235b_50': 0.9609, 'ratio_llama31_70b_50': 0.8673, 'ratio_deepseek_v32_50_128k': 0.7018} | central 0.8839
+seed_hbm4 u75 {'combined_score': 0.8088, 'ratio_deepseek_v3_75': 0.7031, 'ratio_qwen3_235b_75': 0.8915, 'ratio_llama31_70b_75': 0.8639, 'ratio_deepseek_v32_75_128k': 0.7901} | central 0.9502
+seed_hbm3e u20 {'combined_score': 1.0577, 'ratio_deepseek_v3_20': 0.8983, 'ratio_qwen3_235b_20': 1.0825, 'ratio_llama31_70b_20': 1.1971, 'ratio_deepseek_v32_20_128k': 1.0751} | central 1.1901
+seed_hbm3e u35 {'combined_score': 0.9154, 'ratio_deepseek_v3_35': 0.7192, 'ratio_qwen3_235b_35': 0.9597, 'ratio_llama31_70b_35': 1.0644, 'ratio_deepseek_v32_35_128k': 0.9559} | central 1.0607
+seed_hbm3e u50 {'combined_score': 0.859, 'ratio_deepseek_v3_50': 0.6431, 'ratio_qwen3_235b_50': 0.9099, 'ratio_llama31_70b_50': 1.0173, 'ratio_deepseek_v32_50_128k': 0.9146} | central 1.0064
+seed_hbm3e u75 {'combined_score': 0.8194, 'ratio_deepseek_v3_75': 0.7846, 'ratio_qwen3_235b_75': 0.7931, 'ratio_llama31_70b_75': 0.9604, 'ratio_deepseek_v32_75_128k': 0.7543} | central 0.9627
+seed_gddr7_fanout u20 {'combined_score': 0.8628, 'ratio_deepseek_v3_20': 0.6909, 'ratio_qwen3_235b_20': 0.9272, 'ratio_llama31_70b_20': 0.9612, 'ratio_deepseek_v32_20_128k': 0.9002} | central 0.9708
+seed_gddr7_fanout u35 {'combined_score': 0.7241, 'ratio_deepseek_v3_35': 0.5304, 'ratio_qwen3_235b_35': 0.7577, 'ratio_llama31_70b_35': 0.8547, 'ratio_deepseek_v32_35_128k': 0.8004} | central 0.839
+seed_gddr7_fanout u50 {'combined_score': 0.7008, 'ratio_deepseek_v3_50': 0.5191, 'ratio_qwen3_235b_50': 0.7579, 'ratio_llama31_70b_50': 0.8004, 'ratio_deepseek_v32_50_128k': 0.7658} | central 0.821
+seed_gddr7_fanout u75 {'combined_score': 0.5738, 'ratio_deepseek_v3_75': 0.6079, 'ratio_qwen3_235b_75': 0.4763, 'ratio_llama31_70b_75': 0.7485, 'ratio_deepseek_v32_75_128k': 0.5001} | central 0.6742
+floor b300 deepseek_v3 8192 300 tp8 ep1 d=3 B=3 tok/s/GPU=114
+floor b300 qwen3_235b 8192 300 tp8 ep1 d=3 B=1 tok/s/GPU=40
+floor b300 llama31_70b 8192 250 tp8 ep1 d=3 B=9 tok/s/GPU=281
+floor b300 deepseek_v32 131072 300 tp8 ep1 d=3 B=3 tok/s/GPU=97
+floor hbm3e_mesh8_330 deepseek_v3 8192 300
+floor hbm3e_mesh8_330 qwen3_235b 8192 250
+floor hbm3e_mesh8_330 llama31_70b 8192 250
+floor hbm3e_mesh8_330 deepseek_v32 131072 300
+floor hbm3e_torus9_330 deepseek_v3 8192 300
+floor hbm3e_torus9_330 qwen3_235b 8192 250
+floor hbm3e_torus9_330 llama31_70b 8192 200
+floor hbm3e_torus9_330 deepseek_v32 131072 300
+floor hbm4_torus9_210 deepseek_v3 8192 300
+floor hbm4_torus9_210 qwen3_235b 8192 250
+floor hbm4_torus9_210 llama31_70b 8192 250
+floor hbm4_torus9_210 deepseek_v32 131072 300
+floor seed_hbm4 deepseek_v3 8192 300
+floor seed_hbm4 qwen3_235b 8192 250
+floor seed_hbm4 llama31_70b 8192 250
+floor seed_hbm4 deepseek_v32 131072 300
+floor seed_hbm3e deepseek_v3 8192 300
+floor seed_hbm3e qwen3_235b 8192 250
+floor seed_hbm3e llama31_70b 8192 200
+floor seed_hbm3e deepseek_v32 131072 300
+floor seed_gddr7_fanout deepseek_v3 8192 300
+floor seed_gddr7_fanout qwen3_235b 8192 200
+floor seed_gddr7_fanout llama31_70b 8192 200
+floor seed_gddr7_fanout deepseek_v32 131072 300
+DONE

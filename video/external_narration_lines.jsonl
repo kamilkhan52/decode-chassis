@@ -1,0 +1,107 @@
+{"id": "s01_c00", "text": "Each time a large language model writes a token, a word or part of a word, it reads its weights from memory.", "ref_s": 7.2}
+{"id": "s01_c01", "text": "So a natural question is whether a machine built mostly from memory could do that job for less than a GPU server.", "ref_s": 7.6}
+{"id": "s01_c02", "text": "One study tried to find out, with more than seventy experiments, simulators and public measurements. This is what it found.", "ref_s": 7.9}
+{"id": "s02_c00", "text": "The question was simple to state.", "ref_s": 2.4}
+{"id": "s02_c01", "text": "Can a box built only for decode, the phase in which the model writes its answer, match the GPU server in the same space and power, for less money, using parts that exist today?", "ref_s": 11.6}
+{"id": "s02_c02", "text": "The idea was to spend the whole box on memory: many inexpensive compute chips, each with its own commodity memory, such as DDR5 modules, LPDDR, GDDR7, or memory over CXL, a memory link that runs over PCIe.", "ref_s": 17.9}
+{"id": "s02_c03", "text": "Each chip would carry only the compute that decode needs, and slower media such as flash could hold extra capacity.", "ref_s": 7.7}
+{"id": "s02_c04", "text": "The bet was that memory latency, a fraction of a microsecond, hardly matters when each step takes tens of milliseconds.", "ref_s": 8.0}
+{"id": "s03_c00", "text": "First, what decode does.", "ref_s": 2.2}
+{"id": "s03_c01", "text": "A model answers one token at a time. Each step reads the weights it needs, and every user's cached context, called the KV cache.", "ref_s": 8.7}
+{"id": "s03_c02", "text": "Take DeepSeek R1, a large open model stored at four bits per weight. With one user, it reads about twenty-one gigabytes per step, and does about eleven operations for each byte it reads.", "ref_s": 12.5}
+{"id": "s03_c03", "text": "But a server answers many users at once. They share one read of the weights, and DeepSeek's latent attention does a lot of arithmetic on every byte of cached context.", "ref_s": 10.6}
+{"id": "s03_c04", "text": "At about thirteen hundred users, the B300 server's measured operating point, each byte feeds about three hundred seventy operations. Checking guessed tokens, a trick we will meet later, roughly doubles that.", "ref_s": 13.8}
+{"id": "s03_c05", "text": "A model with a lighter kind of attention, Qwen3, stays below about eighty, even with two thousand users.", "ref_s": 7.4}
+{"id": "s03_c06", "text": "So for DeepSeek, and whenever guesses are checked, decode is not just a memory problem: it needs real compute. Keep that in mind, because it comes back later.", "ref_s": 10.3}
+{"id": "s04_c00", "text": "The proposed box, which we will call the chassis, had to beat a strong baseline under the same rules.", "ref_s": 6.2}
+{"id": "s04_c01", "text": "The baseline is NVIDIA's HGX B300 server: eight GPUs with over two terabytes of stacked high-bandwidth memory, or HBM, at sixty-four terabytes per second. It fills ten rack units, costs about four hundred twenty-five thousand dollars, and draws fourteen kilowatts, a limit every chassis must also meet.", "ref_s": 21.9}
+{"id": "s04_c02", "text": "Its DeepSeek R1 throughput is measured, not modelled: about forty-five thousand tokens per second, from public benchmark runs that use DeepSeek's built-in token guessing.", "ref_s": 11.6}
+{"id": "s04_c03", "text": "Every machine must serve each user at thirty-five tokens per second, one token about every twenty-nine milliseconds.", "ref_s": 7.5}
+{"id": "s04_c04", "text": "The score is decode tokens per four-year dollar: throughput, divided by the purchase price plus four years of electricity and facility cost.", "ref_s": 9.1}
+{"id": "s04_c05", "text": "Every result is the chassis divided by the B300. Above one, the chassis wins.", "ref_s": 6.1}
+{"id": "s05_c00", "text": "Three layers produced the numbers.", "ref_s": 2.4}
+{"id": "s05_c01", "text": "A step-time model predicts one decode step on any machine. Fitted to eight hundred sixty-one public GPU runs, it was off by a median of seven to eighteen percent on runs it had not seen, though at the B300's own operating point on DeepSeek it ran about one and a half times slow.", "ref_s": 18.5}
+{"id": "s05_c02", "text": "An evaluator builds each candidate from real part limits, each with a source, and rejects anything that breaks a physical rule, such as chip size, the space along a package's edge, or power.", "ref_s": 12.4}
+{"id": "s05_c03", "text": "Then NVIDIA's AI Simulate replays public request traces of chat, coding and long conversations, so the leading designs are also scored on real traffic, not only on a steady average.", "ref_s": 12.7}
+{"id": "s05_c04", "text": "The designs were explored with large grids and an automated search, OpenEvolve, with a language model proposing designs.", "ref_s": 8.2}
+{"id": "s05_c05", "text": "Three times, the leading design exploited a physical limit the evaluator lacked, such as how fast one memory die can deliver data. Each time, the limit became a rule, and the leader was withdrawn.", "ref_s": 13.1}
+{"id": "s06_c00", "text": "Start with the original idea: commodity memory.", "ref_s": 3.5}
+{"id": "s06_c01", "text": "Counting the memory interface on the chip, the package and the board, GDDR7 bandwidth costs about sixty cents to a dollar ten per gigabyte per second. LPDDR5X costs four to thirteen dollars, and DDR5 modules about sixteen.", "ref_s": 17.8}
+{"id": "s06_c02", "text": "Matching the B300's sixty-four terabytes per second with DDR5 modules would cost half a million to a million dollars for the memory attach alone, one to two times the B300's whole four-year cost.", "ref_s": 14.2}
+{"id": "s06_c03", "text": "So DDR5 lost every early comparison, LPDDR5X never led a search, and GDDR7 became the commodity memory to beat.", "ref_s": 11.2}
+{"id": "s07_c00", "text": "The first design had twenty-four small chips, each with sixteen GDDR7 devices.", "ref_s": 6.5}
+{"id": "s07_c01", "text": "On a steady average, per purchase dollar, it looked like parity: one point zero one.", "ref_s": 5.5}
+{"id": "s07_c02", "text": "But twenty-four chips need a switch tray to talk to each other, and that took it to point eight eight.", "ref_s": 5.4}
+{"id": "s07_c03", "text": "Adding four years of power and facility cost brought it to point seven one.", "ref_s": 4.9}
+{"id": "s07_c04", "text": "And with pessimistic power figures it drew seventeen kilowatts, over the fourteen kilowatt limit.", "ref_s": 6.2}
+{"id": "s08_c00", "text": "Then came the puzzle that shaped everything after.", "ref_s": 3.1}
+{"id": "s08_c01", "text": "A later commodity design, thirty-two GDDR7 chips, had sixty-one terabytes per second of memory bandwidth, nearly the B300's sixty-four.", "ref_s": 10.8}
+{"id": "s08_c02", "text": "Yet for each terabyte per second, it made only about a fifth as many tokens: five point three times fewer.", "ref_s": 7.0}
+{"id": "s08_c03", "text": "On DeepSeek R1, that gap splits into factors that multiply, three of them about one and a half each. The first is the GPU's software: the measured B300 runs about one and a half times faster than the study's model of it. We will come back to that.", "ref_s": 17.0}
+{"id": "s08_c04", "text": "The second is thirty-two small chips instead of eight large ones.", "ref_s": 4.3}
+{"id": "s08_c05", "text": "The third is DeepSeek's latent attention, which compresses the KV cache and so needs more operations per byte than a bandwidth-sized chip has. Smaller terms make up the rest.", "ref_s": 11.5}
+{"id": "s08_c06", "text": "Bandwidth was never the problem. Turning bandwidth into tokens was.", "ref_s": 4.6}
+{"id": "s09_c00", "text": "Why do small chips cost so much?", "ref_s": 2.5}
+{"id": "s09_c01", "text": "A model this large must be spread over many small chips. Its experts, the sub-networks each token is routed to, and its attention groups, the parts that work on each user's cached context, end up split across chips, and every step waits for data to cross between them.", "ref_s": 17.1}
+{"id": "s09_c02", "text": "Thirty-two chips need a switched fabric, and its parts cost fifty-three thousand dollars. A cheap torus instead, where each chip links only to its neighbours, drops that design's score from point five eight to point four five.", "ref_s": 14.1}
+{"id": "s09_c03", "text": "And a chip sized just to drive its own memory has too little compute for latent attention, and, as we will see, for draft tokens.", "ref_s": 8.6}
+{"id": "s10_c00", "text": "Other parts of the original idea failed too, each for a reason the study could put a number on.", "ref_s": 5.9}
+{"id": "s10_c01", "text": "Flash wears out as it is read. At thirty-five steps a second for five years, only two to thirty-six percent of a fast flash tier can be read each step, so weights and live context cannot live there.", "ref_s": 13.0}
+{"id": "s10_c02", "text": "Even holding only the part of the cache that sparse attention reads, a flash tier left the chassis at point four to point six of its tokens per dollar without flash.", "ref_s": 10.5}
+{"id": "s10_c03", "text": "Memory over CXL as the main memory saved space on the chip's edge, but kept only about three quarters of the tokens per dollar of memory wired directly.", "ref_s": 10.7}
+{"id": "s10_c04", "text": "Custom DRAM dies led the searches for a while, then fell behind GDDR7 on real traffic.", "ref_s": 7.1}
+{"id": "s10_c05", "text": "Splitting decode, with the GPU keeping the weights and a chassis doing attention, lost once the network between them ran at the efficiency the GPU itself achieves, or once drafts were on.", "ref_s": 12.6}
+{"id": "s10_c06", "text": "And a box of CXL memory expanders, with compute near the memory and no host, reached at best half the B300 per dollar, and with pessimistic inputs none of its best designs could be built.", "ref_s": 12.8}
+{"id": "s11_c00", "text": "The turn came from asking what each chip needs, rather than what the box needs.", "ref_s": 5.0}
+{"id": "s11_c01", "text": "The score rose with memory bandwidth per compute chip.", "ref_s": 3.5}
+{"id": "s11_c02", "text": "Counting only the memory devices at build cost, HBM3E and GDDR7 cost about the same per terabyte per second, three hundred fifty to three hundred seventy-five dollars. HBM's advantage is that one chip can carry seven or eight stacks, several times the bandwidth GDDR7 can attach.", "ref_s": 21.8}
+{"id": "s11_c03", "text": "With seven to fourteen terabytes per second and up to a hundred ninety-two gigabytes, each chip can hold a whole attention group.", "ref_s": 8.0}
+{"id": "s11_c04", "text": "Then attention never crosses chips. Only expert traffic does, so nine chips can share a cheap torus.", "ref_s": 6.9}
+{"id": "s12_c00", "text": "This is where the searches landed: about nine large compute chips.", "ref_s": 4.3}
+{"id": "s12_c01", "text": "Each package has two logic dies and eight HBM3E stacks on a silicon interposer, with sixty-four high-speed lanes along its edge.", "ref_s": 9.4}
+{"id": "s12_c02", "text": "Nine of them on a torus hold one point seven terabytes and deliver seventy-four terabytes per second. Each chip does three hundred operations per byte, about half the B300's ratio.", "ref_s": 12.5}
+{"id": "s12_c03", "text": "With the chips and their memory priced at twice build cost, as a chip seller would, the box costs about a hundred forty-eight thousand dollars and draws twelve kilowatts. Over four years that is two hundred twenty-five thousand, against five hundred thirteen thousand for the B300.", "ref_s": 17.6}
+{"id": "s12_c04", "text": "An HBM4 version, the next generation, trades compute for bandwidth: a hundred twenty-nine terabytes per second at a hundred fifty operations per byte, for a purchase price of two hundred five thousand dollars.", "ref_s": 14.1}
+{"id": "s13_c00", "text": "If this shape looks familiar, it should.", "ref_s": 2.6}
+{"id": "s13_c01", "text": "Hyperscalers already ship it: a few large chips, each with several HBM stacks, joined by direct links.", "ref_s": 7.5}
+{"id": "s13_c02", "text": "Amazon's Trainium2 and Google's Ironwood join their chips in tori, and Microsoft's Maia two hundred carries two hundred sixteen gigabytes of HBM3E per chip.", "ref_s": 11.4}
+{"id": "s13_c03", "text": "So the searches confirmed this shape. They did not find a new kind of memory or system. Every big jump came from widening the design space, after explaining why the last shape lost.", "ref_s": 11.5}
+{"id": "s14_c00", "text": "So where does the chassis save money?", "ref_s": 2.4}
+{"id": "s14_c01", "text": "In the HBM3E box, memory is the largest share, sixty-two thousand dollars. The nine compute packages cost twenty-nine thousand, and the fabric, host, boards and power about forty more. The integrator's markup brings it to a hundred forty-eight thousand.", "ref_s": 17.4}
+{"id": "s14_c02", "text": "That means each accelerator, with its memory, sells for about ten thousand dollars, twice its build cost of about five thousand.", "ref_s": 8.3}
+{"id": "s14_c03", "text": "A part sold on the open market with the same eight terabytes per second of HBM3E, AMD's MI355X, sells for twenty-five to thirty-one thousand dollars, by analyst estimates.", "ref_s": 13.9}
+{"id": "s14_c04", "text": "So the chassis's case rests on selling its chips at twice build cost, a seller's margin of one half, while NVIDIA's company margin is near three quarters.", "ref_s": 9.9}
+{"id": "s15_c00", "text": "One more piece of serving changes the result: speculative decoding.", "ref_s": 4.7}
+{"id": "s15_c01", "text": "A small add-on predictor, called a draft head, guesses a few tokens ahead, and the full model checks them all in one pass over the weights.", "ref_s": 8.7}
+{"id": "s15_c02", "text": "When the guesses are often right, one pass yields two or more tokens, and more users fit at the same speed.", "ref_s": 6.8}
+{"id": "s15_c03", "text": "That takes spare compute and memory capacity, the compute from the start of the video, and the B300 has both.", "ref_s": 7.4}
+{"id": "s15_c04", "text": "On Qwen3, a second large open model, drafts multiply the B300's throughput by one point nine to two point eight. They lift the HBM4 chassis much less, so its score against the B300 drops to between a half and three quarters of what it was.", "ref_s": 17.1}
+{"id": "s15_c05", "text": "Without drafts, the HBM4 chassis led on coding traffic, at one point five two. With drafts on both sides, at the end of the range that favours the GPU, it fell to point nine two.", "ref_s": 12.9}
+{"id": "s16_c00", "text": "One property of the GPU could not be pinned down.", "ref_s": 3.7}
+{"id": "s16_c01", "text": "On DeepSeek R1, the measured B300 is one point five five times faster than the study's model of it.", "ref_s": 7.6}
+{"id": "s16_c02", "text": "The gap appears with NVIDIA's own serving software, TensorRT-LLM, when many users share each step, while runs with the open-source SGLang fit the model. Three hardware explanations were tested and rejected, so it looks like software.", "ref_s": 16.6}
+{"id": "s16_c03", "text": "Whether a new chip's software could match it is unknown, so the results come in three scenarios.", "ref_s": 5.8}
+{"id": "s16_c04", "text": "In the central scenario, the chassis runs mature software of the open-source kind. In the upper one, it matches the GPU's advantage. In the lower one, it has immature first-release software.", "ref_s": 13.0}
+{"id": "s16_c05", "text": "On DeepSeek R1, the HBM3E design scores point six six in the central scenario and one point zero two in the upper one. With first-release software, it falls to point two five to point four two.", "ref_s": 14.0}
+{"id": "s17_c00", "text": "Now the answer, per four-year dollar, with drafts on both sides.", "ref_s": 4.3}
+{"id": "s17_c01", "text": "DeepSeek R1, with latent attention: point six six. The chassis loses, unless its software matches the GPU's best, and even then it only draws even.", "ref_s": 10.6}
+{"id": "s17_c02", "text": "Qwen3 is a mixture of experts with grouped-query attention, a lighter scheme that needs fewer operations per byte. On chat traffic the chassis is behind, at point seven seven to point nine seven across the two HBM designs.", "ref_s": 15.6}
+{"id": "s17_c03", "text": "On coding, point nine two to one point one one, the HBM3E design is about even, meaning the evidence cannot tell it from a tie, and the HBM4 design is behind.", "ref_s": 12.3}
+{"id": "s17_c04", "text": "On long conversations, behind to about even: point nine four to one point one six. These ranges come from a GPU advantage borrowed from other models, and the study's evidence, though thin, leans toward their low ends.", "ref_s": 14.7}
+{"id": "s17_c05", "text": "Llama seventy B is a dense model, using every weight for every token. There the HBM3E chassis is ahead as modelled, at about one point four to one point six. But the B300 has no measured Llama run, and if it had DeepSeek's software advantage, the chassis would be about even or slightly behind. So Llama stays open.", "ref_s": 21.9}
+{"id": "s18_c00", "text": "Per dollar is only half the question. The other half is space.", "ref_s": 4.0}
+{"id": "s18_c01", "text": "That answers the original question: in the B300's own space and power, the best designs deliver only point three to point seven of its tokens.", "ref_s": 10.0}
+{"id": "s18_c02", "text": "With real packaging, they are four-U liquid-cooled boxes, like a liquid-cooled B300. A full hundred thirty-five kilowatt rack of them makes about four tenths of the tokens of NVIDIA's seventy-two-GPU rack, the GB300 NVL72.", "ref_s": 17.8}
+{"id": "s18_c03", "text": "Per four-year dollar against that rack, averaged over four models, they reach about point eight five to one in the steady model, and about point eight on replayed traffic.", "ref_s": 10.2}
+{"id": "s18_c04", "text": "So where power or floor space is the limit, the GPU is the better machine, for every model tested.", "ref_s": 7.0}
+{"id": "s19_c00", "text": "What could move these numbers?", "ref_s": 2.0}
+{"id": "s19_c01", "text": "Software, first, as we saw. It decides DeepSeek R1, between point six six and one point zero two, and moves Qwen3 by about seventeen percent.", "ref_s": 10.7}
+{"id": "s19_c02", "text": "Draft acceptance, how often the guesses are right: together with the borrowed GPU advantage, it spreads the Qwen3 HBM results from about point six six to one point three eight.", "ref_s": 12.5}
+{"id": "s19_c03", "text": "Selling price: priced like an accelerator sold on the open market, at a margin of point six to point seven five, the HBM3E results fall by ten to thirty-two percent.", "ref_s": 12.0}
+{"id": "s19_c04", "text": "Timing: a chassis designed now would ship against Rubin, NVIDIA's next GPU, not the B300, which cuts the Qwen3 results by about ten to twenty-five percent.", "ref_s": 11.9}
+{"id": "s19_c05", "text": "Memory price cuts the other way. At HBM4's price in the second half of twenty twenty-six, half the price the study assumed, every Qwen3 HBM4 case clears the B300. But a chip using it would ship in twenty twenty-seven or later, against Rubin, when HBM4 is expected to cost twice as much.", "ref_s": 21.6}
+{"id": "s20_c00", "text": "So, three conclusions.", "ref_s": 2.0}
+{"id": "s20_c01", "text": "One. In the same space and power, no design matches the GPU server, and many small chips on commodity memory do not come close. Matching the GPU's memory bandwidth is possible. Turning it into as many tokens is not.", "ref_s": 15.3}
+{"id": "s20_c02", "text": "Two. What comes closest is not a box of cheap parts but a custom accelerator: about nine large chips with HBM on a torus, the pattern hyperscalers already build.", "ref_s": 11.5}
+{"id": "s20_c03", "text": "Three. Per dollar, its case is about price, not architecture. It takes about two boxes, three to four on DeepSeek, to match one B300's tokens. Sold at a seller's margin of one half, it loses on DeepSeek, is behind to about even on Qwen3, and is possibly ahead on dense Llama.", "ref_s": 19.6}
+{"id": "s20_c04", "text": "What would settle it: measured B300 runs on Qwen3 and Llama, draft acceptance on real traffic, a public price for a merchant HBM4 accelerator, and how close a new chip's attention software can get to NVIDIA's.", "ref_s": 15.4}
